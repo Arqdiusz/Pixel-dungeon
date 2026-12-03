@@ -1,20 +1,37 @@
-/* enemycard-v38.js — karta przeciwnika (wariant C2) + podgląd wroga przed walką
- * Zastępuje threatcard-v38.js.
+/* enemycard-v38.js — lista wrogów w rzędzie u góry okna + karta przeciwnika na żądanie
  *
- * - W walce: pionowa lista wrogów ze starcia (S.combat.ids) po lewej, obok karta
- *   wybranego celu: paski, stan (zmęczenie / obrona / oszołomienie), kafelki
- *   Ty→On, On→Ty, Zasięg, Pancerz i tabela ataków (zwykły, specjalny, reakcja).
- * - Poza walką: dotknięcie widocznego wroga na mapie otwiera jego kartę w trybie
- *   OBSERWACJA (bez listy) — z informacją, czy Cię widzi i jak daleko jesteś.
- * - Wszystko, co ma opis, jest podkreślone kropkowaną linią; dotknięcie (lub
- *   najechanie myszą) pokazuje dymek z opisem.
+ * - W walce: rząd ikonek wrogów ze starcia (S.combat.ids) u góry okna gry.
+ * - Jedno kliknięcie ikonki albo wroga na mapie = zaznaczenie celu.
+ *   Podwójne kliknięcie = karta przeciwnika na środku ekranu (zamyka × lub tap obok).
+ * - Poza walką karta działa jako OBSERWACJA (widoczny wróg, którego jeszcze nie ma w starciu).
+ * - Pojęcia z opisem są podkreślone kropkowaną linią; dotknięcie pokazuje dymek.
  * Karta nie zmienia mechaniki walki — opisuje to, co już działa w combat.js.
  */
 (() => {
   'use strict';
   const old = { render };
-  let inspect = null;   // id wroga oglądanego poza walką
-  let compact = VW() < 420;  // karta zwinięta do nagłówka i pasków (na wąskim oknie domyślnie)
+  let cardId = null;    // id wroga, którego karta jest otwarta
+  let lastTap = { id: null, t: 0 };
+  const DOUBLE_MS = 380;
+  window.picked38 = null; // wróg zaznaczony poza walką (obrys rysuje combatfx-v38.js)
+
+  // Stan wroga do kropki na mapie / ikonce: [klasa, kolor, opis].
+  window.enemyStatus38 = function (e) {
+    const t = TYPES[e.type];
+    if (e.stagger > 0) return ['stun', '#c79cff', 'Oszołomiony'];
+    if (e.guard) return ['guard', '#6fb4ff', 'Broni się'];
+    if (e.sta < t.cost) return ['tired', '#f0a24f', 'Zmęczony'];
+    return ['ready', '#7fe06a', 'Gotowy do ataku'];
+  };
+
+  // Jedno kliknięcie zaznacza, dwa szybkie z rzędu otwierają kartę.
+  function tapEnemy(id) {
+    const now = performance.now(), dbl = lastTap.id === id && now - lastTap.t < DOUBLE_MS;
+    lastTap = { id, t: dbl ? 0 : now };
+    if (fighting()) target = id; else window.picked38 = id;
+    if (dbl) cardId = id;
+    render();
+  }
 
   // Krótki opis fabularny ataku specjalnego (mechanika jest wspólna, dopisywana niżej).
   const FLAVOR = {
@@ -74,10 +91,9 @@
 
     return `
 <div class="ecTop">
-  <h3 class="ecName" role="button" tabindex="0">${t.name}${e.boss ? '<span class="ecTag boss">BOSS</span>' : ''}${observe ? '<span class="ecTag obs">OBSERWACJA</span>' : ''}</h3>
+  <h3 class="ecName">${t.name}${e.boss ? '<span class="ecTag boss">BOSS</span>' : ''}${observe ? '<span class="ecTag obs">OBSERWACJA</span>' : ''}</h3>
   ${lvlBadge(e)}
-  <button class="ecFold" aria-label="${compact ? 'Rozwiń kartę' : 'Zwiń kartę'}">${compact ? '▸' : '▾'}</button>
-  ${observe ? '<button class="ecClose" aria-label="Zamknij podgląd">×</button>' : ''}
+  <button class="ecClose" aria-label="Zamknij kartę">×</button>
 </div>
 <div class="ecHead">
   <div class="ecBars">
@@ -118,43 +134,44 @@
     old.render();
     if (!S || titleActive) return;
     const a = replay?.actor || hero(), enemies = replay?.enemies || map().enemies;
-    const card = $('enemyCard'), rail = $('threatTabs'), box = $('enemyBody');
-    let e = null, observe = false;
-    if (fighting()) { e = enemies.find(x => x.id === target); inspect = null; }
-    else if (inspect) {
-      e = enemies.find(x => x.id === inspect && x.hp > 0 && seenNow32(x));
-      if (!e) inspect = null; else observe = true;
-    }
-    card.hidden = !e;
-    card.classList.toggle('compact', compact);
-    rail.replaceChildren();
-    if (!e) { box.replaceChildren(); draw(); return; }
+    const card = $('enemyCard'), rail = $('threatTabs'), box = $('enemyBody'), combat = fighting();
 
-    rail.hidden = observe;
-    if (!observe) for (const t of enemies.filter(x => S.combat.ids.includes(x.id))) {
+    // Rząd ikonek — tylko w walce.
+    rail.replaceChildren();
+    const engaged = combat ? enemies.filter(x => S.combat.ids.includes(x.id) && x.hp > 0) : [];
+    rail.hidden = !engaged.length;
+    for (const t of engaged) {
       const b = document.createElement('button');
       b.className = 'ecRail' + (t.id === target ? ' selected' : '');
-      b.disabled = busy;
-      b.onclick = () => { target = t.id; render(); };
+      b.onclick = () => tapEnemy(t.id);
       b.append(railIcon(t));
+      const [, col, st] = enemyStatus38(t);
+      const dot = document.createElement('i'); dot.className = 'ecDot'; dot.style.background = col; b.append(dot);
       const hp = document.createElement('span');
       hp.className = 'ecRailHp';
       hp.innerHTML = '<i style="width:' + Math.round(Math.max(0, t.hp) / t.max * 100) + '%"></i>';
       b.append(hp);
-      if (t.boss) { const s = document.createElement('small'); s.textContent = 'BOSS'; b.append(s); }
-      b.dataset.help = TYPES[t.type].name + ' LVL' + t.level + (t.boss ? ' · BOSS' : '') + '\nŻycie ' + t.hp + '/' + t.max + ' · Stamina ' + t.sta + '/' + t.maxSta;
+      b.dataset.help = TYPES[t.type].name + ' LVL' + t.level + (t.boss ? ' · BOSS' : '') + '\n' + st + ' · Życie ' + t.hp + '/' + t.max + '\nKliknij: zaznacz. Kliknij dwa razy: karta.';
+      b.setAttribute('aria-label', TYPES[t.type].name + ', ' + st);
       rail.append(b);
     }
 
+    // Karta na środku ekranu — tylko na żądanie.
+    let e = cardId ? enemies.find(x => x.id === cardId && x.hp > 0) : null, observe = false;
+    if (e && !combat && !seenNow32(e)) e = null;
+    if (e) observe = !combat || !S.combat.ids.includes(e.id);
+    if (!e) cardId = null;
+    card.hidden = !e;
+    if (!e) { box.replaceChildren(); draw(); return; }
     box.innerHTML = body(e, a, observe);
     portrait(box.querySelector('.ecPortrait'), e.type);
-    const fold = () => { compact = !compact; render(); };
-    box.querySelector('.ecFold').onclick = fold;
-    box.querySelector('.ecName').onclick = fold;
-    const close = box.querySelector('.ecClose');
-    if (close) close.onclick = () => { inspect = null; render(); };
-    draw();  // kamera ustawia się względem świeżo zbudowanej karty
+    box.querySelector('.ecClose').onclick = () => { cardId = null; hideTip(); render(); };
+    draw();
   };
+
+  // Tap obok karty (na przyciemnione tło) zamyka ją.
+  $('enemyCard').addEventListener('click', ev => { if (ev.target === $('enemyCard')) { cardId = null; hideTip(); render(); } });
+  addEventListener('keydown', ev => { if (ev.key === 'Escape' && cardId && !$('dialog').open) { cardId = null; render(); } });
 
   // Dotknięcie podkreślonego pojęcia od razu pokazuje dymek (długie przytrzymanie też działa).
   document.addEventListener('click', ev => {
@@ -164,18 +181,18 @@
     tooltip(h.dataset.help, r.left, r.top);
   });
 
-  // Podgląd przed walką: krótkie dotknięcie wroga na mapie.
+  // Kliknięcie wroga na mapie: zaznacz (jedno) / karta (dwa).
   let down = null;
   $('world').addEventListener('pointerdown', ev => { down = { x: ev.clientX, y: ev.clientY }; });
   $('world').addEventListener('pointerup', ev => {
-    if (!down || titleActive || busy || fighting()) { down = null; return; }
+    if (!down || titleActive || busy) { down = null; return; }
     const moved = Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 8;
     down = null;
     if (moved) return;
     const h = hit(ev.clientX, ev.clientY);
-    inspect = h?.e ? h.e.id : null;
-    render();
+    if (h?.e) tapEnemy(h.e.id);
+    else if (!fighting() && window.picked38) { window.picked38 = null; render(); }
   });
 
-  console.log('[enemycard-v38] załadowany — karta przeciwnika C2, opisy ataków, podgląd przed walką.');
+  console.log('[enemycard-v38] załadowany — rząd wrogów, zaznaczanie, karta na podwójne kliknięcie.');
 })();

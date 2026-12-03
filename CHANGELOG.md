@@ -68,6 +68,24 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Kamera ustawia bohatera w największym wolnym miejscu: pod kartą wroga, a gdy tam ciasno — na lewo od niej
 - Okna dialogowe nie są szersze niż kolumna
 
+### Zmienione (c.d.) — karta na żądanie, rząd wrogów, czytelniejsza walka, panel DEV
+- **Karta przeciwnika nie wisi już na ekranie.** Rząd ikonek wrogów ze starcia u góry okna gry (do 5–6).
+  Jedno kliknięcie ikonki lub wroga na mapie = zaznaczenie celu; **podwójne = karta na środku ekranu**
+  (przyciemnione tło; zamyka × / tap obok / Esc). Poza walką podwójne kliknięcie widocznego wroga
+  otwiera kartę w trybie OBSERWACJA
+- **Kropka statusu przy postaciach w walce** (mapa i ikonki): zielona = gotowy do ataku,
+  niebieska = obrona, pomarańczowa = zmęczony, fioletowa = oszołomiony, złota (bohater) = kontra +20%
+- **Przebieg walki** (`combatfx-v38.js`): nazwa ciosu nad atakującym (Zwykły atak / nazwa ataku
+  specjalnego / Reakcja / Szarża / Obrona / Odpoczynek), większe liczby obrażeń rysowane w pikselach
+  ekranu (czytelne przy każdym zoomie). Dłuższe klatki: uderzenie 1150→1900 ms, odpoczynek/obrona
+  650→1100 ms, krok 300→360 ms. Gdy atakujący stoi nad/pod celem, liczba ląduje obok celu
+- Mini-paski bohatera usunięte z mapy (zasłaniały wroga stojącego nad nim) — są w panelu stanu
+- Napis „Rozstrzyganie akcji…” ma stałe miejsce w panelu stanu — mapa nie podskakuje w trakcie animacji
+- **Panel DEV** (`dev-v38.js`; Menu gry → Panel DEV albo klawisz `): generowanie 1/3/5 wrogów
+  dowolnego typu, poziom Słabszy (−2) / Równy / Silniejszy (+2) względem bohatera (statystyki ±20%
+  na poziom), tryb „od razu walka” lub „uśpiony, plecami” 5–6 pól dalej; leczenie bohatera i konia,
+  przerwanie walki, usunięcie wszystkich wrogów
+
 ### Zmienione (c.d.) — zoom i kamera
 - **Zoom do wyboru przez gracza** (przycisk ZOOM w pasku narzędzi, klawisz [Z]): bliski / średni / daleki
   = 12 / 18 / 26 pól w szerokości okna; domyślny średni (o połowę dalej niż dawny zoom walki).

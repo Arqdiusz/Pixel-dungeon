@@ -56,7 +56,7 @@ dialog{width:min(850px,calc(var(--colw) - 16px))}
 .ecTop{display:flex;align-items:center;gap:6px;margin-bottom:7px}
 .ecName{margin:0;flex:1;min-width:0;font:17px/1.15 var(--s);cursor:pointer}
 .ecLvl{font:600 9px system-ui;letter-spacing:.06em;padding:2px 5px;border:1px solid;border-radius:2px;text-decoration:none;white-space:nowrap}.ecLvl.easy{background:#2f5a2c;border-color:#7fc06a;color:#e4f7d8}.ecLvl.even{background:#6b5a1c;border-color:#e3c454;color:#fff4c8}.ecLvl.hard{background:#6e2620;border-color:#ff8a7a;color:#ffe4de}
-#hud .ecFold,#hud .ecClose{width:22px;height:22px;min-height:22px;padding:0;font-size:12px;line-height:1;background:#1e3028;border:1px solid #5a7a60;border-radius:0;box-shadow:none;color:#f1dcad}
+#hud .ecClose,.ecClose{width:22px;height:22px;min-height:22px;padding:0;font-size:12px;line-height:1;background:#1e3028;border:1px solid #5a7a60;border-radius:0;box-shadow:none;color:#f1dcad}
 .ecTag{display:inline-block;font:8px system-ui;letter-spacing:.1em;padding:1px 4px;margin-left:5px;vertical-align:3px;border-radius:2px}
 .ecTag.boss{background:#eb6b48;color:#1a120c}.ecTag.obs{background:#5b6f8f;color:#eef2ff}
 .ecHead{display:flex;gap:8px;margin-bottom:7px}
@@ -86,11 +86,25 @@ dialog{width:min(850px,calc(var(--colw) - 16px))}
 .ecSub{display:block;font-size:8.5px;color:#e8c56b;margin:1px 0 0 12px}.ecSub.off{color:#8c8f7e}
 .ecAtk .short{color:#ff9d91}
 .hasHelp{text-decoration:underline dotted #c9b77d;text-decoration-thickness:1px;text-underline-offset:2px;cursor:help}
-#enemyCard.compact .ecMore{display:none}
 #hud .ecRail{width:36px;min-height:0;padding:3px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;background:#101c18ee;border:1px solid #b89c6155;border-radius:2px;box-shadow:none}
 #hud .ecRail.selected{border-color:#ffe2a1;background:#26382c}
 .ecRail canvas{width:26px;height:26px;image-rendering:pixelated}
 .ecRailHp{display:block;width:26px;height:3px;background:#09110f;overflow:hidden}.ecRailHp i{display:block;height:100%;background:#e2524c}
 .ecRail small{font-size:7px;letter-spacing:.08em;color:#eb6b48;line-height:1}
-#top #counterLabel:empty,#top #busyLabel:empty{display:none}
+#top #busyLabel{grid-column:1;grid-row:4;min-height:13px;margin:0}#top #counterLabel{grid-column:2;grid-row:4;min-height:13px;margin:0}
 #hud #toolRow{grid-template-columns:repeat(4,32px)}#zoom38{line-height:1.25;letter-spacing:.04em}
+/* ── v38: rząd wrogów u góry okna; karta na środku ekranu po podwójnym kliknięciu ── */
+#view #threatTabs{position:absolute;top:6px;left:6px;right:6px;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;gap:5px;pointer-events:none;z-index:2}
+#view #threatTabs>*{pointer-events:auto}
+#hud .ecRail{position:relative;width:40px;padding:3px 2px 4px}
+.ecRail canvas{width:30px;height:30px}
+.ecRailHp{width:30px}
+.ecDot{position:absolute;top:2px;right:2px;width:7px;height:7px;outline:2px solid #0d1a10}
+#view #enemyCard{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:#050907b8;pointer-events:auto}
+#view #enemyCard[hidden]{display:none}
+#enemyBody{width:min(300px,calc(var(--colw) - 32px));max-height:calc(100dvh - 48px);font-size:11.5px;box-shadow:0 10px 40px #000a,inset 0 0 0 2px #09120c88}
+.ecClose{width:24px;height:24px;min-height:24px;padding:0;font-size:14px;line-height:1;background:#1e3028;border:1px solid #5a7a60;border-radius:0;box-shadow:none;color:#f1dcad;cursor:pointer}
+.devRow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.devRow button{min-height:36px;padding:6px 10px;font:13px system-ui;margin:0}
+.devRow button.on{border-color:#ffe2a1;background:#675c36aa}
+.devGo{font:18px var(--s)!important;min-width:150px}

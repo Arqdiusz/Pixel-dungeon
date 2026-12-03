@@ -15,17 +15,18 @@
   let zoom = 1;
   try { const v = localStorage.getItem('giermek-zoom'), z = v === null ? -1 : +v; if (z >= 0 && z < ZOOMS.length) zoom = z; } catch (e) {}
 
-  // Kamera zawsze śledzi bohatera i trzyma go na środku obszaru nad kroniką.
-  // Karta przeciwnika to nakładka — jej rozwijanie nie rusza kamery.
+  // Kamera zawsze śledzi bohatera i trzyma go na środku wolnego obszaru okna
+  // (między rzędem wrogów u góry a kroniką). Karta przeciwnika to nakładka.
   camera = function () {
     cam.follow = true;
     const w = VW();
     cam.scale = w / (ZOOMS[zoom].tiles * T);
     const vr = $('view').getBoundingClientRect(), rec = $('recent').getBoundingClientRect();
     const floor = Math.max(T * cam.scale * 2, rec.top - vr.top);
+    const rail = $('threatTabs'), top = rail && !rail.hidden ? rail.getBoundingClientRect().bottom - vr.top : 0;
     const a = entityVisual(replay?.actor || hero(), 'actor');
     cam.x = a.x * T + 16 - (w * 0.5) / cam.scale;
-    cam.y = a.y * T + 16 - (floor * 0.5) / cam.scale;
+    cam.y = a.y * T + 16 - ((top + floor) * 0.5) / cam.scale;
   };
 
   // Przycisk zoomu w pasku narzędzi — zawsze widoczny.
