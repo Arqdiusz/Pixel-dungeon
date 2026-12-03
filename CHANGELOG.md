@@ -68,6 +68,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Kamera ustawia bohatera w największym wolnym miejscu: pod kartą wroga, a gdy tam ciasno — na lewo od niej
 - Okna dialogowe nie są szersze niż kolumna
 
+### Zmienione (c.d.) — start na pełnym ekranie (`fullscreen-v38.js`)
+- „Kontynuuj” i „Nowa gra” od razu włączają pełny ekran
+- Pod przyciskami mała informacja „Gra otworzy się na pełnym ekranie” z przełącznikiem **W oknie** /
+  **Pełny ekran**; wybór zapamiętany w przeglądarce. Przeglądarki bez pełnego ekranu (np. Safari na iPhonie)
+  nie pokazują tej informacji
+- Duży przycisk „Pełny ekran” na ekranie startowym usunięty (w grze przycisk w nagłówku działa jak dotąd)
+
 ### Zmienione (c.d.) — sterowanie pod oknem gry
 - **Sterowanie tuż pod mapą**: kwadratowe okno gry ma bok dopasowany do miejsca (`fitView38` w layout-v38.js),
   sterowanie zaraz pod nim, wolne miejsce zostaje na samym dole ekranu

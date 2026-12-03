@@ -193,3 +193,8 @@ dialog{width:min(850px,calc(var(--colw) - 16px))}
 #hud #toolRow>#undo .icon{width:42px;height:42px}
 #hud #undoCount{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 10px system-ui;margin:0;pointer-events:none}
 @media(max-height:740px){#hud #pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}#hud #pad .round{width:44px;height:44px;min-height:44px}#hud #pad .round .icon{width:30px;height:30px}#hud #toolRow>.round,#hud #toolRow>button{width:42px;height:42px;min-height:42px;flex-basis:42px}#hud #toolRow>.round .icon{width:32px;height:32px}#hud #toolRow>#undo .icon{width:36px;height:36px}#hud #attack0{width:62px;height:62px;min-height:62px}#hud #attack1,#hud #attack2{width:48px;height:48px;min-height:48px}}
+/* ── v38: informacja o pełnym ekranie na ekranie startowym ── */
+#fsNote{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;font:12px/1.4 system-ui;color:#d8cfb2b3}
+#fsNote b{font-weight:600;color:#e9dfc2cc}
+#fsNote button{min-height:0;width:auto;padding:3px 9px;font:12px system-ui;color:#e9dfc2;background:transparent;border:1px solid #c9b77d66;border-radius:0;box-shadow:none;cursor:pointer}
+#fsNote button:hover,#fsNote button:focus-visible{border-color:#ffe2a1;color:#ffe2a1}
