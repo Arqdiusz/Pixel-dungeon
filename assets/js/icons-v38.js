@@ -24,11 +24,12 @@
   // Kolor tła przycisków — zasłony muszą być wpisane w rysunek, bo CSS nie sięga do wnętrza <use>.
   const BG = '#1e3028';
   const RIDE = double => '<g opacity=".5">' + HEAD + '</g><path stroke="' + BG + '" stroke-width="5.5" d="' + chev(double) + '"/><path stroke-width="2.4" d="' + chev(double) + '"/>';
-  // Atak specjalny: młot obuchem w dół, schowany za wybuchem — widać górę obucha.
-  // Wybuch: 4 kolce, zamaskowany kolorem tła, żeby zasłaniał obuch.
+  // Atak specjalny: młot kowalski obuchem w dół, prawie dotyka ziemi (długi trzonek).
+  // Wybuch z 4 kolcami zasłania dolną połowę obucha; zewnętrzne kolce rozchodzą się na boki.
   const star = (() => {
-    const pts = [[180, 10], [192, 5.8], [205, 10], [225, 5.8], [245, 10], [270, 5.8], [295, 10], [315, 5.8], [335, 10], [348, 5.8], [360, 10]];
-    return 'M' + pts.map(([a, r]) => (12 + r * Math.cos(a * Math.PI / 180)).toFixed(2) + ' ' + (21.5 + r * Math.sin(a * Math.PI / 180)).toFixed(2)).join('L');
+    const R = 7.5, r = 4;
+    const pts = [[180, R * .75], [196, r], [214, R + 1.6], [230, r], [250, R], [270, r], [290, R], [310, r], [326, R + 1.6], [344, r], [360, R * .75]];
+    return 'M' + pts.map(([a, q]) => (12 + q * Math.cos(a * Math.PI / 180)).toFixed(2) + ' ' + (21.5 + q * Math.sin(a * Math.PI / 180)).toFixed(2)).join('L');
   })();
 
   const SET = {
@@ -43,8 +44,8 @@
     weapon: '<path d="M20.5 3.5 19 8.3 9.4 17.9 6.1 14.6 15.7 5z"/><path d="M4.5 13.8l5.7 5.7M7 17 3.5 20.5"/>',
     // Mocny cios — prosty młot, obuch u góry, bez efektów.
     strong: '<rect x="3.5" y="3.5" width="13" height="6.5" rx="1"/><path d="M10 10v11"/>',
-    // Atak specjalny — młot uderza obuchem w ziemię, wybuch zasłania dolną część obucha.
-    special: '<path d="M12 1.8v9.7"/><rect fill="' + BG + '" x="6.5" y="11.5" width="11" height="5.5" rx="1"/><path fill="' + BG + '" d="' + star + '"/><path d="M1.5 21.5h21"/>',
+    // Atak specjalny — młot kowalski wbity w ziemię, wybuch zasłania dół obucha.
+    special: '<path d="M12 1.8v9.7"/><rect fill="' + BG + '" x="5.5" y="11.5" width="13" height="9.5" rx="1.2"/><path fill="' + BG + '" d="' + star + '"/><path d="M1.5 21.5h21"/>',
     shield: '<path d="M12 3l8 3v6c0 4.9-3.4 8-8 9-4.6-1-8-4.1-8-9V6z"/><path d="M12 3v18"/>',
     menu: '<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
     log: '<path d="M7 4h11a2 2 0 0 1 2 2v.5h-3M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V6.5"/><path d="M8.5 9h6M8.5 12.5h6M8.5 16h4"/>',

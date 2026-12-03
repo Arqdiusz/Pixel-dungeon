@@ -78,7 +78,8 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
   Rozmowa — dymek z kropkami, Zoom — lupa z plusem
 - **Jazda / galop**: pełna głowa konia (jak „Chaber”) przygaszona do 50%, w prawym dolnym rogu strzałka „›”
   (zwykła jazda) albo dwie „»” (galop); ikona zmienia się z trybem (zamiast napisu GALOP / GALOP ON)
-- **Atak specjalny**: młot obuchem w dół uderza w ziemię; wybuch (4 kolce) zasłania dolną część obucha
+- **Atak specjalny**: młot kowalski (wysoki obuch) wbity w ziemię na długim trzonku; wybuch (4 kolce)
+  zasłania dolną połowę obucha, zewnętrzne kolce rozchodzą się na boki
 - **Przyciski ataku bez liczb** — sama ikona; obrażenia i koszt w dymku po przytrzymaniu (cios z siodła
   dostał je w dymku). Ataki niedostępne (szarża do nauki, atak tylko pieszo) są przygaszone
 - Przycisk ZOOM: lupa + kropki poziomu zamiast napisu
