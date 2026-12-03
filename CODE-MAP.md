@@ -213,7 +213,7 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 | UI v38 | `assets/js/ui-v38.js` | `log` (dedupe powtórzeń), `richLog` (licznik „xN"), `render` (chowanie przycisków wg trybu: walk/horse/combat) |
 | Turowy ruch v38 | `assets/js/turnbased-v38.js` | `move` (wywołuje `worldTick()` po udanym kroku gracza), `loop` (usunięte zegarowe wywołanie `worldTick()`) |
 | Karta wroga v38 | `assets/js/enemycard-v38.js` | `render` (karta C2 w `#enemyBody`, pionowa lista `#threatTabs`, tryb OBSERWACJA poza walką po dotknięciu wroga, dymki `.hasHelp`); stare `#enemyName/#enemyInfo…` siedzą ukryte w `#enemyLegacy`, bo rdzeń `render()` wciąż do nich pisze |
-| Układ v38 | `assets/js/layout-v38.js` | `camera` (bohater w największym wolnym miejscu okna, z uwzględnieniem karty i kroniki), `hit` (przeliczenie dotyku na współrzędne okna `#view`), `positionLog` (wyłączone), ResizeObserver na `#view` |
+| Układ v38 | `assets/js/layout-v38.js` | `camera` (bohater na środku obszaru nad kroniką; karta wroga go nie przesuwa; zoom gracza `ZOOMS` 12/18/26 pól, `localStorage` „giermek-zoom”, przycisk `#zoom38`, klawisz Z), `hit` (przeliczenie dotyku na współrzędne okna `#view`), `positionLog` (wyłączone), ResizeObserver na `#view` |
 
 ## API survival-v37.js (globalne)
 

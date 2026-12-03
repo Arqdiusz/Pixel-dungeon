@@ -9,28 +9,42 @@
   'use strict';
   const old = { hit };
 
-  // Kamera zawsze śledzi bohatera i stawia go w największym wolnym miejscu okna:
-  // pod kartą przeciwnika, a jeśli tam za ciasno — w pasie na lewo od niej.
+  // Zoom wybiera gracz (3 poziomy, ten sam w eksploracji i w walce).
+  // Wartość = ile pól mieści się w szerokości okna.
+  const ZOOMS = [{ tiles: 12, name: 'Bliski' }, { tiles: 18, name: 'Średni' }, { tiles: 26, name: 'Daleki' }];
+  let zoom = 1;
+  try { const v = localStorage.getItem('giermek-zoom'), z = v === null ? -1 : +v; if (z >= 0 && z < ZOOMS.length) zoom = z; } catch (e) {}
+
+  // Kamera zawsze śledzi bohatera i trzyma go na środku obszaru nad kroniką.
+  // Karta przeciwnika to nakładka — jej rozwijanie nie rusza kamery.
   camera = function () {
     cam.follow = true;
-    const w = VW(), h = VH(), combat = replay?.combat ?? fighting();
-    const tiles = combat ? 9 : 15;              // ile pól mieści się w szerokości okna
-    cam.scale = Math.max(0.6, w / (tiles * T));
-    const tile = T * cam.scale, vr = $('view').getBoundingClientRect();
-    const rec = $('recent').getBoundingClientRect(), floor = Math.max(tile * 2, rec.top - vr.top);
-    let cx = w * 0.5, cy = floor / 2;
-    const card = $('enemyCard');
-    if (card && !card.hidden) {
-      const cr = card.querySelector('#enemyBody').getBoundingClientRect(), rr = card.getBoundingClientRect();
-      const below = floor - (cr.bottom - vr.top), left = rr.left - vr.left;
-      if (below >= tile * 3) cy = (cr.bottom - vr.top) + below / 2;
-      else if (left >= tile * 2.5) { cx = left / 2; cy = floor / 2; }
-      else cy = Math.min(floor - tile, (cr.bottom - vr.top) + tile);
-    }
+    const w = VW();
+    cam.scale = w / (ZOOMS[zoom].tiles * T);
+    const vr = $('view').getBoundingClientRect(), rec = $('recent').getBoundingClientRect();
+    const floor = Math.max(T * cam.scale * 2, rec.top - vr.top);
     const a = entityVisual(replay?.actor || hero(), 'actor');
-    cam.x = a.x * T + 16 - cx / cam.scale;
-    cam.y = a.y * T + 16 - cy / cam.scale;
+    cam.x = a.x * T + 16 - (w * 0.5) / cam.scale;
+    cam.y = a.y * T + 16 - (floor * 0.5) / cam.scale;
   };
+
+  // Przycisk zoomu w pasku narzędzi — zawsze widoczny.
+  const zb = document.createElement('button');
+  zb.id = 'zoom38'; zb.className = 'round'; zb.style.fontSize = '8px';
+  const zoomLabel = () => {
+    zb.innerHTML = 'ZOOM<br>' + '●'.repeat(ZOOMS.length - zoom) + '○'.repeat(zoom);
+    zb.dataset.help = 'Zoom [Z]: ' + ZOOMS[zoom].name + '\nPrzełącza: bliski → średni → daleki.\nTen sam w eksploracji i w walce.';
+    zb.setAttribute('aria-label', 'Zoom: ' + ZOOMS[zoom].name);
+  };
+  const cycleZoom = () => {
+    zoom = (zoom + 1) % ZOOMS.length;
+    try { localStorage.setItem('giermek-zoom', zoom); } catch (e) {}
+    zoomLabel(); hideTip(); draw();
+  };
+  zb.onclick = cycleZoom;
+  zoomLabel();
+  $('toolRow').prepend(zb);
+  addEventListener('keydown', e => { if ((e.key === 'z' || e.key === 'Z') && !titleActive && !$('dialog').open && !e.ctrlKey && !e.metaKey) cycleZoom(); });
 
   // Współrzędne dotyku przychodzą względem ekranu — przeliczamy na okno gry.
   hit = function (x, y) {

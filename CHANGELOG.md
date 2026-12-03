@@ -68,6 +68,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Kamera ustawia bohatera w największym wolnym miejscu: pod kartą wroga, a gdy tam ciasno — na lewo od niej
 - Okna dialogowe nie są szersze niż kolumna
 
+### Zmienione (c.d.) — zoom i kamera
+- **Zoom do wyboru przez gracza** (przycisk ZOOM w pasku narzędzi, klawisz [Z]): bliski / średni / daleki
+  = 12 / 18 / 26 pól w szerokości okna; domyślny średni (o połowę dalej niż dawny zoom walki).
+  Wybór zapamiętany w przeglądarce
+- **Brak przybliżenia na czas walki** — ten sam zoom w eksploracji i w walce
+- **Kamera nie reaguje na kartę przeciwnika**: karta jest nakładką nad grą; jej zwijanie / rozwijanie
+  nie przesuwa widoku. Bohater zawsze na środku obszaru nad kroniką
+- **Poziom wroga jako odznaka LVLn** w kolorze trudności (porównanie z poziomem gracza, boss +1):
+  zielony = łatwy (2+ niżej), żółty = wyrównany, czerwony = groźny (2+ wyżej); opis w dymku
+
 ### Dodane (c.d.) — karta przeciwnika C2 i podgląd przed walką (`enemycard-v38.js`, zastępuje `threatcard-v38.js`)
 - Lista wrogów ze starcia w pionie po lewej od karty (ikona sylwetki + mini pasek życia + znacznik BOSS)
 - Karta: paski Życie / Stamina / Moc (u wrogów 0/0, wyszarzone), portret, **wiersz stanu**

@@ -55,7 +55,7 @@ dialog{width:min(850px,calc(var(--colw) - 16px))}
 #hud #threatTabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:5px}
 .ecTop{display:flex;align-items:center;gap:6px;margin-bottom:7px}
 .ecName{margin:0;flex:1;min-width:0;font:17px/1.15 var(--s);cursor:pointer}
-.ecLv{font-size:10px;color:#bcc8ac}
+.ecLvl{font:600 9px system-ui;letter-spacing:.06em;padding:2px 5px;border:1px solid;border-radius:2px;text-decoration:none;white-space:nowrap}.ecLvl.easy{background:#2f5a2c;border-color:#7fc06a;color:#e4f7d8}.ecLvl.even{background:#6b5a1c;border-color:#e3c454;color:#fff4c8}.ecLvl.hard{background:#6e2620;border-color:#ff8a7a;color:#ffe4de}
 #hud .ecFold,#hud .ecClose{width:22px;height:22px;min-height:22px;padding:0;font-size:12px;line-height:1;background:#1e3028;border:1px solid #5a7a60;border-radius:0;box-shadow:none;color:#f1dcad}
 .ecTag{display:inline-block;font:8px system-ui;letter-spacing:.1em;padding:1px 4px;margin-left:5px;vertical-align:3px;border-radius:2px}
 .ecTag.boss{background:#eb6b48;color:#1a120c}.ecTag.obs{background:#5b6f8f;color:#eef2ff}
@@ -93,3 +93,4 @@ dialog{width:min(850px,calc(var(--colw) - 16px))}
 .ecRailHp{display:block;width:26px;height:3px;background:#09110f;overflow:hidden}.ecRailHp i{display:block;height:100%;background:#e2524c}
 .ecRail small{font-size:7px;letter-spacing:.08em;color:#eb6b48;line-height:1}
 #top #counterLabel:empty,#top #busyLabel:empty{display:none}
+#hud #toolRow{grid-template-columns:repeat(4,32px)}#zoom38{line-height:1.25;letter-spacing:.04em}

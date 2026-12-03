@@ -27,6 +27,15 @@
   };
   const fields = n => n === 1 ? '1 pole' : n + ' pola';
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  // Trudność wg różnicy poziomów (boss liczy się o poziom wyżej): zielony / żółty / czerwony.
+  function threat(e) {
+    const diff = e.level + (e.boss ? 1 : 0) - (hero().level || 1);
+    return diff <= -2 ? ['easy', 'Łatwy'] : diff >= 2 ? ['hard', 'Groźny'] : ['even', 'Wyrównany'];
+  }
+  function lvlBadge(e) {
+    const [cls, name] = threat(e);
+    return `<span class="ecLvl ${cls} hasHelp" data-help="${'Poziom ' + e.level + ' — ' + name + '\nPorównanie z Twoim poziomem (' + (hero().level || 1) + ').\nZielony: łatwy (2+ poziomy niżej)\nŻółty: wyrównany\nCzerwony: groźny (2+ poziomy wyżej). Boss liczy się o poziom wyżej.'}">LVL${e.level}</span>`;
+  }
   const help = (text, label, cls = '') => `<span class="hasHelp ${cls}" data-help="${esc(text)}">${label}</span>`;
 
   function bar(label, v, max, col, tip) {
@@ -66,7 +75,7 @@
     return `
 <div class="ecTop">
   <h3 class="ecName" role="button" tabindex="0">${t.name}${e.boss ? '<span class="ecTag boss">BOSS</span>' : ''}${observe ? '<span class="ecTag obs">OBSERWACJA</span>' : ''}</h3>
-  <span class="ecLv">P${e.level}</span>
+  ${lvlBadge(e)}
   <button class="ecFold" aria-label="${compact ? 'Rozwiń kartę' : 'Zwiń kartę'}">${compact ? '▸' : '▾'}</button>
   ${observe ? '<button class="ecClose" aria-label="Zamknij podgląd">×</button>' : ''}
 </div>
@@ -133,7 +142,7 @@
       hp.innerHTML = '<i style="width:' + Math.round(Math.max(0, t.hp) / t.max * 100) + '%"></i>';
       b.append(hp);
       if (t.boss) { const s = document.createElement('small'); s.textContent = 'BOSS'; b.append(s); }
-      b.dataset.help = TYPES[t.type].name + ' P' + t.level + (t.boss ? ' · BOSS' : '') + '\nŻycie ' + t.hp + '/' + t.max + ' · Stamina ' + t.sta + '/' + t.maxSta;
+      b.dataset.help = TYPES[t.type].name + ' LVL' + t.level + (t.boss ? ' · BOSS' : '') + '\nŻycie ' + t.hp + '/' + t.max + ' · Stamina ' + t.sta + '/' + t.maxSta;
       rail.append(b);
     }
 
