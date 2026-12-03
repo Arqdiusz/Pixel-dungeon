@@ -54,6 +54,9 @@
     eye: '<path d="M2 12s3.6-6.2 10-6.2S22 12 22 12s-3.6 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12" r="3.1"/>',
     undo: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/>',
     talk: '<path d="M4 4.5h16v11.5H10.5L5.5 20v-4H4z"/><circle ' + DOT + ' cx="8" cy="10.3" r="1.1"/><circle ' + DOT + ' cx="12" cy="10.3" r="1.1"/><circle ' + DOT + ' cx="16" cy="10.3" r="1.1"/>',
+    // Kierunki ruchu: 1 strzałka = chód / zwykła jazda, 2 strzałki = galop (obracane w CSS).
+    mv1: '<path stroke-width="2.4" d="M9 4.5 16.5 12 9 19.5"/>',
+    mv2: '<path stroke-width="2.4" d="M5 4.5 12.5 12 5 19.5M11.5 4.5 19 12l-7.5 7.5"/>',
     zoom: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21M8 10.5h5M10.5 8v5"/>'
   };
 
@@ -83,11 +86,26 @@
     g.dataset.help = (gallop ? 'Galop — włączony' : 'Zwykła jazda') + ' [G]\n1 strzałka: spokojna jazda, 1 pole na minutę.\n2 strzałki: galop, do 2 pól na minutę — dwa razy więcej wysiłku, bez odnawiania STA.\nKliknij, aby przełączyć.';
   };
 
+  // Pad kierunków: strzałki jak przy koniu, liczba strzałek = tempo ruchu.
+  const DIRS = { '0,-1': 'up', '-1,0': 'left', '1,0': 'right', '0,1': 'down' };
+  for (const b of document.querySelectorAll('#pad button[data-dx]')) b.classList.add('mv-' + DIRS[b.dataset.dx + ',' + b.dataset.dy]);
+  function padPace() {
+    const fast = !!(S && mounted() && S.travel36?.mode === 'gallop' && !fighting());
+    const want = fast ? 'mv2' : 'mv1';
+    for (const b of document.querySelectorAll('#pad button[data-dx]')) {
+      if (b.dataset.icon === want) continue;
+      b.innerHTML = icon(want); b.dataset.icon = want;
+      b.dataset.help = (fast ? 'Galop' : S && mounted() ? 'Jazda' : 'Marsz') + ' — ' + b.getAttribute('aria-label').toLowerCase() + '\n1 strzałka: chód / zwykła jazda, 2 strzałki: galop.';
+    }
+  }
+  padPace();
+
   // Przyciski ataku: sama ikona. Obrażenia i koszt są w dymku (przytrzymanie / najechanie).
   const oldR2 = render;
   render = function () {
     oldR2();
     if (!S || titleActive) return;
+    padPace();
     for (let i = 0; i < 3; i++) {
       const b = $('attack' + i), t = $('a' + i)?.textContent || '';
       if (!b) continue;

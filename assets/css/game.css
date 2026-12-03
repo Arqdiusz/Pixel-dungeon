@@ -170,3 +170,26 @@ dialog{width:min(850px,calc(var(--colw) - 16px))}
 #hud #attack0 .icon{width:38px;height:38px;margin:0}
 #hud #attack1 .icon,#hud #attack2 .icon{width:30px;height:30px}
 #hud #attackRow .lockedAtk{opacity:.45}
+/* ── v38: sterowanie tuż pod oknem gry, ikony 2× większe ── */
+#hud{grid-template-rows:auto auto auto auto minmax(0,1fr)}
+#viewBox{container-type:normal}
+#viewBox #view{margin:0 auto}
+#hud #controls{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"pad atk" "tools tools";gap:8px;align-items:center}
+#hud #actions{display:contents}
+#hud #pad{grid-area:pad;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:4px;padding:4px}
+#hud #pad .round{width:52px;height:52px;min-height:52px;padding:0;display:flex;align-items:center;justify-content:center}
+#hud #pad .round .icon{width:36px;height:36px;margin:0}
+#pad .mv-up .icon{transform:rotate(-90deg)}#pad .mv-left .icon{transform:rotate(180deg)}#pad .mv-down .icon{transform:rotate(90deg)}
+#hud #attackRow{grid-area:atk;justify-self:end;align-self:center;gap:6px}
+#hud #attack0{width:72px;height:72px;min-height:72px}
+#hud #toolRow{grid-area:tools;display:flex;flex-wrap:nowrap;gap:6px;justify-content:center}
+#hud #toolRow>.round,#hud #toolRow>button{width:48px;height:48px;min-height:48px;flex:0 1 48px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#hud #toolRow>.round .icon{width:38px;height:38px;margin:0}
+#hud #toolRow>#zoom38 .icon{width:32px;height:32px}
+#hud #zoom38 .zoomDots{font-size:7px}
+#hud #toolRow>#gallop36 .icon{width:40px;height:40px}
+#hud #whistle36{font-size:10px!important;font-weight:700}
+#hud #undo{position:relative}
+#hud #toolRow>#undo .icon{width:42px;height:42px}
+#hud #undoCount{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 10px system-ui;margin:0;pointer-events:none}
+@media(max-height:740px){#hud #pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}#hud #pad .round{width:44px;height:44px;min-height:44px}#hud #pad .round .icon{width:30px;height:30px}#hud #toolRow>.round,#hud #toolRow>button{width:42px;height:42px;min-height:42px;flex-basis:42px}#hud #toolRow>.round .icon{width:32px;height:32px}#hud #toolRow>#undo .icon{width:36px;height:36px}#hud #attack0{width:62px;height:62px;min-height:62px}#hud #attack1,#hud #attack2{width:48px;height:48px;min-height:48px}}

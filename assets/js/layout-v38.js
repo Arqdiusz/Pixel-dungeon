@@ -57,6 +57,23 @@
   positionLog = function () {};
   $('recent').style.bottom = '';
 
+  // Okno gry: kwadrat tuż pod panelem stanu, sterowanie zaraz pod nim, wolne miejsce na dole ekranu.
+  // Bok kwadratu = mniejsze z: szerokość kolumny, wysokość pozostała po nagłówku, panelu i sterowaniu.
+  function fitView() {
+    const hud = $('hud');
+    if (!hud || hud.hidden) return;
+    const cs = getComputedStyle(hud), gap = parseFloat(cs.rowGap) || 0;
+    const w = hud.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const h = hud.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const used = $('hudHead').offsetHeight + $('top').offsetHeight + $('controls').offsetHeight + gap * 4;
+    const side = Math.max(160, Math.floor(Math.min(w, h - used)));
+    if ($('view').offsetWidth !== side) { $('view').style.width = $('view').style.height = side + 'px'; $('viewBox').style.height = side + 'px'; }
+  }
+  window.fitView38 = fitView;
+  addEventListener('resize', fitView);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fitView); ro.observe($('top')); ro.observe($('controls')); ro.observe($('hud')); }
+  fitView();
+
   // Rozmiar okna zmienia się z orientacją / pełnym ekranem — przerysuj.
   if (window.ResizeObserver) new ResizeObserver(() => { if (S && !titleActive) draw(); }).observe($('view'));
 

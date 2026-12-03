@@ -68,6 +68,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Kamera ustawia bohatera w największym wolnym miejscu: pod kartą wroga, a gdy tam ciasno — na lewo od niej
 - Okna dialogowe nie są szersze niż kolumna
 
+### Zmienione (c.d.) — sterowanie pod oknem gry
+- **Sterowanie tuż pod mapą**: kwadratowe okno gry ma bok dopasowany do miejsca (`fitView38` w layout-v38.js),
+  sterowanie zaraz pod nim, wolne miejsce zostaje na samym dole ekranu
+- Układ sterowania: rząd 1 — kierunki (lewo) + przyciski ataku (prawo); rząd 2 — wszystkie narzędzia w rzędzie
+- **Kierunki jako strzałki „›” jak przy koniu**; liczba strzałek pokazuje tempo: 1 = marsz / zwykła jazda,
+  2 = galop
+- Ikony narzędzi i kierunków **2× większe** (przyciski 48 px, ikony ~38 px)
+- **Cofnij**: duża ikona strzałki w kółko, licznik („2/5”) w jej środku
+- Niskie ekrany (do 740 px wysokości): sterowanie nieco mniejsze, żeby mapa nie znikała
+
 ### Zmienione (c.d.) — nowy zestaw ikon wektorowych (`icons-v38.js`)
 - Ikony zostają wektorowe (świat gry nadal w pixel arcie). Zestaw wybrany przez autora z trzech koncepcji
   na ikonę: Karta postaci — legitymacja, Plecak/ekwipunek — skrzynia, Strój i oręż — napierśnik,
