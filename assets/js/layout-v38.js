@@ -31,9 +31,9 @@
 
   // Przycisk zoomu w pasku narzędzi — zawsze widoczny.
   const zb = document.createElement('button');
-  zb.id = 'zoom38'; zb.className = 'round'; zb.style.fontSize = '8px';
+  zb.id = 'zoom38'; zb.className = 'round';
   const zoomLabel = () => {
-    zb.innerHTML = 'ZOOM<br>' + '●'.repeat(ZOOMS.length - zoom) + '○'.repeat(zoom);
+    zb.innerHTML = icon('zoom') + '<small class="zoomDots">' + '●'.repeat(ZOOMS.length - zoom) + '○'.repeat(zoom) + '</small>';
     zb.dataset.help = 'Zoom [Z]: ' + ZOOMS[zoom].name + '\nPrzełącza: bliski → średni → daleki.\nTen sam w eksploracji i w walce.';
     zb.setAttribute('aria-label', 'Zoom: ' + ZOOMS[zoom].name);
   };

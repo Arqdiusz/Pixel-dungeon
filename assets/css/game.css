@@ -155,3 +155,13 @@ dialog{width:min(850px,calc(var(--colw) - 16px))}
 .gcAtk .short{color:#ff9d91}
 .gcSection{font:18px var(--s);font-weight:normal;margin:6px 0 4px;color:#f1dcad}
 .gcPlus{display:block;font-size:11px;color:#c9b77d}
+/* ── v38: nowy zestaw ikon wektorowych ── */
+.icon{stroke-linecap:round;stroke-linejoin:round}
+#zoom38{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px}
+#zoom38 .icon{width:18px;height:18px;margin:0}
+.zoomDots{font-size:6px;letter-spacing:1px;line-height:1;margin-top:1px}
+#gallop36 .icon{width:23px;height:23px;margin:0}
+#hud #attack1,#hud #attack2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px}
+#hud #attack1 .icon,#hud #attack2 .icon{width:24px;height:24px;min-height:24px;flex-shrink:0;margin:0}
+#hud #attack1 small,#hud #attack2 small{font-size:8px;line-height:1.15;white-space:pre;margin:0}
+#hud #attack0 .icon{width:30px;height:30px;flex-shrink:0;margin:0 auto 3px}

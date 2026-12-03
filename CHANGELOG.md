@@ -68,6 +68,20 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Kamera ustawia bohatera w największym wolnym miejscu: pod kartą wroga, a gdy tam ciasno — na lewo od niej
 - Okna dialogowe nie są szersze niż kolumna
 
+### Zmienione (c.d.) — nowy zestaw ikon wektorowych (`icons-v38.js`)
+- Ikony zostają wektorowe (świat gry nadal w pixel arcie). Zestaw wybrany przez autora z trzech koncepcji
+  na ikonę: Karta postaci — legitymacja, Plecak/ekwipunek — skrzynia, Strój i oręż — napierśnik,
+  Chaber — głowa konia, Mapy — kompas, Obóz — ognisko, Zwykły atak — miecz po skosie,
+  Mocny cios — prosty młot, Atak specjalny — młot uderzający w ziemię z wybuchem (ogólna ikona,
+  docelowo zależna od broni), Obrona — tarcza herbowa, Menu — trzy kreski, Kronika — zwój,
+  Pełny ekran — narożniki, Pomoc — znak zapytania, Pola widzenia — oko, Cofnij — strzałka w kółko,
+  Rozmowa — dymek z kropkami, Zoom — lupa z plusem
+- **Jazda / galop**: głowa konia ze strzałkami w prawym dolnym rogu — 1 strzałka = zwykła jazda,
+  2 strzałki = galop; ikona zmienia się z trybem (zamiast napisu GALOP / GALOP ON)
+- Przycisk ZOOM: lupa + kropki poziomu zamiast napisu
+- Przycisk „Wycentruj” usunięty (kamera zawsze śledzi bohatera)
+- Ikony na mniejszych przyciskach ataku nie są już zgniatane przez tekst obrażeń
+
 ### Zmienione (c.d.) — kwadratowe okno gry, wspólny wzór karty bohatera i przeciwnika (`cards-v38.js`)
 - **Okno gry zawsze 1:1** (`#viewBox` + container query); wolne miejsce zostaje pod oknem, nad sterowaniem
 - **Jeden wzór karty dla bohatera i przeciwnika**: imię + odznaka LVL + znaczniki, paski (Życie / Stamina /
