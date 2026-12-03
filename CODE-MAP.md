@@ -212,7 +212,8 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 | Survival v37 | `assets/js/survival-v37.js` | `defend`, `enemyPhase`, `applyEnemyStrike`, `addTime`, `recoverHours`, `render`, `save` |
 | UI v38 | `assets/js/ui-v38.js` | `log` (dedupe powtórzeń), `richLog` (licznik „xN"), `render` (chowanie przycisków wg trybu: walk/horse/combat) |
 | Turowy ruch v38 | `assets/js/turnbased-v38.js` | `move` (wywołuje `worldTick()` po udanym kroku gracza), `loop` (usunięte zegarowe wywołanie `worldTick()`) |
-| Karta wroga v38 | `assets/js/enemycard-v38.js` | `render` (rząd ikonek `#threatTabs` u góry `#view` w walce; karta `#enemyCard` jako okno na środku po podwójnym kliknięciu — `tapEnemy`; OBSERWACJA poza walką; `enemyStatus38(e)` → kolor kropki; dymki `.hasHelp`); stare `#enemyName/#enemyInfo…` ukryte w `#enemyLegacy`, bo rdzeń `render()` do nich pisze |
+| Karty v38 | `assets/js/cards-v38.js` | `Card38.build(o)` — wspólny HTML karty (`.gameCard`), `Card38.hero()` — dane karty bohatera, `characterPanel` (karta bohatera na górze okna postaci) |
+| Karta wroga v38 | `assets/js/enemycard-v38.js` | `render` (rząd ikonek `#threatTabs` u góry `#view` w walce; karta w `#cardModal` (poza `#hud`) po podwójnym kliknięciu — `tapEnemy` / `tapHero`; `enemyCard()` buduje dane przeciwnika dla `Card38.build`; OBSERWACJA poza walką; `enemyStatus38(e)` → kolor kropki; dymki `.hasHelp`); stare `#enemyName/#enemyInfo…` ukryte w `#enemyLegacy`, bo rdzeń `render()` do nich pisze |
 | Efekty walki v38 | `assets/js/combatfx-v38.js` | `record` (nazwa ciosu `f.label` z ostatniego wpisu kroniki), `draw` (nakładka w pikselach ekranu: nazwa ciosu, liczby obrażeń, kropki statusu, obrys zaznaczenia poza walką); `window.FX_TEXT38` wyłącza stare napisy w render-1.js |
 | Panel DEV v38 | `assets/js/dev-v38.js` | `panel('dev')` + wpis w `panel('menu')`, klawisz `; generowanie wrogów, leczenie, przerwanie walki, czyszczenie mapy |
 | Układ v38 | `assets/js/layout-v38.js` | `camera` (bohater na środku obszaru nad kroniką; karta wroga go nie przesuwa; zoom gracza `ZOOMS` 12/18/26 pól, `localStorage` „giermek-zoom”, przycisk `#zoom38`, klawisz Z), `hit` (przeliczenie dotyku na współrzędne okna `#view`), `positionLog` (wyłączone), ResizeObserver na `#view` |
@@ -243,7 +244,7 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 `#hud` to kolumna o szerokości `--colw = min(100vw, 100dvh·9/16)`, wyśrodkowana, CSS grid w 4 wierszach:
 1. `#hudHead` — `#quick` (postać, sakwa, ekwipunek, koń, mapa, obóz) + `#menuStack` (menu, kronika, pełny ekran, pomoc)
 2. `#top` — lokacja/czas/tryb po lewej, paski gracza po prawej
-3. `#view` — **okno gry**: `#world` (canvas), `#enemyCard` (prawy górny róg), `#recent` (kronika, dół). Wszystko inne trzymamy poza oknem.
+3. `#viewBox` → `#view` — **okno gry, zawsze kwadrat 1:1**: `#world` (canvas), `#enemyCard` (prawy górny róg), `#recent` (kronika, dół). Wszystko inne trzymamy poza oknem.
 4. `#controls` — `#pad` po lewej, `#actions` (`#attackRow` + `#toolRow`) po prawej
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.

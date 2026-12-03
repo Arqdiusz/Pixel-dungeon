@@ -68,6 +68,18 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Kamera ustawia bohatera w największym wolnym miejscu: pod kartą wroga, a gdy tam ciasno — na lewo od niej
 - Okna dialogowe nie są szersze niż kolumna
 
+### Zmienione (c.d.) — kwadratowe okno gry, wspólny wzór karty bohatera i przeciwnika (`cards-v38.js`)
+- **Okno gry zawsze 1:1** (`#viewBox` + container query); wolne miejsce zostaje pod oknem, nad sterowaniem
+- **Jeden wzór karty dla bohatera i przeciwnika**: imię + odznaka LVL + znaczniki, paski (Życie / Stamina /
+  Moc, u bohatera też energia Chabra) z portretem, wiersz stanu, 4 kafelki, tabela ataków
+  (kropka, nazwa z opisem w dymku, zasięg, koszt, obrażenia). Większa i czytelniejsza: szerokość do 380 px,
+  imię 24 px, paski 22 px, tabela 13,5 px
+- **Karta bohatera**: stoi na górze okna postaci (szczegółowa tabela statystyk zostaje pod nią) i otwiera się
+  po podwójnym kliknięciu bohatera na mapie. Kafelki: Siła, Parowanie, Regeneracja STA, Celność / Ty → cel.
+  Ataki: Zwykły atak / Cios z siodła, Mocny cios / Szarża (w siodle — zablokowana, nauka), Zamach
+  (zablokowany do pokazania księgi; tylko pieszo), Obrona — z kosztami i obrażeniami z gry
+- Karta otwierana na środku ekranu to teraz `#cardModal` (poza oknem gry)
+
 ### Zmienione (c.d.) — karta na żądanie, rząd wrogów, czytelniejsza walka, panel DEV
 - **Karta przeciwnika nie wisi już na ekranie.** Rząd ikonek wrogów ze starcia u góry okna gry (do 5–6).
   Jedno kliknięcie ikonki lub wroga na mapie = zaznaczenie celu; **podwójne = karta na środku ekranu**

@@ -108,3 +108,50 @@ dialog{width:min(850px,calc(var(--colw) - 16px))}
 .devRow button{min-height:36px;padding:6px 10px;font:13px system-ui;margin:0}
 .devRow button.on{border-color:#ffe2a1;background:#675c36aa}
 .devGo{font:18px var(--s)!important;min-width:150px}
+/* ── v38: kwadratowe okno gry 1:1 — wolne miejsce zostaje pod nim ── */
+#viewBox{container-type:size;min-height:0;min-width:0}
+#viewBox #view{width:min(100cqw,100cqh);height:min(100cqw,100cqh);margin:0 auto}
+/* ── v38: wspólna karta postaci (bohater i przeciwnik) ── */
+#cardModal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:12px;background:#050907c4}
+#cardModal[hidden]{display:none}
+#cardBody{width:min(380px,calc(var(--colw) - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:6px;box-shadow:0 12px 44px #000c}
+.gameCard{--gc-edge:#b89c61;background:linear-gradient(160deg,#21342a,#111d18);border:2px solid var(--gc-edge);border-radius:6px;box-shadow:inset 0 0 0 3px #0a130e;padding:14px 14px 12px;color:var(--p);font:14px system-ui;max-width:380px;margin:0 auto 12px}
+.gameCard.foe{--gc-edge:#b8785f}
+.gameCard.hero{--gc-edge:#c9b26d}
+.gcTop{display:flex;align-items:center;gap:8px}
+.gcName{margin:0;flex:1;min-width:0;font:24px/1.1 var(--s);font-weight:normal}
+.gcLvl{font:700 12px system-ui;letter-spacing:.06em;padding:3px 7px;border:2px solid;border-radius:2px;white-space:nowrap}
+.gcLvl.easy{background:#2f5a2c;border-color:#7fc06a;color:#e4f7d8}.gcLvl.even{background:#6b5a1c;border-color:#e3c454;color:#fff4c8}.gcLvl.hard{background:#6e2620;border-color:#ff8a7a;color:#ffe4de}.gcLvl.self{background:#2b3a4f;border-color:#9cb8e0;color:#eaf2ff}
+.gcClose,#hud .gcClose{width:32px;height:32px;min-height:32px;padding:0;font-size:18px;line-height:1;background:#1e3028;border:1px solid #5a7a60;border-radius:0;box-shadow:none;color:#f1dcad;cursor:pointer}
+.gcTags{display:flex;gap:5px;margin-top:6px}
+.gcTag{font:700 10px system-ui;letter-spacing:.1em;padding:2px 6px;border-radius:2px}
+.gcTag.boss{background:#eb6b48;color:#1a120c}.gcTag.obs{background:#5b6f8f;color:#eef2ff}.gcTag.mount{background:#3f6f74;color:#e6fbff}.gcTag.foot{background:#5a5236;color:#fff3d0}
+.gcHead{display:flex;gap:12px;margin:12px 0 10px;align-items:center}
+.gcBars{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.gcBar{height:22px;position:relative;background:#09110f;border:1px solid #9e874b66;border-radius:2px;overflow:hidden}
+.gcBar i{display:block;height:100%}
+.gcBar>span{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 8px;font:600 12px system-ui;text-shadow:0 1px 2px #000,0 0 3px #000}
+.gcBar em{font-style:normal;font-variant-numeric:tabular-nums}
+.gcBar.dim{opacity:.45}
+.gcPortrait{width:84px;height:92px;flex-shrink:0;image-rendering:pixelated;background:#293d2b;border:2px solid #bba16b88}
+.gcState{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:2px;margin-bottom:10px;font-size:13px;line-height:1.4;background:#21311f;border:1px solid #4d6a3f}
+.gcState i{width:10px;height:10px;margin-top:4px;flex-shrink:0;background:#8fd07a}
+.gcState.tired{background:#3a2a1a;border-color:#8a5a32;color:#f3cfa5}.gcState.tired i{background:#e9a46a}
+.gcState.alert{background:#3d1d1a;border-color:#9a4a3e;color:#ffc9bf}.gcState.alert i{background:#ff8a7a}
+.gcState.good{background:#3a3418;border-color:#8f7f3a;color:#fff0bf}.gcState.good i{background:#ffd76a}
+.gcState.guard{background:#1d2c3a;border-color:#4b6d8f;color:#cfe3f7}.gcState.guard i{background:#6fb4ff}
+.gcTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:12px}
+.gcTiles div{text-align:center;padding:7px 2px 6px;background:#0d1714;border:1px solid #3c3626;border-radius:2px}
+.gcTiles b{display:block;font:20px/1.1 var(--s);color:#ffe2a1;font-variant-numeric:tabular-nums}
+.gcTiles small{display:block;font:600 9px system-ui;letter-spacing:.06em;color:#b3bea4;margin-top:4px}
+.gcAtk{width:100%;border-collapse:collapse;font-size:13.5px}
+.gcAtk th{text-align:left;font:600 9.5px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#c9b77d;padding:0 0 6px;border-bottom:1px solid #4a3f2c}
+.gcAtk td{padding:8px 0;border-bottom:1px solid #352f22;vertical-align:top}
+.gcAtk tr:last-child td{border-bottom:none}
+.gcAtk .r{text-align:right;white-space:nowrap;padding-left:8px;font-variant-numeric:tabular-nums}
+.gcAtk .dot{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:0}
+.gcAtk tr.locked td{color:#8d927f}
+.gcSub{display:block;font-size:11px;color:#e8c56b;margin:2px 0 0 17px}.gcSub.off{color:#8c8f7e}
+.gcAtk .short{color:#ff9d91}
+.gcSection{font:18px var(--s);font-weight:normal;margin:6px 0 4px;color:#f1dcad}
+.gcPlus{display:block;font-size:11px;color:#c9b77d}
