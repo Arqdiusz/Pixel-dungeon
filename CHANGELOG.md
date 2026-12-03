@@ -59,6 +59,24 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Bezczynność: zweryfikowano, że 3 sekundy stania w miejscu nie zmieniają stanu świata
   (wcześniej po ~850 ms i tak następowałby tick)
 
+### Dodane (c.d.) — lista przeciwników w walce (`threatcard-v38.js`)
+- Zaczęto pracę nad modelem rycerza jako kierunek kreatywny na żywo z autorem gry;
+  pierwszy etap — audyt obecnego ekranu walki (zrzuty ekranu via Playwright). Ustalono:
+  portret gracza podczas walki jest zbędny (ma kartę postaci), priorytet to czytelność
+  starcia z wieloma przeciwnikami
+- **Ikony sylwetek zamiast tekstu** na liście przeciwników (`#threatTabs`): każdy wpis to
+  teraz 30×30 canvas rysujący tego samego `little()` co sprite na mapie świata, zamiast
+  samego tekstu „Nazwa + HP”
+- Lista pokazuje **wszystkich wrogów zaangażowanych w bieżące starcie** (`S.combat.ids`)
+  — czyli każdego, kto już wymienił z graczem ciosy lub został wykryty w trakcie walki —
+  nie tylko aktualnie wybrany cel
+- **Karta aktywnego celu rozszerzona o pełny rozkład ataków wroga**: zwykły atak
+  (obrażenia, zasięg, koszt STA) oraz atak specjalny (nazwa z `TYPES[].special`,
+  wyzwalany co 3. turę, 1.5× obrażeń za 2× koszt STA) — wcześniej widać było tylko jeden,
+  ogólny wiersz z obrażeniami
+- Przetestowano Playwright-em z wymuszoną walką przeciw 3 wrogom jednocześnie —
+  zaznaczenie przełącza się poprawnie, karta aktualizuje dane dla wybranego celu
+
 ---
 
 ## v37 — regeneracja staminy, zmęczenie, głód i prowiant 🔧
