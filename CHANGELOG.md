@@ -72,12 +72,15 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Ikony zostają wektorowe (świat gry nadal w pixel arcie). Zestaw wybrany przez autora z trzech koncepcji
   na ikonę: Karta postaci — legitymacja, Plecak/ekwipunek — skrzynia, Strój i oręż — napierśnik,
   Chaber — głowa konia, Mapy — kompas, Obóz — ognisko, Zwykły atak — miecz po skosie,
-  Mocny cios — prosty młot, Atak specjalny — młot uderzający w ziemię z wybuchem (ogólna ikona,
+  Mocny cios — prosty młot, Atak specjalny — młot w ziemię za wybuchem (ogólna ikona,
   docelowo zależna od broni), Obrona — tarcza herbowa, Menu — trzy kreski, Kronika — zwój,
   Pełny ekran — narożniki, Pomoc — znak zapytania, Pola widzenia — oko, Cofnij — strzałka w kółko,
   Rozmowa — dymek z kropkami, Zoom — lupa z plusem
-- **Jazda / galop**: głowa konia ze strzałkami w prawym dolnym rogu — 1 strzałka = zwykła jazda,
-  2 strzałki = galop; ikona zmienia się z trybem (zamiast napisu GALOP / GALOP ON)
+- **Jazda / galop**: pełna głowa konia (jak „Chaber”) przygaszona do 50%, w prawym dolnym rogu strzałka „›”
+  (zwykła jazda) albo dwie „»” (galop); ikona zmienia się z trybem (zamiast napisu GALOP / GALOP ON)
+- **Atak specjalny**: młot obuchem w dół uderza w ziemię; wybuch (4 kolce) zasłania dolną część obucha
+- **Przyciski ataku bez liczb** — sama ikona; obrażenia i koszt w dymku po przytrzymaniu (cios z siodła
+  dostał je w dymku). Ataki niedostępne (szarża do nauki, atak tylko pieszo) są przygaszone
 - Przycisk ZOOM: lupa + kropki poziomu zamiast napisu
 - Przycisk „Wycentruj” usunięty (kamera zawsze śledzi bohatera)
 - Ikony na mniejszych przyciskach ataku nie są już zgniatane przez tekst obrażeń
