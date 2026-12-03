@@ -68,6 +68,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Kamera ustawia bohatera w największym wolnym miejscu: pod kartą wroga, a gdy tam ciasno — na lewo od niej
 - Okna dialogowe nie są szersze niż kolumna
 
+### Naprawione (c.d.) — stara wersja w przeglądarce, napis GALOP
+- **Znacznik wersji na plikach** (`game.html`: `assets/…?v=RRRRMMDDGGMM`) — przeglądarka pobiera świeże
+  pliki po każdym wdrożeniu zamiast trzymać stare style i skrypty w pamięci podręcznej.
+  Przed każdym wdrożeniem: `python3 tools/bump-version.py`
+- Przycisk galopu pokazywał napis „GALOP” zamiast ikony, dopóki nie przełączyło się trybu
+  (travel-v36 nadpisuje treść przy każdym `render()`); ikona jest teraz przywracana za każdym razem
+
 ### Zmienione (c.d.) — start na pełnym ekranie (`fullscreen-v38.js`)
 - „Kontynuuj” i „Nowa gra” od razu włączają pełny ekran
 - Pod przyciskami mała informacja „Gra otworzy się na pełnym ekranie” z przełącznikiem **W oknie** /

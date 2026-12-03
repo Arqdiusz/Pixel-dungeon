@@ -82,7 +82,8 @@
     if (!g || !S || titleActive) return;
     const gallop = S.travel36?.mode === 'gallop';
     const want = gallop ? 'ride2' : 'ride1';
-    if (g.dataset.icon !== want) { g.innerHTML = icon(want); g.dataset.icon = want; }
+    // travel-v36 przy każdym render() wpisuje tu tekst „GALOP” — ikonę trzeba wstawiać za każdym razem, gdy jej brak.
+    if (g.dataset.icon !== want || !g.querySelector('use')) { g.innerHTML = icon(want); g.dataset.icon = want; }
     g.dataset.help = (gallop ? 'Galop — włączony' : 'Zwykła jazda') + ' [G]\n1 strzałka: spokojna jazda, 1 pole na minutę.\n2 strzałki: galop, do 2 pól na minutę — dwa razy więcej wysiłku, bez odnawiania STA.\nKliknij, aby przełączyć.';
   };
 

@@ -250,3 +250,8 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 4. `#controls` — `#pad` po lewej, `#actions` (`#attackRow` + `#toolRow`) po prawej
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
+
+## Wdrożenie — znacznik wersji plików
+
+Pliki JS/CSS w `game.html` mają znacznik `?v=RRRRMMDDGGMM`, żeby przeglądarki graczy nie trzymały starej
+wersji w pamięci podręcznej. Przed każdym commitem z wdrożeniem uruchom `python3 tools/bump-version.py`.
