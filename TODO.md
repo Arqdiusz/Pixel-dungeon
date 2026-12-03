@@ -17,6 +17,9 @@
 - [x] Dedupe kroniki: identyczne kolejne wpisy → jeden wpis z licznikiem „xN"
 - [x] Ruch w pełni turowy: świat (patrole, wędrujący NPC) rusza się wyłącznie wraz z ruchem gracza, nie na żywym zegarze
 - [x] Lista przeciwników w walce: ikony sylwetek zamiast tekstu (jak sprite na mapie), lista = wszyscy zaangażowani w starcie (`S.combat.ids`), karta aktywnego celu pokazuje zwykły i specjalny atak wroga z kosztem STA
+- [x] Pionowy układ 9:16 z oknem gry na środku; w oknie tylko mapa, kronika i karta wroga
+- [x] Karta przeciwnika C2: paski, stan, Ty→On / On→Ty / zasięg / pancerz, tabela ataków z opisami w dymkach
+- [x] Podgląd wroga przed walką (tryb OBSERWACJA po dotknięciu)
 - [ ] Prawdziwe ikony pixel-artowe (rect po rect, 32×32) — na razie ikony z init-01.js bez zmian, test w osobnym artefakcie
 - [ ] Sakwa (bag) jako pojedynczy przycisk zamiast osobnych mikstur w toolbelcie
 - [ ] Joystick analogowy jako opcja sterowania (obok D-pada), wybór w ustawieniach
@@ -31,6 +34,13 @@
 - Eskorta kupca
 - Dodatkowe krainy pośrednie
 - Rozbudowa miast
+
+## System walki — przebudowa (ustalone, na później)
+Ma być coś nowego, ale nie skomplikowanego.
+- Unikalne efekty ataków specjalnych zamiast wspólnego „1,5× obrażeń" (np. Doskok sięga 2 pola)
+- Zmęczenie wpływa na celność (dziś zmienia tylko obrażenia: odpoczynek + obrona 50%)
+- Parowanie u przeciwników (dziś paruje tylko gracz)
+- Ataki mocą u bossów (Brunon dziś nie używa mocy; pasek Mocy na karcie już czeka)
 
 ## Przyszłe (bez numeru wersji)
 - Galop: trzecia kratka i kolejne poziomy szkolenia Chabra

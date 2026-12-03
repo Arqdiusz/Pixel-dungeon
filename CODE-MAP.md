@@ -212,6 +212,8 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 | Survival v37 | `assets/js/survival-v37.js` | `defend`, `enemyPhase`, `applyEnemyStrike`, `addTime`, `recoverHours`, `render`, `save` |
 | UI v38 | `assets/js/ui-v38.js` | `log` (dedupe powtórzeń), `richLog` (licznik „xN"), `render` (chowanie przycisków wg trybu: walk/horse/combat) |
 | Turowy ruch v38 | `assets/js/turnbased-v38.js` | `move` (wywołuje `worldTick()` po udanym kroku gracza), `loop` (usunięte zegarowe wywołanie `worldTick()`) |
+| Karta wroga v38 | `assets/js/enemycard-v38.js` | `render` (karta C2 w `#enemyBody`, pionowa lista `#threatTabs`, tryb OBSERWACJA poza walką po dotknięciu wroga, dymki `.hasHelp`); stare `#enemyName/#enemyInfo…` siedzą ukryte w `#enemyLegacy`, bo rdzeń `render()` wciąż do nich pisze |
+| Układ v38 | `assets/js/layout-v38.js` | `camera` (bohater w największym wolnym miejscu okna, z uwzględnieniem karty i kroniki), `hit` (przeliczenie dotyku na współrzędne okna `#view`), `positionLog` (wyłączone), ResizeObserver na `#view` |
 
 ## API survival-v37.js (globalne)
 
@@ -233,3 +235,13 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 
 Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `render()`. Przyciski uniwersalne (koń, obrona/obóz, cofnij) widoczne zawsze — mają inne działanie w zależności od kontekstu (np. `defend()` otwiera panel obozu poza walką).
 
+
+## Układ v38 — pionowa kolumna 9:16
+
+`#hud` to kolumna o szerokości `--colw = min(100vw, 100dvh·9/16)`, wyśrodkowana, CSS grid w 4 wierszach:
+1. `#hudHead` — `#quick` (postać, sakwa, ekwipunek, koń, mapa, obóz) + `#menuStack` (menu, kronika, pełny ekran, pomoc)
+2. `#top` — lokacja/czas/tryb po lewej, paski gracza po prawej
+3. `#view` — **okno gry**: `#world` (canvas), `#enemyCard` (prawy górny róg), `#recent` (kronika, dół). Wszystko inne trzymamy poza oknem.
+4. `#controls` — `#pad` po lewej, `#actions` (`#attackRow` + `#toolRow`) po prawej
+
+Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.

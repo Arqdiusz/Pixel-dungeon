@@ -59,6 +59,26 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Bezczynność: zweryfikowano, że 3 sekundy stania w miejscu nie zmieniają stanu świata
   (wcześniej po ~850 ms i tak następowałby tick)
 
+### Dodane (c.d.) — pionowy układ 9:16 (`layout-v38.js`, `game.html`, `game.css`)
+- **Gra w pionie z oknem na środku.** HUD to teraz wyśrodkowana kolumna 9:16 (na telefonie cały ekran,
+  na komputerze pas na środku): menu u góry, panel stanu, **okno gry**, sterowanie na dole
+- W oknie gry zostały tylko mapa, kronika (2 ostatnie wpisy) i karta przeciwnika — reszta UI wyszła
+  w pasy nad i pod oknem
+- Mapa rysuje się w rozmiarze okna (`VW()`/`VH()`), dotyk przeliczany na współrzędne okna
+- Kamera ustawia bohatera w największym wolnym miejscu: pod kartą wroga, a gdy tam ciasno — na lewo od niej
+- Okna dialogowe nie są szersze niż kolumna
+
+### Dodane (c.d.) — karta przeciwnika C2 i podgląd przed walką (`enemycard-v38.js`, zastępuje `threatcard-v38.js`)
+- Lista wrogów ze starcia w pionie po lewej od karty (ikona sylwetki + mini pasek życia + znacznik BOSS)
+- Karta: paski Życie / Stamina / Moc (u wrogów 0/0, wyszarzone), portret, **wiersz stanu**
+  (gotowy / zmęczony / broni się / oszołomiony), kafelki **Ty → On, On → Ty, Zasięg, Pancerz**,
+  tabela ataków z kolorową kropką: **zwykły, specjalny (z licznikiem tur), reakcja**
+- **Opisy w dymkach**: wszystko, co ma opis, jest podkreślone kropkowaną linią; dotknięcie pokazuje dymek
+  (fabularny opis ataku specjalnego + jego faktyczna mechanika)
+- Kartę da się zwinąć do nagłówka i pasków (▾/▸); na wąskim ekranie startuje zwinięta
+- **Podgląd przed walką**: dotknięcie widocznego wroga poza walką otwiera kartę w trybie OBSERWACJA —
+  czy Cię widzi, czy stoisz za jego plecami (zaskoczenie), jak daleko sięga jego wzrok i jak daleko jesteś
+
 ### Dodane (c.d.) — lista przeciwników w walce (`threatcard-v38.js`)
 - Zaczęto pracę nad modelem rycerza jako kierunek kreatywny na żywo z autorem gry;
   pierwszy etap — audyt obecnego ekranu walki (zrzuty ekranu via Playwright). Ustalono:

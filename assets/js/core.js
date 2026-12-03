@@ -63,3 +63,6 @@ function loadSave(fromTitle=true){if(busy)return;let d=readSave();if(!d){if(from
 function continueGame(){loadSave(true)}
 
 function requestNewGame(){if(busy)return;let d=open('Nowa podróż');para(d,readSave()?'Nowa gra zastąpi zapis v29. Poprzednie wersje pozostają osobno.':'Wybierz początek podróży.');choices(d,[{text:'Prolog z Dobromirem.',meta:'Koszt: brak. Grywalna zasadzka wilków, napad Brunona i ostatnia przysięga.',fn:()=>{locked=false;closeDialog();start(false)}},{text:'Pomiń tutorial — start w Brzezinach.',meta:'Koszt: brak. Wybierzesz dwie lekcje. Mistrz zginął z ręki Brunona; misję odkryjesz w rozmowie.',fn:()=>{locked=false;closeDialog();start(true)}},{text:'Anuluj.',meta:'Koszt: brak.',fn:closeDialog}])}
+/* v38: rozmiar okna gry (nie całego ekranu) — okno jest w środku pionowego układu */
+function VW(){let v=document.getElementById('view');return v&&v.clientWidth||innerWidth}
+function VH(){let v=document.getElementById('view');return v&&v.clientHeight||innerHeight}
