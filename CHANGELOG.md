@@ -78,10 +78,12 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 ### Zmienione (c.d.) — sterowanie pod oknem gry
 - **Sterowanie tuż pod mapą**: kwadratowe okno gry ma bok dopasowany do miejsca (`fitView38` w layout-v38.js),
   sterowanie zaraz pod nim, wolne miejsce zostaje na samym dole ekranu
-- Układ sterowania: rząd 1 — kierunki (lewo) + przyciski ataku (prawo); rząd 2 — wszystkie narzędzia w rzędzie
+- Układ sterowania: kierunki po lewej; **wszystko inne w obszarze na prawo od strzałek**, rozłożone równomiernie —
+  w walce przyciski ataku u góry i rząd narzędzi pod nimi, w eksploracji narzędzia w dwóch wyśrodkowanych rzędach
+  (stałe odstępy). Pas sterowania niższy, więc mapa większa
 - **Kierunki jako strzałki „›” jak przy koniu**; liczba strzałek pokazuje tempo: 1 = marsz / zwykła jazda,
   2 = galop
-- Ikony narzędzi i kierunków **2× większe** (przyciski 48 px, ikony ~38 px)
+- Ikony narzędzi i kierunków ok. **2× większe** (kierunki 52 px z ikoną 36 px, narzędzia 42 px z ikoną 32 px)
 - **Cofnij**: duża ikona strzałki w kółko, licznik („2/5”) w jej środku
 - Niskie ekrany (do 740 px wysokości): sterowanie nieco mniejsze, żeby mapa nie znikała
 
