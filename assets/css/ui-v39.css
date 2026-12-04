@@ -78,7 +78,7 @@ body.v39 .a39:disabled{opacity:.45}
 body.v39 .a39 .lock39{position:absolute;right:3px;bottom:2px;color:var(--mut)}
 body.v39 .a39 .lock39 .icon{width:13px;height:13px;stroke-width:2.4}
 body.v39 .a39:has(.lock39){background:#d9cba8!important;border-style:dashed!important}
-body.v39 .badge39{position:absolute;left:50%;top:50%;transform:translate(-2px,-4px);background:var(--wax);color:#fbf1dc;font:800 15px/1 var(--body);padding:2px 4px 3px;border:1.5px solid #4a1810;border-radius:3px;white-space:nowrap}
+body.v39 .badge39{position:absolute;left:50%;top:50%;transform:translate(-8px,-4px);background:var(--wax);color:#fbf1dc;font:800 15px/1 var(--body);padding:2px 4px 3px;border:1.5px solid #4a1810;border-radius:3px;white-space:nowrap}
 body.v39 .badge39 i{font-style:normal;font-size:11px;opacity:.85}
 body.v39 .pot39 .badge39{left:auto;top:4px;right:6px;transform:none;font-size:11px;padding:1px 4px}
 body.v39 .undo39 .icon{transform:translate(-6px,-2px)}
@@ -183,3 +183,21 @@ body.v39 #controls #recent{display:flex!important;gap:8px;align-items:center}
 body.v39 #log39{flex:none;width:36px;height:36px;min-height:36px;padding:0!important;display:flex;align-items:center;justify-content:center;color:#efe3c6!important;background:#3a2617!important;border:1px solid #8f7652!important;border-radius:2px!important;box-shadow:none!important}
 body.v39 #log39 .icon{width:20px;height:20px}
 body.v39 #recentLines{flex:1;min-width:0}
+
+/* v39.2: kronika na mapie (przezroczyste tło), strzałki jak kursory, margines u góry, licznik zoomu */
+body.v39 #hudHead{padding-top:10px}
+body.v39 #view #recent{position:absolute!important;left:6px!important;right:6px!important;bottom:6px!important;top:auto!important;width:auto!important;max-width:none!important;transform:none!important;display:flex!important;gap:8px;align-items:flex-end;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none;z-index:3}
+body.v39 #view #recentLines{font:600 13px/1.35 var(--body)!important;color:#fbf1dc;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 8px #000c}
+body.v39 #view #log39{pointer-events:auto;width:40px;height:40px;min-height:40px;color:var(--ink)!important;background:var(--parch2)!important;border:1px solid var(--line)!important;box-shadow:0 1px 3px #0006!important}
+body.v39 #view #log39 .icon{width:22px;height:22px}
+body.v39 #controls{grid-template-rows:auto!important}
+body.v39 #hud #pad,body.v39 #act39{grid-row:1!important}
+body.v39 #hud #pad{grid-template-rows:repeat(2,58px)!important}
+body.v39 #hud #pad .round[data-dy="-1"]{grid-area:1/2!important}
+body.v39 #hud #pad .round[data-dx="-1"]{grid-area:2/1!important}
+body.v39 #hud #pad .round[data-dy="1"]{grid-area:2/2!important}
+body.v39 #hud #pad .round[data-dx="1"]{grid-area:2/3!important}
+body.v39 #padCenter{display:none!important}
+body.v39 #act39 .a39{height:58px;min-height:58px}
+body.v39 #mapbtn39 button{position:relative}
+body.v39 #mapbtn39 .badge39{left:auto;top:auto;right:-6px;bottom:-6px;transform:none;font-size:12px;padding:1px 4px 2px}

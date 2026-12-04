@@ -109,7 +109,7 @@
   };
 
   /* ── Kronika pod mapą, przyciski na rogu mapy, oś tury ───────────── */
-  $('controls').prepend($('recent'));
+  $('view').append($('recent'));   // kronika z powrotem na mapie, na przezroczystym tle
   const logBtn = el('button', { id: 'log39', 'aria-label': 'Kronika — cała historia', 'data-help': 'Kronika\nCała historia zdarzeń z tej wyprawy.' }, icon('log'));
   logBtn.onclick = () => { if (canAct()) panel('logs'); };
   $('recent').prepend(logBtn);
@@ -119,6 +119,15 @@
   const eye = el('button', { 'aria-label': 'Pola widzenia wrogów', 'data-help': 'Pola widzenia\nPokazuje, dokąd patrzą wrogowie. Wejście w ich pole zaczyna walkę.' }, icon('eye'));
   eye.onclick = () => { eyeOld()?.click(); eye.setAttribute('aria-pressed', eyeOld()?.getAttribute('aria-pressed') || 'false'); };
   mapBtns.append($('zoom38'), eye);
+  // Zoom: licznik ×1/×2/×3 na ikonie (×3 = najbliżej).
+  const zoomBadge = () => {
+    const z = $('zoom38'); if (!z) return;
+    let i = 1; try { const v = localStorage.getItem('giermek-zoom'); if (v !== null) i = +v; } catch (e) {}
+    let b = z.querySelector('.badge39'); if (!b) { b = el('b', { class: 'badge39' }); z.append(b); }
+    b.textContent = '×' + (3 - i);
+  };
+  $('zoom38').addEventListener('click', () => setTimeout(zoomBadge));
+  addEventListener('keydown', e => { if (e.key === 'z' || e.key === 'Z') setTimeout(zoomBadge); });
   const axis = el('div', { id: 'axis39', hidden: '' });
   $('view').append(axis);
 
@@ -342,6 +351,7 @@
     renderGrid();
     renderAxis();
     eye.setAttribute('aria-pressed', eyeOld()?.getAttribute('aria-pressed') || 'false');
+    zoomBadge();
   };
 
   console.log('[ui-v39] załadowany — interfejs „Skóra i pergamin”.');

@@ -31,6 +31,10 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Ikona kroniki przy kronice pod mapą (otwiera całą historię).
 - Pełny ekran bez błędu w Safari/WebView; ikona karty przeglądarki.
 
+- Strzałki jak kursory na klawiaturze (dół w jednej linii z bokami).
+- Kronika z powrotem na mapie, na przezroczystym tle, z ikoną po lewej; sterowanie wyżej, nagłówek z marginesem od góry.
+- Zoom z licznikiem ×1/×2/×3 (×3 = najbliżej).
+
 ### Do zrobienia w kolejnym kroku
 - Okno ekwipunku w nowym układzie (sloty przy postaci, pas, juki, przedmioty fabularne) razem z arsenałem.
 - Worek z łupem jako karta, mapy 48×48.
