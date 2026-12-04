@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v40.2 — nowy model kobiet w grze ✅
+
+**Data:** 2026-12-04
+
+- Kobiety (losowe rozbójniczki i Jagna) używają zatwierdzonego modelu z laboratorium „Sylwetki kobiet": 7 typów figur (klepsydra, gruszka, łyżka, odwrócony trójkąt, prostokąt, jabłko, romb) w trzech wagach, 9 szablonów piersi w losowych rozmiarach, wyższa talia i dłuższe nogi. Stary model kobiecy został wycofany z losowania.
+- Przydomki rozbójniczek liczone z nowych parametrów (Krągła, Pyszna, Chuda).
+- Mężczyźni i zwierzęta bez zmian: zgodne z laboratorium „Osiłki pół-chibi".
+
+---
+
 ## v40.1 — stożek patrzenia, karta po przytrzymaniu, obrona odnawia staminę ✅
 
 **Data:** 2026-12-04

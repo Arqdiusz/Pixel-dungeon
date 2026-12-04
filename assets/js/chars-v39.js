@@ -13,6 +13,21 @@ function rng(seed){let a=(Math.imul(seed^0x9e3779b9,0x85ebca6b)^(seed>>>13))>>>0
 const pick=(r,a)=>a[Math.floor(r()*a.length)], range=(r,a,b)=>a+(b-a)*r();
 
 // ---------- bohaterowie (stali) ----------
+// ---------- kobiety v2: zatwierdzone typy figur (z laboratorium „Sylwetki kobiet”) ----------
+const FEM_B0={ct:100,hy:172,wy:.44,hipHigh:true,lw:13,arm:13,fr:9,hs:.96,nk:5,h:.95,fem:true,v2:true,sw:32,w:18,belly:0};
+const FEM_TYPES=[
+ ['Klepsydra',{sh:30,ch:29,wa:18,hp:32},'kule'],
+ ['Gruszka',{sh:25,ch:24,wa:19,hp:34},'drobne'],
+ ['Łyżka',{sh:26,ch:26,wa:20,hp:35,wy:.45,hipDrop:4},'zlaczone'],
+ ['Odwrócony trójkąt',{sh:34,ch:31,wa:21,hp:24},'boczne'],
+ ['Prostokąt',{sh:28,ch:27,wa:25,hp:27},'rozchylone'],
+ ['Jabłko',{sh:28,ch:31,wa:30,hp:28,tum:4},'lezki'],
+ ['Romb',{sh:24,ch:27,wa:28,hp:31,tum:3},'smukle']
+];
+const FEM_VAR=[['szczupła',{w:.84,lw:.85,arm:.88,bsz:-.2,hw:-.6}],['normalna',{w:1,lw:1,arm:1,bsz:0,hw:0}],['gruba',{w:1.2,lw:1.32,arm:1.28,bsz:.3,hw:1.6,tum:3,nk:-2}]];
+const FEM_BUSTS=['drobne','rozchylone','zlaczone','lezki','kule','plaskie','plytkie','boczne','smukle'];
+function femType(t,v){const [,o,bt]=t,m=v[1],b={...o};for(const k of ['ch','wa','hp'])b[k]=o[k]*m.w;b.sh=o.sh*(1+(m.w-1)*.6);b.tum=(o.tum||0)+(m.tum||0);
+ return {...FEM_B0,...b,lw:13*m.lw,arm:13*m.arm,fr:9*(1+(m.w-1)*.5),nk:5+(m.nk||0),bsz:Math.max(.08,Math.min(1,.45+m.bsz+(o.tum?.15:0))),btpl:bt,_hw:m.hw}}
 const HEROES={
  giermek:{name:'Giermek',note:'Młody rycerz, twardziel: przeciętna sylwetka, wąska kanciasta szczęka z dołkiem w brodzie, rzymski nos, spojrzenie spod powiek z uniesioną brwią, półuśmiech, krótkie włosy, piegi i zarost wzdłuż linii żuchwy.',
   body:{sw:31,w:20,belly:0,ct:98,hy:196,lw:16,arm:16,fr:10.5,hs:.98,nk:6,h:1,nw:1.08},
@@ -45,8 +60,8 @@ const HEROES={
   look:{skin:'#c99470',hair:'#7a5a3a',style:'messy',beard:'moustache',herald:'#4d5b3a',herald2:'#d9b55a'},
   eq:{helm:'straw',armor:'farmer',pants:'worn',weapon:'pitchfork',left:'none'}},
  jagna:{name:'Jagna (przykład postaci kobiecej)',note:'Niższa i smukła, z warkoczem. Ten sam system wyposażenia co u mężczyzn — tu w przeszywanicy, z krótkim mieczem i okrągłą tarczą.',
-  body:{sw:35,w:18,belly:0,ct:100,hy:198,lw:14,arm:15,fr:9.5,hs:.96,nk:5,h:.93,hip:5,bust:.45,bshape:'round',fem:true},
-  face:{hw:16,hh:20,jaw:0,eyes:'round',brow:.15,mouth:'smile',nose:'small',ears:.9,extras:['freckles'],fem:true},
+  body:femType(FEM_TYPES[0],FEM_VAR[0]),
+  face:{hw:15.4,hh:20,jaw:0,eyes:'round',brow:.15,mouth:'smile',nose:'small',ears:.9,extras:['freckles'],fem:true},
   look:{skin:'#efc6a0',hair:'#b5652e',style:'braid',beard:null,herald:'#7a3f5e',herald2:'#d9b55a'},
   eq:{helm:'none',armor:'gambeson',pants:'leather',weapon:'short',left:'round'}}
 };
@@ -60,11 +75,10 @@ function bandit(seed){
  const r=rng(seed);
  const fem=r()<.35, fat=r();
  const body=fem
-  ?{sw:range(r,33,44),w:range(r,16,21)+fat*4,belly:fat>.7?range(r,4,10):0,ct:range(r,96,106),hy:range(r,194,202),lw:range(r,12,17),arm:range(r,14,19),fr:range(r,8.5,10.5),hs:range(r,.9,1),nk:range(r,3,8),h:range(r,.86,1.02),hip:range(r,0,16),bust:r(),bshape:pick(r,BUSTS),fem:true}
+  ?(()=>{const t=pick(r,FEM_TYPES),v=pick(r,FEM_VAR),b=femType(t,v);b.btpl=pick(r,FEM_BUSTS);b.bsz=Math.round(range(r,.05,1)*100)/100;b.h=range(r,.86,1.04);b.figura=t[0];return b})()
   :{sw:range(r,40,64),w:range(r,20,34)+fat*6,belly:fat>.55?range(r,6,20):range(r,0,5),ct:range(r,88,104),hy:range(r,192,202),lw:range(r,13,22),arm:range(r,17,29),fr:range(r,10,14),hs:range(r,.8,1),nk:range(r,0,8),h:range(r,.88,1.12)};
- if(fem&&body.sw<36.5&&body.w<19.5&&r()<.6){body.angular=true;body.hip=range(r,0,3);body.bust=range(r,0,.35)}
  const face=fem
-  ?{hw:range(r,15,17),hh:range(r,19,21),jaw:range(r,0,1.5),eyes:pick(r,['round','narrow','angry','sleepy','wide','patch']),brow:range(r,-1,.5),mouth:pick(r,['smirk','grin','frown','flat','snarl','tooth','smile']),nose:pick(r,['small','small','n_button','n_snub','n_long','n_greek','big','hook']),ears:range(r,.8,1.1),extras:[],fem:true}
+  ?{hw:range(r,15,17)+(body._hw||0),hh:range(r,19,21),jaw:range(r,0,1.5),eyes:pick(r,['round','narrow','angry','sleepy','wide','patch']),brow:range(r,-1,.5),mouth:pick(r,['smirk','grin','frown','flat','snarl','tooth','smile']),nose:pick(r,['small','small','n_button','n_snub','n_long','n_greek','big','hook']),ears:range(r,.8,1.1),extras:[],fem:true}
   :{hw:range(r,15,21),hh:range(r,19,23),jaw:range(r,0,6),eyes:pick(r,['round','narrow','angry','sleepy','wide','patch','cross']),brow:range(r,-1,.6),mouth:pick(r,['grin','snarl','frown','flat','smirk','tooth','gape']),nose:pick(r,['small','big','hook','bulb','n_roman','n_broken','n_broad','n_snub','n_button','n_wings','n_long','n_hookish','n_strong']),ears:range(r,.8,1.3),extras:[]};
  if(r()<.25)face.extras.push('scar'); if(r()<.2)face.extras.push('freckles'); if(r()<.25&&!fem)face.extras.push('wrinkles'); if(r()<.15&&!fem)face.extras.push('unibrow');
  const style=fem?pick(r,['long','braid','bun','messy','long']):pick(r,['short','messy','bald','swept','messy','short']);
@@ -72,9 +86,9 @@ function bandit(seed){
  const eq={helm:pick(r,['none','none','cap','cap','kettle']),armor:pick(r,['shirt','tunic','tunic','gambeson','gambeson','mail']),pants:pick(r,['worn','worn','leather']),weapon:pick(r,['short','mace','hammer','sword','short','mace']),left:pick(r,['none','none','round'])};
  const fits=[];
  if(body.belly>12)fits.push('Gruby','Brzuchaty'); if(style==='bald'&&eq.helm==='none')fits.push('Łysy'); if(face.mouth==='tooth')fits.push('Szczerbaty');
- if(face.nose==='hook'||face.nose==='n_broken'||face.nose==='n_hookish')fits.push('Krzywonos'); if(face.nose==='n_snub')fits.push('Zadziora'); if(face.nose==='n_broad'||face.nose==='n_strong')fits.push('Nochal'); if(face.nose==='bulb')fits.push('Czerwononos'); if(look.hair==='#b5652e')fits.push('Rudy'); if(body.sw<(fem?36:45))fits.push('Chudy');
+ if(face.nose==='hook'||face.nose==='n_broken'||face.nose==='n_hookish')fits.push('Krzywonos'); if(face.nose==='n_snub')fits.push('Zadziora'); if(face.nose==='n_broad'||face.nose==='n_strong')fits.push('Nochal'); if(face.nose==='bulb')fits.push('Czerwononos'); if(look.hair==='#b5652e')fits.push('Rudy'); if(fem?body.wa<16:body.sw<45)fits.push('Chudy');
  if(body.sw>58)fits.push('Byk','Tur'); if(face.eyes==='patch')fits.push('Jednooki'); if(face.extras.includes('scar'))fits.push('Szrama'); if(face.mouth==='grin')fits.push('Wesoły'); if(face.eyes==='cross'||face.mouth==='gape')fits.push('Głupek','Gamoń');
- if(face.mouth==='frown'&&face.brow<-.3)fits.push('Ponury'); if(body.h<.92)fits.push('Mały','Kurdupel'); if(fem&&body.hip>12)fits.push('Krągła'); if(fem&&body.bust>.8)fits.push('Pyszna'); if(body.h>1.08)fits.push('Długi');
+ if(face.mouth==='frown'&&face.brow<-.3)fits.push('Ponury'); if(body.h<.92)fits.push('Mały','Kurdupel'); if(fem&&(body.figura==='Klepsydra'||body.figura==='Gruszka'))fits.push('Krągła'); if(fem&&body.bsz>.8)fits.push('Pyszna'); if(body.h>1.08)fits.push('Długi');
  const FEM={Gruby:'Gruba',Brzuchaty:'Brzuchata',Łysy:'Łysa',Szczerbaty:'Szczerbata',Rudy:'Ruda',Chudy:'Chuda',Byk:'Niedźwiedzica',Tur:'Turzyca',Jednooki:'Jednooka',Wesoły:'Wesoła',Ponury:'Ponura',Mały:'Mała',Kurdupel:'Kurdupelka',Głupek:'Gapa',Gamoń:'Gapa',Kulawy:'Kulawa',Mrukliwy:'Mrukliwa',Cichy:'Cicha',Prędki:'Prędka',Czerwononos:'Czerwononosa',Zadziora:'Zadziora',Nochal:'Nochalka',Długi:'Długa'};
  let nick=fits.length?pick(r,fits):pick(r,['Kulawy','Mrukliwy','Cichy','Prędki']);
  if(fem)nick=FEM[nick]||nick;
