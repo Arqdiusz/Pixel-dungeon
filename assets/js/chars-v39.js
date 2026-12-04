@@ -667,6 +667,7 @@ function personOf(e){
 // mode: 'full' (cała postać z bronią), 'portrait' (popiersie bez broni)
 function svgFor(ent,mode){
  const isHero=ent==='hero';
+ if(mode==='face') return svgFor(ent,'portrait').replace(/viewBox="[^"]*"/,'viewBox="62 32 76 76"');
  const key=(isHero?'hero:'+JSON.stringify(heroEq(false)):'e:'+ent.id)+':'+mode;
  if(cache.has(key)) return cache.get(key);
  let out;

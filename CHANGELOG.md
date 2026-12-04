@@ -23,6 +23,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Kamera zawsze trzyma bohatera na środku okna.
 - `chars-v39.js` (silnik postaci SVG), `ui-v39.js`, `ui-v39.css`.
 
+### Poprawki po pierwszym teście
+- Portret w nagłówku: sama twarz.
+- Koń: jedna ikona, trzy stany — zsiądź / wsiądź (Chaber do 3 pól) / gwizd (przybiega, kosztuje go 2–6 energii zależnie od odległości).
+- Tryb jazdy (stęp/galop) przełącza się poprawnie.
+- Portret i stuknięcie w bohatera: poza walką okno postaci z zakładkami, w walce karta bojowa.
+- Ikona kroniki przy kronice pod mapą (otwiera całą historię).
+- Pełny ekran bez błędu w Safari/WebView; ikona karty przeglądarki.
+
 ### Do zrobienia w kolejnym kroku
 - Okno ekwipunku w nowym układzie (sloty przy postaci, pas, juki, przedmioty fabularne) razem z arsenałem.
 - Worek z łupem jako karta, mapy 48×48.

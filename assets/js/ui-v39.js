@@ -25,6 +25,7 @@
     dismount: ['0 0 24 24', HORSE + arrow('M16.5 19.5 19.8 22.8 23.1 19.5M19.8 22.6V15')],
     // Klepsydra wg wzoru od gracza (sandclock).
     wait: ['0 0 512 512', '<g stroke-width="30" stroke-linecap="butt"><path d="M91 15H421M91 497H421"/><path d="M166 497L233 417.6C238.6 411.1 246.8 407 256 407C265.2 407 273.4 411.1 278.9 417.6L346 497"/><path d="M133.5 16.4C134.7 255.7 374.7 257.7 376 497M376 16.4C374.7 255.7 134.7 257.7 133.5 497"/><path d="M175 165.8C250.5 160.6 267.8 140.9 350.2 137.5"/><path d="M256 332V362"/></g>'],
+    whistle: ['0 0 24 24', HORSE + '<path stroke="var(--knock,#f4ead2)" stroke-width="5" d="M17 14.5c1.6 1.4 1.6 4.6 0 6M20 12.5c2.8 2.5 2.8 8 0 10.5"/><path stroke-width="2" d="M17 14.5c1.6 1.4 1.6 4.6 0 6M20 12.5c2.8 2.5 2.8 8 0 10.5"/>'],
     pot: ['0 0 24 24', '<path d="M10 3h4v3.2a6.5 6.5 0 1 1-4 0z"/><path d="M9 3h6"/><path d="M7.2 14.5c1.6-.8 3.2-.8 4.8 0s3.2.8 4.8 0"/>'],
     close: ['0 0 24 24', '<path d="M6 6l12 12M18 6 6 18" stroke-width="2.4"/>']
   };
@@ -95,7 +96,8 @@
 <button id="map39" class="hb39" aria-label="Mapy i zadania">${icon('map')}</button>
 <button id="menu39" class="hb39" aria-label="Menu gry">${icon('menu')}</button>`;
   $('hudHead').append(head);
-  $('face39').onclick = () => { if (canAct()) panel('character'); };
+  // Portret: w eksploracji okno postaci z zakładkami, w walce karta bojowa.
+  $('face39').onclick = () => { if (fighting()) openCardFor('hero'); else if (canAct()) panel('character'); };
   $('map39').onclick = () => { if (canAct()) panel('map'); };
   const MENU = [['person', 'Karta postaci', () => panel('character')], ['bag', 'Sakwa', () => panel('bag')], ['gear', 'Strój i oręż', () => panel('gear')],
     ['horse', 'Chaber i jazda', () => panel('horse')], ['camp', 'Obóz', () => panel('camp')], ['log', 'Kronika', () => panel('logs')],
@@ -108,6 +110,9 @@
 
   /* ── Kronika pod mapą, przyciski na rogu mapy, oś tury ───────────── */
   $('controls').prepend($('recent'));
+  const logBtn = el('button', { id: 'log39', 'aria-label': 'Kronika — cała historia', 'data-help': 'Kronika\nCała historia zdarzeń z tej wyprawy.' }, icon('log'));
+  logBtn.onclick = () => { if (canAct()) panel('logs'); };
+  $('recent').prepend(logBtn);
   const mapBtns = el('div', { id: 'mapbtn39' });
   $('view').append(mapBtns);
   const eyeOld = () => [...$('toolRow').querySelectorAll('button')].find(b => b.querySelector('use')?.getAttribute('href') === '#ic-eye');
@@ -135,6 +140,20 @@
     b.onclick = spec.run;
     return b;
   }
+  // Koń: jedna ikona, trzy czynności — zsiądź / wsiądź (Chaber w kwadracie 7×7 wokół Ciebie) / gwizd (przybiega, kosztuje jego energię).
+  const horseNear = () => { const h = S.p.horse, a = hero(); return h && h.map === S.map && Math.max(Math.abs(h.x - a.x), Math.abs(h.y - a.y)) <= 3; };
+  function whistleCost() { const h = S.p.horse, a = hero(); if (!h || h.map !== S.map) return 4; return Math.min(6, 2 + Math.floor((Math.abs(h.x - a.x) + Math.abs(h.y - a.y)) / 10)); }
+  function callHorse() {
+    const h = S.p.horse, cost = whistleCost();
+    if (!h || h.power < cost) { log('Chaber jest zbyt zmęczony, żeby przybiec (potrzeba ' + cost + ' energii).'); render(); return; }
+    toggleMount();   // poza walką toggleMount sam gwiżdże (whistle z travel-v36 nie jest globalny)
+    if (hero().mounted) { h.power = Math.max(0, h.power - cost); log('Chaber przybiega na gwizd (−' + cost + ' energii).'); render(); save(); }
+  }
+  function horseSpec() {
+    if (mounted()) return { icon: 'dismount', label: 'Zsiądź z konia', help: 'Zsiądź [R]\nChaber zostaje na miejscu.', sub: 'zsiądź', run: () => toggleMount() };
+    if (horseNear()) return { icon: 'mount', label: 'Wsiądź na Chabra', help: 'Wsiądź [R]\nChaber jest blisko (do 3 pól), dosiadasz go od razu.', sub: 'wsiądź', run: () => toggleMount() };
+    return { icon: 'whistle', label: 'Gwizd na Chabra', help: 'Gwizd [H]\nChaber jest daleko. Przybiega na gwizd i od razu go dosiadasz.\nKosztuje go ' + whistleCost() + ' energii.', sub: 'gwizd', run: callHorse };
+  }
   const clickOld = b => () => b && !b.disabled && b.click();
   function specs() {
     const combat = fighting(), horse = mounted(), list = [];
@@ -158,11 +177,9 @@
       }
     } else {
       list.push({ icon: 'talk', label: 'Rozmowa', help: 'Rozmowa [F]\nPorozmawiaj z kimś, kto stoi obok.', run: () => talk() });
-      list.push(horse
-        ? { icon: 'dismount', label: 'Zsiądź z konia', help: 'Zsiądź [R]\nChaber zostaje obok.', sub: 'zsiądź', run: () => toggleMount() }
-        : { icon: 'mount', label: 'Wsiądź na Chabra', help: 'Wsiądź [H]\nGwiżdżesz na Chabra i dosiadasz go. Koszt 1 minuty.', sub: 'wsiądź', run: () => (S.p.horse && Math.abs(S.p.horse.x - hero().x) + Math.abs(S.p.horse.y - hero().y) <= 1 ? toggleMount() : whistle()) });
+      list.push(horseSpec());
       const gal = S.travel36?.mode === 'gallop';
-      list.push({ icon: gal ? 'ride2' : 'ride1', label: 'Tryb jazdy: ' + (gal ? 'galop' : 'stęp'), help: $('gallop36')?.dataset.help || 'Tryb jazdy [G]', sub: gal ? 'galop' : 'stęp', disabled: !horse, run: () => toggleGallop() });
+      list.push({ icon: gal ? 'ride2' : 'ride1', label: 'Tryb jazdy: ' + (gal ? 'galop' : 'stęp'), help: 'Tryb jazdy [G]\nStęp: jedno pole na krok. Galop: kilka pól na krok, męczy Chabra.\nTeraz: ' + (gal ? 'galop' : 'stęp') + '.', sub: gal ? 'galop' : 'stęp', disabled: !horse, run: () => { $('gallop36')?.click(); render(); } });
       list.push({ icon: 'camp', label: 'Obóz', help: 'Obóz [E]\nOdpoczynek, posiłek, przygotowanie prowiantu.', run: () => panel('camp') });
       list.push(undoSpec);
       list.push({ icon: 'wait', label: 'Czekaj', help: 'Czekaj\nPomijasz ruch: stoisz w miejscu, a świat idzie dalej.\nPrzyda się, gdy chcesz przeczekać patrol albo zastawić zasadzkę.', sub: 'czekaj', run: wait39 });
@@ -317,7 +334,7 @@
     const where = $('location').textContent.trim(), when = $('clock').textContent.trim();
     $('sub39').innerHTML = esc(where) + (when ? ' · ' + esc(when) : '') + (fighting() ? ' · <b>walka ' + (a.mounted ? 'konna' : 'piesza') + ', runda ' + (S.combat.round || 1) + '</b>' : '');
     if (window.Chars39) {
-      const f = Chars39.svgFor('hero', 'portrait');
+      const f = Chars39.svgFor('hero', 'face');
       if ($('face39').dataset.k !== f.length + '') { $('face39').innerHTML = f; $('face39').dataset.k = f.length + ''; }
     }
     for (const sp of $('bars').querySelectorAll('.bar span')) sp.textContent = sp.textContent.replace('Chaber — energia', 'Chaber').replace('Moc zablokowana', 'Moc');

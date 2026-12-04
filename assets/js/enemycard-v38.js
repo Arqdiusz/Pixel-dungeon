@@ -37,6 +37,7 @@
   function tapHero() {
     const now = performance.now(), dbl = lastTap.id === 'hero' && now - lastTap.t < DOUBLE_MS;
     lastTap = { id: 'hero', t: dbl ? 0 : now };
+    if (!fighting()) { if (canAct()) panel('character'); return; }   // v39: poza walką okno postaci
     cardId = 'hero'; render();   // v39: jedno stuknięcie
   }
   window.openCard38 = id => { if (id === 'hero') cardId = 'hero'; else { cardId = id; if (fighting()) target = id; else window.picked38 = id; } render(); };

@@ -178,3 +178,8 @@ body.v39 dialog button[aria-pressed="true"],body.v39 dialog button.active,body.v
 #dialogBody .c39 .c39State{font-size:12.5px!important;line-height:1.35!important}
 .c39Bars{flex-wrap:wrap;row-gap:4px}
 .c39Bar{min-width:140px}
+body.v39 #face39 svg{width:44px;height:44px}
+body.v39 #controls #recent{display:flex!important;gap:8px;align-items:center}
+body.v39 #log39{flex:none;width:36px;height:36px;min-height:36px;padding:0!important;display:flex;align-items:center;justify-content:center;color:#efe3c6!important;background:#3a2617!important;border:1px solid #8f7652!important;border-radius:2px!important;box-shadow:none!important}
+body.v39 #log39 .icon{width:20px;height:20px}
+body.v39 #recentLines{flex:1;min-width:0}
