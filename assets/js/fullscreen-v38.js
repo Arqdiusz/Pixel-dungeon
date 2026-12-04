@@ -10,7 +10,7 @@
 (() => {
   'use strict';
   const KEY = 'giermek-windowed';
-  const can = !!(document.documentElement.requestFullscreen && document.fullscreenEnabled !== false);
+  const can = !!((document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) && document.fullscreenEnabled !== false);
   let windowed = false;
   try { windowed = localStorage.getItem(KEY) === '1'; } catch (e) {}
 
@@ -36,7 +36,11 @@
 
   function goFull() {
     if (!can || windowed || document.fullscreenElement) return;
-    document.documentElement.requestFullscreen().catch(() => {}).finally(() => { if (!titleActive) draw(); });
+    // Część przeglądarek (np. Safari, starsze WebView) nie zwraca obietnicy albo zna tylko wersję webkit.
+    const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+    let res;
+    try { res = req && req.call(el); } catch (e) { res = null; }
+    Promise.resolve(res).catch(() => {}).finally(() => { if (!titleActive) draw(); });
   }
   for (const id of ['continueButton', 'newGameButton']) $(id).addEventListener('click', goFull, true);
 
