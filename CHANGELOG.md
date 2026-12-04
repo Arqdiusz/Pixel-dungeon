@@ -5,6 +5,15 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v40.3 — Sympatia i łaziebne ✅
+
+**Data:** 2026-12-04
+
+- Do gry weszły postacie z laboratorium „Sympatia i łaziebne": Zosia (córka młynarza), Marysia (zielarka), Hanka (córka karczmarza) oraz łaziebne Dorota, Agata, Kasia i Ewa. Dostały rysy twarzy z tamtego projektu (oczy sarnie lub roześmiane, łukowate brwi, pełne usta, rumieńce, pieprzyk, piegi na nosku) i stroje: sukienki, fartuchy, wianek, wstążka, chusta, cebrzyk, koszyk, ręcznik, wiecheć.
+- Rozpoznawane po imieniu w portretach rozmówców. Na razie nie występują w fabule ani na mapach.
+
+---
+
 ## v40.2 — nowy model kobiet w grze ✅
 
 **Data:** 2026-12-04

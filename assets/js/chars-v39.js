@@ -66,6 +66,28 @@ const HEROES={
   eq:{helm:'none',armor:'gambeson',pants:'leather',weapon:'short',left:'round'}}
 };
 
+// ---------- sympatia i łaziebne (z laboratorium „Sympatia i łaziebne”) ----------
+const FEM_FACE={hw:15.6,hh:20,jaw:0,eyes:'doe',brow:0,browShape:'arch',browW:1.3,mouth:'lipsSmile',nose:'n_button',ears:.9,extras:['blush'],fem:true};
+const FEM_BODY={ct:100,hy:172,wy:.44,hipHigh:true,lw:13,arm:12.5,fr:8.6,hs:.97,nk:5,h:.95,fem:true,v2:true,sw:30,w:18,belly:0};
+const girl=(name,note,o)=>({name,note,face:{...FEM_FACE,...o.face,extras:(o.face&&o.face.extras)||FEM_FACE.extras},look:{skin:'#efc6a0',hair:'#b5652e',style:'braid',beard:null,herald:'#7a3f5e',herald2:'#d9b55a',...o.look},body:{...FEM_BODY,...o.body},eq:{helm:'none',pants:'leather',weapon:'none',left:'none',...o.eq}});
+Object.assign(HEROES,{
+ zosia:girl('Zosia, córka młynarza','Jasna, pogodna, trochę nieśmiała. Złote włosy z przedziałkiem, wianek z chabrów i maków, niebieska suknia ze sznurowanym gorsetem, polny kwiat w dłoni.',
+  {face:{eyeCol:'#4a74b8',mouth:'lipsSmile',extras:['blush']},look:{skin:'#f1c9a5',hair:'#e0b65a',style:'part'},body:{sh:29,ch:28,wa:17,hp:31,bsz:.45,btpl:'drobne',h:.94},eq:{helm:'wreath',armor:'dress',col:'#4f6f9a',bodice:'#2e3b52',sash:'#f2ead6',weapon:'flower'}}),
+ marysia:girl('Marysia, zielarka','Ruda, wesoła i pyskata, z piegami na nosku. Falowane włosy, zielona suknia z fartuchem, koszyk ziół na ramieniu.',
+  {face:{eyeCol:'#5a8a3a',mouth:'laugh',nose:'n_snub',extras:['blush','nosefreckles']},look:{skin:'#f3cfb0',hair:'#b5482a',style:'wavy'},body:{sh:26,ch:25,wa:16,hp:30,bsz:.35,btpl:'plytkie',h:.92},eq:{armor:'dress',col:'#5c7a45',bodice:'#3d5230',sash:'#c9a35a',apron:true,left:'basket'}}),
+ hanka:girl('Hanka, córka karczmarza','Ciemnowłosa, pewna siebie, z pieprzykiem nad ustami. Gruby warkocz z czerwoną wstążką, czerwona suknia i biały fartuch.',
+  {face:{eyeCol:'#6b4a2a',mouth:'lips',lipCol:'#b84a48',extras:['blush','mole']},look:{skin:'#e6b48c',hair:'#2a1d14',style:'braid'},body:{sh:28,ch:28,wa:18,hp:33,bsz:.6,btpl:'zlaczone',h:.96},eq:{helm:'ribbon',armor:'dress',col:'#9a3b34',bodice:'#5f2220',sash:'#2a1d14',apron:true}}),
+ dorota:girl('Dorota, łaziebna','Najstarsza z łaziebnych, krągła i roześmiana. Upięte włosy pod lnianą chustą, cebrzyk z wodą.',
+  {face:{eyeCol:'#6b4a2a',eyes:'happy',mouth:'laugh',hw:16.6,extras:['blush','dimples']},look:{skin:'#e8bb92',hair:'#6b4528',style:'bun'},body:{sh:32,ch:34,wa:26,hp:37,tum:2,bsz:.55,btpl:'lezki',lw:16,arm:15.5,fr:10,h:.93},eq:{helm:'kerchief',armor:'shift',col:'#e2d3b0',rolled:true,apron:true,sash:'#8a6a42',left:'bucket'}}),
+ agata:girl('Agata, łaziebna','Wysoka i smukła, spokojna, z tajemniczym uśmiechem. Długie ciemne włosy z przedziałkiem, ręcznik przewieszony przez rękę.',
+  {face:{eyeCol:'#3b2a1e',mouth:'lips',lipCol:'#a94a4a',extras:['blush','mole']},look:{skin:'#d9a57c',hair:'#1f1610',style:'part'},body:{sh:27,ch:26,wa:20,hp:26,bsz:.3,btpl:'rozchylone',h:1.03,lw:12,arm:11.5},eq:{armor:'shift',col:'#cfd6d4',rolled:true,sash:'#4a6a8a',left:'towel'}}),
+ kasia:girl('Kasia, łaziebna','Najmłodsza, drobna i psotna. Ruda grzywka i piegi, brzozowy wiecheć w dłoni.',
+  {face:{eyeCol:'#5a8a3a',mouth:'lipsSmile',nose:'n_snub',extras:['blush','freckles']},look:{skin:'#f3cfb0',hair:'#c45a2a',style:'fringe'},body:{sh:25,ch:24,wa:16,hp:29,bsz:.3,btpl:'drobne',h:.86,hs:.99},eq:{armor:'shift',col:'#e8dcc0',skirt:'#8a6a42',rolled:true,sash:'#b8433a',weapon:'besom'}}),
+ ewa:girl('Ewa, łaziebna','Jasna i rumiana, klepsydra o łagodnej twarzy. Złoty warkocz przez ramię, cebrzyk w ręku.',
+  {face:{eyes:'happy',mouth:'lipsSmile',extras:['blush']},look:{skin:'#f1c9a5',hair:'#d9b35a',style:'braid'},body:{sh:30,ch:30,wa:19,hp:33,bsz:.45,btpl:'kule',h:.98},eq:{armor:'shift',col:'#ece4d0',skirt:'#5c7a45',rolled:true,sash:'#3d5230',left:'bucket'}})
+});
+const GIRLS={Zosia:'zosia',Marysia:'marysia',Hanka:'hanka',Dorota:'dorota',Agata:'agata',Kasia:'kasia',Ewa:'ewa'};
+
 // ---------- rozbójnicy (losowi) ----------
 const SKINS=['#f0c8a2','#e8bb92','#dcae86','#d2a07a','#c99470','#b88160','#9c6b4c'];
 const HAIRS=['#2a221d','#3b2a1e','#6b4528','#8e5a2c','#b5652e','#c9a35a','#7a7468','#cfc9ba'];
@@ -712,6 +734,7 @@ function speaker(type,name){
  else if(type===5||/Brunon/.test(nm)) C=HEROES.brunon;
  else if(type===8||/Mateusz|Ksiądz/.test(nm)) C=HEROES.mateusz;
  else if(type===9||/Kupiec|Woźnica/.test(nm)) C=HEROES.kupiec;
+ else if(GIRLS[nm.split(/[ ,]/)[0]]) C=HEROES[GIRLS[nm.split(/[ ,]/)[0]]];
  else if(/a\b|a,/.test(nm.split(/[ ,]/)[0]+' ')&&!/Kuba|Barnaba/.test(nm)) C=HEROES.jagna;
  else if(type===6||/Strażnik/.test(nm)){const B=bandit(hash(nm));C=B;eq={...B.eq,helm:'nasal',weapon:'none',left:'none'}}
  else C=HEROES.rolnik;
