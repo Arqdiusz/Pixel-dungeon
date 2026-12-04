@@ -118,7 +118,7 @@
   const mapBtns = el('div', { id: 'mapbtn39' });
   $('view').append(mapBtns);
   const eyeOld = () => [...$('toolRow').querySelectorAll('button')].find(b => b.querySelector('use')?.getAttribute('href') === '#ic-eye');
-  const eye = el('button', { 'aria-label': 'Pola widzenia wrogów', 'data-help': 'Pola widzenia\nPokazuje, dokąd patrzą wrogowie. Wejście w ich pole zaczyna walkę.' }, icon('eye'));
+  const eye = el('button', { 'aria-label': 'Pola widzenia wrogów', 'data-help': 'Pola widzenia\nNiebieski stożek: co widzisz Ty (strzałka to kierunek patrzenia). Żółte pola: dokąd patrzą wrogowie, wejście w nie zaczyna walkę.' }, icon('eye'));
   eye.onclick = () => { eyeOld()?.click(); eye.setAttribute('aria-pressed', eyeOld()?.getAttribute('aria-pressed') || 'false'); };
   mapBtns.append($('zoom38'), eye);
   // Zoom: licznik ×1/×2/×3 na ikonie (×3 = najbliżej).
@@ -245,10 +245,22 @@
     let h = `<span class="axRound">RUNDA ${S.combat.round || 1}</span>` + chip('hero', 'Ty', a.guard ? 'guard' : 'ready', null);
     for (const e of enemies) h += `<span class="axArr">${icon('mv1')}</span>` + chip(e, TYPES[e.type].name.split(' ')[0], enemyStatus38(e)[0], e.level, threat(e));
     axis.innerHTML = h;
-    axis.querySelectorAll('.ax39').forEach(b => b.onclick = () => openCardFor(b.dataset.id));
+    // v40: stuknięcie zaznacza cel, przytrzymanie albo prawy przycisk otwiera kartę.
+    axis.querySelectorAll('.ax39').forEach(b => pressable(b, () => { const id = b.dataset.id; if (id !== 'hero' && fighting()) { target = id; render(); } }, () => openCardFor(b.dataset.id)));
   }
   // Karta na tap (wróg / bohater): przez enemycard-v38 (window.openCard38).
   const openCardFor = id => window.openCard38 && openCard38(id);
+  // Przycisk: krótkie stuknięcie = tap(), przytrzymanie 0,45 s albo prawy przycisk = hold().
+  function pressable(b, tap, hold) {
+    let t = null, held = false, sx = 0, sy = 0;
+    b.addEventListener('pointerdown', e => { if (e.button > 0) return; held = false; sx = e.clientX; sy = e.clientY; clearTimeout(t); b.classList.add('pressing'); t = setTimeout(() => { held = true; b.classList.remove('pressing'); if (navigator.vibrate) try { navigator.vibrate(12); } catch (x) {} hold(); }, 450); });
+    const stop = () => { clearTimeout(t); b.classList.remove('pressing'); };
+    b.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) stop(); });
+    b.addEventListener('pointerup', stop); b.addEventListener('pointercancel', stop); b.addEventListener('pointerleave', stop);
+    b.addEventListener('contextmenu', e => { e.preventDefault(); if (!held) { stop(); held = true; hold(); } });
+    b.addEventListener('click', e => { if (held) { held = false; e.preventDefault(); return; } tap(); });
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); hold(); } });
+  }
 
   /* ── Ruch stuknięciem w walce: podgląd i potwierdzenie ───────────── */
   let preview = null; // {x,y,path:[[dx,dy],...]}

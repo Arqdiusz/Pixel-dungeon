@@ -86,9 +86,10 @@
     }
     log('Obrona: redukcja 50%, parowanie ' + parryChance(a) + '%'
       + (a.mounted ? ', Chaber +' + gain + ' energii' : '')
-      + '. Regeneracja staminy — po turze.', 'heal');
+      + '. Po turze: +' + window.defenseSta40(false) + ' STA (po parowaniu +' + window.defenseSta40(true) + ').', 'heal');
     record({ kind: 'rest', from: { x: a.x, y: a.y }, targets: [{ x: a.x, y: a.y }], value: 0 }, before);
-    orig.enemyPhase();
+    // v40: przez globalne enemyPhase — inaczej regeneracja po turze (×1,5 / ×2) nigdy się nie naliczała.
+    enemyPhase();
   };
 
   // Nadpisujemy enemyPhase() — po fazie wrogów naliczamy regenerację gracza
@@ -102,6 +103,9 @@
     sv().horseRegenUsed = sv().horseRegenUsed || 0; // nie resetujemy między odpoczynkami
   };
 
+  // Ile STA da obrona (do kart i podpowiedzi).
+  window.defenseSta40 = (parried) => { const reg = total('regen'); return Math.max(parried ? 5 : 4, Math.round(reg * (parried ? 2 : 1.5))); };
+
   function _applyTurnRegen(){
     if(!S || !S.p) return;
     const a = hero();
@@ -112,7 +116,9 @@
     if(r.defended && r.parried) mult = 2.0;
     else if(r.defended)         mult = 1.5;
     else                        mult = 1.0;
-    const gain = Math.min(total('sta') - a.sta, Math.round(reg * mult));
+    // Obrona gwarantuje odczuwalny zysk także przy niskiej regeneracji (ciężka zbroja).
+    const want = r.defended ? Math.max(r.parried ? 5 : 4, Math.round(reg * mult)) : Math.round(reg * mult);
+    const gain = Math.min(total('sta') - a.sta, want);
     if(gain > 0){
       a.sta = Math.min(total('sta'), a.sta + gain);
       log('Regeneracja staminy: +' + gain + ' STA (' + (mult===2?'parowanie':'') + (mult===1.5?'obrona':'') + (mult===1?'zwykła tura':'') + ').', 'heal');

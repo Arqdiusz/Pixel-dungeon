@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v40.1 — stożek patrzenia, karta po przytrzymaniu, obrona odnawia staminę ✅
+
+**Data:** 2026-12-04
+
+- Stożek patrzenia bohatera: przy włączonym oku niebieskie pola pokazują, co widzisz, a strzałka kierunek patrzenia (ta sama zasada co u wrogów: zasięg, nic za plecami, teren zasłania).
+- Postaci na mapie i na osi tury: stuknięcie tylko zaznacza cel, karta otwiera się po przytrzymaniu (0,45 s, z pierścieniem postępu) albo prawym przyciskiem myszy. Koniec z podwójnym kliknięciem; stuknięcie w siebie w walce nic nie robi.
+- Naprawione: obrona nie dawała staminy (omijała naliczanie regeneracji po turze). Teraz po obronie +1,5× regeneracji (co najmniej 4 STA), po udanym parowaniu 2× (co najmniej 5). Karty i podpowiedzi pokazują aktualną wartość.
+
+---
+
 ## v40 — jeden wygląd całej gry i nowy ekwipunek ✅
 
 **Data:** 2026-12-04

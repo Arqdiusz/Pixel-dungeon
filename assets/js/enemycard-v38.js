@@ -2,8 +2,8 @@
  * (wzór karty: cards-v38.js; podwójne kliknięcie bohatera otwiera jego kartę)
  *
  * - W walce: rząd ikonek wrogów ze starcia (S.combat.ids) u góry okna gry.
- * - Jedno kliknięcie ikonki albo wroga na mapie = zaznaczenie celu.
- *   Podwójne kliknięcie = karta przeciwnika na środku ekranu (zamyka × lub tap obok).
+ * - Stuknięcie ikonki albo postaci na mapie = zaznaczenie celu.
+ *   Przytrzymanie (albo prawy przycisk myszy) = karta na środku ekranu (zamyka × lub tap obok).
  * - Poza walką karta działa jako OBSERWACJA (widoczny wróg, którego jeszcze nie ma w starciu).
  * - Pojęcia z opisem są podkreślone kropkowaną linią; dotknięcie pokazuje dymek.
  * Karta nie zmienia mechaniki walki — opisuje to, co już działa w combat.js.
@@ -12,8 +12,6 @@
   'use strict';
   const old = { render };
   let cardId = null;    // id wroga, którego karta jest otwarta
-  let lastTap = { id: null, t: 0 };
-  const DOUBLE_MS = 380;
   window.picked38 = null; // wróg zaznaczony poza walką (obrys rysuje combatfx-v38.js)
 
   // Stan wroga do kropki na mapie / ikonce: [klasa, kolor, opis].
@@ -25,20 +23,15 @@
     return ['ready', '#7fe06a', 'Gotowy do ataku'];
   };
 
-  // Jedno kliknięcie zaznacza, dwa szybkie z rzędu otwierają kartę.
+  // v40: stuknięcie = zaznaczenie postaci; karta po przytrzymaniu (albo prawym przyciskiem myszy).
   function tapEnemy(id) {
-    const now = performance.now(), dbl = lastTap.id === id && now - lastTap.t < DOUBLE_MS;
-    lastTap = { id, t: dbl ? 0 : now };
     if (fighting()) target = id; else window.picked38 = id;
-    cardId = id;   // v39: karta po jednym stuknięciu
     render();
   }
 
   function tapHero() {
-    const now = performance.now(), dbl = lastTap.id === 'hero' && now - lastTap.t < DOUBLE_MS;
-    lastTap = { id: 'hero', t: dbl ? 0 : now };
-    if (!fighting()) { if (canAct()) panel('character'); return; }   // v39: poza walką okno postaci
-    cardId = 'hero'; render();   // v39: jedno stuknięcie
+    if (!fighting()) { if (canAct()) panel('character'); return; }   // poza walką okno postaci
+    // w walce stuknięcie w siebie nic nie robi; kartę daje przytrzymanie
   }
   window.openCard38 = id => { if (id === 'hero') cardId = 'hero'; else { cardId = id; if (fighting()) target = id; else window.picked38 = id; } render(); };
 
@@ -181,21 +174,59 @@
     tooltip(h.dataset.help, r.left, r.top);
   });
 
-  // Kliknięcie wroga na mapie: zaznacz (jedno) / karta (dwa).
-  let down = null;
-  $('world').addEventListener('pointerdown', ev => { down = { x: ev.clientX, y: ev.clientY }; });
+  // Mapa: stuknięcie zaznacza, przytrzymanie (0,45 s) albo prawy przycisk myszy otwiera kartę.
+  const HOLD_MS = 450;
+  let down = null, ring = null;
+  const tileAt = (cx, cy) => { const r = $('world').getBoundingClientRect(); return { x: Math.floor(((cx - r.left) / cam.scale + Math.round(cam.x)) / T), y: Math.floor(((cy - r.top) / cam.scale + Math.round(cam.y)) / T) }; };
+  // Kto stoi pod palcem: 'hero', id wroga albo null.
+  function whoAt(cx, cy) {
+    const t = tileAt(cx, cy), a = hero();
+    if (t.x === a.x && t.y === a.y) return 'hero';
+    const h = hit(cx, cy);
+    if (h?.e) return h.e.id;
+    const e = map().enemies.find(e => e.hp > 0 && e.x === t.x && e.y === t.y);
+    return e ? e.id : null;
+  }
+  function showRing(x, y) {
+    hideRing();
+    ring = document.createElement('div'); ring.className = 'hold40'; ring.style.left = x + 'px'; ring.style.top = y + 'px';
+    ring.style.setProperty('--ms', HOLD_MS + 'ms'); document.body.append(ring);
+  }
+  function hideRing() { if (ring) { ring.remove(); ring = null; } }
+  function holdOpen(id) { hideRing(); if (down) down.held = true; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} window.openCard38(id); }
+  $('world').addEventListener('pointerdown', ev => {
+    if (ev.button > 0) { down = null; return; }
+    down = { x: ev.clientX, y: ev.clientY, held: false, timer: null };
+    if (titleActive || busy || $('dialog').open) return;
+    const id = whoAt(ev.clientX, ev.clientY);
+    if (!id) return;
+    down.id = id;
+    showRing(ev.clientX, ev.clientY);
+    down.timer = setTimeout(() => { if (down && down.id === id) holdOpen(id); }, HOLD_MS);
+  });
+  $('world').addEventListener('pointermove', ev => { if (down && Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 8) { clearTimeout(down.timer); hideRing(); } });
+  const cancel = () => { if (down) clearTimeout(down.timer); hideRing(); };
+  $('world').addEventListener('pointercancel', () => { cancel(); down = null; });
+  $('world').addEventListener('pointerleave', cancel);
+  // Prawy przycisk myszy (i systemowe długie przytrzymanie na Androidzie): karta.
+  $('world').addEventListener('contextmenu', ev => {
+    ev.preventDefault();
+    if (titleActive || busy || $('dialog').open) return;
+    if (down && down.held) return;
+    const id = whoAt(ev.clientX, ev.clientY);
+    if (id) { if (down) { clearTimeout(down.timer); down.held = true; } holdOpen(id); }
+  });
   $('world').addEventListener('pointerup', ev => {
-    if (!down || titleActive || busy) { down = null; return; }
-    const moved = Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 8;
-    down = null;
-    if (moved) return;
-    const h = hit(ev.clientX, ev.clientY);
-    const r = $('world').getBoundingClientRect(), a = hero();
-    const tx = Math.floor(((ev.clientX - r.left) / cam.scale + Math.round(cam.x)) / T), ty = Math.floor(((ev.clientY - r.top) / cam.scale + Math.round(cam.y)) / T);
-    if (tx === a.x && ty === a.y) tapHero();
-    else if (h?.e) tapEnemy(h.e.id);
+    const d = down; down = null; cancel();
+    if (!d || titleActive || busy) return;
+    if (d.held) { ev.stopImmediatePropagation(); return; }
+    if (Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 8) return;
+    const id = whoAt(ev.clientX, ev.clientY);
+    if (id === 'hero') tapHero();
+    else if (id) tapEnemy(id);
     else if (!fighting() && window.picked38) { window.picked38 = null; render(); }
   });
+  window.holdCard40 = { whoAt, HOLD_MS };
 
   console.log('[enemycard-v38] załadowany — rząd wrogów, zaznaczanie, karta na podwójne kliknięcie.');
 })();

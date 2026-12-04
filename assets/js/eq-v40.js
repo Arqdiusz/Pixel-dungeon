@@ -277,7 +277,7 @@
 <li><b>Stęp:</b> 1 pole na krok, Chaber odpoczywa po drodze.</li>
 <li><b>Galop:</b> kilka pól na krok, męczy Chabra.</li>
 <li><b>Szarża:</b> 15 energii i 6 STA, cel dokładnie 2 pola po prostej, potem bezpieczny odjazd o 2 pola.</li>
-<li><b>Obrona w siodle:</b> +3 energii konia i +6 Twojej staminy.</li>
+<li><b>Obrona w siodle:</b> do +3 energii konia; Twoja stamina po turze rośnie jak przy obronie pieszo.</li>
 <li><b>Rozwój:</b> 3 trafione szarże dają poziom, +5 maks. energii i +2 obrażeń.</li>
 <li><b>Juki:</b> prowiant wozisz przy siodle. Sięgasz po niego, gdy Chaber stoi najwyżej 3 pola od Ciebie.</li></ul></section>`);
     const acts = el('div', 'acts40');
@@ -406,14 +406,45 @@
     return r;
   };
 
+  /* ── Stożek patrzenia bohatera (przy włączonych polach widzenia) ─── */
+  // Ta sama zasada co u wrogów: zasięg wzroku, nic za plecami, teren zasłania.
+  function heroCone(c, dpr, s, sx, sy, m) {
+    const a = hero(), R = viewRange(), vis = new Set();
+    for (let y = a.y - R; y <= a.y + R; y++) for (let x = a.x - R; x <= a.x + R; x++) {
+      if (x < 0 || y < 0 || x >= m.w || y >= m.h || (x === a.x && y === a.y)) continue;
+      if (!blocked(x, y) && visible(a, { x, y })) vis.add(x + ',' + y);
+    }
+    vis.add(a.x + ',' + a.y);
+    c.save(); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = 'rgba(111,180,255,.20)';
+    for (const k of vis) { const [x, y] = k.split(',').map(Number); if (x === a.x && y === a.y) continue; c.fillRect(sx(x) + 1, sy(y) + 1, s - 2, s - 2); }
+    c.strokeStyle = 'rgba(160,210,255,.85)'; c.lineWidth = Math.max(1.5, s / 16); c.setLineDash([s / 6, s / 8]); c.beginPath();
+    for (const k of vis) {
+      const [x, y] = k.split(',').map(Number), X = sx(x), Y = sy(y);
+      if (!vis.has(x + ',' + (y - 1))) { c.moveTo(X, Y); c.lineTo(X + s, Y); }
+      if (!vis.has(x + ',' + (y + 1))) { c.moveTo(X, Y + s); c.lineTo(X + s, Y + s); }
+      if (!vis.has((x - 1) + ',' + y)) { c.moveTo(X, Y); c.lineTo(X, Y + s); }
+      if (!vis.has((x + 1) + ',' + y)) { c.moveTo(X + s, Y); c.lineTo(X + s, Y + s); }
+    }
+    c.stroke(); c.setLineDash([]);
+    // Strzałka kierunku patrzenia przed bohaterem.
+    const [dx, dy] = vector(a), cx = sx(a.x) + s / 2 + dx * s * .62, cy = sy(a.y) + s / 2 + dy * s * .62, u = s / 32;
+    c.translate(cx, cy); c.rotate(Math.atan2(dy, dx));
+    c.fillStyle = '#a0d2ff'; c.strokeStyle = '#1b2a3a'; c.lineWidth = Math.max(1, 1.4 * u);
+    c.beginPath(); c.moveTo(6 * u, 0); c.lineTo(-4 * u, -5 * u); c.lineTo(-2 * u, 0); c.lineTo(-4 * u, 5 * u); c.closePath(); c.fill(); c.stroke();
+    c.restore();
+  }
+
   /* ── Worki na mapie ──────────────────────────────────────────── */
   const _draw = draw;
   draw = function (...args) {
     const r = _draw.apply(this, args);
     if (!S || titleActive || !map()) return r;
-    const m = map(); if (!m.drops || !m.drops.length) return r;
+    const m = map();
     const c = $('world').getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2), s = T * cam.scale;
     const sx = x => (x * T - Math.round(cam.x)) * cam.scale, sy = y => (y * T - Math.round(cam.y)) * cam.scale;
+    if (showVision && !replay) heroCone(c, dpr, s, sx, sy, m);
+    if (!m.drops || !m.drops.length) return r;
     const groups = {};
     for (const d of m.drops) (groups[d.x + ',' + d.y] ??= []).push(d);
     c.save(); c.setTransform(dpr, 0, 0, dpr, 0, 0);

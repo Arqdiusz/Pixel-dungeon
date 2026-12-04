@@ -286,3 +286,14 @@ body.v40 #fsNote{display:flex;align-items:center;gap:8px;margin-top:10px;font:13
 body.v40 #fsNote[hidden]{display:none!important}
 body.v40 #fsNote b{color:var(--ink)}
 body.v40 #fsNote button{flex:none;margin-left:auto;min-height:32px;padding:4px 10px;font:700 13px var(--body)!important;color:var(--ink)!important;background:var(--parch2)!important;border:1px solid var(--frame)!important;border-radius:2px!important;box-shadow:none!important}
+
+/* Przytrzymanie postaci: pierścień, który się wypełnia (karta po 0,45 s) */
+#world{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hold40{position:fixed;z-index:70;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(#f4ead2 calc(var(--p,0)*1%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 15px,#000 16px);mask:radial-gradient(circle,transparent 15px,#000 16px);
+  box-shadow:0 0 0 2px rgba(43,29,18,.55);opacity:0;animation:hold40 330ms linear 120ms forwards,hold40o 1ms linear 120ms forwards}
+@keyframes hold40o{to{opacity:.95}}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+@keyframes hold40{from{--p:0}to{--p:100}}
+@media (prefers-reduced-motion:reduce){.hold40{animation:none;--p:100;opacity:.6}}
+body.v39 .ax39.pressing{transform:scale(.94);transition:transform .45s}

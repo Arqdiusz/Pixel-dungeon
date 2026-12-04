@@ -44,7 +44,7 @@ let eye=action($('toolRow'),'eye','Pola widzenia',()=>{if(busy)return;showVision
 
 action($('toolRow'),'camera','Wycentruj',()=>{if(busy)return;cam.follow=true;draw()});
 
-action($('toolRow'),'shield','Obrona [E]\n+6 STA, redukcja 50%, parowanie. W siodle dodatkowo +3 energii konia.',defend);
+action($('toolRow'),'shield','Obrona [E]\nPo turze 1,5× regeneracji STA, redukcja 50%, parowanie. W siodle dodatkowo do +3 energii konia.',defend);
 
 let ub=action($('toolRow'),'undo','Cofnij [Z]',undo,'round','<small id="undoCount"></small>');
 

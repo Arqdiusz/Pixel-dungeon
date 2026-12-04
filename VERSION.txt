@@ -1,1 +1,1 @@
-v40 — jeden wygląd całej gry („Skóra i pergamin”) i nowy ekwipunek: arsenał, pas, juki, worki z łupem
+v40.1 — stożek patrzenia bohatera, karta postaci po przytrzymaniu, obrona odnawia staminę
