@@ -5,6 +5,43 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v40 — jeden wygląd całej gry i nowy ekwipunek ✅
+
+**Data:** 2026-12-04
+
+### Wygląd (kierunek A „Skóra i pergamin” wszędzie)
+- Wszystkie okna jako pergaminowy arkusz z krzyżykiem w rogu (jak karty): postać, ekwipunek, Chaber, obóz, mapy i zadania, kronika, pomoc, menu, rozmowy, nagrody.
+- Rozmowy: portrety SVG mówców (Dobromir, Brunon, ksiądz Mateusz, kupiec, mieszkańcy), dymek z wypowiedzią, wybory jako karty z numerem w wosku.
+- Mapa lokalna narysowana na pergaminie, z legendą (Ty, rozmówcy, wrogowie, wyjścia, worki, las).
+- Ekran startowy: pergaminowy panel, czerwony przycisk „Nowa gra”, nowa notka o wersji.
+- Karty (wróg, bohater, przedmiot, worek) są teraz w górnej warstwie: otwierają się także nad oknami.
+- W prologu portret i karta pokazują Dobromira (wcześniej zawsze giermka); postać rysuje się w tym, co ma na sobie.
+
+### Ekwipunek
+- Zakładki: Postać · Ekwipunek · Chaber (klawisz I nadal otwiera ekwipunek).
+- Ekwipunek: ramki jak w PoE na przygaszonej sylwetce — głowa, tułów, pas, nogi, buty, broń, tarcza, pierścień, juki. Pod spodem cechy, aktywne zestawy, Sakwa (10 miejsc), Pas, Juki przy siodle, Przedmioty fabularne.
+- Arsenał: 11 broni, 4 tarcze, 6 hełmów, 6 zbroi, 6 spodni, 6 par butów, 3 pasy, 4 pierścienie. Ikony to te same rysunki, które widać na postaci.
+- Losowe przedmioty: jakość (Zużyty −1, Dobry +1, Mistrzowski +2), przydomki (Wilka, Niedźwiedzia, Dzika, Lisa, Rysia), rzadkość Zwykły–Epicki.
+- 6 unikatów (Legendarne): Maul Brunona (wypada z Brunona), Buzdygan Proboszcza (nagroda od księdza Mateusza); Miecz i Tarcza Dobromira, Skóra Alfy i Trzewiki Gońca czekają na swoje zadania.
+- Wymagania: poziom blokuje przedmiot (widzisz, co daje), Siła: −25% premii za każdy brakujący punkt (liczy się Siła bez ekwipunku).
+- Zestawy: Strój wędrowca, Zbójnicki ekwipunek, Straż Dobromira, Rycerz zakonny — premie za 2 i 4 części.
+- Broń dwuręczna zdejmuje tarczę; włócznia pieszo sięga na 2 pola zwykłym i mocnym ciosem.
+- Karta przedmiotu: wymagania, cechy (z ucięciem za brak Siły), porównanie z tym, co masz na sobie, zestaw, opis, akcje (Załóż / Zdejmij / Zabierz / Wyrzuć z potwierdzeniem / Wypij / Do pasa / Zjedz).
+- Pas: w walce pijesz tylko z pasa (Poty pokazują pas). Pierwsze mikstury trafiają do pasa, reszta do sakwy.
+- Juki: prowiant (porcje, mięso, owoce, warzywa) przy siodle, 6 miejsc, dostępne gdy Chaber jest do 3 pól. W sakwie najwyżej 2 sztuki jedzenia. Obóz: zjedz porcję, przyrządź prowiant z juków; odpoczynek dobiera porcje także z sakwy.
+- Łup: po walce zostaje worek na mapie. Monety zbierasz od razu („+N monet”), resztę z karty worka albo „Zabierz wszystko”. Łup zależy od rodzaju wroga; wilki zostawiają mięso.
+- Pomoc: nowy temat „Ekwipunek i łup”.
+
+### Zapis
+- Stare zapisy działają: przedmioty przechodzą na nowy arsenał, torba zamienia się w monety, dostajesz pas sznurkowy i trzewiki, mikstury trafiają do pasa.
+- Przedmioty startowe zachowują swój balans (Wysłużony miecz Dobromira: +2 Siły, +2% parowania).
+
+### Do zrobienia
+- Zadania dla Miecza i Tarczy Dobromira, wilk alfa, eskorta kupca.
+- Mapy 48×48, odsyłanie konia z walki.
+
+---
+
 ## v39 — interfejs „Skóra i pergamin” ✅
 
 **Data:** 2026-12-04

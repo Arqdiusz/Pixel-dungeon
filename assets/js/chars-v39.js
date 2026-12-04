@@ -651,12 +651,18 @@ const TYPE39={
 };
 const cache=new Map();
 function strip(svg){return svg.replace(/ role="img" aria-label="[^"]*"/,' aria-hidden="true"')}
-function heroEq(noWeapon){
- const q=(window.S&&S.p&&S.p.eq)||{};
- const eq={helm:q.helm?'cap':'none',armor:q.armor?((q.armor.rarity||0)>=2?'gambeson':'tunic'):'tunic',pants:'worn',boots:'shoes',
-  weapon:noWeapon?'none':(q.weapon?'sword':'none'),left:noWeapon?'none':(q.left?'round':'none')};
- return eq;
+// Ekwipunek bohatera (S.p.eq, model v40) → klucze rysunku.
+function heroLook(noWeapon,eqOverride){
+ const q=eqOverride||(typeof S!=='undefined'&&S&&S.p&&S.p.eq)||{}, G=HEROES.giermek;
+ const b=(slot,def)=>q[slot]&&q[slot].base?q[slot].base:def;
+ const eq={helm:b('helm','none'),armor:b('armor','shirt'),pants:b('pants','linen'),boots:b('boots','lapcie'),
+  weapon:noWeapon?'none':b('weapon','none'),left:noWeapon?'none':b('left','none')};
+ if(q.armor&&q.armor.col)eq.col=q.armor.col;
+ let C=G;
+ if(q.left&&q.left.look==='dobromir'){const D=HEROES.dobromir.look;C={...G,look:{...G.look,herald:D.herald,herald2:D.herald2}}}
+ return {C,eq};
 }
+function heroEq(noWeapon){return heroLook(noWeapon).eq}
 function personOf(e){
  const t=window.TYPES&&TYPES[e.type], m=(t&&TYPE39[t.name])||{weapon:'club'};
  if(m.beast) return {beast:beastRoll(m.beast,hash(e.id))};
@@ -664,30 +670,100 @@ function personOf(e){
  const B=bandit(hash(e.id)), eq={...B.eq,weapon:m.weapon,left:'none'};
  return {C:B,eq};
 }
-// mode: 'full' (cała postać z bronią), 'portrait' (popiersie bez broni)
+// mode: 'full' (cała postać z bronią), 'bare' (cała bez broni), 'portrait' (popiersie bez broni), 'face'
 function svgFor(ent,mode){
  const isHero=ent==='hero';
  if(mode==='face') return svgFor(ent,'portrait').replace(/viewBox="[^"]*"/,'viewBox="62 32 76 76"');
- const key=(isHero?'hero:'+JSON.stringify(heroEq(false)):'e:'+ent.id)+':'+mode;
+ let H=isHero?heroLook(mode!=='full'):null;
+ // W prologu prowadzisz Dobromira: rysuj jego, z jego ekwipunkiem.
+ if(isHero&&typeof asMaster==='function'&&asMaster()&&typeof S!=='undefined'&&S.master){const D=HEROES.dobromir,q=S.master.eq||{},nw=mode!=='full';
+  H={C:D,eq:{...D.eq,helm:q.helm?q.helm.base:'none',armor:q.armor?q.armor.base:D.eq.armor,weapon:nw?'none':(q.weapon?q.weapon.base:'none'),left:nw?'none':(q.left?q.left.base:'none')}}}
+ const key=(isHero?'hero:'+JSON.stringify(H.eq)+(H.C===HEROES.dobromir?'D':H.C!==HEROES.giermek?'d':''):'e:'+ent.id)+':'+mode;
  if(cache.has(key)) return cache.get(key);
  let out;
- if(isHero){const eq=heroEq(mode==='portrait');out=figure(HEROES.giermek,eq,mode==='portrait'?'portrait':undefined)}
+ if(isHero) out=figure(H.C,H.eq,mode==='portrait'?'portrait':undefined);
  else{const P=personOf(ent);
   if(P.beast) out=beast(P.beast);
-  else{const eq=mode==='portrait'?{...P.eq,weapon:'none',left:'none'}:P.eq;out=figure(P.C,eq,mode==='portrait'?'portrait':undefined)}}
+  else{const eq=mode!=='full'?{...P.eq,weapon:'none',left:'none'}:P.eq;out=figure(P.C,eq,mode==='portrait'?'portrait':undefined)}}
  out=strip(out);cache.set(key,out);return out;
 }
-// Ikona przedmiotu: ten sam rysunek co na postaci.
-function itemSVG(slot){
- const G=HEROES.giermek,base={helm:'none',armor:'tunic',pants:'worn',weapon:'none',left:'none',boots:'shoes'};
- const tight=(inner,vb)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
- if(slot==='weapon') return tight(weapon('sword'),'-16 -112 32 132');
- if(slot==='left') return tight(shield('round',G.look),'-34 -34 68 68');
- if(slot==='helm') return tight(helm({...base,helm:'cap'}),'66 0 68 68');
- const m=figure(G,{...base,_only:slot==='pants'?'pants':'armor',armor:'tunic'});
- return m.replace(/viewBox="[^"]*"/,slot==='pants'?'viewBox="60 196 80 80"':'viewBox="30 92 140 140"').replace(/ role="img" aria-label="[^"]*"/,' aria-hidden="true"');
+// Portret mówcy w rozmowach (typ z say()).
+function speaker(type,name){
+ const nm=String(name||'');
+ const k='sp:'+type+':'+nm;
+ if(cache.has(k)) return cache.get(k);
+ let C=null,eq=null;
+ if(type===-1) return svgFor('hero','face');
+ if(type===10||/Dobromir/.test(nm)) C=HEROES.dobromir;
+ else if(type===5||/Brunon/.test(nm)) C=HEROES.brunon;
+ else if(type===8||/Mateusz|Ksiądz/.test(nm)) C=HEROES.mateusz;
+ else if(type===9||/Kupiec|Woźnica/.test(nm)) C=HEROES.kupiec;
+ else if(/a\b|a,/.test(nm.split(/[ ,]/)[0]+' ')&&!/Kuba|Barnaba/.test(nm)) C=HEROES.jagna;
+ else if(type===6||/Strażnik/.test(nm)){const B=bandit(hash(nm));C=B;eq={...B.eq,helm:'nasal',weapon:'none',left:'none'}}
+ else C=HEROES.rolnik;
+ eq=eq||{...C.eq,weapon:'none',left:'none'};
+ const out=strip(figure(C,eq,'portrait')).replace(/viewBox="[^"]*"/,'viewBox="62 32 76 76"');
+ cache.set(k,out);return out;
 }
-window.Chars39={svgFor,itemSVG,HEROES,figure,weapon,shield,helm,bandit,beast,beastRoll};
+// Dopasowanie kadru ikony do rysunku (getBBox w ukrytym SVG).
+let fitHost=null;
+function tight(inner,pad,sq,minS){
+ if(!fitHost){fitHost=document.createElement('div');fitHost.setAttribute('aria-hidden','true');fitHost.style.cssText='position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden;visibility:hidden';document.body.append(fitHost)}
+ fitHost.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><g>${inner}</g></svg>`;
+ let bb;try{bb=fitHost.querySelector('svg>g').getBBox()}catch(e){bb={x:0,y:0,width:100,height:100}}
+ let x=bb.x-pad,y=bb.y-pad,w=bb.width+2*pad,h=bb.height+2*pad;
+ if(sq){const s=Math.max(w,h,minS||0);x-=(s-w)/2;y-=(s-h)/2;w=h=s}
+ fitHost.innerHTML='';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" aria-hidden="true" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+}
+const RINGS={copper:['#b87333',null],amber:['#b8892f','#d98a1f'],sapphire:['#c9ccd0','#3f6fb8'],gold:['#d9b55a','#b8402f']};
+const BELTS={rope:['#b79b5e','#8a6a3a',2],leather:['#7a4d2a','#d9b55a',3],soldier:['#4f3420','#c9a24a',4]};
+function ringSVG(b){const [band,gem]=RINGS[b]||RINGS.copper;return `<circle cx="24" cy="29" r="11" fill="none" stroke="${band}" stroke-width="5"/><circle cx="24" cy="29" r="11" fill="none" stroke="#2a1d12" stroke-width="1.2"/><circle cx="24" cy="29" r="13.6" fill="none" stroke="#2a1d12" stroke-width="1.2"/><circle cx="24" cy="29" r="8.4" fill="none" stroke="#2a1d12" stroke-width="1.2"/>`+(gem?`<path d="M19 15l5-6 5 6-5 4z" fill="${gem}" stroke="#2a1d12" stroke-width="1.6" stroke-linejoin="round"/>`:'')}
+function beltSVG(b,wide){const [c,buckle,n]=BELTS[b]||BELTS.rope;const W=wide?96:44,x0=wide?2:2;
+ let s=`<path d="M${x0} 20h${W}v9H${x0}z" fill="${c}" stroke="#2a1d12" stroke-width="2" stroke-linejoin="round"/><rect x="${x0+W/2-6}" y="17" width="12" height="15" rx="2" fill="${buckle}" stroke="#2a1d12" stroke-width="2"/><rect x="${x0+W/2-3}" y="20" width="6" height="9" fill="${c}" stroke="#2a1d12" stroke-width="1.5"/>`;
+ if(wide)for(let i=0;i<n;i++){const x=x0+10+i*((W-20)/(Math.max(1,n-1)))-((n===1)?0:0);s+=`<path d="M${x-3} 29v6l-1.5 2.5h9L${x+4.5} 35v-6z" fill="#a88a5f" stroke="#2a1d12" stroke-width="1.3"/>`}
+ return s}
+const POTC={hp:'#c0473b',sta:'#d3a23a',power:'#3f6fb8'};
+function potionSVG(k){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 1 40 44" aria-hidden="true"><path d="M19 6h10v4h-1v7c6 2 10 7 10 13 0 8-6 13-14 13S10 38 10 30c0-6 4-11 10-13v-7h-1z" fill="#d9e3e6" stroke="#2a1d12" stroke-width="2" stroke-linejoin="round"/><path d="M12.6 28c1-.6 3-1 5-.4 3 1 5 1 8 0 3-1 6-.8 9.8.4.4 7-4.8 13-11.4 13S12 37 12.6 28z" fill="${POTC[k]||POTC.hp}"/><path d="M15 32c1 3 3 5 6 6" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="18" y="3" width="12" height="5" rx="1.5" fill="#8a5a33" stroke="#2a1d12" stroke-width="2"/></svg>`}
+const MISC={
+ ration:'<path d="M7 30c0-8 8-14 17-14s17 6 17 14c0 4-3 6-6 6H13c-3 0-6-2-6-6z" fill="#c9924a"/><path d="M16 21l3 6M24 19v7M32 21l-3 6" stroke-width="1.8"/>',
+ fruit:'<path d="M24 16c-4-3-14-2-14 9 0 9 6 15 10 15 2 0 3-1 4-1s2 1 4 1c4 0 10-6 10-15 0-11-10-12-14-9z" fill="#b8402f"/><path d="M24 16c0-4 1-7 4-9"/><path d="M26 11c4-3 8-2 9 0-3 2-6 2-9 0z" fill="#5f8a3a"/><path d="M15 23c1-2 3-3 5-3" stroke="#fff" stroke-opacity=".7"/>',
+ veggie:'<path d="M14 18c4-6 16-6 20 0 3 5 1 13-4 18-3 3-9 3-12 0-5-5-7-13-4-18z" fill="#d98a2f"/><path d="M24 14c-2-4-6-6-9-6 1 4 4 6 9 6zM24 14c2-4 6-6 9-6-1 4-4 6-9 6zM24 14V7" fill="#5f8a3a"/><path d="M18 24h5M20 30h6" stroke-opacity=".5"/>',
+ meat:'<path d="M14 30c-6-6-3-18 8-20 9-2 16 6 14 14-2 7-10 10-16 9z" fill="#b5523e"/><path d="M18 31l-8 8" stroke-width="5"/><path d="M18 31l-8 8" stroke="#efe3c6" stroke-width="2.6"/><circle cx="8.5" cy="40.5" r="3" fill="#efe3c6"/><path d="M20 18c4-2 9 0 10 4" stroke="#e8a08e"/>',
+ chalice:'<path d="M13 8h22c0 12-4 18-11 18S13 20 13 8z" fill="#d9b55a"/><path d="M24 26v8"/><path d="M15 40c0-4 4-6 9-6s9 2 9 6z" fill="#d9b55a"/><circle cx="24" cy="15" r="2.5" fill="#b8402f"/>',
+ book:'<path d="M10 8h24a4 4 0 0 1 4 4v28H14a4 4 0 0 1-4-4z" fill="#7b3a2c"/><path d="M14 40a4 4 0 0 1-4-4 4 4 0 0 1 4-4h24" fill="#efe3c6"/><path d="M18 14h14v10H18z" stroke="#d9b55a"/><path d="M25 16v6M22 19h6" stroke="#d9b55a"/>',
+ sack:'<path d="M14 18c-6 5-8 12-6 18 2 5 8 7 16 7s14-2 16-7c2-6 0-13-6-18z" fill="#a8844f"/><path d="M15 18c2-3 16-3 18 0l-3 3H18z" fill="#8a6a3a"/><path d="M17 12c3 2 11 2 14 0l-3 6H20z" fill="#a8844f"/><path d="M18 19c4 1 8 1 12 0" stroke="#5a3d24"/><path d="M14 30c3 2 6 2 9 1" stroke-opacity=".35"/>',
+ juki:'<path d="M6 14h36v6H6z" fill="#6b4426"/><path d="M7 20h14v18H7zM27 20h14v18H27z" fill="#9a7346"/><path d="M7 26h14M27 26h14"/><circle cx="14" cy="31" r="1.8" fill="#d9b55a"/><circle cx="34" cy="31" r="1.8" fill="#d9b55a"/>',
+ coin:'<circle cx="24" cy="24" r="14" fill="#d9b55a"/><circle cx="24" cy="24" r="10" fill="none" stroke="#8a5d0c" stroke-width="1.6"/><path d="M24 17v14M20 20h7a3 3 0 0 1 0 6h-6a3 3 0 0 0 0 6h7" stroke="#8a5d0c" stroke-width="1.8"/>'
+};
+function miscSVG(k){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 44 44" aria-hidden="true"><g fill="none" stroke="#2a1d12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${MISC[k]||MISC.sack}</g></svg>`}
+// Ikona przedmiotu: ten sam rysunek co na postaci. it: przedmiot v40 albo nazwa slotu (pusty slot).
+// mode: 'tile' (kwadrat, broń ukośnie) albo 'slot' (broń pionowo, dopasowana do ramki).
+function itemSVG(it,mode='tile'){
+ if(typeof it==='string') it={slot:it,base:{weapon:'sword',left:'round',helm:'cap',armor:'tunic',pants:'worn',boots:'shoes',belt:'rope',ring:'copper'}[it]};
+ if(!it) return '';
+ if(it.kind==='potion') return potionSVG(it.potion);
+ if(it.kind==='food') return miscSVG(it.food);
+ if(it.kind==='quest') return miscSVG(it.questId==='chalice'?'chalice':'book');
+ if(it.kind==='gold') return miscSVG('coin');
+ const key='it:'+mode+':'+it.slot+':'+it.base+':'+(it.look||'')+':'+(it.col||'');
+ if(cache.has(key)) return cache.get(key);
+ const G=HEROES.giermek, base={helm:'none',armor:'tunic',pants:'worn',weapon:'none',left:'none',boots:'shoes'};
+ const fromFig=(svg,pad)=>{const m=svg.match(/^<svg[^>]*>([\s\S]*)<\/svg>$/);return tight(m[1],pad,true)};
+ let out='';
+ const s=it.slot,b=it.base;
+ if(s==='weapon') out=mode==='slot'?tight(weapon(b),6,false):tight(`<g transform="rotate(${['maul','great','spear','staff'].includes(b)?32:40})">${weapon(b)}</g>`,7,true);
+ else if(s==='left'){const look=it.look==='dobromir'?{...G.look,herald:HEROES.dobromir.look.herald,herald2:HEROES.dobromir.look.herald2}:G.look;out=tight(shield(b,look),5,true)}
+ else if(s==='helm') out=tight(helm({...base,helm:b}),5,true);
+ else if(s==='armor') out=fromFig(figure(G,{...base,armor:b,_only:'armor',...(it.col?{col:it.col}:{})}),6);
+ else if(s==='pants') out=fromFig(figure(G,{...base,pants:b,_only:'pants'}),6);
+ else if(s==='boots') out=fromFig(figure(G,{...base,boots:b,_only:'boots'}),6);
+ else if(s==='belt') out=mode==='slot'?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 12 100 30" aria-hidden="true">${beltSVG(b,true)}</svg>`:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 6 48 36" aria-hidden="true">${beltSVG(b,false)}</svg>`;
+ else if(s==='ring') out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 5 36 38" aria-hidden="true">${ringSVG(b)}</svg>`;
+ cache.set(key,out);return out;
+}
+const flush=()=>{for(const k of [...cache.keys()])if(k.startsWith('hero:'))cache.delete(k)};
+window.Chars39={svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,figure,weapon,shield,helm,bandit,beast,beastRoll};
 
 console.log('[chars-v39] załadowany — postacie SVG.');
 })();

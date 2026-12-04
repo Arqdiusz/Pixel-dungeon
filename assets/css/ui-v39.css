@@ -97,8 +97,11 @@ body.v39 .pot39List b{font-size:12.5px}
 body.v39 .pot39List small{font-size:11px;color:var(--mut)}
 
 /* Karty na środku (#cardModal od enemycard-v38 i #card39) */
-body.v39 #cardModal,#card39{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(20,12,6,.62)}
-body.v39 #cardModal[hidden],#card39[hidden]{display:none!important}
+body.v39 #cardModal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(20,12,6,.62)}
+dialog#card39{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:12px;box-sizing:border-box;background:transparent;border:0;overflow:hidden}
+dialog#card39[open]{display:flex;align-items:center;justify-content:center}
+dialog#card39::backdrop{background:rgba(20,12,6,.62)}
+body.v39 #cardModal[hidden]{display:none!important}
 body.v39 #cardBody{width:min(380px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 .c39{position:relative;box-sizing:border-box;width:min(380px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;color:#2b1d12;font-family:'Alegreya Sans',system-ui,sans-serif;background:#eadcb9;border:2px solid #4a3220;border-radius:3px;box-shadow:inset 0 0 0 3px #eadcb9,inset 0 0 0 4px #a88a5f,0 12px 40px #000a}
 .c39.card{width:100%}
@@ -143,9 +146,6 @@ body.v39 #cardBody{width:min(380px,100%);max-height:calc(100dvh - 24px);overflow
 .menu39 .icon{width:26px;height:26px;margin:0}
 
 /* Okna dialogowe: skóra z pergaminową ramką */
-body.v39 dialog{background:#2a1c12!important;border:2px solid #b49a72!important;border-radius:3px!important;box-shadow:inset 0 0 0 3px #2a1c12,inset 0 0 0 4px #6b4f30,0 15px 60px #000a!important;color:#efe3c6}
-body.v39 #dialogTitle{font-family:var(--disp);font-weight:700;color:#efe3c6;border-bottom-color:#6b4f30}
-body.v39 dialog button{border-radius:3px}
 body.v39 #tip{background:#eadcb9!important;color:#2b1d12!important;border:2px solid #4a3220!important;border-radius:3px;font-family:var(--body)}
 body.v39 #tip .tiptitle{font:700 17px var(--disp)}
 
@@ -170,9 +170,6 @@ body.v39 #pot39{position:fixed;right:auto;box-sizing:border-box}
 .c39.inpanel{width:100%;max-height:none;overflow:visible;box-shadow:inset 0 0 0 3px #eadcb9,inset 0 0 0 4px #a88a5f;margin-bottom:12px}
 .c39.inpanel .c39Head{padding-right:0}
 /* Przyciski w oknach dialogowych */
-body.v39 dialog button{color:#efe3c6!important;background:#3a2617!important;border:1px solid #8f7652!important;box-shadow:inset 0 1px 0 rgba(255,240,200,.12)!important;font-family:var(--body)}
-body.v39 dialog button:hover,body.v39 dialog button:focus-visible{border-color:#e3c27a!important;background:#4a3220!important}
-body.v39 dialog button[aria-pressed="true"],body.v39 dialog button.active,body.v39 dialog button.on{background:#8e2b20!important;border-color:#e3c27a!important}
 #dialogBody .c39 p{font:14.5px/1.5 'Alegreya Sans',system-ui,sans-serif}
 #dialogBody .c39 .c39Sub{font-size:13px!important}
 #dialogBody .c39 .c39State{font-size:12.5px!important;line-height:1.35!important}

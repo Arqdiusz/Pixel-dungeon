@@ -49,18 +49,20 @@
   window.Lvl39 = { threat, shieldSVG, DIFF };
 
   /* ── Karta na środku ekranu (Card39) ─────────────────────────────── */
-  const modal = el('div', { id: 'card39', hidden: '' });
-  modal.innerHTML = '<section class="c39" role="dialog" aria-modal="true"></section>';
+  // Karta jest osobnym <dialog>: pokazuje się nad oknami (górna warstwa przeglądarki).
+  const modal = el('dialog', { id: 'card39', 'aria-label': 'Karta' });
+  modal.innerHTML = '<section class="c39"></section>';
   document.body.append(modal);
-  const closeCard = () => { modal.hidden = true; modal.firstElementChild.replaceChildren(); };
+  const closeCard = () => { if (modal.open) modal.close(); modal.firstElementChild.replaceChildren(); modal.dispatchEvent(new Event('card39close')); };
   modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.x39')) closeCard(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeCard(); });
+  modal.addEventListener('cancel', e => { e.preventDefault(); closeCard(); });
   const X = '<button class="x39 gcClose" aria-label="Zamknij kartę"><svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg></button>';
   function showCard(html, cls = '') {
     const box = modal.firstElementChild;
     box.className = 'c39 ' + cls;
     box.innerHTML = X + html;
-    modal.hidden = false;
+    if (!modal.open) { hideTip(); modal.showModal(); }
+    box.scrollTop = 0;
     return box;
   }
   // Opis z dymku: pierwsza linia to tytuł, reszta to treść.
@@ -87,7 +89,7 @@
 <div class="c39Body"><div class="c39Fig">${fig}</div><div class="c39Side"><p class="c39State ${o.state[0]}"><i></i><span><b>${o.state[1]}</b> ${o.state[2]}</span></p>${tiles}</div></div>
 <div class="c39List"><span class="c39Kicker">Ataki</span>${rows}</div>`;
   }
-  window.Card39 = { show: showCard, info, build, close: closeCard, esc };
+  window.Card39 = { show: showCard, info, build, close: closeCard, esc, isOpen: () => modal.open, el: modal };
 
   /* ── Nagłówek ────────────────────────────────────────────────────── */
   const head = el('div', { id: 'head39' });
@@ -99,9 +101,9 @@
   // Portret: w eksploracji okno postaci z zakładkami, w walce karta bojowa.
   $('face39').onclick = () => { if (fighting()) openCardFor('hero'); else if (canAct()) panel('character'); };
   $('map39').onclick = () => { if (canAct()) panel('map'); };
-  const MENU = [['person', 'Karta postaci', () => panel('character')], ['bag', 'Sakwa', () => panel('bag')], ['gear', 'Strój i oręż', () => panel('gear')],
-    ['horse', 'Chaber i jazda', () => panel('horse')], ['camp', 'Obóz', () => panel('camp')], ['log', 'Kronika', () => panel('logs')],
-    ['help', 'Pomoc — mechaniki', () => panel('help')], ['full', 'Pełny ekran', () => toggleFullscreen()], ['menu', 'Zapis i opcje', () => panel('menu')]];
+  const MENU = [['person', 'Postać', () => panel('character')], ['bag', 'Ekwipunek', () => panel('gear')], ['horse', 'Chaber', () => panel('horse')],
+    ['camp', 'Obóz', () => panel('camp')], ['map', 'Mapy i zadania', () => panel('map')], ['log', 'Kronika', () => panel('logs')],
+    ['help', 'Pomoc', () => panel('help')], ['full', 'Pełny ekran', () => toggleFullscreen()], ['menu', 'Zapis i opcje', () => panel('menu')]];
   $('menu39').onclick = () => {
     if (!canAct() && !fighting()) return;
     const box = showCard(`<h3 class="c39Title">Menu</h3><div class="menu39">${MENU.map(([k, l], i) => `<button data-i="${i}">${icon(k)}<span>${l}</span></button>`).join('')}</div>`, 'menu');
@@ -136,7 +138,8 @@
   $('controls').append(grid);
   const tool = k => [...$('toolRow').querySelectorAll('button')].find(b => b.querySelector('use')?.getAttribute('href') === '#ic-' + k);
   const undoLeft = () => Math.min(5, history.length + (pending ? 1 : 0));
-  const potions = () => (S.p.bag || []).map((it, i) => [it, i]).filter(([it]) => it.kind === 'potion');
+  // Poty w walce: tylko z pasa (v40). Każde miejsce w pasie to jedna mikstura.
+  const potions = () => (S.p.belt || []).map((k, i) => [{ potion: k, name: (window.Items40 ? Items40.POTNAME[k] : k), qty: 1 }, i]);
   function wait39() {
     if (!canAct() || fighting() || tutorialLock() || S.scene || S.outcome) return;
     addTime(1); log('Czekasz chwilę w miejscu. Świat idzie dalej.'); worldTick(); save(); render();
@@ -168,7 +171,7 @@
     const combat = fighting(), horse = mounted(), list = [];
     const atk = i => $('attack' + i);
     const undoSpec = { icon: 'undo', label: 'Cofnij, zostało ' + undoLeft() + ' z 5', help: 'Cofnij [Z]\nCofasz ostatni ruch. Możesz cofnąć do 5 ruchów wstecz.\nZostało: ' + undoLeft() + ' z 5.', badge: undoLeft() + '<i>/5</i>', cls: 'undo39', disabled: !undoLeft(), run: () => undo() };
-    const pots = potions(), potSpec = { icon: 'pot', label: 'Poty: ' + pots.reduce((s, [it]) => s + (it.qty || 1), 0), help: 'Poty\nMikstury z sakwy. Stuknij, aby wybrać i wypić.\nW walce wypicie kończy Twoją turę.', badge: pots.reduce((s, [it]) => s + (it.qty || 1), 0), sub: 'poty', disabled: !pots.length, cls: 'pot39', run: togglePots };
+    const pots = potions(), potSpec = { icon: 'pot', label: 'Poty: ' + pots.reduce((s, [it]) => s + (it.qty || 1), 0), help: 'Poty\nMikstury z pasa. Stuknij, aby wybrać i wypić.\nW walce wypicie kończy Twoją turę. Pas uzupełnisz z sakwy poza walką.', badge: pots.reduce((s, [it]) => s + (it.qty || 1), 0), sub: 'poty', disabled: !pots.length, cls: 'pot39', run: togglePots };
     if (combat) {
       const a0 = atk(0), a1 = atk(1), a2 = atk(2);
       list.push({ icon: 'weapon', label: horse ? 'Cios z siodła' : 'Zwykły atak', help: a0?.dataset.help, cls: 'primary', disabled: a0?.disabled, run: clickOld(a0) });
@@ -208,9 +211,10 @@
     if (!pop.hidden) { pop.hidden = true; return; }
     const list = potions();
     if (!list.length) return;
-    pop.innerHTML = `<div class="pot39Head"><b>Poty</b><span>stuknij, aby wypić${fighting() ? ' · kończy turę' : ''}</span></div><div class="pot39List">` +
-      list.map(([it, i]) => { const p = POT[it.potion] || ['?', 0, '#888']; return `<button data-i="${i}" aria-label="Wypij: ${esc(it.name)}"><span class="flask39" style="--c:${p[2]}">${icon('pot')}</span><b>+${p[1]} ${p[0]}</b><small>×${it.qty || 1}</small></button>`; }).join('') + '</div>';
-    pop.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { pop.hidden = true; equip(+b.dataset.i); render(); });
+    const capB = window.Items40 ? Items40.beltCap() : list.length;
+    pop.innerHTML = `<div class="pot39Head"><b>Pas · ${list.length}/${capB}</b><span>stuknij, aby wypić${fighting() ? ' · kończy turę' : ''}</span></div><div class="pot39List">` +
+      list.map(([it, i]) => { const p = POT[it.potion] || ['?', 0, '#888']; return `<button data-i="${i}" aria-label="Wypij: ${esc(it.name)}"><span class="flask39">${window.Chars39 ? Chars39.potionSVG(it.potion) : icon('pot')}</span><b>+${p[1]} ${p[0]}</b><small>${esc(it.name)}</small></button>`; }).join('') + '</div>';
+    pop.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { pop.hidden = true; const why = Items40.drink('belt', +b.dataset.i); if (why) log(why, 'miss'); render(); });
     const anchor = grid.querySelector('.pot39');
     pop.hidden = false;
     if (anchor) {

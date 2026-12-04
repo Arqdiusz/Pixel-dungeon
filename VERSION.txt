@@ -1,1 +1,1 @@
-v39 — interfejs „Skóra i pergamin”: nowy HUD, oś tury, karty na środku, ruch stuknięciem
+v40 — jeden wygląd całej gry („Skóra i pergamin”) i nowy ekwipunek: arsenał, pas, juki, worki z łupem
