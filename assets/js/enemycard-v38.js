@@ -30,15 +30,16 @@
     const now = performance.now(), dbl = lastTap.id === id && now - lastTap.t < DOUBLE_MS;
     lastTap = { id, t: dbl ? 0 : now };
     if (fighting()) target = id; else window.picked38 = id;
-    if (dbl) cardId = id;
+    cardId = id;   // v39: karta po jednym stuknięciu
     render();
   }
 
   function tapHero() {
     const now = performance.now(), dbl = lastTap.id === 'hero' && now - lastTap.t < DOUBLE_MS;
     lastTap = { id: 'hero', t: dbl ? 0 : now };
-    if (dbl) { cardId = 'hero'; render(); }
+    cardId = 'hero'; render();   // v39: jedno stuknięcie
   }
+  window.openCard38 = id => { if (id === 'hero') cardId = 'hero'; else { cardId = id; if (fighting()) target = id; else window.picked38 = id; } render(); };
 
   // Krótki opis fabularny ataku specjalnego (mechanika jest wspólna, dopisywana niżej).
   const FLAVOR = {
@@ -74,14 +75,15 @@
     return ['calm', 'Gotowy do walki.', 'Stamina starcza na ' + n + ' ' + plural(n, 'atak', 'ataki', 'ataków') + '.'];
   }
 
-  function enemyCard(e, a, observe) {
+  function enemyCard(e, a, observe) { return Card38.build(enemyData(e, a, observe)); }
+  function enemyData(e, a, observe) {
     const t = TYPES[e.type], sc = e.damageScale || 1;
     const d = t.d.map(v => Math.max(1, Math.floor(v * sc))), sp = d.map(v => Math.ceil(v * 1.5)), re = d.map(v => Math.ceil(v * .5));
     const spCost = t.cost * 2, reCost = Math.max(1, Math.ceil(t.cost / 2));
     const round = S.combat?.round || 1, wait = (3 - round % 3) % 3;
     const spNote = observe ? '⚡ co 3. turę' : e.sta < spCost ? '⚡ brak STA na ten atak' : wait === 0 ? '⚡ w tej turze' : '⚡ za ' + wait + ' ' + (wait === 1 ? 'turę' : 'tury');
-    return Card38.build({
-      title: t.name, close: true, cls: 'foe', badge: lvlBadge(e),
+    return ({
+      title: t.name, close: true, cls: 'foe', badge: lvlBadge(e), observe,
       tags: [].concat(e.boss ? [['boss', 'BOSS']] : [], observe ? [['obs', 'OBSERWACJA']] : []),
       bars: [
         { label: 'Życie', v: e.hp, max: e.max, col: '#ae6554', tip: 'Życie\nGdy spadnie do zera, przeciwnik pada.' },
@@ -153,13 +155,14 @@
     }
     modal.hidden = !cardId;
     if (!cardId) { box.replaceChildren(); draw(); return; }
+    const X39 = '<button class="x39 gcClose" aria-label="Zamknij kartę"><svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg></button>';
     if (cardId === 'hero') {
       const o = Card38.hero(); o.close = true;
-      box.innerHTML = Card38.build(o);
-      portrait(box.querySelector('.gcPortrait'), asMaster() ? 10 : -1);
+      if (window.Card39) box.innerHTML = '<div class="c39 card">' + X39 + Card39.build(o, 'hero') + '</div>';
+      else { box.innerHTML = Card38.build(o); portrait(box.querySelector('.gcPortrait'), asMaster() ? 10 : -1); }
     } else {
-      box.innerHTML = enemyCard(e, a, observe);
-      portrait(box.querySelector('.gcPortrait'), e.type);
+      if (window.Card39) box.innerHTML = '<div class="c39 card">' + X39 + Card39.build(enemyData(e, a, observe), e) + '</div>';
+      else { box.innerHTML = enemyCard(e, a, observe); portrait(box.querySelector('.gcPortrait'), e.type); }
     }
     box.querySelector('.gcClose').onclick = () => { cardId = null; hideTip(); render(); };
     draw();

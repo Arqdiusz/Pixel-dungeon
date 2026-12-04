@@ -5,6 +5,30 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v39 — interfejs „Skóra i pergamin” ✅
+
+**Data:** 2026-12-04
+
+### Dodane
+- Nowy wygląd HUD-u (kierunek A z makiet): nagłówek z portretem SVG, imieniem, poziomem, miejscem i czasem; przyciski Mapa i Menu (menu jako karta z wszystkimi oknami).
+- Paski Życie / Stamina / Chaber pod nagłówkiem; kronika (2 linie) pod mapą; zoom i pola widzenia na rogu mapy.
+- Siatka akcji zależna od trybu: eksploracja (rozmowa, wsiądź/zsiądź, tryb jazdy, obóz, cofnij, czekaj), walka konna (cios, szarża, obrona, zsiądź, poty, cofnij), walka piesza (cios, mocny cios, zamach, obrona, poty, cofnij, wsiądź).
+- „Czekaj” — pomijasz ruch, świat idzie dalej (1 minuta).
+- Cofnij z licznikiem „N/5” na ikonie.
+- Poty: dymek z miksturami z sakwy, wypicie jednym stuknięciem.
+- Oś tury w walce: portrety SVG, tarcza poziomu, kolor stanu, podświetlenie aktywnej postaci.
+- Ruch stuknięciem w walce: podświetlone pola zasięgu, pierwsze stuknięcie pokazuje ścieżkę i koszt, drugie wykonuje ruch.
+- Karty na środku ekranu zamykane krzyżykiem: wróg i bohater po jednym stuknięciu (cała postać SVG z bronią), opis akcji po przytrzymaniu ikony.
+- Znaczniki wrogów na mapie: tarcza z poziomem po lewej od pasków, stan jako mały piksel w prawym dolnym rogu, chwilowy wykrzyknik po zauważeniu.
+- Kamera zawsze trzyma bohatera na środku okna.
+- `chars-v39.js` (silnik postaci SVG), `ui-v39.js`, `ui-v39.css`.
+
+### Do zrobienia w kolejnym kroku
+- Okno ekwipunku w nowym układzie (sloty przy postaci, pas, juki, przedmioty fabularne) razem z arsenałem.
+- Worek z łupem jako karta, mapy 48×48.
+
+---
+
 ## v38 — pixel-art HUD, pasek akcji zależny od trybu, dedupe kroniki 🔧
 
 **Data:** 2026-11-15 (w toku)

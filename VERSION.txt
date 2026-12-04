@@ -1,1 +1,1 @@
-v38 — pixel-art HUD, pasek akcji zależny od trybu, dedupe kroniki
+v39 — interfejs „Skóra i pergamin”: nowy HUD, oś tury, karty na środku, ruch stuknięciem

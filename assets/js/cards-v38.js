@@ -111,8 +111,8 @@ ${tags ? `<div class="gcTags">${tags}</div>` : ''}
     oldPanel(d);
     d.querySelector('.heroPanel')?.remove();
     const box = document.createElement('div');
-    box.innerHTML = build(hero38());
-    portrait(box.querySelector('.gcPortrait'), asMaster() ? 10 : -1);
+    if (window.Card39) box.innerHTML = '<div class="c39 card inpanel">' + Card39.build(hero38(), 'hero') + '</div>';
+    else { box.innerHTML = build(hero38()); portrait(box.querySelector('.gcPortrait'), asMaster() ? 10 : -1); }
     const h = document.createElement('h3'); h.className = 'gcSection'; h.textContent = 'Statystyki szczegółowe';
     d.prepend(box.firstElementChild, h);
   };

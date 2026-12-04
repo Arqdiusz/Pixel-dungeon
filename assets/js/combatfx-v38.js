@@ -49,6 +49,27 @@
     c.fillStyle = col; c.fillRect(Math.round(x) - 3, Math.round(y) - 3, 6, 6);
   }
 
+  const noticed = {}; let redraw = null;
+  const DIFFC = { easy: '#2f6b2a', even: '#b5851f', hard: '#9a2c22' };
+  function lvlShield(c, cx, top, e) {
+    const cls = window.Lvl39 ? Lvl39.threat(e) : 'even', w = 12, h = 14, x = Math.round(cx - w / 2), y = Math.round(top - 3);
+    c.beginPath(); c.moveTo(x + w / 2, y); c.lineTo(x + w, y + 2); c.lineTo(x + w, y + 7); c.quadraticCurveTo(x + w, y + 12, x + w / 2, y + h);
+    c.quadraticCurveTo(x, y + 12, x, y + 7); c.lineTo(x, y + 2); c.closePath();
+    c.fillStyle = DIFFC[cls]; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#1a120c'; c.stroke();
+    c.fillStyle = '#fbf1dc'; c.font = 'bold 9px Georgia,serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(String(e.level), x + w / 2, y + 7); c.textBaseline = 'alphabetic';
+  }
+  function bang(c, cx, top) {
+    const x = Math.round(cx), y = Math.round(top - 6);
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + 9, y + 16); c.lineTo(x - 9, y + 16); c.closePath();
+    c.fillStyle = '#f2c14e'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = '#1a120c'; c.stroke();
+    c.fillStyle = '#1a120c'; c.fillRect(x - 1, y + 5, 2, 6); c.fillRect(x - 1, y + 12.5, 2, 2);
+  }
+  function pixel(c, x, y, col) {
+    c.fillStyle = '#1a120c'; c.fillRect(Math.round(x) - 1, Math.round(y) - 1, 6, 6);
+    c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), 4, 4);
+  }
+
   draw = function () {
     old.draw();
     if (!S || titleActive) return;
@@ -58,16 +79,24 @@
     const combat = replay?.combat ?? fighting();
     const enemies = (replay?.enemies || map().enemies).filter(e => e.hp > 0 && seenNow32(e));
 
-    // Kropki statusu (w walce) — prawy górny róg pola postaci.
+    // v39: tarcza z poziomem po lewej od pasków (na chwilę zastąpiona „!” po zauważeniu),
+    // stan = mały piksel w prawym dolnym rogu postaci (tylko w walce). Nic nie zasłania pasków.
+    const now = performance.now();
+    for (const e of enemies) {
+      const v = entityVisual(e, e.id), [bx, by] = screen(v.x * T + 3, v.y * T - 5), [px, py] = screen(v.x * T + 32, v.y * T + 32);
+      const engaged = combat && S.combat.ids.includes(e.id);
+      if (engaged && !noticed[e.id]) noticed[e.id] = now;
+      if (!engaged && !combat) delete noticed[e.id];
+      const fresh = noticed[e.id] && now - noticed[e.id] < 2600;
+      if (fresh) { bang(c, bx - 9, by + 1); if (!redraw) redraw = setTimeout(() => { redraw = null; draw(); }, 400); }
+      else lvlShield(c, bx - 8, by + 1, e);
+      if (engaged) pixel(c, px - 5, py - 6, enemyStatus38(e)[1]);
+    }
     if (combat) {
-      for (const e of enemies) {
-        if (!S.combat.ids.includes(e.id)) continue;
-        const v = entityVisual(e, e.id), [x, y] = screen(v.x * T + 32, v.y * T);
-        dot(c, x - 3, y + 6, enemyStatus38(e)[1]);
-      }
-      const a = replay?.actor || hero(), v = entityVisual(a, 'actor'), [x, y] = screen(v.x * T + 32, v.y * T);
-      dot(c, x - 3, y + 6, a.guard ? '#6fb4ff' : a.counter ? '#ffd76a' : '#7fe06a');
-    } else if (window.picked38) {
+      const a = replay?.actor || hero(), v = entityVisual(a, 'actor'), [x, y] = screen(v.x * T + 32, v.y * T + 32);
+      if (a.guard || a.counter) pixel(c, x - 5, y - 6, a.guard ? '#6fb4ff' : '#ffd76a');
+    } else for (const k in noticed) delete noticed[k];
+    if (!combat && window.picked38) {
       const e = enemies.find(x => x.id === window.picked38);
       if (e) {
         const v = entityVisual(e, e.id), [x, y] = screen(v.x * T, v.y * T);
