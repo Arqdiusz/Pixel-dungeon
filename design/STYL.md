@@ -58,4 +58,11 @@ Stopa budynku jest ciemniejsza (`rgba(30,18,6,.12)`) i zablokowana. Pas pod okap
 - `design/postacie.html`: wszystkie postacie generowane z kodu gry, z opisem i kolorami. Artefakty źródłowe: [Osiłki pół-chibi](https://claude.ai/artifact/QYS1Qi3zvnWjP9g6knrjCX), [Sylwetki kobiet](https://claude.ai/artifact/WB2b3xu8FGvoNCmAdMDuCb), [Sympatia i łaziebne](https://claude.ai/artifact/GnRYf54KxiHmseCpzBxxBw), [Twarze Giermka](https://claude.ai/artifact/CXYKHnq1NUoupngKuFKmU), [Nosy Giermka](https://claude.ai/artifact/99ugF83qbmijiumzZkEgrg).
 - `design/ui.html`: zrzut ekranu gry v41.0 z układem UI. Artefakty: [Nowe UI — Ostatnia droga](https://claude.ai/artifact/2TLtEqMYR8nzTBsfbsUCX3), [Karta przeciwnika](https://claude.ai/artifact/R2QMexKyNjzjKHkPUzvVyL), [Arsenał i ekwipunek](https://claude.ai/artifact/DAt4RjyMc1NREo7Pw7iPhi).
 - `design/wioska/index.html`: projekt wsi Brzeziny (mapa, przejścia, zasłanianie, generator budynków, fauna). Otwieraj przez serwer lokalny albo bezpośrednio, pliki js leżą obok. Artefakt: [Brzeziny — projekt wioski](https://claude.ai/artifact/9WyFgS1q2b3ek73fjwS4PG).
-- Artefakty są prywatne, otwierają się tylko u autora. Zawsze obowiązuje kopia w repozytorium.
+- `design/zrodla/`: pełne kopie artefaktów-źródeł (samodzielne pliki HTML, działają offline). To tu są generatory wyglądu, z których powstał kod gry:
+  - `osilki-pol-chibi.html`: bohaterowie i rozbójnicy, proporcje pół-chibi, wymienne wyposażenie.
+  - `sylwetki-kobiet.html`: typy sylwetek kobiet (szczupła, normalna, gruba, popiersia).
+  - `sympatia-i-laziebne.html`: twarze Zosi, Marysi, Hanki i łaziebnych.
+  - `twarze-giermka.html`, `nosy-giermka.html`: rysy twarzy i nosy Giermka.
+  - `arsenal-i-ekwipunek.html`: broń, tarcze, hełmy i pancerze.
+  - `karta-przeciwnika.html`: układ karty wroga (wersja C2, przyjęta do gry).
+- Artefakty w sieci są prywatne, otwierają się tylko u autora. Obowiązują kopie w repozytorium. Kod gry, który z nich korzysta: `assets/js/chars-v39.js` (postacie), `assets/js/eq-v40.js` i `items-v40.js` (ekwipunek).

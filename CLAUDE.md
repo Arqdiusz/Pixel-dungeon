@@ -7,7 +7,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - `index.html`, `game.html`: ramka 420×840 i właściwa gra (lista skryptów, kolejność ma znaczenie).
 - `assets/js/*.js`: klasyczne skrypty `defer`, bez import/export. Rdzeń: core, world-1/2, combat, story, equipment, ui, render-1/2, init-01..03. Warstwy wersji: v33-world, travel/survival/turnbased/ui/cards/eq/items-v3x..v40, chars-v39 (postacie SVG), village-v41 (wieś).
 - `assets/css/`: game.css, ui-v39.css, ui-v40.css, viewport.css.
-- `design/`: zaakceptowane wzorce i `STYL.md`. `CODE-MAP.md`: gdzie jest dana funkcja. `CHANGELOG.md`, `VERSION.txt`. `tools/bump-version.py`.
+- `design/`: zaakceptowane wzorce, `STYL.md` i `zrodla/` (pełne generatory postaci, twarzy, ekwipunku, karty wroga). `CODE-MAP.md`: gdzie jest dana funkcja. `CHANGELOG.md`, `VERSION.txt`. `tools/bump-version.py`.
 - `.scratch/` (gitignore): brudnopisy i skrypty zrzutów ekranu Playwright.
 
 ## Zasady

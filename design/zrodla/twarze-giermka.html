@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twarze Giermka</title>
+<style>
+:root{--p:#eee2c5;--s:"Palatino Linotype","Book Antiqua",Georgia,serif;--accent:#ffe2a1;--bg:#0a110d;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--p);font:14px system-ui}
+body{padding:24px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+h1{font:normal 28px var(--s);margin:0 0 6px}
+h2{font:normal 22px var(--s);color:var(--accent);margin:0 0 6px}
+p{color:#c3cbb3;line-height:1.6;margin:0 0 10px;max-width:66ch}
+section{border-top:1px solid #2c3a2f;padding-top:22px}
+.heroes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.heroes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.heroes{grid-template-columns:1fr}}
+.card{background:#0f1a14;border:1px solid #243228;padding:12px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font:normal 19px var(--s)}
+.card small{color:#9aa58c;font-size:12px;line-height:1.45}
+.fig{background:radial-gradient(circle at 50% 40%,#2b4230,#152119 72%);border:1px solid #2f4535}
+.fig svg{display:block;width:100%;height:auto}
+.row{display:flex;gap:10px;align-items:flex-end}
+.portrait{background:#293d2b;border:2px solid #bba16b88;flex-shrink:0;width:84px;height:92px}
+.portrait svg{display:block;width:100%;height:100%}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:700px){.stage{grid-template-columns:1fr}}
+.controls{display:flex;flex-direction:column;gap:9px}
+.controls label{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:#c9b77d}
+.controls select{font:15px system-ui;color:var(--p);background:#16241b;border:2px solid #6f6342;padding:7px 10px;min-width:0}
+button.act{font:14px system-ui;color:var(--p);background:#26382c;border:2px solid #6f6342;padding:8px 14px;cursor:pointer}
+.bandits{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.bandit{background:#0f1a14;border:1px solid #243228;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:inherit;font:inherit}
+.bandit:hover,.bandit:focus-visible{border-color:#6f6342}
+.bandit svg{width:100%;height:auto;display:block}
+.bandit span{font-size:12px;color:#c3cbb3;text-align:center;line-height:1.3}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.faces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.faces{grid-template-columns:1fr}}
+.card.cur{opacity:.8}
+.tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c9b77d}
+.close{background:radial-gradient(circle at 50% 40%,#2b4230,#152119 72%);border:1px solid #2f4535}
+.close svg{display:block;width:100%;height:auto}
+.minis{display:flex;gap:6px}
+.minis .portrait{width:64px;height:70px}
+.meter{display:flex;align-items:center;gap:6px;font-size:11px;color:#9aa58c}
+.meter i{flex:1;height:6px;background:#1c2a20;border:1px solid #33453a;position:relative}
+.meter i b{position:absolute;inset:0 auto 0 0;background:#c9a35a}
+ul.tr{margin:0;padding-left:16px;color:#c3cbb3;font-size:12.5px;line-height:1.5}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="mail" width="5" height="4.2" patternUnits="userSpaceOnUse"><rect width="5" height="4.2" fill="#8f989c"/><path d="M0 2.6a2.5 2.1 0 0 1 5 0" fill="none" stroke="#545d62" stroke-width=".9"/></pattern>
+<pattern id="quilt" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#cdb98a"/><path d="M4 0v8" stroke="#a8925f" stroke-width="1"/></pattern>
+</defs></svg>
+<main>
+<header>
+<h1>Twarze Giermka</h1>
+<p>Trzy propozycje twarzy naszego bohatera: trochę giga chad, trochę chłopak z sąsiedztwa. Ciało i strój zostają bez zmian, zmienia się tylko głowa (szczęka, oczy, brwi, usta, fryzura) i odrobinę szyja. Pierwsza karta to obecna twarz do porównania. Pod każdą twarzą są małe portrety w hełmach, żeby było widać, że twarz trzyma charakter także pod wyposażeniem.</p>
+</header>
+<section><div class="faces" id="faces"></div></section>
+</main>
+<script>
+const INK='#221c16',STEEL='#b9c2c6',STEEL_D='#7d878c',WOOD='#8a6239',LEATHER='#6b4a2e',GOLD='#d2b25c';
+const NS='vector-effect="non-scaling-stroke"';
+const o=f=>`fill="${f}" stroke="${INK}" stroke-width="2" stroke-linejoin="round" ${NS}`;
+const ln=(col='#000',op=.3,w=1.2)=>`fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" ${NS}`;
+let uid=0;
+
+// ---------- losowanie z ziarnem ----------
+function rng(seed){let a=(Math.imul(seed^0x9e3779b9,0x85ebca6b)^(seed>>>13))>>>0;const next=()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};for(let i=0;i<4;i++)next();return next}
+const pick=(r,a)=>a[Math.floor(r()*a.length)], range=(r,a,b)=>a+(b-a)*r();
+
+// ---------- bohaterowie (stali) ----------
+const HEROES={
+ giermek:{name:'Giermek',note:'Najbardziej przeciętny: średni wzrost, smukłe barki, płaski brzuch, młoda, otwarta twarz z piegami.',
+  body:{sw:39,w:22,belly:0,ct:98,hy:196,lw:16,arm:17,fr:10.5,hs:.98,nk:6,h:1},
+  face:{hw:17,hh:21,jaw:2,eyes:'round',brow:.1,mouth:'smile',nose:'small',ears:1,extras:['freckles']},
+  look:{skin:'#e8bb92',hair:'#6b4528',style:'short',beard:null,herald:'#3f7a4a',herald2:'#d9b55a'},
+  eq:{helm:'none',armor:'tunic',pants:'worn',weapon:'short',left:'none'}},
+ dobromir:{name:'Pan Dobromir',note:'Szeroki w barkach, z lekkim brzuszkiem. Spokojne, zmrużone oczy, duży nos, siwa broda.',
+  body:{sw:52,w:29,belly:7,ct:93,hy:196,lw:18,arm:22,fr:12,hs:.93,nk:4,h:1.05},
+  face:{hw:18,hh:21,jaw:4,eyes:'narrow',brow:.35,mouth:'flat',nose:'big',ears:1.1,extras:['wrinkles']},
+  look:{skin:'#dcae86',hair:'#cfc9ba',style:'swept',beard:'full',herald:'#2f5d8a',herald2:'#d2b25c'},
+  eq:{helm:'nasal',armor:'plate',pants:'chausses',weapon:'sword',left:'heater'}},
+ brunon:{name:'Brunon (nazwa robocza)',note:'Większy i tępszy rozbójnik, nie mistrz walki: zez, zdziwione brwi, rozdziawiona gęba z jednym zębem, kartoflany nos, łatany kaftan. Bije młotem dwuręcznym.',
+  body:{sw:62,w:36,belly:22,ct:94,hy:200,lw:22,arm:28,fr:14,hs:.8,nk:0,h:1.12},
+  face:{hw:19,hh:19,jaw:5,eyes:'cross',brow:.7,mouth:'gape',nose:'bulb',ears:1.3,extras:['unibrow']},
+  look:{skin:'#d9a27c',hair:'#5a3d26',style:'messy',beard:'stubble',herald:'#6b5a2e',herald2:'#3b2a1e'},
+  eq:{helm:'none',armor:'tunic',pants:'worn',weapon:'maul',left:'none'}},
+ jagna:{name:'Jagna (przykład postaci kobiecej)',note:'Niższa i smukła, z warkoczem. Ten sam system wyposażenia co u mężczyzn — tu w przeszywanicy, z krótkim mieczem i okrągłą tarczą.',
+  body:{sw:35,w:18,belly:0,ct:100,hy:198,lw:14,arm:15,fr:9.5,hs:.96,nk:5,h:.93,fem:true},
+  face:{hw:16,hh:20,jaw:0,eyes:'round',brow:.15,mouth:'smile',nose:'small',ears:.9,extras:['freckles'],fem:true},
+  look:{skin:'#efc6a0',hair:'#b5652e',style:'braid',beard:null,herald:'#7a3f5e',herald2:'#d9b55a'},
+  eq:{helm:'none',armor:'gambeson',pants:'leather',weapon:'short',left:'round'}}
+};
+
+// ---------- rozbójnicy (losowi) ----------
+const SKINS=['#f0c8a2','#e8bb92','#dcae86','#d2a07a','#c99470','#b88160','#9c6b4c'];
+const HAIRS=['#2a221d','#3b2a1e','#6b4528','#8e5a2c','#b5652e','#c9a35a','#7a7468','#cfc9ba'];
+const NAMES=['Bolko','Zdzich','Mszczuj','Wojsław','Racibor','Gniewko','Sobiesław','Kunik','Bogusz','Dobiesz','Siemko','Przybek','Żegota','Radek','Wszebor','Mirek'];
+const NAMES_F=['Jadwiga','Zbysława','Dobrawa','Bogna','Radosława','Gosława','Milena','Wszebora','Jaruha','Mścisława','Świętosława','Dobromiła'];
+function bandit(seed){
+ const r=rng(seed);
+ const fem=r()<.35, fat=r();
+ const body=fem
+  ?{sw:range(r,33,44),w:range(r,16,21)+fat*4,belly:fat>.7?range(r,4,10):0,ct:range(r,96,106),hy:range(r,194,202),lw:range(r,12,17),arm:range(r,14,19),fr:range(r,8.5,10.5),hs:range(r,.9,1),nk:range(r,3,8),h:range(r,.86,1.02),fem:true}
+  :{sw:range(r,40,64),w:range(r,20,34)+fat*6,belly:fat>.55?range(r,6,20):range(r,0,5),ct:range(r,88,104),hy:range(r,192,202),lw:range(r,13,22),arm:range(r,17,29),fr:range(r,10,14),hs:range(r,.8,1),nk:range(r,0,8),h:range(r,.88,1.12)};
+ const face=fem
+  ?{hw:range(r,15,17),hh:range(r,19,21),jaw:range(r,0,1.5),eyes:pick(r,['round','narrow','angry','sleepy','wide','patch']),brow:range(r,-1,.5),mouth:pick(r,['smirk','grin','frown','flat','snarl','tooth','smile']),nose:pick(r,['small','small','big','hook']),ears:range(r,.8,1.1),extras:[],fem:true}
+  :{hw:range(r,15,21),hh:range(r,19,23),jaw:range(r,0,6),eyes:pick(r,['round','narrow','angry','sleepy','wide','patch','cross']),brow:range(r,-1,.6),mouth:pick(r,['grin','snarl','frown','flat','smirk','tooth','gape']),nose:pick(r,['small','big','hook','bulb']),ears:range(r,.8,1.3),extras:[]};
+ if(r()<.25)face.extras.push('scar'); if(r()<.2)face.extras.push('freckles'); if(r()<.25&&!fem)face.extras.push('wrinkles'); if(r()<.15&&!fem)face.extras.push('unibrow');
+ const style=fem?pick(r,['long','braid','bun','messy','long']):pick(r,['short','messy','bald','swept','messy','short']);
+ const look={skin:pick(r,SKINS),hair:pick(r,HAIRS),style,beard:fem?null:pick(r,[null,'stubble','stubble','full','long','moustache']),herald:pick(r,['#8a3b2e','#6b5a2e','#4d5b3a','#5a4a62','#3e4f5e']),herald2:'#3b2a1e'};
+ const eq={helm:pick(r,['none','none','cap','cap','kettle']),armor:pick(r,['shirt','tunic','tunic','gambeson','gambeson','mail']),pants:pick(r,['worn','worn','leather']),weapon:pick(r,['short','mace','hammer','sword','short','mace']),left:pick(r,['none','none','round'])};
+ const fits=[];
+ if(body.belly>12)fits.push('Gruby','Brzuchaty'); if(style==='bald'&&eq.helm==='none')fits.push('Łysy'); if(face.mouth==='tooth')fits.push('Szczerbaty');
+ if(face.nose==='hook')fits.push('Krzywonos'); if(face.nose==='bulb')fits.push('Czerwononos'); if(look.hair==='#b5652e')fits.push('Rudy'); if(body.sw<(fem?36:45))fits.push('Chudy');
+ if(body.sw>58)fits.push('Byk','Tur'); if(face.eyes==='patch')fits.push('Jednooki'); if(face.extras.includes('scar'))fits.push('Szrama'); if(face.mouth==='grin')fits.push('Wesoły'); if(face.eyes==='cross'||face.mouth==='gape')fits.push('Głupek','Gamoń');
+ if(face.mouth==='frown'&&face.brow<-.3)fits.push('Ponury'); if(body.h<.92)fits.push('Mały','Kurdupel'); if(body.h>1.08)fits.push('Długi');
+ const FEM={Gruby:'Gruba',Brzuchaty:'Brzuchata',Łysy:'Łysa',Szczerbaty:'Szczerbata',Rudy:'Ruda',Chudy:'Chuda',Byk:'Niedźwiedzica',Tur:'Turzyca',Jednooki:'Jednooka',Wesoły:'Wesoła',Ponury:'Ponura',Mały:'Mała',Kurdupel:'Kurdupelka',Głupek:'Gapa',Gamoń:'Gapa',Kulawy:'Kulawa',Mrukliwy:'Mrukliwa',Cichy:'Cicha',Prędki:'Prędka',Czerwononos:'Czerwononosa',Długi:'Długa'};
+ let nick=fits.length?pick(r,fits):pick(r,['Kulawy','Mrukliwy','Cichy','Prędki']);
+ if(fem)nick=FEM[nick]||nick;
+ return {name:pick(r,fem?NAMES_F:NAMES)+' '+nick,body,face,look,eq,note:'Rozbójnik losowy — ziarno '+seed+'.'};
+}
+
+// ---------- kończyna o kształcie ręki ----------
+function limb(S,H,t,bend,sign=1){
+ const dx=H[0]-S[0],dy=H[1]-S[1],L=Math.hypot(dx,dy),nx=-dy/L*sign,ny=dx/L*sign;
+ const at=(k,off)=>[S[0]+dx*k+nx*off,S[1]+dy*k+ny*off];
+ const pts=[at(0,0),at(.22,bend*.6),at(.5,bend),at(.75,bend*.55),at(1,0)];
+ const ws=[t*1.15,t*1.22,t*.82,t*.86,t*.62];
+ const side=(s)=>pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],ex=b[0]-a[0],ey=b[1]-a[1],l=Math.hypot(ex,ey);return [p[0]-ey/l*ws[i]/2*s,p[1]+ex/l*ws[i]/2*s]});
+ const A=side(1),B=side(-1).reverse();
+ const smooth=P=>{let d='';for(let i=1;i<P.length-1;i++){const m=[(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2];d+=`Q${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}return d+`L${P[P.length-1][0].toFixed(1)} ${P[P.length-1][1].toFixed(1)}`};
+ const ux=dx/L,uy=dy/L,cap0=[S[0]-ux*ws[0]*.75,S[1]-uy*ws[0]*.75],cap1=[H[0]+ux*ws[4]*.6,H[1]+uy*ws[4]*.6];
+ return `M${A[0][0].toFixed(1)} ${A[0][1].toFixed(1)}`+smooth(A)+`Q${cap1[0].toFixed(1)} ${cap1[1].toFixed(1)} ${B[0][0].toFixed(1)} ${B[0][1].toFixed(1)}`+smooth(B)+`Q${cap0[0].toFixed(1)} ${cap0[1].toFixed(1)} ${A[0][0].toFixed(1)} ${A[0][1].toFixed(1)}Z`;
+}
+
+// ---------- głowa we własnych współrzędnych (środek 100,52) ----------
+function headShape(F){const {hw,hh,jaw}=F;
+ if(F.jawShape==='square'){const cw=hw*(F.chin||.45);return `M${100-hw} 50Q${100-hw} ${52-hh} 100 ${52-hh}Q${100+hw} ${52-hh} ${100+hw} 50L${100+hw+jaw*.2} ${52+hh*.55}Q${100+hw+jaw*.2} ${52+hh*.8} ${100+hw*.82} ${52+hh*.86}L${100+cw} ${52+hh+1}Q100 ${52+hh+1.6} ${100-cw} ${52+hh+1}L${100-hw*.82} ${52+hh*.86}Q${100-hw-jaw*.2} ${52+hh*.8} ${100-hw-jaw*.2} ${52+hh*.55}Z`}
+ return `M${100-hw} 50Q${100-hw} ${52-hh} 100 ${52-hh}Q${100+hw} ${52-hh} ${100+hw} 50Q${100+hw+jaw*.3} ${52+hh*.7} ${100+hw*.5+jaw} ${52+hh*.92}Q100 ${52+hh+2} ${100-hw*.5-jaw} ${52+hh*.92}Q${100-hw-jaw*.3} ${52+hh*.7} ${100-hw} 50Z`}
+function hairBack(F,Lk,eq){
+ if(eq.helm==='great')return '';
+ const {hw,hh}=F;
+ if(Lk.style==='long') return `<path ${o(Lk.hair)} d="M${100-hw-3} 42Q${100-hw-5} 70 ${100-hw-2} 88Q100 92 ${100+hw+2} 88Q${100+hw+5} 70 ${100+hw+3} 42Q100 ${52-hh-8} ${100-hw-3} 42Z"/>`;
+ if(Lk.style==='braid'){let b=`<path ${o(Lk.hair)} d="M${100-hw-.5} 46Q${100-hw-2} 60 ${100-hw+1} 66L${100+hw-1} 66Q${100+hw+2} 60 ${100+hw+.5} 46Q100 ${52-hh-6} ${100-hw-.5} 46Z"/>`;for(let i=0;i<4;i++)b+=`<ellipse ${o(Lk.hair)} cx="${100+hw+1-i*.6}" cy="${74+i*7}" rx="4.4" ry="4.6"/>`;return b+`<path ${o('#7a3f5e')} d="M${100+hw-3.5} 101h6v3h-6z"/>`;}
+ if(Lk.style==='bun'&&eq.helm==='none') return `<circle ${o(Lk.hair)} cx="100" cy="${52-hh-5}" r="8"/>`;
+ return '';
+}
+function face(F,Lk,eq){
+ const {hw,hh}=F, eyeY=52, ex=7.5;
+ let s=hairBack(F,Lk,eq);
+ const er=4*F.ears;
+ s+=`<ellipse ${o(Lk.skin)} cx="${100-hw-1.5}" cy="55" rx="${er}" ry="${er*1.5}"/><ellipse ${o(Lk.skin)} cx="${100+hw+1.5}" cy="55" rx="${er}" ry="${er*1.5}"/>`;
+ s+=`<path ${o(Lk.skin)} d="${headShape(F)}"/>`;
+ if(F.extras.includes('freckles')) for(const [x,y] of [[89,59],[91,61],[93,59],[107,59],[109,61],[111,59]]) s+=`<circle fill="#b5714e" opacity=".55" cx="${x}" cy="${y}" r=".8"/>`;
+ if(F.extras.includes('wrinkles')) s+=`<path ${ln(INK,.35,1.1)} d="M93 40q7-2 14 0M86 58q-1 3 1 6M114 58q1 3-1 6"/>`;
+ // oczy
+ const eye=(x,flip)=>{switch(F.eyes){
+  case 'narrow': return `<path ${ln(INK,.9,2)} d="M${x-3} ${eyeY}q3 1.5 6 0"/>`;
+  case 'sleepy': return `<ellipse fill="${INK}" cx="${x}" cy="${eyeY+.8}" rx="2.2" ry="2"/><path ${o(Lk.skin)} d="M${x-3.6} ${eyeY+.4}q3.6-4 7.2 0z"/>`;
+  case 'cross': return `<ellipse fill="#fff" stroke="${INK}" stroke-width="1.4" ${NS} cx="${x}" cy="${eyeY}" rx="3.6" ry="3.8"/><circle fill="${INK}" cx="${x+(flip?-1.5:1.5)}" cy="${eyeY+.6}" r="1.6"/>`;
+  case 'wide': return `<ellipse fill="#fff" stroke="${INK}" stroke-width="1.4" ${NS} cx="${x}" cy="${eyeY}" rx="3.4" ry="3.8"/><circle fill="${INK}" cx="${x+(flip?-.6:.6)}" cy="${eyeY+.4}" r="1.6"/>`;
+  case 'hero': return `<ellipse fill="${INK}" cx="${x}" cy="${eyeY+.3}" rx="2.4" ry="2.5"/><circle fill="#fff" cx="${x+.8}" cy="${eyeY-.3}" r=".75"/><path fill="${Lk.skin}" d="M${x-3.8} ${eyeY-.4}Q${x} ${eyeY-2.6} ${x+3.8} ${eyeY-.8}L${x+3.8} ${eyeY-4}L${x-3.8} ${eyeY-4}Z"/><path ${ln(INK,.95,1.8)} d="M${x-3.6} ${eyeY-.2}Q${x} ${eyeY-2.4} ${x+3.6} ${eyeY-.6}"/>`;
+  case 'bright': return `<ellipse fill="${INK}" cx="${x}" cy="${eyeY}" rx="2.5" ry="3"/><circle fill="#fff" cx="${x+.9}" cy="${eyeY-1}" r="1.05"/><circle fill="#fff" cx="${x-.8}" cy="${eyeY+1.2}" r=".45"/>`;
+  default: return `<ellipse fill="${INK}" cx="${x}" cy="${eyeY}" rx="2.2" ry="2.6"/><circle fill="#fff" cx="${x+.8}" cy="${eyeY-.8}" r=".8"/>`;
+ }};
+ s+=eye(100-ex,false);
+ if(F.fem&&F.eyes!=='narrow') s+=`<path ${ln(INK,.9,1.3)} d="M${100-ex-3.4} ${eyeY-2.2}l-1.6-1.2M${100-ex-2.2} ${eyeY-3.2}l-1-1.6${F.eyes==='patch'?'':`M${100+ex+3.4} ${eyeY-2.2}l1.6-1.2M${100+ex+2.2} ${eyeY-3.2}l1-1.6`}"/>`;
+ if(F.eyes==='patch') s+=`<ellipse fill="${INK}" cx="${100+ex}" cy="${eyeY}" rx="4.5" ry="4"/><path ${ln(INK,1,1.4)} d="M${100+ex-4} ${eyeY-3}L${100-hw+2} ${eyeY-10}M${100+ex+4} ${eyeY-2}L${100+hw} ${eyeY-5}"/>`;
+ else s+=eye(100+ex,true);
+ // brwi: brow<0 gniewne (wewnętrzne końce w dół), >0 zmartwione
+ const b=F.brow*3, bw=F.browW||(F.eyes==='angry'||F.brow<-.5?2.4:1.8), by=eyeY-6-(F.browUp||0);
+ s+=`<path ${ln(INK,.9,bw)} d="M${100-ex-4.5} ${by-b*.3}L${100-ex+4} ${by+(-b)}M${100+ex+4.5} ${by-b*.3}L${100+ex-4} ${by+(-b)}"/>`;
+ if(F.extras.includes('unibrow')) s+=`<path ${ln(INK,.95,3)} d="M${100-ex-5} ${by-1}Q100 ${by-4} ${100+ex+5} ${by-1}"/>`;
+ if(F.eyes==='angry') s+=`<path ${ln(INK,.9,2.4)} d="M${100-ex-4.5} ${by-2}L${100-ex+4} ${by+2}M${100+ex+4.5} ${by-2}L${100+ex-4} ${by+2}"/>`;
+ if(F.extras.includes('scar')) s+=`<path ${ln('#8d4a3a',.9,1.6)} d="M${100+ex+3} ${eyeY-10}L${100+ex-2} ${eyeY+8}M${100+ex+1.5} ${eyeY-5}l-3 -1M${100+ex} ${eyeY}l-3 -1M${100+ex-1} ${eyeY+4}l-3 -1"/>`;
+ // nos
+ if(F.browArch){const bl=F.browArch;s+=`<path ${ln(INK,.95,bw)} d="M${100+ex-4} ${by+.5}Q${100+ex} ${by-bl-1.5} ${100+ex+4.8} ${by-bl*.2}"/>`;}
+ s+={straight:`<path ${ln(INK,.6,1.5)} d="M100.8 50.5l-2 9.6q2.4 1.8 5 .3"/><path ${ln(INK,.35,1.1)} d="M97 60.8q-.8.2-1.2-.6"/>`,
+     small:`<path ${ln(INK,.6,1.5)} d="M100.5 53.5l-2.2 7.2q2 1.4 4.2.2"/>`,
+     big:`<ellipse ${o(Lk.skin)} cx="100" cy="60" rx="5" ry="4.2"/><path ${ln(INK,.45,1)} d="M97.5 61.5h1M101.5 61.5h1"/>`,
+     hook:`<path ${o(Lk.skin)} d="M98.5 50q6 4 4.5 11-1 2.6-4 2-2-.6-1-2.4"/>`,
+     bulb:`<circle ${o('#d98a78')} cx="100" cy="60" r="4.6"/>`}[F.nose];
+ // usta
+ const my=66+(F.hh-21)*.6;
+ s+={halfsmile:`<path ${ln(INK,.85,1.7)} d="M94.5 ${my+.6}q6 2.6 11.5-1.4"/><path ${ln(INK,.45,1.1)} d="M106.6 ${my-1.8}q1 1 .4 2.3"/>`,
+     chad:`<path ${o('#fff')} d="M92.5 ${my-1.5}Q100 ${my-.4} 107.5 ${my-2.2}Q106 ${my+5.4} 99.6 ${my+5.2}Q93.6 ${my+4.8} 92.5 ${my-1.5}Z"/><path ${ln(INK,.4,1)} d="M94 ${my+1.2}Q100 ${my+2.2} 106.4 ${my+.6}"/>`,
+     smile:`<path ${ln(INK,.8,1.6)} d="M94 ${my}q6 3.2 12 0"/>`,
+     flat:`<path ${ln(INK,.8,1.6)} d="M95 ${my+.5}h10"/>`,
+     frown:`<path ${ln(INK,.8,1.7)} d="M94 ${my+2}q6-3.4 12 0"/>`,
+     smirk:`<path ${ln(INK,.8,1.6)} d="M94.5 ${my+.8}q5 1 11-2"/>`,
+     grin:`<path ${o('#fff')} d="M93 ${my-1}h14q-1 6-7 6t-7-6z"/><path ${ln(INK,.5,1)} d="M96.5 ${my-1}v3.5M100 ${my-1}v4.5M103.5 ${my-1}v3.5"/>`,
+     tooth:`<path ${o('#fff')} d="M93 ${my-1}h14q-1 6-7 6t-7-6z"/><path fill="${INK}" d="M99 ${my-.6}h3v3.6h-3z"/>`,
+     gape:`<ellipse ${o('#5a1f1a')} cx="100" cy="${my+1.5}" rx="5.5" ry="4.5"/><path fill="#fff" stroke="${INK}" stroke-width=".8" ${NS} d="M97.5 ${my-2.6}h3v3h-3z"/><ellipse fill="#c96b5e" cx="101" cy="${my+4}" rx="2.8" ry="1.4"/>`,
+     snarl:`<path ${o('#fff')} d="M93 ${my+1}q7-4 14 0q-7 4-14 0z"/><path ${ln(INK,.6,1)} d="M96 ${my-.4}v2.6M100 ${my-1.3}v4.2M104 ${my-.4}v2.6"/>`}[F.mouth];
+ if(F.extras.includes('dimples')) s+=`<path ${ln(INK,.35,1.1)} d="M92.6 ${my-2.6}q-.9 1.2-.3 2.4M107.6 ${my-3.2}q.9 1.2.3 2.4"/>`;
+ if(F.extras.includes('cleft')) s+=`<path ${ln(INK,.45,1.2)} d="M100 ${52+hh-3.2}q-.6 1.6 0 3"/>`;
+ if(F.extras.includes('cheekbones')) s+=`<path ${ln(INK,.22,1.2)} d="M${100-hw+2.5} ${eyeY+5}l2.6 4.4M${100+hw-2.5} ${eyeY+5}l-2.6 4.4"/>`;
+ if(F.extras.includes('blush')) s+=`<ellipse fill="#d9826a" opacity=".22" cx="${100-ex-2}" cy="${eyeY+8}" rx="3.6" ry="2"/><ellipse fill="#d9826a" opacity=".22" cx="${100+ex+2}" cy="${eyeY+8}" rx="3.6" ry="2"/>`;
+ if(F.fem&&['smile','flat','frown','smirk'].includes(F.mouth)) s+=`<path fill="#b8574d" stroke="${INK}" stroke-width="1.1" ${NS} d="M95.5 ${my-.4}q4.5-1.6 9 0q-4.5 3.4-9 0z"/>`;
+ if(Lk.beard==='stubble'||Lk.beard==='shadow') s+=`<path fill="${Lk.hair}" fill-opacity="${Lk.beard==='shadow'?.16:.33}" d="M${100-hw+2} 58q2 ${hh*.75} ${hw-2} ${hh*.75}t${hw-2}-${hh*.75}q-2 ${hh*.55}-${hw-2} ${hh*.55}t-${hw-2}-${hh*.55}z"/>`;
+ if(Lk.beard==='moustache') s+=`<path ${o(Lk.hair)} d="M92 ${my-2.5}q8-4 16 0q-2 3-8 1.5q-6 1.5-8-1.5z"/>`;
+ const hair={
+  short:`<path ${o(Lk.hair)} d="M${100-hw+1} 52 Q${100-hw-1} 30 100 ${52-hh-1} Q${100+hw+1} 30 ${100+hw-1} 52 Q${100+hw-3} 40 108 38 Q98 42 88 38 Q${100-hw+3} 42 ${100-hw+1} 52 Z"/>`,
+  swept:`<path ${o(Lk.hair)} d="M${100-hw+1} 54 Q${100-hw-3} 30 100 ${52-hh-2} Q${100+hw+3} 30 ${100+hw-1} 54 Q${100+hw-2} 38 100 36 Q${100-hw+4} 36 ${100-hw+1} 54 Z"/>`,
+  messy:`<path ${o(Lk.hair)} d="M${100-hw} 54 Q${100-hw-4} 28 100 ${52-hh-3} Q${100+hw+4} 28 ${100+hw} 54 L${100+hw-4} 42 L110 46 L104 38 L98 44 L92 38 L88 46 L${100-hw+4} 42 Z"/>`,
+  long:`<path ${o(Lk.hair)} d="M${100-hw+.5} 56 Q${100-hw-3} 30 100 ${52-hh-2} Q${100+hw+3} 30 ${100+hw-.5} 56 Q${100+hw-2} 40 104 37 Q98 44 90 40 Q${100-hw+2} 44 ${100-hw+.5} 56 Z"/>`,
+  braid:`<path ${o(Lk.hair)} d="M${100-hw+.5} 54 Q${100-hw-3} 30 100 ${52-hh-2} Q${100+hw+3} 30 ${100+hw-.5} 54 Q${100+hw-3} 38 100 36.5 Q${100-hw+3} 38 ${100-hw+.5} 54 Z"/><path ${ln(INK,.35,1.2)} d="M100 ${52-hh-1}v6"/>`,
+  bun:`<path ${o(Lk.hair)} d="M${100-hw+.5} 54 Q${100-hw-3} 30 100 ${52-hh-2} Q${100+hw+3} 30 ${100+hw-.5} 54 Q${100+hw-3} 38 100 36.5 Q${100-hw+3} 38 ${100-hw+.5} 54 Z"/>`,
+  tousled:`<path ${o(Lk.hair)} d="M${100-hw+.5} 53 Q${100-hw-3} 29 100 ${52-hh-2} Q${100+hw+3} 29 ${100+hw-.5} 53 Q${100+hw-1} 42 ${100+hw-4} 40 L110 43 L107 37 Q102 42 96 40 L95 44 Q90 39 86 41 Q${100-hw+2} 43 ${100-hw+.5} 53 Z"/><path ${ln(INK,.3,1.1)} d="M96 ${52-hh+3}q3 4 1 8M104 ${52-hh+2}q2 3 1 7"/>`,
+  quiff:`<path ${o(Lk.hair)} d="M${100-hw+.5} 52 Q${100-hw-2} 33 ${100-hw+5} ${52-hh+1} Q96 ${52-hh-7} 106 ${52-hh-6} Q${100+hw+5} ${52-hh-3} ${100+hw} 42 Q${100+hw+.5} 47 ${100+hw-.5} 52 Q${100+hw-2} 41 ${100+hw-5} 38 Q100 39 92 38.5 Q${100-hw+3} 41 ${100-hw+.5} 52 Z"/><path ${ln(INK,.3,1.1)} d="M93 ${52-hh+1}q6-4 13-3M95 ${52-hh+5}q5-3 11-2"/>`,
+  slick:`<path ${o(Lk.hair)} d="M${100-hw+.5} 52 Q${100-hw-3} 30 100 ${52-hh-4} Q${100+hw+3} 30 ${100+hw-.5} 52 Q${100+hw-2} 39 ${100+hw-6} 37 Q100 33.5 ${100-hw+6} 37 Q${100-hw+2} 39 ${100-hw+.5} 52 Z"/><path ${ln(INK,.3,1.1)} d="M92 36q4-5 6-${hh-12}M100 35q2-5 2-${hh-12}M108 36q0-5-2-${hh-12}"/>`,
+  bald:`<path ${o(Lk.hair)} d="M${100-hw-.5} 58 Q${100-hw-.5} 51 ${100-hw+1} 47 L${100-hw+2.5} 58Z M${100+hw+.5} 58 Q${100+hw+.5} 51 ${100+hw-1} 47 L${100+hw-2.5} 58Z"/><path ${ln('#fff',.3,1.6)} d="M93 ${52-hh+5}q6-2 12 0"/>`
+ }[Lk.style];
+ if(eq.helm==='none') s+=hair; else if(eq.helm!=='great'&&Lk.style!=='bald') s+=`<path ${o(Lk.hair)} d="M${100-hw+1} 52q-1-6 1-8l3 9zM${100+hw-1} 52q1-6-1-8l-3 9z"/>`;
+ if(Lk.beard==='full') s+=`<path ${o(Lk.hair)} d="M${100-hw+1} 56 Q${100-hw+2} ${52+hh+9} 100 ${52+hh+11} Q${100+hw-2} ${52+hh+9} ${100+hw-1} 56 Q${100+hw-6} ${my+4} 104 ${my} Q100 ${my+2} 96 ${my} Q${100-hw+6} ${my+4} ${100-hw+1} 56 Z"/>`;
+ if(Lk.beard==='long') s+=`<path ${o(Lk.hair)} d="M${100-hw+2} 58 Q${100-hw+2} ${52+hh+18} 100 ${52+hh+24} Q${100+hw-2} ${52+hh+18} ${100+hw-2} 58 Q${100+hw-7} ${my+4} 104 ${my+1} Q100 ${my+3} 96 ${my+1} Q${100-hw+7} ${my+4} ${100-hw+2} 58 Z"/><path ${ln('#fff',.15,1.2)} d="M94 ${my+10}v12M100 ${my+8}v16M106 ${my+10}v12"/>`;
+ return s;
+}
+function helm(eq){
+ switch(eq.helm){
+  case 'cap': return `<path ${o('#6e5034')} d="M80 52 Q79 27 100 26 Q121 27 120 52 Q112 44 100 44 Q88 44 80 52 Z"/><path ${ln()} d="M100 27v16"/>`;
+  case 'nasal': return `<path ${o(STEEL)} d="M79 52 Q80 30 100 21 Q120 30 121 52 Z"/><path ${o(STEEL_D)} d="M79 45h42v7H79z"/><path ${o(STEEL)} d="M97.5 50h5v17h-5z"/><path ${ln('#fff',.5,1.6)} d="M100 24v19"/>`;
+  case 'kettle': return `<path ${o(STEEL)} d="M84 45 Q85 25 100 25 Q115 25 116 45 Z"/><ellipse ${o(STEEL_D)} cx="100" cy="46" rx="29" ry="6"/><path ${ln('#fff',.5,1.6)} d="M92 30q8-4 16 0"/>`;
+  case 'great': return `<path ${o(STEEL)} d="M79 31 Q100 22 121 31 L122 76 Q100 82 78 76 Z"/><path fill="${INK}" d="M84 48h32v4.5H84z"/><path ${o(STEEL_D)} d="M98 52h4v18h-4z"/><circle fill="${INK}" cx="90" cy="62" r="1.3"/><circle fill="${INK}" cx="90" cy="67" r="1.3"/><circle fill="${INK}" cx="110" cy="62" r="1.3"/><circle fill="${INK}" cx="110" cy="67" r="1.3"/><path ${ln('#fff',.45,1.6)} d="M86 34q14-6 28 0"/>`;
+ }
+ return '';
+}
+function weapon(k){
+ switch(k){
+  case 'short': return `<path ${o(STEEL)} d="M-4 -10 L-4 -58 L0 -67 L4 -58 L4 -10 Z"/><path ${ln('#fff',.6,1.3)} d="M0 -14V-58"/><rect ${o(GOLD)} x="-12" y="-14" width="24" height="5" rx="1.5"/><rect ${o(LEATHER)} x="-3" y="-9" width="6" height="17"/><circle ${o(GOLD)} cx="0" cy="11" r="4"/>`;
+  case 'sword': return `<path ${o(STEEL)} d="M-4.5 -10 L-4.5 -86 L0 -96 L4.5 -86 L4.5 -10 Z"/><path ${ln('#fff',.6,1.3)} d="M0 -14V-86"/><rect ${o(GOLD)} x="-15" y="-14" width="30" height="5" rx="1.5"/><rect ${o(LEATHER)} x="-3" y="-9" width="6" height="19"/><circle ${o(GOLD)} cx="0" cy="13" r="4.5"/>`;
+  case 'great': return `<path ${o(STEEL)} d="M-5.5 -12 L-5.5 -118 L0 -130 L5.5 -118 L5.5 -12 Z"/><path ${ln('#fff',.6,1.4)} d="M0 -16V-118"/><path ${o(GOLD)} d="M-20 -17h40l-4 6h-32z"/><rect ${o(LEATHER)} x="-3.2" y="-11" width="6.4" height="38"/><circle ${o(GOLD)} cx="0" cy="31" r="5"/>`;
+  case 'hammer': return `<rect ${o(WOOD)} x="-3" y="-74" width="6" height="88"/><rect ${o(STEEL)} x="-17" y="-90" width="34" height="18" rx="2"/><path ${ln('#fff',.5,1.5)} d="M-13 -86h26"/><rect ${o(LEATHER)} x="-3.5" y="-6" width="7" height="16"/>`;
+  case 'maul': return `<rect ${o(WOOD)} x="-3.5" y="-104" width="7" height="136"/><path ${ln('#000',.3,1)} d="M0 -100V28"/><rect ${o(STEEL)} x="-23" y="-124" width="46" height="28" rx="3"/><path ${o(STEEL_D)} d="M-23 -114h46v8h-46z"/><path ${ln('#fff',.5,1.6)} d="M-18 -119h36"/><rect ${o(LEATHER)} x="-4" y="-8" width="8" height="34"/><rect ${o(STEEL_D)} x="-5" y="28" width="10" height="6" rx="1.5"/>`;
+  case 'mace': { let pts=[];for(let i=0;i<12;i++){const a=i*Math.PI/6,r=i%2?8:15;pts.push((r*Math.sin(a)).toFixed(1)+' '+(-72-r*Math.cos(a)).toFixed(1))}
+   return `<rect ${o(WOOD)} x="-3" y="-62" width="6" height="74"/><path ${o(STEEL)} d="M${pts.join('L')}Z"/><circle ${o(STEEL_D)} cx="0" cy="-72" r="5"/><rect ${o(STEEL_D)} x="-4.5" y="-60" width="9" height="5"/><rect ${o(LEATHER)} x="-3.5" y="-6" width="7" height="16"/>`; }
+ }
+ return '';
+}
+function shield(k,Lk){
+ switch(k){
+  case 'round': return `<circle ${o(WOOD)} r="30"/><path ${ln('#000',.3,1.2)} d="M-14 -26v52M0 -30v60M14 -26v52"/><circle fill="none" stroke="${STEEL_D}" stroke-width="5" r="27.5"/><circle r="30" fill="none" stroke="${INK}" stroke-width="2" ${NS}/><circle ${o(STEEL)} r="8"/>`;
+  case 'heater': return `<path ${o(Lk.herald)} d="M-26 -32H26V0Q26 26 0 40Q-26 26 -26 0Z"/><path fill="${Lk.herald2}" d="M-26 -32H-8L26 10V0Q26 4 25 8L-26 -24Z"/><path fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" ${NS} d="M-26 -32H26V0Q26 26 0 40Q-26 26 -26 0Z"/>`;
+  case 'kite': return `<path ${o(Lk.herald)} d="M-22 -34Q0 -44 22 -34L18 6Q10 34 0 52Q-10 34 -18 6Z"/><path fill="none" stroke="${Lk.herald2}" stroke-width="5" d="M0 -40V48M-20 -6H20"/><path fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" ${NS} d="M-22 -34Q0 -44 22 -34L18 6Q10 34 0 52Q-10 34 -18 6Z"/><circle ${o(STEEL)} cy="-6" r="5"/>`;
+ }
+ return '';
+}
+const SLEEVE={shirt:'#d9cfae',tunic:'#8a6a42',gambeson:'url(#quilt)',mail:'url(#mail)',plate:'url(#quilt)'};
+const PANTS={worn:'#6b5a44',leather:'#463729',chausses:'url(#mail)'};
+
+// ---------- postać z parametrów ----------
+function figure(C,eq,vb){
+ // Styl „pół-chibi”: większa głowa, krótsze nogi (tułów niżej), krótsza szyja — budowa z parametrów postaci.
+ const CH={head:1.45,drop:14,neck:.5};
+ const {sw,w,belly:b,lw,arm,fr}=C.body, ct=C.body.ct+CH.drop, hy=C.body.hy+CH.drop, hs=C.body.hs*CH.head, nk=C.body.nk*CH.neck, cx=100, id='f'+(uid++), Lk=C.look, F=C.face;
+ const two=eq.weapon==='great'||eq.weapon==='maul', left=two?'none':eq.left;
+ const headCY=ct-nk-(F.hh+1)*hs, headTop=headCY-31*hs;
+ const kk=C.body.h||1, hT=272-(272-headTop)*kk, pw=110*kk;
+ const view=vb==='portrait'?`${(100-pw/2).toFixed(1)} ${(hT-4*kk).toFixed(1)} ${pw.toFixed(1)} ${(pw*1.1).toFixed(1)}`:'0 -24 200 324';
+ const bh0=hy-ct;
+ const body=C.body.fem
+  ?`M${cx-sw+4} ${ct+2}Q${cx} ${ct-16} ${cx+sw-4} ${ct+2}Q${cx+sw+5} ${ct+bh0*.3} ${cx+w} ${ct+bh0*.6}Q${cx+w+9+b} ${hy-8} ${cx+w+6} ${hy}L${cx-w-6} ${hy}Q${cx-w-9-b} ${hy-8} ${cx-w} ${ct+bh0*.6}Q${cx-sw-5} ${ct+bh0*.3} ${cx-sw+4} ${ct+2}Z`
+  :`M${cx-sw+4} ${ct+2}Q${cx} ${ct-20} ${cx+sw-4} ${ct+2}Q${cx+sw+10} ${ct+30} ${cx+w+b} ${hy-34}Q${cx+w+b*.6} ${hy-6} ${cx+w} ${hy}L${cx-w} ${hy}Q${cx-w-b*.6} ${hy-6} ${cx-w-b} ${hy-34}Q${cx-sw-10} ${ct+30} ${cx-sw+4} ${ct+2}Z`;
+ const plate=`M${cx-sw*.7} ${ct+8}Q${cx} ${ct-6} ${cx+sw*.7} ${ct+8}Q${cx+sw*.72} ${hy-50} ${cx+w*.8+b*.6} ${hy-38}Q${cx} ${hy-24} ${cx-w*.8-b*.6} ${hy-38}Q${cx-sw*.72} ${hy-50} ${cx-sw*.7} ${ct+8}Z`;
+ const bx=cx-sw-12, bw=2*sw+24, beltY=hy-18;
+ const k=C.body.h||1;
+ let s=`<svg viewBox="${view}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${C.name}"><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><g transform="translate(100 272) scale(${k.toFixed(3)}) translate(-100 -272)">`;
+ s+=`<ellipse fill="#000" opacity=".25" cx="100" cy="272" rx="${Math.max(40,sw*.9)}" ry="7"/>`;
+ // nogi
+ const lc=Math.max(10,(C.body.fem?w+4:w)*.48), ky=(hy+246)/2;
+ for(const sx of [-1,1]){const x=cx+sx*lc;s+=`<path ${o(PANTS[eq.pants])} d="M${x-lw/2-1.5} ${hy-6}L${x-lw/2} 248L${x+lw/2} 248L${x+lw/2+1.5} ${hy-6}Z"/>`;
+  if(eq.pants==='worn'&&sx<0) s+=`<rect ${o('#7d6a50')} x="${x-5}" y="${ky-5}" width="10" height="10"/>`;
+  if(eq.pants==='leather') s+=`<ellipse ${o('#5c4733')} cx="${x}" cy="${ky}" rx="${lw*.48}" ry="${lw*.4}"/>`;
+  if(eq.pants==='chausses') s+=`<ellipse ${o(STEEL)} cx="${x}" cy="${ky}" rx="${lw*.48}" ry="${lw*.38}"/>`;
+  const bt=lw/2+3; s+= sx<0?`<path ${o(LEATHER)} d="M${x-bt} 242h${bt*2}v26H${x-bt-9}q-4-14 9-20z"/>`:`<path ${o(LEATHER)} d="M${x-bt} 242h${bt*2}v6q12 6 8 20h-${bt*2+8}z"/>`;}
+ // szyja, tułów
+ s+=`<path ${o(Lk.skin)} d="M${cx-7*hs*(C.body.nw||1)} ${headCY+16*hs}h${14*hs*(C.body.nw||1)}V${ct+4}h-${14*hs*(C.body.nw||1)}z"/>`;
+ s+=`<path ${o({shirt:'#d9cfae',tunic:'#8a6a42',gambeson:'url(#quilt)',mail:'url(#mail)',plate:'url(#quilt)'}[eq.armor])} d="${body}"/>`;
+ let det='';
+ const bh=hy-ct;
+ if(eq.armor==='tunic') det+=`<rect ${o('#9c7c50')} x="${cx-sw*.5}" y="${ct+bh*.2}" width="${sw*.32}" height="${sw*.32}" transform="rotate(8 ${cx-sw*.35} ${ct+bh*.3})"/><rect ${o('#7a5c37')} x="${cx+w*.3}" y="${hy-14}" width="${w*.5}" height="10"/>`;
+ if(eq.armor==='gambeson') det+=`<path ${ln('#000',.25,1.2)} d="M${bx} ${ct+bh*.35}h${bw}M${bx} ${ct+bh*.62}h${bw}"/>`;
+ if(eq.armor==='shirt') det+=`<path ${ln()} d="M100 ${ct-4}v${bh*.3}"/>`;
+ if(C.body.fem&&eq.armor!=='plate') det+=`<path ${ln('#000',.28,1.3)} d="M${cx-sw*.62} ${ct+bh*.3}q${sw*.3} ${bh*.13} ${sw*.56} 0M${cx+sw*.06} ${ct+bh*.3}q${sw*.3} ${bh*.13} ${sw*.56} 0"/>`;
+ if(eq.armor==='plate') det+=`<path ${o(STEEL)} d="${plate}"/><path ${ln('#fff',.5,1.6)} d="M100 ${ct-2}v${bh*.55}"/>`;
+ if(eq.armor!=='shirt') det+=`<rect ${o(eq.armor==='mail'?'#4a3626':LEATHER)} x="${bx}" y="${beltY}" width="${bw}" height="9"/>`;
+ s+=`<g clip-path="url(#${id})">${det}</g><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${body}"/>`;
+ if(eq.armor!=='shirt') s+=`<rect ${o(GOLD)} x="95.5" y="${beltY-1.5}" width="9" height="12" rx="1.5"/>`;
+ // głowa
+ s+=`<g transform="translate(${(cx-100*hs).toFixed(2)} ${(headCY-52*hs).toFixed(2)}) scale(${hs})">${face(F,Lk,eq)}${helm(eq)}</g>`;
+ // ręce
+ const SR=[cx-sw+10,ct+14], SL=[cx+sw-10,ct+14];
+ // Ręce o 1/3 krótsze: dłoń na 67% drogi od barku do dawnego punktu dłoni.
+ const ARM=.67, toward=(S,P)=>[S[0]+(P[0]-S[0])*ARM,S[1]+(P[1]-S[1])*ARM];
+ const rH=toward(SR,[cx-sw-12,hy+6]), lH=toward(SL,[cx+sw+10,hy]);
+ const reach=Math.hypot(rH[0]-SR[0],rH[1]-SR[1]);
+ if(eq.armor==='plate') for(const [px,py] of [SR,SL]) s+=`<ellipse ${o(STEEL)} cx="${px+(px<cx?-4:4)}" cy="${py-4}" rx="${sw*.32}" ry="${sw*.24}"/>`;
+ const wS=1+(sw-50)/120;
+ if(two){
+  // Obie dłonie na rękojeści, na środkowej osi ciała; broń ukosem w górę obok głowy.
+  const ang=eq.weapon==='maul'?-24:-28, rad=ang*Math.PI/180, dv=[-Math.sin(rad),Math.cos(rad)];
+  const gx=cx-6, gdx=gx-SR[0], g1=[gx,SR[1]+Math.sqrt(Math.max(0,(reach*1.05)**2-gdx*gdx))], g2=[g1[0]+dv[0]*fr*1.75,g1[1]+dv[1]*fr*1.75];
+  s+=`<path ${o(SLEEVE[eq.armor])} d="${limb(SR,[g1[0]-fr*.3,g1[1]-fr*.4],arm,16,1)}"/>`;
+  s+=`<g transform="translate(${g1[0]} ${g1[1]}) rotate(${ang}) scale(${wS.toFixed(2)})">${weapon(eq.weapon)}</g>`;
+  s+=`<circle ${o(Lk.skin)} cx="${g1[0]}" cy="${g1[1]}" r="${fr}"/><path ${ln(INK,.5,1.2)} d="M${g1[0]-fr*.5} ${g1[1]-fr*.25}h${fr}"/>`;
+  s+=`<path ${o(SLEEVE[eq.armor])} d="${limb(SL,[g2[0]+fr*.4,g2[1]-fr*.2],arm,16,-1)}"/>`;
+  s+=`<circle ${o(Lk.skin)} cx="${g2[0].toFixed(1)}" cy="${g2[1].toFixed(1)}" r="${fr}"/><path ${ln(INK,.5,1.2)} d="M${(g2[0]-fr*.5).toFixed(1)} ${(g2[1]-fr*.25).toFixed(1)}h${fr}"/>`;
+ } else {
+  s+=`<path ${o(SLEEVE[eq.armor])} d="${limb(SR,[rH[0],rH[1]-fr*.5],arm,10,1)}"/>`;
+  if(eq.weapon!=='none') s+=`<g transform="translate(${rH[0]} ${rH[1]}) rotate(-8) scale(${wS.toFixed(2)})">${weapon(eq.weapon)}</g>`;
+  s+=`<circle ${o(Lk.skin)} cx="${rH[0]}" cy="${rH[1]}" r="${fr}"/><path ${ln(INK,.5,1.2)} d="M${rH[0]-fr*.5} ${rH[1]-fr*.25}h${fr}"/>`;
+  s+=`<path ${o(SLEEVE[eq.armor])} d="${limb(SL,[lH[0],lH[1]-fr*.5],arm,10,-1)}"/><circle ${o(Lk.skin)} cx="${lH[0]}" cy="${lH[1]}" r="${fr}"/>`;
+ }
+ if(left!=='none') s+=`<g transform="translate(${(lH[0]+3).toFixed(1)} ${(lH[1]-4).toFixed(1)}) scale(${(1+(sw-50)/100).toFixed(2)})">${shield(left,Lk)}</g>`;  // tarcza trzymana w lewej dłoni
+ return s+'</g></svg>';
+}
+
+// ---------- propozycje twarzy ----------
+const G=HEROES.giermek;
+const V=[
+ {key:'now',tag:'Obecna',name:'Dzisiejszy Giermek',chad:15,
+  face:G.face,look:G.look,body:G.body,
+  tr:['Okrągła, miękka szczęka','Uśmiech i piegi','Krótkie włosy']},
+ {key:'A',tag:'Propozycja A',name:'Swojak z charakterem',chad:40,
+  face:{hw:17,hh:21,jaw:3,jawShape:'square',chin:.5,eyes:'bright',brow:.05,browW:2.3,mouth:'halfsmile',nose:'straight',ears:1,extras:['freckles','dimples','blush']},
+  look:{...G.look,style:'tousled'},body:{...G.body,nw:1.1},
+  tr:['Lekko kanciasta szczęka','Błyszczące oczy, dołeczki w policzkach','Krzywy półuśmiech','Roztrzepana grzywka, piegi zostają']},
+ {key:'B',tag:'Propozycja B',name:'Pewniak z wioski',chad:65,
+  face:{hw:17,hh:22,jaw:3.5,jawShape:'square',chin:.5,eyes:'hero',brow:-.15,browW:2.6,browArch:1.6,mouth:'halfsmile',nose:'straight',ears:1,extras:['freckles','cleft','cheekbones']},
+  look:{...G.look,style:'quiff',beard:'shadow'},body:{...G.body,nw:1.2},
+  tr:['Kwadratowa szczęka z dołkiem w brodzie','Spojrzenie spod powiek, jedna brew uniesiona','Półuśmiech „no i co?”','Czub do góry, lekki zarost, piegi']},
+ {key:'C',tag:'Propozycja C',name:'Wiejski giga chad',chad:85,
+  face:{hw:17.5,hh:23,jaw:5,jawShape:'square',chin:.6,eyes:'hero',brow:-.1,browW:3,mouth:'chad',nose:'straight',ears:.95,extras:['cleft','cheekbones','freckles']},
+  look:{...G.look,style:'slick',beard:'shadow'},body:{...G.body,nw:1.35},
+  tr:['Bardzo kanciasta, szeroka szczęka','Grube proste brwi, pewne spojrzenie','Szeroki uśmiech pełen zębów','Włosy zaczesane do tyłu, gruba szyja']}
+];
+const HELMS=[{helm:'cap'},{helm:'kettle'},{helm:'nasal'}];
+document.getElementById('faces').innerHTML=V.map(v=>{
+ const C={...G,name:v.name,face:v.face,look:v.look,body:v.body};
+ return `<div class="card${v.key==='now'?' cur':''}"><span class="tag">${v.tag}</span><h3>${v.name}</h3>
+ <div class="close">${figure(C,G.eq,'portrait')}</div>
+ <div class="meter">sąsiad<i><b style="width:${v.chad}%"></b></i>chad</div>
+ <ul class="tr">${v.tr.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <div class="fig">${figure(C,G.eq)}</div>
+ <div class="minis">${HELMS.map(h=>`<div class="portrait">${figure(C,{...G.eq,...h},'portrait')}</div>`).join('')}</div></div>`}).join('');
+</script>
+</body>
+</html>
