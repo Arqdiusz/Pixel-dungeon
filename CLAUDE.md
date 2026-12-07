@@ -1,0 +1,34 @@
+# CLAUDE.md — Ostatnia droga (Giermek)
+
+## O grze
+Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to giermek Dobromira, na mapach kafelkowych walczy pieszo i konno, rozmawia z NPC, zbiera ekwipunek. Czysty HTML/CSS/JS bez bibliotek i bez budowania. Repo: github.com/Arqdiusz/Pixel-dungeon, gałąź main, strona: https://arqdiusz.github.io/Pixel-dungeon/
+
+## Struktura plików
+- `index.html`, `game.html`: ramka 420×840 i właściwa gra (lista skryptów, kolejność ma znaczenie).
+- `assets/js/*.js`: klasyczne skrypty `defer`, bez import/export. Rdzeń: core, world-1/2, combat, story, equipment, ui, render-1/2, init-01..03. Warstwy wersji: v33-world, travel/survival/turnbased/ui/cards/eq/items-v3x..v40, chars-v39 (postacie SVG), village-v41 (wieś).
+- `assets/css/`: game.css, ui-v39.css, ui-v40.css, viewport.css.
+- `design/`: zaakceptowane wzorce i `STYL.md`. `CODE-MAP.md`: gdzie jest dana funkcja. `CHANGELOG.md`, `VERSION.txt`. `tools/bump-version.py`.
+- `.scratch/` (gitignore): brudnopisy i skrypty zrzutów ekranu Playwright.
+
+## Zasady
+- Przed rysowaniem przeczytaj design/STYL.md. Na koniec każdej sesji zaktualizuj Status i Do zrobienia.
+- Odpowiadaj po polsku. Rób to, co wybrał użytkownik, nie szerzej.
+- Styl: płaskie prostokąty, `rect()`, funkcje z gry (`little`, `horseDraw`, `tree`). Kobiety z „Sylwetki kobiet", twarze dziewcząt z „Sympatia i łaziebne", reszta z „Osiłki pół-chibi".
+- Przed wdrożeniem: `python3 tools/bump-version.py`, wpis w CHANGELOG.md i VERSION.txt, commit na main, push.
+- Stopka commita: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` i `Claude-Session: <adres sesji>`.
+- Nowy wygląd najpierw jako projekt do oceny w artefakcie, dopiero po akceptacji do gry.
+- Zapisy gracza są w localStorage. Zmiana map wymaga migracji stanu (patrz `upgradeState41`).
+- NPC nie wchodzą za budynki. Zwierzęta w tle nie zajmują pól.
+- Testy: zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
+
+## Status (v41.0)
+Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC.
+Znane błędy i braki: pusty obszar pod sterowaniem na wysokich telefonach. Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
+
+## Do zrobienia
+- Średnie miasto pod zamkiem: projekt w artefakcie z generatora miejskiego, potem wdrożenie. Zamek jako osobna plansza.
+- Trzy poziomy osad (mała, średnia, duża) dla wsi i miast, obozy między nimi.
+- Przepisać las, młyn, łąki i strażnicę w stylu wsi.
+- Zadania: Miecz i Tarcza Dobromira, Skóra Alfy (wilk alfa), Trzewiki Gońca (eskorta Kupca).
+- „Odeślij konia z walki". Naprawić puste miejsce pod sterowaniem. Liczba poziomów gry (do ustalenia).
+- Handel i usługi NPC wsi (kowal, karczma, łaźnia, zielarka).

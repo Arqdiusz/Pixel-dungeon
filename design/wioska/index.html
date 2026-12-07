@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Wzorzec: wieś Brzeziny (zaakceptowany)</title>
+<style>
+:root{--bg:#0f1a14;--panel:#16251c;--panel2:#12201a;--line:#2f4535;--cream:#eee2c5;--muted:#a3b3a0;--gold:#e8c87c;--gold2:#b89c61;--grass:#2f5a2e;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--cream)}
+body{font:15px/1.55 Georgia,"Palatino Linotype",serif;padding-block:28px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:34px}
+h1{font:normal 30px/1.2 Georgia,serif;margin:0 0 6px;text-wrap:balance}
+h2{font:normal 22px/1.25 Georgia,serif;color:var(--gold);margin:0 0 6px;text-wrap:balance}
+h3{font:normal 17px Georgia,serif;margin:0;color:var(--cream)}
+p{color:var(--muted);margin:0 0 10px;max-width:68ch}
+section{border-top:1px solid var(--line);padding-top:22px;min-width:0}
+b{color:var(--cream)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:13px Georgia,serif;color:var(--cream);background:#1d3025;border:2px solid #4b5f45;padding:8px 13px;cursor:pointer;border-radius:0;box-shadow:inset 1px 1px 0 #3a5a44,inset -1px -1px 0 #0c180f}
+button.on{color:var(--gold);border-color:var(--gold2);background:#243a2c}
+.stage{background:var(--panel2);border:1px solid var(--line);padding:8px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:var(--grass)}
+.legend0{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.legend li{display:flex;gap:8px;align-items:baseline;min-width:0}
+.legend i{flex:none;font-style:normal;font:700 11px system-ui;color:#1b140d;background:var(--gold);min-width:20px;text-align:center;padding:1px 3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card canvas{display:block;max-width:100%;height:auto;image-rendering:pixelated;background:var(--grass);margin:0 auto}
+.card small{color:var(--muted);font-size:12.5px;line-height:1.45}
+.tag{font:11px system-ui;letter-spacing:.07em;text-transform:uppercase;color:var(--gold2)}
+.tbl{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 11px system-ui;letter-spacing:.07em;text-transform:uppercase;color:var(--gold2);background:#13211a}
+td:first-child{color:var(--cream);white-space:nowrap}
+td{color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.rules li{background:var(--panel);border:1px solid var(--line);padding:11px 13px;color:var(--muted);font-size:14px}
+.rules li b{display:block;color:var(--gold);font-weight:normal;margin-bottom:3px}
+ol.q{color:var(--muted);padding-left:22px;max-width:70ch}ol.q li{margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Brzeziny — wieś v2</h1>
+<p>Ten sam styl co w grze: płaskie prostokąty, te same drzewa, postacie i konie (funkcje wzięte z gry). Zmieniły się budynki: są niższe, mają regularne okna i drzwi, a wieś jest mniejsza i naprawdę wiejska: jedna ulica, studnia, kościół, karczma, kuźnia, łaźnia i zagrody. Rynek, piekarnia i plebania zniknęły, bo to rzeczy z miasta.</p>
+<p>To projekt do oceny, nie wpięty do gry. Plan 48×48 pól, siatka 32 px.</p>
+</header>
+
+<section>
+<h2>1. Mapa wsi</h2>
+<p>Przełącz <b>Przejścia</b>, żeby zobaczyć, gdzie można chodzić: czerwone pola są zablokowane (stopa budynków, woda, płoty, drzewa, rekwizyty), a zielone to pas za budynkiem, po którym postać może iść.</p>
+<div class="btns" id="mapBtns"></div>
+<div class="stage"><canvas id="over" width="1536" height="1536"></canvas></div>
+</section>
+
+<section>
+<h2>2. Co zasłania co</h2>
+<p>Każdy budynek ma <b>stopę</b>: dolne dwa rzędy pól (kościół i obora trzy), nieco ciemniejsze, nie do przejścia. Nad stopą jest <b>okap</b> dachu, który wystaje nad pas ziemi. Można tam wejść, ale dach zakrywa postać i widać tylko jasny zarys. Poniżej przechodzień krąży za domami i znika za dachem, a między domami wychodzi na światło.</p>
+<div class="stage"><canvas id="dem" width="448" height="320"></canvas></div>
+</section>
+
+<section>
+<h2>3. Zbliżenia — tak zobaczy to gracz</h2>
+<p>Kadr 14×10 pól, mniej więcej okno gry.</p>
+<div class="btns" id="zoomBtns"></div>
+<div class="stage"><canvas id="view" width="448" height="320"></canvas></div>
+</section>
+
+<section>
+<h2>4. Budynki wsi</h2>
+<p>Okna i drzwi siedzą w stałych „przęsłach” ściany, więc nigdy nie wypadają w dziwnych miejscach. Podpis na karcie to rozmiar stopy w polach.</p>
+<div class="grid" id="bld"></div>
+</section>
+
+<section>
+<h2>5. Generator budynków</h2>
+<p>Z jednej ziarnistej liczby powstaje dom: liczba przęseł, ściana, dach, okiennice, komin, belki. Wioska ma strzechę i drewno, miasto dachówkę, kamień i piętra. Ten sam generator da setki powtarzalnych, ale różnych domów. „Losuj” zmienia ziarno.</p>
+<div class="btns" id="genBtns"></div>
+<div class="stage"><canvas id="gen" width="960" height="400"></canvas></div>
+</section>
+
+<section>
+<h2>6. Życie wsi</h2>
+<p>Zwierzęta są tłem, nie zajmują pól i nie blokują ruchu. Koń to ten sam koń co w grze.</p>
+<div class="stage"><canvas id="pen" width="640" height="190"></canvas></div>
+<div class="grid" id="fauna" style="margin-top:12px"></div>
+</section>
+
+<section>
+<h2>7. Zawody</h2>
+<div class="tbl"><table id="jobs"><thead><tr><th>Zawód</th><th>Kto</th><th>Gdzie</th><th>Co daje w grze</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+<h2>8. Do rozstrzygnięcia</h2>
+<ol class="q" id="qs"></ol>
+</section>
+</div>
+<script src="gamefns.js"></script>
+<script src="sprites.js"></script>
+<script src="map.js"></script>
+</body>
+</html>
