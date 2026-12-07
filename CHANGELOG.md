@@ -5,6 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v41.0 — Nowe Brzeziny: mała wioska z generatorem budynków ✅
+
+**Data:** 2026-12-07
+
+- Wioska Brzeziny przebudowana na mapę 48×48: jedna ulica, studnia z lipą, kościół z cmentarzem, parterowa karczma, kuźnia, dom wójta, łaźnia z białym dachem, namiotami z balijami i praniem, stajnia z wybiegiem, obora, kurnik, chlew, ogrody, pole i sad. Rynku, piekarni i plebanii już nie ma.
+- Budynki powstają z generatora (moduł `village-v41.js`): przęsła ścian z regularnymi oknami i drzwiami, stopa 2 rzędy (kościół i obora 3), okap dachu nad pasem do przejścia.
+- Zasada przejść: stopa budynku jest zablokowana i nieco ciemniejsza, pas pod okapem jest przejezdny tylko dla gracza (NPC tam nie chodzą), a postać gracza za dachem pokazuje jasny zarys.
+- Konie i zwierzęta w tle rysowane jak w grze (ten sam koń), nie zajmują pól. W stajni z półdrzwi wyglądają konie.
+- NPC: do Brzezin dołączyli Hanka i karczmarz Bogdan (karczma), Zosia (przy studni), Marysia (przy zielarce), kowal Gniewosz i cztery łaziebne przy łaźni. Stare zapisy przebudowują wieś przy wczytaniu, bohater i koń są przenoszeni na wolne pole, wejścia z młyna, lasu i łąk prowadzą na nowe wyjścia.
+- Start po pominięciu tutorialu: zachodni skraj wsi.
+
+---
+
 ## v40.3 — Sympatia i łaziebne ✅
 
 **Data:** 2026-12-04
