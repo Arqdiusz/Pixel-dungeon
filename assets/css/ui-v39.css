@@ -198,3 +198,15 @@ body.v39 #padCenter{display:none!important}
 body.v39 #act39 .a39{height:58px;min-height:58px}
 body.v39 #mapbtn39 button{position:relative}
 body.v39 #mapbtn39 .badge39{left:auto;top:auto;right:-6px;bottom:-6px;transform:none;font-size:12px;padding:1px 4px 2px}
+
+/* v42: przyciski w prawym dolnym rogu okna gry, kronika zawieszona nad nimi */
+body.v39 #mapbtn39{top:auto!important;bottom:6px;right:6px;flex-direction:row}
+body.v39 #mapbtn39 button{width:40px!important;height:40px!important;min-height:40px!important}
+body.v39 #mapbtn39 .icon{width:22px;height:22px}
+body.v39 #mapbtn39 .badge39{right:-4px;bottom:auto;top:-8px;font-size:11px}
+body.v39 #view #recent{bottom:54px!important;align-items:center!important;gap:6px!important;padding:5px 5px 5px 9px!important;background:rgba(14,10,6,.42)!important;border-radius:2px!important}
+body.v39 #view #recentLines{text-shadow:0 0 3px #000,0 1px 2px #000!important}
+body.v39 #view #log39{width:26px!important;height:26px!important;min-height:26px!important;align-self:flex-end}
+body.v39 #view #log39 .icon{width:15px;height:15px}
+body.v39 #view #recent:not(:has(.line)){display:none!important}
+.menu39{grid-template-columns:repeat(2,minmax(0,1fr))}

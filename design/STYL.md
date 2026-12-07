@@ -38,7 +38,7 @@ Brak konturów na mapie. Wyjątek: jasny zarys `#f6edc8` postaci gracza za dache
 - Reszta postaci: z „Osiłki pół-chibi". Wygląd NPC wybiera funkcja `speaker()` po imieniu (chars-v39.js).
 
 ## Zasady UI
-Pion 9:16 (kolumna min(100vw, 100dvh·9/16)). Płaskie, kwadratowe przyciski bez okręgów i gradientów, ramka 2 px, wewnętrzny cień 1 px. Tap na wroga wybiera, przytrzymanie otwiera kartę. Obrona odnawia staminę. W walce tylko atak i potrzebne akcje, poza walką rozmowa i centrowanie. Ruch świata jest turowy. Wzorzec: `ui.html`.
+Pion 9:16 (kolumna min(100vw, 100dvh·9/16)). Płaskie, kwadratowe przyciski bez okręgów i gradientów, ramka 2 px, wewnętrzny cień 1 px. Tap na wroga wybiera, przytrzymanie otwiera kartę. Obrona odnawia staminę. W walce tylko atak i potrzebne akcje, poza walką rozmowa i centrowanie. Ruch świata jest turowy. Okno gry: prawy dolny róg ma zoom, pola widzenia i mapę (rząd od lewej), nad nimi kronika na półprzezroczystym tle z małą ikoną kroniki po prawej. Menu ≡ ma tylko Postać, Ekwipunek, Chaber i Opcje. Wzorzec: `ui.html`.
 
 ## Zasady przejść i zasłaniania (wieś)
 Stopa budynku jest ciemniejsza (`rgba(30,18,6,.12)`) i zablokowana. Pas pod okapem chodzi tylko gracz, NPC tam nie wchodzą. Gracz za dachem jest przykryty, widać jasny zarys. Zwierzęta i przechodnie w tle nie zajmują pól.

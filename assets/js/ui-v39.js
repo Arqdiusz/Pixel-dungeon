@@ -95,15 +95,13 @@
   const head = el('div', { id: 'head39' });
   head.innerHTML = `<button id="face39" aria-label="Karta postaci"></button>
 <div class="who39"><p class="name39"><b id="name39">Giermek</b> <span id="lvl39" class="lvlTag39">LVL 1</span></p><p id="sub39"></p></div>
-<button id="map39" class="hb39" aria-label="Mapy i zadania">${icon('map')}</button>
 <button id="menu39" class="hb39" aria-label="Menu gry">${icon('menu')}</button>`;
   $('hudHead').append(head);
   // Portret: w eksploracji okno postaci z zakładkami, w walce karta bojowa.
   $('face39').onclick = () => { if (fighting()) openCardFor('hero'); else if (canAct()) panel('character'); };
-  $('map39').onclick = () => { if (canAct()) panel('map'); };
+  // v42: menu uproszczone. Mapa, kronika i obóz mają własne przyciski, pełny ekran i pomoc są w Opcjach.
   const MENU = [['person', 'Postać', () => panel('character')], ['bag', 'Ekwipunek', () => panel('gear')], ['horse', 'Chaber', () => panel('horse')],
-    ['camp', 'Obóz', () => panel('camp')], ['map', 'Mapy i zadania', () => panel('map')], ['log', 'Kronika', () => panel('logs')],
-    ['help', 'Pomoc', () => panel('help')], ['full', 'Pełny ekran', () => toggleFullscreen()], ['menu', 'Zapis i opcje', () => panel('menu')]];
+    ['menu', 'Opcje', () => panel('menu')]];
   $('menu39').onclick = () => {
     if (!canAct() && !fighting()) return;
     const box = showCard(`<h3 class="c39Title">Menu</h3><div class="menu39">${MENU.map(([k, l], i) => `<button data-i="${i}">${icon(k)}<span>${l}</span></button>`).join('')}</div>`, 'menu');
@@ -114,13 +112,16 @@
   $('view').append($('recent'));   // kronika z powrotem na mapie, na przezroczystym tle
   const logBtn = el('button', { id: 'log39', 'aria-label': 'Kronika — cała historia', 'data-help': 'Kronika\nCała historia zdarzeń z tej wyprawy.' }, icon('log'));
   logBtn.onclick = () => { if (canAct()) panel('logs'); };
-  $('recent').prepend(logBtn);
+  $('recent').append(logBtn);       // v42: mała ikona kroniki z prawej strony modułu
   const mapBtns = el('div', { id: 'mapbtn39' });
   $('view').append(mapBtns);
   const eyeOld = () => [...$('toolRow').querySelectorAll('button')].find(b => b.querySelector('use')?.getAttribute('href') === '#ic-eye');
   const eye = el('button', { 'aria-label': 'Pola widzenia wrogów', 'data-help': 'Pola widzenia\nNiebieski stożek: co widzisz Ty (strzałka to kierunek patrzenia). Żółte pola: dokąd patrzą wrogowie, wejście w nie zaczyna walkę.' }, icon('eye'));
   eye.onclick = () => { eyeOld()?.click(); eye.setAttribute('aria-pressed', eyeOld()?.getAttribute('aria-pressed') || 'false'); };
-  mapBtns.append($('zoom38'), eye);
+  // v42: zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, od lewej do prawej.
+  const mapBtn = el('button', { id: 'map39', 'aria-label': 'Mapa i zadania', 'data-help': 'Mapa\nMapa lokalna oraz świat i zadania.' }, icon('map'));
+  mapBtn.onclick = () => { if (canAct()) panel('map'); };
+  mapBtns.append($('zoom38'), eye, mapBtn);
   // Zoom: licznik ×1/×2/×3 na ikonie (×3 = najbliżej).
   const zoomBadge = () => {
     const z = $('zoom38'); if (!z) return;

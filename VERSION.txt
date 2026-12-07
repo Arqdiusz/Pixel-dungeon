@@ -1,1 +1,1 @@
-v41.0 — Nowe Brzeziny: mała wioska z generatorem budynków
+v42.0 — Uproszczone menu, przyciski w prawym dolnym rogu okna gry

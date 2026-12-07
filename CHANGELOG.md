@@ -5,6 +5,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v42.0 — Uproszczone menu i przyciski w rogu okna gry ✅
+
+**Data:** 2026-12-07
+
+- Zoom, pola widzenia i mapa przeniesione do prawego dolnego rogu okna gry, w jednym rzędzie od lewej do prawej. Przycisk mapy zniknął z nagłówka.
+- Kronika wisi nad tymi przyciskami, na lekko przezroczystym ciemnym tle, tekst od lewej do prawej. Mała ikona pełnej kroniki jest z prawej strony modułu.
+- Menu (≡) ma cztery pozycje: Postać, Ekwipunek, Chaber, Opcje. Obóz, mapa i kronika mają własne przyciski, a pełny ekran i pomoc są w Opcjach.
+- Opcje (dawniej „Zapis i opcje" / „Menu gry"): Zapisz, Wczytaj, Pełny ekran, Pomoc, Ekran startowy, Nowa gra. Usunięte powtórzenia (Wróć, Mapy, Zadania, Obóz, Koń, Kronika).
+
+---
+
 ## v41.0 — Nowe Brzeziny: mała wioska z generatorem budynków ✅
 
 **Data:** 2026-12-07
