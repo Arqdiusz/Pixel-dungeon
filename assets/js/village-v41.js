@@ -15,11 +15,8 @@ function line(g,x1,y1,x2,y2,col){let a=Math.round(x1*K),b=Math.round(y1*K);const
 function fillPoly(g,pts,col){const P=pts.map(([x,y])=>[x*K,y*K]);let y0=Infinity,y1=-Infinity;P.forEach(p=>{y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});g.fillStyle=col;
  for(let y=Math.floor(y0);y<=Math.ceil(y1);y++){const sy=y+.5,xs=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];if((a[1]<=sy&&b[1]>sy)||(b[1]<=sy&&a[1]>sy))xs.push(a[0]+(sy-a[1])/(b[1]-a[1])*(b[0]-a[0]))}
   xs.sort((m,n)=>m-n);for(let i=0;i+1<xs.length;i+=2){const xa=Math.round(xs[i]),xb=Math.round(xs[i+1]);if(xb>xa)g.fillRect(xa,y,xb-xa,1)}}}
-function poly(g,pts,fill,stroke){if(fill)fillPoly(g,pts,fill);if(stroke)for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];line(g,a[0],a[1],b[0],b[1],stroke)}}
 function ell(g,cx,cy,rx,ry,col,o={}){const X=cx*K,Y=cy*K,a=rx*K,b=ry*K;for(let j=Math.floor(Y-b);j<=Math.ceil(Y+b);j++)for(let i=Math.floor(X-a);i<=Math.ceil(X+a);i++){const dx=(i+.5-X)/a,dy=(j+.5-Y)/b;if(dx*dx+dy*dy<=1){if(o.up&&dy>0)continue;let c=col;if(o.noise){const h=hsh(i,j,o.noise)%7;if(h===0)c=shade(col,1.14);else if(h===1)c=shade(col,.86)}px1(g,i,j,c)}}}
 const disc=(g,cx,cy,r,col,o)=>ell(g,cx,cy,r,r,col,o);
-function blob(g,cx,cy,r,col,o={}){disc(g,cx,cy,r+2,o.ink||'#14281a',{up:o.up});disc(g,cx,cy,r,col,{noise:o.noise||5,up:o.up})}
-function archFill(g,x,y,w,h,col){R(g,x,y+w/2,w,h-w/2,col);disc(g,x+w/2,y+w/2,w/2,col)}
 
 function bands(g,x,W,y,rh,col,kind){ // dach schodkowy z trzech pasów
  const bh=Math.round(rh/3),ins=[W*.30,W*.15,0],cs=[shade(col,1.14),col,shade(col,.88)];
@@ -227,13 +224,11 @@ const B=[['chata',3,19],['tkaczka',12,19],['inn',17,19],['kupiec',24,19],['smith
  ['rolnik',4,27],['gospodyni',10,27],['gankiem',15,27],['stable',28,27],['bath',33,27],
  ['coop',3,31],['sty',10,31],['barn',12,37]];
 
-const rnd0=0;
 // ---------- malowanie terenu: płaskie kolory i pojedyncze pikselowe kropki jak w grze ----------
 const GRC=['#487233','#466d30','#527939'],RDC=['#9c8c5c','#958655','#a09364'];
 function speck(g,x,y,n,seed,c1,c2){for(let j=0;j<n;j++){const v=hsh(x,y,seed+j);R(g,x*T+v%30,y*T+(v>>>8)%30,1+v%3,1,v%2?c1:c2)}}
 function grassTile(g,x,y){R(g,x*T,y*T,T,T,GRC[hsh(x,y)%3]);speck(g,x,y,5,0,'#648d47','#375f2c')}
 function dirtTile(g,x,y){R(g,x*T,y*T,T,T,RDC[hsh(x,y)%3]);speck(g,x,y,5,30,'#bbab79','#85764a')}
-function fringe(){}
 function cobTile(g,x,y){const X=x*T,Y=y*T;R(g,X,Y,T,T,'#8f8c7e');for(let j=0;j<4;j++){R(g,X,Y+j*8+7,T,1,'#77746a');for(let i=0;i<4;i++){const o=(j%2)*4;R(g,X+i*8+o+7,Y+j*8,1,7,'#77746a');if(hsh(x*4+i,y*4+j,11)%4===0)R(g,X+i*8+o+1,Y+j*8+1,5,5,'#a09d8f')}}}
 function waterTile(g,x,y){const X=x*T,Y=y*T;R(g,X,Y,T,T,'#3b6f8f');R(g,X,Y,T,12,'#427a9a');for(let k=0;k<3;k++){const a=hsh(x*5+k,y,13);R(g,X+a%20,Y+(a>>4)%30,9,1,'#5a97b5')}
  const w=(dx)=>zone[y]&&(zone[y][x+dx]==='water'||zone[y][x+dx]==='bridge');if(!w(-1)){R(g,X,Y,6,T,'#5b8f94');R(g,X,Y,3,T,'#cdbd88')}if(!w(1)){R(g,X+T-6,Y,6,T,'#5b8f94');R(g,X+T-3,Y,3,T,'#cdbd88')}}
@@ -255,7 +250,6 @@ function glowAt(g,x,y,w,h,col,t,k=1){const cx=x+w/2,cy=y+h/2,r=Math.max(w,h)*(1.
 
 
 // ================= logika wsi w grze =================
-const NAMEPOS=null;
 const BL=[],noT=Array.from({length:MH},()=>Array(MW).fill(false)),roofG=Array.from({length:MH},()=>Array(MW).fill(false));
 const OBS=[],obsSeen=new Set();
 const addObs=(x,y,type,extra)=>{const k=x+','+y+type;if(x<0||y<0||x>=MW||y>=MH)return;if(!extra){if(obsSeen.has(x+','+y))return;obsSeen.add(x+','+y)}OBS.push({x,y,type,...(extra||{})})};
