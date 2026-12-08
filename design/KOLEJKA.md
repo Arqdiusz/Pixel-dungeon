@@ -1,0 +1,22 @@
+# Kolejka prac dla Claude Code
+
+Jedno zadanie na sesję. Po wykonaniu odhacz je tutaj. Po każdym wdrożeniu w grze: bump wersji, CHANGELOG.md, VERSION.txt, Status i Do zrobienia w CLAUDE.md, commit, push.
+
+## [ ] 1. Prolog (model: Sonnet)
+Czytaj: design/PROLOG.md.
+Wdróż nowe dialogi prologu, także w wariancie z pominiętym tutorialem. Tylko teksty z sekcji intro, wolfVictory, farewell i skip. Bez grobu na mapie i zmian mechanik.
+
+## [ ] 2. Grafiki (model: Opus)
+Czytaj: design/STYL.md, design/ZADANIA.md.
+Projekt do oceny, po 3 warianty: Bogna (kowalka ok. 40 lat, córka Dobromira; portret i postać na mapie), grób Dobromira (kopiec pod starym dębem), mała kuźnia Bogny w stylu Brzezin. Nie wdrażaj do gry. Po wyborze użytkownika zapisz wzorce w design/, commit, push.
+
+## [ ] 3. Dziennik zadań i sława (model: Opus)
+Czytaj: design/ZARYS.md, design/ZADANIA.md.
+Dziennik wielu zadań i licznik sławy, z migracją starych zapisów. Zadanie z kielichem ma działać jak dotąd. Bez nowych zadań. Najpierw pokaż krótki plan i poczekaj na akceptację.
+
+## [ ] 4. Rodzina z kuźni (model: Opus, po krokach 2 i 3)
+Czytaj: design/ZARYS.md, design/ZADANIA.md, design/PROLOG.md.
+Najpierw przejdź z użytkownikiem linię rodziny i poczekaj na akceptację (zadania są propozycjami). Potem grób, pierwsze dwa zadania i scena u Mateusza.
+
+## [ ] Mikstury (model: Opus, można w dowolnym momencie)
+Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw potwierdź z użytkownikiem ustalenia.
