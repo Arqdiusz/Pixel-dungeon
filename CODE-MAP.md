@@ -257,9 +257,20 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 |---|---|
 | Punkty zbierania, łowiska, chata i łowczy (`m.forage43`, `m.hunt43`, `setupForest`, `setupVillage`, `spawnGrounds`) | `forage-v43.js` |
 | Zbieranie, zakup w osadach, dialogi łowczego i zielarki (`gather`, `buyDialog`, `hunterDialog`, `herbDialog`) | `forage-v43.js` |
-| Trujaki i zatrucie (owijki `survivalCraft`, `Items40.eat`, `recoverHours`, `addTime`, `enemyPhase`) | `forage-v43.js` |
+| Trujaki i zatrucie (`poisonNow`, `window.Forage43`, owijki `addTime`, `enemyPhase`) | `forage-v43.js` |
 | Mini-gra polowania (`Hunt.start`) | `forage-v43.js` |
-| Grzyby jako jedzenie: `FOOD.mushroom` (items-v40), przepisy (survival-v37, eq-v40), ikony `mushroom`, `bow`, `skin` (chars-v39) | jak obok |
+| Grzyby jako jedzenie: `FOOD.mushroom` (items-v40), przepisy (meals-v44), ikony `mushroom`, `bow`, `skin` (chars-v39) | jak obok |
+
+## Posiłki, sakwa i juki (v44)
+
+| Co | Gdzie |
+|---|---|
+| Przepisy, gotowanie, jedzenie, bonus z ostatniego posiłku, przejedzenie, sen, nauka u NPC (`Meals44`, `S.meals`, owijka `effects`) | `meals-v44.js` |
+| Sakwa (8) i juki (16, `S.p.juki`), stosy po 5, `room`, `put`, `moveItem`, `addFood`, `takeFood`, `countFood`, `jukiAccess`, `inTurn` (akcja w walce za turę), migracja `migrateJuki` | `items-v40.js` |
+| Łyk z pasa bez tury, z sakwy i juk za turę (`drink`), zmiana broni w walce (`gearLock`, `wear`) | `items-v40.js` |
+| Głód po dobie, odpoczynek głodnego, sen ≥6 h, rosół i przejedzenie w regeneracji, marsz bez zmęczenia | `survival-v37.js` |
+| Panel obozu (Posiłki, Gotuj), karty przedmiotów z juk, sekcja Juki | `eq-v40.js` |
+| Tymczasowe ikony potraw (`MISC.roast`, `dshroom`, `dfruit`) | `chars-v39.js` |
 
 ## Wdrożenie — znacznik wersji plików
 

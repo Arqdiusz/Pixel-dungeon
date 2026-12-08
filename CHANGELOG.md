@@ -5,6 +5,20 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v44.0 — Posiłki, obóz, sakwa i juki ✅
+
+**Data:** 2026-12-08
+
+- Posiłki (`meals-v44.js`, projekt `design/OBOZ.md`): każdy odnawia życie (w obozie 50%, na drogę 25%). Bonus tylko z ostatniego posiłku, trwa do snu (odpoczynek od 6 godzin). Trzeci posiłek dnia: przejedzenie (co drugą turę walki 1 STA mniej). Owoc na surowo to przekąska (10% życia, bez bonusu).
+- Przepisy w obozie: gulasz (+2 Siły), rosół myśliwski (co drugą turę walki +1 STA, marsz nie męczy), zupa grzybowa (+20% maks. STA), kompot (ochrona przed zatruciem). Na drogę: pieczone mięso (+1 Siły), suszone grzyby (+10% maks. STA), suszone owoce (marsz nie męczy). Rosół uczy łowczy Bartosz, zupę, kompot i suszone grzyby zielarka Marta.
+- Głód dopiero po dobie bez posiłku. Odpoczynek nie zjada porcji; głodny odpoczywa bez leczenia życia.
+- Sakwa 8 miejsc, juki 16 miejsc, jedzenie i mikstury w stosach po 5. Juki mieszczą wszystko, także broń. Dostęp do juk poza walką przy Chabrze albo z siodła; w walce tylko z siodła, za turę.
+- Walka: łyk z pasa nie kosztuje tury, mikstura z sakwy kosztuje turę, zmiana broni kosztuje turę. Reszty stroju nie zmienisz w walce.
+- Stary zapis: porcje prowiantu zamienione na pieczone mięso, surowce i nadmiar sakwy przeniesione do juk.
+- Ikony potraw tymczasowe (przyciemnione surowce), do projektu w artefakcie.
+
+---
+
 ## v43.2 — Zdeptane zbiory ✅
 
 **Data:** 2026-12-08

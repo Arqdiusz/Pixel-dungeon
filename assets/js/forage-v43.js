@@ -1,7 +1,7 @@
 /* forage-v43.js — zbieractwo (owoce, warzywa, grzyby z trujakami), zatrucie, łowczy i polowanie.
  * Projekt: design/POLOWANIE.md. Ładowany jako ostatni, owija funkcje globalne:
  *   blocked, fog32 (rysowanie punktów przed mgłą), talk, render, addTime, enemyPhase,
- *   recoverHours, upgradeState33, survivalCraft, Items40.eat.
+ *   upgradeState33. Trujaki przy gotowaniu i jedzeniu liczy meals-v44.js (window.Forage43).
  * Stan: S.forage (zbieractwo, zatrucie), S.hunt (polowanie). Punkty leżą w danych map:
  *   m.forage43 = [{x,y,k,used,owner,price,stock,day}], m.hunt43 = [{x,y,day,tut}].
  */
@@ -234,7 +234,7 @@
     if (n.k === 'shroom') for (let i = 0; i < amount; i++) if (Math.random() < TOXIC[lv - 1]) { if (lv >= 3 && Math.random() < (lv - 2) * .3) spotted++; else toxic++; }
     amount -= spotted;
     const got = amount > 0 ? addFoodN(K.food, amount) : 0;
-    if (amount > 0 && !got) { log('Nie masz gdzie schować ' + K.what + '. ' + (Items40.horseNear() ? 'Juki są pełne.' : 'Sakwa mieści 2 sztuki jedzenia, juki są przy Chabrze.'), 'miss'); render(); return; }
+    if (amount > 0 && !got) { log('Nie masz gdzie schować ' + K.what + '. ' + (Items40.horseNear() ? 'Juki i sakwa są pełne.' : 'Sakwa jest pełna, juki są przy Chabrze.'), 'miss'); render(); return; }
     if (n.k === 'shroom') fs().toxic += Math.min(toxic, got);
     n.used = day();
     addTime(10);
@@ -259,7 +259,7 @@
   function buy(n, q) {
     const K = KIND[n.k], got = addFoodN(K.food, q);
     closeDialog();
-    if (!got) { log('Nie masz gdzie schować. ' + (Items40.horseNear() ? 'Juki są pełne.' : 'Przyprowadź Chabra z jukami.'), 'miss'); render(); return; }
+    if (!got) { log('Nie masz gdzie schować. ' + (Items40.horseNear() ? 'Juki i sakwa są pełne.' : 'Sakwa jest pełna. Przyprowadź Chabra z jukami.'), 'miss'); render(); return; }
     S.p.gold -= got * n.price; n.stock -= got;
     addTime(5); gainForage(1);
     log('Kupiono ' + got + ' szt. (' + K.what + ') za ' + got * n.price + ' monet.' + (got < q ? ' Więcej się nie zmieściło.' : ''), 'heal');
@@ -308,6 +308,7 @@
     const o = [];
     o.push({ text: 'Lekcja tropienia.', meta: lessonFree('hunt') ? 'Koszt: 5 monet. Polowanie +15 XP, zbieractwo +10 XP.' : 'Na dziś starczy. Wróć jutro.', disabled: !lessonFree('hunt') || S.p.gold < 5, fn: () => { if (!pay(5)) return; fs().lesson.hunt = day(); gainHunt(15); gainForage(10); addTime(60); log('Bartosz pokazał ci tropy i grzyby, których trzeba unikać. −5 monet.', 'heal'); save(); closeDialog(); render(); } });
     if (h.skins) o.push({ text: 'Sprzedaj skóry (' + h.skins + ').', meta: 'Bartosz płaci 4 monety za sztukę.', fn: () => { const g = h.skins * 4; S.p.gold += g; log('Sprzedałeś ' + h.skins + ' skór za ' + g + ' monet.', 'heal'); h.skins = 0; save(); closeDialog(); render(); } });
+    if (window.Meals44) o.push(...Meals44.npcOptions('hunter'));
     o.push({ text: 'Do widzenia.', fn: closeDialog });
     choices(d, o); log('Rozmowa: ' + n.name); save();
   }
@@ -325,13 +326,14 @@
   }
   function herbDialog(n) {
     const f = fs(), d = open(n.name); if (!d) return;
-    const shrooms = Items40.jukiQty('mushroom') + S.p.bag.filter(i => i.kind === 'food' && i.food === 'mushroom').reduce((s, i) => s + i.qty, 0);
+    const shrooms = Items40.countFood('mushroom');
     const poisoned = f.poison > S.minutes;
     say(d, n.name, n.type, poisoned ? 'Blady jesteś jak ściana. Grzybki, co? Mam na to odtrutkę.' : n.text || 'Zioła zbieram w lesie.');
     choices(d, [
       { text: 'Odtrutka.', meta: poisoned ? 'Koszt: 6 monet. Zatrucie mija od razu.' : 'Nie jesteś zatruty.', disabled: !poisoned || S.p.gold < 6, fn: () => { if (!pay(6)) return; f.poison = 0; log('Odtrutka Marty: zatrucie minęło. −6 monet.', 'heal'); save(); closeDialog(); render(); } },
       { text: 'Przejrzyj moje grzyby.', meta: shrooms ? 'Koszt: 2 monety. Marta wyrzuci trujaki.' : 'Nie masz grzybów.', disabled: !shrooms || S.p.gold < 2, fn: () => sortShrooms() },
       { text: 'Lekcja zbieractwa.', meta: lessonFree('herb') ? 'Koszt: 5 monet. Zbieractwo +15 XP.' : 'Na dziś starczy. Wróć jutro.', disabled: !lessonFree('herb') || S.p.gold < 5, fn: () => { if (!pay(5)) return; f.lesson.herb = day(); gainForage(15); addTime(60); log('Marta pokazała ci, jak odróżnić prawdziwka od szatana. −5 monet.', 'heal'); save(); closeDialog(); render(); } },
+      ...(window.Meals44 ? Meals44.npcOptions('herb') : []),
       { text: 'Do widzenia.', fn: closeDialog }
     ]);
     log('Rozmowa: ' + n.name); save();
@@ -340,49 +342,23 @@
     const f = fs(); if (!pay(2)) return;
     let bad = f.toxic; f.toxic = 0;
     // trujaki wyrzucamy najpierw z juków, potem z sakwy
-    const sv = S.survival; let fromJ = Math.min(bad, (sv.raw.mushroom || 0)); sv.raw.mushroom -= fromJ; let left = bad - fromJ;
-    for (const it of S.p.bag.filter(i => i.kind === 'food' && i.food === 'mushroom')) { const k = Math.min(left, it.qty); it.qty -= k; left -= k; }
-    S.p.bag = S.p.bag.filter(i => !(i.kind === 'food' && i.qty <= 0));
+    bad = Items40.takeFood('mushroom', Math.min(bad, Items40.countFood('mushroom')));
     closeDialog();
     log(bad ? 'Marta odrzuciła trujaki: ' + bad + ' szt. „Ten byś zjadł, to byś jutro z księdzem rozmawiał.” −2 monety.' : 'Marta przejrzała grzyby: wszystkie dobre. −2 monety.', bad ? 'miss' : 'heal');
     save(); render();
   }
 
-  /* ── Trujaki: gotowanie, jedzenie, zatrucie ─────────────────────── */
-  const _craft = window.survivalCraft;
-  window.survivalCraft = function (recipe) {
-    const r = S.survival.raw, m0 = r.mushroom || 0, f0 = S.survival.food || 0;
-    const ok = _craft(recipe);
-    if (ok) {
-      const used = m0 - (r.mushroom || 0), gives = (S.survival.food || 0) - f0;
-      let t = fs().toxic, left = m0, bad = 0;
-      for (let i = 0; i < used; i++) { if (Math.random() < t / Math.max(1, left)) { bad++; t--; } left--; }
-      fs().toxic = Math.max(0, t);
-      if (bad) fs().tainted += gives;
-    }
-    return ok;
-  };
+  /* ── Trujaki i zatrucie ─────────────────────────────────────────
+   * f.toxic: trujaki wśród surowych grzybów, f.tainted: zatrute porcje suszonych grzybów.
+   * Gotowanie i jedzenie liczy meals-v44.js. Kompot (Meals44.guard) chroni przed zatruciem. */
+  const guard = () => !!(window.Meals44 && Meals44.guard());
   function poisonNow() {
+    if (guard()) { log('Coś było nie tak z grzybami, ale kompot uspokoił brzuch. Bez zatrucia.', 'heal'); return; }
     const f = fs(), was = f.poison > S.minutes;
     f.poison = S.minutes + 1440; f.steps = 0;
     log(was ? 'Kolejny trujak. Brzuch protestuje jeszcze głośniej.' : pick(['Ten kapelusz był podejrzanie czerwony. Zatrucie!', 'Coś w tej zupie było nie tak. Kręci ci się w głowie. Zatrucie!']) + ' Tracisz siły, aż minie (ok. doba) albo kupisz odtrutkę u zielarki.', 'enemy');
   }
-  function ateRations(n) {
-    const f = fs();
-    for (let i = 0; i < n && f.tainted > 0; i++) { f.tainted--; poisonNow(); break; }
-    const total = (S.survival.food || 0) + S.p.bag.filter(i => i.kind === 'food' && i.food === 'ration').reduce((s, i) => s + i.qty, 0);
-    f.tainted = Math.min(f.tainted, total);
-  }
-  const _eat = Items40.eat;
-  Items40.eat = function (src, k) { const r = _eat(src, k); if (!r && k === 'ration') { ateRations(1); save(); } return r; };
-  const _rec = recoverHours;
-  recoverHours = function (h) {
-    const f0 = (S.survival.food || 0) + S.p.bag.filter(i => i.kind === 'food' && i.food === 'ration').reduce((s, i) => s + i.qty, 0);
-    const out = _rec(h);
-    const f1 = (S.survival.food || 0) + S.p.bag.filter(i => i.kind === 'food' && i.food === 'ration').reduce((s, i) => s + i.qty, 0);
-    if (f0 > f1) ateRations(f0 - f1);
-    return out;
-  };
+  window.Forage43 = { fs, poisonNow, gainForage: n => gainForage(n) };
   const phaseIdx = () => { const h = Math.floor(S.minutes / 60) % 24; return h >= 6 && h < 12 ? 1 : h >= 12 && h < 18 ? 2 : h >= 18 && h < 22 ? 3 : 0; };
   function hurt(n, why) { const a = S.p; if (a.hp <= 1) return; const before = a.hp; a.hp = Math.max(1, a.hp - n); log(why + ': −' + (before - a.hp) + ' HP.', 'enemy'); }
   const _add = addTime;
@@ -392,8 +368,8 @@
     const f = fs();
     if (f.poison && S.minutes >= f.poison) { f.poison = 0; log('Zatrucie minęło. Wraca apetyt.', 'heal'); }
     const p = phaseIdx();
-    if (f.phase !== p) { const first = f.phase === -1; f.phase = p; if (!first && f.poison > S.minutes) hurt(5, 'Zatrucie'); }
-    if (f.poison > S.minutes && n === 1 && !fighting()) { f.steps++; if (f.steps >= 100) { f.steps = 0; hurt(1, 'Zatrucie w marszu'); } }
+    if (f.phase !== p) { const first = f.phase === -1; f.phase = p; if (!first && f.poison > S.minutes && !guard()) hurt(5, 'Zatrucie'); }
+    if (f.poison > S.minutes && n === 1 && !fighting() && !guard()) { f.steps++; if (f.steps >= 100) { f.steps = 0; hurt(1, 'Zatrucie w marszu'); } }
   };
   // Wejście na niezebrany krzak, warzywa albo grzyby psuje zbiory na dziś.
   const TRAMPLE = {
@@ -415,7 +391,7 @@
   const _enemyPhase = enemyPhase;
   enemyPhase = function () {
     const r = _enemyPhase.apply(this, arguments);
-    if (S && S.forage && S.forage.poison > S.minutes && fighting() && !asMaster()) { const a = S.p, k = 1 + Math.floor(Math.random() * 2), b = a.sta; a.sta = Math.max(0, a.sta - k); if (b > a.sta) log('Zatrucie: regeneracja słabsza o ' + (b - a.sta) + ' STA.', 'enemy'); }
+    if (S && S.forage && S.forage.poison > S.minutes && fighting() && !asMaster() && !guard()) { const a = S.p, k = 1 + Math.floor(Math.random() * 2), b = a.sta; a.sta = Math.max(0, a.sta - k); if (b > a.sta) log('Zatrucie: regeneracja słabsza o ' + (b - a.sta) + ' STA.', 'enemy'); }
     return r;
   };
 
@@ -450,7 +426,7 @@
     const st = $('survivalStatus');
     if (st && !/Zbieractwo/.test(st.textContent)) {
       const f = fs();
-      st.textContent += ' · Grzyby: ' + ((S.survival.raw || {}).mushroom || 0) + ' · Zbieractwo P' + flvl() + ' · Polowanie ' + (hs().learned ? 'P' + hlvl() : '—') + (f.poison > S.minutes ? ' · ZATRUTY' : '');
+      st.textContent += ' · Zbieractwo P' + flvl() + ' · Polowanie ' + (hs().learned ? 'P' + hlvl() : '—') + (f.poison > S.minutes ? ' · ZATRUTY' : '');
     }
   };
 
@@ -593,7 +569,7 @@
       const meat = st.meat ? addFoodN('meat', st.meat) : 0;
       hs().skins += st.skin;
       if (st.bag.length) rows.push('Upolowane: ' + st.bag.join(', '));
-      if (st.meat) rows.push('Mięso: ' + meat + (meat < st.meat ? ' (reszta się nie zmieściła — ' + (Items40.horseNear() ? 'juki pełne' : 'Chaber daleko, sakwa mieści 2 sztuki jedzenia') + ')' : ''));
+      if (st.meat) rows.push('Mięso: ' + meat + (meat < st.meat ? ' (reszta się nie zmieściła — ' + (Items40.horseNear() ? 'juki i sakwa pełne' : 'Chaber daleko, sakwa pełna') + ')' : ''));
       if (st.skin) rows.push('Skóry: ' + st.skin + ' (sprzedasz u łowczego)');
       if (!st.hits) rows.push(fruit ? 'Jagody: ' + fruit + ' (nagroda pocieszenia)' : 'Jagody nie zmieściły się w sakwie.');
       if (st.sta) rows.push('Stracona stamina: ' + st.sta);

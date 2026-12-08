@@ -8,9 +8,8 @@
  *   – stałe +6 STA z obrony zastąpione tym systemem
  *   – marsz pieszo: −1 STA co 20 pól (gracza), spokojna jazda nadal +1 STA co 2 pola
  *   – głód przy zmianie pory dnia: −1 HP jeśli bez prowiantu, min. 25% maxHP
- *   – prowiant: owoce, warzywa, mięso, przetworzone porcje; przetwarzanie w obozie
- *   – zbieranie z punktów na mapie (odnawialne raz dziennie)
- *   – koszt odpoczynku w obozie: 1 porcja/6h, awaryjny obóz bez prowiantu
+ *   – v44: prowiant, gotowanie i posiłki przeniesione do items-v40 i meals-v44
+ *   – odpoczynek głodnego jest awaryjny (bez leczenia życia), sen (≥6 h) kończy bonus z posiłku
  */
 
 (function(){
@@ -117,11 +116,14 @@
     else if(r.defended)         mult = 1.5;
     else                        mult = 1.0;
     // Obrona gwarantuje odczuwalny zysk także przy niskiej regeneracji (ciężka zbroja).
-    const want = r.defended ? Math.max(r.parried ? 5 : 4, Math.round(reg * mult)) : Math.round(reg * mult);
+    let want = r.defended ? Math.max(r.parried ? 5 : 4, Math.round(reg * mult)) : Math.round(reg * mult);
+    // v44: rosół (+1 co drugą turę) i przejedzenie (−1 co drugą turę)
+    const meal = window.Meals44 ? Meals44.turnAdj() : 0;
+    want = Math.max(0, want + meal);
     const gain = Math.min(total('sta') - a.sta, want);
     if(gain > 0){
       a.sta = Math.min(total('sta'), a.sta + gain);
-      log('Regeneracja staminy: +' + gain + ' STA (' + (mult===2?'parowanie':'') + (mult===1.5?'obrona':'') + (mult===1?'zwykła tura':'') + ').', 'heal');
+      log('Regeneracja staminy: +' + gain + ' STA (' + (mult===2?'parowanie':'') + (mult===1.5?'obrona':'') + (mult===1?'zwykła tura':'') + (meal > 0 ? ', rosół +1' : meal < 0 ? ', przejedzenie −1' : '') + ').', 'heal');
     }
   }
 
@@ -178,6 +180,7 @@
     const a = hero();
     if(a.hp <= 0) return;
     const s = sv();
+    if(window.Meals44 && Meals44.noFatigue()){ s.walkSteps = 0; return; } // v44: suszone owoce, rosół
     s.walkSteps = (s.walkSteps || 0) + 1;
     if(s.walkSteps >= 20){
       s.walkSteps -= 20;
@@ -199,129 +202,39 @@
     _applyHunger();
   }
 
+  // v44: głód dopiero po dobie bez posiłku (Meals44.starving). Głodny traci 1 HP co porę dnia.
   function _applyHunger(){
     const s = sv(), a = hero();
+    if(window.Meals44 && !Meals44.starving()){ s.hunger = 'full'; return; }
     if(s.hunger === 'hungry'){
-      // bez jedzenia: −1 HP, min 25% maxHP
       const minHp = Math.max(1, Math.ceil(total('hp') * 0.25));
       if(a.hp > minHp){
         a.hp = Math.max(minHp, a.hp - 1);
-        log('Głód: −1 HP. Zjedz coś przy obozie.', 'enemy');
+        log('Głód: −1 HP. Zjedz coś.', 'enemy');
       } else {
         log('Głód: jesteś wyczerpany, ale nie padniesz z głodu samego. Zjedz coś!', 'enemy');
       }
     } else {
-      // 'full' → staje się głodny przy kolejnej zmianie (jeśli nie je)
       s.hunger = 'hungry';
-      log('Zrobiło się późno — kiszki marsza grają. Zjedz przy obozie.', 'miss');
+      log('Od doby nic nie jadłeś. Kiszki marsza grają: zjedz coś.', 'miss');
     }
     save();
   }
 
-  /* ── 8. Prowiant — API ───────────────────────────────────────────────────── */
-
-  // Przetworzone porcje jedzenia
-  window.survivalAddFood = function(n, msg){
-    sv().food = (sv().food || 0) + n;
-    if(msg) log(msg, 'heal');
-    save();
-  };
-
-  window.survivalAddRaw = function(kind, n, msg){
-    // kind: 'fruit' | 'veggie' | 'meat'
-    sv().raw[kind] = (sv().raw[kind] || 0) + n;
-    if(msg) log(msg + ' (' + n + ' szt.)', 'heal');
-    save();
-  };
-
-  // Zaspokojenie głodu (1 porcja)
-  window.survivalEat = function(){
-    const s = sv();
-    if(s.food < 1){
-      log('Nie masz prowiantu. Zbierz owoce, upoluj zwierzynę lub kup u farmera.', 'miss');
-      return false;
-    }
-    s.food--;
-    s.hunger = 'full';
-    log('Zjadłeś porcję prowiantu. Siły wracają.', 'heal');
-    save();
-    return true;
-  };
-
-  // Przetwarzanie surowców w obozie (darmowe, zużywa składniki)
-  // Receptury: owoce→suszone, warzywa→gotowane, mięso→pieczone, mix→mieszane
-  window.survivalCraft = function(recipe){
-    const s = sv(), r = s.raw;
-    const recipes = {
-      dried_fruit:  { needs: { fruit: 2 },          gives: 1, name: 'Suszone owoce' },
-      cooked_veg:   { needs: { veggie: 2 },          gives: 1, name: 'Gotowane warzywa' },
-      roast_meat:   { needs: { meat: 1 },             gives: 2, name: 'Pieczone mięso' },
-      mixed_stew:   { needs: { fruit: 1, veggie: 1 }, gives: 2, name: 'Mieszana zupa' },
-      hearty_meal:  { needs: { meat: 1, veggie: 1 },  gives: 3, name: 'Sycący posiłek' },
-      mushroom_soup:{ needs: { mushroom: 2 },         gives: 2, name: 'Zupa grzybowa' },
-      mushroom_veg: { needs: { mushroom: 1, veggie: 1 }, gives: 2, name: 'Grzyby z warzywami' },
-    };
-    const rec = recipes[recipe];
-    if(!rec){ log('Nieznany przepis.', 'miss'); return false; }
-    for(const [k, need] of Object.entries(rec.needs)){
-      if((r[k] || 0) < need){
-        log('Brakuje składników: ' + k + ' (masz ' + (r[k]||0) + ', potrzeba ' + need + ').', 'miss');
-        return false;
-      }
-    }
-    for(const [k, need] of Object.entries(rec.needs)) r[k] -= need;
-    s.food = (s.food || 0) + rec.gives;
-    log(rec.name + ': przygotowano ' + rec.gives + ' porcj' + (rec.gives===1?'ę':'e') + ' prowiantu.', 'heal');
-    save();
-    return true;
-  };
-
-  /* ── 9. Zbieranie z punktów na mapie ────────────────────────────────────── */
-  // Węzły zbierania definiowane w danych mapy jako { gather: 'fruit'|'veggie' }
-  // Wywoływane przez ui/world gdy gracz wchodzi na pole z węzłem.
-
-  window.survivalGather = function(mapId, x, y, kind){
-    const s = sv(), key = mapId + ':' + x + ':' + y;
-    const today = currentDay();
-    if((s.gatherNodes[key] || -1) >= today){
-      log('Tu już dziś zbierałeś. Wróć jutro.', 'miss');
-      return false;
-    }
-    s.gatherNodes[key] = today;
-    const amount = kind === 'meat' ? 1 : 2;
-    s.raw[kind] = (s.raw[kind] || 0) + amount;
-    const names = { fruit:'Owoce', veggie:'Warzywa', meat:'Mięso' };
-    log('Zebrałeś ' + amount + ' × ' + names[kind] + '.', 'heal');
-    save();
-    return true;
-  };
-
-  /* ── 10. Obóz — koszt prowiantu ─────────────────────────────────────────── */
-  // recoverHours(h) — standardowa regeneracja przez h godzin
-  // Podpinamy się: 1 porcja na każde rozpoczęte 6h
-
+  /* ── 8–10. Prowiant i obóz (v44) ─────────────────────────────────────────
+   * Jedzenie to przedmioty w sakwie i jukach (items-v40), posiłki w meals-v44.js.
+   * Odpoczynek nie zjada już porcji. Głodny odpoczywa awaryjnie: bez leczenia życia.
+   * Odpoczynek od 6 godzin to sen: kończy bonus z posiłku i przejedzenie. */
   recoverHours = function(hours){
     if(hours <= 0) return orig.recoverHours(hours);
-    const s = sv();
-    const portions = Math.ceil(hours / 6);
-    if(s.food >= portions){
-      s.food -= portions;
-      s.hunger = 'full';
-      log('Obóz (' + hours + 'h): zużyto ' + portions + ' porcj' + (portions===1?'ę':'e') + ' prowiantu. Pełny odpoczynek.', 'heal');
-    } else if(s.food > 0){
-      const used = s.food;
-      s.food = 0;
-      s.hunger = 'hungry';
-      log('Obóz: masz tylko ' + used + ' porcj' + (used===1?'ę':'e')
-        + ' prowiantu na ' + hours + 'h odpoczynku. Awaryjny odpoczynek — niepełne leczenie.', 'miss');
-      return _emergencyRest(hours);
-    } else {
-      s.hunger = 'hungry';
-      log('Obóz bez prowiantu: awaryjny odpoczynek — odzyskujesz staminę i część energii konia, bez pełnego leczenia HP.', 'miss');
-      return _emergencyRest(hours);
-    }
+    let out;
+    if(sv().hunger === 'hungry'){
+      log('Odpoczynek o pustym brzuchu: wraca stamina i część sił Chabra, ale życie się nie goi. Zjedz coś.', 'miss');
+      out = _emergencyRest(hours);
+    } else out = orig.recoverHours(hours);
+    if(hours >= 6 && window.Meals44) Meals44.sleep();
     save();
-    return orig.recoverHours(hours);
+    return out;
   };
 
   function _emergencyRest(hours){
@@ -348,12 +261,8 @@
     // Szukamy elementu z ID survivalStatus; jeśli nie ma — tworzymy w #bars
     let el = document.getElementById('survivalStatus');
     if(!S || !active()) return;
-    const s = sv();
-    const info = (s.hunger === 'hungry' ? '🍖 GŁODNY' : '🍖 Najedzony')
-      + ' · Prowiant: ' + (s.food || 0)
-      + ' · Owoce: ' + (s.raw?.fruit || 0)
-      + ' · Warzywa: ' + (s.raw?.veggie || 0)
-      + ' · Mięso: ' + (s.raw?.meat || 0);
+    const s = sv(), M = window.Meals44;
+    const info = (s.hunger === 'hungry' ? '🍖 GŁODNY' : '🍖 Najedzony') + (M ? ' · ' + M.hud() : '');
     if(!el){
       el = document.createElement('div');
       el.id = 'survivalStatus';

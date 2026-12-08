@@ -7,7 +7,7 @@
  * Model przedmiotu w zapisie:
  *   {kind:'gear', slot, base, name, rarity, stats, lvl, str, q, aff:[...], hands, uniq, look, col, pots, v40:1}
  * S.p.belt — lista mikstur w pasie ('hp' | 'sta' | 'power'), długość ≤ pojemność pasa.
- * Juki — porcje i surowce z survival-v37 (S.survival.food, S.survival.raw), dostępne przy Chabrze.
+ * S.p.juki — juki przy siodle (16 miejsc), S.p.bag — sakwa (8 miejsc). Stosy jedzenia i mikstur po 5 (v44).
  *
  * Nadpisuje: equipment, parryItems, cap, addBag, pickup, defeat, gear, potion (bez zmian), attack (zasięg włóczni),
  * upgradeState33 (migracja zapisu), freshState (nowy zestaw startowy), completeQuest (nagroda).
@@ -207,7 +207,7 @@
     return list;
   };
   parryItems = function (a = hero()) { return equipment('parry', a); };
-  cap = function () { return 10; };
+  cap = function () { return BAG_SLOTS; };
   // Statystyki bohatera, gdyby założył dany przedmiot (porównanie).
   function totalsWith(it) {
     const p = S.p, saved = p.eq, keys = ['hp', 'sta', 'str', 'regen'];
@@ -224,151 +224,226 @@
     return { before, after };
   }
 
-  /* ── Pas z miksturami ──────────────────────────────────────────── */
+  /* ── Sakwa, juki i pas (v44) ───────────────────────────────────
+   * Sakwa i juki to listy przedmiotów. Każdy przedmiot zajmuje slot, jedzenie i mikstury
+   * leżą w stosach po 5. Juki (16 miejsc) mieszczą wszystko, co sakwa, także broń.
+   * Dostęp do juk: poza walką, gdy Chaber jest obok, albo z siodła. W walce tylko konno, za turę.
+   * Pas: łyk w walce nie kosztuje tury. Sakwa w walce: każda akcja kosztuje turę. */
   const POTNAME = { hp: 'Mikstura życia', sta: 'Mikstura staminy', power: 'Mikstura mocy' };
   const POTGAIN = { hp: 16, sta: 18, power: 12 };
+  const BAG_SLOTS = 8, JUKI_SLOTS = 16, STACK = 5;
   const beltCap = () => (S.p.eq.belt && S.p.eq.belt.pots) || 0;
-  const bagCount = () => S.p.bag.filter(i => i.kind !== 'quest').length;
+  const jukiList = () => (S.p.juki || (S.p.juki = []));
+  const used = list => list.filter(i => i && i.kind !== 'quest').length;
+  const bagCount = () => used(S.p.bag);
   const bagFree = () => cap() - bagCount();
-  function stackPotion(k, qty) {
-    const st = S.p.bag.find(i => i.kind === 'potion' && i.potion === k);
-    if (st) { st.qty += qty; return true; }
-    if (bagFree() <= 0) return false;
-    S.p.bag.push(potion(k, qty)); return true;
+  const jukiUsed = () => used(jukiList());
+  const jukiFree = () => JUKI_SLOTS - jukiUsed();
+  const stackable = i => !!i && (i.kind === 'food' || i.kind === 'potion');
+  const sameStack = (a, b) => a.kind === b.kind && (a.kind === 'food' ? a.food === b.food : a.potion === b.potion);
+  const listOf = w => w === 'juki' ? jukiList() : S.p.bag;
+  const capOf = w => w === 'juki' ? JUKI_SLOTS : cap();
+  const whereIs = it => S.p.bag.includes(it) ? 'bag' : jukiList().includes(it) ? 'juki' : '';
+  // Ile sztuk przedmiotu zmieści się w sakwie albo jukach.
+  function room(where, it, qty = (it.qty || 1)) {
+    const list = listOf(where);
+    if (!stackable(it)) return used(list) < capOf(where) ? 1 : 0;
+    let n = Math.max(0, capOf(where) - used(list)) * STACK;
+    for (const st of list) if (st !== it && stackable(st) && sameStack(st, it)) n += Math.max(0, STACK - st.qty);
+    return Math.min(qty, n);
   }
-  // Mikstura trafia najpierw w wolne miejsce w pasie, reszta do sakwy.
-  function addPotion(k, qty = 1) {
+  // Wkłada (kopię) przedmiotu: najpierw dopełnia stosy, potem zajmuje wolne sloty. Zwraca liczbę sztuk.
+  function put(where, it, qty = (it.qty || 1)) {
+    const list = listOf(where);
+    if (!stackable(it)) { if (used(list) >= capOf(where)) return 0; list.push(it); return 1; }
     let left = qty;
-    while (left > 0 && S.p.belt.length < beltCap()) { S.p.belt.push(k); left--; }
-    if (left > 0 && !stackPotion(k, left)) return qty - left;
-    return qty;
+    for (const st of list) { if (left <= 0) break; if (st !== it && stackable(st) && sameStack(st, it) && st.qty < STACK) { const k = Math.min(left, STACK - st.qty); st.qty += k; left -= k; } }
+    while (left > 0 && used(list) < capOf(where)) { const k = Math.min(left, STACK); list.push({ ...it, qty: k }); left -= k; }
+    return qty - left;
   }
-  function fitBelt() { // po zmianie pasa: nadmiar do sakwy
-    while (S.p.belt.length > beltCap()) { const k = S.p.belt.pop(); if (!stackPotion(k, 1)) { map().drops.push({ x: hero().x, y: hero().y, item: potion(k, 1) }); log(POTNAME[k] + ' nie mieści się w sakwie, zostaje na ziemi.', 'miss'); } }
-  }
-  function toBelt(n) {
-    const i = S.p.bag[n];
-    if (!i || i.kind !== 'potion') return 'Tylko mikstury.';
-    if (S.p.belt.length >= beltCap()) return 'Pas jest pełny.';
-    S.p.belt.push(i.potion); if (--i.qty <= 0) S.p.bag.splice(n, 1);
-    save(); return '';
-  }
-  function fromBelt(j) {
-    const k = S.p.belt[j]; if (!k) return '';
-    if (!stackPotion(k, 1)) return 'Sakwa jest pełna.';
-    S.p.belt.splice(j, 1); save(); return '';
-  }
-  // Wypicie: z pasa (także w walce) albo z sakwy (tylko poza walką).
-  function drink(src, j) {
-    if (!active() || busy || tutorialLock()) return 'Teraz nie możesz.';
-    const a = hero();
-    const k = src === 'belt' ? S.p.belt[j] : (S.p.bag[j] && S.p.bag[j].potion);
-    if (!k) return 'Brak mikstury.';
-    if (src === 'bag' && fighting()) return 'W walce pijesz tylko z pasa.';
-    if (a[k] >= total(k, a)) return 'Zasób pełny, mikstura zostaje.';
-    if (fighting()) begin();
-    const before = snapshot(), old = a[k];
-    a[k] = Math.min(total(k, a), a[k] + POTGAIN[k]);
-    const gain = a[k] - old;
-    if (src === 'belt') S.p.belt.splice(j, 1);
-    else { const it = S.p.bag[j]; if (--it.qty <= 0) S.p.bag.splice(j, 1); }
-    if (fighting()) a.counter = false;
-    log(POTNAME[k] + ': +' + gain + '.', 'heal');
-    record({ kind: 'potion', from: { x: a.x, y: a.y }, targets: [{ x: a.x, y: a.y }], value: gain, resource: k }, before);
-    if ($('dialog').open) closeDialog();
-    if (fighting()) enemyPhase(); else { save(); playTimeline(render); }
-    return '';
-  }
-
-  /* ── Juki przy siodle (prowiant) ───────────────────────────────── */
-  const JUKI_SLOTS = 6, JUKI_STACK = 5, BAG_FOOD = 2;
-  const FOOD = { ration: ['Porcja prowiantu', 'Gotowa do jedzenia. Syci na pół dnia.'], fruit: ['Owoce', 'Surowe. W obozie przyrządzisz z nich prowiant.'], veggie: ['Warzywa', 'Surowe. W obozie przyrządzisz z nich prowiant.'], meat: ['Mięso', 'Surowe. W obozie upieczesz je na dwie porcje.'], mushroom: ['Grzyby', 'Surowe. W obozie zrobisz z nich zupę. Czasem trafi się trujak.'] };
-  const sv = () => { if (!S.survival) S.survival = { hunger: 'full', lastFedPhase: 0, lastFedDay: 0, food: 0, raw: { fruit: 0, veggie: 0, meat: 0 }, walkSteps: 0, combatRound: {}, gatherNodes: {} }; if (!S.survival.raw) S.survival.raw = { fruit: 0, veggie: 0, meat: 0 }; S.survival.food = S.survival.food || 0; return S.survival; };
   function horseNear() {
     if (asMaster()) return false;
     const a = S.p, h = a.horse;
     if (a.mounted) return true;
     return !!h && h.map === S.map && Math.max(Math.abs(h.x - a.x), Math.abs(h.y - a.y)) <= 3;
   }
-  const jukiQty = k => k === 'ration' ? sv().food : (sv().raw[k] || 0);
-  const jukiSet = (k, v) => { if (k === 'ration') sv().food = v; else sv().raw[k] = v; };
-  const jukiUsed = () => ['ration', 'fruit', 'veggie', 'meat', 'mushroom'].reduce((n, k) => n + Math.ceil(jukiQty(k) / JUKI_STACK), 0);
-  const jukiRoom = (k, q) => { const cur = jukiQty(k); return jukiUsed() - Math.ceil(cur / JUKI_STACK) + Math.ceil((cur + q) / JUKI_STACK) <= JUKI_SLOTS; };
-  const bagFoodQty = () => S.p.bag.filter(i => i.kind === 'food').reduce((n, i) => n + i.qty, 0);
-  const foodItem = (k, qty = 1) => ({ kind: 'food', food: k, name: FOOD[k][0], qty, rarity: 0 });
-  // Jedzenie trafia do juków (gdy Chaber obok), inaczej do sakwy (najwyżej 2 sztuki).
-  function addFood(k, qty = 1, prefer) {
-    if (prefer !== 'bag' && horseNear() && jukiRoom(k, qty)) { jukiSet(k, jukiQty(k) + qty); return 'juki'; }
-    if (bagFoodQty() + qty <= BAG_FOOD) {
-      const st = S.p.bag.find(i => i.kind === 'food' && i.food === k);
-      if (st) { st.qty += qty; return 'sakwa'; }
-      if (bagFree() > 0) { S.p.bag.push(foodItem(k, qty)); return 'sakwa'; }
-    }
+  function jukiAccess() {
+    if (asMaster()) return 'Juki są przy koniu giermka.';
+    if (fighting()) return mounted() ? '' : 'W walce pieszo sięgasz tylko do sakwy. Do juk sięgniesz z siodła.';
+    return horseNear() ? '' : 'Chabra nie ma obok. Juki są przy siodle.';
+  }
+  // Akcja z sakwy lub juk w walce kosztuje turę; poza walką jest darmowa.
+  function inTurn(fn) {
+    if (!fighting()) { const r = fn(); if (!r) { save(); render(); } return r; }
+    if (!active() || busy || tutorialLock()) return 'Teraz nie możesz.';
+    const had = pending; begin();
+    const a = hero(), before = snapshot();
+    const r = fn();
+    if (r) { if (!had) pending = null; return r; }
+    a.counter = false;
+    record({ kind: 'rest', from: { x: a.x, y: a.y }, targets: [{ x: a.x, y: a.y }], value: 0 }, before);
+    if ($('dialog').open) closeDialog();
+    enemyPhase();
     return '';
   }
-  function eat(src, k) {
-    if (k !== 'ration') return 'Surowe jedzenie przyrządzisz w obozie.';
-    if (fighting()) return 'Nie w trakcie walki.';
-    if (src === 'juki') { if (!horseNear()) return 'Chabra nie ma obok.'; if (sv().food < 1) return 'Brak porcji.'; sv().food--; }
-    else { const it = S.p.bag.find(i => i.kind === 'food' && i.food === 'ration'); if (!it) return 'Brak porcji.'; if (--it.qty <= 0) S.p.bag.splice(S.p.bag.indexOf(it), 1); }
-    sv().hunger = 'full'; sv().lastFedPhase = typeof timePhase === 'function' ? timePhase() : 0; sv().lastFedDay = Math.floor(S.minutes / 1440);
-    log('Zjadłeś porcję prowiantu. Głód minął.', 'heal'); save(); return '';
+  function stackPotion(k, qty) {
+    const p = potion(k, qty);
+    if (room('bag', p, qty) < qty) return false;
+    put('bag', p, qty); return true;
   }
-  function moveFood(k, to) {
-    if (!horseNear()) return 'Chabra nie ma obok.';
-    if (to === 'bag') {
-      if (jukiQty(k) < 1) return 'Pusto.';
-      if (bagFoodQty() >= BAG_FOOD) return 'W sakwie zmieścisz najwyżej ' + BAG_FOOD + ' sztuki jedzenia.';
-      const st = S.p.bag.find(i => i.kind === 'food' && i.food === k);
-      if (!st && bagFree() <= 0) return 'Sakwa jest pełna.';
-      jukiSet(k, jukiQty(k) - 1); if (st) st.qty++; else S.p.bag.push(foodItem(k, 1));
-    } else {
-      const it = S.p.bag.find(i => i.kind === 'food' && i.food === k); if (!it) return 'Pusto.';
-      if (!jukiRoom(k, 1)) return 'Juki są pełne.';
-      jukiSet(k, jukiQty(k) + 1); if (--it.qty <= 0) S.p.bag.splice(S.p.bag.indexOf(it), 1);
+  // Mikstura trafia najpierw w wolne miejsce w pasie, potem do sakwy, potem do juk.
+  function addPotion(k, qty = 1) {
+    let left = qty;
+    while (left > 0 && S.p.belt.length < beltCap()) { S.p.belt.push(k); left--; }
+    for (const w of ['bag', 'juki']) {
+      if (left <= 0) break;
+      if (w === 'juki' && (!horseNear() || fighting())) continue;
+      const n = room(w, potion(k, left), left); if (n) left -= put(w, potion(k, n), n);
     }
+    return qty - left;
+  }
+  function fitBelt() { // po zmianie pasa: nadmiar do sakwy
+    while (S.p.belt.length > beltCap()) { const k = S.p.belt.pop(); if (!stackPotion(k, 1)) { map().drops.push({ x: hero().x, y: hero().y, item: potion(k, 1) }); log(POTNAME[k] + ' nie mieści się w sakwie, zostaje na ziemi.', 'miss'); } }
+  }
+  function toBelt(n, src = 'bag') {
+    if (fighting()) return 'Pas napełnisz poza walką.';
+    if (src === 'juki') { const w = jukiAccess(); if (w) return w; }
+    const list = listOf(src), i = list[n];
+    if (!i || i.kind !== 'potion') return 'Tylko mikstury.';
+    if (S.p.belt.length >= beltCap()) return 'Pas jest pełny.';
+    S.p.belt.push(i.potion); if (--i.qty <= 0) list.splice(n, 1);
     save(); return '';
   }
-  // Obóz: brakujące porcje dobiera z sakwy, zanim survival-v37 policzy odpoczynek.
-  const _recover = recoverHours;
-  recoverHours = function (hours) {
-    if (hours > 0) {
-      const need = Math.ceil(hours / 6) - sv().food;
-      for (let i = 0; i < need; i++) { const it = S.p.bag.find(x => x.kind === 'food' && x.food === 'ration'); if (!it) break; sv().food++; if (--it.qty <= 0) S.p.bag.splice(S.p.bag.indexOf(it), 1); }
-    }
-    return _recover(hours);
+  function fromBelt(j) {
+    if (fighting()) return 'Pas opróżnisz poza walką.';
+    const k = S.p.belt[j]; if (!k) return '';
+    if (!stackPotion(k, 1)) return 'Sakwa jest pełna.';
+    S.p.belt.splice(j, 1); save(); return '';
+  }
+  // Wypicie: z pasa za darmo (także w walce), z sakwy lub juk w walce za turę.
+  function drink(src, j) {
+    if (!active() || busy || tutorialLock()) return 'Teraz nie możesz.';
+    const a = hero(), list = src === 'juki' ? jukiList() : S.p.bag;
+    const k = src === 'belt' ? S.p.belt[j] : (list[j] && list[j].potion);
+    if (!k) return 'Brak mikstury.';
+    if (src === 'juki') { const w = jukiAccess(); if (w) return w; }
+    if (a[k] >= total(k, a)) return 'Zasób pełny, mikstura zostaje.';
+    const fight = fighting(), free = src === 'belt';
+    if (fight && !free) begin();
+    const before = snapshot(), old = a[k];
+    a[k] = Math.min(total(k, a), a[k] + POTGAIN[k]);
+    const gain = a[k] - old;
+    if (src === 'belt') S.p.belt.splice(j, 1);
+    else { const it = list[j]; if (--it.qty <= 0) list.splice(j, 1); }
+    if (fight && !free) a.counter = false;
+    log(POTNAME[k] + ': +' + gain + '.' + (fight ? free ? ' Łyk z pasa nie kosztuje tury.' : ' Sięgnięcie do ' + (src === 'juki' ? 'juk' : 'sakwy') + ' zajęło turę.' : ''), 'heal');
+    record({ kind: 'potion', from: { x: a.x, y: a.y }, targets: [{ x: a.x, y: a.y }], value: gain, resource: k }, before);
+    if ($('dialog').open) closeDialog();
+    if (fight && !free) enemyPhase(); else { save(); playTimeline(render); }
+    return '';
+  }
+
+  /* ── Jedzenie w sakwie i jukach ─────────────────────────────────── */
+  const FOOD = {
+    ration: ['Porcja prowiantu', 'Stary prowiant. Zjesz go jak pieczone mięso.'],
+    fruit: ['Owoce', 'Surowe. Zjesz jako przekąskę (10% życia, bez bonusu) albo przyrządzisz w obozie.'],
+    veggie: ['Warzywa', 'Surowe. Składnik gulaszu, rosołu i zupy grzybowej.'],
+    meat: ['Mięso', 'Surowe. W obozie upieczesz je na drogę albo ugotujesz gulasz lub rosół.'],
+    mushroom: ['Grzyby', 'Surowe. W obozie zupa albo suszenie. Czasem trafi się trujak.'],
+    roast: ['Pieczone mięso', 'Na drogę: odnawia 25% życia, +1 Siły do snu.'],
+    dshroom: ['Suszone grzyby', 'Na drogę: odnawia 25% życia, +10% maks. staminy do snu.'],
+    dfruit: ['Suszone owoce', 'Na drogę: odnawia 25% życia, marsz pieszo nie męczy do snu.']
   };
+  const foodItem = (k, qty = 1) => ({ kind: 'food', food: k, name: FOOD[k][0], qty, rarity: 0 });
+  const foodIn = (w, k) => listOf(w).filter(i => i.kind === 'food' && i.food === k).reduce((n, i) => n + i.qty, 0);
+  const jukiQty = k => foodIn('juki', k);
+  // Dostępne teraz (juki tylko z Chabrem obok) albo wszystkie (all).
+  const countFood = (k, all) => foodIn('bag', k) + (all || horseNear() ? foodIn('juki', k) : 0);
+  // Jedzenie trafia do juk (gdy Chaber obok), reszta do sakwy. Zwraca liczbę sztuk.
+  function addFood(k, qty = 1, prefer) {
+    const it = foodItem(k, qty); let left = qty;
+    const order = prefer === 'bag' || !horseNear() || fighting() ? ['bag'] : ['juki', 'bag'];
+    for (const w of order) { if (left <= 0) break; const n = room(w, it, left); if (n) left -= put(w, it, n); }
+    return qty - left;
+  }
+  // Zabiera n sztuk jedzenia: najpierw z juk (gdy dostępne), potem z sakwy.
+  function takeFood(k, n) {
+    let left = n;
+    for (const w of horseNear() ? ['juki', 'bag'] : ['bag']) {
+      const list = listOf(w);
+      for (let i = list.length - 1; i >= 0 && left > 0; i--) {
+        const it = list[i]; if (it.kind !== 'food' || it.food !== k) continue;
+        const q = Math.min(left, it.qty); it.qty -= q; left -= q; if (it.qty <= 0) list.splice(i, 1);
+      }
+    }
+    return n - left;
+  }
+  function eat(src, idx) {
+    if (fighting()) return 'Nie w trakcie walki.';
+    if (src === 'juki') { const w = jukiAccess(); if (w) return w; }
+    const list = listOf(src), it = list[idx];
+    if (!it || it.kind !== 'food') return 'Pusto.';
+    const M = window.Meals44; if (!M) return 'Teraz nie możesz.';
+    const why = M.canEat(it.food); if (why) return why;
+    const k = it.food;
+    if (--it.qty <= 0) list.splice(idx, 1);
+    M.eatFood(k); save(); render(); return '';
+  }
+  // Przełożenie całego stosu albo przedmiotu między sakwą a jukami.
+  function moveItem(from, idx, to) {
+    const src = listOf(from), it = src[idx];
+    if (!it || it.kind === 'quest') return 'Pusto.';
+    const w = jukiAccess(); if (w) return w;
+    if (fighting() && to === 'juki') return 'W walce nie odkładasz do juk.';
+    const n = room(to, it);
+    if (!n) return to === 'juki' ? 'Juki są pełne.' : 'Sakwa jest pełna.';
+    return inTurn(() => {
+      if (stackable(it)) { put(to, it, n); it.qty -= n; if (it.qty <= 0) src.splice(src.indexOf(it), 1); }
+      else { src.splice(src.indexOf(it), 1); listOf(to).push(it); }
+      if (fighting()) log('Wyjmujesz z juk: ' + it.name + '. To zajęło turę.', 'miss');
+      return '';
+    });
+  }
 
   /* ── Zakładanie, zdejmowanie, wyrzucanie ──────────────────────── */
-  const gearLock = () => asMaster() ? 'Ekwipunek giermka zmienisz, gdy poprowadzisz giermka.' : fighting() ? 'Strój zmienisz poza walką.' : busy ? 'Poczekaj.' : '';
-  // Sprawdza, czy można założyć i ile miejsca potrzeba. src: 'bag' | 'drop'.
+  // W walce zmienisz tylko broń (za turę). Bez slotu: blokada w walce (np. worek z łupem).
+  const gearLock = slot => asMaster() ? 'Ekwipunek giermka zmienisz, gdy poprowadzisz giermka.' : busy ? 'Poczekaj.' : fighting() && slot !== 'weapon' ? (slot ? 'W walce zmienisz tylko broń.' : 'Strój zmienisz poza walką.') : '';
+  // Sprawdza, czy można założyć i czy zdjęte rzeczy się zmieszczą. src: 'bag' | 'juki' | 'drop'.
   function canWear(it, src) {
-    const lk = gearLock(); if (lk) return lk;
+    const lk = gearLock(it.slot); if (lk) return lk;
     if (lockedLvl(it)) return 'Wymaga poziomu ' + it.lvl + '.';
+    if (src === 'juki') { const w = jukiAccess(); if (w) return w; }
+    if (src === 'drop' && fighting()) return 'Łup weźmiesz po walce.';
     const eq = S.p.eq, back = [];
     if (eq[it.slot]) back.push(eq[it.slot]);
     if (it.hands === 2 && eq.left) back.push(eq.left);
     if (it.slot === 'left' && eq.weapon && eq.weapon.hands === 2) back.push(eq.weapon);
-    const need = back.length - (src === 'bag' ? 1 : 0);
-    if (need > bagFree()) return 'Zwolnij miejsce w sakwie (' + need + ').';
+    const dest = src === 'juki' ? 'juki' : 'bag';
+    const need = back.length - (src === dest ? 1 : 0);
+    if (need > (dest === 'juki' ? jukiFree() : bagFree())) return 'Zwolnij miejsce w ' + (dest === 'juki' ? 'jukach' : 'sakwie') + ' (' + need + ').';
     return '';
   }
   function wear(it, src, drop) {
     const why = canWear(it, src); if (why) return why;
-    const eq = S.p.eq, back = [];
-    if (src === 'bag') S.p.bag.splice(S.p.bag.indexOf(it), 1);
-    else if (drop) map().drops.splice(map().drops.indexOf(drop), 1);
-    if (eq[it.slot]) back.push(eq[it.slot]);
-    if (it.hands === 2 && eq.left) { back.push(eq.left); delete eq.left; }
-    if (it.slot === 'left' && eq.weapon && eq.weapon.hands === 2) { back.push(eq.weapon); delete eq.weapon; }
-    eq[it.slot] = it;
-    for (const b of back) S.p.bag.push(b);
-    if (it.slot === 'belt' || back.some(b => b.slot === 'belt')) fitBelt();
-    clamp(S.p); Chars39Cache(); save(); render();
-    return '';
+    const dest = src === 'juki' ? 'juki' : 'bag';
+    return inTurn(() => {
+      const eq = S.p.eq, back = [], old = eq[it.slot];
+      if (src === 'bag' || src === 'juki') { const l = listOf(src); l.splice(l.indexOf(it), 1); }
+      else if (drop) map().drops.splice(map().drops.indexOf(drop), 1);
+      if (eq[it.slot]) back.push(eq[it.slot]);
+      if (it.hands === 2 && eq.left) { back.push(eq.left); delete eq.left; }
+      if (it.slot === 'left' && eq.weapon && eq.weapon.hands === 2) { back.push(eq.weapon); delete eq.weapon; }
+      eq[it.slot] = it;
+      for (const b of back) listOf(dest).push(b);
+      if (it.slot === 'belt' || back.some(b => b.slot === 'belt')) fitBelt();
+      clamp(S.p); Chars39Cache();
+      if (fighting()) log('Zmiana broni: ' + it.name + (old ? ' zamiast: ' + old.name : '') + '. To zajęło turę.', 'miss');
+      return '';
+    });
   }
   function unwear(slot) {
-    const lk = gearLock(); if (lk) return lk;
+    if (fighting()) return 'W walce nie zdejmujesz ekwipunku. Broń zmienisz, zakładając inną.';
+    const lk = gearLock(slot); if (lk) return lk;
     const it = S.p.eq[slot]; if (!it) return '';
     if (bagFree() <= 0) return 'Sakwa jest pełna.';
     delete S.p.eq[slot]; S.p.bag.push(it);
@@ -376,22 +451,38 @@
     clamp(S.p); Chars39Cache(); save(); render(); return '';
   }
   function take(drop) {
-    const i = drop.item;
-    if (i.kind === 'potion') { const n = addPotion(i.potion, i.qty || 1); if (!n) return 'Brak miejsca.'; if (n < (i.qty || 1)) { i.qty -= n; return 'Zmieściło się ' + n + '.'; } }
-    else if (i.kind === 'food') { const w = addFood(i.food, i.qty || 1); if (!w) return horseNear() ? 'Brak miejsca na jedzenie.' : 'Juki są przy Chabrze, w sakwie zmieścisz najwyżej ' + BAG_FOOD + ' sztuki jedzenia.'; }
+    const i = drop.item, q = i.qty || 1;
+    if (i.kind === 'potion') { const n = addPotion(i.potion, q); if (!n) return 'Brak miejsca.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
+    else if (i.kind === 'food') { const n = addFood(i.food, q); if (!n) return horseNear() ? 'Brak miejsca w jukach i sakwie.' : 'Sakwa jest pełna, a juki są przy Chabrze.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
     else if (i.kind === 'gold') S.p.gold += i.qty;
     else if (i.kind === 'quest') S.p.bag.push(i);
-    else { if (bagFree() <= 0) return 'Sakwa jest pełna.'; S.p.bag.push(i); }
+    else if (bagFree() > 0) S.p.bag.push(i);
+    else if (horseNear() && !fighting() && jukiFree() > 0) { jukiList().push(i); log(i.name + ': sakwa pełna, chowasz do juk.'); }
+    else return 'Sakwa jest pełna.' + (horseNear() ? ' Juki też.' : '');
     map().drops.splice(map().drops.indexOf(drop), 1);
-    log('Zabrano: ' + i.name + (i.qty > 1 ? ' ×' + i.qty : '') + '.');
+    log('Zabrano: ' + i.name + (q > 1 ? ' ×' + q : '') + '.');
     save(); return '';
   }
   function discard(it) {
     if (it.kind === 'quest') return 'Przedmiotów fabularnych nie wyrzucisz.';
-    const n = S.p.bag.indexOf(it); if (n < 0) return '';
-    S.p.bag.splice(n, 1);
+    const w = whereIs(it); if (!w) return '';
+    if (w === 'juki') { const why = jukiAccess(); if (why) return why; }
+    if (fighting()) return 'Wyrzucisz po walce.';
+    const list = listOf(w); list.splice(list.indexOf(it), 1);
     map().drops.push({ x: hero().x, y: hero().y, item: it, dropped: true });
     log('Zostawiasz na ziemi: ' + it.name + '.'); save(); return '';
+  }
+  // Zapis sprzed v44: porcje i surowce z S.survival do juk, porcje → pieczone mięso, nadmiar sakwy do juk.
+  function migrateJuki(st) {
+    const p = st.p; p.juki = [];
+    const sv = st.survival || {};
+    const add = (k, n) => { for (let left = n || 0; left > 0; left -= STACK) p.juki.push(foodItem(k, Math.min(STACK, left))); };
+    add('roast', sv.food);
+    for (const k of ['fruit', 'veggie', 'meat', 'mushroom']) add(k, (sv.raw || {})[k]);
+    sv.food = 0; sv.raw = {};
+    for (const it of p.bag) if (it.kind === 'food' && (it.food === 'ration' || !FOOD[it.food])) { it.food = 'roast'; it.name = FOOD.roast[0]; }
+    const extra = p.bag.filter(i => i.kind !== 'quest');
+    while (extra.length > BAG_SLOTS) { const it = extra.pop(); p.bag.splice(p.bag.indexOf(it), 1); p.juki.push(it); }
   }
   const Chars39Cache = () => { if (window.Chars39 && Chars39.flush) Chars39.flush(); };
 
@@ -415,8 +506,9 @@
   };
   addBag = function (i) {
     if (i.kind === 'potion') { const n = addPotion(i.potion, i.qty || 1); if (n < (i.qty || 1)) map().drops.push({ x: hero().x, y: hero().y, item: potion(i.potion, (i.qty || 1) - n) }); return; }
-    if (i.kind === 'food') { if (!addFood(i.food, i.qty || 1)) map().drops.push({ x: hero().x, y: hero().y, item: i }); return; }
+    if (i.kind === 'food') { const n = addFood(i.food, i.qty || 1); if (n < (i.qty || 1)) map().drops.push({ x: hero().x, y: hero().y, item: foodItem(i.food, (i.qty || 1) - n) }); return; }
     if (i.kind === 'quest' || bagFree() > 0) S.p.bag.push(i);
+    else if (horseNear() && !fighting() && jukiFree() > 0) jukiList().push(i);
     else map().drops.push({ x: hero().x, y: hero().y, item: i });
   };
   // Opis do dymków na mapie (worek).
@@ -434,12 +526,12 @@
 
   // Łup zależny od rodzaju wroga.
   const LOOT = {
-    'Leśny napastnik': { gold: [2, 5], gear: 45, pool: ['weapon:club', 'weapon:dagger', 'weapon:hatchet', 'helm:cap', 'helm:hood', 'armor:shirt', 'armor:leather', 'pants:linen', 'pants:leather', 'boots:lapcie', 'boots:boots', 'left:round', 'left:buckler'], potion: 30, food: ['ration', 25] },
+    'Leśny napastnik': { gold: [2, 5], gear: 45, pool: ['weapon:club', 'weapon:dagger', 'weapon:hatchet', 'helm:cap', 'helm:hood', 'armor:shirt', 'armor:leather', 'pants:linen', 'pants:leather', 'boots:lapcie', 'boots:boots', 'left:round', 'left:buckler'], potion: 30, food: ['roast', 25] },
     'Oskrzydlający': { gold: [3, 6], gear: 45, pool: ['weapon:short', 'weapon:dagger', 'weapon:hatchet', 'helm:hood', 'armor:tunic', 'armor:leather', 'pants:worn', 'pants:leather', 'boots:shoes', 'boots:riding', 'left:buckler'], potion: 30, food: ['ration', 20] },
     'Włócznik': { gold: [4, 8], gear: 50, pool: ['weapon:spear', 'weapon:staff', 'helm:nasal', 'helm:coif', 'armor:gambeson', 'pants:quilt', 'boots:boots', 'boots:fur', 'left:kite'], potion: 30, food: ['ration', 20] },
-    'Zbójca kościelny': { gold: [3, 7], gear: 45, pool: ['weapon:mace', 'weapon:club', 'helm:coif', 'helm:cap', 'armor:gambeson', 'armor:leather', 'pants:leather', 'pants:quilt', 'boots:boots', 'left:round', 'left:kite'], potion: 30, food: ['ration', 25] },
+    'Zbójca kościelny': { gold: [3, 7], gear: 45, pool: ['weapon:mace', 'weapon:club', 'helm:coif', 'helm:cap', 'armor:gambeson', 'armor:leather', 'pants:leather', 'pants:quilt', 'boots:boots', 'left:round', 'left:kite'], potion: 30, food: ['roast', 25] },
     'Wygłodniały wilk': { gold: [0, 0], gear: 0, pool: [], potion: 0, food: ['meat', 75] },
-    'Brunon Żelazny': { gold: [15, 25], gear: 100, pool: ['armor:leather', 'helm:nasal', 'boots:boots', 'pants:leather', 'left:round'], potion: 100, food: ['ration', 60], uniq: 'maul' }
+    'Brunon Żelazny': { gold: [15, 25], gear: 100, pool: ['armor:leather', 'helm:nasal', 'boots:boots', 'pants:leather', 'left:round'], potion: 100, food: ['roast', 60], uniq: 'maul' }
   };
   const tierFor = lvl => lvl <= 1 ? 1 : lvl === 2 ? 2 : 3;
   const _defeat = defeat;
@@ -546,6 +638,7 @@
   function fixState(st) {
     if (!st || !st.p) return st;
     fix(st.p);
+    if (!Array.isArray(st.p.juki)) migrateJuki(st);
     if (st.master) fix(st.master, true);
     if (!st.flags) st.flags = {};
     for (const m of Object.values(st.maps || {})) for (const d of (m.drops || [])) if (d.item && d.item.kind === 'gear' && !d.item.v40) d.item = convert(d.item) || d.item;
@@ -564,10 +657,11 @@
   render = function (...a) { if (S && S.p) { fix(S.p); if (S.master) fix(S.master, true); } return _render.apply(this, a); };
 
   window.Items40 = {
-    CAT, UNIQ, SETS, AFF, RAR5, RCOL, SLOTS40, SLOTNAME, KINDNAME, STAT, STAT_ORDER, FOOD, POTNAME, POTGAIN, JUKI_SLOTS, JUKI_STACK, BAG_FOOD,
+    CAT, UNIQ, SETS, AFF, RAR5, RCOL, SLOTS40, SLOTNAME, KINDNAME, STAT, STAT_ORDER, FOOD, POTNAME, POTGAIN, JUKI_SLOTS, BAG_SLOTS, STACK, JUKI_STACK: STACK,
     make, makeUnique, roll, info, setOf, activeSets, eff, factor, missStr, lockedLvl, baseStr, totalsWith,
     beltCap, bagCount, bagFree, addPotion, toBelt, fromBelt, drink,
-    horseNear, jukiQty, jukiUsed, bagFoodQty, addFood, eat, moveFood, foodItem,
+    horseNear, jukiAccess, jukiList, jukiQty, jukiUsed, jukiFree, room, put, listOf, whereIs, inTurn, moveItem,
+    addFood, takeFood, countFood, foodIn, eat, foodItem,
     canWear, wear, unwear, take, discard, gearLock, dropsHere, reach, fix, fixState,
     onGold: null, onLoot: null
   };

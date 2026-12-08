@@ -24,7 +24,26 @@ Ustalenia z rozmowy (grudzień 2026). Wdrożenie dopiero po zatwierdzeniu planu.
 - Działają od razu, przez 1–3 tury zależnie od jakości.
 - Nie są posiłkiem (nie liczą się do limitu i nie zastępują bonusu).
 
-## Propozycje do potwierdzenia
+## Wdrożone w v44.0
+
+- Głód po dobie bez posiłku (−1 HP co porę dnia). Odpoczynek nie zjada porcji; głodny odpoczywa bez leczenia życia. Stare porcje prowiantu zamienione na pieczone mięso.
+- Sakwa 8 miejsc, juki 16. Stosy po 5 (jedzenie, mikstury).
+- Pas: łyk w walce nie kosztuje tury. Mikstura z sakwy w walce: tura. Z juk: tylko konno, tura.
+- Regeneracja z posiłków (mniejsze liczby): rosół daje co drugą turę walki +1 STA i marsz bez zmęczenia, suszone owoce marsz bez zmęczenia, przejedzenie co drugą turę walki −1 STA.
+- Sen = odpoczynek od 6 godzin. Liczba posiłków liczona na dzień gry.
+- Znane od początku: gulasz, pieczone mięso, suszone owoce. Marta: zupa grzybowa (5), kompot (4), suszone grzyby (4). Bartosz: rosół (6).
+- Gotowanie: obozowe 30 min, na drogę 20 min. Mięso 1 → pieczone mięso 1, 2 grzyby → suszone grzyby, 2 owoce → suszone owoce.
+- Kompot: trujaki nie trują, trwające zatrucie nie zadaje obrażeń (do snu albo kolejnego posiłku).
+
+## Mikstury: do ustalenia w nowej sesji (najpierw)
+
+Kierunek od gracza, szczegóły do ustalenia na czacie:
+- Dwa stałe sloty w pasie, zawsze dostępne: życie i stamina. Odnawiają się zależnie od jakości i oddają życie/STA zależnie od jakości.
+- Trzeci slot w lepszym pasie: mikstura wybrana przez gracza, wzmocnienie Siły, staminy albo Parowania (skupienie).
+- Z pasa: bez tury. Z sakwy: tura (już działa od v44.0).
+- Do ustalenia: jak i kiedy się odnawiają (czas, obóz, tury), skąd jakość, ile dają, jak długo działa wzmocnienie.
+
+## Propozycje (przyjęte w v44.0)
 
 - Przepisy tylko ze składników, które da się już zdobyć w grze.
 - **W obozie** (odnawia 50% życia):

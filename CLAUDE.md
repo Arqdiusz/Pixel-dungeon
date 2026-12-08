@@ -22,13 +22,17 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - Nazwy: **okno gry** = kwadrat z planszą, po której chodzi bohater (`#view`). **Mapa** = okno otwierane ikoną kompasu, zakładki „Mapa lokalna" i „Świat i zadania" (mapa świata).
 - Testy: zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
 
-## Status (v43.2)
+## Status (v44.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42: menu z 4 pozycjami (Postać, Ekwipunek, Chaber, Opcje), zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: pusty obszar pod sterowaniem na wysokich telefonach. Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
 Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego w starym stylu lasu, skóry tylko do sprzedaży, łuk jeszcze nie działa w walce.
+v44 (`meals-v44.js`, `design/OBOZ.md`): posiłki z bonusem z ostatniego (do snu), przejedzenie od 3. posiłku dnia, 7 przepisów (część od Marty i Bartosza), gotowanie w panelu obozu, głód po dobie bez posiłku. Sakwa 8 i juki 16 miejsc (`S.p.juki`), stosy po 5, juki mieszczą broń. Walka: łyk z pasa bez tury, sakwa i zmiana broni za turę, juki tylko z siodła za turę. Mikstury bez zmian poza kosztem tury.
 
 ## Do zrobienia
+- **Najpierw (nowa sesja, ustalenia na czacie):** mikstury. Dwa stałe sloty w pasie (życie, stamina) odnawiane i działające wg jakości, trzeci slot w lepszym pasie na wzmocnienie Siły/STA/Parowania. Z pasa bez tury, z sakwy za turę. Kierunek w `design/OBOZ.md`.
+- Ikony potraw (pieczone mięso, suszone grzyby i owoce, zupy) jako projekt w artefakcie; teraz tymczasowe przyciemnione surowce.
+- Posiłki v44: przetestować na telefonie, dostroić liczby (`design/OBOZ.md`). Później ryby (wędka) i kasza (zakup we wsi).
 - Średnie miasto pod zamkiem: projekt w artefakcie z generatora miejskiego, potem wdrożenie. Zamek jako osobna plansza.
 - Trzy poziomy osad (mała, średnia, duża) dla wsi i miast, obozy między nimi.
 - Przepisać las, młyn, łąki i strażnicę w stylu wsi.
@@ -37,8 +41,5 @@ Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego
 - Ocenić nowy układ UI na telefonie (róg okna gry, kronika, menu). Ewentualnie dalsze porządki w pasku akcji.
 - Handel i usługi NPC wsi (kowal, karczma, łaźnia, zielarka).
 - Polowanie i zbieractwo (v43): przetestować na telefonie, dostroić liczby. Dalej: ukrywanie się w krzakach i atak z zaskoczenia (osobna sesja), łuk w walce (bez strzał, koszt STA, obrażenia od STA), turniej strzelecki. Plan w `design/POLOWANIE.md`.
-- Obóz i gotowanie wg `design/OBOZ.md`: posiłki (życie + bonus z ostatniego, przejedzenie po 2 dziennie), przepisy obozowe i na drogę, gotowanie w obozie.
-- Sakwa i juki: sloty, stosy po 5, broń zajmuje slot, juki 2× sakwy (z bronią), dostęp w walce (pieszo tylko sakwa, konno juki za 1 turę).
-- Zmiana broni w walce za 1 turę (poza walką darmowa). Poty: od razu, 1–3 tury wg jakości, nie są posiłkiem.
 - Na później (osobny czat): łuk na wyposażeniu, wybór atak ręczny / dystansowy bez tury na zmianę broni.
 - Założenia: profesje NPC i podstawowe wytwarzanie bohatera (co umie sam, a co tylko u fachowców). Osobna sesja.

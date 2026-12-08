@@ -776,6 +776,8 @@ const MISC={
  juki:'<path d="M6 14h36v6H6z" fill="#6b4426"/><path d="M7 20h14v18H7zM27 20h14v18H27z" fill="#9a7346"/><path d="M7 26h14M27 26h14"/><circle cx="14" cy="31" r="1.8" fill="#d9b55a"/><circle cx="34" cy="31" r="1.8" fill="#d9b55a"/>',
  coin:'<circle cx="24" cy="24" r="14" fill="#d9b55a"/><circle cx="24" cy="24" r="10" fill="none" stroke="#8a5d0c" stroke-width="1.6"/><path d="M24 17v14M20 20h7a3 3 0 0 1 0 6h-6a3 3 0 0 0 0 6h7" stroke="#8a5d0c" stroke-width="1.8"/>'
 };
+// v44: tymczasowe ikony potraw na drogę (przyciemnione surowce) do czasu projektu w artefakcie.
+MISC.roast=MISC.meat.replace('#b5523e','#7a3a22');MISC.dshroom=MISC.mushroom.replace('#8a5a34','#5e3d22').replace('#efe3c6','#c9b48a');MISC.dfruit=MISC.fruit.replace('#b8402f','#7a3a2a');
 function miscSVG(k){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 44 44" aria-hidden="true"><g fill="none" stroke="#2a1d12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${MISC[k]||MISC.sack}</g></svg>`}
 // Ikona przedmiotu: ten sam rysunek co na postaci. it: przedmiot v40 albo nazwa slotu (pusty slot).
 // mode: 'tile' (kwadrat, broń ukośnie) albo 'slot' (broń pionowo, dopasowana do ramki).

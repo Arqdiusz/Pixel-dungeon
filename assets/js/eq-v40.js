@@ -118,9 +118,9 @@
         h += `<div class="set40"><b>Zestaw: ${esc(s.name)}</b> <span>${n}/${Object.keys(s.parts).length} założone</span><ul class="parts40">${parts}</ul><ul class="bon40"><li class="${n >= 2 ? 'on' : ''}">2 części: ${bon(s.b2)}</li><li class="${n >= 4 ? 'on' : ''}">4 części: ${bon(s.b4)}</li></ul></div>`;
       }
     } else if (it.kind === 'potion') {
-      h += `<div class="chips40"><span class="ch40">+${I.POTGAIN[it.potion]} ${{ hp: 'życia', sta: 'staminy', power: 'mocy' }[it.potion]}</span></div><p class="desc40">${ctx.from === 'belt' ? 'Z pasa pijesz także w walce; wypicie kończy wtedy turę.' : 'Z sakwy pijesz poza walką. W walce sięgasz tylko do pasa, więc przełóż ją wcześniej.'}</p>`;
+      h += `<div class="chips40"><span class="ch40">+${I.POTGAIN[it.potion]} ${{ hp: 'życia', sta: 'staminy', power: 'mocy' }[it.potion]}</span></div><p class="desc40">${ctx.from === 'belt' ? 'Łyk z pasa w walce nie kosztuje tury.' : ctx.from === 'juki' ? 'Z juk pijesz poza walką albo w walce z siodła, za turę.' : 'Z sakwy pijesz w walce za turę. Z pasa łyk nic nie kosztuje.'}</p>`;
     } else if (it.kind === 'food') {
-      h += `<p class="desc40">${esc(I.FOOD[it.food][1])}</p><p class="roll40">${S.survival && S.survival.hunger === 'hungry' ? '<b>Jesteś głodny.</b> ' : ''}Juki: ${I.jukiUsed()}/${I.JUKI_SLOTS} miejsc · w sakwie najwyżej ${I.BAG_FOOD} sztuki jedzenia.</p>`;
+      h += `<p class="desc40">${esc(I.FOOD[it.food][1])}</p><p class="roll40">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : '')}</p><p class="roll40">${S.survival && S.survival.hunger === 'hungry' ? '<b>Jesteś głodny.</b> ' : ''}Stos do ${I.STACK} sztuk · Sakwa ${I.bagCount()}/${cap()} · Juki ${I.jukiUsed()}/${I.JUKI_SLOTS}</p>`;
     } else if (it.kind === 'quest') {
       h += `<p class="desc40">${it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinach. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : ''}</p><p class="roll40">Nie zajmuje miejsca w sakwie i nie da się jej wyrzucić.</p>`;
     }
@@ -133,17 +133,33 @@
     const confirmDiscard = (b, fn) => { if (b.dataset.sure) fn(); else { b.dataset.sure = '1'; b.textContent = 'Na pewno wyrzucić?'; b.classList.add('warn'); } };
     if (gear) {
       const lkL = I.lockedLvl(it);
-      if (ctx.from === 'bag') { const wb = add(lkL ? 'Załóż od poziomu ' + it.lvl : 'Załóż', () => { if (!fail(I.wear(it, 'bag'))) done(); }, !lkL); wb.disabled = lkL; add('Wyrzuć', b => confirmDiscard(b, () => { if (!fail(I.discard(it))) done(); })); }
-      if (ctx.from === 'eq') add('Zdejmij do sakwy', () => { if (!fail(I.unwear(it.slot))) done(); }, true);
+      const turn = fighting() && it.slot === 'weapon' ? ' (tura)' : '';
+      if (ctx.from === 'bag' || ctx.from === 'juki') {
+        const wb = add(lkL ? 'Załóż od poziomu ' + it.lvl : 'Załóż' + turn, () => { if (!fail(I.wear(it, ctx.from))) done(); }, !lkL); wb.disabled = lkL;
+        if (!fighting()) add(ctx.from === 'bag' ? 'Do juk' : 'Do sakwy', () => { if (!fail(I.moveItem(ctx.from, ctx.idx, ctx.from === 'bag' ? 'juki' : 'bag'))) done(); });
+        if (!fighting()) add('Wyrzuć', b => confirmDiscard(b, () => { if (!fail(I.discard(it))) done(); }));
+      }
+      if (ctx.from === 'eq' && !fighting()) add('Zdejmij do sakwy', () => { if (!fail(I.unwear(it.slot))) done(); }, true);
       if (ctx.from === 'drop') { if (!lkL && !I.gearLock()) add('Załóż', () => { if (!fail(I.wear(it, 'drop', ctx.drop))) done(); }, true); add('Zabierz do sakwy', () => { if (!fail(I.take(ctx.drop))) done(); }, lkL || !!I.gearLock()); }
-      const lk = I.gearLock(); if (lk && ctx.from !== 'drop') { err.textContent = lk; err.hidden = false; }
+      const lk = ctx.from === 'juki' ? I.jukiAccess() || I.gearLock(it.slot) : I.gearLock(it.slot); if (lk && ctx.from !== 'drop') { err.textContent = lk; err.hidden = false; }
+      else if (fighting() && it.slot === 'weapon' && ctx.from !== 'eq' && ctx.from !== 'drop') { err.textContent = 'Zmiana broni w walce kosztuje turę.'; err.hidden = false; }
     } else if (it.kind === 'potion') {
       if (ctx.from === 'belt') { add('Wypij', () => { Card39.close(); const m = I.drink('belt', ctx.idx); if (m) log(m, 'miss'); render(); }, true); add('Do sakwy', () => { if (!fail(I.fromBelt(ctx.idx))) done(); }); }
-      if (ctx.from === 'bag') { add('Wypij', () => { Card39.close(); const m = I.drink('bag', ctx.idx); if (m) log(m, 'miss'); render(); }, true); add('Do pasa', () => { if (!fail(I.toBelt(ctx.idx))) done(); }); add('Wyrzuć', b => confirmDiscard(b, () => { if (!fail(I.discard(it))) done(); })); }
+      if (ctx.from === 'bag' || ctx.from === 'juki') {
+        add('Wypij' + (fighting() ? ' (tura)' : ''), () => { Card39.close(); const m = I.drink(ctx.from, ctx.idx); if (m) log(m, 'miss'); render(); }, true);
+        if (!fighting()) { add('Do pasa', () => { if (!fail(I.toBelt(ctx.idx, ctx.from))) done(); }); add(ctx.from === 'bag' ? 'Do juk' : 'Do sakwy', () => { if (!fail(I.moveItem(ctx.from, ctx.idx, ctx.from === 'bag' ? 'juki' : 'bag'))) done(); }); add('Wyrzuć', b => confirmDiscard(b, () => { if (!fail(I.discard(it))) done(); })); }
+        else if (ctx.from === 'juki') add('Do sakwy (tura)', () => { if (!fail(I.moveItem('juki', ctx.idx, 'bag'))) done(); });
+      }
       if (ctx.from === 'drop') add('Zabierz', () => { if (!fail(I.take(ctx.drop))) done(); }, true);
     } else if (it.kind === 'food') {
-      if (ctx.from === 'juki') { if (it.food === 'ration') add('Zjedz', () => { if (!fail(I.eat('juki', 'ration'))) done(); }, true); add('Do sakwy', () => { if (!fail(I.moveFood(it.food, 'bag'))) done(); }); }
-      if (ctx.from === 'bag') { if (it.food === 'ration') add('Zjedz', () => { if (!fail(I.eat('bag', 'ration'))) done(); }, true); add('Do juków', () => { if (!fail(I.moveFood(it.food, 'juki'))) done(); }); add('Wyrzuć', b => confirmDiscard(b, () => { if (!fail(I.discard(it))) done(); })); }
+      if (ctx.from === 'bag' || ctx.from === 'juki') {
+        const M = window.Meals44, edible = M && !M.canEat(it.food);
+        if (edible) add(it.food === 'fruit' ? 'Przekąś' : 'Zjedz', () => { if (!fail(I.eat(ctx.from, ctx.idx))) done(); }, true);
+        if (!fighting()) add(ctx.from === 'bag' ? 'Do juk' : 'Do sakwy', () => { if (!fail(I.moveItem(ctx.from, ctx.idx, ctx.from === 'bag' ? 'juki' : 'bag'))) done(); }, !edible);
+        else if (ctx.from === 'juki') add('Do sakwy (tura)', () => { if (!fail(I.moveItem('juki', ctx.idx, 'bag'))) done(); });
+        if (!fighting()) add('Wyrzuć', b => confirmDiscard(b, () => { if (!fail(I.discard(it))) done(); }));
+        if (ctx.from === 'juki') { const w = I.jukiAccess(); if (w) { err.textContent = w; err.hidden = false; } }
+      }
       if (ctx.from === 'drop') add('Zabierz', () => { if (!fail(I.take(ctx.drop))) done(); }, true);
     }
     if (ctx.back && ctx.from === 'drop') add('Wróć do worka', () => { Card39.close(); ctx.back(); });
@@ -196,18 +212,18 @@
     const free = Math.max(0, cap() - bag.length);
     let s = `<section class="sec40" id="sakwa40"><header><h3>Sakwa</h3><span>${bag.length} / ${cap()}</span></header><div class="grid40">`;
     s += bag.map(([it, i]) => tile(it, 'bag:' + i)).join('') + Array.from({ length: free }, () => tile(null, '', { free: 'wolne' })).join('');
-    s += `</div><p class="hint40">▲ ▼ lepszy lub gorszy od tego, co masz na sobie. Kłódka: za niski poziom. Wykrzyknik: za mało Siły.</p></section>`;
+    s += `</div><p class="hint40">Jedzenie i mikstury w stosach po ${I.STACK}. W walce sięgasz do sakwy za turę. ▲ ▼ lepszy lub gorszy od tego, co masz na sobie. Kłódka: za niski poziom. Wykrzyknik: za mało Siły.</p></section>`;
     // Pas
     const bc = I.beltCap();
     s += `<section class="sec40" id="pas40"><header><h3>Pas</h3><span>${p.belt.length} / ${bc}</span></header>`;
-    s += bc ? `<div class="grid40 row">${p.belt.map((k, j) => tile({ kind: 'potion', potion: k, name: I.POTNAME[k], rarity: 0 }, 'belt:' + j, { noCmp: true })).join('')}${Array.from({ length: Math.max(0, bc - p.belt.length) }, () => tile(null, '', { free: 'wolne' })).join('')}</div><p class="hint40">W walce pijesz tylko z pasa. Miksturę z sakwy przełożysz tu poza walką.</p>`
+    s += bc ? `<div class="grid40 row">${p.belt.map((k, j) => tile({ kind: 'potion', potion: k, name: I.POTNAME[k], rarity: 0 }, 'belt:' + j, { noCmp: true })).join('')}${Array.from({ length: Math.max(0, bc - p.belt.length) }, () => tile(null, '', { free: 'wolne' })).join('')}</div><p class="hint40">Łyk z pasa w walce nie kosztuje tury. Miksturę z sakwy przełożysz tu poza walką.</p>`
       : '<p class="hint40">Nie masz pasa: w walce nie sięgniesz po mikstury.</p>';
     s += '</section>';
     // Juki
-    const jk = ['ration', 'fruit', 'veggie', 'meat', 'mushroom'].filter(k => I.jukiQty(k) > 0);
+    const jk = I.jukiList().map((it, i) => [it, i]).filter(([it]) => it.kind !== 'quest');
     s += `<section class="sec40${near ? '' : ' away'}" id="juki40"><header><h3>Juki przy siodle</h3><span><i class="dot40 ${near ? 'on' : ''}"></i>${near ? 'Chaber obok' : 'Chaber daleko'} · ${I.jukiUsed()} / ${I.JUKI_SLOTS}</span></header>`;
-    s += `<div class="grid40">${jk.map(k => tile(I.foodItem(k, I.jukiQty(k)), 'juki:' + k, { noCmp: true })).join('')}${Array.from({ length: Math.max(0, I.JUKI_SLOTS - I.jukiUsed()) }, () => tile(null, '', { free: 'wolne' })).join('')}</div>`;
-    s += `<p class="hint40">${near ? 'Prowiant na drogę. Porcję możesz też trzymać w sakwie (najwyżej ' + I.BAG_FOOD + ' sztuki).' : 'Gdy Chabra nie ma obok, juki są niedostępne.'}</p></section>`;
+    s += `<div class="grid40">${jk.map(([it, i]) => tile(it, 'juki:' + i, { noCmp: it.kind !== 'gear' })).join('')}${Array.from({ length: Math.max(0, I.JUKI_SLOTS - I.jukiUsed()) }, () => tile(null, '', { free: 'wolne' })).join('')}</div>`;
+    s += `<p class="hint40">${near ? 'Prowiant, składniki, mikstury i zapasowa broń. W walce sięgniesz tu tylko z siodła, za turę.' : 'Gdy Chabra nie ma obok, juki są niedostępne.'}</p></section>`;
     // Fabularne
     const q = p.bag.map((it, i) => [it, i]).filter(([it]) => it.kind === 'quest');
     s += `<section class="sec40" id="fab40"><header><h3>Przedmioty fabularne</h3><span>nie zajmują miejsca</span></header>${q.length ? `<div class="grid40 row">${q.map(([it, i]) => tile(it, 'bag:' + i, { noCmp: true })).join('')}</div>` : '<p class="hint40">Na razie nic.</p>'}</section>`;
@@ -222,7 +238,7 @@
       const [src, k] = b.dataset.k.split(':'), back = () => refresh('gear');
       if (src === 'bag') { const it = S.p.bag[+k]; itemCard(it, { from: 'bag', idx: +k, back }); }
       if (src === 'belt') itemCard({ kind: 'potion', potion: S.p.belt[+k], name: I.POTNAME[S.p.belt[+k]], rarity: 0 }, { from: 'belt', idx: +k, back });
-      if (src === 'juki') { if (!I.horseNear()) { itemCard(I.foodItem(k, I.jukiQty(k)), { from: 'none', back }); return; } itemCard(I.foodItem(k, I.jukiQty(k)), { from: 'juki', food: k, back }); }
+      if (src === 'juki') { const it = I.jukiList()[+k]; if (it) itemCard(it, { from: I.jukiAccess() ? 'none' : 'juki', idx: +k, back }); }
     });
     restoreScroll();
     scheduleScroll();
@@ -279,7 +295,7 @@
 <li><b>Szarża:</b> 15 energii i 6 STA, cel dokładnie 2 pola po prostej, potem bezpieczny odjazd o 2 pola.</li>
 <li><b>Obrona w siodle:</b> do +3 energii konia; Twoja stamina po turze rośnie jak przy obronie pieszo.</li>
 <li><b>Rozwój:</b> 3 trafione szarże dają poziom, +5 maks. energii i +2 obrażeń.</li>
-<li><b>Juki:</b> prowiant wozisz przy siodle. Sięgasz po niego, gdy Chaber stoi najwyżej 3 pola od Ciebie.</li></ul></section>`);
+<li><b>Juki:</b> ${I.JUKI_SLOTS} miejsc przy siodle, także na broń. Sięgasz do nich, gdy Chaber stoi najwyżej 3 pola od Ciebie albo z siodła. W walce tylko z siodła, za turę.</li></ul></section>`);
     const acts = el('div', 'acts40');
     const b = el('button', 'b40 p', mounted() ? 'Zsiądź' : near ? 'Dosiądź' : 'Gwizdnij na Chabra');
     b.onclick = () => { closeDialog(); toggleMount(); };
@@ -287,44 +303,50 @@
     restoreScroll(); scheduleScroll();
   }
 
-  /* ── Obóz z prowiantem ───────────────────────────────────────── */
-  const RECIPES = [['roast_meat', 'Pieczone mięso', { meat: 1 }, 2], ['hearty_meal', 'Sycący posiłek', { meat: 1, veggie: 1 }, 3], ['mixed_stew', 'Mieszana zupa', { fruit: 1, veggie: 1 }, 2], ['dried_fruit', 'Suszone owoce', { fruit: 2 }, 1], ['cooked_veg', 'Gotowane warzywa', { veggie: 2 }, 1], ['mushroom_soup', 'Zupa grzybowa', { mushroom: 2 }, 2], ['mushroom_veg', 'Grzyby z warzywami', { mushroom: 1, veggie: 1 }, 2]];
+  /* ── Obóz: odpoczynek i posiłki (v44) ─────────────────────────── */
   function campPanel40() {
     const d = open('Obóz', 'camp'); if (!d) return;
     const rest = el('section', 'sec40 camp40', `<header><h3>Odpoczynek</h3><span>zestaw P${S.p.camp.level}</span></header>`);
     d.append(rest);
     campPanel(rest);
-    const sv = S.survival || {}, near = I.horseNear();
-    const hungry = sv.hunger === 'hungry';
-    const bagR = (S.p.bag.find(i => i.kind === 'food' && i.food === 'ration') || {}).qty || 0;
-    const sec = el('section', 'sec40', `<header><h3>Prowiant</h3><span>${hungry ? '<b class="bad40">głodny</b>' : 'najedzony'}</span></header>
-<div class="stats40 four"><div><b>${near ? I.jukiQty('ration') : '—'}</b><small>porcje w jukach</small></div><div><b>${bagR}</b><small>porcje w sakwie</small></div><div><b>${near ? I.jukiQty('meat') : '—'}</b><small>mięso</small></div><div><b>${near ? I.jukiQty('fruit') + I.jukiQty('veggie') + I.jukiQty('mushroom') : '—'}</b><small>owoce, warzywa, grzyby</small></div></div>
-<p class="hint40">Odpoczynek zjada 1 porcję na każde rozpoczęte 6 godzin. Bez prowiantu odpoczynek jest awaryjny: bez leczenia życia.</p>`);
+    const M = window.Meals44, m = M.ms(), near = I.horseNear();
+    const hungry = S.survival && S.survival.hunger === 'hungry', r = M.last();
+    const today = m.day === Math.floor(S.minutes / 1440) ? m.count : 0;
+    const cnt = k => I.countFood(k);
+    const sec = el('section', 'sec40', `<header><h3>Posiłki</h3><span>${hungry ? '<b class="bad40">głodny</b>' : 'najedzony'} · dziś ${today}</span></header>
+<div class="stats40 four"><div><b>${cnt('meat')}</b><small>mięso</small></div><div><b>${cnt('veggie')}</b><small>warzywa</small></div><div><b>${cnt('mushroom')}</b><small>grzyby</small></div><div><b>${cnt('fruit')}</b><small>owoce</small></div></div>
+<p class="hint40">${r ? '<b>Bonus do snu:</b> ' + esc(r.name) + ', ' + esc(r.txt) + '.' : 'Brak bonusu z posiłku.'}${m.over ? ' <b class="bad40">Przejedzenie</b>: co drugą turę walki 1 STA mniej, do snu.' : ''} Bonus działa tylko z ostatniego posiłku. Trzeci posiłek w ciągu dnia to przejedzenie. Sen (odpoczynek od 6 godzin) kończy bonus.${near ? '' : ' Juki są przy Chabrze: liczą się tylko składniki z sakwy.'}</p>`);
     d.append(sec);
-    const acts = el('div', 'acts40');
-    const eatB = el('button', 'b40 p', 'Zjedz porcję');
-    eatB.disabled = !(bagR || (near && I.jukiQty('ration')));
-    eatB.onclick = () => { const m = I.eat(bagR ? 'bag' : 'juki', 'ration'); if (m) log(m, 'miss'); render(); refresh('camp'); };
-    acts.append(eatB); sec.append(acts);
-    if (near) {
-      const raw = (S.survival && S.survival.raw) || {};
-      const can = need => Object.entries(need).every(([k, n]) => (raw[k] || 0) >= n);
-      const lbl = { meat: 'mięso', fruit: 'owoce', veggie: 'warzywa', mushroom: 'grzyby' };
-      const ck = el('section', 'sec40', `<header><h3>Przyrządź</h3><span>z juków</span></header>`);
-      d.append(ck);
+    // Na drogę: zjedz z sakwy lub juk
+    const ready = ['roast', 'dshroom', 'dfruit', 'ration', 'fruit'].filter(k => cnt(k) > 0);
+    if (ready.length) {
+      const acts = el('div', 'acts40');
+      for (const k of ready) {
+        const b = el('button', 'b40' + (k === 'fruit' ? '' : ' p'), (k === 'fruit' ? 'Przekąś owoc' : 'Zjedz: ' + I.FOOD[k][0].toLowerCase()) + ' (' + cnt(k) + ')');
+        b.disabled = fighting();
+        b.onclick = () => { const e = M.eatAny(k); if (e) log(e, 'miss'); render(); refresh('camp'); };
+        acts.append(b);
+      }
+      sec.append(acts);
+    }
+    const ck = el('section', 'sec40', `<header><h3>Gotuj</h3><span>z sakwy${near ? ' i juk' : ''}</span></header>`);
+    d.append(ck);
+    for (const camp of [1, 0]) {
+      ck.insertAdjacentHTML('beforeend', `<p class="hint40"><b>${camp ? 'W obozie' : 'Na drogę'}</b>: ${camp ? 'zjadasz od razu, odnawia 50% życia.' : 'porcja trafia do juk lub sakwy, odnawia 25% życia.'}</p>`);
       const list = el('div', 'lrows40');
-      for (const [id, name, need, gives] of RECIPES) {
-        const ok = !fighting() && can(need) && I.jukiRoomFor(gives);
-        const b = el('button', 'lr40 recipe40', `<span class="t40 r0">${C.miscSVG(need.meat ? 'meat' : need.mushroom ? 'mushroom' : need.fruit ? 'fruit' : 'veggie')}</span><span><b>${name} → ${gives} ${gives === 1 ? 'porcja' : 'porcje'}</b><small>Potrzeba: ${Object.entries(need).map(([k, n]) => n + ' × ' + lbl[k]).join(', ')}${can(need) ? '' : ' · brakuje składników'}</small></span>`);
-        b.disabled = !ok;
-        b.onclick = () => { survivalCraft(id); render(); refresh('camp'); };
+      for (const id of M.ORDER.filter(id => !!M.R[id].camp === !!camp)) {
+        const rc = M.R[id], known = m.known.includes(id), why = M.cookWhy(id);
+        const ico = rc.gives || (rc.needs.mushroom ? 'mushroom' : rc.needs.meat ? 'ration' : 'fruit');
+        const b = el('button', 'lr40 recipe40', `<span class="t40 r0">${C.miscSVG(ico)}</span><span><b>${esc(rc.name)}</b><small>${known ? esc(M.needsTxt(rc.needs)) + ' → ' + esc(rc.txt) : 'Przepis zna ' + esc(M.WHO[rc.from])}</small></span>`);
+        b.disabled = !!why;
+        if (why && known) b.title = why;
+        b.onclick = () => { const e = M.cook(id); if (e) log(e, 'miss'); render(); refresh('camp'); };
         list.append(b);
       }
       ck.append(list);
-    } else d.insertAdjacentHTML('beforeend', '<p class="hint40">Juki są przy Chabrze. Przywołaj go, aby przyrządzić prowiant.</p>');
+    }
     restoreScroll(); scheduleScroll();
   }
-  I.jukiRoomFor = n => { const cur = I.jukiQty('ration'); return I.jukiUsed() - Math.ceil(cur / I.JUKI_STACK) + Math.ceil((cur + n) / I.JUKI_STACK) <= I.JUKI_SLOTS; };
 
   /* ── panel(): nowe okna ───────────────────────────────────────── */
   const _panel = panel;
