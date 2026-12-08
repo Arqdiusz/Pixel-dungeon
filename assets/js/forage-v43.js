@@ -40,10 +40,28 @@
   function nodesOf(m) { return (m && m.forage43) || []; }
   function groundsOf(m) { return (m && m.hunt43) || []; }
   const shroomGone = n => n.k === 'shroom' && n.used != null && day() <= n.used;
+  const bushAt = (m, x, y) => !!(m && m.bush43 && m.bush43.some(b => b.x === x && b.y === y));
+  // Skupiska krzaków: przejezdne (później kryjówka do ataku z zaskoczenia). Jeden krzak w skupisku ma owoce.
+  function seedBushes(m, clusters, avoidRoad) {
+    m.bush43 = m.bush43 || []; m.forage43 = (m.forage43 || []).filter(n => n.k !== 'berry');
+    for (let c = 0; c < clusters; c++) {
+      const start = randomTile(m, avoidRoad); if (!start) continue;
+      const id = c, tiles = [start], want = 4 + Math.floor(Math.random() * 6);
+      for (let tries = 0; tiles.length < want && tries < 60; tries++) {
+        const b = pick(tiles), d = pick([[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1]]), x = b.x + d[0], y = b.y + d[1];
+        if (tiles.some(t => t.x === x && t.y === y) || x < 2 || y < 2 || x > m.w - 3 || y > m.h - 3 || _blocked(x, y, m) || nodeAt(m, x, y) || bushAt(m, x, y)) continue;
+        if (avoidRoad && (y >= 9 && y <= 15 || x >= 13 && x <= 19)) continue;
+        if ((m.exits || []).some(e => Math.abs(e.x - x) + Math.abs(e.y - y) < 4) || (m.npcs || []).some(n => n.x === x && n.y === y)) continue;
+        tiles.push({ x, y });
+      }
+      for (const t of tiles) m.bush43.push({ x: t.x, y: t.y, c: id });
+      const f = pick(tiles); m.forage43.push({ x: f.x, y: f.y, k: 'berry', used: null, cluster: id });
+    }
+  }
   function nodeAt(m, x, y) { return nodesOf(m).find(n => n.x === x && n.y === y && !shroomGone(n)) || groundsOf(m).find(g => g.x === x && g.y === y); }
   function freeTile(m, x, y, avoidRoad) {
     if (x < 3 || y < 3 || x > m.w - 4 || y > m.h - 4) return false;
-    if (_blocked(x, y, m) || nodeAt(m, x, y)) return false;
+    if (_blocked(x, y, m) || nodeAt(m, x, y) || bushAt(m, x, y)) return false;
     if (avoidRoad && (y >= 8 && y <= 16 || x >= 12 && x <= 20)) return false;
     if ((m.exits || []).some(e => Math.abs(e.x - x) + Math.abs(e.y - y) < 6)) return false;
     if ((m.enemies || []).some(e => cheb(e, { x, y }) < 7)) return false;
@@ -77,7 +95,8 @@
     m.obstacles = m.obstacles.filter(o => !(o.x >= HUT.x - 3 && o.x <= HUT.x + HUT.w + 2 && o.y >= HUT.y - 2 && o.y <= HUT.y + HUT.h + 4));
     m.obstacles.push({ x: HUT.x, y: HUT.y, w: HUT.w, h: HUT.h, type: 'house', hut43: true });
     if (!m.npcs.some(n => n.id === 'hunter')) m.npcs.push({ id: 'hunter', name: 'Bartosz, łowczy', x: HUNTER.x, y: HUNTER.y, type: 9, dir: 'down', wander: false, home: { ...HUNTER }, text: 'Zwierzyny tu dość. Trzeba tylko wiedzieć, gdzie patrzeć.' });
-    seedMap(m, [['berry', 6], ['veg', 4], ['shroom', 7]], true);
+    seedMap(m, [['veg', 4], ['shroom', 7]], true);
+    seedBushes(m, 9, true);
   }
   function setupVillage(m) {
     m.forage43 = m.forage43 || [];
@@ -93,9 +112,11 @@
       if (!st.forage || !st.forage.v43) {
         fs().v43 = 1; fs().village43 = 1; hs();
         setupForest(st.maps.forest);
-        if (st.maps.meadow) seedMap(st.maps.meadow, [['berry', 3], ['veg', 3], ['shroom', 2]], false);
+        if (st.maps.meadow) { seedMap(st.maps.meadow, [['veg', 3], ['shroom', 2]], false); seedBushes(st.maps.meadow, 4, false); }
+        fs().bush43 = 1;
         if (st.maps.village && st.maps.village.v41) setupVillage(st.maps.village);
       }
+      if (!st.forage.bush43) { st.forage.bush43 = 1; seedBushes(st.maps.forest, 9, true); if (st.maps.meadow) seedBushes(st.maps.meadow, 4, false); }
       if (st.maps.village && st.maps.village.v41 && !st.forage.village43) { st.forage.village43 = 1; setupVillage(st.maps.village); }
       spawnGrounds();
     } finally { S = S0; }
@@ -114,9 +135,9 @@
 
   /* ── Owijki świata ─────────────────────────────────────────────── */
   const _blocked = blocked;
-  blocked = function (x, y, m = map()) { return _blocked(x, y, m) || !!(m && (m.forage43 || m.hunt43) && nodeAt(m, x, y)); };
+  blocked = function (x, y, m = map()) { return _blocked(x, y, m) || !!(m && (groundsOf(m).some(g => g.x === x && g.y === y) || nodesOf(m).some(n => n.owner && n.x === x && n.y === y))); };
   const _up = upgradeState33;
-  window.upgradeState33 = upgradeState33 = function (st) { _up(st); if (st && (!st.forage || !st.forage.v43 || st.hunt && st.hunt.spawnDay !== Math.floor(st.minutes / 1440))) upgrade(st); };
+  window.upgradeState33 = upgradeState33 = function (st) { _up(st); if (st && (!st.forage || !st.forage.v43 || !st.forage.bush43 || st.hunt && st.hunt.spawnDay !== Math.floor(st.minutes / 1440))) upgrade(st); };
 
   // Co jest w zasięgu ręki: najpierw NPC (rozmowa ma pierwszeństwo), potem punkt obok bohatera.
   function npcNear() { const a = hero(); return map().npcs.find(n => Math.abs(n.x - a.x) + Math.abs(n.y - a.y) <= 1); }
@@ -124,17 +145,23 @@
     if (!S || asMaster() || fighting()) return null;
     const a = hero(), m = map();
     const g = groundsOf(m).find(g => cheb(g, a) <= 1); if (g) return { g };
-    const n = nodesOf(m).find(n => cheb(n, a) <= 1 && !shroomGone(n)); if (n) return { n };
+    const n = nodesOf(m).filter(n => cheb(n, a) <= 1 && !shroomGone(n)).sort((p, q) => cheb(p, a) - cheb(q, a))[0]; if (n) return { n };
     return null;
   }
 
   /* ── Rysowanie (przed mgłą, w układzie świata) ─────────────────── */
   const R = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  // Niski krzak na całe pole: bohater w środku widać od pasa w górę.
+  function drawBush(c, x, y, v) {
+    R(c, x + 1, y + 27, 30, 4, 'rgba(0,0,0,.18)');
+    R(c, x, y + 16, 32, 13, '#2f5a2a'); R(c, x + 2, y + 11, 28, 8, '#3a6a30'); R(c, x + 6 + v % 5, y + 8, 14, 5, '#477d39');
+    R(c, x + 4 + v % 9, y + 18, 5, 2, '#24482a'); R(c, x + 18 + v % 7, y + 22, 6, 2, '#24482a'); R(c, x + 9 + v % 11, y + 12, 4, 2, '#5a8d45');
+  }
   function drawNode(c, n) {
     const x = n.x * T32, y = n.y * T32, used = n.used != null && day() <= n.used || n.stock === 0 && n.day === day();
     R(c, x + 3, y + 26, 26, 5, 'rgba(0,0,0,.18)');
     if (n.k === 'berry') {
-      R(c, x + 4, y + 14, 24, 14, '#2f5a2a'); R(c, x + 7, y + 9, 18, 8, '#3a6a30'); R(c, x + 11, y + 6, 10, 5, '#477d39');
+      drawBush(c, x, y, n.x * 7 + n.y * 13);
       if (!used) for (const [a, b] of [[8, 13], [15, 10], [21, 15], [11, 20], [19, 21], [25, 19]]) R(c, x + a, y + b, 2, 2, '#3b3f8a');
     } else if (n.k === 'veg') {
       for (const [a, h] of [[6, 10], [10, 14], [14, 9], [18, 13], [22, 11], [25, 8]]) R(c, x + a, y + 27 - h, 3, h, used ? '#5e6b3e' : '#6a9a3a');
@@ -173,7 +200,9 @@
   fog32 = function (c) {
     try {
       const m = map(), t = performance.now(), tg = targetNear();
-      for (const n of nodesOf(m)) { if (shroomGone(n) || !known32(n.x, n.y)) continue; drawNode(c, n); hits.push({ x: n.x * T32, y: n.y * T32, npc: { forage: n }, text: KIND[n.k].name }); }
+      const me = hero(), inMe = o => o.x === me.x && o.y === me.y;   // krzak z bohaterem półprzezroczysty: widać, że się w nim kryje
+      for (const b of (m.bush43 || [])) { if (!known32(b.x, b.y) || nodesOf(m).some(n => n.x === b.x && n.y === b.y)) continue; c.globalAlpha = inMe(b) ? .55 : 1; drawBush(c, b.x * T32, b.y * T32, b.x * 7 + b.y * 13); c.globalAlpha = 1; }
+      for (const n of nodesOf(m)) { if (shroomGone(n) || !known32(n.x, n.y)) continue; c.globalAlpha = inMe(n) && n.k === 'berry' ? .55 : 1; drawNode(c, n); c.globalAlpha = 1; hits.push({ x: n.x * T32, y: n.y * T32, npc: { forage: n }, text: KIND[n.k].name }); }
       for (const g of groundsOf(m)) { if (!known32(g.x, g.y)) continue; drawGround(c, g, t); hits.push({ x: g.x * T32, y: g.y * T32, npc: { ground: g }, text: 'Łowisko' }); }
       if (tg && !npcNear()) drawPrompt(c, tg.g || tg.n, t, !!tg.g);
     } catch (e) { console.error(e); }

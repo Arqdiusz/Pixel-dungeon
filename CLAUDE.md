@@ -22,10 +22,10 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - Nazwy: **okno gry** = kwadrat z planszą, po której chodzi bohater (`#view`). **Mapa** = okno otwierane ikoną kompasu, zakładki „Mapa lokalna" i „Świat i zadania" (mapa świata).
 - Testy: zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
 
-## Status (v43.0)
+## Status (v43.1)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42: menu z 4 pozycjami (Postać, Ekwipunek, Chaber, Opcje), zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: pusty obszar pod sterowaniem na wysokich telefonach. Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
-v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
+v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
 Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego w starym stylu lasu, skóry tylko do sprzedaży, łuk jeszcze nie działa w walce.
 
 ## Do zrobienia
@@ -36,6 +36,6 @@ Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego
 - „Odeślij konia z walki". Naprawić puste miejsce pod sterowaniem. Liczba poziomów gry (do ustalenia).
 - Ocenić nowy układ UI na telefonie (róg okna gry, kronika, menu). Ewentualnie dalsze porządki w pasku akcji.
 - Handel i usługi NPC wsi (kowal, karczma, łaźnia, zielarka).
-- Polowanie i zbieractwo (v43): przetestować na telefonie, dostroić liczby. Dalej: łuk w walce (bez strzał, koszt STA, obrażenia od STA), turniej strzelecki. Plan w `design/POLOWANIE.md`.
+- Polowanie i zbieractwo (v43): przetestować na telefonie, dostroić liczby. Dalej: ukrywanie się w krzakach i atak z zaskoczenia (osobna sesja), łuk w walce (bez strzał, koszt STA, obrażenia od STA), turniej strzelecki. Plan w `design/POLOWANIE.md`.
 - Dopracować obóz i gotowanie (osobna sesja).
 - Założenia: profesje NPC i podstawowe wytwarzanie bohatera (co umie sam, a co tylko u fachowców). Osobna sesja.

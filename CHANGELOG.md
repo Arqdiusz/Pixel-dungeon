@@ -5,6 +5,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v43.1 — Skupiska krzaków ✅
+
+**Data:** 2026-12-08
+
+- Krzaki są przejezdne. W lesie 9 skupisk, na łąkach 4, po 4–9 krzaków. W każdym skupisku tylko jeden krzak ma owoce do zebrania.
+- Bohater w krzaku jest częściowo przesłonięty (krzak półprzezroczysty). Pod przyszły atak z ukrycia: dane skupisk w `m.bush43` (pole `c` = numer skupiska).
+- Dzikie warzywa i grzyby też są przejezdne. Blokują tylko łowiska oraz jabłoń i ogródki we wsi.
+- Stare zapisy v43: krzaki z owocami zastąpione skupiskami.
+
+---
+
 ## v43.0 — Zbieractwo, trujaki, łowczy i polowanie ✅
 
 **Data:** 2026-12-08
