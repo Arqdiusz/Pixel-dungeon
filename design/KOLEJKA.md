@@ -2,6 +2,12 @@
 
 Jedno zadanie na sesję. Po wykonaniu odhacz je tutaj. Po każdym wdrożeniu w grze: bump wersji, CHANGELOG.md, VERSION.txt, Status i Do zrobienia w CLAUDE.md, commit, push.
 
+## [ ] Okno dialogowe (model: Opus, zrób przed kolejnymi dialogami i zadaniami)
+Czytaj: design/STYL.md, design/PROLOG.md.
+Problem: okno rozmowy rośnie i jest za duże. Chcemy stałego modułu, w którym kwestie pojawiają się jedna po drugiej, a nie jedna pod drugą.
+Najpierw klikalny projekt w artefakcie: kilka układów portretów i kilka sposobów wybierania odpowiedzi, z portretami z gry (`Chars39`). Wdrażaj dopiero po wyborze.
+Przykład wyboru (na razie iluzja ważności, bez skutków w grze): przy prośbie Dobromira o księgę i rodzinę gracz odpowiada np. „Tak, oczywiście” albo „Ale nie umiem czytać”. Dobromir reaguje stosownie, w obu przypadkach odsyła do księdza po naukę liter.
+
 ## [x] 1. Prolog (model: Sonnet)
 Czytaj: design/PROLOG.md.
 Wdróż nowe dialogi prologu, także w wariancie z pominiętym tutorialem. Tylko teksty z sekcji intro, wolfVictory, farewell i skip. Bez grobu na mapie i zmian mechanik.
