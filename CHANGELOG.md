@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v45.0 — Okno dialogowe ✅
+
+**Data:** 2026-12-08
+
+- Nowe okno rozmowy (`dialog-v45.js`, `dialog-v45.css`, wzorzec `design/DIALOG.md`, wariant A z listą): stały kadr na dole kolumny gry, portret mówiącego po lewej, kwestie jedna po drugiej z „Dalej” i „Wstecz”, odpowiedzi listą pod ostatnią kwestią. Działa we wszystkich scenach i rozmowach z NPC bez zmian w ich kodzie.
+- Pożegnanie Dobromira: wybór odpowiedzi („Tak, oczywiście.” albo „Ale nie umiem czytać.”), Dobromir reaguje inaczej, w obu przypadkach odsyła do kościoła. Bez skutków w grze.
+- Klawisze: Enter i strzałka w prawo = Dalej, strzałka w lewo = Wstecz.
+
+---
+
 ## v44.1 — Nowe dialogi prologu ✅
 
 **Data:** 2026-12-08

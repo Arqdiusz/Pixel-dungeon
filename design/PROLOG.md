@@ -19,6 +19,11 @@ Zmieniamy tylko teksty i dodajemy kwestie, mechanika i bonusy bez zmian (`story.
 - Giermek: „Przyrzekam strzec słabszych. Ale ja nie znam liter.”
 - Dobromir: „W Brzezinach jest kościół. Znajdź kogoś, kto je zna.”
 
+## farewell, wybór (wdrożone w v45)
+Zamiast kwestii „Przyrzekam strzec słabszych. Ale ja nie znam liter.” gracz wybiera odpowiedź (iluzja wyboru, bez skutków):
+- „Tak, oczywiście.” → Giermek: „Tak, oczywiście, panie. Przyrzekam.” Dobromir: „Wiedziałem, że mogę na ciebie liczyć. Tylko najpierw naucz się liter, bo imion nie przeczytasz.” „W Brzezinach jest kościół. Ksiądz cię nauczy.”
+- „Ale nie umiem czytać.” → Giermek: „Przyrzekam strzec słabszych. Ale ja nie umiem czytać.” Dobromir: „Wiem, młody. To się naucz.” „W Brzezinach jest kościół. Znajdź kogoś, kto zna litery.”
+
 ## farewell, krok 2
 - Narracja (dopisać): Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.
 
