@@ -34,3 +34,9 @@ Najpierw przejdź z użytkownikiem linię rodziny i poczekaj na akceptację (zad
 
 ## [ ] Mikstury (model: Opus, można w dowolnym momencie)
 Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw potwierdź z użytkownikiem ustalenia.
+
+## [ ] Ocena polszczyzny Basalem (model: Opus, Claude Code na komputerze użytkownika)
+Źródło: github.com/rkinas/basal (przeczytaj aktualny README; są nowsze modele i porty GGUF). Sprawdź najpierw sprzęt (karta CUDA, pamięć) i przed instalacją zapytaj użytkownika o zgodę.
+Cel: każda kwestia dialogowa dostaje ocenę 1–10 (10 = bez błędów), pytanie typu `score` z 10 opisanymi poziomami, od poważnego błędu po tekst bezbłędny; osobno składnia i błędy językowe.
+Etap 1, próba: ok. 20 zdań poprawnych i 20 z celowymi błędami różnej wagi (przygotuj je i pokaż użytkownikowi). Sprawdź, czy oceny je rozróżniają. Jeśli nie, powiedz to i nie buduj dalej.
+Etap 2, tylko po udanej próbie: skrypt `tools/ocen-polszczyzne.py`. Pętla: ocena, poprawka Claude, ponowna ocena. Cel 10; po 3 nieudanych próbach wystarczy 9, po kolejnych 3 wystarczy 8. Poniżej 8 pokaż zdanie użytkownikowi. Poprawka nie może zmieniać sensu ani stylu postaci. Zmiany w dialogach pokaż do akceptacji.
