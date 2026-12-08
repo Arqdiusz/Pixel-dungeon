@@ -52,12 +52,12 @@ Mechanika:
 
 ## Mateusz rozpoznaje tarczę (propozycja, jeszcze nie wdrażać)
 - Mateusz: „Stój. Skąd masz tę tarczę?”
-- Mateusz: „Znam to złote pole. Jej właściciel wyniósł mnie kiedyś z bitwy na plecach.”
+- Mateusz: „Znam to złote pole. Właściciel tej tarczy wyniósł mnie kiedyś z bitwy na plecach.”
 - Mateusz: „Takiej tarczy nikt nie oddaje po dobroci. Jesteś jego giermkiem albo go okradłeś.”
 Wybór (bez skutków):
 - „Byłem jego giermkiem.” → Mateusz: „Byłeś… Więc on nie żyje.”
-- „A jeśli ukradłem?” → Mateusz: „Złodziej nie przyszedłby z nią do kościoła. Mów, co się stało.”
+- „A jeśli ukradłem?” → Mateusz: „Złodziej nie przyniósłby jej do kościoła. Mów, co się stało.”
 Dalej wspólnie:
-- Giermek: „Napadli nas na trakcie. Ich herszt miał młot i zeza.”
+- Giermek: „Napadli nas na trakcie. Ich herszt zezował i walczył młotem.”
 - Mateusz: „Brunon. To on ograbił mój kościół. Mówią, że dowlókł się do lasu ledwo żywy. Teraz wiem, kto go tak urządził.”
 - Mateusz: „Odzyskaj kielich, a nauczę cię liter. Wtedy sam przeczytasz, co ci zostawił.”

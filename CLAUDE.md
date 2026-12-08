@@ -11,6 +11,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - `.scratch/` (gitignore): brudnopisy i skrypty zrzutów ekranu Playwright.
 
 ## Zasady
+- Każdy nowy lub zmieniony tekst po polsku (dialogi, narracja) przed zapisem przeczytaj drugi raz jako korektor: składnia, odmiana, interpunkcja, do czego odnoszą się zaimki, styl postaci. Popraw sam; użytkownika pytaj tylko przy wątpliwościach co do sensu.
 - Gdy użytkownik pisze „zrób następne z kolejki” albo „zrób krok N”, otwórz `design/KOLEJKA.md`, weź pierwszy nieodhaczony (albo wskazany) punkt i trzymaj się jego opisu. Na start powiedz, który to punkt i jaki model zaleca.
 - Przed rysowaniem przeczytaj design/STYL.md. Na koniec każdej sesji zaktualizuj Status i Do zrobienia.
 - Odpowiadaj po polsku. Rób to, co wybrał użytkownik, nie szerzej.
