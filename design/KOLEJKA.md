@@ -36,6 +36,7 @@ Najpierw przejdź z użytkownikiem linię rodziny i poczekaj na akceptację (zad
 Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw potwierdź z użytkownikiem ustalenia.
 
 ## [ ] Ocena polszczyzny Basalem (model: Opus, Claude Code na komputerze użytkownika)
+Użytkownik chce najnowszej wersji na pełnej mocy: sprawdź, co jest aktualne (8.12.2026: basal-3.0-max, 11B), i dobierz największy wariant, który udźwignie sprzęt.
 Źródło: github.com/rkinas/basal (przeczytaj aktualny README; są nowsze modele i porty GGUF). Sprawdź najpierw sprzęt (karta CUDA, pamięć) i przed instalacją zapytaj użytkownika o zgodę.
 Cel: każda kwestia dialogowa dostaje ocenę 1–10 (10 = bez błędów), pytanie typu `score` z 10 opisanymi poziomami, od poważnego błędu po tekst bezbłędny; osobno składnia i błędy językowe.
 Etap 1, próba: ok. 20 zdań poprawnych i 20 z celowymi błędami różnej wagi (przygotuj je i pokaż użytkownikowi). Sprawdź, czy oceny je rozróżniają. Jeśli nie, powiedz to i nie buduj dalej.
