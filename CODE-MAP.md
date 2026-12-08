@@ -266,7 +266,7 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 
 | Co | Gdzie |
 |---|---|
-| Przepisy, gotowanie, jedzenie, bonus z ostatniego posiłku, przejedzenie, sen, nauka u NPC (`Meals44`, `S.meals`, owijka `effects`) | `meals-v44.js` |
+| Przepisy, gotowanie, jedzenie, bonus z ostatniego posiłku (12/24 h), sytość i przejedzenie (`turnRegen`, owijki `effects`, `defend`, `applyEnemyStrike`), przekąski, migracja `S.meals` v2, nauka u NPC (`Meals44`) | `meals-v44.js` |
 | Sakwa (8) i juki (16, `S.p.juki`), stosy po 5, `room`, `put`, `moveItem`, `addFood`, `takeFood`, `countFood`, `jukiAccess`, `inTurn` (akcja w walce za turę), migracja `migrateJuki` | `items-v40.js` |
 | Łyk z pasa bez tury, z sakwy i juk za turę (`drink`), zmiana broni w walce (`gearLock`, `wear`) | `items-v40.js` |
 | Głód po dobie, odpoczynek głodnego, sen ≥6 h, rosół i przejedzenie w regeneracji, marsz bez zmęczenia | `survival-v37.js` |

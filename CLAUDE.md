@@ -24,7 +24,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - Nazwy: **okno gry** = kwadrat z planszą, po której chodzi bohater (`#view`). **Mapa** = okno otwierane ikoną kompasu, zakładki „Mapa lokalna" i „Świat i zadania" (mapa świata).
 - Testy: zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
 
-## Status (v45.0)
+## Status (v46.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42: menu z 4 pozycjami (Postać, Ekwipunek, Chaber, Opcje), zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: pusty obszar pod sterowaniem na wysokich telefonach. Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
@@ -32,6 +32,7 @@ Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego
 v44 (`meals-v44.js`, `design/OBOZ.md`): posiłki z bonusem z ostatniego (do snu), przejedzenie od 3. posiłku dnia, 7 przepisów (część od Marty i Bartosza), gotowanie w panelu obozu, głód po dobie bez posiłku. Sakwa 8 i juki 16 miejsc (`S.p.juki`), stosy po 5, juki mieszczą broń. Walka: łyk z pasa bez tury, sakwa i zmiana broni za turę, juki tylko z siodła za turę. Mikstury bez zmian poza kosztem tury.
 v44.1: nowe dialogi prologu (cel podróży Dobromira, dzieci w księdze, kopiec pod dębem), także w wariancie z pominiętym tutorialem. Grobu na mapie jeszcze nie ma.
 v45 (`dialog-v45.js`, `design/DIALOG.md`): okno rozmowy jako stały kadr na dole kolumny, kwestie jedna po drugiej (Dalej/Wstecz), lista odpowiedzi; przechwytuje `say/para/choices/progress`, więc obejmuje wszystkie sceny i NPC. Wybór odpowiedzi w pożegnaniu Dobromira (bez skutków).
+v46 (posiłki 2, `meals-v44.js`, `design/OBOZ.md`): nowe przepisy i składniki, bonus 24 h z obozu / 12 h na drogę (sen go nie kasuje), sytość z karami od 3 (−2/−3 odnawiania STA, −25%/−50% maks. STA, przy 5 brak odnawiania), przekąski z owoców i warzyw do 50% życia, dzikie zbiory co 3 dni, głodny nie leczy się przy żadnym odpoczynku. Suszone owoce usunięte (migracja).
 
 ## Do zrobienia
 - Posiłki 2 (przepisy, czas bonusu, sytość, limity, odnawianie zbiorów, błąd odpoczynku głodnego): `design/KOLEJKA.md`, spec w `design/OBOZ.md`.
@@ -39,7 +40,7 @@ v45 (`dialog-v45.js`, `design/DIALOG.md`): okno rozmowy jako stały kadr na dole
 - Okno rozmowy v45: ocenić na telefonie (wysokość kadru, długie listy odpowiedzi w sklepach NPC).
 - **Najpierw (nowa sesja, ustalenia na czacie):** mikstury. Dwa stałe sloty w pasie (życie, stamina) odnawiane i działające wg jakości, trzeci slot w lepszym pasie na wzmocnienie Siły/STA/Parowania. Z pasa bez tury, z sakwy za turę. Kierunek w `design/OBOZ.md`.
 - Ikony potraw (pieczone mięso, suszone grzyby i owoce, zupy) jako projekt w artefakcie; teraz tymczasowe przyciemnione surowce.
-- Posiłki v44: przetestować na telefonie, dostroić liczby (`design/OBOZ.md`). Później ryby (wędka) i kasza (zakup we wsi).
+- Posiłki 2 (v46): przetestować na telefonie, dostroić liczby (`design/OBOZ.md`). Później ryby (wędka) i kasza (zakup we wsi).
 - Średnie miasto pod zamkiem: projekt w artefakcie z generatora miejskiego, potem wdrożenie. Zamek jako osobna plansza.
 - Trzy poziomy osad (mała, średnia, duża) dla wsi i miast, obozy między nimi.
 - Przepisać las, młyn, łąki i strażnicę w stylu wsi.

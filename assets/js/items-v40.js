@@ -346,13 +346,13 @@
   /* ── Jedzenie w sakwie i jukach ─────────────────────────────────── */
   const FOOD = {
     ration: ['Porcja prowiantu', 'Stary prowiant. Zjesz go jak pieczone mięso.'],
-    fruit: ['Owoce', 'Surowe. Zjesz jako przekąskę (10% życia, bez bonusu) albo przyrządzisz w obozie.'],
-    veggie: ['Warzywa', 'Surowe. Składnik gulaszu, rosołu i zupy grzybowej.'],
+    fruit: ['Owoce', 'Surowe. Przekąska (10% życia, najwyżej do połowy) albo kompot w obozie.'],
+    veggie: ['Warzywa', 'Surowe. Przekąska (10% życia, najwyżej do połowy) albo składnik gulaszu, rosołu i zupy grzybowej.'],
     meat: ['Mięso', 'Surowe. W obozie upieczesz je na drogę albo ugotujesz gulasz lub rosół.'],
     mushroom: ['Grzyby', 'Surowe. W obozie zupa albo suszenie. Czasem trafi się trujak.'],
-    roast: ['Pieczone mięso', 'Na drogę: odnawia 25% życia, +1 Siły do snu.'],
-    dshroom: ['Suszone grzyby', 'Na drogę: odnawia 25% życia, +10% maks. staminy do snu.'],
-    dfruit: ['Suszone owoce', 'Na drogę: odnawia 25% życia, marsz pieszo nie męczy do snu.']
+    roast: ['Pieczone mięso', 'Na drogę: odnawia 25% życia, +1 Siły przez 12 godzin.'],
+    dshroom: ['Suszone grzyby', 'Na drogę: odnawia 25% życia, +10% maks. staminy przez 12 godzin.'],
+    dfruit: ['Suszone owoce', 'Stara porcja. Przy wczytaniu zapisu zamienia się w owoce.']
   };
   const foodItem = (k, qty = 1) => ({ kind: 'food', food: k, name: FOOD[k][0], qty, rarity: 0 });
   const foodIn = (w, k) => listOf(w).filter(i => i.kind === 'food' && i.food === k).reduce((n, i) => n + i.qty, 0);

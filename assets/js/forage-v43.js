@@ -19,6 +19,7 @@
   };
   const FOODNAME = { fruit: 'owoce', veggie: 'warzywa', mushroom: 'grzyby', meat: 'mięso' };
   const day = () => Math.floor(S.minutes / 1440);
+  const WILD_DAYS = 3;
   const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
   const cheb = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
   const lvlOf = xp => { let l = 1; while (l < 5 && xp >= XPL[l]) l++; return l; };
@@ -227,7 +228,7 @@
   function gather(n) {
     const K = KIND[n.k], lv = flvl();
     if (n.owner) return buyDialog(n);
-    if (n.used != null && day() <= n.used) { log((n.spoiled ? 'Zdeptane. Nic tu dziś nie zbierzesz.' : n.k === 'berry' ? 'Krzak już obrany.' : 'Tu już dziś zbierałeś.') + ' Wróć jutro.', 'miss'); render(); return; }
+    if (n.used != null && day() <= n.used) { const left = n.used - day() + 1; log((n.spoiled ? 'Zdeptane. Nic tu dziś nie zbierzesz.' : n.k === 'berry' ? 'Krzak już obrany.' : 'Tu już zbierałeś.') + (left > 1 ? ' Odrośnie za ' + left + ' dni.' : ' Wróć jutro.'), 'miss'); render(); return; }
     n.spoiled = 0;
     let amount = 1 + Math.floor(Math.random() * 3) + (lv >= 4 && Math.random() < .5 ? 1 : 0);
     let toxic = 0, spotted = 0;
@@ -236,7 +237,7 @@
     const got = amount > 0 ? addFoodN(K.food, amount) : 0;
     if (amount > 0 && !got) { log('Nie masz gdzie schować ' + K.what + '. ' + (Items40.horseNear() ? 'Juki i sakwa są pełne.' : 'Sakwa jest pełna, juki są przy Chabrze.'), 'miss'); render(); return; }
     if (n.k === 'shroom') fs().toxic += Math.min(toxic, got);
-    n.used = day();
+    n.used = day() + WILD_DAYS - 1; // v46: dzikie zbiory odrastają po 3 dniach
     addTime(10);
     gainForage(3 + spotted * 2);
     log('Zebrałeś ' + K.what + ': ' + got + ' szt.' + (got < amount ? ' Reszta się nie zmieściła.' : ''), 'heal');

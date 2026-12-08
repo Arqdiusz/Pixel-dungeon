@@ -5,6 +5,20 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v46.0 — Posiłki 2: przepisy, sytość, limity ✅
+
+**Data:** 2026-12-08
+
+- Przepisy (projekt `design/OBOZ.md`): pieczone mięso 2 mięsa, suszone grzyby 4 grzyby, kompot 5 owoców (te trzy znane od początku); gulasz 3 mięsa i 2 warzywa (Bartosz, 8 monet), rosół 2 mięsa i 3 warzywa (Bartosz), zupa grzybowa 4 grzyby i 2 warzywa (Marta). Suszone owoce znikają.
+- Bonus z ostatniego posiłku trwa 24 godziny gry (z obozu) albo 12 (na drogę). Sen go nie kasuje.
+- Sytość: +1 za posiłek, −1 co 12 godzin. Sytość 3: −2 odnawiania STA w turze walki; 4: −3 i −25% maks. STA; 5+: STA w walce nie odnawia się wcale (także z obrony i parowania) i −50% maks. STA. Linijka statusu np. „Gulasz +2 Siły (9 h) · Sytość 3: przejedzenie”.
+- Surowe owoce i warzywa: przekąska +10% życia, najwyżej do połowy życia, bez bonusu i sytości.
+- Dzikie owoce, warzywa i grzyby odrastają po 3 dniach. Sady i ogródki we wsi codziennie.
+- Naprawione: głodny nie leczy życia przy „Odpocznij do pełna” i po obronie obozu.
+- Stary zapis: porcja suszonych owoców → 2 owoce, liczba dzisiejszych posiłków → sytość, znane przepisy zostają.
+
+---
+
 ## v45.0 — Okno dialogowe ✅
 
 **Data:** 2026-12-08

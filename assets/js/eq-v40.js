@@ -311,18 +311,18 @@
     campPanel(rest);
     const M = window.Meals44, m = M.ms(), near = I.horseNear();
     const hungry = S.survival && S.survival.hunger === 'hungry', r = M.last();
-    const today = m.day === Math.floor(S.minutes / 1440) ? m.count : 0;
     const cnt = k => I.countFood(k);
-    const sec = el('section', 'sec40', `<header><h3>Posiłki</h3><span>${hungry ? '<b class="bad40">głodny</b>' : 'najedzony'} · dziś ${today}</span></header>
+    const sec = el('section', 'sec40', `<header><h3>Posiłki</h3><span>${hungry ? '<b class="bad40">głodny</b>' : 'najedzony'}${m.sat ? ' · sytość ' + m.sat : ''}</span></header>
 <div class="stats40 four"><div><b>${cnt('meat')}</b><small>mięso</small></div><div><b>${cnt('veggie')}</b><small>warzywa</small></div><div><b>${cnt('mushroom')}</b><small>grzyby</small></div><div><b>${cnt('fruit')}</b><small>owoce</small></div></div>
-<p class="hint40">${r ? '<b>Bonus do snu:</b> ' + esc(r.name) + ', ' + esc(r.txt) + '.' : 'Brak bonusu z posiłku.'}${m.over ? ' <b class="bad40">Przejedzenie</b>: co drugą turę walki 1 STA mniej, do snu.' : ''} Bonus działa tylko z ostatniego posiłku. Trzeci posiłek w ciągu dnia to przejedzenie. Sen (odpoczynek od 6 godzin) kończy bonus.${near ? '' : ' Juki są przy Chabrze: liczą się tylko składniki z sakwy.'}</p>`);
+<p class="hint40">${r ? '<b>Bonus:</b> ' + esc(r.name) + ', ' + esc(r.txt) + ', jeszcze ' + M.hoursLeft() + ' godz.' : 'Brak bonusu z posiłku.'}${m.sat >= 3 ? ' <b class="bad40">Sytość ' + m.sat + '</b>: ' + esc(M.satTxt(m.sat)) + '.' : ''} Bonus działa tylko z ostatniego posiłku: z obozu 24 godziny, na drogę 12. Każdy posiłek to +1 sytości, schodzi o 1 co 12 godzin. Od sytości 3 przejedzenie.${near ? '' : ' Juki są przy Chabrze: liczą się tylko składniki z sakwy.'}</p>`);
     d.append(sec);
     // Na drogę: zjedz z sakwy lub juk
-    const ready = ['roast', 'dshroom', 'dfruit', 'ration', 'fruit'].filter(k => cnt(k) > 0);
+    const ready = ['roast', 'dshroom', 'ration', 'fruit', 'veggie'].filter(k => cnt(k) > 0);
     if (ready.length) {
       const acts = el('div', 'acts40');
       for (const k of ready) {
-        const b = el('button', 'b40' + (k === 'fruit' ? '' : ' p'), (k === 'fruit' ? 'Przekąś owoc' : 'Zjedz: ' + I.FOOD[k][0].toLowerCase()) + ' (' + cnt(k) + ')');
+        const snack = !!M.SNACK[k];
+        const b = el('button', 'b40' + (snack ? '' : ' p'), (k === 'fruit' ? 'Przekąś owoc' : k === 'veggie' ? 'Przekąś warzywo' : 'Zjedz: ' + I.FOOD[k][0].toLowerCase()) + ' (' + cnt(k) + ')');
         b.disabled = fighting();
         b.onclick = () => { const e = M.eatAny(k); if (e) log(e, 'miss'); render(); refresh('camp'); };
         acts.append(b);

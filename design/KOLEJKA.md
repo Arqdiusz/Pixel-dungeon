@@ -12,7 +12,7 @@ Przykład wyboru (na razie iluzja ważności, bez skutków w grze): przy prośbi
 Czytaj: design/PROLOG.md.
 Wdróż nowe dialogi prologu, także w wariancie z pominiętym tutorialem. Tylko teksty z sekcji intro, wolfVictory, farewell i skip. Bez grobu na mapie i zmian mechanik.
 
-## [ ] Posiłki 2: przepisy, sytość, limity (model: Opus, zrób teraz)
+## [x] Posiłki 2: przepisy, sytość, limity (model: Opus, zrób teraz)
 Czytaj: design/OBOZ.md (sekcja „Do wdrożenia: posiłki 2”), assets/js/meals-v44.js, survival-v37.js, forage-v43.js.
 Wdróż całą sekcję, razem z naprawą odpoczynku głodnego i migracją starych zapisów. Punkty „Do potwierdzenia” potwierdź z użytkownikiem przed wdrożeniem. Sprawdź w przeglądarce czas bonusu, sytość i kary.
 

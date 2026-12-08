@@ -2,7 +2,7 @@
 
 Ustalenia z rozmowy (grudzień 2026). Wdrożenie dopiero po zatwierdzeniu planu.
 
-## Do wdrożenia: posiłki 2 (ustalenia z 8.12.2026)
+## Wdrożone w v46.0: posiłki 2 (ustalenia z 8.12.2026)
 
 Zastępuje starsze zasady niżej tam, gdzie są sprzeczne. Cel: prosto, czytelnie, posiłki rzadkie i cenne, bez ciągłego zbierania.
 
@@ -40,9 +40,11 @@ Zastępuje starsze zasady niżej tam, gdzie są sprzeczne. Cel: prosto, czytelni
 ### Błąd do naprawy
 - „Odpocznij do pełna” (`restAtCamp('full')` → `forceFullRecovery`) omija `recoverHours`, więc głodny leczy życie wbrew zasadzie głodu. Sprawdź też odpoczynek po obronie obozu.
 
-### Do potwierdzenia z użytkownikiem (domyślne propozycje)
-- Cena nauki gulaszu: 5 monet.
-- Stare zapisy: porcja suszonych owoców zamienia się w 2 owoce; znane już przepisy zostają.
+### Potwierdzone z użytkownikiem (8.12.2026)
+- Cena nauki gulaszu u Bartosza: 8 monet.
+- Stare zapisy: porcja suszonych owoców zamienia się w 2 owoce; znane już przepisy zostają (także gulasz). Sytość ze starego zapisu: 3 przy przejedzeniu, inaczej liczba dzisiejszych posiłków (najwyżej 2). Trwający bonus dostaje 12 godzin.
+- Kary −2 i −3 STA tylko zmniejszają odnawianie w turze walki, nie schodzą poniżej zera.
+- Naprawione: głodny nie leczy życia także przy „Odpocznij do pełna”, po obronie obozu (bezpieczne 2 godziny i pełny sen) i po drugim napadzie.
 
 ## Ustalone
 

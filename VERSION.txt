@@ -1,1 +1,1 @@
-v45.0 — Okno dialogowe: kwestie jedna po drugiej
+v46.0 — Posiłki 2: przepisy, sytość, limity

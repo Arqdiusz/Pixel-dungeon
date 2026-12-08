@@ -9,7 +9,7 @@
  *   – marsz pieszo: −1 STA co 20 pól (gracza), spokojna jazda nadal +1 STA co 2 pola
  *   – głód przy zmianie pory dnia: −1 HP jeśli bez prowiantu, min. 25% maxHP
  *   – v44: prowiant, gotowanie i posiłki przeniesione do items-v40 i meals-v44
- *   – odpoczynek głodnego jest awaryjny (bez leczenia życia), sen (≥6 h) kończy bonus z posiłku
+ *   – odpoczynek głodnego jest awaryjny (bez leczenia życia), także do pełna i po obronie obozu (v46)
  */
 
 (function(){
@@ -117,13 +117,17 @@
     else                        mult = 1.0;
     // Obrona gwarantuje odczuwalny zysk także przy niskiej regeneracji (ciężka zbroja).
     let want = r.defended ? Math.max(r.parried ? 5 : 4, Math.round(reg * mult)) : Math.round(reg * mult);
-    // v44: rosół (+1 co drugą turę) i przejedzenie (−1 co drugą turę)
-    const meal = window.Meals44 ? Meals44.turnAdj() : 0;
-    want = Math.max(0, want + meal);
+    // v46: rosół (+1 co drugą turę) i przejedzenie (sytość 3: −2, 4: −3, 5+: brak odnawiania)
+    const M = window.Meals44, want0 = want;
+    if(M) want = M.turnRegen(want);
+    want = Math.max(0, want);
+    const meal = want - want0, st = M && S.meals ? S.meals.sat : 0;
     const gain = Math.min(total('sta') - a.sta, want);
     if(gain > 0){
       a.sta = Math.min(total('sta'), a.sta + gain);
-      log('Regeneracja staminy: +' + gain + ' STA (' + (mult===2?'parowanie':'') + (mult===1.5?'obrona':'') + (mult===1?'zwykła tura':'') + (meal > 0 ? ', rosół +1' : meal < 0 ? ', przejedzenie −1' : '') + ').', 'heal');
+      log('Regeneracja staminy: +' + gain + ' STA (' + (mult===2?'parowanie':'') + (mult===1.5?'obrona':'') + (mult===1?'zwykła tura':'') + (meal > 0 ? ', rosół +1' : meal < 0 ? ', przejedzenie ' + meal : '') + ').', 'heal');
+    } else if(st >= 5 && want0 > 0 && a.sta < total('sta')){
+      log('Przejedzenie: stamina się nie odnawia.', 'miss');
     }
   }
 
@@ -236,6 +240,23 @@
     save();
     return out;
   };
+
+  // v46: „Odpocznij do pełna” i sen po obronie obozu też nie leczą życia głodnemu.
+  function hungryKeepsHp(fn, note){
+    return function(...args){
+      const hungry = S && sv().hunger === 'hungry', hp = S ? S.p.hp : 0;
+      const out = fn.apply(this, args);
+      if(hungry && S.p.hp > hp){
+        S.p.hp = hp;
+        if(out && typeof out === 'object' && 'hp' in out) out.hp = 0;
+        if(note) log('Odpoczynek o pustym brzuchu: życie się nie goi. Zjedz coś.', 'miss');
+        save();
+      }
+      return out;
+    };
+  }
+  forceFullRecovery = hungryKeepsHp(forceFullRecovery, true);
+  safeRecoveryAfterDefense = hungryKeepsHp(safeRecoveryAfterDefense, true);
 
   function _emergencyRest(hours){
     // Awaryjny odpoczynek: stamina do max, energia konia do 50%, HP bez zmian
