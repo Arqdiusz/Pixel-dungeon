@@ -29,14 +29,21 @@ XP za trafienia, poziomy 1–5. Celność zostaje po stronie gracza (to on celuj
 - od 3. poziomu czwarty strzał,
 - na wyższych poziomach rzadkie zwierzęta (lis, złoty jeleń).
 
-## 4. Zbieranie owoców
-- **Las**: krzaki i drzewa (jagody, maliny, jabłka). 1–3 sztuki, punkt pustoszeje i odrasta (`gatherNodes`).
-- **Miasto/wieś**: przy sadzie lub straganie pytanie „Te jabłka są sadownika. Zerwać? 2 monety/szt.", wybór ilości, komunikat „Kupiono 3 jabłka za 6 monet".
+## 4. Zbieranie: owoce, warzywa, grzyby
+Trzy kategorie surowców: `fruit`, `veggie` i nowa `mushroom` (dopisać do `S.survival.raw`, juków i przepisów obozu, np. zupa grzybowa, smażone grzyby).
+- **Las**: krzaki owocowe (jagody, maliny, jeżyny), dzikie warzywa i zioła (szczaw, czosnek niedźwiedzi), grzyby pod drzewami. 1–3 sztuki, punkt pustoszeje i odrasta (`gatherNodes`).
+- **Osady**: sady, ogródki i stragany tylko za opłatą. Pytanie „Te jabłka są sadownika. Zerwać? 2 monety/szt.", wybór ilości, komunikat „Kupiono 3 jabłka za 6 monet".
 - **Bez kradzieży**: próba bez płacenia lub bez pieniędzy → żart, np. „Twoje sumienie mówi: nie. Twoja sakiewka też."
 
+### Trujaki (ciekawostka, nie kara)
+- Ok. 15% zebranych grzybów to trujaki. Gracz o tym nie wie, wychodzi to dopiero po zjedzeniu.
+- Zatrucie: −1 HP przy każdej zmianie pory dnia (lub co N kroków), nie zabija poniżej 1 HP i mija samo po ok. 2 dniach. Wpis w kronice z humorem, np. „Ten kapelusz był podejrzanie czerwony."
+- Leczenie: Odtrutka u zielarki. Opcjonalnie usługa zielarki „przejrzyj grzyby" za drobną opłatę, która usuwa trujaki z juków. Bohater sam tego nie umie, to rola profesji.
+
 ## 5. Kolejność prac
-1. Owoce w lesie: punkty zbierania, odrastanie.
-2. Owoce w osadach: opłata, wybór ilości, komunikaty i żarty.
+1. Zbieranie w lesie: owoce, warzywa, grzyby, odrastanie punktów.
+2. Zbieranie w osadach: opłata, wybór ilości, komunikaty i żarty.
+2a. Trujaki, zatrucie i Odtrutka u zielarki.
 3. Skóra jako nowy surowiec (do sprzedaży; później crafting).
 4. NPC Myśliwy i quest → łuk.
 5. Mini-gra v1: scena, kryjówki, zając i jeleń, 3 strzały, gwarancja sukcesu.

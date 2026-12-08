@@ -35,5 +35,6 @@ Ustalone (bez kodu w grze): projekt polowania, łuku i zbierania owoców w `desi
 - „Odeślij konia z walki". Naprawić puste miejsce pod sterowaniem. Liczba poziomów gry (do ustalenia).
 - Ocenić nowy układ UI na telefonie (róg okna gry, kronika, menu). Ewentualnie dalsze porządki w pasku akcji.
 - Handel i usługi NPC wsi (kowal, karczma, łaźnia, zielarka).
-- Polowanie: ocenić prototyp mini-gry (`design/polowanie-prototyp.html`), po akceptacji wdrożyć jako ekran łowiska. Łuk (bez strzał, koszt STA) i zbieranie owoców: projekt i kolejność prac w `design/POLOWANIE.md`.
+- Polowanie: ocenić prototyp mini-gry (`design/polowanie-prototyp.html`), po akceptacji wdrożyć jako ekran łowiska. Łuk (bez strzał, koszt STA), zbieranie owoców, warzyw i grzybów (z trujakami): projekt i kolejność prac w `design/POLOWANIE.md`.
 - Dopracować obóz i gotowanie (osobna sesja).
+- Założenia: profesje NPC i podstawowe wytwarzanie bohatera (co umie sam, a co tylko u fachowców). Osobna sesja.
