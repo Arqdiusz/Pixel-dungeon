@@ -12,6 +12,10 @@ Przykład wyboru (na razie iluzja ważności, bez skutków w grze): przy prośbi
 Czytaj: design/PROLOG.md.
 Wdróż nowe dialogi prologu, także w wariancie z pominiętym tutorialem. Tylko teksty z sekcji intro, wolfVictory, farewell i skip. Bez grobu na mapie i zmian mechanik.
 
+## [ ] Prolog: rzeczy po rycerzu (model: Opus, zrób przed krokiem 2)
+Czytaj: design/PROLOG.md (sekcja „Rzeczy po rycerzu”), design/ZARYS.md, design/DIALOG.md.
+Wdróż nowe kwestie i mechanikę: rzeczy mistrza w jukach, broń i część kompletu po zbirze, tarcza u Mateusza. Sprzedane rzeczy mistrza da się odkupić. Zadbaj o stare zapisy i wariant z pominiętym tutorialem. Statystyki hełmu i zbroi oraz cenę odkupu zaproponuj i potwierdź z użytkownikiem. Utrata sławy przy sprzedaży dopiero po kroku 3.
+
 ## [ ] 2. Grafiki (model: Opus)
 Czytaj: design/STYL.md, design/ZADANIA.md.
 Projekt do oceny, po 3 warianty: Bogna (kowalka ok. 40 lat, córka Dobromira; portret i postać na mapie), grób Dobromira (kopiec pod starym dębem), mała kuźnia Bogny w stylu Brzezin. Nie wdrażaj do gry. Po wyborze użytkownika zapisz wzorce w design/, commit, push.

@@ -8,8 +8,8 @@
 1. **Znajomy miecz.** Gniewosz ogląda miecz Dobromira i odsyła do siostry. Bogna wyrzuca giermka za drzwi, Jagna idzie za nim. Sława +1.
 2. **Żelazo dla kuźni.** Eskorta wozu od młyna, napad. Bogna zaczyna rozmawiać. Sława +3.
 3. **Listy w skrzyni.** Jagna prosi o przeczytanie listów dziadka. Giermek nie zna liter: wymaga nauki u Mateusza (po kielichu). Zaufanie Jagny rośnie.
-4. **Tarcza.** Z listów: Dobromir zastawił tarczę. Wykup za monety, odpracowanie albo kradzież (sława +2 / +4 / -5).
-5. **Grób.** Komu powiedzieć: Bognie (godzi się z ojcem, przekuwa miecz), tylko Jagnie (romans, kłótnia z matką), nikomu (tarcza zostaje u Ciebie).
+4. **Zbroja po dziadku.** Zbroja Dobromira jest za duża. Bogna może ją przekuć na gracza: trzeba zdobyć żelazo i skóry. Sława +3.
+5. **Grób.** Komu powiedzieć: Bognie (godzi się z ojcem, przekuwa miecz), tylko Jagnie (romans, kłótnia z matką), nikomu (sekret zostaje przy Tobie).
 
 ## Wieś
 | Zleceniodawca | Zadanie | Wybór | Sława |

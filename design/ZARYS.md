@@ -9,6 +9,11 @@
 - Cel podróży z prologu: Dobromir chciał odnaleźć i przeprosić dzieci; spis w księdze. Dialogi: `design/PROLOG.md`.
 - Grób: kopiec pod starym dębem przy trakcie.
 
+- Tarcza Rodu Dobromira jest u Mateusza na przechowaniu (stali razem w jednej bitwie).
+- Miecz, hełm i zbroja mistrza jadą w jukach; gracz decyduje: zachować, dać do przekucia, oddać dzieciom, sprzedać (spada sława).
+- Sprzedane rzeczy można odzyskać.
+- Na początek gracz walczy tym, co zdobył po zbirach.
+
 ## Propozycje, do potwierdzenia
 - Bękarty: kowalówna, najemnik, mnich, oszust (fałszywy syn). Każdy z własną linią zadań.
 - Gracz wybiera, komu zdradzi miejsce grobu, czy w ogóle komukolwiek. Zły wybór: rozkopany grób.

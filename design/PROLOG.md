@@ -32,3 +32,15 @@ Zamiast kwestii „Przyrzekam strzec słabszych. Ale ja nie znam liter.” gracz
 
 ## Po kielichu (Mateusz, później, razem z linią rodziny)
 - Mateusz: „Tu są imiona, młody. Pierwsze: Bogna, od kowala.”
+
+## Rzeczy po rycerzu (ustalone, do wdrożenia)
+Zastępuje „Weź miecz i księgę” oraz „Hełm i zbroja są zbyt duże… Zabierasz miecz i księgę”.
+- farewell, krok 1, Dobromir: „Weź księgę. Miecz, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz.”
+- farewell, krok 1, Dobromir: „Tarczy nie szukaj. Dawno temu zostawiłem ją u Mateusza, w Brzezinach. Staliśmy razem w jednej bitwie.”
+- farewell, krok 2, narracja: „Zawijasz miecz, hełm i zbroję w derkę i troczysz do juków. Przy jednym ze zbirów znajdujesz broń i kawałek rynsztunku. Na początek musi wystarczyć.”
+- skip: dopisać, że miecz, hełm i zbroja mistrza jadą w jukach, a tarcza czeka u Mateusza.
+
+Mechanika:
+- Miecz, hełm i zbroja Dobromira to mocne przedmioty (od 5. poziomu) w jukach, zajmują miejsce. Miecz i tarcza są już w `items-v40.js` (`sword_d`, `shield_d`), hełm i zbroję trzeba dodać.
+- Startowa broń i jedna część zwykłego kompletu po zbirze, zawsze, bez względu na przebieg walki. Zastępują „Wysłużony miecz Dobromira”.
+- Tarczę Mateusz oddaje, gdy gracz do niej dorośnie.
