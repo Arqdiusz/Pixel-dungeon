@@ -37,5 +37,8 @@ Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego
 - Ocenić nowy układ UI na telefonie (róg okna gry, kronika, menu). Ewentualnie dalsze porządki w pasku akcji.
 - Handel i usługi NPC wsi (kowal, karczma, łaźnia, zielarka).
 - Polowanie i zbieractwo (v43): przetestować na telefonie, dostroić liczby. Dalej: ukrywanie się w krzakach i atak z zaskoczenia (osobna sesja), łuk w walce (bez strzał, koszt STA, obrażenia od STA), turniej strzelecki. Plan w `design/POLOWANIE.md`.
-- Dopracować obóz i gotowanie (osobna sesja).
+- Obóz i gotowanie wg `design/OBOZ.md`: posiłki (życie + bonus z ostatniego, przejedzenie po 2 dziennie), przepisy obozowe i na drogę, gotowanie w obozie.
+- Sakwa i juki: sloty, stosy po 5, broń zajmuje slot, juki 2× sakwy (z bronią), dostęp w walce (pieszo tylko sakwa, konno juki za 1 turę).
+- Zmiana broni w walce za 1 turę (poza walką darmowa). Poty: od razu, 1–3 tury wg jakości, nie są posiłkiem.
+- Na później (osobny czat): łuk na wyposażeniu, wybór atak ręczny / dystansowy bez tury na zmianę broni.
 - Założenia: profesje NPC i podstawowe wytwarzanie bohatera (co umie sam, a co tylko u fachowców). Osobna sesja.
