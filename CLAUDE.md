@@ -30,6 +30,7 @@ Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego
 v44 (`meals-v44.js`, `design/OBOZ.md`): posiłki z bonusem z ostatniego (do snu), przejedzenie od 3. posiłku dnia, 7 przepisów (część od Marty i Bartosza), gotowanie w panelu obozu, głód po dobie bez posiłku. Sakwa 8 i juki 16 miejsc (`S.p.juki`), stosy po 5, juki mieszczą broń. Walka: łyk z pasa bez tury, sakwa i zmiana broni za turę, juki tylko z siodła za turę. Mikstury bez zmian poza kosztem tury.
 
 ## Do zrobienia
+- Fabuła i zadania: bękarty Dobromira, sława, romans. Ustalenia i kolejność prac w `design/ZARYS.md`.
 - **Najpierw (nowa sesja, ustalenia na czacie):** mikstury. Dwa stałe sloty w pasie (życie, stamina) odnawiane i działające wg jakości, trzeci slot w lepszym pasie na wzmocnienie Siły/STA/Parowania. Z pasa bez tury, z sakwy za turę. Kierunek w `design/OBOZ.md`.
 - Ikony potraw (pieczone mięso, suszone grzyby i owoce, zupy) jako projekt w artefakcie; teraz tymczasowe przyciemnione surowce.
 - Posiłki v44: przetestować na telefonie, dostroić liczby (`design/OBOZ.md`). Później ryby (wędka) i kasza (zakup we wsi).

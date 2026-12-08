@@ -1,0 +1,25 @@
+# Zarys gry: fabuła i zadania
+
+## Ustalone (8.12.2026)
+- Brak przymusowego celu: gracz przeżywa i staje się lepszym rycerzem.
+- Wątek w tle: bękarty Dobromira. Gracz zna miejsce grobu mistrza i nie wie, komu przekazać wieść.
+- Sława rycerza (kierunek przyjęty, szczegóły do ustalenia).
+- Ma być romans z jedną z córek z wątku bękartów (oboje dorośli).
+
+## Propozycje, do potwierdzenia
+- Bękarty: kowalówna, najemnik, mnich, oszust (fałszywy syn). Każdy z własną linią zadań.
+- Gracz wybiera, komu zdradzi miejsce grobu, czy w ogóle komukolwiek. Zły wybór: rozkopany grób.
+- Miecz i Tarcza Dobromira jako spadek, o który ktoś z bękartów się upomina.
+- Sposób wykonywania zadań daje przydomek (np. Litościwy, Chciwy). Sława otwiera drzwi, np. na dwór.
+- Typy zadań pobocznych: łowy, eskorta, śledztwo, honor, moralne wybory.
+
+## Do decyzji
+- Córka Dobromira czy wnuczka (córka któregoś bękarta)? Która postać?
+- Za co sława rośnie i spada, co odblokowuje.
+
+## Kolejność prac
+1. Krótka fabuła: bękarty (kto, gdzie, czego chce).
+2. Karty zadań: start, kroki, wybory, nagroda, sława.
+3. Dziennik wielu zadań i sława w kodzie (teraz `S.quest` to jeden wątek); migracja zapisów.
+4. Jedna linia zadań w grze jako próba, test na telefonie.
+5. Pozostałe linie, po jednej na sesję.
