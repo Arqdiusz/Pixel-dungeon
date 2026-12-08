@@ -5,6 +5,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v43.2 — Zdeptane zbiory ✅
+
+**Data:** 2026-12-08
+
+- Wejście (pieszo lub konno) na niezebrany krzak z owocami, dzikie warzywa albo grzyby psuje zbiory do następnego dnia. Kronika z humorem, np. „Chrup. To były grzyby. Były.” Zbieranie z sąsiedniego pola działa jak dotąd.
+
+---
+
 ## v43.1 — Skupiska krzaków ✅
 
 **Data:** 2026-12-08

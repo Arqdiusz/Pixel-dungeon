@@ -31,7 +31,7 @@ XP za trafienia, poziomy 1–5. Celność zostaje po stronie gracza (to on celuj
 
 ## 4. Zbieranie: owoce, warzywa, grzyby
 Trzy kategorie surowców: `fruit`, `veggie` i nowa `mushroom` (dopisać do `S.survival.raw`, juków i przepisów obozu, np. zupa grzybowa, smażone grzyby).
-- **Las**: przejezdne skupiska krzaków (kryjówki pod przyszły atak z zaskoczenia), w każdym skupisku jeden krzak z owocami; dzikie warzywa i zioła (szczaw, czosnek niedźwiedzi), grzyby pod drzewami. 1–3 sztuki, punkt pustoszeje i odrasta (`gatherNodes`).
+- **Las**: przejezdne skupiska krzaków (kryjówki pod przyszły atak z zaskoczenia), w każdym skupisku jeden krzak z owocami; dzikie warzywa i zioła (szczaw, czosnek niedźwiedzi), grzyby pod drzewami. 1–3 sztuki, punkt pustoszeje i odrasta następnego dnia. Wejście na niezebrany punkt psuje zbiory do jutra (zbiera się z sąsiedniego pola).
 - **Osady**: sady, ogródki i stragany tylko za opłatą. Pytanie „Te jabłka są sadownika. Zerwać? 2 monety/szt.", wybór ilości, komunikat „Kupiono 3 jabłka za 6 monet".
 - **Bez kradzieży**: próba bez płacenia lub bez pieniędzy → żart, np. „Twoje sumienie mówi: nie. Twoja sakiewka też."
 

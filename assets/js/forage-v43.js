@@ -227,7 +227,8 @@
   function gather(n) {
     const K = KIND[n.k], lv = flvl();
     if (n.owner) return buyDialog(n);
-    if (n.used != null && day() <= n.used) { log((n.k === 'berry' ? 'Krzak już obrany.' : 'Tu już dziś zbierałeś.') + ' Wróć jutro.', 'miss'); render(); return; }
+    if (n.used != null && day() <= n.used) { log((n.spoiled ? 'Zdeptane. Nic tu dziś nie zbierzesz.' : n.k === 'berry' ? 'Krzak już obrany.' : 'Tu już dziś zbierałeś.') + ' Wróć jutro.', 'miss'); render(); return; }
+    n.spoiled = 0;
     let amount = 1 + Math.floor(Math.random() * 3) + (lv >= 4 && Math.random() < .5 ? 1 : 0);
     let toxic = 0, spotted = 0;
     if (n.k === 'shroom') for (let i = 0; i < amount; i++) if (Math.random() < TOXIC[lv - 1]) { if (lv >= 3 && Math.random() < (lv - 2) * .3) spotted++; else toxic++; }
@@ -393,6 +394,23 @@
     const p = phaseIdx();
     if (f.phase !== p) { const first = f.phase === -1; f.phase = p; if (!first && f.poison > S.minutes) hurt(5, 'Zatrucie'); }
     if (f.poison > S.minutes && n === 1 && !fighting()) { f.steps++; if (f.steps >= 100) { f.steps = 0; hurt(1, 'Zatrucie w marszu'); } }
+  };
+  // Wejście na niezebrany krzak, warzywa albo grzyby psuje zbiory na dziś.
+  const TRAMPLE = {
+    berry: ['Przedarłeś się przez krzak. Jagody rozgniecione, zostały tylko fioletowe plamy na portkach.', 'Krzak z jagodami poturbowany. Na dziś po zbiorach.'],
+    veg: ['Podeptałeś dziki czosnek. Pachnie pięknie, ale do jedzenia się już nie nada.', 'Szczaw rozdeptany. Trzeba było patrzeć pod nogi.'],
+    shroom: ['Chrup. To były grzyby. Były.', 'Rozdeptałeś grzyby. Zostało tylko błoto i żal.']
+  };
+  const _pickup = pickup;
+  pickup = function () {
+    const r = _pickup.apply(this, arguments);
+    try {
+      if (S && S.forage && !asMaster()) {
+        const a = hero(), n = nodesOf(map()).find(n => !n.owner && n.x === a.x && n.y === a.y && !(n.used != null && day() <= n.used));
+        if (n && TRAMPLE[n.k]) { n.used = day(); n.spoiled = 1; log((S.p.mounted ? 'Chaber wlazł w ' + ({ berry: 'krzak', veg: 'zielsko', shroom: 'grzyby' })[n.k] + '. ' : '') + pick(TRAMPLE[n.k]) + ' Odrośnie jutro.', 'miss'); }
+      }
+    } catch (e) { console.error(e); }
+    return r;
   };
   const _enemyPhase = enemyPhase;
   enemyPhase = function () {
