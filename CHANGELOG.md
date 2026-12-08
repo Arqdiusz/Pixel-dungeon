@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v44.1 — Nowe dialogi prologu ✅
+
+**Data:** 2026-12-08
+
+- Prolog (`story.js`, projekt `design/PROLOG.md`): Dobromir jechał odnaleźć i przeprosić swoje dzieci, zapisane w księdze. Nowe kwestie we wstępie (dokąd jedziemy), po walce z wilkami (stare długi w księdze), przy pożegnaniu (wyznanie i prośba, by powiedzieć dzieciom, gdzie leży) i kopiec pod starym dębem.
+- Wariant z pominiętym tutorialem: nowy opis startu w Brzezinach.
+- Tylko teksty: mechanika, bonusy i mapa bez zmian.
+
+---
+
 ## v44.0 — Posiłki, obóz, sakwa i juki ✅
 
 **Data:** 2026-12-08

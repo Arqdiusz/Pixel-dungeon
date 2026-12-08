@@ -2,7 +2,7 @@
 
 Jedno zadanie na sesję. Po wykonaniu odhacz je tutaj. Po każdym wdrożeniu w grze: bump wersji, CHANGELOG.md, VERSION.txt, Status i Do zrobienia w CLAUDE.md, commit, push.
 
-## [ ] 1. Prolog (model: Sonnet)
+## [x] 1. Prolog (model: Sonnet)
 Czytaj: design/PROLOG.md.
 Wdróż nowe dialogi prologu, także w wariancie z pominiętym tutorialem. Tylko teksty z sekcji intro, wolfVictory, farewell i skip. Bez grobu na mapie i zmian mechanik.
 
