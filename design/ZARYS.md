@@ -6,6 +6,9 @@
 - Sława rycerza (kierunek przyjęty, szczegóły do ustalenia).
 - Ma być romans z jedną z córek z wątku bękartów (oboje dorośli).
 
+- Cel podróży z prologu: Dobromir chciał odnaleźć i przeprosić dzieci; spis w księdze. Dialogi: `design/PROLOG.md`.
+- Grób: kopiec pod starym dębem przy trakcie.
+
 ## Propozycje, do potwierdzenia
 - Bękarty: kowalówna, najemnik, mnich, oszust (fałszywy syn). Każdy z własną linią zadań.
 - Gracz wybiera, komu zdradzi miejsce grobu, czy w ogóle komukolwiek. Zły wybór: rozkopany grób.
