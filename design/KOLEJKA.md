@@ -12,6 +12,10 @@ Przykład wyboru (na razie iluzja ważności, bez skutków w grze): przy prośbi
 Czytaj: design/PROLOG.md.
 Wdróż nowe dialogi prologu, także w wariancie z pominiętym tutorialem. Tylko teksty z sekcji intro, wolfVictory, farewell i skip. Bez grobu na mapie i zmian mechanik.
 
+## [ ] Posiłki 2: przepisy, sytość, limity (model: Opus, zrób teraz)
+Czytaj: design/OBOZ.md (sekcja „Do wdrożenia: posiłki 2”), assets/js/meals-v44.js, survival-v37.js, forage-v43.js.
+Wdróż całą sekcję, razem z naprawą odpoczynku głodnego i migracją starych zapisów. Punkty „Do potwierdzenia” potwierdź z użytkownikiem przed wdrożeniem. Sprawdź w przeglądarce czas bonusu, sytość i kary.
+
 ## [ ] Prolog: rzeczy po rycerzu (model: Opus, zrób przed krokiem 2)
 Czytaj: design/PROLOG.md (sekcja „Rzeczy po rycerzu”), design/ZARYS.md, design/DIALOG.md.
 Wdróż nowe kwestie i mechanikę: rzeczy mistrza w jukach, broń i część kompletu po zbirze, tarcza u Mateusza. Sprzedane rzeczy mistrza da się odkupić. Zadbaj o stare zapisy i wariant z pominiętym tutorialem. Statystyki hełmu i zbroi oraz cenę odkupu zaproponuj i potwierdź z użytkownikiem. Utrata sławy przy sprzedaży dopiero po kroku 3.

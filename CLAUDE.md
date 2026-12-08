@@ -33,6 +33,7 @@ v44.1: nowe dialogi prologu (cel podróży Dobromira, dzieci w księdze, kopiec 
 v45 (`dialog-v45.js`, `design/DIALOG.md`): okno rozmowy jako stały kadr na dole kolumny, kwestie jedna po drugiej (Dalej/Wstecz), lista odpowiedzi; przechwytuje `say/para/choices/progress`, więc obejmuje wszystkie sceny i NPC. Wybór odpowiedzi w pożegnaniu Dobromira (bez skutków).
 
 ## Do zrobienia
+- Posiłki 2 (przepisy, czas bonusu, sytość, limity, odnawianie zbiorów, błąd odpoczynku głodnego): `design/KOLEJKA.md`, spec w `design/OBOZ.md`.
 - Fabuła i zadania: bękarty Dobromira, sława, romans. Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) w `design/PROLOG.md`. Następny krok: `design/KOLEJKA.md`, „Prolog: rzeczy po rycerzu”.
 - Okno rozmowy v45: ocenić na telefonie (wysokość kadru, długie listy odpowiedzi w sklepach NPC).
 - **Najpierw (nowa sesja, ustalenia na czacie):** mikstury. Dwa stałe sloty w pasie (życie, stamina) odnawiane i działające wg jakości, trzeci slot w lepszym pasie na wzmocnienie Siły/STA/Parowania. Z pasa bez tury, z sakwy za turę. Kierunek w `design/OBOZ.md`.

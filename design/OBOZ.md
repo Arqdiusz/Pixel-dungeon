@@ -2,6 +2,48 @@
 
 Ustalenia z rozmowy (grudzień 2026). Wdrożenie dopiero po zatwierdzeniu planu.
 
+## Do wdrożenia: posiłki 2 (ustalenia z 8.12.2026)
+
+Zastępuje starsze zasady niżej tam, gdzie są sprzeczne. Cel: prosto, czytelnie, posiłki rzadkie i cenne, bez ciągłego zbierania.
+
+### Przepisy
+| Potrawa | Rodzaj | Składniki | Skąd przepis |
+|---|---|---|---|
+| Pieczone mięso (+1 Siły) | na drogę | 2 mięsa | od początku |
+| Suszone grzyby (+10% maks. STA) | na drogę | 4 grzyby | od początku |
+| Kompot (ochrona przed zatruciem) | w obozie | 5 owoców | od początku |
+| Gulasz (+2 Siły) | w obozie | 3 mięsa, 2 warzywa | Bartosz |
+| Rosół myśliwski (jak dotąd) | w obozie | 2 mięsa, 3 warzywa | Bartosz |
+| Zupa grzybowa (+20% maks. STA) | w obozie | 4 grzyby, 2 warzywa | Marta |
+
+- Suszone owoce znikają.
+- Leczenie bez zmian: w obozie 50% życia, na drogę 25%.
+- Surowe owoce i warzywa: przekąska +10% życia, leczy najwyżej do 50% maks. życia, bez bonusu i bez sytości.
+
+### Czas bonusu
+- Z obozu 24 godziny gry, na drogę 12 godzin.
+- Działa tylko bonus z ostatniego posiłku. Sen go nie kasuje.
+
+### Sytość i przejedzenie
+- Każdy posiłek: +1 sytości. Co 12 godzin gry schodzi 1.
+- Jeść można dalej i każdy posiłek daje bonus.
+- Sytość 1–2: bez kary.
+- Sytość 3: −2 STA w turze walki.
+- Sytość 4: −3 STA w turze walki i −25% maks. STA.
+- Sytość 5 i więcej: STA w walce nie odnawia się wcale (także z obrony i parowania) i −50% maks. STA.
+- Linijka statusu, np. „Gulasz +2 Siły (9 h) · Sytość 3: przejedzenie”.
+
+### Odnawianie zbiorów
+- Dzikie owoce, warzywa i grzyby: po 3 dniach. Sady i ogródki we wsi: codziennie, jak dotąd.
+- Zdeptane: jak dotąd, do następnego dnia.
+
+### Błąd do naprawy
+- „Odpocznij do pełna” (`restAtCamp('full')` → `forceFullRecovery`) omija `recoverHours`, więc głodny leczy życie wbrew zasadzie głodu. Sprawdź też odpoczynek po obronie obozu.
+
+### Do potwierdzenia z użytkownikiem (domyślne propozycje)
+- Cena nauki gulaszu: 5 monet.
+- Stare zapisy: porcja suszonych owoców zamienia się w 2 owoce; znane już przepisy zostają.
+
 ## Ustalone
 
 ### Posiłki
