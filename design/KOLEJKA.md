@@ -18,7 +18,7 @@ Wdróż całą sekcję, razem z naprawą odpoczynku głodnego i migracją staryc
 
 ## [ ] Prolog: rzeczy po rycerzu (model: Opus, zrób przed krokiem 2)
 Czytaj: design/PROLOG.md (sekcja „Rzeczy po rycerzu”), design/ZARYS.md, design/DIALOG.md.
-Wdróż nowe kwestie i mechanikę: rzeczy mistrza w jukach, broń i część kompletu po zbirze, tarcza u Mateusza. Sprzedane rzeczy mistrza da się odkupić. Zadbaj o stare zapisy i wariant z pominiętym tutorialem. Statystyki hełmu i zbroi oraz cenę odkupu zaproponuj i potwierdź z użytkownikiem. Utrata sławy przy sprzedaży dopiero po kroku 3.
+Wdróż nowe kwestie i mechanikę: rzeczy mistrza w jukach, broń i część kompletu po zbirze (tarczę też zabiera gracz). Sceny Mateusza z tarczą nie wdrażaj, dopóki użytkownik jej nie zatwierdzi. Sprzedane rzeczy mistrza da się odkupić. Zadbaj o stare zapisy i wariant z pominiętym tutorialem. Statystyki hełmu i zbroi oraz cenę odkupu zaproponuj i potwierdź z użytkownikiem. Utrata sławy przy sprzedaży dopiero po kroku 3.
 
 ## [ ] 2. Grafiki (model: Opus)
 Czytaj: design/STYL.md, design/ZADANIA.md.

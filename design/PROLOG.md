@@ -35,12 +35,29 @@ Zamiast kwestii „Przyrzekam strzec słabszych. Ale ja nie znam liter.” gracz
 
 ## Rzeczy po rycerzu (ustalone, do wdrożenia)
 Zastępuje „Weź miecz i księgę” oraz „Hełm i zbroja są zbyt duże… Zabierasz miecz i księgę”.
-- farewell, krok 1, Dobromir: „Weź księgę. Miecz, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz.”
-- farewell, krok 1, Dobromir: „Tarczy nie szukaj. Dawno temu zostawiłem ją u Mateusza, w Brzezinach. Staliśmy razem w jednej bitwie.”
-- farewell, krok 2, narracja: „Zawijasz miecz, hełm i zbroję w derkę i troczysz do juków. Przy jednym ze zbirów znajdujesz broń i kawałek rynsztunku. Na początek musi wystarczyć.”
-- skip: dopisać, że miecz, hełm i zbroja mistrza jadą w jukach, a tarcza czeka u Mateusza.
+- farewell, krok 1, Dobromir: „Weź księgę. Miecz, tarczę, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz.”
+- farewell, krok 2, narracja: „Zawijasz rzeczy mistrza w derkę i troczysz do juków. Przy jednym ze zbirów znajdujesz broń i kawałek rynsztunku. Na początek musi wystarczyć.”
+- skip: dopisać, że miecz, tarcza, hełm i zbroja mistrza jadą w jukach.
 
 Mechanika:
-- Miecz, hełm i zbroja Dobromira to mocne przedmioty (od 5. poziomu) w jukach, zajmują miejsce. Miecz i tarcza są już w `items-v40.js` (`sword_d`, `shield_d`), hełm i zbroję trzeba dodać.
+- Miecz, tarcza, hełm i zbroja Dobromira to mocne przedmioty (od 5. poziomu) w jukach, zajmują miejsce. Miecz i tarcza są w `items-v40.js` (`sword_d`, `shield_d`), hełm i zbroję trzeba dodać.
 - Startowa broń i jedna część zwykłego kompletu po zbirze, zawsze, bez względu na przebieg walki. Zastępują „Wysłużony miecz Dobromira”.
-- Tarczę Mateusz oddaje, gdy gracz do niej dorośnie.
+
+## Ciąg zdarzeń
+1. Dawno temu: Dobromir i Mateusz walczyli ramię w ramię, Dobromir wyniósł go z bitwy.
+2. Przed prologiem: banda Brunona ograbia kościół w Brzezinach (kielich).
+3. Uciekając z łupem, banda trafia na Dobromira i giermka. Dobromir ginie, ale ciężko rani Brunona, który ucieka bez rzeczy rycerza do lasu za wsią.
+4. Giermek chowa mistrza i z jego rzeczami jedzie do Brzezin.
+5. Mateusz rozpoznaje tarczę.
+
+## Mateusz rozpoznaje tarczę (propozycja, jeszcze nie wdrażać)
+- Mateusz: „Stój. Skąd masz tę tarczę?”
+- Mateusz: „Znam to złote pole. Jej właściciel wyniósł mnie kiedyś z bitwy na plecach.”
+- Mateusz: „Takiej tarczy nikt nie oddaje po dobroci. Jesteś jego giermkiem albo go okradłeś.”
+Wybór (bez skutków):
+- „Byłem jego giermkiem.” → Mateusz: „Byłeś… Więc on nie żyje.”
+- „A jeśli ukradłem?” → Mateusz: „Złodziej nie przyszedłby z nią do kościoła. Mów, co się stało.”
+Dalej wspólnie:
+- Giermek: „Napadli nas na trakcie. Ich herszt miał młot i zeza.”
+- Mateusz: „Brunon. To on ograbił mój kościół. Mówią, że dowlókł się do lasu ledwo żywy. Teraz wiem, kto go tak urządził.”
+- Mateusz: „Odzyskaj kielich, a nauczę cię liter. Wtedy sam przeczytasz, co ci zostawił.”

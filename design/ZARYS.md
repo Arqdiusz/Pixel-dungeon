@@ -9,8 +9,9 @@
 - Cel podróży z prologu: Dobromir chciał odnaleźć i przeprosić dzieci; spis w księdze. Dialogi: `design/PROLOG.md`.
 - Grób: kopiec pod starym dębem przy trakcie.
 
-- Tarcza Rodu Dobromira jest u Mateusza na przechowaniu (stali razem w jednej bitwie).
-- Miecz, hełm i zbroja mistrza jadą w jukach; gracz decyduje: zachować, dać do przekucia, oddać dzieciom, sprzedać (spada sława).
+- Tarczę Rodu Dobromira gracz zabiera po mistrzu. Mateusz, dawny towarzysz broni, ją rozpoznaje: giermek albo złodziej.
+- Banda Brunona po ograbieniu kościoła trafia na Dobromira; Brunon zostaje ranny i wycofuje się do lasu za wsią.
+- Miecz, tarcza, hełm i zbroja mistrza jadą w jukach; gracz decyduje: zachować, dać do przekucia, oddać dzieciom, sprzedać (spada sława).
 - Sprzedane rzeczy można odzyskać.
 - Na początek gracz walczy tym, co zdobył po zbirach.
 
