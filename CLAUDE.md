@@ -25,6 +25,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 ## Status (v42.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42: menu z 4 pozycjami (Postać, Ekwipunek, Chaber, Opcje), zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: pusty obszar pod sterowaniem na wysokich telefonach. Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
+Ustalone (bez kodu): projekt polowania, łuku i zbierania owoców w `design/POLOWANIE.md`.
 
 ## Do zrobienia
 - Średnie miasto pod zamkiem: projekt w artefakcie z generatora miejskiego, potem wdrożenie. Zamek jako osobna plansza.
@@ -34,3 +35,5 @@ Znane błędy i braki: pusty obszar pod sterowaniem na wysokich telefonach. Las,
 - „Odeślij konia z walki". Naprawić puste miejsce pod sterowaniem. Liczba poziomów gry (do ustalenia).
 - Ocenić nowy układ UI na telefonie (róg okna gry, kronika, menu). Ewentualnie dalsze porządki w pasku akcji.
 - Handel i usługi NPC wsi (kowal, karczma, łaźnia, zielarka).
+- Polowanie, łuk (bez strzał, koszt STA) i zbieranie owoców: projekt i kolejność prac w `design/POLOWANIE.md`. Zacząć od owoców w lesie.
+- Dopracować obóz i gotowanie (osobna sesja).
