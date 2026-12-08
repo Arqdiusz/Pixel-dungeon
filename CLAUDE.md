@@ -24,7 +24,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - Nazwy: **okno gry** = kwadrat z planszą, po której chodzi bohater (`#view`). **Mapa** = okno otwierane ikoną kompasu, zakładki „Mapa lokalna" i „Świat i zadania" (mapa świata).
 - Testy: zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
 
-## Status (v46.0)
+## Status (v46.1)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42: menu z 4 pozycjami (Postać, Ekwipunek, Chaber, Opcje), zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: pusty obszar pod sterowaniem na wysokich telefonach. Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
@@ -33,8 +33,10 @@ v44 (`meals-v44.js`, `design/OBOZ.md`): posiłki z bonusem z ostatniego (do snu)
 v44.1: nowe dialogi prologu (cel podróży Dobromira, dzieci w księdze, kopiec pod dębem), także w wariancie z pominiętym tutorialem. Grobu na mapie jeszcze nie ma.
 v45 (`dialog-v45.js`, `design/DIALOG.md`): okno rozmowy jako stały kadr na dole kolumny, kwestie jedna po drugiej (Dalej/Wstecz), lista odpowiedzi; przechwytuje `say/para/choices/progress`, więc obejmuje wszystkie sceny i NPC. Wybór odpowiedzi w pożegnaniu Dobromira (bez skutków).
 v46 (posiłki 2, `meals-v44.js`, `design/OBOZ.md`): nowe przepisy i składniki, bonus 24 h z obozu / 12 h na drogę (sen go nie kasuje), sytość z karami od 3 (−2/−3 odnawiania STA, −25%/−50% maks. STA, przy 5 brak odnawiania), przekąski z owoców i warzyw do 50% życia, dzikie zbiory co 3 dni, głodny nie leczy się przy żadnym odpoczynku. Suszone owoce usunięte (migracja).
+v46.1 (test): układ poziomy na stronie `poziom.html` (`poziom.css`, `poziom.js`, klasa `html.poziom` z `?poziom=1`). Kolumny: bohater i krzyżak · okno gry · akcje. Duże panele na cały ekran w dwóch kolumnach. Zwykła gra bez zmian.
 
 ## Do zrobienia
+- **Układ poziomy (test v46.1):** użytkownik ocenia `poziom.html` na telefonie. Jeśli zostaje: dopracować panele (Mapa, Opcje, sklepy NPC), walkę (oś tury, karta wroga), rozmiar ramki pod różne proporcje ekranu, potem zdecydować, czy poziomy staje się główny.
 - Posiłki 2 (przepisy, czas bonusu, sytość, limity, odnawianie zbiorów, błąd odpoczynku głodnego): `design/KOLEJKA.md`, spec w `design/OBOZ.md`.
 - Fabuła i zadania: bękarty Dobromira, sława, romans. Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) w `design/PROLOG.md`. Następny krok: `design/KOLEJKA.md`, „Prolog: rzeczy po rycerzu”.
 - Okno rozmowy v45: ocenić na telefonie (wysokość kadru, długie listy odpowiedzi w sklepach NPC).

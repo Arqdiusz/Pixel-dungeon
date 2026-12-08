@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pl">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+        <title>Ostatnia droga — układ poziomy (test)</title>
+        <link rel="stylesheet" href="assets/css/viewport.css"><style>#stage,iframe{width:840px!important;height:420px!important}#obroc{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:#eee2c5;background:#1a120c;font:600 18px system-ui;z-index:9}@media (orientation:portrait){#obroc{display:grid}}</style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 34%27%3E%3Cpath d=%27M15 1.5 28 6v10c0 8-5.6 13.6-13 16.5C7.6 29.6 2 24 2 16V6z%27 fill=%27%238e2b20%27 stroke=%27%232a1c12%27 stroke-width=%272%27/%3E%3C/svg%3E"></head>
+    <body>
+        <div id="stage">
+            <iframe src="game.html?poziom=1" id="game" title="Ostatnia droga — poziomy obszar gry" allow="fullscreen" allowfullscreen></iframe>
+        </div>
+        <div id="obroc">Obróć telefon poziomo.<br><br><small>To jest testowy układ poziomy. Zwykła gra: <a style="color:#e8c870" href="index.html">index.html</a></small></div>
+        <script>const frame=document.getElementById("game"),stage=document.getElementById("stage");function fit(){const k=Math.min(innerWidth/840,innerHeight/420);stage.style.transform="scale("+k+")";stage.style.left=(innerWidth-840*k)/2+"px";stage.style.top=(innerHeight-420*k)/2+"px"}addEventListener("resize",fit);document.addEventListener("fullscreenchange",fit);addEventListener("message",e=>{if(e.source!==frame.contentWindow||e.data?.type!=="giermek-fullscreen")return;if(document.fullscreenElement)document.exitFullscreen?.();else{document.documentElement.requestFullscreen?.().then(()=>screen.orientation?.lock?.("landscape")).catch(()=>{})}});fit();</script>
+    </body>
+</html>

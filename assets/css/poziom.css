@@ -1,0 +1,33 @@
+/* poziom.css — TESTOWY układ poziomy (strona poziom.html, gra z ?poziom=1).
+ * Wszystko pod html.poziom, zwykła gra pionowa nie jest dotknięta.
+ * Ekran 840×420: lewa kolumna (bohater, paski, krzyżak) · okno gry (kwadrat) · prawa kolumna (akcje).
+ * Panele (Obóz, Ekwipunek, Postać…) otwierają się na całą szerokość ekranu. */
+html.poziom{--side:calc(100vh - 12px)}
+html.poziom body.v39 #hud{width:100vw!important;max-width:none!important;display:grid!important;grid-template-columns:minmax(0,1fr) var(--side) minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;column-gap:10px!important;row-gap:4px!important;padding:6px 10px!important}
+html.poziom body.v39 #hudHead{grid-column:1;grid-row:1}
+html.poziom body.v39 #hud #top{grid-column:1;grid-row:2}
+html.poziom body.v39 #viewBox{grid-column:2;grid-row:1/-1;height:var(--side)!important}
+html.poziom body.v39 #view{width:var(--side)!important;height:var(--side)!important}
+html.poziom body.v39 #controls{display:contents!important}
+html.poziom body.v39 #hud #pad{grid-column:1!important;grid-row:4!important;justify-self:center;align-self:end}
+html.poziom body.v39 #hud #act39{grid-column:3!important;grid-row:1/-1!important;align-self:end;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* Okno rozmowy: pas na dole przez całą szerokość, niższy niż w pionie. */
+html.poziom body.v40 dialog#dialog.cv45{min-height:48vh!important;max-height:94vh!important}
+html.poziom body.v40 .cv45face{width:72px;height:72px}
+
+/* Lewa kolumna: paski jeden pod drugim, żeby nie ucinało liczb. */
+html.poziom body.v39 #hud #bars{flex-direction:column!important;gap:3px!important}
+html.poziom body.v39 #hud #bars .bar{width:100%!important}
+html.poziom body.v39 #hud #survivalStatus{font-size:12px!important;line-height:1.3!important}
+
+/* Duże panele: cały ekran, dwie kolumny przewijane osobno. */
+html.poziom body.v40 dialog#dialog.pz-wide{position:fixed;inset:0;margin:0!important;width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;border-radius:0!important;transform:none!important}
+html.poziom body.v40 dialog#dialog.pz-wide #dialogTitle{font-size:26px!important;padding-top:6px!important;padding-bottom:4px!important}
+html.poziom body.v40 dialog#dialog.pz-wide #dialogBody{overflow:hidden!important;padding:8px 14px 10px!important}
+html.poziom .pzCols{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+html.poziom .pzCol{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+html.poziom .pzCol>*{flex:none}
+html.poziom body.v40 dialog#dialog:not(.pz-wide):not(.cv45){max-height:94vh!important}
+html.poziom body.v40 dialog#dialog.pz-wide .x40,html.poziom body.v40 dialog#dialog.pz-wide #closeX{transform:scale(.8);transform-origin:top right}
+html.poziom body.v40 dialog#dialog.pz-wide .pzR{padding-right:44px}
+html.poziom .pzR .grid40{grid-template-columns:repeat(6,minmax(0,1fr))!important}

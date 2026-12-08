@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v46.1 — test układu poziomego ✅
+
+**Data:** 2026-12-08
+
+- Nowa strona testowa `poziom.html` (gra z `?poziom=1`): telefon obrócony poziomo, ekran 840×420. Lewa kolumna: bohater, paski, krzyżak. Środek: okno gry jak dotąd. Prawa kolumna: przyciski akcji.
+- Duże panele (Postać, Ekwipunek, Chaber, Obóz) otwierają się na cały ekran w dwóch kolumnach przewijanych osobno. Okno rozmowy jest pasem na dole przez całą szerokość.
+- Pliki: `assets/css/poziom.css`, `assets/js/poziom.js`. Zwykła gra (`index.html`) bez zmian.
+
+---
+
 ## v46.0 — Posiłki 2: przepisy, sytość, limity ✅
 
 **Data:** 2026-12-08
