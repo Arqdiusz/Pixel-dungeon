@@ -35,15 +35,21 @@ Trzy kategorie surowców: `fruit`, `veggie` i nowa `mushroom` (dopisać do `S.su
 - **Osady**: sady, ogródki i stragany tylko za opłatą. Pytanie „Te jabłka są sadownika. Zerwać? 2 monety/szt.", wybór ilości, komunikat „Kupiono 3 jabłka za 6 monet".
 - **Bez kradzieży**: próba bez płacenia lub bez pieniędzy → żart, np. „Twoje sumienie mówi: nie. Twoja sakiewka też."
 
-### Trujaki (ciekawostka, nie kara)
-- Ok. 15% zebranych grzybów to trujaki. Gracz o tym nie wie, wychodzi to dopiero po zjedzeniu.
-- Zatrucie: −1 HP przy każdej zmianie pory dnia (lub co N kroków), nie zabija poniżej 1 HP i mija samo po ok. 2 dniach. Wpis w kronice z humorem, np. „Ten kapelusz był podejrzanie czerwony."
-- Leczenie: Odtrutka u zielarki. Opcjonalnie usługa zielarki „przejrzyj grzyby" za drobną opłatę, która usuwa trujaki z juków. Bohater sam tego nie umie, to rola profesji.
+### Trujaki i zatrucie
+- Ok. 15% zebranych grzybów to trujaki (na 1. poziomie zbieractwa). Gracz o tym nie wie, wychodzi to dopiero po zjedzeniu.
+- Zatrucie ma być odczuwalne, nie kosmetyczne: −1 HP co 10 kroków i −3 HP przy zmianie pory dnia (nie poniżej 1 HP), a w walce regeneracja STA o 1–2 pkt mniej na rundę. Mija samo po ok. 1 dniu. Kronika z humorem, np. „Ten kapelusz był podejrzanie czerwony."
+- Leczenie: Odtrutka u zielarki (od razu). Usługa zielarki „przejrzyj grzyby" za drobną opłatę usuwa trujaki z juków.
+
+### Umiejętność zbieractwa
+- Poziomy 1–5. XP za zebrane surowce i za wizyty u fachowców: rozmowa lub lekcja u zielarki i myśliwego (raz na dzień, lekcja płatna).
+- Szansa na trujaka: 15% → 12% → 9% → 6% → 3%.
+- Od 3. poziomu część trujaków bohater rozpoznaje przy zbieraniu: „Ten wygląda na muchomora. Zostawiam."
+- Wyższy poziom: czasem +1 sztuka z punktu.
 
 ## 5. Kolejność prac
 1. Zbieranie w lesie: owoce, warzywa, grzyby, odrastanie punktów.
 2. Zbieranie w osadach: opłata, wybór ilości, komunikaty i żarty.
-2a. Trujaki, zatrucie i Odtrutka u zielarki.
+2a. Trujaki, zatrucie (HP i regeneracja STA), Odtrutka i umiejętność zbieractwa.
 3. Skóra jako nowy surowiec (do sprzedaży; później crafting).
 4. NPC Myśliwy i quest → łuk.
 5. Mini-gra v1: scena, kryjówki, zając i jeleń, 3 strzały, gwarancja sukcesu.
