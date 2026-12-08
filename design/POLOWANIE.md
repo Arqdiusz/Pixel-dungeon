@@ -37,7 +37,7 @@ Trzy kategorie surowców: `fruit`, `veggie` i nowa `mushroom` (dopisać do `S.su
 
 ### Trujaki i zatrucie
 - Ok. 15% zebranych grzybów to trujaki (na 1. poziomie zbieractwa). Gracz o tym nie wie, wychodzi to dopiero po zjedzeniu.
-- Zatrucie ma być odczuwalne, nie kosmetyczne: −1 HP co 10 kroków i −3 HP przy zmianie pory dnia (nie poniżej 1 HP), a w walce regeneracja STA o 1–2 pkt mniej na rundę. Mija samo po ok. 1 dniu. Kronika z humorem, np. „Ten kapelusz był podejrzanie czerwony."
+- Zatrucie ma być odczuwalne, nie kosmetyczne: −1 HP co 100 kroków i −5 HP przy zmianie pory dnia (nie poniżej 1 HP), a w walce regeneracja STA o 1–2 pkt mniej na rundę. Mija samo po ok. 1 dniu. Wdrożone w v43.0 (`assets/js/forage-v43.js`). Kronika z humorem, np. „Ten kapelusz był podejrzanie czerwony."
 - Leczenie: Odtrutka u zielarki (od razu). Usługa zielarki „przejrzyj grzyby" za drobną opłatę usuwa trujaki z juków.
 
 ### Umiejętność zbieractwa

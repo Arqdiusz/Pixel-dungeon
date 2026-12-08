@@ -5,6 +5,21 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v43.0 — Zbieractwo, trujaki, łowczy i polowanie ✅
+
+**Data:** 2026-12-08
+
+- Nowy plik `assets/js/forage-v43.js`. Projekt: `design/POLOWANIE.md`.
+- Zbieranie w lesie i na łąkach: krzaki jagód, dzikie warzywa, grzyby. Punkt obok bohatera ma ikonę nad sobą, a przycisk „Rozmowa" zmienia się w podświetlone „Zbierz" (także klawisz F i stuknięcie w punkt). Punkty odrastają następnego dnia.
+- We wsi: jabłonie karczmarza, ogródek tkaczki i grządki zielarki tylko za opłatą (wybór ilości). Kradzieży nie ma, jest żart.
+- Grzyby jako nowy surowiec w jukach i sakwie, przepisy w obozie: zupa grzybowa, grzyby z warzywami.
+- Trujaki: zależą od poziomu zbieractwa (15% → 3%), od 3. poziomu część rozpoznajesz przy zbieraniu. Zatruta porcja wychodzi przy jedzeniu. Zatrucie (ok. doba): −1 HP co 100 kroków, −5 HP przy zmianie pory dnia (nie poniżej 1 HP), w walce STA o 1–2 mniej na rundę.
+- Zielarka Marta: odtrutka (6 monet), przejrzenie grzybów (2 monety), lekcja zbieractwa (5 monet, raz dziennie).
+- Łowczy Bartosz z chatą w południowo-wschodniej części lasu. Uczy polować i daje łuk myśliwski, potem lekcje tropienia i skup skór.
+- Łowiska: losowo w lesie (2) i na łąkach (1), odnawiają się co dzień, oznaczone zaroślami z tropami i porożem. Polowanie to mini-gra z prototypu: 3 strzały (4 od 3. poziomu), zając, jeleń, dzik z szarżą, lis od 4. poziomu, fałszywe alarmy. Zajmuje godzinę, daje mięso, skóry i XP.
+
+---
+
 ## v42.0 — Uproszczone menu i przyciski w rogu okna gry ✅
 
 **Data:** 2026-12-07

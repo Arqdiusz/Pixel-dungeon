@@ -258,6 +258,8 @@
       roast_meat:   { needs: { meat: 1 },             gives: 2, name: 'Pieczone mięso' },
       mixed_stew:   { needs: { fruit: 1, veggie: 1 }, gives: 2, name: 'Mieszana zupa' },
       hearty_meal:  { needs: { meat: 1, veggie: 1 },  gives: 3, name: 'Sycący posiłek' },
+      mushroom_soup:{ needs: { mushroom: 2 },         gives: 2, name: 'Zupa grzybowa' },
+      mushroom_veg: { needs: { mushroom: 1, veggie: 1 }, gives: 2, name: 'Grzyby z warzywami' },
     };
     const rec = recipes[recipe];
     if(!rec){ log('Nieznany przepis.', 'miss'); return false; }

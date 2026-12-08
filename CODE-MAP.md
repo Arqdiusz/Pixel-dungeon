@@ -251,6 +251,16 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
 
+## Zbieractwo i polowanie (v43) — `assets/js/forage-v43.js`
+
+| Co | Gdzie |
+|---|---|
+| Punkty zbierania, łowiska, chata i łowczy (`m.forage43`, `m.hunt43`, `setupForest`, `setupVillage`, `spawnGrounds`) | `forage-v43.js` |
+| Zbieranie, zakup w osadach, dialogi łowczego i zielarki (`gather`, `buyDialog`, `hunterDialog`, `herbDialog`) | `forage-v43.js` |
+| Trujaki i zatrucie (owijki `survivalCraft`, `Items40.eat`, `recoverHours`, `addTime`, `enemyPhase`) | `forage-v43.js` |
+| Mini-gra polowania (`Hunt.start`) | `forage-v43.js` |
+| Grzyby jako jedzenie: `FOOD.mushroom` (items-v40), przepisy (survival-v37, eq-v40), ikony `mushroom`, `bow`, `skin` (chars-v39) | jak obok |
+
 ## Wdrożenie — znacznik wersji plików
 
 Pliki JS/CSS w `game.html` mają znacznik `?v=RRRRMMDDGGMM`, żeby przeglądarki graczy nie trzymały starej

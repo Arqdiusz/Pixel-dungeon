@@ -204,7 +204,7 @@
       : '<p class="hint40">Nie masz pasa: w walce nie sięgniesz po mikstury.</p>';
     s += '</section>';
     // Juki
-    const jk = ['ration', 'fruit', 'veggie', 'meat'].filter(k => I.jukiQty(k) > 0);
+    const jk = ['ration', 'fruit', 'veggie', 'meat', 'mushroom'].filter(k => I.jukiQty(k) > 0);
     s += `<section class="sec40${near ? '' : ' away'}" id="juki40"><header><h3>Juki przy siodle</h3><span><i class="dot40 ${near ? 'on' : ''}"></i>${near ? 'Chaber obok' : 'Chaber daleko'} · ${I.jukiUsed()} / ${I.JUKI_SLOTS}</span></header>`;
     s += `<div class="grid40">${jk.map(k => tile(I.foodItem(k, I.jukiQty(k)), 'juki:' + k, { noCmp: true })).join('')}${Array.from({ length: Math.max(0, I.JUKI_SLOTS - I.jukiUsed()) }, () => tile(null, '', { free: 'wolne' })).join('')}</div>`;
     s += `<p class="hint40">${near ? 'Prowiant na drogę. Porcję możesz też trzymać w sakwie (najwyżej ' + I.BAG_FOOD + ' sztuki).' : 'Gdy Chabra nie ma obok, juki są niedostępne.'}</p></section>`;
@@ -288,7 +288,7 @@
   }
 
   /* ── Obóz z prowiantem ───────────────────────────────────────── */
-  const RECIPES = [['roast_meat', 'Pieczone mięso', { meat: 1 }, 2], ['hearty_meal', 'Sycący posiłek', { meat: 1, veggie: 1 }, 3], ['mixed_stew', 'Mieszana zupa', { fruit: 1, veggie: 1 }, 2], ['dried_fruit', 'Suszone owoce', { fruit: 2 }, 1], ['cooked_veg', 'Gotowane warzywa', { veggie: 2 }, 1]];
+  const RECIPES = [['roast_meat', 'Pieczone mięso', { meat: 1 }, 2], ['hearty_meal', 'Sycący posiłek', { meat: 1, veggie: 1 }, 3], ['mixed_stew', 'Mieszana zupa', { fruit: 1, veggie: 1 }, 2], ['dried_fruit', 'Suszone owoce', { fruit: 2 }, 1], ['cooked_veg', 'Gotowane warzywa', { veggie: 2 }, 1], ['mushroom_soup', 'Zupa grzybowa', { mushroom: 2 }, 2], ['mushroom_veg', 'Grzyby z warzywami', { mushroom: 1, veggie: 1 }, 2]];
   function campPanel40() {
     const d = open('Obóz', 'camp'); if (!d) return;
     const rest = el('section', 'sec40 camp40', `<header><h3>Odpoczynek</h3><span>zestaw P${S.p.camp.level}</span></header>`);
@@ -298,7 +298,7 @@
     const hungry = sv.hunger === 'hungry';
     const bagR = (S.p.bag.find(i => i.kind === 'food' && i.food === 'ration') || {}).qty || 0;
     const sec = el('section', 'sec40', `<header><h3>Prowiant</h3><span>${hungry ? '<b class="bad40">głodny</b>' : 'najedzony'}</span></header>
-<div class="stats40 four"><div><b>${near ? I.jukiQty('ration') : '—'}</b><small>porcje w jukach</small></div><div><b>${bagR}</b><small>porcje w sakwie</small></div><div><b>${near ? I.jukiQty('meat') : '—'}</b><small>mięso</small></div><div><b>${near ? I.jukiQty('fruit') + I.jukiQty('veggie') : '—'}</b><small>owoce i warzywa</small></div></div>
+<div class="stats40 four"><div><b>${near ? I.jukiQty('ration') : '—'}</b><small>porcje w jukach</small></div><div><b>${bagR}</b><small>porcje w sakwie</small></div><div><b>${near ? I.jukiQty('meat') : '—'}</b><small>mięso</small></div><div><b>${near ? I.jukiQty('fruit') + I.jukiQty('veggie') + I.jukiQty('mushroom') : '—'}</b><small>owoce, warzywa, grzyby</small></div></div>
 <p class="hint40">Odpoczynek zjada 1 porcję na każde rozpoczęte 6 godzin. Bez prowiantu odpoczynek jest awaryjny: bez leczenia życia.</p>`);
     d.append(sec);
     const acts = el('div', 'acts40');
@@ -309,13 +309,13 @@
     if (near) {
       const raw = (S.survival && S.survival.raw) || {};
       const can = need => Object.entries(need).every(([k, n]) => (raw[k] || 0) >= n);
-      const lbl = { meat: 'mięso', fruit: 'owoce', veggie: 'warzywa' };
+      const lbl = { meat: 'mięso', fruit: 'owoce', veggie: 'warzywa', mushroom: 'grzyby' };
       const ck = el('section', 'sec40', `<header><h3>Przyrządź</h3><span>z juków</span></header>`);
       d.append(ck);
       const list = el('div', 'lrows40');
       for (const [id, name, need, gives] of RECIPES) {
         const ok = !fighting() && can(need) && I.jukiRoomFor(gives);
-        const b = el('button', 'lr40 recipe40', `<span class="t40 r0">${C.miscSVG(need.meat ? 'meat' : need.fruit ? 'fruit' : 'veggie')}</span><span><b>${name} → ${gives} ${gives === 1 ? 'porcja' : 'porcje'}</b><small>Potrzeba: ${Object.entries(need).map(([k, n]) => n + ' × ' + lbl[k]).join(', ')}${can(need) ? '' : ' · brakuje składników'}</small></span>`);
+        const b = el('button', 'lr40 recipe40', `<span class="t40 r0">${C.miscSVG(need.meat ? 'meat' : need.mushroom ? 'mushroom' : need.fruit ? 'fruit' : 'veggie')}</span><span><b>${name} → ${gives} ${gives === 1 ? 'porcja' : 'porcje'}</b><small>Potrzeba: ${Object.entries(need).map(([k, n]) => n + ' × ' + lbl[k]).join(', ')}${can(need) ? '' : ' · brakuje składników'}</small></span>`);
         b.disabled = !ok;
         b.onclick = () => { survivalCraft(id); render(); refresh('camp'); };
         list.append(b);

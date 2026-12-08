@@ -282,7 +282,7 @@
 
   /* ── Juki przy siodle (prowiant) ───────────────────────────────── */
   const JUKI_SLOTS = 6, JUKI_STACK = 5, BAG_FOOD = 2;
-  const FOOD = { ration: ['Porcja prowiantu', 'Gotowa do jedzenia. Syci na pół dnia.'], fruit: ['Owoce', 'Surowe. W obozie przyrządzisz z nich prowiant.'], veggie: ['Warzywa', 'Surowe. W obozie przyrządzisz z nich prowiant.'], meat: ['Mięso', 'Surowe. W obozie upieczesz je na dwie porcje.'] };
+  const FOOD = { ration: ['Porcja prowiantu', 'Gotowa do jedzenia. Syci na pół dnia.'], fruit: ['Owoce', 'Surowe. W obozie przyrządzisz z nich prowiant.'], veggie: ['Warzywa', 'Surowe. W obozie przyrządzisz z nich prowiant.'], meat: ['Mięso', 'Surowe. W obozie upieczesz je na dwie porcje.'], mushroom: ['Grzyby', 'Surowe. W obozie zrobisz z nich zupę. Czasem trafi się trujak.'] };
   const sv = () => { if (!S.survival) S.survival = { hunger: 'full', lastFedPhase: 0, lastFedDay: 0, food: 0, raw: { fruit: 0, veggie: 0, meat: 0 }, walkSteps: 0, combatRound: {}, gatherNodes: {} }; if (!S.survival.raw) S.survival.raw = { fruit: 0, veggie: 0, meat: 0 }; S.survival.food = S.survival.food || 0; return S.survival; };
   function horseNear() {
     if (asMaster()) return false;
@@ -292,7 +292,7 @@
   }
   const jukiQty = k => k === 'ration' ? sv().food : (sv().raw[k] || 0);
   const jukiSet = (k, v) => { if (k === 'ration') sv().food = v; else sv().raw[k] = v; };
-  const jukiUsed = () => ['ration', 'fruit', 'veggie', 'meat'].reduce((n, k) => n + Math.ceil(jukiQty(k) / JUKI_STACK), 0);
+  const jukiUsed = () => ['ration', 'fruit', 'veggie', 'meat', 'mushroom'].reduce((n, k) => n + Math.ceil(jukiQty(k) / JUKI_STACK), 0);
   const jukiRoom = (k, q) => { const cur = jukiQty(k); return jukiUsed() - Math.ceil(cur / JUKI_STACK) + Math.ceil((cur + q) / JUKI_STACK) <= JUKI_SLOTS; };
   const bagFoodQty = () => S.p.bag.filter(i => i.kind === 'food').reduce((n, i) => n + i.qty, 0);
   const foodItem = (k, qty = 1) => ({ kind: 'food', food: k, name: FOOD[k][0], qty, rarity: 0 });

@@ -767,6 +767,9 @@ const MISC={
  fruit:'<path d="M24 16c-4-3-14-2-14 9 0 9 6 15 10 15 2 0 3-1 4-1s2 1 4 1c4 0 10-6 10-15 0-11-10-12-14-9z" fill="#b8402f"/><path d="M24 16c0-4 1-7 4-9"/><path d="M26 11c4-3 8-2 9 0-3 2-6 2-9 0z" fill="#5f8a3a"/><path d="M15 23c1-2 3-3 5-3" stroke="#fff" stroke-opacity=".7"/>',
  veggie:'<path d="M14 18c4-6 16-6 20 0 3 5 1 13-4 18-3 3-9 3-12 0-5-5-7-13-4-18z" fill="#d98a2f"/><path d="M24 14c-2-4-6-6-9-6 1 4 4 6 9 6zM24 14c2-4 6-6 9-6-1 4-4 6-9 6zM24 14V7" fill="#5f8a3a"/><path d="M18 24h5M20 30h6" stroke-opacity=".5"/>',
  meat:'<path d="M14 30c-6-6-3-18 8-20 9-2 16 6 14 14-2 7-10 10-16 9z" fill="#b5523e"/><path d="M18 31l-8 8" stroke-width="5"/><path d="M18 31l-8 8" stroke="#efe3c6" stroke-width="2.6"/><circle cx="8.5" cy="40.5" r="3" fill="#efe3c6"/><path d="M20 18c4-2 9 0 10 4" stroke="#e8a08e"/>',
+ mushroom:'<path d="M20 26h8l1 12c0 2-2 3-5 3s-5-1-5-3z" fill="#efe3c6"/><path d="M8 26c0-9 7-16 16-16s16 7 16 16z" fill="#8a5a34"/><circle cx="18" cy="19" r="2" fill="#c9a77a" stroke="none"/><circle cx="29" cy="17" r="1.6" fill="#c9a77a" stroke="none"/>',
+ bow:'<path d="M14 6c14 6 14 30 0 36" fill="none" stroke="#8a5f3a" stroke-width="4"/><path d="M14 6c14 6 14 30 0 36"/><path d="M14 6v36" stroke="#efe3c6" stroke-width="1.2"/><path d="M10 24h26M30 20l6 4-6 4" stroke="#4a3322"/>',
+ skin:'<path d="M10 12c4 2 8 0 14 0s10 2 14 0c-2 6 0 10 0 14s-2 8 0 14c-4-2-8 0-14 0s-10-2-14 0c2-6 0-10 0-14s2-8 0-14z" fill="#a8784c"/><path d="M16 20c4 2 12 2 16 0M17 30c4-2 10-2 14 0" stroke="#7a5230"/>',
  chalice:'<path d="M13 8h22c0 12-4 18-11 18S13 20 13 8z" fill="#d9b55a"/><path d="M24 26v8"/><path d="M15 40c0-4 4-6 9-6s9 2 9 6z" fill="#d9b55a"/><circle cx="24" cy="15" r="2.5" fill="#b8402f"/>',
  book:'<path d="M10 8h24a4 4 0 0 1 4 4v28H14a4 4 0 0 1-4-4z" fill="#7b3a2c"/><path d="M14 40a4 4 0 0 1-4-4 4 4 0 0 1 4-4h24" fill="#efe3c6"/><path d="M18 14h14v10H18z" stroke="#d9b55a"/><path d="M25 16v6M22 19h6" stroke="#d9b55a"/>',
  sack:'<path d="M14 18c-6 5-8 12-6 18 2 5 8 7 16 7s14-2 16-7c2-6 0-13-6-18z" fill="#a8844f"/><path d="M15 18c2-3 16-3 18 0l-3 3H18z" fill="#8a6a3a"/><path d="M17 12c3 2 11 2 14 0l-3 6H20z" fill="#a8844f"/><path d="M18 19c4 1 8 1 12 0" stroke="#5a3d24"/><path d="M14 30c3 2 6 2 9 1" stroke-opacity=".35"/>',
@@ -781,7 +784,7 @@ function itemSVG(it,mode='tile'){
  if(!it) return '';
  if(it.kind==='potion') return potionSVG(it.potion);
  if(it.kind==='food') return miscSVG(it.food);
- if(it.kind==='quest') return miscSVG(it.questId==='chalice'?'chalice':'book');
+ if(it.kind==='quest') return miscSVG(MISC[it.questId]?it.questId:'book');
  if(it.kind==='gold') return miscSVG('coin');
  const key='it:'+mode+':'+it.slot+':'+it.base+':'+(it.look||'')+':'+(it.col||'');
  if(cache.has(key)) return cache.get(key);
