@@ -5,7 +5,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 
 ## Struktura plików
 - `index.html`, `game.html`: ramka 420×(740–980) w pionie, (840–960)×420 w poziomie i właściwa gra (lista skryptów, kolejność ma znaczenie).
-- `assets/js/*.js`: klasyczne skrypty `defer`, bez import/export. Rdzeń: core, world-1/2, combat, story, equipment, ui, render-1/2, init-01..03. Warstwy wersji: v33-world, dialog-v45 (okno rozmowy), travel/survival/turnbased/ui/cards/eq/items-v3x..v40, chars-v39 (postacie SVG), village-v41 (wieś).
+- `assets/js/*.js`: klasyczne skrypty `defer`, bez import/export. Rdzeń: core, world-1/2, combat, story, equipment, ui, render-1/2, init-01..03. Warstwy wersji: v33-world, dialog-v45 (okno rozmowy), travel/survival/turnbased/ui/cards/eq/items-v3x..v40, chars-v39 (postacie SVG), village-v41 (wieś), rycerz-v47 (rzeczy po rycerzu).
 - `assets/css/`: theme.css (wszystkie kolory jako zmienne + blok `html.ciemny`, ładowany pierwszy), motyw-v46.css, opcje-v47.css, game.css, ui-v39.css, ui-v40.css, dialog-v45.css, poziom.css, viewport.css.
 - `design/`: zaakceptowane wzorce, `STYL.md` i `zrodla/` (pełne generatory postaci, twarzy, ekwipunku, karty wroga). `CODE-MAP.md`: gdzie jest dana funkcja. `CHANGELOG.md`, `VERSION.txt`. `tools/bump-version.py`, `tools/porownaj-style.js` (jasny motyw bez zmian), `tools/kontrast.js`, `tools/test-motyw.js`.
 - `.scratch/` (gitignore): brudnopisy i skrypty zrzutów ekranu Playwright.
@@ -25,7 +25,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - Nazwy: **okno gry** = kwadrat z planszą, po której chodzi bohater (`#view`). **Mapa** = okno otwierane ikoną kompasu, zakładki „Mapa lokalna" i „Świat i zadania" (mapa świata).
 - Testy: zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
 
-## Status (v46.10)
+## Status (v47.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
@@ -35,6 +35,7 @@ v44.1: nowe dialogi prologu (cel podróży Dobromira, dzieci w księdze, kopiec 
 v45 (`dialog-v45.js`, `design/DIALOG.md`): okno rozmowy jako stały kadr na dole kolumny, kwestie jedna po drugiej (Dalej/Wstecz), lista odpowiedzi; przechwytuje `say/para/choices/progress`, więc obejmuje wszystkie sceny i NPC. Wybór odpowiedzi w pożegnaniu Dobromira (bez skutków).
 v46 (posiłki 2, `meals-v44.js`, `design/OBOZ.md`): nowe przepisy i składniki, bonus 24 h z obozu / 12 h na drogę (sen go nie kasuje), sytość z karami od 3 (−2/−3 odnawiania STA, −25%/−50% maks. STA, przy 5 brak odnawiania), przekąski z owoców i warzyw do 50% życia, dzikie zbiory co 3 dni, głodny nie leczy się przy żadnym odpoczynku. Suszone owoce usunięte (migracja).
 Projekt ciemnego motywu (9.12, bez zmian w grze): artefakt [Ciemny motyw — trzy palety](https://claude.ai/artifact/SgkHjmRecrdYS4ixnAGryf), wybrana paleta **Gorzkie kakao**, tabela zmiennych w `design/UKLAD.md`, prototyp zrzutów w `design/ciemny-motyw/`.
+v47.0 (`rycerz-v47.js`, `design/PROLOG.md`): rzeczy po rycerzu. Miecz, tarcza, hełm i napierśnik Dobromira w jukach (od 5. poziomu), na start losowa broń i część rynsztunku po zbirze, nowe kwestie pożegnania i startu w Brzezinach, migracja starych zapisów (`S.flags.rycerz47`). Odkup czeka na handel.
 v46.10: zmiana układu na telefonie naprawiona: ramka `position: fixed` (`viewport.css`), wcześniej szeroka ramka poszerzała stronę i rozjeżdżała obroty. `index.html` ładuje pliki ramki z `?v=`, podbijać ręcznie przy ich zmianie (bump-version.py ich nie dotyka).
 v46.9: poziom: karty w walce w dwóch kolumnach (ataki obok postaci), ramka (840–960)×420 z proporcji ekranu, bez pasów po bokach (`viewport.js`).
 v46.8: **nagłówek i Opcje**: sakwa w miejscu ≡ otwiera Ekwipunek (menu Postać/Ekwipunek/Chaber/Opcje usunięte), ikona Opcji w prawym górnym rogu okna gry, panel Opcje w sekcjach Gra i Ekran (`opcje-v47.js`, `opcje-v47.css`). Poziom: zwarte odpowiedzi w rozmowie, Mapa lokalna i Świat w dwóch kolumnach, `data-kol` w `poziom.js`.
@@ -61,7 +62,7 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 - Polowanie i zbieractwo (v43): przetestować i dostroić liczby.
 
 **Fabuła i zadania**
-- Bękarty Dobromira, sława, romans. Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) w `design/PROLOG.md`. Następny krok: `design/KOLEJKA.md`, „Prolog: rzeczy po rycerzu”.
+- Bękarty Dobromira, sława, romans. Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) w `design/PROLOG.md`. Rzeczy po rycerzu wdrożone (v47.0). Następny krok: `design/KOLEJKA.md`.
 - Zadania: Miecz i Tarcza Dobromira, Skóra Alfy (wilk alfa), Trzewiki Gońca (eskorta Kupca).
 
 **Mechaniki**
@@ -76,4 +77,4 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 - Średnie miasto pod zamkiem: projekt w artefakcie z generatora miejskiego, potem wdrożenie. Zamek jako osobna plansza.
 - Trzy poziomy osad (mała, średnia, duża) dla wsi i miast, obozy między nimi.
 - Przepisać las, młyn, łąki i strażnicę w stylu wsi.
-- Handel i usługi NPC wsi (kowal, karczma, łaźnia, zielarka).
+- Handel i usługi NPC wsi (kowal, karczma, łaźnia, zielarka). Przy sprzedaży: odkup rzeczy Dobromira (`Rycerz47`), a po kroku 3 utrata sławy za ich sprzedaż.

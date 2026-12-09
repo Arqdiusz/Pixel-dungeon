@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v47.0 — rzeczy po rycerzu ✅
+
+**Data:** 2026-12-09
+
+- Pożegnanie Dobromira (`story.js`): „Weź księgę. Miecz, tarczę, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz.” Narracja: rzeczy mistrza zawinięte w derkę jadą w jukach, a przy zbirze giermek znajduje broń i kawałek rynsztunku. Start w Brzezinach (pominięty tutorial): dopisek, że rzeczy mistrza jadą w jukach.
+- `rycerz-v47.js`: miecz, tarcza, hełm i napierśnik Pana Dobromira w jukach (od 5. poziomu). Nowe unikaty: Hełm Pana Dobromira (Życie +8, Parowanie +3; poziom 5, Siła 6), Napierśnik Pana Dobromira (Życie +12, Parowanie +2, Regeneracja −1; poziom 5, Siła 7). Liczby na razie wybrane przez Claude, do dostrojenia.
+- Zamiast „Wysłużonego miecza Dobromira” losowa broń po zbirze (pałka albo puginał, różnej jakości) i jedna losowa część rynsztunku (czapka skórzana, kaptur albo puklerz), zakładana od razu, jeśli miejsce jest wolne.
+- Stare zapisy z prologiem za sobą: przy wczytaniu rzeczy mistrza dochodzą do juków (gdy brak miejsca, do sakwy albo na ziemię obok). Broń zostaje bez zmian.
+- Odkup sprzedanych rzeczy mistrza: odłożony, bo w grze nie ma jeszcze sprzedaży przedmiotów.
+
 ## v46.10 — zmiana układu działa na telefonie ✅
 
 **Data:** 2026-12-09

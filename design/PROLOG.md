@@ -33,7 +33,9 @@ Zamiast kwestii „Przyrzekam strzec słabszych. Ale ja nie znam liter.” gracz
 ## Po kielichu (Mateusz, później, razem z linią rodziny)
 - Mateusz: „Tu są imiona, młody. Pierwsze: Bogna, od kowala.”
 
-## Rzeczy po rycerzu (ustalone, do wdrożenia)
+## Rzeczy po rycerzu (wdrożone w v47.0)
+Wdrożenie: `assets/js/rycerz-v47.js`. Hełm Pana Dobromira: Życie +8, Parowanie +3 (poziom 5, Siła 6). Napierśnik Pana Dobromira: Życie +12, Parowanie +2, Regeneracja −1 (poziom 5, Siła 7). Po zbirze: pałka albo puginał i czapka, kaptur albo puklerz, losowej jakości. Liczby tymczasowe. Odkup sprzedanych rzeczy dojdzie razem z handlem.
+
 Zastępuje „Weź miecz i księgę” oraz „Hełm i zbroja są zbyt duże… Zabierasz miecz i księgę”.
 - farewell, krok 1, Dobromir: „Weź księgę. Miecz, tarczę, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz.”
 - farewell, krok 2, narracja: „Zawijasz rzeczy mistrza w derkę i troczysz do juków. Przy jednym ze zbirów znajdujesz broń i kawałek rynsztunku. Na początek musi wystarczyć.”

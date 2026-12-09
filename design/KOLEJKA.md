@@ -10,7 +10,6 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 - 2. Grafiki (Opus). Projekt do oceny, nie kod w grze.
 
 **Zacznij od planu lub pytania do użytkownika:**
-- Prolog: rzeczy po rycerzu (Opus). Potrzebuje potwierdzenia statystyk i ceny odkupu.
 - 3. Dziennik zadań i sława (Opus). Najpierw plan do akceptacji.
 - Mikstury (Opus). Najpierw potwierdzenie ustaleń.
 
@@ -19,10 +18,6 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 - Scena Mateusza z tarczą. Czeka na zatwierdzenie.
 
 ## Opisy zadań
-
-### [ ] Prolog: rzeczy po rycerzu (Opus, zrób przed krokiem 2)
-Czytaj: design/PROLOG.md (sekcja „Rzeczy po rycerzu”), design/ZARYS.md, design/DIALOG.md.
-Wdróż nowe kwestie i mechanikę: rzeczy mistrza w jukach, broń i część kompletu po zbirze (tarczę też zabiera gracz). Sceny Mateusza z tarczą nie wdrażaj, dopóki użytkownik jej nie zatwierdzi. Sprzedane rzeczy mistrza da się odkupić. Zadbaj o stare zapisy i wariant z pominiętym tutorialem. Statystyki hełmu i zbroi oraz cenę odkupu zaproponuj i potwierdź z użytkownikiem. Utrata sławy przy sprzedaży dopiero po kroku 3.
 
 ### [ ] 2. Grafiki (Opus)
 Czytaj: design/STYL.md, design/ZADANIA.md.
@@ -42,6 +37,7 @@ Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw
 
 ## Zrobione
 
+- [x] Prolog: rzeczy po rycerzu. v47.0 (`rycerz-v47.js`). Statystyki hełmu i napierśnika wybrał Claude (użytkownik: „na razie losowo”), do dostrojenia. Odkup czeka na handel u Kupca.
 - [x] UI: ekrany poziome. v46.7 nagłówek okna gry, v46.8 sakwa i Opcje w rogu okna gry, nowe Opcje, zwarta rozmowa, Mapa i Świat w dwóch kolumnach, v46.9 karty w walce i ramka z proporcji ekranu, v46.10 naprawa zmiany układu na telefonie. Zaakceptowane.
 - [x] UI: pusty pas pod sterowaniem na wysokich telefonach. v46.6, zaakceptowane.
 - [x] UI: układ automatyczny pion/poziom, przełącznik w Opcjach. v46.4, zaakceptowane.
