@@ -6,9 +6,6 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 
 ## Co brać teraz
 
-**Czeka na ocenę na telefonie:**
-- UI: ekrany poziome (v46.7–v46.9). Poprawki po uwagach użytkownika.
-
 **Od ręki, bez czekania na użytkownika:**
 - 2. Grafiki (Opus). Projekt do oceny, nie kod w grze.
 
@@ -16,16 +13,12 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 - Prolog: rzeczy po rycerzu (Opus). Potrzebuje potwierdzenia statystyk i ceny odkupu.
 - 3. Dziennik zadań i sława (Opus). Najpierw plan do akceptacji.
 - Mikstury (Opus). Najpierw potwierdzenie ustaleń.
-- UI: poprawki ciemnego motywu (Sonnet). Użytkownik ma listę drobnych poprawek: zapytaj o nią.
 
 **Czeka na użytkownika (nie zaczynaj):**
 - 4. Rodzina z kuźni. Czeka na kroki 2 i 3 oraz akceptację linii rodziny.
 - Scena Mateusza z tarczą. Czeka na zatwierdzenie.
 
 ## Opisy zadań
-
-### [ ] UI: poprawki ciemnego motywu (Sonnet)
-Motyw Gorzkie kakao (v46.3) jest zaakceptowany. Użytkownik poda listę drobnych poprawek. Uwagi z projektu (artefakt): wyłączone opcje za słabe, manekin w Ekwipunku, ikony potraw na ciemnym kaflu.
 
 ### [ ] Prolog: rzeczy po rycerzu (Opus, zrób przed krokiem 2)
 Czytaj: design/PROLOG.md (sekcja „Rzeczy po rycerzu”), design/ZARYS.md, design/DIALOG.md.
@@ -49,7 +42,7 @@ Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw
 
 ## Zrobione
 
-- [x] UI: ekrany poziome. v46.7 nagłówek okna gry, v46.8 sakwa i Opcje w rogu okna gry, nowe Opcje, zwarta rozmowa, Mapa i Świat w dwóch kolumnach, v46.9 karty w walce i ramka z proporcji ekranu. Czeka na ocenę na telefonie.
+- [x] UI: ekrany poziome. v46.7 nagłówek okna gry, v46.8 sakwa i Opcje w rogu okna gry, nowe Opcje, zwarta rozmowa, Mapa i Świat w dwóch kolumnach, v46.9 karty w walce i ramka z proporcji ekranu, v46.10 naprawa zmiany układu na telefonie. Zaakceptowane.
 - [x] UI: pusty pas pod sterowaniem na wysokich telefonach. v46.6, zaakceptowane.
 - [x] UI: układ automatyczny pion/poziom, przełącznik w Opcjach. v46.4, zaakceptowane.
 - [x] UI: ciemny motyw w grze (Gorzkie kakao). v46.3, zaakceptowany, drobne poprawki osobno.
