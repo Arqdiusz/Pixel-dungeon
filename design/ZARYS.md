@@ -16,14 +16,14 @@
 - Na początek gracz walczy tym, co zdobył po zbirach.
 
 ## Propozycje, do potwierdzenia
-- Bękarty: kowalówna, najemnik, mnich, oszust (fałszywy syn). Każdy z własną linią zadań.
+- Bękarty: Bogna, córka z łaźni (pierwsza linia, patrz `design/ZADANIA.md`), potem najemnik, mnich, oszust (fałszywy syn). Każdy z własną linią zadań.
 - Gracz wybiera, komu zdradzi miejsce grobu, czy w ogóle komukolwiek. Zły wybór: rozkopany grób.
 - Miecz i Tarcza Dobromira jako spadek, o który ktoś z bękartów się upomina.
 - Sposób wykonywania zadań daje przydomek (np. Litościwy, Chciwy). Sława otwiera drzwi, np. na dwór.
 - Typy zadań pobocznych: łowy, eskorta, śledztwo, honor, moralne wybory.
 
 ## Do decyzji
-- Córka Dobromira czy wnuczka (córka któregoś bękarta)? Która postać?
+- ~~Córka czy wnuczka~~: rozstrzygnięte 9.12.2026. Bogna (szefowa łaźni) jest córką, Jagna wnuczką i to z nią romans.
 - Za co sława rośnie i spada, co odblokowuje.
 
 ## Kolejność prac

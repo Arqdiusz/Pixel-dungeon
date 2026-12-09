@@ -31,7 +31,7 @@ Zamiast kwestii „Przyrzekam strzec słabszych. Ale ja nie znam liter.” gracz
 - „Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Docierasz do Brzezin. Przydziel dwie lekcje.”
 
 ## Po kielichu (Mateusz, później, razem z linią rodziny)
-- Mateusz: „Tu są imiona, młody. Pierwsze: Bogna, od kowala.”
+- Mateusz: „Tu są imiona, młody. Pierwsze: Bogna, z łaźni.”
 
 ## Rzeczy po rycerzu (wdrożone w v47.0)
 Wdrożenie: `assets/js/rycerz-v47.js`. Hełm Pana Dobromira: Życie +8, Parowanie +3 (poziom 5, Siła 6). Napierśnik Pana Dobromira: Życie +12, Parowanie +2, Regeneracja −1 (poziom 5, Siła 7). Po zbirze: pałka albo puginał i czapka, kaptur albo puklerz, losowej jakości. Liczby tymczasowe. Odkup sprzedanych rzeczy dojdzie razem z handlem.
@@ -52,7 +52,7 @@ Mechanika:
 4. Giermek chowa mistrza i z jego rzeczami jedzie do Brzezin.
 5. Mateusz rozpoznaje tarczę.
 
-## Mateusz rozpoznaje tarczę (propozycja, jeszcze nie wdrażać)
+## Mateusz rozpoznaje tarczę (zatwierdzone 9.12.2026, do wdrożenia)
 - Mateusz: „Stój. Skąd masz tę tarczę?”
 - Mateusz: „Znam to złote pole. Właściciel tej tarczy wyniósł mnie kiedyś z bitwy na plecach.”
 - Mateusz: „Takiej tarczy nikt nie oddaje po dobroci. Jesteś jego giermkiem albo go okradłeś.”

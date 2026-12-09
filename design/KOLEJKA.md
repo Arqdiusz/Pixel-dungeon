@@ -7,6 +7,7 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 ## Co brać teraz
 
 **Od ręki, bez czekania na użytkownika:**
+- Scena Mateusza z tarczą (Sonnet). Zatwierdzona 9.12.2026.
 - 2. Grafiki (Opus). Projekt do oceny, nie kod w grze.
 
 **Zacznij od planu lub pytania do użytkownika:**
@@ -14,21 +15,24 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 - Mikstury (Opus). Najpierw potwierdzenie ustaleń.
 
 **Czeka na użytkownika (nie zaczynaj):**
-- 4. Rodzina z kuźni. Czeka na kroki 2 i 3 oraz akceptację linii rodziny.
-- Scena Mateusza z tarczą. Czeka na zatwierdzenie.
+- 4. Rodzina z łaźni. Czeka na kroki 2 i 3 oraz akceptację linii zadań.
 
 ## Opisy zadań
 
+### [ ] Scena Mateusza z tarczą (Sonnet)
+Czytaj: design/PROLOG.md (sekcje „Mateusz rozpoznaje tarczę” i „Po kielichu”), design/DIALOG.md, kod rozmowy z Mateuszem (`priestDialog` w story.js).
+Wdróż zatwierdzoną scenę: przy pierwszej rozmowie z Mateuszem, jeśli gracz ma tarczę Dobromira w ekwipunku lub jukach, Mateusz ją rozpoznaje, wybór odpowiedzi bez skutków, dalej zwykłe zadanie z kielichem. Po oddaniu kielicha dopisz kwestię o imionach w księdze (pierwsze: Bogna, z łaźni). Stare zapisy mają działać. Teksty po drugiej korekcie jak w CLAUDE.md.
+
 ### [ ] 2. Grafiki (Opus)
 Czytaj: design/STYL.md, design/ZADANIA.md.
-Projekt do oceny, po 3 warianty: Bogna (kowalka ok. 40 lat, córka Dobromira; portret i postać na mapie), grób Dobromira (kopiec pod starym dębem), mała kuźnia Bogny w stylu Brzezin. Nie wdrażaj do gry. Po wyborze użytkownika zapisz wzorce w design/, commit, push.
+Projekt do oceny, po 3 warianty: Bogna (szefowa łaźni ok. 40 lat, córka Dobromira; portret i postać na mapie, opis w `design/ZADANIA.md`), grób Dobromira (kopiec pod starym dębem). Do sprawdzenia: czy istniejący portret Jagny pasuje do córki Bogny. Bez nowych budynków. Nie wdrażaj do gry. Po wyborze użytkownika zapisz wzorce w design/, commit, push.
 Uwaga: rysowanie robi się w osobnej sesji, a Claude z czatu daje do niej dokładny tekst do wklejenia.
 
 ### [ ] 3. Dziennik zadań i sława (Opus)
 Czytaj: design/ZARYS.md, design/ZADANIA.md.
 Dziennik wielu zadań i licznik sławy, z migracją starych zapisów. Zadanie z kielichem ma działać jak dotąd. Bez nowych zadań. Najpierw pokaż krótki plan i poczekaj na akceptację.
 
-### [ ] 4. Rodzina z kuźni (Opus, po krokach 2 i 3)
+### [ ] 4. Rodzina z łaźni (Opus, po krokach 2 i 3)
 Czytaj: design/ZARYS.md, design/ZADANIA.md, design/PROLOG.md.
 Najpierw przejdź z użytkownikiem linię rodziny i poczekaj na akceptację (zadania są propozycjami). Potem grób, pierwsze dwa zadania i scena u Mateusza.
 
