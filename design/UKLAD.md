@@ -35,7 +35,7 @@ Mapa (zakładki lokalna i świat), Opcje, sklepy i usługi NPC, walka (oś tury 
 ### Stan kolorów (do uporządkowania)
 Są zmienne w `:root`: `--parch`, `--parch2`, `--p`, `--onbg`, `--onbgmut`, `--ink`, `--mut`, `--line`, `--frame`, `--leather`, `--leather2`, `--gold`, `--wax`, `--wax2`, `--hp`, `--sta`, `--horse`, `--good`, `--bad`, `--blue`, `--rc` (rzadkość) i `--gc-edge`. Oprócz nich w CSS jest ok. 190 kolorów wpisanych na sztywno (game.css 68, ui-v40.css 68, ui-v39.css 48, dialog-v45.css 5, viewport.css 3), głównie odcienie pergaminu i brązu.
 
-### Projekt palet (9.12, czeka na wybór)
+### Projekt palet (9.12, wybrane: Gorzkie kakao)
 Artefakt „Ciemny motyw — trzy palety” (link w CLAUDE.md, Status). Zrzuty z gry: 6 ekranów (gra, Ekwipunek, Postać, Obóz, rozmowa, walka), pion i poziom, jasny + 3 palety. Ciemne wersje zrobił prototyp `design/ciemny-motyw/dark-proto.js` (przemapowanie kolorów policzonych przez przeglądarkę, nie trafia do gry), parametry palet w `palettes.js`, zrzuty `shots.js` (serwer na porcie 8765, `OUT=.scratch/ciemny/out node design/ciemny-motyw/shots.js`).
 
 | Zmienna | Jasny | Gorzkie kakao | Ciemny orzech | Węgiel z miedzią |
@@ -65,7 +65,10 @@ Uwagi z zrzutów, do uwzględnienia przy wdrożeniu:
 - Wosk, złoto i paski zostają. W Węglu złoto → miedź (także pasek staminy).
 - Kontrast: tekst 10–11:1, drugorzędny 7–8:1, imię w rozmowie i dobrze/źle ≥ 4,7:1.
 
-**Wybrana paleta:** (do wpisania po decyzji użytkownika)
+**Wybrana paleta: Gorzkie kakao** (decyzja użytkownika 9.12). Cały ciemny motyw robimy w tej palecie: wartości z kolumny „Gorzkie kakao” w tabeli wyżej, parametry w `design/ciemny-motyw/palettes.js` (`kakao`). Przy wdrożeniu:
+- `--leather2` w kakao (`#1b1310`) prawie nie różni się od `--leather` (`#18110e`); dać mu wyraźnie jaśniejszy odcień (ok. `#24180f`).
+- Panel słabiej odcina się od skóry wokół niż w innych paletach; ramka `--frame` (`#493529`) ma to nadrabiać, sprawdzić na zrzutach.
+- Kolory, których tabela nie obejmuje (ok. 190 wpisanych na sztywno), przelicza ta sama funkcja co w `dark-proto.js` z parametrami `kakao`, potem ręczna poprawka tam, gdzie zrzut wygląda źle.
 
 ### Plan
 1. **Projekt najpierw w artefakcie** (zasada: nowy wygląd do oceny przed wdrożeniem). 2–3 palety ciemnego brązu (np. gorzki kakao, ciemny orzech, węgiel z miedzią), pokazane na tych samych ekranach: gra, Ekwipunek, Postać, Obóz, okno rozmowy, walka. Wybór użytkownika, dopiero potem kod.
