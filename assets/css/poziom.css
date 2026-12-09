@@ -31,3 +31,14 @@ html.poziom body.v40 dialog#dialog:not(.pz-wide):not(.cv45){max-height:94vh!impo
 html.poziom body.v40 dialog#dialog.pz-wide .x40,html.poziom body.v40 dialog#dialog.pz-wide #closeX{transform:scale(.8);transform-origin:top right}
 html.poziom body.v40 dialog#dialog.pz-wide .pzR{padding-right:44px}
 html.poziom .pzR .grid40{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+
+/* Nagłówek w poziomie (v46.7): miejsce, czas i runda pod portretem, na całą szerokość lewej kolumny, każde w swoim wierszu.
+ * Obok portretu zostaje tylko imię i poziom; w pionie bez zmian (jedna linia z kropkami). */
+html.poziom body.v39 #head39{flex-wrap:wrap;row-gap:6px}
+html.poziom body.v39 .who39{display:contents}
+html.poziom body.v39 .name39{flex:1;min-width:0}
+html.poziom body.v39 #lvl39{display:inline-block;margin-top:4px}
+html.poziom body.v39 #sub39{order:5;flex:0 0 100%;margin:0;white-space:normal;overflow:visible;font-size:14px;line-height:1.35}
+html.poziom body.v39 #sub39 .dot39{display:none}
+html.poziom body.v39 #sub39 .loc39{display:block;color:var(--onbg);font-weight:700}
+html.poziom body.v39 #sub39 .when39,html.poziom body.v39 #sub39 .fight39{display:block}

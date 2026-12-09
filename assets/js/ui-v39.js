@@ -358,7 +358,9 @@
     $('name39').textContent = a.name || 'Giermek';
     $('lvl39').textContent = 'LVL ' + (a.level || 1);
     const where = $('location').textContent.trim(), when = $('clock').textContent.trim();
-    $('sub39').innerHTML = esc(where) + (when ? ' · ' + esc(when) : '') + (fighting() ? ' · <b>walka ' + (a.mounted ? 'konna' : 'piesza') + ', runda ' + (S.combat.round || 1) + '</b>' : '');
+    // Każda część w osobnym spanie: w pionie jedna linia z kropkami, w poziomie osobne wiersze (poziom.css).
+    const dot = '<span class="dot39"> · </span>';
+    $('sub39').innerHTML = '<span class="loc39">' + esc(where) + '</span>' + (when ? dot + '<span class="when39">' + esc(when) + '</span>' : '') + (fighting() ? dot + '<span class="fight39"><b>walka ' + (a.mounted ? 'konna' : 'piesza') + ', runda ' + (S.combat.round || 1) + '</b></span>' : '');
     if (window.Chars39) {
       const f = Chars39.svgFor('hero', 'face');
       if ($('face39').dataset.k !== f.length + '') { $('face39').innerHTML = f; $('face39').dataset.k = f.length + ''; }

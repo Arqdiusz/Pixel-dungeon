@@ -5,6 +5,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v46.7 — w poziomie widać miejsce, dzień i godzinę ✅
+
+**Data:** 2026-12-09
+
+- Poziom: linia pod imieniem („Wioska Brzeziny · Dzień 1 · 08:00 · Poranek”) była ucinana do samej nazwy miejsca, bo obok portretu i przycisku menu zostawało jej ok. 90 px. Teraz schodzi pod portret na całą szerokość lewej kolumny: miejsce (pogrubione), pod nim dzień, godzina i pora dnia, w walce jeszcze „walka konna/piesza, runda N” (`ui-v39.js`, `poziom.css`).
+- Pion bez zmian.
+
 ## v46.6 — kolumna wyśrodkowana na wysokich telefonach ✅
 
 **Data:** 2026-12-09

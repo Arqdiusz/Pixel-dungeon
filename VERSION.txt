@@ -1,1 +1,1 @@
-v46.6 — Kolumna wyśrodkowana na wysokich telefonach (bez pustego pasa pod sterowaniem)
+v46.7 — W poziomie widać miejsce, dzień i godzinę
