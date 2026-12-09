@@ -37,21 +37,33 @@ v46 (posiłki 2, `meals-v44.js`, `design/OBOZ.md`): nowe przepisy i składniki, 
 v46.1 (test): układ poziomy na stronie `poziom.html` (`poziom.css`, `poziom.js`, klasa `html.poziom` z `?poziom=1`). Kolumny: bohater i krzyżak · okno gry · akcje. Duże panele na cały ekran w dwóch kolumnach. Zwykła gra bez zmian.
 
 ## Do zrobienia
-- **Pion + poziom i ciemny motyw (ustalone 9.12):** plan w `design/UKLAD.md`, kroki w `design/KOLEJKA.md` (sekcje „UI: …"). Kolejność: projekt ciemnego motywu w artefakcie, porządek w zmiennych kolorów, motyw w grze, układ automatyczny, dopracowanie ekranów poziomych.
-- **Układ poziomy (test v46.1):** użytkownik ocenia `poziom.html` na telefonie. Jeśli zostaje: dopracować panele (Mapa, Opcje, sklepy NPC), walkę (oś tury, karta wroga), rozmiar ramki pod różne proporcje ekranu, potem zdecydować, czy poziomy staje się główny.
-- Posiłki 2 (przepisy, czas bonusu, sytość, limity, odnawianie zbiorów, błąd odpoczynku głodnego): `design/KOLEJKA.md`, spec w `design/OBOZ.md`.
-- Fabuła i zadania: bękarty Dobromira, sława, romans. Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) w `design/PROLOG.md`. Następny krok: `design/KOLEJKA.md`, „Prolog: rzeczy po rycerzu”.
-- Okno rozmowy v45: ocenić na telefonie (wysokość kadru, długie listy odpowiedzi w sklepach NPC).
-- **Najpierw (nowa sesja, ustalenia na czacie):** mikstury. Dwa stałe sloty w pasie (życie, stamina) odnawiane i działające wg jakości, trzeci slot w lepszym pasie na wzmocnienie Siły/STA/Parowania. Z pasa bez tury, z sakwy za turę. Kierunek w `design/OBOZ.md`.
+Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
+
+**UI (ustalone 9.12, kroki w `design/KOLEJKA.md`, sekcja „UI: …”, plan w `design/UKLAD.md`)**
+- Kolejność: porządek w zmiennych kolorów, projekt ciemnego motywu w artefakcie, motyw w grze, układ automatyczny pion/poziom, pusty obszar pod sterowaniem na wysokich telefonach, dopracowanie ekranów poziomych.
 - Ikony potraw (pieczone mięso, suszone grzyby i owoce, zupy) jako projekt w artefakcie; teraz tymczasowe przyciemnione surowce.
-- Posiłki 2 (v46): przetestować na telefonie, dostroić liczby (`design/OBOZ.md`). Później ryby (wędka) i kasza (zakup we wsi).
+
+**Do oceny przez użytkownika na telefonie (bez tego CC nie ruszy dalej)**
+- Układ poziomy (test v46.1, `poziom.html`). Jeśli zostaje: dopracować panele (Mapa, Opcje, sklepy NPC), walkę (oś tury, karta wroga), rozmiar ramki pod różne proporcje ekranu, potem zdecydować, czy poziomy staje się główny.
+- Okno rozmowy v45 (wysokość kadru, długie listy odpowiedzi w sklepach NPC).
+- Nowy układ UI v42 (róg okna gry, kronika, menu). Ewentualnie dalsze porządki w pasku akcji.
+- Posiłki 2 (v46): przetestować i dostroić liczby (`design/OBOZ.md`). Później ryby (wędka) i kasza (zakup we wsi).
+- Polowanie i zbieractwo (v43): przetestować i dostroić liczby.
+
+**Fabuła i zadania**
+- Bękarty Dobromira, sława, romans. Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) w `design/PROLOG.md`. Następny krok: `design/KOLEJKA.md`, „Prolog: rzeczy po rycerzu”.
+- Zadania: Miecz i Tarcza Dobromira, Skóra Alfy (wilk alfa), Trzewiki Gońca (eskorta Kupca).
+
+**Mechaniki**
+- **Najpierw (nowa sesja, ustalenia na czacie):** mikstury. Dwa stałe sloty w pasie (życie, stamina) odnawiane i działające wg jakości, trzeci slot w lepszym pasie na wzmocnienie Siły/STA/Parowania. Z pasa bez tury, z sakwy za turę. Kierunek w `design/OBOZ.md`.
+- „Odeślij konia z walki”.
+- Polowanie, dalej: ukrywanie się w krzakach i atak z zaskoczenia (osobna sesja), łuk w walce (bez strzał, koszt STA, obrażenia od STA), turniej strzelecki. Plan w `design/POLOWANIE.md`.
+- Na później (osobny czat): łuk na wyposażeniu, wybór atak ręczny / dystansowy bez tury na zmianę broni.
+- Założenia: profesje NPC i podstawowe wytwarzanie bohatera (co umie sam, a co tylko u fachowców). Osobna sesja.
+- Liczba poziomów gry (do ustalenia).
+
+**Świat**
 - Średnie miasto pod zamkiem: projekt w artefakcie z generatora miejskiego, potem wdrożenie. Zamek jako osobna plansza.
 - Trzy poziomy osad (mała, średnia, duża) dla wsi i miast, obozy między nimi.
 - Przepisać las, młyn, łąki i strażnicę w stylu wsi.
-- Zadania: Miecz i Tarcza Dobromira, Skóra Alfy (wilk alfa), Trzewiki Gońca (eskorta Kupca).
-- „Odeślij konia z walki". Naprawić puste miejsce pod sterowaniem. Liczba poziomów gry (do ustalenia).
-- Ocenić nowy układ UI na telefonie (róg okna gry, kronika, menu). Ewentualnie dalsze porządki w pasku akcji.
 - Handel i usługi NPC wsi (kowal, karczma, łaźnia, zielarka).
-- Polowanie i zbieractwo (v43): przetestować na telefonie, dostroić liczby. Dalej: ukrywanie się w krzakach i atak z zaskoczenia (osobna sesja), łuk w walce (bez strzał, koszt STA, obrażenia od STA), turniej strzelecki. Plan w `design/POLOWANIE.md`.
-- Na później (osobny czat): łuk na wyposażeniu, wybór atak ręczny / dystansowy bez tury na zmianę broni.
-- Założenia: profesje NPC i podstawowe wytwarzanie bohatera (co umie sam, a co tylko u fachowców). Osobna sesja.
