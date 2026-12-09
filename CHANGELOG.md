@@ -5,6 +5,21 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v46.3 — ciemny motyw (Gorzkie kakao) ✅
+
+**Data:** 2026-12-09
+
+- Nowy ciemny motyw w palecie Gorzkie kakao (wybranej na projekcie): klasa `html.ciemny` nadpisuje zmienne z `assets/css/theme.css` (323 wartości, wygenerowane z palety przez `design/ciemny-motyw/gen-ciemny.js`, ręczne poprawki w bloku „ręczne” na końcu pliku).
+- Przełącznik **Motyw: Auto / Jasny / Ciemny** w panelu Opcje (`assets/js/motyw-v46.js`, `assets/css/motyw-v46.css`). Auto idzie za ustawieniem systemu i reaguje na jego zmianę na żywo. Zapis w `localStorage` (`giermekMotyw`). Mały skrypt w `<head>` `game.html` ustawia klasę przed pierwszym rysowaniem, więc nie ma błysku jasnego motywu.
+- `Kolor('--nazwa')` czyta zmienną z aktualnego motywu dla canvasu i HTML budowanego w JS. Na nim działają: mapa lokalna (zmienne `--mapa-…`), kolory rzadkości przedmiotów (`--rar0…4`), legenda mapy, pasek energii Chabera.
+- Role: użycia `var(--ink)` itp. w roli innej niż naturalna (np. tło plakietki) przełączone na warianty `-bg`, `-ln`, `-sh`, `-fg` (25 miejsc, 9 nowych zmiennych), żeby w ciemnym motywie tło nie stawało się jasne.
+- Wyłączone elementy w ciemnym motywie mają mniejszą przezroczystość (tekst czytelny). Kontrast tekstu we wszystkich 15 ekranach, pion i poziom: 0 tekstów poniżej 4,5:1 (`tools/kontrast.js`).
+- Naprawa błędu (też w jasnym motywie): kafel juków w Ekwipunku używał `var(--r)`, które jest też rozmiarem okrągłych przycisków (43 px), więc dostawał wewnętrzny cień w kolorze tekstu. Teraz ma własny `--r`, jak pozostałe sloty (brązowy pasek u dołu zamiast zalewki).
+- Jasny motyw poza tym bez zmian: obliczone style 17 836 elementów identyczne z v46.2 (`tools/porownaj-style.js`), poza kaflem juków i nowym wierszem w Opcjach. Test przełącznika: `tools/test-motyw.js`.
+- Nie ruszone: grafika świata, postacie, portrety, minimapy starego typu i inne rysunki w JS (wyglądają dobrze na ciemnym tle), `viewport.css` (ramka strony).
+
+---
+
 ## v46.2 — porządek w zmiennych kolorów (bez zmian wyglądu) ✅
 
 **Data:** 2026-12-09

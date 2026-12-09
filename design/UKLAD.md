@@ -66,7 +66,7 @@ Uwagi z zrzutów, do uwzględnienia przy wdrożeniu:
 - Wosk, złoto i paski zostają. W Węglu złoto → miedź (także pasek staminy).
 - Kontrast: tekst 10–11:1, drugorzędny 7–8:1, imię w rozmowie i dobrze/źle ≥ 4,7:1.
 
-**Wybrana paleta: Gorzkie kakao** (decyzja użytkownika 9.12). Cały ciemny motyw robimy w tej palecie: wartości z kolumny „Gorzkie kakao” w tabeli wyżej, parametry w `design/ciemny-motyw/palettes.js` (`kakao`). Przy wdrożeniu:
+**Wybrana paleta: Gorzkie kakao** (decyzja użytkownika 9.12, wdrożona w v46.3: blok `html.ciemny` w `theme.css`, generator `design/ciemny-motyw/gen-ciemny.js`, ręczne poprawki w bloku „ręczne” tamże, przełącznik w Opcjach, `Kolor('--nazwa')` dla JS). Cały ciemny motyw robimy w tej palecie: wartości z kolumny „Gorzkie kakao” w tabeli wyżej, parametry w `design/ciemny-motyw/palettes.js` (`kakao`). Przy wdrożeniu:
 - `--leather2` w kakao (`#1b1310`) prawie nie różni się od `--leather` (`#18110e`); dać mu wyraźnie jaśniejszy odcień (ok. `#24180f`).
 - Panel słabiej odcina się od skóry wokół niż w innych paletach; ramka `--frame` (`#493529`) ma to nadrabiać, sprawdzić na zrzutach.
 - Kolory, których tabela nie obejmuje (ok. 190 wpisanych na sztywno), przelicza ta sama funkcja co w `dark-proto.js` z parametrami `kakao`, potem ręczna poprawka tam, gdzie zrzut wygląda źle.
@@ -78,7 +78,7 @@ Uwagi z zrzutów, do uwzględnienia przy wdrożeniu:
 4. **Elementy rysowane w JS/SVG** (ikony, `Chars39`, kafelki ekwipunku, tła kart): sprawdzić, czy nie mają jasnego tła wpisanego w kodzie (`fill`, `style`). Ikony potraw i przedmiotów muszą dobrze wyglądać na ciemnym tle (obrys lub jaśniejsze tło kafla).
 5. **Okno gry** (mapa, postacie): bez zmian, to płaszczyzna z gry. Ewentualnie tylko ramka i HUD.
 6. **Kontrast**: tekst na tle co najmniej 4,5:1 (ciemny tekst na jasnym i jasny na ciemnym). Sprawdzić zrzutami.
-7. **Przełącznik**: w Opcjach, zapis w `localStorage`, zastosowanie przed pierwszym rysowaniem (mały skrypt w `<head>`, żeby nie było błysku jasnego motywu).
+7. **Przełącznik** (zrobiony w v46.3): w Opcjach, zapis w `localStorage`, zastosowanie przed pierwszym rysowaniem (mały skrypt w `<head>`, żeby nie było błysku jasnego motywu).
 
 ## Kolejność prac (patrz KOLEJKA.md)
 1. Projekt ciemnego motywu w artefakcie (Opus).

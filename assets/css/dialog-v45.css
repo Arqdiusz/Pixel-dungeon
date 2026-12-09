@@ -17,6 +17,6 @@ body.v40 #dialogBody p.cv45fine{font:14px/1.5 var(--body)!important;color:var(--
 body.v40 .cv45choices .choices button{min-height:52px}
 .cv45nav{flex:none;display:flex;align-items:center;gap:8px}
 .cv45cnt{flex:1;text-align:center;font:500 13px var(--body);color:var(--k-6b5636-fg)}
-body.v40 dialog#dialog.cv45 button.cv45next{color:var(--onwax)!important;background:var(--wax)!important;border-color:var(--waxdk)!important;box-shadow:inset 0 0 0 2px var(--wax2)!important;font-size:17px}
+body.v40 dialog#dialog.cv45 button.cv45next{color:var(--onwax)!important;background:var(--wax)!important;border-color:var(--waxdk)!important;box-shadow:inset 0 0 0 2px var(--wax2-sh)!important;font-size:17px}
 body.v40 dialog#dialog.cv45 button.cv45back:disabled{visibility:hidden}
 .cv45root:focus{outline:none}

@@ -6,8 +6,8 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 ## Struktura plików
 - `index.html`, `game.html`: ramka 420×840 i właściwa gra (lista skryptów, kolejność ma znaczenie).
 - `assets/js/*.js`: klasyczne skrypty `defer`, bez import/export. Rdzeń: core, world-1/2, combat, story, equipment, ui, render-1/2, init-01..03. Warstwy wersji: v33-world, dialog-v45 (okno rozmowy), travel/survival/turnbased/ui/cards/eq/items-v3x..v40, chars-v39 (postacie SVG), village-v41 (wieś).
-- `assets/css/`: theme.css (wszystkie kolory jako zmienne, ładowany pierwszy), game.css, ui-v39.css, ui-v40.css, dialog-v45.css, poziom.css, viewport.css.
-- `design/`: zaakceptowane wzorce, `STYL.md` i `zrodla/` (pełne generatory postaci, twarzy, ekwipunku, karty wroga). `CODE-MAP.md`: gdzie jest dana funkcja. `CHANGELOG.md`, `VERSION.txt`. `tools/bump-version.py`.
+- `assets/css/`: theme.css (wszystkie kolory jako zmienne + blok `html.ciemny`, ładowany pierwszy), motyw-v46.css, game.css, ui-v39.css, ui-v40.css, dialog-v45.css, poziom.css, viewport.css.
+- `design/`: zaakceptowane wzorce, `STYL.md` i `zrodla/` (pełne generatory postaci, twarzy, ekwipunku, karty wroga). `CODE-MAP.md`: gdzie jest dana funkcja. `CHANGELOG.md`, `VERSION.txt`. `tools/bump-version.py`, `tools/porownaj-style.js` (jasny motyw bez zmian), `tools/kontrast.js`, `tools/test-motyw.js`.
 - `.scratch/` (gitignore): brudnopisy i skrypty zrzutów ekranu Playwright.
 
 ## Zasady
@@ -21,11 +21,11 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - Nowy wygląd najpierw jako projekt do oceny w artefakcie, dopiero po akceptacji do gry.
 - Zapisy gracza są w localStorage. Zmiana map wymaga migracji stanu (patrz `upgradeState41`).
 - NPC nie wchodzą za budynki. Zwierzęta w tle nie zajmują pól.
-- Każdy nowy lub zmieniany ekran ma działać w pionie i w poziomie oraz w jasnym i ciemnym motywie. Kolory tylko ze zmiennych z `theme.css`, nie nowe `#rrggbb` (nowy kolor = nowa zmienna w `theme.css`). Szczegóły i plan: `design/UKLAD.md`.
+- Każdy nowy lub zmieniany ekran ma działać w pionie i w poziomie oraz w jasnym i ciemnym motywie. Kolory tylko ze zmiennych z `theme.css`, nie nowe `#rrggbb` (nowy kolor = nowa zmienna w `theme.css` z wartością jasną i ciemną; w JS `Kolor('--nazwa')`). Szczegóły i plan: `design/UKLAD.md`.
 - Nazwy: **okno gry** = kwadrat z planszą, po której chodzi bohater (`#view`). **Mapa** = okno otwierane ikoną kompasu, zakładki „Mapa lokalna" i „Świat i zadania" (mapa świata).
 - Testy: zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
 
-## Status (v46.2)
+## Status (v46.3)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42: menu z 4 pozycjami (Postać, Ekwipunek, Chaber, Opcje), zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: pusty obszar pod sterowaniem na wysokich telefonach. Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
@@ -35,11 +35,12 @@ v44.1: nowe dialogi prologu (cel podróży Dobromira, dzieci w księdze, kopiec 
 v45 (`dialog-v45.js`, `design/DIALOG.md`): okno rozmowy jako stały kadr na dole kolumny, kwestie jedna po drugiej (Dalej/Wstecz), lista odpowiedzi; przechwytuje `say/para/choices/progress`, więc obejmuje wszystkie sceny i NPC. Wybór odpowiedzi w pożegnaniu Dobromira (bez skutków).
 v46 (posiłki 2, `meals-v44.js`, `design/OBOZ.md`): nowe przepisy i składniki, bonus 24 h z obozu / 12 h na drogę (sen go nie kasuje), sytość z karami od 3 (−2/−3 odnawiania STA, −25%/−50% maks. STA, przy 5 brak odnawiania), przekąski z owoców i warzyw do 50% życia, dzikie zbiory co 3 dni, głodny nie leczy się przy żadnym odpoczynku. Suszone owoce usunięte (migracja).
 Projekt ciemnego motywu (9.12, bez zmian w grze): artefakt [Ciemny motyw — trzy palety](https://claude.ai/artifact/SgkHjmRecrdYS4ixnAGryf), wybrana paleta **Gorzkie kakao**, tabela zmiennych w `design/UKLAD.md`, prototyp zrzutów w `design/ciemny-motyw/`.
-v46.2: wszystkie kolory CSS jako zmienne w `assets/css/theme.css` (jasny motyw bez zmian, sprawdzone `tools/porownaj-style.js`). Kolory w JS interfejsu (`eq-v40`, `ui-v39`, `init-03`, `combatfx-v38`…) jeszcze nie.
+v46.3: **ciemny motyw** (Gorzkie kakao): `html.ciemny` w `theme.css`, przełącznik Motyw Auto/Jasny/Ciemny w Opcjach (`motyw-v46.js`, zapis `giermekMotyw`), `Kolor('--nazwa')` czyta zmienne w JS (mapa lokalna, rzadkość). Kontrast sprawdzony `tools/kontrast.js`, przełącznik `tools/test-motyw.js`. Naprawiony kafel juków (kolizja `--r`).
+v46.2: wszystkie kolory CSS jako zmienne w `assets/css/theme.css` (jasny motyw bez zmian, sprawdzone `tools/porownaj-style.js`). Grafika w JS (świat, postacie, portrety) ma własne kolory i się nie zmienia z motywem.
 v46.1 (test): układ poziomy na stronie `poziom.html` (`poziom.css`, `poziom.js`, klasa `html.poziom` z `?poziom=1`). Kolumny: bohater i krzyżak · okno gry · akcje. Duże panele na cały ekran w dwóch kolumnach. Zwykła gra bez zmian.
 
 ## Do zrobienia
-- **Pion + poziom i ciemny motyw (ustalone 9.12):** plan w `design/UKLAD.md`, kroki w `design/KOLEJKA.md` (sekcje „UI: …"). Paleta wybrana: **Gorzkie kakao** (`design/UKLAD.md`). Porządek w zmiennych kolorów zrobiony (v46.2). Dalej: motyw w grze (Gorzkie kakao, `html.ciemny` + przełącznik + kolory w JS), układ automatyczny, dopracowanie ekranów poziomych.
+- **Pion + poziom i ciemny motyw (ustalone 9.12):** plan w `design/UKLAD.md`, kroki w `design/KOLEJKA.md` (sekcje „UI: …"). Paleta wybrana: **Gorzkie kakao** (`design/UKLAD.md`). Porządek w zmiennych (v46.2) i ciemny motyw w grze (v46.3) zrobione; **użytkownik ocenia ciemny motyw na telefonie**. Dalej: układ automatyczny, dopracowanie ekranów poziomych.
 - **Układ poziomy (test v46.1):** użytkownik ocenia `poziom.html` na telefonie. Jeśli zostaje: dopracować panele (Mapa, Opcje, sklepy NPC), walkę (oś tury, karta wroga), rozmiar ramki pod różne proporcje ekranu, potem zdecydować, czy poziomy staje się główny.
 - Posiłki 2 (przepisy, czas bonusu, sytość, limity, odnawianie zbiorów, błąd odpoczynku głodnego): `design/KOLEJKA.md`, spec w `design/OBOZ.md`.
 - Fabuła i zadania: bękarty Dobromira, sława, romans. Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) w `design/PROLOG.md`. Następny krok: `design/KOLEJKA.md`, „Prolog: rzeczy po rycerzu”.

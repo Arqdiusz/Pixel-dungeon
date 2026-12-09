@@ -7,7 +7,7 @@ body.v40{
 /* ── Okno dialogowe: pergaminowy arkusz ─────────────────────────────── */
 body.v40 dialog#dialog{box-sizing:border-box;width:min(560px,calc(100vw - 16px))!important;max-width:none;max-height:calc(100dvh - 16px)!important;padding:0!important;
   color:var(--ink)!important;background:var(--parch)!important;border:2px solid var(--frame)!important;border-radius:3px!important;
-  box-shadow:inset 0 0 0 3px var(--parch),inset 0 0 0 4px var(--edge),0 15px 60px var(--k-000b-sh)!important;overflow:hidden!important;font-family:var(--body)}
+  box-shadow:inset 0 0 0 3px var(--parch-sh),inset 0 0 0 4px var(--edge),0 15px 60px var(--k-000b-sh)!important;overflow:hidden!important;font-family:var(--body)}
 body.v40 dialog#dialog[open]{display:flex;flex-direction:column}
 body.v40 dialog#dialog::backdrop{background:var(--k-rgba-20-12-6-p72-bg)}
 body.v40 #dialogTitle{flex:none;margin:0!important;padding:16px 64px 10px 18px!important;font:700 27px/1.1 var(--disp)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important;letter-spacing:0}
@@ -32,15 +32,15 @@ body.v40 #dialogBody .num.heal{color:var(--good)}body.v40 #dialogBody .num.enemy
 /* Przyciski w oknach i kartach */
 body.v40 dialog button,body.v40 .b40{font-family:var(--body);color:var(--ink)!important;background:var(--parch2)!important;border:2px solid var(--frame)!important;border-radius:3px!important;box-shadow:none!important;margin:0!important;min-height:44px;padding:8px 14px;font-weight:700;font-size:15px;cursor:pointer;text-shadow:none!important}
 @media (hover:hover){body.v40 dialog button:hover:not(:disabled):not(.selected):not(.active):not(.p):not(.on):not(.warn):not([aria-pressed="true"]):not(#progressButton),body.v40 .b40:hover:not(:disabled):not(.p):not(.warn){background:var(--k-fbf3df-bg)!important}}
-body.v40 dialog button:focus-visible,body.v40 .b40:focus-visible,body.v40 .t40:focus-visible,body.v40 .fr40:focus-visible{outline:3px solid var(--blue)!important;outline-offset:2px}
+body.v40 dialog button:focus-visible,body.v40 .b40:focus-visible,body.v40 .t40:focus-visible,body.v40 .fr40:focus-visible{outline:3px solid var(--blue-ln)!important;outline-offset:2px}
 body.v40 dialog button:disabled,body.v40 .b40:disabled{opacity:.5;cursor:default}
-body.v40 dialog button.active,body.v40 dialog button.selected,body.v40 dialog button[aria-pressed="true"],body.v40 .b40.p,body.v40 #progressButton{color:var(--onwax)!important;background:var(--wax)!important;border-color:var(--waxdk)!important;box-shadow:inset 0 0 0 2px var(--wax2)!important}
-body.v40 .b40.warn{color:var(--onwax)!important;background:var(--bad)!important;border-color:var(--waxdk)!important}
+body.v40 dialog button.active,body.v40 dialog button.selected,body.v40 dialog button[aria-pressed="true"],body.v40 .b40.p,body.v40 #progressButton{color:var(--onwax)!important;background:var(--wax)!important;border-color:var(--waxdk)!important;box-shadow:inset 0 0 0 2px var(--wax2-sh)!important}
+body.v40 .b40.warn{color:var(--onwax)!important;background:var(--bad-bg)!important;border-color:var(--waxdk)!important}
 body.v40 dialog button .icon{width:20px;height:20px;margin:0}
 
 /* Wybory w rozmowach */
 body.v40 .choices{list-style:none;margin:0!important;padding:0;display:grid;gap:8px}
-body.v40 .choices button{display:flex!important;align-items:flex-start;gap:12px;width:100%;padding:11px 12px!important;text-align:left;font:600 16px/1.35 var(--body)!important;background:var(--parch2)!important;border:1px solid var(--line)!important;border-left:4px solid var(--wax)!important}
+body.v40 .choices button{display:flex!important;align-items:flex-start;gap:12px;width:100%;padding:11px 12px!important;text-align:left;font:600 16px/1.35 var(--body)!important;background:var(--parch2)!important;border:1px solid var(--line)!important;border-left:4px solid var(--wax-ln)!important}
 body.v40 .choices button:disabled{border-left-color:var(--line)!important}
 body.v40 .choiceNo{flex:none;display:grid;place-items:center;width:28px;height:28px;min-width:0;border:0!important;border-radius:50%;background:var(--wax);color:var(--onwax)!important;font:800 14px var(--body)!important}
 body.v40 .choices button:disabled .choiceNo{background:var(--k-a89a80-bg)}
@@ -48,17 +48,17 @@ body.v40 .choiceMeta{display:block!important;margin-top:3px;font:400 13px/1.45 v
 
 /* Mówcy */
 body.v40 .speaker40{display:flex;gap:12px;align-items:flex-start;padding:0!important}
-body.v40 .face40{flex:none;width:72px;height:72px;background:radial-gradient(circle at 50% 40%,var(--k-f7efdc-bg),var(--k-dcc9a1-bg));border:2px solid var(--frame);border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--parch2)}
+body.v40 .face40{flex:none;width:72px;height:72px;background:radial-gradient(circle at 50% 40%,var(--k-f7efdc-bg),var(--k-dcc9a1-bg));border:2px solid var(--frame);border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--parch2-sh)}
 body.v40 .face40 svg{width:100%;height:100%;display:block}
 body.v40 .said40{flex:1;min-width:0;background:var(--parch2);border:1px solid var(--line);border-radius:2px;padding:8px 12px 10px;position:relative}
 body.v40 .said40::before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;background:var(--parch2);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
-body.v40 .speaker40 .name{font:700 19px/1.2 var(--disp)!important;color:var(--wax)!important;margin-bottom:2px}
+body.v40 .speaker40 .name{font:700 19px/1.2 var(--disp)!important;color:var(--wax-fg)!important;margin-bottom:2px}
 body.v40 .speaker40 p{margin:0!important}
 
 /* Zakładki postaci */
 body.v40 .tabs40{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 body.v40 .tabs40 button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 4px;font-size:14px}
-body.v40 .tabs40 button.on{color:var(--onwax)!important;background:var(--wax)!important;border-color:var(--waxdk)!important;box-shadow:inset 0 0 0 2px var(--wax2)!important}
+body.v40 .tabs40 button.on{color:var(--onwax)!important;background:var(--wax)!important;border-color:var(--waxdk)!important;box-shadow:inset 0 0 0 2px var(--wax2-sh)!important}
 body.v40 .tabs40 .icon{width:18px;height:18px}
 body.v40 .tabs{display:flex;gap:6px;margin:0}
 body.v40 .tabs button{flex:1;font-size:14px}
@@ -74,7 +74,7 @@ body.v40 .list40{margin:0;padding-left:18px;font:15px/1.5 var(--body);display:fl
 body.v40 .acts40{display:flex;flex-wrap:wrap;gap:8px}
 body.v40 .acts40 .b40{flex:1 1 auto}
 body.v40 .bad40{color:var(--bad)}
-body.v40 .dot40{width:9px;height:9px;border-radius:50%;background:var(--k-a89a80-bg);box-shadow:0 0 0 1.5px var(--ink);display:inline-block}
+body.v40 .dot40{width:9px;height:9px;border-radius:50%;background:var(--k-a89a80-bg);box-shadow:0 0 0 1.5px var(--ink-sh);display:inline-block}
 body.v40 .dot40.on{background:var(--k-5fae4f-bg)}
 
 /* Ekwipunek: górny pasek, plansza z ramkami */
@@ -83,7 +83,7 @@ body.v40 .gold40{display:flex;align-items:center;gap:5px;color:var(--ink)}
 body.v40 .gold40 svg{width:22px;height:22px}
 body.v40 .gold40 b{font-size:17px}
 body.v40 .lvl40{margin-left:auto}
-body.v40 .board40{position:relative;height:360px;flex:none;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,var(--parch2),var(--k-e2d2ad-bg));border:2px solid var(--frame);border-radius:3px;box-shadow:inset 0 0 0 3px var(--parch),inset 0 0 0 4px var(--edge)}
+body.v40 .board40{position:relative;height:360px;flex:none;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,var(--parch2),var(--k-e2d2ad-bg));border:2px solid var(--frame);border-radius:3px;box-shadow:inset 0 0 0 3px var(--parch-sh),inset 0 0 0 4px var(--edge)}
 body.v40 .board40::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;border-left:1px dashed var(--k-rgba-74-50-32-p22-ln)}
 body.v40 .ghost40{position:absolute;left:50%;top:-151px;width:337px;height:545px;transform:translateX(-50%);opacity:.26;pointer-events:none;filter:grayscale(.15)}
 body.v40 .ghost40 svg{width:100%;height:100%;display:block}
@@ -97,18 +97,19 @@ body.v40 .fr40.empty .gh40 svg{width:100%;height:100%}
 body.v40 .fr40.empty small{font:700 10px var(--body);font-variant:small-caps;letter-spacing:.05em;color:var(--onbgmut);line-height:1}
 body.v40 .fr40.two{opacity:.55}
 body.v40 .fr40[data-slot="ring"].empty small{display:none}
+body.v40 .fr40.juki{--r:var(--k-6b5236-sh)}  /* bez tego --r = 43px (rozmiar przycisków z game.css) i kafel zalewał się kolorem tekstu */
 body.v40 .fr40.juki>svg{width:78%;height:78%}
 body.v40 .fr40.juki.away{opacity:.5}
-body.v40 .bd40{position:absolute;right:-6px;bottom:-7px;padding:1px 5px 2px;font:800 11px/1.2 var(--body);color:var(--onwax);background:var(--ink);border:1px solid var(--k-9a7a45-ln);border-radius:2px}
+body.v40 .bd40{position:absolute;right:-6px;bottom:-7px;padding:1px 5px 2px;font:800 11px/1.2 var(--body);color:var(--onwax);background:var(--ink-bg);border:1px solid var(--k-9a7a45-ln);border-radius:2px}
 body.v40 .fr40[data-slot="belt"]{padding:2px 6px!important}
 body.v40 .fr40[data-slot="belt"].empty small{display:none}
-body.v40 .sw40{position:absolute;left:-6px;top:-7px;width:17px;height:17px;display:grid;place-items:center;font:900 12px/1 var(--body);font-style:normal;color:var(--onwax);background:var(--bad);border:1px solid var(--ink);border-radius:50%}
+body.v40 .sw40{position:absolute;left:-6px;top:-7px;width:17px;height:17px;display:grid;place-items:center;font:900 12px/1 var(--body);font-style:normal;color:var(--onwax);background:var(--bad-bg);border:1px solid var(--ink-ln);border-radius:50%}
 body.v40 .stats40{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;text-align:center}
 body.v40 .stats40.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 body.v40 .stats40>div{background:var(--parch2);border:1px solid var(--line);border-radius:2px;padding:5px 2px}
 body.v40 .stats40 b{display:block;font:800 17px/1.2 var(--body);color:var(--ink)}
 body.v40 .stats40 small{display:block;font:12px/1.2 var(--body);color:var(--mut)}
-body.v40 .sets40{margin:0!important;padding:7px 10px;font:14px/1.45 var(--body)!important;background:var(--k-efe1bd-bg);border:1px solid var(--gold);border-radius:2px}
+body.v40 .sets40{margin:0!important;padding:7px 10px;font:14px/1.45 var(--body)!important;background:var(--k-efe1bd-bg);border:1px solid var(--gold-ln);border-radius:2px}
 
 /* Kafelki przedmiotów */
 body.v40 .grid40{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -223,10 +224,10 @@ body.v40 .helpContent h3{font:700 22px var(--disp)!important}
 body.v40 .helpContent p{font-size:15.5px!important}
 
 /* Mapy */
-body.v40 #localMap{display:block;width:100%;max-height:52dvh;object-fit:contain;image-rendering:pixelated;background:var(--parch);border:2px solid var(--frame);border-radius:3px;box-shadow:inset 0 0 0 2px var(--parch2)}
+body.v40 #localMap{display:block;width:100%;max-height:52dvh;object-fit:contain;image-rendering:pixelated;background:var(--parch);border:2px solid var(--frame);border-radius:3px;box-shadow:inset 0 0 0 2px var(--parch2-sh)}
 body.v40 .legend40{display:flex;flex-wrap:wrap;gap:4px 12px;font:13px var(--body);color:var(--mut)}
 body.v40 .legend40 span{display:flex;align-items:center;gap:5px}
-body.v40 .legend40 i{width:11px;height:11px;border:1px solid var(--ink);display:inline-block}
+body.v40 .legend40 i{width:11px;height:11px;border:1px solid var(--ink-ln);display:inline-block}
 body.v40 .detail40{background:var(--parch2);border:1px solid var(--line);border-radius:2px;padding:8px 12px}
 body.v40 .mapLayout{display:flex!important;flex-direction:column;gap:12px}
 body.v40 .worldGrid{background:var(--k-e2d2ad-bg)!important;border:2px solid var(--frame)!important;border-radius:3px;padding:8px!important;gap:6px!important;grid-template-rows:repeat(4,64px)!important}
@@ -253,17 +254,17 @@ body.v40 dialog#card39 .c39{max-height:calc(100dvh - 24px)}
 /* ── Ekran startowy ────────────────────────────────────────────────── */
 body.v40 #titleScreen{background:var(--k-24170f-bg)}
 body.v40 #titleShade{background:linear-gradient(90deg,var(--k-rgba-24-15-9-p86-bg),var(--k-rgba-24-15-9-p45-bg) 58%,var(--k-rgba-24-15-9-p1-bg)),linear-gradient(0deg,var(--k-rgba-24-15-9-p85-bg),transparent 50%)!important}
-body.v40 #titlePanel{box-sizing:border-box;color:var(--ink);background:var(--parch)!important;border:2px solid var(--frame)!important;border-radius:3px;box-shadow:inset 0 0 0 3px var(--parch),inset 0 0 0 4px var(--edge),0 18px 50px var(--k-000a-sh);font-family:var(--body)}
+body.v40 #titlePanel{box-sizing:border-box;color:var(--ink);background:var(--parch)!important;border:2px solid var(--frame)!important;border-radius:3px;box-shadow:inset 0 0 0 3px var(--parch-sh),inset 0 0 0 4px var(--edge),0 18px 50px var(--k-000a-sh);font-family:var(--body)}
 body.v40 #titlePanel .eyebrow{font:700 12px var(--body);font-variant:small-caps;letter-spacing:.08em;color:var(--mut)}
 body.v40 #titlePanel h1{font-family:var(--disp)!important;font-weight:700;color:var(--ink)!important;text-shadow:none!important;letter-spacing:0}
-body.v40 #titlePanel h2{font:700 21px/1.2 var(--disp)!important;color:var(--wax)!important;margin:6px 0 8px}
+body.v40 #titlePanel h2{font:700 21px/1.2 var(--disp)!important;color:var(--wax-fg)!important;margin:6px 0 8px}
 body.v40 #titlePanel .motto{font:italic 16px/1.5 var(--body)!important;color:var(--mut)!important}
 body.v40 #titleButtons{gap:8px}
 body.v40 #titleButtons button{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;font:700 18px var(--body)!important;color:var(--ink)!important;background:var(--parch2)!important;border:2px solid var(--frame)!important;border-radius:3px!important;box-shadow:none!important;text-align:left}
 @media (hover:hover){body.v40 #titleButtons button:not(#newGameButton):hover:not(:disabled){background:var(--k-fbf3df-bg)!important}}
 body.v40 #titleButtons button:disabled{opacity:.45}
 body.v40 #titleButtons button .icon{width:22px;height:22px}
-body.v40 #titleButtons #newGameButton,body.v40 #titleButtons button.primary{color:var(--onwax)!important;background:var(--wax)!important;border-color:var(--waxdk)!important;box-shadow:inset 0 0 0 2px var(--wax2)!important}
+body.v40 #titleButtons #newGameButton,body.v40 #titleButtons button.primary{color:var(--onwax)!important;background:var(--wax)!important;border-color:var(--waxdk)!important;box-shadow:inset 0 0 0 2px var(--wax2-sh)!important}
 body.v40 #saveSummary{font:13px/1.45 var(--body)!important;color:var(--mut)!important}
 body.v40 #saveSummary *{color:inherit}
 body.v40 #saveSummary button{font:700 13px var(--body)!important;color:var(--ink)!important;background:var(--parch2)!important;border:1px solid var(--frame)!important;border-radius:2px!important;padding:3px 8px!important;min-height:0}

@@ -68,5 +68,6 @@
     new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) { mapEl(n, P); n.querySelectorAll('*').forEach(e => mapEl(e, P)); } })
       .observe(document.body, { childList: true, subtree: true });
   };
+  window.__darkMapStr = (str, role, P) => mapStr(str, role, P);
   window.__darkMap = (hex, role, P) => { const n = parseInt(hex.slice(1), 16); const c = mapColor(n >> 16, n >> 8 & 255, n & 255, role, P); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); };
 })();

@@ -53,9 +53,10 @@ Czytaj: design/UKLAD.md (część B, punkt 2).
 Zamień kolory wpisane na sztywno w CSS na zmienne, bez zmiany wyglądu jasnego motywu. Sprawdź zrzutami, że przed i po wygląda tak samo (gra, Ekwipunek, Postać, Obóz, Mapa, Opcje, okno rozmowy).
 Zrobione 9.12 (v46.2): `assets/css/theme.css`, sprawdzone `tools/porownaj-style.js` (0 różnic w obliczonych stylach). Zostały w JS kolory interfejsu: `eq-v40.js`, `ui-v39.js`, `init-03.js`, `combatfx-v38.js` i drobne w `ui.js`, `init-01/02.js`, `equipment.js`: przejrzeć przy kroku „ciemny motyw w grze”.
 
-## [ ] UI: ciemny motyw w grze (model: Sonnet, po porządku w zmiennych; paleta Gorzkie kakao)
+## [x] UI: ciemny motyw w grze (model: Sonnet, po porządku w zmiennych; paleta Gorzkie kakao)
 Czytaj: design/UKLAD.md (część B).
 `html.ciemny`, przełącznik Auto / Jasny / Ciemny w Opcjach, zapis w localStorage, brak błysku przy starcie. Sprawdź kontrast i elementy rysowane w JS/SVG. Zrzuty: pion i poziom, oba motywy.
+Zrobione 9.12 (v46.3): `html.ciemny` w `theme.css`, przełącznik w Opcjach (`motyw-v46.js`), `Kolor()` dla JS, kontrast 0 poniżej 4,5:1. Do oceny na telefonie: ciemny motyw w grze (czy paleta jest czytelna na zewnątrz, czy panele dość odcinają się od ramki). Zostało w JS bez zmian: grafika świata i postaci.
 
 ## [ ] UI: układ automatyczny pion/poziom (model: Opus)
 Czytaj: design/UKLAD.md (część A), assets/css/poziom.css, assets/js/poziom.js, assets/js/viewport.js.

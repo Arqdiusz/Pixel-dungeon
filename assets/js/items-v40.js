@@ -16,7 +16,9 @@
 (() => {
   'use strict';
   const RAR5 = ['Zwykły', 'Niezwykły', 'Rzadki', 'Epicki', 'Legendarny'];
-  const RCOL = ['#5d5a50', '#2f6b2a', '#24518a', '#5f3389', '#8a5d0c'];
+  // Kolory rzadkości z motywu (--rar0…--rar4 w theme.css): odczyt na żywo, więc zmiana motywu działa bez przeładowania.
+  const RCOL = [];
+  for (let i = 0; i < 5; i++) Object.defineProperty(RCOL, i, { get: () => window.Kolor('--rar' + i), enumerable: true });
   const SLOTS40 = ['weapon', 'left', 'helm', 'armor', 'belt', 'pants', 'boots', 'ring'];
   const SLOTNAME = { weapon: 'Broń', left: 'Tarcza', helm: 'Głowa', armor: 'Tułów', belt: 'Pas', pants: 'Nogi', boots: 'Buty', ring: 'Pierścień' };
   const KINDNAME = { weapon: 'Broń', left: 'Tarcza', helm: 'Hełm', armor: 'Zbroja', belt: 'Pas', pants: 'Spodnie', boots: 'Buty', ring: 'Pierścień' };

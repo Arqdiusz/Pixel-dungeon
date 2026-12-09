@@ -9,6 +9,7 @@
  */
 (() => {
   'use strict';
+  const K = n => window.Kolor(n);   // kolor z aktualnego motywu (theme.css), do rysowania na canvasie
   const I = window.Items40, C = window.Chars39, esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   document.body.classList.add('v40');
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -190,7 +191,7 @@
     const inner = it ? C.itemSVG(it, 'slot') : `<span class="gh40">${C.itemSVG(slot, 'slot')}</span><small>${I.SLOTNAME[slot]}</small>`;
     const badge = slot === 'belt' && it ? `<b class="bd40">${S.p.belt.length}/${I.beltCap()}</b>` : '';
     const warn = it && I.missStr(it) ? '<i class="sw40" title="Za mało Siły">!</i>' : '';
-    return `<button class="fr40${it ? ' r' + (it.rarity || 0) : ' empty'}${two ? ' two' : ''}" data-slot="${slot}" style="${pos};--r:${it ? RC(it.rarity) : '#6b5236'}" aria-label="${I.SLOTNAME[slot]}: ${it ? esc(it.name) : two ? 'zajęte przez broń dwuręczną' : 'pusto'}">${inner}${badge}${warn}</button>`;
+    return `<button class="fr40${it ? ' r' + (it.rarity || 0) : ' empty'}${two ? ' two' : ''}" data-slot="${slot}" style="${pos};--r:${it ? RC(it.rarity) : 'var(--k-6b5236-sh)'}" aria-label="${I.SLOTNAME[slot]}: ${it ? esc(it.name) : two ? 'zajęte przez broń dwuręczną' : 'pusto'}">${inner}${badge}${warn}</button>`;
   }
   function gearPanel() {
     const d = open('Ekwipunek', 'equipment32'); if (!d) return;
@@ -281,7 +282,7 @@
     const h = S.p.horse, near = I.horseNear();
     const card = el('div', 'c39 card inpanel horse40');
     card.innerHTML = `<div class="c39Head"><div><h3 class="c39Title">${esc(h.name || 'Chaber')}</h3><p class="c39Sub">Koń bojowy · poziom ${h.level} · wprawa ${h.training}/3 · ${mounted() ? 'w siodle' : near ? 'stoi obok' : 'daleko'}</p></div></div>
-<div class="c39Bars"><div class="c39Bar"><b>Energia</b><span><i style="width:${Math.round(h.power / h.maxPower * 100)}%;background:#2f6f7a"></i></span><em>${Math.round(h.power)}/${h.maxPower}</em></div></div>
+<div class="c39Bars"><div class="c39Bar"><b>Energia</b><span><i style="width:${Math.round(h.power / h.maxPower * 100)}%;background:var(--horse)"></i></span><em>${Math.round(h.power)}/${h.maxPower}</em></div></div>
 <div class="c39Body"><div class="c39Fig horseFig40"></div><div class="c39Side">
 <div class="c39Tile"><b>${22 + 2 * h.level}–${30 + 2 * h.level}</b><small>Szarża</small></div>
 <div class="c39Tile"><b>2</b><small>Ruchy w siodle</small></div>
@@ -506,25 +507,25 @@
     const cv = document.createElement('canvas'); cv.id = 'localMap';
     cv.width = m.w * Z; cv.height = m.h * Z;
     const c = cv.getContext('2d');
-    c.fillStyle = '#eadcb9'; c.fillRect(0, 0, cv.width, cv.height);
+    c.fillStyle = K('--mapa-tlo'); c.fillRect(0, 0, cv.width, cv.height);
     for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
       const b = blocked(x, y), road = y >= 10 && y <= 14;
-      if (b) { c.fillStyle = '#8f9466'; c.fillRect(x * Z, y * Z, Z, Z); c.fillStyle = '#6f7a4c'; c.fillRect(x * Z + 3, y * Z + 2, 4, 5); }
-      else if (road) { c.fillStyle = '#d6bf8c'; c.fillRect(x * Z, y * Z, Z, Z); }
+      if (b) { c.fillStyle = K('--mapa-las'); c.fillRect(x * Z, y * Z, Z, Z); c.fillStyle = K('--mapa-las2'); c.fillRect(x * Z + 3, y * Z + 2, 4, 5); }
+      else if (road) { c.fillStyle = K('--mapa-droga'); c.fillRect(x * Z, y * Z, Z, Z); }
     }
     for (const o of m.obstacles) if (['church', 'mill', 'tower'].includes(o.type)) {
-      c.fillStyle = '#f4ead2'; c.strokeStyle = '#4a3220'; c.lineWidth = 2; c.fillRect(o.x * Z, o.y * Z, o.w * Z, o.h * Z); c.strokeRect(o.x * Z + 1, o.y * Z + 1, o.w * Z - 2, o.h * Z - 2);
-      c.fillStyle = '#2b1d12'; c.font = '700 11px "Alegreya Sans",sans-serif'; c.fillText({ church: 'Kościół', mill: 'Młyn', tower: 'Wieża' }[o.type], o.x * Z + 2, o.y * Z - 3);
+      c.fillStyle = K('--mapa-budynek'); c.strokeStyle = K('--mapa-obrys'); c.lineWidth = 2; c.fillRect(o.x * Z, o.y * Z, o.w * Z, o.h * Z); c.strokeRect(o.x * Z + 1, o.y * Z + 1, o.w * Z - 2, o.h * Z - 2);
+      c.fillStyle = K('--mapa-napis'); c.font = '700 11px "Alegreya Sans",sans-serif'; c.fillText({ church: 'Kościół', mill: 'Młyn', tower: 'Wieża' }[o.type], o.x * Z + 2, o.y * Z - 3);
     }
-    for (const e of m.exits) { const cells = typeof exitCells33 === 'function' ? exitCells33(e) : [{ x: e.x, y: e.y }]; c.fillStyle = '#d9b55a'; for (const p of cells) c.fillRect(p.x * Z, p.y * Z, Z, Z); }
-    const dot = (x, y, col, r = 3.4) => { c.fillStyle = col; c.strokeStyle = '#2a1d12'; c.lineWidth = 1.5; c.beginPath(); c.arc(x * Z + Z / 2, y * Z + Z / 2, r, 0, 7); c.fill(); c.stroke(); };
-    for (const dr of m.drops || []) { c.fillStyle = '#a8844f'; c.strokeStyle = '#2a1d12'; c.lineWidth = 1.2; c.fillRect(dr.x * Z + 2, dr.y * Z + 3, Z - 4, Z - 4); c.strokeRect(dr.x * Z + 2, dr.y * Z + 3, Z - 4, Z - 4); }
-    for (const n of m.npcs) dot(n.x, n.y, '#24518a');
-    for (const e of m.enemies) dot(e.x, e.y, e.boss ? '#8a5d0c' : '#9a2c22');
-    const h = S.p.horse; if (h && h.map === S.map && !mounted()) dot(h.x, h.y, '#5f4a33', 3);
-    const a = hero(); c.fillStyle = '#8e2b20'; c.strokeStyle = '#fbf1dc'; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x * Z + Z / 2, a.y * Z - 1); c.lineTo(a.x * Z + Z + 1, a.y * Z + Z / 2); c.lineTo(a.x * Z + Z / 2, a.y * Z + Z + 1); c.lineTo(a.x * Z - 1, a.y * Z + Z / 2); c.closePath(); c.fill(); c.stroke();
+    for (const e of m.exits) { const cells = typeof exitCells33 === 'function' ? exitCells33(e) : [{ x: e.x, y: e.y }]; c.fillStyle = K('--mapa-wyjscie'); for (const p of cells) c.fillRect(p.x * Z, p.y * Z, Z, Z); }
+    const dot = (x, y, col, r = 3.4) => { c.fillStyle = col; c.strokeStyle = K('--mapa-kontur'); c.lineWidth = 1.5; c.beginPath(); c.arc(x * Z + Z / 2, y * Z + Z / 2, r, 0, 7); c.fill(); c.stroke(); };
+    for (const dr of m.drops || []) { c.fillStyle = K('--mapa-worek'); c.strokeStyle = K('--mapa-kontur'); c.lineWidth = 1.2; c.fillRect(dr.x * Z + 2, dr.y * Z + 3, Z - 4, Z - 4); c.strokeRect(dr.x * Z + 2, dr.y * Z + 3, Z - 4, Z - 4); }
+    for (const n of m.npcs) dot(n.x, n.y, K('--mapa-npc'));
+    for (const e of m.enemies) dot(e.x, e.y, e.boss ? K('--mapa-boss') : K('--mapa-wrog'));
+    const h = S.p.horse; if (h && h.map === S.map && !mounted()) dot(h.x, h.y, K('--mapa-kon'), 3);
+    const a = hero(); c.fillStyle = K('--mapa-ty'); c.strokeStyle = K('--mapa-ty-kontur'); c.lineWidth = 2; c.beginPath(); c.moveTo(a.x * Z + Z / 2, a.y * Z - 1); c.lineTo(a.x * Z + Z + 1, a.y * Z + Z / 2); c.lineTo(a.x * Z + Z / 2, a.y * Z + Z + 1); c.lineTo(a.x * Z - 1, a.y * Z + Z / 2); c.closePath(); c.fill(); c.stroke();
     d.append(cv);
-    d.insertAdjacentHTML('beforeend', '<div class="legend40"><span><i style="background:#8e2b20"></i>Ty</span><span><i style="background:#24518a"></i>Rozmówcy</span><span><i style="background:#9a2c22"></i>Wrogowie</span><span><i style="background:#d9b55a"></i>Wyjścia</span><span><i style="background:#a8844f"></i>Worki</span><span><i style="background:#8f9466"></i>Las, przeszkody</span></div>');
+    d.insertAdjacentHTML('beforeend', '<div class="legend40"><span><i style="background:var(--mapa-ty)"></i>Ty</span><span><i style="background:var(--mapa-npc)"></i>Rozmówcy</span><span><i style="background:var(--mapa-wrog)"></i>Wrogowie</span><span><i style="background:var(--mapa-wyjscie)"></i>Wyjścia</span><span><i style="background:var(--mapa-worek)"></i>Worki</span><span><i style="background:var(--mapa-las)"></i>Las, przeszkody</span></div>');
     const details = el('div', 'detail40'); d.append(details);
     para(details, 'Stuknij kościół, rozmówcę albo wyjście, aby zobaczyć opis.', 'fine');
     const pois = localPOIs();
