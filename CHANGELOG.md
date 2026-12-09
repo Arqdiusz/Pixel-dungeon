@@ -5,6 +5,15 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v48.1 — Mateusz rozpoznaje tarczę ✅
+
+**Data:** 2026-12-09
+
+- Nowy plik `mateusz-v48.js` (scena z `design/PROLOG.md`). Przy pierwszej rozmowie z księdzem, jeśli Tarcza Rodu Dobromira jest na bohaterze, w sakwie albo w jukach, Mateusz ją rozpoznaje. Dwie odpowiedzi bez skutków („Byłem jego giermkiem.”, „A jeśli ukradłem?”), potem historia napadu, Brunon i zwykłe zadanie z kielichem.
+- Gdy gracz odłoży decyzję, przy następnej rozmowie Mateusz tylko pyta o kielich, bez powtarzania sceny. Bez tarczy rozmowa jest jak dotąd.
+- Po oddaniu kielicha Mateusz dodaje: „Tu są imiona, młody. Pierwsze: Bogna, z łaźni.” W zapisach z kielichem oddanym wcześniej ta kwestia pada przy następnej wizycie u księdza.
+- Zapisy: flagi `S.flags.tarcza48` i `S.flags.imiona48`. Zadanie przyjęte w starym zapisie = sceny z tarczą już nie ma.
+
 ## v48.0 — grafiki z kroku 2: Bogna, Jagna, Stach, Olek, Jakub, grób, ikony ✅
 
 **Data:** 2026-12-09

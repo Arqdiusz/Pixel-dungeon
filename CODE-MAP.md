@@ -133,7 +133,7 @@
 | `positionLog` | `assets/js/render-1.js` |
 | `potion` | `assets/js/equipment.js` |
 | `powerCost` | `assets/js/combat.js` |
-| `priestDialog` | `assets/js/story.js` |
+| `priestDialog` | `assets/js/story.js` (opakowane w `mateusz-v48.js`: scena z tarczą, imiona po kielichu) |
 | `progress` | `assets/js/ui.js` |
 | `prologueFatal` | `assets/js/combat.js` |
 | `questMarker` | `assets/js/story.js` |

@@ -30,7 +30,7 @@ Zamiast kwestii „Przyrzekam strzec słabszych. Ale ja nie znam liter.” gracz
 ## skip (pominięty tutorial)
 - „Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Docierasz do Brzezin. Przydziel dwie lekcje.”
 
-## Po kielichu (Mateusz, później, razem z linią rodziny)
+## Po kielichu (wdrożone w v48.1, kwestia przy oddaniu kielicha; dalszy ciąg z linią rodziny)
 - Mateusz: „Tu są imiona, młody. Pierwsze: Bogna, z łaźni.”
 
 ## Rzeczy po rycerzu (wdrożone w v47.0)
@@ -52,7 +52,7 @@ Mechanika:
 4. Giermek chowa mistrza i z jego rzeczami jedzie do Brzezin.
 5. Mateusz rozpoznaje tarczę.
 
-## Mateusz rozpoznaje tarczę (zatwierdzone 9.12.2026, do wdrożenia)
+## Mateusz rozpoznaje tarczę (wdrożone w v48.1, `mateusz-v48.js`)
 - Mateusz: „Stój. Skąd masz tę tarczę?”
 - Mateusz: „Znam to złote pole. Właściciel tej tarczy wyniósł mnie kiedyś z bitwy na plecach.”
 - Mateusz: „Takiej tarczy nikt nie oddaje po dobroci. Jesteś jego giermkiem albo go okradłeś.”
