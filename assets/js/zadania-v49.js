@@ -67,7 +67,7 @@
       const cur = def.etap(st);
       if (cur == null || st.zadania[id]) continue;
       const sc = def.sciezka && def.sciezka.includes(cur) ? def.sciezka.slice(0, def.sciezka.indexOf(cur) + 1) : [cur];
-      const z = st.zadania[id] = { etap: cur, start: null, koniec: null, hist: sc.map(e => ({ d: null, t: def.etapy[e].wpis })) };
+      const z = st.zadania[id] = { etap: cur, start: null, koniec: null, hist: sc.filter(e => def.etapy[e].wpis).map(e => ({ d: null, t: def.etapy[e].wpis })) };
       if (def.etapy[cur].koniec) {
         z.koniec = dzien(st);
         if (def.slawa) slawa(def.slawa, 'ukończone zadanie „' + def.tytul + '” (wpis ze starego zapisu)', st);
@@ -87,11 +87,15 @@
       if (!z) z = st.zadania[id] = { etap: null, start: dzien(st), koniec: null, hist: [] };
       if (z.etap === cur) continue;
       z.etap = cur;
-      z.hist.push({ d: dzien(st), t: def.etapy[cur].wpis });
+      if (def.etapy[cur].wpis) z.hist.push({ d: dzien(st), t: def.etapy[cur].wpis });
       if (def.etapy[cur].koniec && !z.koniec) { z.koniec = dzien(st); if (def.slawa) slawa(def.slawa, 'zadanie „' + def.tytul + '”', st); }
     }
   }
 
+  // Bieżący krok: tekst albo funkcja (st) => tekst, gdy zadanie ma kilka wątków naraz.
+  const tekst = (e, st = S) => e ? (typeof e.t === 'function' ? e.t(st) : e.t) : '';
+  // Wpis do historii spoza zmiany etapu (np. kilka wątków jednego zadania).
+  function dopisz(id, t, st = S) { sync(st); const z = st.zadania && st.zadania[id]; if (z) z.hist.push({ d: dzien(st), t }); }
   const lista = (st = S) => Object.keys(DEF).filter(id => st.zadania && st.zadania[id]).map(id => ({ id, def: DEF[id], z: st.zadania[id], e: DEF[id].etapy[st.zadania[id].etap] }));
 
   /* ── Migracja i synchronizacja przy każdym upgradeState33 ─────────── */
@@ -127,7 +131,7 @@
   regionTooltip = function (id) {
     const r = REGIONS[id], known = S.world.known[id] || S.world.visited[id];
     if (!known) return 'Nieodkryta okolica\n? oznacza możliwość zbadania, bez ujawniania misji.';
-    const z = lista().filter(q => q.e && !q.e.koniec && q.e.znak === id && questMarker(id) === '!').map(q => '\n' + q.def.tytul + ': ' + q.e.t);
+    const z = lista().filter(q => q.e && !q.e.koniec && q.e.znak === id && questMarker(id) === '!').map(q => '\n' + q.def.tytul + ': ' + tekst(q.e));
     return r.name + '\n' + r.desc + z.join('') + '\nKliknięcie nie teleportuje.';
   };
 
@@ -152,7 +156,7 @@
     b.setAttribute('aria-expanded', rozw ? 'true' : 'false');
     b.onclick = () => { if (otwarte.has(q.id)) otwarte.delete(q.id); else otwarte.add(q.id); c.replaceWith(karta(null, q)); };
     c.append(b);
-    if (q.e) c.append(el('p', 'zad49Now', esc(q.e.t)));
+    if (q.e) c.append(el('p', 'zad49Now', esc(tekst(q.e))));
     if (rozw) {
       const ul = el('ul', 'zad49Hist');
       for (const h of q.z.hist) ul.append(el('li', '', (h.d ? '<b>Dzień ' + h.d + ':</b> ' : '') + esc(h.t)));
@@ -197,5 +201,5 @@
     return r;
   };
 
-  window.Zadania = { DEF, PROGI, sync, slawa, przydomek, sprzedazDobromira, tytul, lista, dziennik };
+  window.Zadania = { DEF, PROGI, sync, dopisz, tekst, slawa, przydomek, sprzedazDobromira, tytul, lista, dziennik };
 })();

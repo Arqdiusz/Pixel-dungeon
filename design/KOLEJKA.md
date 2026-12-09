@@ -10,22 +10,19 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 - Mikstury (Opus). Najpierw potwierdzenie ustaleń.
 
 **Od ręki (dialogi zaakceptowane 9.12.2026):**
-- 4. Rodzina z łaźni, etap 2: kroki 4–6 (Opus). Etap 1 (kroki 1–3) jest w v50.0.
+- Romans z Jagną i obiad u Bogny (Opus). Najpierw plan do akceptacji.
 
 ## Opisy zadań
 
-### [ ] 4. Rodzina z łaźni (Opus, kroki 2 i 3 zrobione)
-Czytaj: design/ZARYS.md, design/ZADANIA.md, design/PROLOG.md., design/DIALOGI-RODZINA.md (kroki 1–3) i design/DIALOGI-RODZINA-2.md (kroki 4–6 i romans) i design/BOGNA-WIECZERZA.md (obiad u Bogny, opcja), szkice czekają na akceptację użytkownika.
-Dialogi zaakceptowane 9.12.2026. Wdrażane etapami (PROMPT-CC.md, sesja 3): **etap 1, kroki 1–3, zrobiony w v50.0** (`rodzina-v50.js`, stan `S.flags.rodz`). Następny etap 2: kroki 4–6 (4a–4d Mateusz, księga, Jagna i Bogna; 5 zbroja po dziadku; 6 grób, w tym droga z wioski na trakt prologu `road3`, gdzie stoi kopiec z v48.0). Uwaga przy 4a: od v48.1 Mateusz po kielichu mówi już „Tu są imiona, młody. Pierwsze: Bogna, z łaźni.” (`mateusz-v48.js`), trzeba to pogodzić z dłuższą sceną 4a (np. usunąć krótszą kwestię). Etap 3: romans R1–R4 i obiad u Bogny (osobny punkt niżej).
-
-### [ ] Romans z Jagną, opcja (Opus, po kroku 4)
-Czytaj: design/ZADANIA.md (sekcja „Romans z Jagną”) i sceny R1–R4 w design/DIALOGI-RODZINA-2.md. Najpierw plan do akceptacji: liczniki zażyłości Jagny i zaufania Bogny w stanie gry (z migracją zapisów), źródła punktów, odpowiedź otwierana przy zażyłości 6 i więcej, krótkie sceny bez dosłowności. Teksty po drugiej korekcie jak w CLAUDE.md.
+### [ ] Romans z Jagną i obiad u Bogny, opcja (Opus, krok 4 zrobiony)
+Czytaj: design/ZADANIA.md (sekcja „Romans z Jagną”), sceny R1–R4 w design/DIALOGI-RODZINA-2.md i design/BOGNA-WIECZERZA.md (zaakceptowane 9.12.2026). Liczniki `zazylosc` i `zaufanieBogny` już są w `S.flags.rodz` (`rodzina-v50.js`). Najpierw plan do akceptacji: liczniki zażyłości Jagny i zaufania Bogny w stanie gry (z migracją zapisów), źródła punktów, odpowiedź otwierana przy zażyłości 6 i więcej, krótkie sceny bez dosłowności. Teksty po drugiej korekcie jak w CLAUDE.md.
 
 ### [ ] Mikstury (Opus, w dowolnym momencie)
 Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw potwierdź z użytkownikiem ustalenia.
 
 ## Zrobione
 
+- [x] 4. Rodzina z łaźni, etap 2: kroki 4–6 (księga, zbroja po dziadku, grób z wyjściem „Trakt”). v51.0. Krótka kwestia o imionach z v48.1 zastąpiona sceną 4a. Brak: rozkopany grób (po handlu), wizyty Bogny przy kopcu.
 - [x] 4. Rodzina z łaźni, etap 1: kroki 1–3 (Gniewosz, Bogna, Jagna, zioła z trzema drogami u Marty). v50.0 (`rodzina-v50.js`).
 - [x] 3. Dziennik zadań i sława. v49.0 (`zadania-v49.js`). Nowe zadanie = wpis w `Zadania.DEF`, sława przez `Zadania.slawa(n, powód)`.
 - [x] Scena Mateusza z tarczą i kwestia o imionach po kielichu. v48.1 (`mateusz-v48.js`).

@@ -5,6 +5,18 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v51.0 — Rodzina z łaźni, kroki 4–6 ✅
+
+**Data:** 2026-12-09
+
+- `rodzina-v50.js` rozszerzony o kroki 4–6 z `design/DIALOGI-RODZINA-2.md` (zaakceptowane).
+- 4a: po kielichu Mateusz ma odpowiedź „Pomóż mi przeczytać księgę Dobromira.” (cztery imiona, słowo „winien”). Krótka kwestia o imionach z v48.1 usunięta. 4b: w karcie Księgi w Ekwipunku przycisk „Czytaj wpis o Bognie”. 4c: Jagna prosi o wpis (prawda, odmowa albo wyjawione kłamstwo z zażyłością −3), przepisany wpis jako przedmiot. 4d: Bogna słucha wpisu przy zaufaniu co najmniej 2 (wręczenie kartki +2, czytanie +1).
+- 5: Zbroja po dziadku. Gniewosz przekuwa napierśnik Dobromira za 3 sztaby żelaza (kupiec Wojciech, 4 monety za sztukę), 2 skóry (Bartosz po 5 monet albo własne z polowań) i 20 monet. Bogna dokłada 15 monet przy zaufaniu co najmniej 4. Wynik: „Napierśnik dopasowany” (Życie +12, Parowanie +2, bez kary do regeneracji, Siła 6). Sława +3.
+- 6: Grób. Nowe wyjście „Trakt” na zachodnim skraju wsi prowadzi na trakt z kopcem (mapa prologu, teraz „Trakt pod Brzezinami”). Przy kopcu wybór: Bogna (następnego dnia rozmowa, potem jej podziękowanie: zaufanie +3, sława +2, Litościwy +1), tylko Jagna (zażyłość +2, sława +1, po 5 dniach Bogna się domyśla: zaufanie −2) albo nikt (wpis w dzienniku).
+- Dziennik: bieżące kroki rodziny jako lista wątków 4–6, wpisy z plików dialogów. `zadania-v49.js`: tekst kroku może być funkcją, `Zadania.dopisz()`.
+- Nie ma jeszcze: rozkopanego grobu (wymaga handlu), wizyt Bogny przy kopcu (zdarzenie losowe).
+- Zapisy: nowe pola w `S.flags.rodz`, `S.flags.droga51`.
+
 ## v50.0 — Rodzina z łaźni, kroki 1–3 ✅
 
 **Data:** 2026-12-09

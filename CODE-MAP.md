@@ -134,7 +134,7 @@
 | `potion` | `assets/js/equipment.js` |
 | `powerCost` | `assets/js/combat.js` |
 | `Zadania` (dziennik, sława, `renderQuestList`, `questMarker`, `regionTooltip`) | `assets/js/zadania-v49.js` |
-| `Rodzina50` (kroki 1–3 linii rodziny, Gniewosz, Bogna, Jagna, Marta, zioła) | `assets/js/rodzina-v50.js` |
+| `Rodzina50` (kroki 1–6 linii rodziny: Gniewosz, Bogna, Jagna, Marta, Mateusz 4a, księga, zbroja, grób, wyjście „Trakt”) | `assets/js/rodzina-v50.js` |
 | `priestDialog` | `assets/js/story.js` (opakowane w `mateusz-v48.js`: scena z tarczą, imiona po kielichu) |
 | `progress` | `assets/js/ui.js` |
 | `prologueFatal` | `assets/js/combat.js` |

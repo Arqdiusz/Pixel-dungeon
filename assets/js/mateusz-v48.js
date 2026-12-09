@@ -1,13 +1,12 @@
 /* mateusz-v48.js — Mateusz rozpoznaje tarczę (v48.1, design/PROLOG.md, „Mateusz rozpoznaje tarczę” i „Po kielichu”).
  * Pierwsza rozmowa z księdzem (zadanie jeszcze nie przyjęte, kielicha brak): jeśli gracz ma Tarczę Rodu Dobromira
  * na sobie, w sakwie albo w jukach, Mateusz ją rozpoznaje. Wybór odpowiedzi bez skutków, dalej zwykłe zadanie z kielichem.
- * Po oddaniu kielicha (albo przy pierwszej wizycie po nim w starym zapisie) kwestia o imionach w księdze.
+ * Kwestia o imionach po kielichu (v48.1) od v51 jest w scenie 4a w rodzina-v50.js.
  * S.flags.tarcza48: 1 = scena z tarczą była. S.flags.imiona48: 1 = kwestia o imionach padła.
  * Stare zapisy: brak flag = scena tylko, jeśli zadanie nie było przyjęte; imiona przy następnej wizycie po kielichu. */
 (() => {
   'use strict';
   const M = 'Ksiądz Mateusz', T = 8;
-  const IMIONA = 'Tu są imiona, młody. Pierwsze: Bogna, z łaźni.';
 
   function hasShield() {
     const p = S.p, hit = it => it && it.uniq === 'shield_d';
@@ -54,20 +53,8 @@
       }
     }
     _priest();
-    if (stage === 'completed' && !S.flags.imiona48 && $('dialog').open) {
-      S.flags.imiona48 = 1; say($('dialogBody'), M, T, IMIONA); save();
-    }
   };
-
-  const _complete = completeQuest;
-  completeQuest = function () {
-    const was = S.quest.stage;
-    _complete();
-    if (was !== 'completed' && S.quest.stage === 'completed' && !S.flags.imiona48) {
-      S.flags.imiona48 = 1;
-      if ($('dialog').open) say($('dialogBody'), M, T, IMIONA);
-      save();
-    }
-  };
+  // v51: krótka kwestia o imionach po kielichu usunięta, zastępuje ją scena 4a w rodzina-v50.js
+  // („Pomóż mi przeczytać księgę Dobromira.”). Flaga S.flags.imiona48 ze starych zapisów nadal otwiera krok 2 rodziny.
   window.Mateusz48 = { hasShield };
 })();

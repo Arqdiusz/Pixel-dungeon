@@ -8,3 +8,11 @@ Teksty spoza zaakceptowanych plików dialogów, dopisane przy wdrożeniu. Wszyst
 - Kronika: „Kąpiel w łaźni: gorąca woda i czysty ręcznik. Stamina pełna.”, „Wywar na koszt łaźni: stamina odnowiona jak po lekkim posiłku.”, „Zebrałeś pęk rumianku. Rumianek 1/2, szarotka 0/2.”.
 - Marta mówi o strumieniu przy rumianku, a na łąkach nie ma strumienia. Rumianek rośnie w losowych miejscach łąki, szarotka przy skałach.
 - Wpisy dziennika z pliku dialogów mówią do gracza („Cię”), a wpisy kielicha z v49.0 są w pierwszej osobie („Obiecałem księdzu…”). Do ujednolicenia.
+
+## v51.0, Rodzina z łaźni, kroki 4–6
+- Odpowiedzi gracza: „Czytaj.” (Jagna), „Wręcz jej przepisany wpis.”, „Przeczytaj wpis na głos.”, „Gniewosz przekuje napierśnik twojego ojca. Brakuje mi monet.”, „Pochowałem go pod starym dębem przy trakcie.”, „Jeszcze nie wiem.” (przy kopcu), „Potrzebuję żelaza dla Gniewosza.”, „Gniewosz potrzebuje dwóch skór na podszewkę.”, „Upoluję sam.”, „Mam żelazo, skóry i monety.”.
+- Nowe kwestie NPC: Kupiec Wojciech „Towar z miasta, uczciwa cena. Czego szukasz?” i „Żelazo mam, w sztabach z miejskiej kuźni. Cztery monety za sztukę.”; Bartosz „Dobre skóry zawsze mam. Pięć monet za sztukę, a jak upolujesz sam, to i taniej wyjdzie.”.
+- Narracja przy 4d bez kartki: „Czytasz Bognie wpis na głos.”.
+- Wpisy w dzienniku spoza pliku: 6a/6b przy wyborze („postanowiłeś powiedzieć Bognie, gdzie leży jej ojciec.”, „postanowiłeś powiedzieć o kopcu tylko Jagnie.”), po 6a („Bogna była na grobie ojca. Dziękuje, że jej powiedziałeś.”), po 6b („powiedziałeś Jagnie, gdzie leży jej dziadek. Obiecała, że matka się nie dowie.”). Bieżące kroki w dzienniku (lista „Poproś Mateusza…”, „Odwiedź kopiec…” itd.).
+- 4a, gdy gracz nie był jeszcze u Bogny: bez kwestii „Znam ją. Wyrzuciła mnie za drzwi.” i bez „Bo wie, kim był jej ojciec.”, Mateusz od razu wymienia resztę imion.
+- 4c: kłamstwo przy zażyłości 0 daje 0, a nie −3 (licznik 0–10).

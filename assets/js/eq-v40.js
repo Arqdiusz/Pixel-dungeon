@@ -123,7 +123,7 @@
     } else if (it.kind === 'food') {
       h += `<p class="desc40">${esc(I.FOOD[it.food][1])}</p><p class="roll40">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : '')}</p><p class="roll40">${S.survival && S.survival.hunger === 'hungry' ? '<b>Jesteś głodny.</b> ' : ''}Stos do ${I.STACK} sztuk · Sakwa ${I.bagCount()}/${cap()} · Juki ${I.jukiUsed()}/${I.JUKI_SLOTS}</p>`;
     } else if (it.kind === 'quest') {
-      h += `<p class="desc40">${it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinach. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : ''}</p><p class="roll40">Nie zajmuje miejsca w sakwie i nie da się jej wyrzucić.</p>`;
+      h += `<p class="desc40">${it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinach. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || '')}</p><p class="roll40">Nie zajmuje miejsca w sakwie i nie da się jej wyrzucić.</p>`;
     }
     h += '<p class="err40" role="alert" hidden></p><div class="acts40"></div>';
     const box = Card39.show(h, 'item40');
@@ -132,6 +132,8 @@
     const done = () => { Card39.close(); if (ctx.back) ctx.back(); };
     const add = (label, fn, primary, cls) => { const b = el('button', 'b40' + (primary ? ' p' : '') + (cls ? ' ' + cls : ''), label); b.onclick = () => fn(b); acts.append(b); return b; };
     const confirmDiscard = (b, fn) => { if (b.dataset.sure) fn(); else { b.dataset.sure = '1'; b.textContent = 'Na pewno wyrzucić?'; b.classList.add('warn'); } };
+    // v51: czynności przy przedmiotach fabularnych (np. czytanie księgi), dostarcza window.QuestAkcje(it) → [[etykieta, fn]]
+    if (it.kind === 'quest' && window.QuestAkcje) for (const [l, fn] of window.QuestAkcje(it)) add(l, () => { Card39.close(); fn(); }, true);
     if (gear) {
       const lkL = I.lockedLvl(it);
       const turn = fighting() && it.slot === 'weapon' ? ' (tura)' : '';
