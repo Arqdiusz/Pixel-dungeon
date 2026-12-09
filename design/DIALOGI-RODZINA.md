@@ -79,7 +79,50 @@ Odpowiedź gracza:
    - Dziennik: „Zioła dla łaźni: przynieś Bognie po dwa pęki rumianku i szarotki. Marta jej nie sprzeda.”
 2. „Nic, tylko zajrzałem.” → Bogna: „To zajrzałeś. Drzwi znasz.” Krok się nie posuwa, rozmowę można powtórzyć.
 
-Szczegóły dalszych kroków (zbieranie, godzenie Marty z Bogną, nagroda) w osobnym szkicu po akceptacji tego.
+## Krok 3, ciąg dalszy. Marta, trzy drogi do ziół (szkic z 9.12.2026)
+Wymagany stan: `rodz.krok` 2 i rozmowa z Bogną z kroku 3 za sobą (`rodz.ziola = 1`). Nowa odpowiedź w rozmowie z Martą (zagroda zielarki): „Bogna potrzebuje rumianku i szarotki.”
+- Marta: „Bogna. Ta, która rozcieńczała moje nalewki i sprzedawała je jako moje?”
+- Marta: „Dla jej łaźni nie sprzedam ani pęczka. Powiedziałam to dwa lata temu i nie zmieniłam zdania.”
+
+Odpowiedź gracza:
+1. **Kupno.** „A dla mnie?”
+   - Marta: „Dla ciebie tak. Płacisz za siebie, nie za nią. Rumianek i szarotka, po dwa pęki: 12 monet.”
+   - Zakup za 12 monet (bez pieniędzy: rozmowa się kończy, można wrócić). `rodz.droga = kupno`.
+2. **Zbieranie.** „Nazbieram sam.”
+   - Marta: „Rumianek rośnie przy strumieniu, szarotka wyżej, na skałkach. Tylko nie depcz mi grządek.”
+   - Dwa pęki rumianku z łąk i dwa pęki szarotki ze skałek (punkty zbioru z `forage-v43.js`). `rodz.droga = zbieranie`.
+3. **Pogodzenie.** „Co się właściwie między wami stało?”
+   - Marta: „Nalewka z szarotki to tydzień mojej pracy. Bogna dolała do niej wody i sprzedała jako moją.”
+   - Marta: „Ludzie narzekali, że nie działa. Przez nią straciłam dobre imię.”
+   - Marta: „Jeśli to przyzna, zioła dostanie ode mnie za darmo.”
+   - Dziennik: „Zioła dla łaźni: Marta odda zioła za darmo, jeśli Bogna przyzna się do rozcieńczonych nalewek.” `rodz.droga = pogodzenie`.
+
+### Droga 3: rozmowa z Bogną
+Nowa odpowiedź w rozmowie z Bogną: „Marta mówi, że rozcieńczałaś jej nalewki.”
+- Bogna: „Mówi.”
+- Narracja: Bogna długo wyciera ten sam dzban.
+- Bogna: „Miałam wtedy pełną łaźnię chorych i za mało nalewki. Dolałam wody, żeby starczyło dla wszystkich.”
+- Giermek: „Ale sprzedałaś ją jako Marty.”
+- Bogna: „Tak. I nikomu się do tego nie przyznałam.”
+- Giermek: „Jeśli się przyznasz, Marta odda ci zioła za darmo.”
+- Bogna: „Mam dumę, ale nie głupią. Powiedz jej, że miała rację i że ją przepraszam.”
+
+Z powrotem u Marty:
+- Marta: „Tak powiedziała? Sama Bogna?”
+- Marta: „No proszę. Masz tu zioła. I przekaż jej, że w czwartek wpadnę do łaźni.”
+- Dziennik: „Zioła dla łaźni: Marta i Bogna wreszcie się dogadały. Zanieś zioła Bognie.”
+
+### Oddanie ziół (wszystkie drogi)
+Rozmowa z Bogną z ziołami w sakwie lub jukach:
+- Bogna: „Rumianek i szarotka. Dobre, świeże.”
+- Droga 1 lub 2: Bogna: „Nie spodziewałam się tego po tobie. Siadaj, dostaniesz wywar na koszt łaźni.”
+- Droga 3: Bogna: „Zrobiłeś to, czego sama nie umiałam przez dwa lata. Siadaj, dostaniesz wywar na koszt łaźni.”
+- Bogna: „No dobrze. Co masz mi do powiedzenia o moim ojcu?”
+- Giermek: „Jechał tu, żeby was przeprosić. Nie zdążył.”
+- Narracja: Bogna patrzy w okno, dopóki para z dzbana nie przestaje unosić się nad stołem.
+- Bogna: „Przeprosić… Pomyślę o tym. Wróć, gdy będziesz miał coś więcej niż słowa.”
+- Skutki: zaufanie Bogny +1 (kupno), +2 (zbieranie) albo +3 (pogodzenie). Sława +3. Wywar: odnowienie STA jak lekki posiłek. Dziennik: „Zioła dla łaźni: Bogna zgodziła się Cię wysłuchać. Wróć z czymś więcej niż słowami.” `rodz.krok = 3`.
+- Krok 4 (księga i listy) czeka na kielich i naukę liter u Mateusza.
 
 ## Co poprawiono w tej wersji
 - Logika: Gniewosz najpierw pyta o miecz i słyszy o śmierci, dopiero potem mówi o córce. W obu odpowiedziach pada „nie zaczynaj od miecza”, więc pytanie „Dlaczego nie od miecza?” wynika z rozmowy, a odpowiedź to wyjaśnia. Bogna pyta, kto przysłał giermka, zanim usłyszy imię ojca. Jagna zaczyna od tego, że podsłuchała, i dopiero potem pyta. Zioła wracają raz w ustach Jagny i raz w ustach Bogny.
