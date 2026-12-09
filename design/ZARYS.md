@@ -26,6 +26,8 @@
 - ~~Córka czy wnuczka~~: rozstrzygnięte 9.12.2026. Bogna (szefowa łaźni) jest córką, Jagna wnuczką i to z nią romans.
 - Za co sława rośnie i spada, co odblokowuje.
 
+- Romans z Jagną jest opcją, otwieraną zażyłością (opis w `design/ZADANIA.md`), do wdrożenia po linii rodziny.
+
 ## Kolejność prac
 1. Krótka fabuła: bękarty (kto, gdzie, czego chce).
 2. Karty zadań: start, kroki, wybory, nagroda, sława.

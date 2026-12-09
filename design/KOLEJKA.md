@@ -25,7 +25,7 @@ Wdróż zatwierdzoną scenę: przy pierwszej rozmowie z Mateuszem, jeśli gracz 
 
 ### [ ] 2. Grafiki (Opus)
 Czytaj: design/STYL.md, design/ZADANIA.md.
-Projekt do oceny, po 3 warianty: Bogna (szefowa łaźni ok. 40 lat, córka Dobromira; portret i postać na mapie, opis w `design/ZADANIA.md`), grób Dobromira (kopiec pod starym dębem). Do sprawdzenia: czy istniejący portret Jagny pasuje do córki Bogny. Bez nowych budynków. Nie wdrażaj do gry. Po wyborze użytkownika zapisz wzorce w design/, commit, push.
+Projekt do oceny, po 3 warianty: Bogna (szefowa łaźni ok. 40 lat, córka Dobromira; portret i postać na mapie, opis w `design/ZADANIA.md`), grób Dobromira (kopiec pod starym dębem). Rysuje Claude Code, tutaj tylko spisujemy instrukcje. Do sprawdzenia: czy istniejący portret Jagny pasuje do córki Bogny. Bez nowych budynków. Nie wdrażaj do gry. Po wyborze użytkownika zapisz wzorce w design/, commit, push.
 Uwaga: rysowanie robi się w osobnej sesji, a Claude z czatu daje do niej dokładny tekst do wklejenia.
 
 ### [ ] 3. Dziennik zadań i sława (Opus)
@@ -35,6 +35,9 @@ Dziennik wielu zadań i licznik sławy, z migracją starych zapisów. Zadanie z 
 ### [ ] 4. Rodzina z łaźni (Opus, po krokach 2 i 3)
 Czytaj: design/ZARYS.md, design/ZADANIA.md, design/PROLOG.md.
 Najpierw przejdź z użytkownikiem linię rodziny i poczekaj na akceptację (zadania są propozycjami). Potem grób, pierwsze dwa zadania i scena u Mateusza.
+
+### [ ] Romans z Jagną, opcja (Opus, po kroku 4)
+Czytaj: design/ZADANIA.md (sekcja „Romans z Jagną”). Najpierw plan do akceptacji: liczniki zażyłości Jagny i zaufania Bogny w stanie gry (z migracją zapisów), źródła punktów, odpowiedź otwierana przy zażyłości 6 i więcej, krótkie sceny bez dosłowności. Teksty po drugiej korekcie jak w CLAUDE.md.
 
 ### [ ] Mikstury (Opus, w dowolnym momencie)
 Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw potwierdź z użytkownikiem ustalenia.

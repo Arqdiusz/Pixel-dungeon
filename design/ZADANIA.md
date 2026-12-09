@@ -4,7 +4,7 @@ Status: **propozycje do potwierdzenia**, poza sceną Mateusza z tarczą (zatwier
 
 ## Rodzina z łaźni (główny wątek w tle)
 - **Bogna**, ok. 40 lat, szefowa łaźni w Brzezinach, córka Dobromira. Jej matka była łaziebną, Dobromir spędził w Brzezinach jedną zimę i nie wrócił. Bogna wyrosła w łaźni i ją przejęła. Twarda, praktyczna, nie wybacza. Wie, kim był ojciec, ale nie chce o nim słyszeć. Prowadzi cztery łaziebne: Dorotę, Agatę, Kasię i Ewę (już są w grze).
-- **Jagna**, 20 lat, córka Bogny, wnuczka Dobromira. Ciekawska, wygadana, nie chce dla siebie życia w łaźni i chce stąd wyjechać. Romans (oboje dorośli) rozwija się powoli, dopiero od kroku 4.
+- **Jagna**, 20 lat, córka Bogny, wnuczka Dobromira. Ciekawska, wygadana, nie chce dla siebie życia w łaźni i chce stąd wyjechać. Romans (oboje dorośli) jest tylko opcją, patrz sekcja „Romans z Jagną”.
 - **Gniewosz**, kowal z Brzezin (już w grze), stary znajomy rodziny. Kiedyś naprawiał miecz Dobromira i poznaje go po śladach.
 
 ### Kroki linii (kolejność gry)
@@ -16,6 +16,21 @@ Status: **propozycje do potwierdzenia**, poza sceną Mateusza z tarczą (zatwier
 6. **Grób.** Komu powiedzieć, gdzie leży Dobromir: **Bognie** (godzi się z ojcem, odwiedza kopiec), **tylko Jagnie** (romans mocniejszy, kłótnia matki z córką), **nikomu** (sekret zostaje u Ciebie). Zły wybór może skończyć się rozkopanym grobem. Sława zależy od wyboru.
 
 Reszta bękartów (najemnik, mnich, oszust) to osobne linie, dopiero po tej.
+
+## Romans z Jagną (opcja, do zrobienia później)
+Nigdy nie jest wymuszony i nie ma kary za jego pominięcie. Pojawia się dopiero, gdy między graczem a Jagną wytworzy się **zażyłość**.
+
+**Zażyłość Jagny** to ukryty licznik 0–10 (gracz go nie widzi, czuje go po tonie rozmów). Rośnie przez:
+- prawdę powiedzianą w kroku 2: +2 (kłamstwo +0, a wyjawione później −3; odmowa +0),
+- rozmowę z Jagną, raz na dzień gry: +1, do 4 razy łącznie,
+- drobne przysługi: zioła, wstążka lub drobiazg z wyprawy, pomoc przy praniu przed łaźnią: po +1,
+- odczytanie wpisu o jej matce (krok 4): +2,
+- obronę jej przed zaczepką w wiosce lub karczmie (zdarzenie losowe): +1.
+
+**Opcja romansu** otwiera się, gdy zażyłość wynosi co najmniej 6 i krok 4 jest zrobiony. Wtedy w rozmowie pojawia się dodatkowa odpowiedź (spacer wieczorem, rozmowa o wyjeździe). Dalszy ciąg to kilka krótkich scen w kolejnych dniach, bez dosłowności (przyciemnienie sceny). Jagna może w końcu zdecydować, czy zostaje w Brzezinach, czy rusza z graczem na drogę (decyzja do podjęcia później).
+
+Skutki w wątku rodziny: Bogna patrzy na romans spode łba, dopóki jej zaufanie jest niskie. Wybór w kroku 6 (grób) wpływa na to, jak romans się kończy.
+Zaufanie Bogny to osobny licznik (rośnie przez krok 3, krok 5 i uczciwość wobec niej).
 
 ## Pierwsze zadania gracza (wioska i okolica)
 Dla gołowąsa. Każde da się zrobić niezależnie od głównego wątku, kolejność dowolna.
