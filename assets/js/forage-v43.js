@@ -15,7 +15,10 @@
     veg: { food: 'veggie', name: 'Dzikie warzywa', what: 'szczaw i czosnek niedźwiedzi', regrow: 1 },
     shroom: { food: 'mushroom', name: 'Grzyby', what: 'grzyby', regrow: 1 },
     apple: { food: 'fruit', name: 'Jabłoń', what: 'jabłka', regrow: 1 },
-    garden: { food: 'veggie', name: 'Ogródek', what: 'warzywa', regrow: 1 }
+    garden: { food: 'veggie', name: 'Ogródek', what: 'warzywa', regrow: 1 },
+    // zioła do zadania „Rodzina z łaźni” (rodzina-v50.js): jednorazowe, zbiera je Rodzina50.zbierz
+    rumianek: { herb: 1, name: 'Rumianek', what: 'rumianek' },
+    szarotka: { herb: 1, name: 'Szarotka', what: 'szarotkę' }
   };
   const FOODNAME = { fruit: 'owoce', veggie: 'warzywa', mushroom: 'grzyby', meat: 'mięso' };
   const day = () => Math.floor(S.minutes / 1440);
@@ -164,7 +167,7 @@
     if (n.k === 'berry') {
       drawBush(c, x, y, n.x * 7 + n.y * 13);
       if (!used) for (const [a, b] of [[8, 13], [15, 10], [21, 15], [11, 20], [19, 21], [25, 19]]) R(c, x + a, y + b, 2, 2, '#3b3f8a');
-    } else if (n.k === 'veg') {
+    } else if (n.k === 'veg' || KIND[n.k] && KIND[n.k].herb) {
       for (const [a, h] of [[6, 10], [10, 14], [14, 9], [18, 13], [22, 11], [25, 8]]) R(c, x + a, y + 27 - h, 3, h, used ? '#5e6b3e' : '#6a9a3a');
       if (!used) { R(c, x + 9, y + 12, 2, 2, '#efe6cf'); R(c, x + 20, y + 13, 2, 2, '#efe6cf'); }
     } else if (n.k === 'shroom') {
@@ -227,6 +230,7 @@
   }
   function gather(n) {
     const K = KIND[n.k], lv = flvl();
+    if (K.herb) { if (window.Rodzina50) Rodzina50.zbierz(n); return; }
     if (n.owner) return buyDialog(n);
     if (n.used != null && day() <= n.used) { const left = n.used - day() + 1; log((n.spoiled ? 'Zdeptane. Nic tu dziś nie zbierzesz.' : n.k === 'berry' ? 'Krzak już obrany.' : 'Tu już zbierałeś.') + (left > 1 ? ' Odrośnie za ' + left + ' dni.' : ' Wróć jutro.'), 'miss'); render(); return; }
     n.spoiled = 0;
@@ -616,6 +620,6 @@
     return { start, get phase() { return phase; } };
   })();
 
-  window.Forage43 = { fs, hs, flvl, hlvl, targetNear, act, Hunt, upgrade, nodesOf, groundsOf, HUT, HUNTER };
+  window.Forage43 = { fs, hs, flvl, hlvl, targetNear, act, Hunt, upgrade, nodesOf, groundsOf, HUT, HUNTER, randomTile, near, KIND };
   console.log('[forage-v43] załadowany — zbieractwo, trujaki, łowczy i polowanie.');
 })();

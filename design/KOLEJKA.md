@@ -9,14 +9,14 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 **Zacznij od planu lub pytania do użytkownika:**
 - Mikstury (Opus). Najpierw potwierdzenie ustaleń.
 
-**Czeka na użytkownika (nie zaczynaj):**
-- 4. Rodzina z łaźni. Dialogi gotowe (DIALOGI-RODZINA.md, DIALOGI-RODZINA-2.md, BOGNA-WIECZERZA.md), czeka na akceptację użytkownika (grafiki z punktu 2 i dziennik z punktu 3 są już w grze). Gotowe prompty: design/PROMPT-CC.md.
+**Od ręki (dialogi zaakceptowane 9.12.2026):**
+- 4. Rodzina z łaźni, etap 2: kroki 4–6 (Opus). Etap 1 (kroki 1–3) jest w v50.0.
 
 ## Opisy zadań
 
 ### [ ] 4. Rodzina z łaźni (Opus, kroki 2 i 3 zrobione)
 Czytaj: design/ZARYS.md, design/ZADANIA.md, design/PROLOG.md., design/DIALOGI-RODZINA.md (kroki 1–3) i design/DIALOGI-RODZINA-2.md (kroki 4–6 i romans) i design/BOGNA-WIECZERZA.md (obiad u Bogny, opcja), szkice czekają na akceptację użytkownika.
-Najpierw przejdź z użytkownikiem linię rodziny i poczekaj na akceptację (zadania są propozycjami). Potem grób, pierwsze dwa zadania i scena u Mateusza.
+Dialogi zaakceptowane 9.12.2026. Wdrażane etapami (PROMPT-CC.md, sesja 3): **etap 1, kroki 1–3, zrobiony w v50.0** (`rodzina-v50.js`, stan `S.flags.rodz`). Następny etap 2: kroki 4–6 (4a–4d Mateusz, księga, Jagna i Bogna; 5 zbroja po dziadku; 6 grób, w tym droga z wioski na trakt prologu `road3`, gdzie stoi kopiec z v48.0). Uwaga przy 4a: od v48.1 Mateusz po kielichu mówi już „Tu są imiona, młody. Pierwsze: Bogna, z łaźni.” (`mateusz-v48.js`), trzeba to pogodzić z dłuższą sceną 4a (np. usunąć krótszą kwestię). Etap 3: romans R1–R4 i obiad u Bogny (osobny punkt niżej).
 
 ### [ ] Romans z Jagną, opcja (Opus, po kroku 4)
 Czytaj: design/ZADANIA.md (sekcja „Romans z Jagną”) i sceny R1–R4 w design/DIALOGI-RODZINA-2.md. Najpierw plan do akceptacji: liczniki zażyłości Jagny i zaufania Bogny w stanie gry (z migracją zapisów), źródła punktów, odpowiedź otwierana przy zażyłości 6 i więcej, krótkie sceny bez dosłowności. Teksty po drugiej korekcie jak w CLAUDE.md.
@@ -26,6 +26,7 @@ Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw
 
 ## Zrobione
 
+- [x] 4. Rodzina z łaźni, etap 1: kroki 1–3 (Gniewosz, Bogna, Jagna, zioła z trzema drogami u Marty). v50.0 (`rodzina-v50.js`).
 - [x] 3. Dziennik zadań i sława. v49.0 (`zadania-v49.js`). Nowe zadanie = wpis w `Zadania.DEF`, sława przez `Zadania.slawa(n, powód)`.
 - [x] Scena Mateusza z tarczą i kwestia o imionach po kielichu. v48.1 (`mateusz-v48.js`).
 - [x] 2. Grafiki: projekt w artefakcie, wybór użytkownika, wdrożone w v48.0 (`postacie-v48.js`).

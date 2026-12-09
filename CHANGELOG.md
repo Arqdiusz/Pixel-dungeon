@@ -5,6 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v50.0 — Rodzina z łaźni, kroki 1–3 ✅
+
+**Data:** 2026-12-09
+
+- Nowy plik `rodzina-v50.js`, teksty z `design/DIALOGI-RODZINA.md` (zaakceptowane).
+- Krok 1, Znajomy miecz: Gniewosz ma nową odpowiedź „Pokaż miecz Dobromira.”, gdy miecz jest na bohaterze, w sakwie albo w jukach. Odsyła do Bogny. Sława +1.
+- Krok 2, Wyrzucony za drzwi: Bogna wyrzuca giermka (Dorota wyprowadza), Jagna wybiega za nim. Trzy odpowiedzi: prawda (zażyłość +2), kłamstwo, odmowa. Krok otwiera się też po tym, jak Mateusz poda imię Bogny po kielichu.
+- Krok 3, Zioła dla łaźni: po dwa pęki rumianku i szarotki. U Marty trzy drogi: kupno (12 monet), zbieranie (2 punkty rumianku i 2 szarotki przy skałach na łąkach) i pogodzenie (Bogna przyznaje się do rozcieńczonych nalewek, Marta daje zioła za darmo). Po oddaniu zaufanie Bogny +1/+2/+3, sława +3, wywar odnawia połowę staminy.
+- Bogna ma usługę łaźni „Kąpiel” (3 monety, godzina, pełna stamina). Liczby tymczasowe.
+- Zioła w sakwie jako przedmiot fabularny „Zioła dla łaźni” (ikona worka, tymczasowo). Punkty ziół na łące rysowane jak dzikie warzywa (bez nowej grafiki).
+- Dziennik: zadanie „Rodzina z łaźni” z historią kroków, znacznik „!” we wsi albo na łąkach.
+- Zapisy: `S.flags.rodz` tworzony przy wczytaniu, stare zapisy zaczynają od kroku 0. `forage-v43.js`: rodzaje `rumianek` i `szarotka`, eksport `randomTile`, `near`.
+
 ## v49.0 — dziennik zadań i sława ✅
 
 **Data:** 2026-12-09

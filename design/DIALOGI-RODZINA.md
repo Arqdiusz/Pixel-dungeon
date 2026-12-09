@@ -1,4 +1,4 @@
-# Dialogi: linia rodziny z łaźni, kroki 1–3 (wersja 2 z 9.12.2026, po pięciu korektach, do akceptacji)
+# Dialogi: linia rodziny z łaźni, kroki 1–3 (wersja 2 z 9.12.2026, zaakceptowana, wdrożona w v50.0, `rodzina-v50.js`)
 
 Format jak w `design/DIALOG.md`: kwestie jedna po drugiej, odpowiedzi gracza jako lista. Wymagany stan: `S.flags.rodz = {krok, jagnaOdp, zazylosc, zaufanieBogny}` (nowe, z migracją zapisów).
 Wyzwalacz kroku 1: rozmowa z Gniewoszem, gdy gracz ma w ekwipunku lub jukach Miecz Pana Dobromira (`sword_d`) i `rodz.krok` wynosi 0. Krok 2 otwiera się po kroku 1 albo po tym, jak Mateusz poda imię Bogny po kielichu.
