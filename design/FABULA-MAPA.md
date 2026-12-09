@@ -10,7 +10,7 @@ Jedno miejsce prawdy o tym, co jest ustalone, gdzie leży tekst i na jakim etapi
 2. Brzeziny: Mateusz rozpoznaje tarczę, kielich Brunona, nauka liter. Scena tarczy `A`, kielich `K`.
 3. Pierwsze zadania wsi A–F (kolejność dowolna). `D`
 4. Linia rodziny z łaźni, kroki 1–6, obiad u Bogny, romans z Jagną. `D`
-5. Brunon i las (finał wątku rabunku). `P`
+5. Brunon i las (finał wątku rabunku). `D`
 6. Dalsze dzieci z księgi: Hubert, brat Tomasz, Lis. `P`
 7. Wyjście poza Brzeziny (miasto pod zamkiem, rozdział drugi). `P`
 
@@ -30,6 +30,9 @@ Jedno miejsce prawdy o tym, co jest ustalone, gdzie leży tekst i na jakim etapi
 | `rodz.romans`, `rodz.obietnica` | 0/1 | sceny R1–R3 | R4, obiad |
 | `rodz.bognaNoc`, `rodz.dorota`, `rodz.tajemnica` | patrz BOGNA-WIECZERZA.md | obiad u Bogny | wyjście sekretu |
 | `quest43.<id>` (ule, dzik, trzewiki, dluznik, barwnik, alfa) | 0–3 | zadania A–F | dziennik |
+| `brunon.pojedynek` | 0/1 | wyzwanie przy wejściu do obozu | walka (Brunon łamie słowo), scena po walce |
+| `brunon.losy` | zabity / wolny / okup / pokuta | scena po walce w obozie | Mateusz, Gniewosz, Bartosz, Janek, krok 6c, rozdział drugi |
+| `brunon.kopiec` | 0/1 | scena „Brunon pyta o grób” (tylko pokuta) | krzyż na kopcu, Bogna (krok 6) |
 
 Nowa flaga: dopisz wiersz tutaj, zanim trafi do dialogów.
 
@@ -37,6 +40,7 @@ Nowa flaga: dopisz wiersz tutaj, zanim trafi do dialogów.
 - Prolog: `design/PROLOG.md`. Zarys i decyzje: `design/ZARYS.md`. Wątki i tabela zadań: `design/ZADANIA.md`.
 - Dialogi rodziny: `DIALOGI-RODZINA.md` (kroki 1–3), `DIALOGI-RODZINA-2.md` (4–6, romans), `BOGNA-WIECZERZA.md`.
 - Dialogi zadań wsi: `DIALOGI-ZADANIA.md`.
+- Brunon i las (obóz, wybór po walce, skutki we wsi): `WATEK-BRUNON.md`.
 - Prompty dla Claude Code: `PROMPT-CC.md`. Kolejka kodowania: `KOLEJKA.md`.
 
 ## Karty wątków (status)
@@ -47,7 +51,7 @@ Nowa flaga: dopisz wiersz tutaj, zanim trafi do dialogów.
 | Romans z Jagną | DIALOGI-RODZINA-2.md | D | krok 4 |
 | Obiad u Bogny | BOGNA-WIECZERZA.md | D | krok 4d |
 | Zadania wsi A–F | DIALOGI-ZADANIA.md | D | dziennik i sława |
-| Brunon i las | (do utworzenia) | P | kielich, tarcza |
+| Brunon i las | WATEK-BRUNON.md | D | kielich, tarcza, krok 6 (grób) |
 | Hubert, Tomasz, Lis | (do utworzenia) | P | krok 4 |
 
 ## Szablon karty nowego wątku (kopiuj do pliku wątku)
@@ -63,7 +67,7 @@ Typy: **[F]** fabuła i dialogi (czat, bez kodu), **[CC]** Claude Code (kod i gr
 
 | # | Sesja | Typ | Wynik | Zależy od |
 |---|---|---|---|---|
-| 1 | Brunon i las | F | `WATEK-BRUNON.md` | kielich, tarcza |
+| 1 | Brunon i las | F | `WATEK-BRUNON.md` (szkic gotowy 9.12, etap D) | kielich, tarcza |
 | 2 | Grafiki: Bogna, Jagna, Stach, Olek, Jakub, kopiec, ikony | CC | projekt do oceny w artefakcie | — |
 | 3 | Dziennik zadań i sława | CC | działający dziennik, liczniki | — |
 | 4 | Scena Mateusza z tarczą | CC (Sonnet) | scena w grze | — |
