@@ -6,7 +6,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 ## Struktura plików
 - `index.html`, `game.html`: ramka 420×(740–980) w pionie, 840×420 w poziomie i właściwa gra (lista skryptów, kolejność ma znaczenie).
 - `assets/js/*.js`: klasyczne skrypty `defer`, bez import/export. Rdzeń: core, world-1/2, combat, story, equipment, ui, render-1/2, init-01..03. Warstwy wersji: v33-world, dialog-v45 (okno rozmowy), travel/survival/turnbased/ui/cards/eq/items-v3x..v40, chars-v39 (postacie SVG), village-v41 (wieś).
-- `assets/css/`: theme.css (wszystkie kolory jako zmienne + blok `html.ciemny`, ładowany pierwszy), motyw-v46.css, game.css, ui-v39.css, ui-v40.css, dialog-v45.css, poziom.css, viewport.css.
+- `assets/css/`: theme.css (wszystkie kolory jako zmienne + blok `html.ciemny`, ładowany pierwszy), motyw-v46.css, opcje-v47.css, game.css, ui-v39.css, ui-v40.css, dialog-v45.css, poziom.css, viewport.css.
 - `design/`: zaakceptowane wzorce, `STYL.md` i `zrodla/` (pełne generatory postaci, twarzy, ekwipunku, karty wroga). `CODE-MAP.md`: gdzie jest dana funkcja. `CHANGELOG.md`, `VERSION.txt`. `tools/bump-version.py`, `tools/porownaj-style.js` (jasny motyw bez zmian), `tools/kontrast.js`, `tools/test-motyw.js`.
 - `.scratch/` (gitignore): brudnopisy i skrypty zrzutów ekranu Playwright.
 
@@ -25,8 +25,8 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - Nazwy: **okno gry** = kwadrat z planszą, po której chodzi bohater (`#view`). **Mapa** = okno otwierane ikoną kompasu, zakładki „Mapa lokalna" i „Świat i zadania" (mapa świata).
 - Testy: zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
 
-## Status (v46.7)
-Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42: menu z 4 pozycjami (Postać, Ekwipunek, Chaber, Opcje), zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
+## Status (v46.8)
+Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
 Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego w starym stylu lasu, skóry tylko do sprzedaży, łuk jeszcze nie działa w walce.
@@ -35,6 +35,7 @@ v44.1: nowe dialogi prologu (cel podróży Dobromira, dzieci w księdze, kopiec 
 v45 (`dialog-v45.js`, `design/DIALOG.md`): okno rozmowy jako stały kadr na dole kolumny, kwestie jedna po drugiej (Dalej/Wstecz), lista odpowiedzi; przechwytuje `say/para/choices/progress`, więc obejmuje wszystkie sceny i NPC. Wybór odpowiedzi w pożegnaniu Dobromira (bez skutków).
 v46 (posiłki 2, `meals-v44.js`, `design/OBOZ.md`): nowe przepisy i składniki, bonus 24 h z obozu / 12 h na drogę (sen go nie kasuje), sytość z karami od 3 (−2/−3 odnawiania STA, −25%/−50% maks. STA, przy 5 brak odnawiania), przekąski z owoców i warzyw do 50% życia, dzikie zbiory co 3 dni, głodny nie leczy się przy żadnym odpoczynku. Suszone owoce usunięte (migracja).
 Projekt ciemnego motywu (9.12, bez zmian w grze): artefakt [Ciemny motyw — trzy palety](https://claude.ai/artifact/SgkHjmRecrdYS4ixnAGryf), wybrana paleta **Gorzkie kakao**, tabela zmiennych w `design/UKLAD.md`, prototyp zrzutów w `design/ciemny-motyw/`.
+v46.8: **nagłówek i Opcje**: sakwa w miejscu ≡ otwiera Ekwipunek (menu Postać/Ekwipunek/Chaber/Opcje usunięte), ikona Opcji w prawym górnym rogu okna gry, panel Opcje w sekcjach Gra i Ekran (`opcje-v47.js`, `opcje-v47.css`). Poziom: zwarte odpowiedzi w rozmowie, Mapa lokalna i Świat w dwóch kolumnach, `data-kol` w `poziom.js`.
 v46.7: w poziomie miejsce, dzień, godzina i runda walki pod portretem, każde w swoim wierszu (`ui-v39.js`, `poziom.css`), wcześniej ucinane do nazwy miejsca.
 v46.6: pusty pas pod sterowaniem naprawiony przez wyśrodkowanie: ramka w pionie ma wysokość 740–980 z proporcji ekranu, a kolumna (nagłówek, panel, okno gry, sterowanie) stoi na środku (`align-content:center`). Okno gry nadal kwadratowe. Zaakceptowane.
 v46.5: strzałki ruchu bez podpowiedzi przy przytrzymaniu, cieńsza strzałka na ikonie krok/galop (obwódka z `--knock`). Strzałka „Zsiądź” (ui-v39.js) nadal ma grubość 2,4, jeśli ma pasować do reszty, dopasować.
@@ -48,7 +49,7 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 
 **UI** (kroki w `design/KOLEJKA.md`, plan w `design/UKLAD.md`)
 - Zaakceptowane na telefonie: ciemny motyw (v46.3), układ automatyczny (v46.4), wyśrodkowanie kolumny (v46.6).
-- Teraz: dopracowanie ekranów poziomych (najpierw informacje o miejscu i czasie w oknie gry). Potem drobne poprawki ciemnego motywu (lista od użytkownika).
+- Teraz: dopracowanie ekranów poziomych (zrobione: nagłówek v46.7, Opcje, rozmowa, Mapa v46.8; zostały sklepy NPC, karta wroga, inne proporcje). Potem drobne poprawki ciemnego motywu (lista od użytkownika).
 - Ikony potraw (pieczone mięso, suszone grzyby i owoce, zupy) jako projekt w artefakcie; teraz tymczasowe przyciemnione surowce.
 
 **Do oceny przez użytkownika na telefonie**

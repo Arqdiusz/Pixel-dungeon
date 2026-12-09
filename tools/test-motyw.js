@@ -23,7 +23,7 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'BŁĄD ') + m); if (!c) proce
   await p.evaluate(() => { start(true); }); await p.waitForTimeout(300);
   for (let i = 0; i < 6; i++) { const bt = await p.$('dialog[open] .choices button') || await p.$('dialog[open] button.cv45next:not([disabled])'); if (!bt) break; await bt.click(); await p.waitForTimeout(250); }
   await p.evaluate(() => { closeDialog(); panel('menu'); }); await p.waitForTimeout(400);
-  const btns = await p.$$('.motyw46 button'); ok(btns.length === 3, 'w Opcjach są 3 przyciski motywu');
+  const btns = await p.$$('.motyw46:not(.uklad46):not(.full47) button'); ok(btns.length === 3, 'w Opcjach są 3 przyciski motywu');
   const pressed = () => p.evaluate(() => [...document.querySelectorAll('.motyw46 button')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent).join());
   ok(await pressed() === 'Auto', 'domyślnie wybrane: Auto');
   const rar = () => p.evaluate(() => Kolor('--rar1'));

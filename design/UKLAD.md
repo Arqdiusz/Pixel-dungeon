@@ -25,6 +25,7 @@ Jedna gra, układ wybierany automatycznie z orientacji ekranu, bez osobnych adre
 5. Tryb pełnoekranowy: w poziomie `requestFullscreen` + blokada orientacji poziomej, w pionie blokada pionowej.
 
 ### Do dopracowania w poziomie (z testu v46.1)
+Zrobione: nagłówek okna gry (v46.7), Opcje, okno rozmowy, Mapa lokalna, Świat i zadania (v46.8). `data-kol` działa w `poziom.js`, używa go na razie panel Opcje. Zostały: sklepy i usługi NPC, karta wroga, proporcje telefonów, przejście pozostałych paneli na `data-kol`.
 Mapa (zakładki lokalna i świat), Opcje, sklepy i usługi NPC, walka (oś tury i karta wroga), okno rozmowy (pas), proporcje różnych telefonów (pasy po bokach), ikony w rogu okna gry.
 
 ## Część B: tryb ciemny w brązach

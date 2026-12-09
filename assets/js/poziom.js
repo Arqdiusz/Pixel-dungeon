@@ -1,7 +1,7 @@
 /* poziom.js — układ poziomy (v46.4). Klasę html.poziom ustawia ramka (index.html + viewport.js) z orientacji ekranu
  * lub z wyboru w Opcjach (Auto / Pion / Poziom); może się zmienić w trakcie gry, także przy otwartym panelu.
  * Pod tą klasą duże panele (Postać, Ekwipunek, Chaber, Obóz…) otwierają się na cały ekran
- * i dzielą treść na dwie kolumny przewijane osobno. W pionie nic nie robi (rozbiera kolumny, jeśli były). */
+ * i dzielą treść na dwie kolumny przewijane osobno. Panel może sam wskazać kolumnę: data-kol="l" / "p" na dziecku #dialogBody. W pionie nic nie robi (rozbiera kolumny, jeśli były). */
 (function () {
   const root = document.documentElement;
   const isLand = () => root.classList.contains('poziom');
@@ -28,12 +28,14 @@
     const tabs = kids.filter(k => k.matches('nav.tabs40, .tabs'));
     const rest = kids.filter(k => !tabs.includes(k));
     const secs = rest.filter(k => k.matches('section.sec40'));
-    const wide = tabs.length || secs.length >= 2;
+    const kol = rest.filter(k => k.dataset.kol);                               // panel sam mówi, co w której kolumnie
+    const wide = tabs.length || secs.length >= 2 || kol.length;
     wideOn(!!wide);
     if (!wide || rest.length < 2) return;
     let left, right;
     const other = rest.filter(k => !secs.includes(k));
-    if (other.length && secs.length) { left = other; right = secs; }           // Postać, Ekwipunek: karta/plansza po lewej, sekcje po prawej
+    if (kol.length) { right = rest.filter(k => k.dataset.kol === 'p'); left = rest.filter(k => !right.includes(k)); }
+    else if (other.length && secs.length) { left = other; right = secs; }           // Postać, Ekwipunek: karta/plansza po lewej, sekcje po prawej
     else { const n = Math.ceil(rest.length / 2); left = rest.slice(0, n); right = rest.slice(n); } // Obóz: po równo
     busy = true;
     kids.forEach((k, i) => { k.dataset.pzi = i; });

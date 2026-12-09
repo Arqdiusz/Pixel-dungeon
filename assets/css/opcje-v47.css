@@ -1,0 +1,15 @@
+/* opcje-v47.css — ikona Opcji w rogu okna gry, sakwa w nagłówku, panel Opcje w dwóch sekcjach (v46.8). Tylko zmienne z theme.css. */
+body.v39 #opt47{position:absolute;right:6px;top:6px;z-index:5;width:40px;height:40px;min-height:40px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink)!important;background:var(--parch2)!important;border:1px solid var(--line)!important;border-radius:2px!important;box-shadow:0 1px 3px var(--k-0006-sh)!important}
+body.v39 #opt47 .icon{width:22px;height:22px}
+
+/* Panel Opcje: sekcja „Gra” (przyciski 2×3) i „Ekran” (Motyw, Układ, Pełny ekran). */
+body.v40 .opt47sec{gap:8px}
+body.v40 .opt47sec+.opt47sec{margin-top:14px}
+body.v40 .opt47sec>h3{margin:0;padding-bottom:4px;border-bottom:1px solid var(--line);font:700 20px/1.1 var(--disp)!important;color:var(--ink)}
+body.v40 .opt47grid{gap:6px}
+body.v40 .opt47grid button{min-height:46px;margin:0}
+body.v40 .opt47sec .motyw46{margin-top:0;padding:6px 10px}
+body.v40 .full47 button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:110px}
+body.v40 .full47 .icon{width:18px;height:18px}
+/* Oś tury w walce kończy się przed ikoną Opcji w prawym górnym rogu. */
+body.v39 #view #axis39{right:52px}

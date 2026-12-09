@@ -42,3 +42,27 @@ html.poziom body.v39 #sub39{order:5;flex:0 0 100%;margin:0;white-space:normal;ov
 html.poziom body.v39 #sub39 .dot39{display:none}
 html.poziom body.v39 #sub39 .loc39{display:block;color:var(--onbg);font-weight:700}
 html.poziom body.v39 #sub39 .when39,html.poziom body.v39 #sub39 .fight39{display:block}
+
+/* Okno rozmowy w poziomie (v46.8): ten sam układ, odpowiedzi zwarte, opis odpowiedzi w tej samej linii co tekst. */
+html.poziom body.v40 dialog#dialog.cv45 .choices{gap:5px}
+html.poziom body.v40 dialog#dialog.cv45 .choices button{min-height:38px!important;padding:5px 10px!important;align-items:center;gap:10px;font-size:15px!important;line-height:1.25!important}
+html.poziom body.v40 dialog#dialog.cv45 .choiceNo{width:22px;height:22px;font-size:12px!important}
+html.poziom body.v40 dialog#dialog.cv45 .choiceText{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+html.poziom body.v40 dialog#dialog.cv45 .choiceMeta{display:inline!important;margin:0;font-size:13px!important;line-height:1.25!important}
+
+/* Mapa lokalna w poziomie (v46.8): mapa po lewej na całą wysokość, po prawej „Jesteś…”, legenda i opis stukniętego miejsca.
+ * Płótno ma dokładnie proporcje mapy, więc stuknięcie trafia w to, co widać. */
+html.poziom body.v40 #dialogBody>div:has(>#localMap){flex:1 1 auto;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:16px;row-gap:10px;align-content:start}
+html.poziom body.v40 #dialogBody>div>#localMap{grid-column:1;grid-row:1/-1;width:auto!important;height:calc(100vh - 136px)!important;max-height:none!important;max-width:none!important;aspect-ratio:auto}
+html.poziom body.v40 #dialogBody>div:has(>#localMap)>*:not(#localMap){grid-column:2;margin:0}
+html.poziom body.v40 #dialogBody>div:has(>#localMap) .detail40{align-self:start}
+html.poziom body.v40 #dialogBody>div:has(>#localMap) .legend40{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 18px;align-self:start}
+
+/* Mapa świata w poziomie (v46.8): siatka regionów po lewej, lista zadań po prawej (wcześniej pod siatką, poza ekranem). */
+html.poziom body.v40 #dialogBody>div:has(>.mapLayout){flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+html.poziom body.v40 #dialogBody .mapLayout{flex-direction:row!important;flex:1 1 auto;min-height:0;gap:16px}
+html.poziom body.v40 #dialogBody .mapLayout>div{flex:1.5 1 0;min-width:0;overflow-y:auto}
+html.poziom body.v40 #dialogBody .mapLayout>.questList{flex:1 1 0;min-width:0;overflow-y:auto;align-self:stretch}
+html.poziom body.v40 #dialogBody .mapLayout>div{display:flex;flex-direction:column;gap:6px}
+html.poziom body.v40 #dialogBody .mapLayout .worldGrid{flex:none;height:auto!important;grid-template-rows:repeat(4,50px)!important}
+html.poziom body.v40 #dialogBody .mapLayout>div>p{margin:0;font-size:13px}

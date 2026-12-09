@@ -1,1 +1,1 @@
-v46.7 — W poziomie widać miejsce, dzień i godzinę
+v46.8 — Opcje od razu, sakwa w nagłówku, czytelniejsze ekrany poziome

@@ -5,6 +5,18 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v46.8 — Opcje od razu, sakwa w nagłówku, czytelniejsze ekrany poziome ✅
+
+**Data:** 2026-12-09
+
+- Nagłówek: w miejscu ≡ jest sakwa, która otwiera Ekwipunek (zakładki Postać, Ekwipunek, Chaber). Menu Postać/Ekwipunek/Chaber/Opcje usunięte: Postać otwiera portret, Chaber to zakładka w Ekwipunku.
+- Okno gry: ikona Opcji (≡) w prawym górnym rogu, w pionie i w poziomie. Oś tury w walce kończy się przed nią.
+- Opcje od nowa (`opcje-v47.js`, `opcje-v47.css`): sekcja „Gra” (Zapisz, Wczytaj, Nowa gra, Ekran startowy, Pomoc, Panel DEV) i „Ekran” (Motyw, Układ, Pełny ekran Włącz/Wyłącz). W poziomie obok siebie, bez przewijania. „Zapisano” pokazuje się na przycisku.
+- Poziom, okno rozmowy: ten sam układ, odpowiedzi zwarte (opis w tej samej linii), mieści się 5 odpowiedzi.
+- Poziom, Mapa lokalna: mapa po lewej na całą wysokość, legenda i opis po prawej. Stuknięcie trafia w to, co widać (wcześniej mapa w szerokim pudełku przesuwała trafienia).
+- Poziom, Świat i zadania: siatka regionów po lewej, lista zadań po prawej (wcześniej była pod siatką, poza ekranem), podpis pod siatką widoczny.
+- `poziom.js`: panel może sam wskazać kolumnę (`data-kol="l"` / `"p"`); pierwszy korzysta z tego panel Opcje.
+
 ## v46.7 — w poziomie widać miejsce, dzień i godzinę ✅
 
 **Data:** 2026-12-09
