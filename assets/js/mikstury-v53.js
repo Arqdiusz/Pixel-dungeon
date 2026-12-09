@@ -1,0 +1,232 @@
+/* mikstury-v53.js — pas z flaszkami (v53.0, ustalenia z 9.12.2026, design/OBOZ.md „Mikstury”).
+ * Pas: sznurkowy = flaszka życia i flaszka staminy; skórzany = + slot wzmocnienia; żołnierski = jak skórzany, +1 łyk w każdej flaszce.
+ * Jakość flaszki (0 zwykła, 1 dobra, 2 mistrzowska) decyduje o liczbie łyków i o tym, ile daje łyk.
+ * Łyki: sen (odpoczynek od 6 h) napełnia do pełna, krótki obóz (2 h) dodaje 1. Łyk z pasa bez tury, najwyżej jeden na turę.
+ * Wzmocnienie (Siła / Wytrwałość = maks. stamina / Skupienie = Parowanie): tylko w walce, jedno naraz, 3/4/5 tur.
+ * Mikstury z łupów zostają jednorazowe w sakwie (picie za turę); poza walką „Do pasa” dolewa nimi łyk do flaszki.
+ * Flaszki i wzmocnienia sprzedaje Marta (zielarka). Stan: S.p.pas53 = { hp:{q,l}, sta:{q,l}, boost:{k,q,l}|null }.
+ * Stare zapisy: mikstury z pasa wracają do sakwy (bez miejsca: na ziemię), gracz dostaje zwykłe flaszki. */
+(() => {
+  'use strict';
+  const I = window.Items40;
+  const LYKI = [1, 2, 2], GAIN = { hp: [12, 16, 22], sta: [14, 18, 25] };
+  const TURY = [3, 4, 5], BOOST = { str: [2, 3, 4], stam: [6, 9, 12], parry: [8, 12, 16] };
+  const CENA = { flaszka: [0, 15, 35], boost: [20, 40, 70] };
+  const NAZWA = { hp: 'Flaszka życia', sta: 'Flaszka staminy', str: 'Wywar siły', stam: 'Wywar wytrwałości', parry: 'Wywar skupienia' };
+  const JAK = { f: ['zwykła', 'dobra', 'mistrzowska'], m: ['zwykły', 'dobry', 'mistrzowski'] };
+  const jak = (k, q) => JAK[k === 'hp' || k === 'sta' ? 'f' : 'm'][q];
+  const KOL = { hp: null, sta: null, str: '--mik-sila', stam: '--mik-wytrw', parry: '--mik-skup' };
+  // Odmiana: 1 łyk, 2–4 łyki, 5+ łyków (tak samo tura/tury/tur).
+  const odm = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
+  const lyk = n => n + ' ' + odm(n, 'łyk', 'łyki', 'łyków'), tur = n => n + ' ' + odm(n, 'turę', 'tury', 'tur');
+  const OPIS = k => k === 'str' ? 'Siła' : k === 'stam' ? 'maks. staminy' : 'Parowania';
+
+  /* ── Stan ──────────────────────────────────────────────────────── */
+  // Rodzaj pasa z liczby uchwytów (pots): 2 sznurkowy, 3 skórzany, 4 żołnierski.
+  const typ = () => { const b = S.p.eq && S.p.eq.belt, n = (b && b.pots) || 0; return n >= 4 ? 'soldier' : n === 3 ? 'leather' : n ? 'rope' : null; };
+  const maPas = () => !!typ();
+  const maBoost = () => typ() === 'leather' || typ() === 'soldier';
+  const ekstra = () => typ() === 'soldier' ? 1 : 0;
+  const maxL = (k, q) => (k === 'hp' || k === 'sta' ? LYKI[q] : 1) + ekstra();
+  function P() {
+    const p = S.p;
+    if (!p.pas53) p.pas53 = { hp: { q: 0, l: maxL('hp', 0) }, sta: { q: 0, l: maxL('sta', 0) }, boost: null };
+    return p.pas53;
+  }
+  const sloty = () => { const z = P(), o = [['hp', z.hp], ['sta', z.sta]]; if (maBoost() && z.boost) o.push([z.boost.k, z.boost]); return o; };
+  const lykow = () => maPas() ? sloty().reduce((n, [, f]) => n + f.l, 0) : 0;
+  const wzm = (a = hero()) => (a.effects || []).find(e => e.boost53 && e.turns > 0);
+  function napelnij(pelne) {
+    const z = P();
+    for (const [k, f] of [['hp', z.hp], ['sta', z.sta], ...(z.boost ? [[z.boost.k, z.boost]] : [])]) {
+      const m = maxL(k, f.q); f.l = pelne ? m : Math.min(m, f.l + 1);
+    }
+  }
+  const przytnij = () => { for (const [k, f] of sloty()) f.l = Math.min(f.l, maxL(k, f.q)); };
+
+  /* ── Picie z pasa ──────────────────────────────────────────────── */
+  function pij(k) {
+    if (!active() || busy || tutorialLock()) return 'Teraz nie możesz.';
+    if (asMaster()) return 'Pas ma giermek.';
+    if (!maPas()) return 'Nie masz pasa.';
+    const z = P(), boost = !(k === 'hp' || k === 'sta'), f = boost ? (maBoost() && z.boost && z.boost.k === k ? z.boost : null) : z[k];
+    if (!f || f.l <= 0) return 'Flaszka jest pusta. Napełnisz ją snem w obozie.';
+    const a = hero(), fight = fighting();
+    if (fight && S.combat.lyk53 === S.combat.round) return 'W tej turze już piłeś. Jeden łyk z pasa na turę.';
+    if (boost) {
+      if (!fight) return 'Wzmocnienie działa tylko w walce.';
+      if (wzm(a)) return 'Jedno wzmocnienie już działa.';
+    } else if (a[k] >= total(k, a)) return 'Zasób pełny, łyk zostaje we flaszce.';
+    const before = fight ? snapshot() : null;
+    let txt;
+    if (boost) {
+      const v = BOOST[k][f.q], st = k === 'str' ? { str: v } : k === 'stam' ? { sta: v } : { parry: v };
+      a.effects = (a.effects || []).filter(e => !e.boost53);
+      a.effects.push({ name: NAZWA[k], stats: st, turns: TURY[f.q], boost53: true });
+      if (k === 'stam') a.sta = Math.min(total('sta', a), a.sta + v);
+      txt = NAZWA[k] + ': +' + v + (k === 'parry' ? '%' : '') + ' ' + OPIS(k) + ' na ' + tur(TURY[f.q]) + '.';
+    } else {
+      const old = a[k]; a[k] = Math.min(total(k, a), a[k] + GAIN[k][f.q]);
+      txt = NAZWA[k] + ': +' + (a[k] - old) + '.';
+    }
+    f.l--;
+    if (fight) { S.combat.lyk53 = S.combat.round; txt += ' Łyk z pasa nie kosztuje tury.'; }
+    log(txt + ' We flaszce: ' + lyk(f.l) + '.', 'heal');
+    if (fight) record({ kind: 'potion', from: { x: a.x, y: a.y }, targets: [{ x: a.x, y: a.y }], value: 0, resource: boost ? 'sta' : k }, before);
+    save(); if (fight) playTimeline(render); else render();
+    return '';
+  }
+
+  /* ── Items40: pas zamiast listy mikstur ────────────────────────── */
+  const _drink = I.drink;
+  I.drink = function (src, j) { if (src === 'belt') return pij(j); return _drink(src, j); };
+  const _addPotion = I.addPotion;
+  I.addPotion = function (k, qty = 1) {
+    // Łupy nie trafiają już do pasa: tymczasowo „pełny” pas, potem zwykłe wkładanie do sakwy i juk.
+    const keep = S.p.belt; S.p.belt = { length: Infinity, push() {}, pop() {} };
+    try { return _addPotion(k, qty); } finally { S.p.belt = keep; }
+  };
+  // „Do pasa” poza walką: mikstura z sakwy lub juk dolewa jeden łyk do flaszki tego samego rodzaju.
+  I.toBelt = function (n, src = 'bag') {
+    if (fighting()) return 'Flaszkę dolejesz poza walką.';
+    if (src === 'juki') { const w = I.jukiAccess(); if (w) return w; }
+    const list = src === 'juki' ? I.jukiList() : S.p.bag, it = list[n];
+    if (!it || it.kind !== 'potion') return 'Tylko mikstury.';
+    if (it.potion !== 'hp' && it.potion !== 'sta') return 'Miksturę mocy pije się tylko z sakwy.';
+    if (!maPas()) return 'Nie masz pasa.';
+    const f = P()[it.potion];
+    if (f.l >= maxL(it.potion, f.q)) return NAZWA[it.potion] + ' jest pełna.';
+    f.l++; if (--it.qty <= 0) list.splice(n, 1);
+    log('Dolewasz miksturę do flaszki. ' + NAZWA[it.potion] + ': ' + f.l + ' z ' + lyk(maxL(it.potion, f.q)) + '.', 'heal');
+    save(); return '';
+  };
+  I.fromBelt = () => 'Flaszki zostają w pasie.';
+
+  /* ── Parowanie z efektów (Wywar skupienia) ─────────────────────── */
+  const _parryItems = parryItems;
+  parryItems = function (a = hero()) { return [..._parryItems(a), ...effects('parry', a)]; };
+
+  /* ── Odpoczynek: łyki wracają ──────────────────────────────────── */
+  const _recover = recoverHours;
+  recoverHours = function (hours) { const g = _recover(hours); try { if (S && S.p && hours > 0 && !asMaster()) napelnij(hours >= 6); } catch (e) { console.warn('[mikstury53]', e); } return g; };
+  const _full = forceFullRecovery;
+  forceFullRecovery = function () { const g = _full(); try { if (S && S.p && !asMaster()) napelnij(true); } catch (e) { console.warn('[mikstury53]', e); } return g; };
+
+  /* ── Wygląd: flaszka, pas w Ekwipunku, dymek w walce ───────────── */
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  function ikona(k) {
+    const svg = window.Chars39 ? Chars39.potionSVG(k === 'sta' ? 'sta' : 'hp') : '';
+    return KOL[k] ? svg.replace(/fill="#c0473b"/, 'fill="' + Kolor(KOL[k]) + '"') : svg;
+  }
+  const dzialanie = (k, q) => k === 'hp' ? '+' + GAIN.hp[q] + ' życia' : k === 'sta' ? '+' + GAIN.sta[q] + ' staminy' : '+' + BOOST[k][q] + (k === 'parry' ? '%' : '') + ' ' + OPIS(k) + ', ' + tur(TURY[q]);
+  function przyciski(walka) {
+    return sloty().map(([k, f]) => {
+      const m = maxL(k, f.q), boost = !(k === 'hp' || k === 'sta');
+      const off = f.l <= 0 || (boost && (!walka || wzm())) || (walka && S.combat.lyk53 === S.combat.round);
+      return `<button data-k="${k}"${off ? ' disabled' : ''} aria-label="Wypij: ${esc(NAZWA[k])}, ${f.l} z ${lyk(m)}"><span class="flask39" style="width:34px;height:36px">${ikona(k)}</span><b>${dzialanie(k, f.q)}</b><small>${esc(NAZWA[k])} (${jak(k, f.q)}) · ${f.l}/${m}</small></button>`;
+    }).join('');
+  }
+  const podpowiedz = () => !maPas() ? 'Nie masz pasa: w walce pijesz tylko z sakwy, za turę.'
+    : 'Łyk z pasa w walce nie kosztuje tury, najwyżej jeden na turę. Sen w obozie napełnia flaszki, krótki obóz dodaje łyk. ' + (maBoost() ? (P().boost ? 'Wzmocnienie działa tylko w walce, jedno naraz.' : 'Slot wzmocnienia jest pusty: wywary sprzedaje Marta.') : 'Lepszy pas ma slot na wzmocnienie.') + ' Miksturą z sakwy dolejesz łyk poza walką („Do pasa”).';
+  function pasEkwipunek() {
+    const sec = document.getElementById('pas40'); if (!sec || sec.dataset.v53) return;
+    sec.dataset.v53 = '1';
+    const m = sloty().reduce((n, [k, f]) => n + maxL(k, f.q), 0);
+    sec.innerHTML = `<header><h3>Pas</h3><span>${maPas() ? lykow() + ' / ' + lyk(m) : 'brak'}</span></header>` +
+      (maPas() ? `<div class="pot39List">${przyciski(fighting())}</div>` : '') + `<p class="hint40">${podpowiedz()}</p>`;
+    sec.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const why = pij(b.dataset.k); if (why) log(why, 'miss'); if ($('dialog').open) panel('gear'); });
+    const bd = document.querySelector('.fr40[data-slot="belt"] .bd40'); if (bd) bd.textContent = lykow() + '/' + m;
+  }
+  const _panel = panel;
+  panel = function (type) { const r = _panel.apply(this, arguments); try { if (S && S.p) pasEkwipunek(); } catch (e) { console.warn('[mikstury53]', e); } return r; };
+
+  function dymek() {
+    const pop = document.getElementById('pot39'); if (!pop) return;
+    if (!pop.hidden) { pop.hidden = true; return; }
+    if (!maPas() || !lykow()) return;
+    pop.innerHTML = `<div class="pot39Head"><b>Pas · ${lyk(lykow())}</b><span>stuknij, aby wypić${fighting() ? ' · bez tury, jeden łyk na turę' : ''}</span></div><div class="pot39List">${przyciski(fighting())}</div>`;
+    pop.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { pop.hidden = true; const why = pij(b.dataset.k); if (why) log(why, 'miss'); render(); });
+    const anchor = document.querySelector('#act39 .pot39'), hud = $('hud');
+    pop.hidden = false;
+    if (anchor && hud) {
+      const r = anchor.getBoundingClientRect(), hr = hud.getBoundingClientRect();
+      pop.style.left = (hr.left + 12) + 'px'; pop.style.width = (hr.width - 24) + 'px';
+      pop.style.bottom = (innerHeight - r.top + 12) + 'px';
+      pop.style.setProperty('--ax', (r.left + r.width / 2 - hr.left - 12) + 'px');
+    }
+  }
+  function przyciskPotow() {
+    const b = document.querySelector('#act39 .pot39'); if (!b) return;
+    const n = lykow(), badge = b.querySelector('.badge39');
+    if (badge) badge.textContent = n;
+    b.disabled = !n; b.setAttribute('aria-label', 'Pas: ' + lyk(n));
+    b.dataset.help = 'Pas\nFlaszki w pasie. Stuknij, aby wybrać i wypić.\nW walce łyk nie kosztuje tury, najwyżej jeden na turę. Sen w obozie napełnia flaszki.';
+    b.onclick = dymek;
+  }
+
+  /* ── Render: migracja, koniec walki, przycisk pasa ─────────────── */
+  function migruj() {
+    const p = S.p; if (p.pas53) return;
+    const stare = Array.isArray(p.belt) ? p.belt.splice(0) : [];
+    P();
+    for (const k of stare) if (!I.addPotion(k, 1)) { map().drops.push({ x: hero().x, y: hero().y, item: potion(k, 1) }); log(I.POTNAME[k] + ' nie mieści się w sakwie, zostaje na ziemi.', 'miss'); }
+    if (stare.length) log('Pas ma teraz stałe flaszki życia i staminy. Mikstury z pasa przełożyłeś do sakwy.', 'info');
+    save();
+  }
+  const _render = render;
+  render = function () {
+    try {
+      if (S && S.p && !asMaster()) {
+        if (!S.p.pas53) migruj();
+        if (S.p.belt && S.p.belt.length) S.p.belt.length = 0;
+        przytnij();
+        if (!fighting() && (S.p.effects || []).some(e => e.boost53)) S.p.effects = S.p.effects.filter(e => !e.boost53);
+      }
+    } catch (e) { console.warn('[mikstury53]', e); }
+    const out = _render.apply(this, arguments);
+    try { if (S && S.p) przyciskPotow(); } catch (e) { console.warn('[mikstury53]', e); }
+    return out;
+  };
+
+  /* ── Marta: flaszki i wywary ───────────────────────────────────── */
+  const MARTA = 'Marta, zielarka';
+  let typM = 9;   // portret: typ postaci Marty z mapy (ustawiany przy rozmowie)
+  const zaplac = n => { if (S.p.gold < n) return false; S.p.gold -= n; return true; };
+  function sklep() {
+    const d = open(MARTA); const z = P();
+    say(d, MARTA, typM, 'Flaszki z dobrego szkła, a w środku moje wywary. Starą flaszkę zostawisz u mnie, umyję ją dla kogoś innego.');
+    const o = [];
+    for (const k of ['hp', 'sta']) for (const q of [1, 2]) if (z[k].q < q) o.push({ text: NAZWA[k] + ' (' + jak(k, q) + ').', meta: 'Koszt: ' + CENA.flaszka[q] + ' monet. ' + lyk(maxL(k, q)) + ' po ' + dzialanie(k, q) + '.', disabled: S.p.gold < CENA.flaszka[q], fn: () => kup(k, q) });
+    o.push({ text: 'Wywary wzmacniające.', meta: maBoost() ? 'Siła, wytrwałość albo skupienie, tylko w walce.' : 'Potrzebny pas skórzany albo żołnierski.', fn: wywary });
+    o.push({ text: 'Wrócę później.', fn: closeDialog });
+    choices(d, o);
+  }
+  function wywary() {
+    const d = open(MARTA);
+    say(d, MARTA, typM, 'Wywar pije się w walce, nie przed nią. Działa krótko, więc nie marnuj go na byle wilka. W pasie zmieści się jeden.');
+    const o = [];
+    for (const k of ['str', 'stam', 'parry']) for (const q of [0, 1, 2]) o.push({ text: NAZWA[k] + ' (' + jak(k, q) + ').', meta: 'Koszt: ' + CENA.boost[q] + ' monet. ' + dzialanie(k, q) + '.', disabled: S.p.gold < CENA.boost[q], fn: () => kup(k, q) });
+    o.push({ text: 'Wrócę później.', fn: closeDialog });
+    choices(d, o);
+  }
+  function kup(k, q) {
+    const boost = !(k === 'hp' || k === 'sta'), c = boost ? CENA.boost[q] : CENA.flaszka[q];
+    if (!zaplac(c)) return;
+    const z = P(), f = { q, l: maxL(k, q) };
+    if (boost) { const stary = z.boost; z.boost = { k, ...f }; log('Kupujesz u Marty: ' + NAZWA[k] + ' (' + jak(k, q) + '). −' + c + ' monet.' + (stary ? ' Poprzedni wywar zostaje u niej.' : ''), 'heal'); }
+    else { z[k] = f; log('Kupujesz u Marty: ' + NAZWA[k] + ' (' + jak(k, q) + '), pełna. −' + c + ' monet.', 'heal'); }
+    save(); closeDialog(); render();
+  }
+  const _talk = talk;
+  talk = function (n = null) {
+    if (!S || !canAct() || tutorialLock() || fighting() || (n && !n.id) || !map().v41) return _talk(n);
+    const a = hero(), who = n && n.id ? n : map().npcs.find(x => Math.abs(x.x - a.x) + Math.abs(x.y - a.y) <= 1);
+    if (!who || who.id !== 'c0' || Math.abs(who.x - a.x) + Math.abs(who.y - a.y) > 1) return _talk(n);
+    typM = who.type;
+    const _ch = choices, extra = [{ text: 'Flaszki i wywary.', meta: 'Lepsze flaszki do pasa i wywary wzmacniające.', fn: sklep }];
+    choices = function (d, opts) { choices = _ch; return _ch(d, [...extra, ...opts]); };
+    try { return _talk(n || who); } finally { if (choices !== _ch) choices = _ch; }
+  };
+
+  window.Mikstury53 = { P, pij, lykow, maxL, napelnij, sklep, kup, wzm, LYKI, GAIN, BOOST, TURY, CENA, NAZWA };
+})();

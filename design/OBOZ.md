@@ -79,13 +79,15 @@ Zastępuje starsze zasady niżej tam, gdzie są sprzeczne. Cel: prosto, czytelni
 - Gotowanie: obozowe 30 min, na drogę 20 min. Mięso 1 → pieczone mięso 1, 2 grzyby → suszone grzyby, 2 owoce → suszone owoce.
 - Kompot: trujaki nie trują, trwające zatrucie nie zadaje obrażeń (do snu albo kolejnego posiłku).
 
-## Mikstury: do ustalenia w nowej sesji (najpierw)
+## Mikstury (ustalone 9.12.2026, wdrożone w v53.0, `mikstury-v53.js`)
 
-Kierunek od gracza, szczegóły do ustalenia na czacie:
-- Dwa stałe sloty w pasie, zawsze dostępne: życie i stamina. Odnawiają się zależnie od jakości i oddają życie/STA zależnie od jakości.
-- Trzeci slot w lepszym pasie: mikstura wybrana przez gracza, wzmocnienie Siły, staminy albo Parowania (skupienie).
-- Z pasa: bez tury. Z sakwy: tura (już działa od v44.0).
-- Do ustalenia: jak i kiedy się odnawiają (czas, obóz, tury), skąd jakość, ile dają, jak długo działa wzmocnienie.
+- Pas sznurkowy: dwie stałe flaszki, życie i stamina. Skórzany: + slot wzmocnienia. Żołnierski: jak skórzany, +1 łyk w każdej flaszce. Bez pasa: w walce tylko sakwa, za turę.
+- Jakość flaszki: zwykła 1 łyk (+12 życia / +14 staminy), dobra 2 łyki (+16 / +18), mistrzowska 2 łyki (+22 / +25).
+- Łyki wracają: sen (od 6 h) do pełna, krótki obóz (2 h) +1. Łyk z pasa bez tury, najwyżej jeden na turę.
+- Wzmocnienie: Siła +2/+3/+4, maks. stamina +6/+9/+12 (od razu dodana), Parowanie +8/+12/+16 pkt proc.; 3/4/5 tur; 1 łyk na sen (+1 w pasie żołnierskim). **Tylko w trakcie walki i tylko jedno naraz** (decyzja użytkownika). W pasie jeden wywar, nowy zastępuje stary.
+- Mikstury z łupów zostają jednorazowe w sakwie (za turę), poza walką dolewają łyk do flaszki („Do pasa”). Mikstura mocy tylko z sakwy.
+- Marta sprzedaje flaszki dobre (15) i mistrzowskie (35) oraz wywary (20/40/70). Lepsze flaszki w łupach: później.
+- Liczby wstępne, do dostrojenia po teście.
 
 ## Propozycje (przyjęte w v44.0)
 

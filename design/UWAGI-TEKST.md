@@ -33,3 +33,8 @@ Teksty spoza zaakceptowanych plików dialogów, dopisane przy wdrożeniu. Wszyst
   - Jagna: „Mama się nie wypiera. Zapytałam ją. A ty tak.” → „Mama się nie wyparła. Zapytałam ją. A ty się wypierasz.”
   - Bogna w R4 (po nocy): „Obie na raz nie wchodzi w grę.” → „Obie naraz nie wchodzą w grę.”
 - Do oceny sensu: Dorota bierze dziesięć monet za milczenie, a mówi „nie lubię tajemnic”. Zostawione bez zmian.
+
+## v53.0, mikstury (`mikstury-v53.js`)
+- Marta, sklep: „Flaszki z dobrego szkła, a w środku moje wywary. Starą flaszkę zostawisz u mnie, umyję ją dla kogoś innego.” Wywary: „Wywar pije się w walce, nie przed nią. Działa krótko, więc nie marnuj go na byle wilka. W pasie zmieści się jeden.” Odpowiedź gracza: „Flaszki i wywary.”, „Wywary wzmacniające.”, „Wrócę później.”.
+- Nazwy: Flaszka życia, Flaszka staminy (zwykła, dobra, mistrzowska), Wywar siły, Wywar wytrwałości, Wywar skupienia (zwykły, dobry, mistrzowski).
+- Kronika: „Łyk z pasa nie kosztuje tury.”, „We flaszce: 2 łyki.”, „W tej turze już piłeś. Jeden łyk z pasa na turę.”, „Jedno wzmocnienie już działa.”, „Wzmocnienie działa tylko w walce.”, „Flaszka jest pusta. Napełnisz ją snem w obozie.”, „Dolewasz miksturę do flaszki.”, migracja: „Pas ma teraz stałe flaszki życia i staminy. Mikstury z pasa przełożyłeś do sakwy.”.

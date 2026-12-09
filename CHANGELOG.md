@@ -5,6 +5,21 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v53.0 — Mikstury: pas z flaszkami ✅
+
+**Data:** 2026-12-09
+
+- Nowy plik `mikstury-v53.js` (ustalenia z 9.12.2026, `design/OBOZ.md`).
+- Pas: sznurkowy = stała flaszka życia i staminy, skórzany = + slot wzmocnienia, żołnierski = jak skórzany i +1 łyk w każdej flaszce. Bez pasa w walce pije się tylko z sakwy, za turę.
+- Jakość flaszki: zwykła 1 łyk (+12 życia / +14 staminy), dobra 2 łyki (+16 / +18), mistrzowska 2 łyki (+22 / +25).
+- Łyki: sen (od 6 godzin) napełnia flaszki, krótki obóz (2 godziny) dodaje 1 łyk. Łyk z pasa bez tury, najwyżej jeden na turę.
+- Wzmocnienie: Wywar siły (+2/+3/+4), Wywar wytrwałości (+6/+9/+12 maks. staminy) albo Wywar skupienia (+8/+12/+16 pkt proc. Parowania), 3/4/5 tur, tylko w walce, jedno naraz, w pasie mieści się jeden wywar. Koniec walki zdejmuje działanie.
+- Mikstury z łupów: tylko do sakwy, picie za turę. Poza walką „Do pasa” dolewa łyk do flaszki tego samego rodzaju. Mikstura mocy tylko z sakwy.
+- Marta: „Flaszki i wywary.” (flaszki dobre 15 i mistrzowskie 35 monet, wywary 20/40/70 monet). Nowy wywar zastępuje poprzedni.
+- Ekwipunek: sekcja Pas z flaszkami (łyki, działanie, picie), w walce dymek pasa z flaszkami. Kolory wywarów: `--mik-sila`, `--mik-wytrw`, `--mik-skup` w `theme.css`.
+- Zapisy: `S.p.pas53`. Stare zapisy: mikstury z pasa wracają do sakwy (bez miejsca: na ziemię), gracz dostaje zwykłe flaszki. Test: `.scratch/m53/test.js`.
+- Nie ma jeszcze: lepszych flaszek w łupach.
+
 ## v52.0 — Romans z Jagną i obiad u Bogny ✅
 
 **Data:** 2026-12-09

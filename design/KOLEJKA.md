@@ -7,21 +7,20 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 ## Co brać teraz
 
 **Zacznij od planu lub pytania do użytkownika:**
-- Mikstury (Opus). Najpierw potwierdzenie ustaleń.
+- Przysługi dla Jagny (Opus). Najpierw dialogi do akceptacji.
 
 **Do oceny przez użytkownika:**
 - Romans z Jagną i obiad u Bogny (v52.0): przetestować, ocenić nowe teksty w `design/UWAGI-TEKST.md`.
+- Mikstury (v53.0): przetestować i dostroić liczby (`design/OBOZ.md`).
 
 ## Opisy zadań
 
 ### [ ] Przysługi dla Jagny (Opus, po romansie)
 Czytaj: design/ZADANIA.md, sekcja „Romans z Jagną”. Źródła zażyłości bez tekstów: wstążka lub drobiazg z wyprawy, pomoc przy praniu przed łaźnią, obrona przed zaczepką w wiosce lub karczmie (zdarzenie losowe), po +1. Najpierw dialogi do akceptacji. Też dalszy ciąg romansu po R4: czy Jagna zostaje, czy rusza z graczem (decyzja użytkownika).
 
-### [ ] Mikstury (Opus, w dowolnym momencie)
-Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw potwierdź z użytkownikiem ustalenia.
-
 ## Zrobione
 
+- [x] Mikstury: pas z flaszkami życia i staminy, jakość, łyki odnawiane snem, wzmocnienie tylko w walce i jedno naraz, sklep u Marty. v53.0 (`mikstury-v53.js`). Lepsze flaszki w łupach: później.
 - [x] Romans z Jagną (R1–R4) i obiad u Bogny z wątkiem Doroty. v52.0 (`romans-v52.js`). Zażyłość: rozmowy z Jagną raz dziennie (+1, 4 razy). Przysługi odłożone.
 - [x] 4. Rodzina z łaźni, etap 2: kroki 4–6 (księga, zbroja po dziadku, grób z wyjściem „Trakt”). v51.0. Krótka kwestia o imionach z v48.1 zastąpiona sceną 4a. Brak: rozkopany grób (po handlu), wizyty Bogny przy kopcu.
 - [x] 4. Rodzina z łaźni, etap 1: kroki 1–3 (Gniewosz, Bogna, Jagna, zioła z trzema drogami u Marty). v50.0 (`rodzina-v50.js`).
