@@ -51,8 +51,8 @@ Zadanie z Mieczem i Tarczą Dobromira z dawnej listy zastępuje linia rodziny z 
 0 Gołowąs, 10 Zbrojny, 25 Rycerz z Brzezin. Wybory budują przydomek (Litościwy / Chciwy / Srogi). Sprzedaż rzeczy Dobromira obniża sławę (odkup możliwy, patrz `design/ZARYS.md`).
 
 ## Co trzeba dorysować i dopisać (osobna sesja)
-- Bogna: portret i postać na mapie (kobieta ok. 40 lat, mocniejsza budowa, fartuch, chustka, pęk kluczy; rodzinne podobieństwo do Dobromira: zmrużone oczy).
-- Jagna: portret już jest w kodzie (`HEROES.jagna`), sprawdzić, czy pasuje do córki Bogny; postać na mapie.
+- Bogna: portret i postać na mapie. Kobieta ok. 40 lat, atrakcyjna i zgrabna, pełna sylwetka: szerokie biodra, wąska talia, wyraźny duży biust (w stylu „Sylwetki kobiet”, ubrana, bez odsłaniania ciała). Fartuch łaziebnej, chustka, pęk kluczy przy pasie; rodzinne podobieństwo do Dobromira: zmrużone oczy. Twarz dojrzała, ciepła, ale twarda.
+- Jagna (20 lat): ta sama rodzina, ale drobniejsza, filigranowa, delikatna piękność, z wyraźnym biustem proporcjonalnym do szczupłej figury (ubrana, w stylu „Sylwetki kobiet”). Wyraźne różnice sylwetek: Bogna większa i okazalsza, Jagna lekka i smukła. Rodzinne podobieństwo: zmrużone oczy po Dobromirze, wyraźniejsze u Bogny.
 - Stach (rolnik), Olek (chłopak od uli): postać na mapie i portret z gotowego typu rolnika.
 - Grób Dobromira: kopiec pod starym dębem przy trakcie.
 - Brak potrzeby nowych budynków: łaźnia, kuźnia, kościół i chata zielarki są.

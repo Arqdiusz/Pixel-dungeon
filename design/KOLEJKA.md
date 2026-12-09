@@ -15,7 +15,7 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 - Mikstury (Opus). Najpierw potwierdzenie ustaleń.
 
 **Czeka na użytkownika (nie zaczynaj):**
-- 4. Rodzina z łaźni. Czeka na kroki 2 i 3 oraz akceptację linii zadań.
+- 4. Rodzina z łaźni. Dialogi gotowe (DIALOGI-RODZINA.md, DIALOGI-RODZINA-2.md, BOGNA-WIECZERZA.md), czeka na akceptację użytkownika i na grafiki z punktu 2. Gotowe prompty: design/PROMPT-CC.md.
 
 ## Opisy zadań
 
@@ -33,7 +33,7 @@ Czytaj: design/ZARYS.md, design/ZADANIA.md.
 Dziennik wielu zadań i licznik sławy, z migracją starych zapisów. Zadanie z kielichem ma działać jak dotąd. Bez nowych zadań. Najpierw pokaż krótki plan i poczekaj na akceptację.
 
 ### [ ] 4. Rodzina z łaźni (Opus, po krokach 2 i 3)
-Czytaj: design/ZARYS.md, design/ZADANIA.md, design/PROLOG.md., design/DIALOGI-RODZINA.md (kroki 1–3) i design/DIALOGI-RODZINA-2.md (kroki 4–6 i romans), szkice czekają na akceptację użytkownika.
+Czytaj: design/ZARYS.md, design/ZADANIA.md, design/PROLOG.md., design/DIALOGI-RODZINA.md (kroki 1–3) i design/DIALOGI-RODZINA-2.md (kroki 4–6 i romans) i design/BOGNA-WIECZERZA.md (obiad u Bogny, opcja), szkice czekają na akceptację użytkownika.
 Najpierw przejdź z użytkownikiem linię rodziny i poczekaj na akceptację (zadania są propozycjami). Potem grób, pierwsze dwa zadania i scena u Mateusza.
 
 ### [ ] Romans z Jagną, opcja (Opus, po kroku 4)
