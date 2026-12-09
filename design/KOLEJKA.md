@@ -27,6 +27,7 @@ Wdróż zatwierdzoną scenę: przy pierwszej rozmowie z Mateuszem, jeśli gracz 
 Czytaj: design/STYL.md, design/ZADANIA.md.
 Projekt do oceny, po 3 warianty: Bogna (szefowa łaźni ok. 40 lat, córka Dobromira; portret i postać na mapie, opis w `design/ZADANIA.md`), grób Dobromira (kopiec pod starym dębem). Rysuje Claude Code, tutaj tylko spisujemy instrukcje. Do sprawdzenia: czy istniejący portret Jagny pasuje do córki Bogny. Bez nowych budynków. Nie wdrażaj do gry. Po wyborze użytkownika zapisz wzorce w design/, commit, push.
 Uwaga: rysowanie robi się w osobnej sesji, a Claude z czatu daje do niej dokładny tekst do wklejenia.
+Stan 9.12: projekt gotowy, [artefakt](https://claude.ai/artifact/Grsuc9rgcmX21mGa8iYNGy), źródła `design/grafiki-krok2/`. Czeka na wybór wariantów.
 
 ### [ ] 3. Dziennik zadań i sława (Opus)
 Czytaj: design/ZARYS.md, design/ZADANIA.md.

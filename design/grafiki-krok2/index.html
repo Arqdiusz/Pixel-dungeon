@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grafiki do oceny: Brzeziny</title>
+<meta name="claude:search" content="Projekt grafik do gry RPG w stylu pikselowym: po trzy warianty nowych postaci (portret wektorowy i postać na mapie z prostokątów), kopca pod starym dębem i ikon przedmiotów. Przy każdym wariancie można zaznaczyć wybór i skopiować podsumowanie. Arkusz porównawczy postaci, karta wyboru wariantów.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="proj.css">
+<style>
+/* VOICE  arkusz roboczy grafika: spokojny, rzeczowy, rysunki są najważniejsze
+   IDEA   karta wzorników z pracowni: pergamin, numerowane warianty A/B/C, pole wyboru pod każdym
+   PICTURE same warianty: portret, cała postać, sprite na kaflach trawy
+   COLOUR zmienne gry z theme.css (pergamin, atrament, wosk), ciemny motyw = html.ciemny jak w grze
+   TYPE   Cormorant Garamond (nagłówki) + Alegreya Sans (tekst), jak w grze
+   LAYOUT trzy kolumny wariantów na szerokim ekranie, jedna na telefonie; pasek wyboru przyklejony na dole */
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}html.ciemny{color-scheme:dark}
+body{margin:0;background:var(--parch);color:var(--ink);font:16px/1.5 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.05;margin:0;color:var(--ink)}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:34px}h3{font-size:22px}
+p{margin:.3em 0}
+code{font-size:14px;overflow-wrap:anywhere}
+.top{background:var(--leather);color:var(--onbg);padding:28px max(5vw,16px) 22px}
+.top h1{color:var(--onbg)}
+.top p{color:var(--onbgmut);max-width:72ch}
+.top .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+#motyw{display:flex;gap:0;border:2px solid var(--onbgmut)}
+#motyw button{font:600 15px 'Alegreya Sans',sans-serif;min-height:44px;padding:0 14px;background:transparent;color:var(--onbg);border:0;cursor:pointer}
+#motyw button[aria-pressed=true]{background:var(--onbg);color:var(--leather)}
+#motyw button:focus-visible,.pick input:focus-visible,#kopiuj:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav.spis{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px max(5vw,16px);border-bottom:2px solid var(--line);background:var(--parch2)}
+nav.spis a{color:var(--wax-fg);font-weight:700;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+nav.spis a:hover{text-decoration:underline}
+main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.sek{padding:36px 0 12px;border-bottom:2px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-bottom:16px}
+.sh p{color:var(--mut);max-width:70ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.karta{background:var(--parch2);border:2px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px}
+.karta .opis{color:var(--mut);font-size:15px;min-height:4.4em}
+.figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:8px;align-items:end;background:var(--parch);border:2px solid var(--line)}
+.por{aspect-ratio:1/1.1}.cal{aspect-ratio:200/324}
+.por svg,.cal svg,.ref svg{display:block}
+.mapa{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;background:var(--parch);border:2px solid var(--line)}
+.pix{image-rendering:pixelated;image-rendering:crisp-edges;max-width:100%;height:auto!important}
+.cap{font-size:13px;color:var(--mut);margin:0 0 4px;text-align:center}
+.pick{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer;color:var(--ink)}
+.pick input{width:22px;height:22px;accent-color:var(--wax);margin:0}
+.uwaga{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center;background:var(--parch2);border:2px solid var(--line);padding:12px 16px;margin-bottom:16px}
+.ref{aspect-ratio:200/324}
+.para{margin-top:16px}
+.paraRow{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.paraRow figure{margin:0;background:var(--parch2);border:2px solid var(--line);padding:8px}
+.paraRow figcaption{font-size:14px;text-align:center;color:var(--mut)}
+.gr{display:flex;justify-content:center;background:var(--parch);border:2px solid var(--line);padding:8px}
+.grNote{color:var(--mut);margin-top:12px;max-width:80ch}
+.irow{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.irow:first-child{border-top:0}
+.ihead p{color:var(--mut);font-size:15px}
+.ivars{display:flex;flex-wrap:wrap;gap:12px}
+.ic{width:150px;background:var(--parch2);border:2px solid var(--line);padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:15px}
+.ic p{margin:0;font-weight:700}
+.ic .pick{min-height:36px}
+.ref2{opacity:.9;border-style:dashed}
+/* kafel ekwipunku jak w grze: ciemna ramka, jasne tło */
+.slot{width:96px;height:96px;background:var(--parch);border:2px solid var(--frame);box-shadow:inset 0 0 0 1px var(--line);padding:8px;display:grid;place-items:center}
+.slot.sm{width:44px;height:44px;padding:3px}
+.slot svg{width:100%;height:100%;display:block}
+pre{overflow-x:auto;background:var(--parch2);border:2px solid var(--line);padding:12px;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.zm ul{max-width:80ch}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--leather);color:var(--onbg);padding:8px max(3vw,16px);display:flex;gap:12px;align-items:center;z-index:5}
+#wyborTxt{flex:1 1 0;font-size:14px;color:var(--onbgmut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kopiuj{min-height:44px;padding:0 18px;font:700 15px 'Alegreya Sans',sans-serif;background:var(--wax);color:var(--onwax);border:2px solid var(--onbgmut);cursor:pointer}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.karta .opis{min-height:0}.figs{max-width:460px}.irow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.uwaga{grid-template-columns:minmax(0,1fr)}.ref{max-width:140px}.ic{width:calc(50% - 6px)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="row"><h1>Grafiki do oceny: Brzeziny</h1>
+  <div id="motyw" role="group" aria-label="Motyw strony"><button type="button" data-t="auto">Auto</button><button type="button" data-t="jasny">Jasny</button><button type="button" data-t="ciemny">Ciemny</button></div></div>
+ <p>Krok 2 z kolejki. Po trzy warianty: Bogna, Jagna, Stach, Olek, Jakub Bednarz (portret, cała postać, postać na mapie), grób Dobromira i pięć ikon. Portrety rysuje silnik postaci z gry, postacie na mapie są z prostokątów jak <code>little()</code>. Wszystkie nowe kolory to zmienne <code>--pg-…</code> (spis na dole). Zaznacz wybór pod wariantem i skopiuj podsumowanie z dolnego paska. Nic z tego nie jest jeszcze w grze.</p>
+</header>
+<nav class="spis" aria-label="Sekcje"><a href="#bogna">Bogna</a><a href="#jagna">Jagna</a><a href="#stach">Stach</a><a href="#olek">Olek</a><a href="#jakub">Jakub</a><a href="#grob">Grób</a><a href="#ikony-sek">Ikony</a><a href="#zmienne-sek">Zmienne i silnik</a></nav>
+<main>
+ <div id="postacie"></div>
+ <section class="sek" id="grob"><header class="sh"><h2>Grób Dobromira</h2><p>Kopiec pod starym dębem przy trakcie. Wycinek planszy 4×3 kafle, powiększony ×3.</p></header>
+  <div class="grid3" id="grobGrid"></div>
+  <p class="grNote">We wszystkich wariantach kopiec zajmuje jedno pole (zablokowane), pień dębu jedno pole, a korona nad dwoma polami jest tłem jak okap dachu: gracz przechodzi pod nią. Kopiec stoi o jedno pole od traktu.</p></section>
+ <section class="sek" id="ikony-sek"><header class="sh"><h2>Ikony przedmiotów</h2><p>Styl ikon z gry (obrys 2 px, płaskie wypełnienia). Duży kafel jak w ekwipunku, mały jak w pasie i na liście.</p></header>
+  <div id="ikony"></div></section>
+ <section class="sek zm" id="zmienne-sek"><header class="sh"><h2>Zmienne i zmiany w silniku</h2></header>
+  <p>Po wyborze do <code>theme.css</code> (blok „ręczne”) trafią tylko zmienne wybranych wariantów. Grafika świata nie zmienia się z motywem, więc wartość ciemna jest równa jasnej. Obrysy i stałe kolory silnika postaci (tusz, stal, cienie) zostają jak w grze.</p>
+  <p>Łatki w kopii <code>chars-v39.js</code>, potrzebne przy wdrożeniu:</p>
+  <ul><li>oczy <code>mruz</code> z siłą <code>F.mruz</code> (0–1): rodzinne zmrużenie po Dobromirze, mocne u Bogny, słabe u Jagny;</li>
+  <li>dodatek twarzy <code>kurze</code> (kurze łapki, dojrzała twarz);</li>
+  <li><code>eq.kerch</code> (kolor chusty), <code>eq.apronCol</code> (kolor fartucha, także skórzany fartuch bednarza), <code>eq.keys</code> (pęk kluczy przy pasie);</li>
+  <li>na mapie nowa funkcja postaci z parametrami (sylwetka pełna lub smukła, chusta, warkocz, fartuch, klucze, narzędzie) obok <code>little()</code>.</li></ul>
+  <pre id="zmienne">…</pre></section>
+</main>
+<div class="bar"><span id="wyborTxt"></span><button type="button" id="kopiuj">Kopiuj wybór</button></div>
+<script src="chars-proj.js"></script>
+<script src="proj.js"></script>
+</body>
+</html>

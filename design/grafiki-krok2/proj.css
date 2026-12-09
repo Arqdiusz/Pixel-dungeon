@@ -1,0 +1,36 @@
+/* Propozycja do theme.css, blok „ręczne”: kolory nowych grafik (postacie, grób, ikony).
+ * Grafika świata nie zmienia się z motywem, więc wartość ciemna = jasna (html.ciemny nic tu nie nadpisuje).
+ * W JS: Kolor('--pg-…'). Po wyborze wariantów zostają tylko zmienne wybranych. */
+:root{
+/* wspólne */
+--pg-tusz:#221c16;--pg-rod-oczy:#5b6e78;--pg-len:#efe7d2;--pg-len2:#d9cba6;--pg-zelazo:#8b8f8a;--pg-zelazo-d:#5d625f;
+--pg-cien:rgba(0,0,0,.22);--pg-nogi:#34392d;--pg-oko:#243026;--pg-rumieniec:#d98a78;--pg-usta:#a9534a;--pg-usta2:#c0605a;
+/* Bogna */
+--pg-bogna-skora:#e3b48e;--pg-bogna-skora-c:#c99470;--pg-bogna-wlosy:#4a3020;--pg-bogna-wlosy-siwe:#6e5a4a;
+--pg-bogna-a-suknia:#7a3a2c;--pg-bogna-a-gorset:#3e2018;--pg-bogna-a-pas:#2a1d14;
+--pg-bogna-b-koszula:#e6dcc4;--pg-bogna-b-spodnica:#3f5670;--pg-bogna-b-chusta:#4a6a8a;--pg-bogna-b-pas:#8a6a42;
+--pg-bogna-c-suknia:#3d5a45;--pg-bogna-c-gorset:#253a2c;--pg-bogna-c-chusta:#6b4a2e;--pg-bogna-c-pas:#c9a35a;
+/* Jagna */
+--pg-jagna-skora:#efc6a0;--pg-jagna-skora-c:#d9a27c;
+--pg-jagna-a-wlosy:#b5652e;--pg-jagna-a-suknia:#6d8fb0;--pg-jagna-a-gorset:#2f4a66;--pg-jagna-a-pas:#f2ead6;
+--pg-jagna-b-wlosy:#5a3622;--pg-jagna-b-suknia:#5f7d4a;--pg-jagna-b-gorset:#34482a;--pg-jagna-b-pas:#c9a35a;
+--pg-jagna-c-wlosy:#a8834a;--pg-jagna-c-koszula:#ece4d0;--pg-jagna-c-spodnica:#9a4a3a;--pg-jagna-c-pas:#2f4a66;
+/* Stach, Olek, Jakub */
+--pg-chlop-skora:#c99470;--pg-chlop-skora2:#dcae86;--pg-olek-skora:#e8bb92;--pg-skorzany:#6b4a2e;--pg-slomka:#d9b964;
+--pg-stach-a-wlosy:#8a8478;--pg-stach-a-odzienie:#d8ccab;--pg-stach-b-wlosy:#5a3d26;--pg-stach-b-odzienie:#8a7a5a;--pg-stach-c-wlosy:#3b2a1e;--pg-stach-c-odzienie:#a39a7a;
+--pg-olek-a-wlosy:#c9a35a;--pg-olek-a-odzienie:#7a6446;--pg-olek-b-wlosy:#2a221d;--pg-olek-b-odzienie:#8a8a7a;--pg-olek-c-wlosy:#8e5a2c;--pg-olek-c-odzienie:#6b5a3e;
+--pg-jakub-a-wlosy:#6b4528;--pg-jakub-a-odzienie:#9a8a68;--pg-jakub-b-wlosy:#3b2a1e;--pg-jakub-b-odzienie:#5f6e5a;--pg-jakub-c-wlosy:#a0522d;--pg-jakub-c-odzienie:#c8b890;
+/* plansza: trawa i trakt (kody z design/STYL.md) */
+--pg-trawa1:#487233;--pg-trawa2:#466d30;--pg-trawa3:#527939;--pg-trawa-j:#648d47;--pg-trawa-c:#375f2c;
+--pg-droga1:#9c8c5c;--pg-droga2:#958655;--pg-droga3:#a09364;--pg-droga-j:#bbab79;--pg-droga-c:#85764a;
+/* grób i dąb */
+--pg-ziemia:#6b4f33;--pg-ziemia2:#7d5e3e;--pg-ziemia-j:#93744e;--pg-kamien:#8b8a7e;--pg-kamien2:#a3a194;--pg-kamien-c:#6a695f;
+--pg-drewno:#8a5f3a;--pg-drewno2:#6b4a2e;--pg-drewno3:#4a3322;
+--pg-dab-pien:#5e4228;--pg-dab-pien2:#4a3320;--pg-dab1:#1f4526;--pg-dab2:#2a5a2e;--pg-dab3:#36703a;--pg-dab4:#4c8640;--pg-dziupla:#2b1d12;
+--pg-kwiat1:#e8d27a;--pg-kwiat2:#f2ead6;--pg-kwiat3:#6f8fd0;--pg-herb1:#2f5d8a;--pg-herb2:#d2b25c;
+/* ikony przedmiotów */
+--pg-perg:#eadcb9;--pg-perg2:#d8c79c;--pg-pieczec:#9a2c22;--pg-atrament:#3b2a1e;
+--pg-stal:#b9c2c6;--pg-stal-d:#7d878c;--pg-stal-j:#e4eaec;--pg-zloto:#d2b25c;
+--pg-but-czerwien:#9a3b2f;--pg-skora-braz:#7a4d2a;--pg-skora-jasna:#a8784c;--pg-rzemien:#6b4426;
+--pg-wilk:#8f8c86;--pg-wilk-d:#5e5b57;--pg-wilk-j:#c9c5bb;--pg-blizna:#ece6d8;
+}
