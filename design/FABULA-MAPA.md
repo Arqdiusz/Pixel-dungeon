@@ -57,3 +57,25 @@ Cel w jednym zdaniu. Wyzwalacz. Kto uczestniczy. Wybory gracza i skutki (flagi, 
 Zakończenia. Zależności od innych wątków. Co trzeba narysować. Status (etap P/D/A/G/K/T).
 Dialogi: kwestie jedna po drugiej, narracja wielką literą („Cię”), postacie małą („ci”).
 ```
+
+## Plan sesji (kolejność, 9.12.2026)
+Typy: **[F]** fabuła i dialogi (czat, bez kodu), **[CC]** Claude Code (kod i grafika). Model: Opus do nowych mechanik i rysowania, Sonnet do małych zmian tekstu.
+
+| # | Sesja | Typ | Wynik | Zależy od |
+|---|---|---|---|---|
+| 1 | Brunon i las | F | `WATEK-BRUNON.md` | kielich, tarcza |
+| 2 | Grafiki: Bogna, Jagna, Stach, Olek, Jakub, kopiec, ikony | CC | projekt do oceny w artefakcie | — |
+| 3 | Dziennik zadań i sława | CC | działający dziennik, liczniki | — |
+| 4 | Scena Mateusza z tarczą | CC (Sonnet) | scena w grze | — |
+| 5 | Linia rodziny, kroki 1–3 | CC | gra | 2, 3 |
+| 6 | Zadania wsi B, E, D (na gotowych mechanikach) | CC | gra | 3 |
+| 7 | Linia rodziny, kroki 4–6 i kopiec | CC | gra | 5 |
+| 8 | Zadania wsi A, C, F (nowe mechaniki: czuwanie, eskorta, boss) | CC (po jednym) | gra | 3 |
+| 9 | Romans z Jagną i obiad u Bogny | CC | gra | 7 |
+| 10 | Brunon i las: kod | CC | gra | 1, 7 |
+| 11 | Hubert, brat Tomasz, Lis: ustalenie wątków | F | `WATEK-HUBERT.md` itd. | 7 |
+| 12 | Przydomki i sława: skutki w rozmowach, rabaty | F, potem CC | `SLAWA.md` | 3 |
+| 13 | Rozdział drugi: miasto pod zamkiem, cel długoterminowy, liczba poziomów | F | `ROZDZIAL-2.md` | 10 |
+| 14 | Mikstury, polowanie i inne mechaniki z `CLAUDE.md` | CC | gra | niezależne |
+
+Po każdej sesji CC: test na telefonie, scalenie gałęzi `szkice` z `main`, aktualizacja etapów w tabeli „Karty wątków”.
