@@ -8,7 +8,7 @@
                 background: #080e0b;
             }
             #stage {
-                position: absolute;
+                position: fixed; /* fixed: szeroka ramka (poziom wymuszony na telefonie w pionie) nie poszerza strony i nie oddala widoku */
                 width: 420px;
                 height: 840px;
                 transform-origin: top left;

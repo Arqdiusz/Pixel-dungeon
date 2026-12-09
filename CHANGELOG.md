@@ -5,6 +5,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v46.10 — zmiana układu działa na telefonie ✅
+
+**Data:** 2026-12-09
+
+- Naprawa (błąd od v46.4): ramka gry była pozycjonowana `absolute`, więc gdy była szersza od ekranu (Poziom wybrany na telefonie trzymanym pionowo, a nawet zwykły pion 420 na telefonie 412), przeglądarka telefonu poszerzała stronę i oddalała widok. Kolejne obroty i wybory w Opcjach liczyły ramkę ze złych wymiarów i układ się rozjeżdżał. Teraz ramka ma `position: fixed` i strona zawsze ma szerokość ekranu (`viewport.css`).
+- `index.html` ładuje `viewport.css` i `viewport.js` z numerem wersji, żeby telefon nie trzymał starych kopii.
+
 ## v46.9 — poziom: karty w walce bez przewijania, ramka bez pasów po bokach ✅
 
 **Data:** 2026-12-09

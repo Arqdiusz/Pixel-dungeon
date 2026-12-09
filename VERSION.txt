@@ -1,1 +1,1 @@
-v46.9 — Poziom: karty w walce bez przewijania, ramka bez pasów po bokach
+v46.10 — Zmiana układu działa na telefonie
