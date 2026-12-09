@@ -133,6 +133,7 @@
 | `positionLog` | `assets/js/render-1.js` |
 | `potion` | `assets/js/equipment.js` |
 | `powerCost` | `assets/js/combat.js` |
+| `Zadania` (dziennik, sława, `renderQuestList`, `questMarker`, `regionTooltip`) | `assets/js/zadania-v49.js` |
 | `priestDialog` | `assets/js/story.js` (opakowane w `mateusz-v48.js`: scena z tarczą, imiona po kielichu) |
 | `progress` | `assets/js/ui.js` |
 | `prologueFatal` | `assets/js/combat.js` |

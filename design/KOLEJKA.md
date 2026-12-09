@@ -7,19 +7,14 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 ## Co brać teraz
 
 **Zacznij od planu lub pytania do użytkownika:**
-- 3. Dziennik zadań i sława (Opus). Najpierw plan do akceptacji.
 - Mikstury (Opus). Najpierw potwierdzenie ustaleń.
 
 **Czeka na użytkownika (nie zaczynaj):**
-- 4. Rodzina z łaźni. Dialogi gotowe (DIALOGI-RODZINA.md, DIALOGI-RODZINA-2.md, BOGNA-WIECZERZA.md), czeka na akceptację użytkownika i na grafiki z punktu 2. Gotowe prompty: design/PROMPT-CC.md.
+- 4. Rodzina z łaźni. Dialogi gotowe (DIALOGI-RODZINA.md, DIALOGI-RODZINA-2.md, BOGNA-WIECZERZA.md), czeka na akceptację użytkownika (grafiki z punktu 2 i dziennik z punktu 3 są już w grze). Gotowe prompty: design/PROMPT-CC.md.
 
 ## Opisy zadań
 
-### [ ] 3. Dziennik zadań i sława (Opus)
-Czytaj: design/ZARYS.md, design/ZADANIA.md.
-Dziennik wielu zadań i licznik sławy, z migracją starych zapisów. Zadanie z kielichem ma działać jak dotąd. Bez nowych zadań. Najpierw pokaż krótki plan i poczekaj na akceptację.
-
-### [ ] 4. Rodzina z łaźni (Opus, po krokach 2 i 3)
+### [ ] 4. Rodzina z łaźni (Opus, kroki 2 i 3 zrobione)
 Czytaj: design/ZARYS.md, design/ZADANIA.md, design/PROLOG.md., design/DIALOGI-RODZINA.md (kroki 1–3) i design/DIALOGI-RODZINA-2.md (kroki 4–6 i romans) i design/BOGNA-WIECZERZA.md (obiad u Bogny, opcja), szkice czekają na akceptację użytkownika.
 Najpierw przejdź z użytkownikiem linię rodziny i poczekaj na akceptację (zadania są propozycjami). Potem grób, pierwsze dwa zadania i scena u Mateusza.
 
@@ -31,6 +26,7 @@ Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw
 
 ## Zrobione
 
+- [x] 3. Dziennik zadań i sława. v49.0 (`zadania-v49.js`). Nowe zadanie = wpis w `Zadania.DEF`, sława przez `Zadania.slawa(n, powód)`.
 - [x] Scena Mateusza z tarczą i kwestia o imionach po kielichu. v48.1 (`mateusz-v48.js`).
 - [x] 2. Grafiki: projekt w artefakcie, wybór użytkownika, wdrożone w v48.0 (`postacie-v48.js`).
 - [x] Prolog: rzeczy po rycerzu. v47.0 (`rycerz-v47.js`). Statystyki hełmu i napierśnika wybrał Claude (użytkownik: „na razie losowo”), do dostrojenia. Odkup czeka na handel u Kupca.

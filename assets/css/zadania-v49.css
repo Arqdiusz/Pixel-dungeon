@@ -1,0 +1,20 @@
+/* zadania-v49.css — dziennik zadań i sława (v49.0). Kolory tylko ze zmiennych theme.css (jasny i ciemny motyw). */
+body.v40 .dziennik49>h3{margin:0;font:700 20px/1.1 var(--disp)!important;color:var(--ink)}
+body.v40 .slawa49{display:flex;flex-direction:column;gap:4px;padding:6px 8px;background:var(--parch);border:1px solid var(--line);border-radius:2px}
+body.v40 .slawa49Top{display:flex;align-items:baseline;gap:8px;font:15px var(--body)}
+body.v40 .slawa49Top b{font-weight:800;font-variant:small-caps;letter-spacing:.05em;color:var(--mut)}
+body.v40 .slawa49Top span{font:700 17px var(--disp);color:var(--ink)}
+body.v40 .slawa49Top em{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}
+body.v40 .slawa49Bar{height:7px;background:var(--parch2);border:1px solid var(--frame)}
+body.v40 .slawa49Bar i{display:block;height:100%;background:var(--gold)}
+body.v40 .slawa49Hint{margin:0;font:13px/1.4 var(--body);color:var(--mut)!important}
+body.v40 .zad49Sec{margin:4px 0 0;font:800 13px var(--body);font-variant:small-caps;letter-spacing:.06em;color:var(--mut)!important;border-bottom:1px solid var(--line);padding-bottom:2px}
+body.v40 .zad49{display:flex;flex-direction:column;gap:4px}
+body.v40 .questList .zad49Head{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:7px 10px}
+body.v40 .zad49Title{font:700 15px var(--body)}
+body.v40 .questList .zad49Who{font:500 12px var(--body);color:var(--mut)}
+body.v40 .questList .zad49Now{margin:0!important;font:14px/1.45 var(--body)!important;color:var(--ink)}
+body.v40 .zad49.done .zad49Now{color:var(--mut)}
+body.v40 .questList .zad49.done .zad49Title{color:var(--good)}
+body.v40 .zad49Hist{margin:0;padding:6px 8px 6px 10px;list-style:none;font:13px/1.45 var(--body);display:flex;flex-direction:column;gap:3px;background:var(--parch);border-left:3px solid var(--gold)}
+body.v40 .zad49Hist b{font-weight:700}

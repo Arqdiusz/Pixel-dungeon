@@ -1,0 +1,201 @@
+/* zadania-v49.js — dziennik wielu zadań i sława (v49.0, krok 3 kolejki, design/ZARYS.md i design/ZADANIA.md).
+ *
+ * Rejestr DEF opisuje zadania: tytuł, zleceniodawcę, miejsce, sławę za ukończenie i etapy
+ * (t = bieżący krok w dzienniku, wpis = wpis do historii, znak = region z „!” na mapie świata, koniec = ukończone).
+ * Stan: S.zadania[id] = { etap, start, koniec, hist: [{ d, t }] }   (d = dzień gry, null = wpis odtworzony ze starego zapisu)
+ *       S.slawa = { pkt, przydomek: { litosciwy, chciwy, srogi… }, hist: [{ d, n, t }] }
+ * Zadanie odczytuje swój etap funkcją etap(st) (null = jeszcze nieodkryte). sync() porównuje go z dziennikiem,
+ * dopisuje historię i przy ukończeniu daje sławę. Działa przy każdym upgradeState33 (render, wczytanie),
+ * więc nie trzeba opakowywać każdego miejsca, które zmienia etap. Nowe zadanie: wpis w DEF z własnym etap(st),
+ * np. etap: st => st.q49 && st.q49.mojeZadanie (stan trzymać w osobnym obiekcie, z migracją).
+ * Kielich: stan zostaje w S.quest (czytają go story.js, items-v40.js, mateusz-v48.js), dziennik tylko go odczytuje.
+ * S.flags.zadania49: 1 = dziennik założony (stare zapisy: odtworzenie historii i sława za oddany kielich). */
+(() => {
+  'use strict';
+  const PROGI = [[0, 'Gołowąs'], [10, 'Zbrojny'], [25, 'Rycerz z Brzezin']];
+  const SPRZEDAZ_DOBROMIRA = -3; // liczba tymczasowa, do ustalenia razem z handlem
+
+  const DEF = {
+    kielich: {
+      tytul: 'Kielich i księga', kto: 'Ksiądz Mateusz', gdzie: 'Brzeziny, kościół', slawa: 5,
+      etap: st => st.quest && (st.quest.discovered ? st.quest.stage : null),
+      sciezka: ['notStarted', 'accepted', 'return', 'completed'],
+      etapy: {
+        notStarted: { t: 'Porozmawiaj z księdzem o propozycji.', wpis: 'Ksiądz Mateusz z Brzezin chce odzyskać kielich skradziony z kościoła.', znak: 'village' },
+        accepted: { t: 'Pokonaj Brunona Żelaznego w obozie, podnieś jego kielich i wróć.', wpis: 'Obiecałem księdzu, że odzyskam kielich od Brunona Żelaznego.', znak: 'forest' },
+        foundBeforeQuest: { t: 'Masz kielich Brunona. Zanieś go księdzu.', wpis: 'Przy Brunonie znalazłem srebrny kielich.', znak: 'village' },
+        return: { t: 'Kielich w sakwie. Zwróć go księdzu.', wpis: 'Kielich odzyskany. Trzeba go zanieść do kościoła.', znak: 'village' },
+        completed: { t: 'Kielich zwrócony. Nauka mistrza objaśniona.', wpis: 'Oddałem kielich. Mateusz objaśnił mi księgę mistrza.', koniec: true }
+      }
+    }
+  };
+
+  const dzien = st => 1 + Math.floor((st.minutes || 0) / 1440);
+  const tytul = pkt => { let t = PROGI[0][1]; for (const [p, n] of PROGI) if (pkt >= p) t = n; return t; };
+  const nastepny = pkt => PROGI.find(([p]) => p > pkt) || null;
+  const poprzedni = pkt => { let r = 0; for (const [p] of PROGI) if (pkt >= p) r = p; return r; };
+
+  function init(st) {
+    if (!st.zadania) st.zadania = {};
+    if (!st.slawa) st.slawa = { pkt: 0, przydomek: {}, hist: [] };
+    if (!st.slawa.przydomek) st.slawa.przydomek = {};
+    if (!st.slawa.hist) st.slawa.hist = [];
+  }
+
+  function slawa(n, powod, st = S) {
+    if (!st || !n) return;
+    init(st);
+    const s = st.slawa, przed = tytul(s.pkt);
+    s.pkt = Math.max(0, s.pkt + n);
+    s.hist.push({ d: dzien(st), n, t: powod });
+    s.hist = s.hist.slice(-60);
+    if (st === S) {
+      log('SŁAWA ' + (n > 0 ? '+' : '') + n + ': ' + powod + '.', n > 0 ? 'heal' : 'miss');
+      const po = tytul(s.pkt);
+      if (po !== przed) log('Ludzie mówią o Tobie: ' + po + '.', n > 0 ? 'heal' : 'miss');
+    }
+  }
+  // Przydomek (Litościwy, Chciwy, Srogi…): na razie tylko licznik, nic go nie zmienia i nigdzie się nie pokazuje.
+  function przydomek(k, n = 1, st = S) { init(st); st.slawa.przydomek[k] = (st.slawa.przydomek[k] || 0) + n; }
+  // Do handlu (KOLEJKA.md): sprzedaż rzeczy Dobromira obniża sławę. Jeszcze nikt tego nie wywołuje.
+  function sprzedazDobromira(it) { slawa(SPRZEDAZ_DOBROMIRA, 'sprzedaż rzeczy po mistrzu (' + it.name + ')'); }
+
+  // Stary zapis: historia odtworzona po ścieżce etapów (bez dni), sława za ukończone zadania.
+  function migruj(st) {
+    init(st);
+    for (const [id, def] of Object.entries(DEF)) {
+      const cur = def.etap(st);
+      if (cur == null || st.zadania[id]) continue;
+      const sc = def.sciezka && def.sciezka.includes(cur) ? def.sciezka.slice(0, def.sciezka.indexOf(cur) + 1) : [cur];
+      const z = st.zadania[id] = { etap: cur, start: null, koniec: null, hist: sc.map(e => ({ d: null, t: def.etapy[e].wpis })) };
+      if (def.etapy[cur].koniec) {
+        z.koniec = dzien(st);
+        if (def.slawa) slawa(def.slawa, 'ukończone zadanie „' + def.tytul + '” (wpis ze starego zapisu)', st);
+      }
+    }
+    st.flags.zadania49 = 1;
+  }
+
+  function sync(st = S) {
+    if (!st || !st.p || !st.flags) return;
+    if (st.flags.zadania49 !== 1) { migruj(st); return; }
+    init(st);
+    for (const [id, def] of Object.entries(DEF)) {
+      const cur = def.etap(st);
+      if (cur == null || !def.etapy[cur]) continue;
+      let z = st.zadania[id];
+      if (!z) z = st.zadania[id] = { etap: null, start: dzien(st), koniec: null, hist: [] };
+      if (z.etap === cur) continue;
+      z.etap = cur;
+      z.hist.push({ d: dzien(st), t: def.etapy[cur].wpis });
+      if (def.etapy[cur].koniec && !z.koniec) { z.koniec = dzien(st); if (def.slawa) slawa(def.slawa, 'zadanie „' + def.tytul + '”', st); }
+    }
+  }
+
+  const lista = (st = S) => Object.keys(DEF).filter(id => st.zadania && st.zadania[id]).map(id => ({ id, def: DEF[id], z: st.zadania[id], e: DEF[id].etapy[st.zadania[id].etap] }));
+
+  /* ── Migracja i synchronizacja przy każdym upgradeState33 ─────────── */
+  const _fresh = freshState;
+  freshState = function () { const r = _fresh(); init(S); S.flags.zadania49 = 1; return r; };
+  const _up = upgradeState33;
+  upgradeState33 = function (st) { const r = _up(st); try { sync(st); } catch (e) { console.warn('[zadania49]', e); } return r; };
+
+  // Odkrycie zadania w trakcie rozmowy (przed render) też trafia do historii.
+  const _disc = discoverQuest;
+  discoverQuest = function () { const r = _disc(); try { sync(S); } catch (e) { console.warn('[zadania49]', e); } return r; };
+
+  // Nagroda za kielich: sława od razu w oknie nagrody.
+  const _complete = completeQuest;
+  completeQuest = function () {
+    const was = S.quest.stage, przed = S.slawa ? S.slawa.pkt : 0;
+    _complete();
+    if (was !== 'completed' && S.quest.stage === 'completed') {
+      sync(S);
+      const n = S.slawa.pkt - przed;
+      if (n && $('dialog').open) para($('dialogBody'), 'Sława +' + n + '. Ludzie mówią o Tobie: ' + tytul(S.slawa.pkt) + '.', 'numeric');
+      save();
+    }
+  };
+
+  /* ── Mapa świata: znaczniki i opisy regionów ze wszystkich zadań ──── */
+  const _marker = questMarker;
+  questMarker = function (id) {
+    const m = _marker(id); // kielich i „?” przy nieodkrytym zadaniu, jak dotąd
+    if (m) return m;
+    return lista().some(q => q.id !== 'kielich' && q.e && !q.e.koniec && q.e.znak === id) ? '!' : '';
+  };
+  regionTooltip = function (id) {
+    const r = REGIONS[id], known = S.world.known[id] || S.world.visited[id];
+    if (!known) return 'Nieodkryta okolica\n? oznacza możliwość zbadania, bez ujawniania misji.';
+    const z = lista().filter(q => q.e && !q.e.koniec && q.e.znak === id && questMarker(id) === '!').map(q => '\n' + q.def.tytul + ': ' + q.e.t);
+    return r.name + '\n' + r.desc + z.join('') + '\nKliknięcie nie teleportuje.';
+  };
+
+  /* ── Dziennik ─────────────────────────────────────────────────────── */
+  function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const otwarte = new Set();
+
+  function slawaBox(d) {
+    init(S);
+    const pkt = S.slawa.pkt, nx = nastepny(pkt), od = poprzedni(pkt);
+    const proc = nx ? Math.round((pkt - od) / (nx[0] - od) * 100) : 100;
+    const box = el('div', 'slawa49', `<div class="slawa49Top"><b>Sława</b><span>${esc(tytul(pkt))}</span><em>${pkt}${nx ? ' / ' + nx[0] : ''}</em></div>
+<div class="slawa49Bar" role="progressbar" aria-valuemin="${od}" aria-valuemax="${nx ? nx[0] : pkt}" aria-valuenow="${pkt}"><i style="width:${proc}%"></i></div>
+<p class="slawa49Hint">${nx ? 'Do tytułu „' + esc(nx[1]) + '” brakuje ' + (nx[0] - pkt) + '.' : 'Najwyższy tytuł.'}</p>`);
+    d.append(box);
+  }
+  function karta(d, q) {
+    const done = !!(q.e && q.e.koniec), rozw = otwarte.has(q.id);
+    const c = el('div', 'zad49' + (done ? ' done' : '') + (rozw ? ' open' : ''));
+    const b = el('button', 'zad49Head', `<span class="zad49Title">${esc(q.def.tytul)}${done ? ' ✓' : ''}</span><span class="zad49Who">${esc(q.def.kto)} · ${esc(q.def.gdzie)}</span>`);
+    b.setAttribute('aria-expanded', rozw ? 'true' : 'false');
+    b.onclick = () => { if (otwarte.has(q.id)) otwarte.delete(q.id); else otwarte.add(q.id); c.replaceWith(karta(null, q)); };
+    c.append(b);
+    if (q.e) c.append(el('p', 'zad49Now', esc(q.e.t)));
+    if (rozw) {
+      const ul = el('ul', 'zad49Hist');
+      for (const h of q.z.hist) ul.append(el('li', '', (h.d ? '<b>Dzień ' + h.d + ':</b> ' : '') + esc(h.t)));
+      if (!q.z.hist.length) ul.append(el('li', '', 'Brak wpisów.'));
+      c.append(ul);
+    }
+    if (d) d.append(c);
+    return c;
+  }
+  function dziennik(d, naglowek = true) {
+    sync(S);
+    d.classList.add('dziennik49');
+    if (naglowek) d.append(el('h3', '', 'Dziennik zadań'));
+    slawaBox(d);
+    const all = lista(), akt = all.filter(q => !(q.e && q.e.koniec)), uk = all.filter(q => q.e && q.e.koniec);
+    if (!all.length) { para(d, 'Nie odkryłeś jeszcze żadnego zadania.', 'fine'); return; }
+    if (akt.length) { d.append(el('h4', 'zad49Sec', 'Aktywne')); akt.forEach(q => karta(d, q)); }
+    if (uk.length) { d.append(el('h4', 'zad49Sec', 'Ukończone')); uk.forEach(q => karta(d, q)); }
+  }
+  renderQuestList = dziennik;
+
+  const _panel = panel;
+  panel = function (type, opt) {
+    if (type === 'quest') {
+      if (busy || !S) return;
+      const d = open('Dziennik zadań', 'quest'); if (!d) return;
+      const box = el('div', 'questList'); d.append(box); dziennik(box, false);
+      btn(d, 'Mapa świata', () => { mapTab = 'world'; panel('map'); });
+      scheduleScroll();
+      return;
+    }
+    const r = _panel(type, opt);
+    if (type === 'character' && S && !asMaster()) {
+      const body = $('dialogBody'), hero = body && body.querySelector('.c39.card.hero');
+      if (hero && !body.querySelector('.slawa49sec')) {
+        init(S);
+        const pkt = S.slawa.pkt, nx = nastepny(pkt);
+        const sec = el('section', 'sec40 slawa49sec', `<header><h3>Sława</h3><span>${esc(tytul(pkt))} · ${pkt}</span></header><p class="hint40">${nx ? 'Do tytułu „' + esc(nx[1]) + '” brakuje ' + (nx[0] - pkt) + '. ' : ''}Sławę dają ukończone zadania i dobre imię. Szczegóły w dzienniku zadań na mapie świata.</p>`);
+        hero.after(sec);
+      }
+    }
+    return r;
+  };
+
+  window.Zadania = { DEF, PROGI, sync, slawa, przydomek, sprzedazDobromira, tytul, lista, dziennik };
+})();

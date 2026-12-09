@@ -5,6 +5,15 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v49.0 — dziennik zadań i sława ✅
+
+**Data:** 2026-12-09
+
+- Nowy plik `zadania-v49.js` (+ `zadania-v49.css`), krok 3 kolejki. Rejestr zadań (`Zadania.DEF`: tytuł, zleceniodawca, miejsce, etapy, sława), stan w `S.zadania`, historia kroków z dniem gry. Na razie jedno zadanie: „Kielich i księga”, działa jak dotąd (stan nadal w `S.quest`, dziennik go odczytuje).
+- Sława `S.slawa`: progi 0 Gołowąs, 10 Zbrojny, 25 Rycerz z Brzezin. Za kielich +5 (w oknie nagrody i w kronice). Licznik przydomka i utrata sławy za sprzedaż rzeczy Dobromira przygotowane, jeszcze nieużywane.
+- Dziennik w zakładce „Świat i zadania”: sława z paskiem do następnego tytułu, zadania aktywne i ukończone, po kliknięciu historia kroków. Sława także w Karcie postaci. Znaczniki „!” i opisy regionów liczone ze wszystkich zadań.
+- Zapisy: `S.flags.zadania49`. W starym zapisie historia kielicha jest odtwarzana (bez dni), a kielich oddany wcześniej daje od razu +5 sławy.
+
 ## v48.1 — Mateusz rozpoznaje tarczę ✅
 
 **Data:** 2026-12-09
