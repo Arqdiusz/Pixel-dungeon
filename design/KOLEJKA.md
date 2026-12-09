@@ -33,7 +33,7 @@ Czytaj: design/ZARYS.md, design/ZADANIA.md.
 Dziennik wielu zadań i licznik sławy, z migracją starych zapisów. Zadanie z kielichem ma działać jak dotąd. Bez nowych zadań. Najpierw pokaż krótki plan i poczekaj na akceptację.
 
 ### [ ] 4. Rodzina z łaźni (Opus, po krokach 2 i 3)
-Czytaj: design/ZARYS.md, design/ZADANIA.md, design/PROLOG.md.
+Czytaj: design/ZARYS.md, design/ZADANIA.md, design/PROLOG.md., design/DIALOGI-RODZINA.md (szkic dialogów kroków 1–3, czeka na akceptację użytkownika).
 Najpierw przejdź z użytkownikiem linię rodziny i poczekaj na akceptację (zadania są propozycjami). Potem grób, pierwsze dwa zadania i scena u Mateusza.
 
 ### [ ] Romans z Jagną, opcja (Opus, po kroku 4)
