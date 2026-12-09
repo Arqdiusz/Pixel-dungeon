@@ -68,9 +68,10 @@ Czytaj: design/UKLAD.md (część B).
 `html.ciemny`, przełącznik Auto / Jasny / Ciemny w Opcjach, zapis w localStorage, brak błysku przy starcie. Sprawdź kontrast i elementy rysowane w JS/SVG. Zrzuty: pion i poziom, oba motywy.
 Zrobione 9.12 (v46.3): `html.ciemny` w `theme.css`, przełącznik w Opcjach (`motyw-v46.js`), `Kolor()` dla JS, kontrast 0 poniżej 4,5:1. Do oceny na telefonie: ciemny motyw w grze (czy paleta jest czytelna na zewnątrz, czy panele dość odcinają się od ramki). Zostało w JS bez zmian: grafika świata i postaci.
 
-## [ ] UI: układ automatyczny pion/poziom (model: Opus, po ocenie `poziom.html` przez użytkownika)
+## [x] UI: układ automatyczny pion/poziom (model: Opus)
 Czytaj: design/UKLAD.md (część A), assets/css/poziom.css, assets/js/poziom.js, assets/js/viewport.js.
 Zamiast `?poziom=1` klasa z orientacji ekranu (zmienia się przy obrocie, stan gry zostaje), przełącznik Auto / Pion / Poziom w Opcjach, pełny ekran z blokadą orientacji. Najpierw użytkownik ocenia `poziom.html` na telefonie. Może być robiony równolegle z krokami ciemnego motywu, bo dotyka innych plików (viewport, poziom.*).
+Zrobione 9.12 (v46.4): `viewport.js`, `uklad-v46.js`, `poziom.js` reaguje na żywo, `poziom.html` to przekierowanie, test `tools/test-uklad.js`. Pełny ekran z blokadą orientacji sprawdzić na prawdziwym telefonie.
 
 ## [ ] UI: pusty obszar pod sterowaniem na wysokich telefonach (model: Sonnet, po kroku wyżej)
 Czytaj: CLAUDE.md (Status, „Znane błędy"), assets/js/viewport.js, assets/css/viewport.css.

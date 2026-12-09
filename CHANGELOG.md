@@ -5,6 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v46.4 — układ automatyczny pion/poziom ✅
+
+**Data:** 2026-12-09
+
+- Jedna gra, dwa układy: `index.html` wybiera pion (ramka 420×840) albo poziom (840×420) z orientacji ekranu i przeskalowuje ramkę przy obrocie; stan gry zostaje (zmienia się tylko klasa `html.poziom` w ramce, bez przeładowania).
+- Opcje: wiersz „Układ” Auto / Pion / Poziom (`assets/js/uklad-v46.js`, zapis `giermekUklad`). Wymuszenie działa też adresem `index.html?uklad=pion|poziom`.
+- Pełny ekran z blokadą orientacji (Pion → pionowa, Poziom → pozioma, Auto → bez blokady; tylko tam, gdzie przeglądarka pozwala).
+- `poziom.js` reaguje na żywo: przy obrocie z otwartym panelem kolumny są składane lub zdejmowane w pierwotnej kolejności.
+- `viewport.js` przepisany (liczy skalę dla bieżącego układu); `poziom.html` jest teraz tylko przekierowaniem do `index.html?uklad=poziom`.
+- Test: `tools/test-uklad.js` (obrót, panel przy obrocie, wymuszenia, zapis, przekierowanie).
+
+---
+
 ## v46.3 — ciemny motyw (Gorzkie kakao) ✅
 
 **Data:** 2026-12-09

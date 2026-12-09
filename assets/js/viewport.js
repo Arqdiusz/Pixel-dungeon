@@ -1,17 +1,52 @@
-const frame = document.getElementById("game"),
-                stage = document.getElementById("stage");
-            
-            function fit() {
-                const k = Math.min(innerWidth / 420, innerHeight / 840);
-                stage.style.transform = "scale(" + k + ")";
-                stage.style.left = (innerWidth - 420 * k) / 2 + "px";
-                stage.style.top = (innerHeight - 840 * k) / 2 + "px";
-            }
-            addEventListener("resize", fit);
-            document.addEventListener("fullscreenchange", fit);
-            addEventListener("message", (e) => {
-                if (e.source !== frame.contentWindow || e.data?.type !== "giermek-fullscreen") return;
-                if (document.fullscreenElement) document.exitFullscreen?.();
-                else document.documentElement.requestFullscreen?.();
-            });
-            fit();
+/* viewport.js — ramka gry (index.html). Wybiera układ i skaluje ramkę do ekranu.
+ * Układ: Auto (z orientacji ekranu) / Pion / Poziom. Wybór w Opcjach gry zapisuje 'giermekUklad' w localStorage;
+ * do testów wymusza go też adres ?uklad=pion lub ?uklad=poziom (bez zapisu).
+ * Pion: ramka 420×840, poziom: 840×420. Klasę html.poziom w grze ustawia ta ramka (stan gry zostaje przy obrocie). */
+(() => {
+  'use strict';
+  const KEY = 'giermekUklad';
+  const frame = document.getElementById('game'), stage = document.getElementById('stage');
+  const q = new URLSearchParams(location.search).get('uklad');
+  const pref = () => {
+    if (q === 'pion' || q === 'poziom') return q;
+    try { const v = localStorage.getItem(KEY); if (v === 'pion' || v === 'poziom') return v; } catch (e) { /* bez zapisu */ }
+    return 'auto';
+  };
+  const land = () => { const p = pref(); return p === 'poziom' || (p === 'auto' && innerWidth > innerHeight); };
+
+  let cur = null;
+  const apply = () => { try { frame.contentDocument.documentElement.classList.toggle('poziom', !!cur); } catch (e) { /* ramka jeszcze pusta */ } };
+  // Blokada orientacji działa tylko na pełnym ekranie: Poziom → pozioma, Pion → pionowa, Auto → bez blokady.
+  const lock = () => {
+    const o = screen.orientation; if (!o) return;
+    try {
+      if (!document.fullscreenElement || pref() === 'auto') o.unlock && o.unlock();
+      else Promise.resolve(o.lock && o.lock(pref() === 'poziom' ? 'landscape' : 'portrait')).catch(() => {});
+    } catch (e) { /* przeglądarka bez blokady */ }
+  };
+  function fit() {
+    const l = land(), W = l ? 840 : 420, H = l ? 420 : 840;
+    stage.style.width = frame.style.width = W + 'px';
+    stage.style.height = frame.style.height = H + 'px';
+    const k = Math.min(innerWidth / W, innerHeight / H);
+    stage.style.transform = 'scale(' + k + ')';
+    stage.style.left = (innerWidth - W * k) / 2 + 'px';
+    stage.style.top = (innerHeight - H * k) / 2 + 'px';
+    if (l !== cur) { cur = l; apply(); lock(); }
+  }
+  addEventListener('resize', fit);
+  addEventListener('orientationchange', fit);
+  addEventListener('storage', e => { if (e.key === KEY) { fit(); lock(); } });
+  document.addEventListener('fullscreenchange', () => { fit(); lock(); });
+  frame.addEventListener('load', apply);
+  addEventListener('message', e => {
+    if (e.source !== frame.contentWindow) return;
+    if (e.data?.type === 'giermek-uklad') { fit(); lock(); return; }
+    if (e.data?.type !== 'giermek-fullscreen') return;
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  });
+  fit();
+  // Adres gry z właściwym układem od pierwszej klatki (bez błysku pionu przy starcie w poziomie).
+  frame.src = 'game.html' + (cur ? '?poziom=1' : '');
+})();

@@ -1,1 +1,1 @@
-v46.3 — Ciemny motyw (Gorzkie kakao) i przełącznik w Opcjach
+v46.4 — Układ automatyczny pion/poziom, wybór w Opcjach

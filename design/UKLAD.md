@@ -9,7 +9,9 @@ Ustalenia z czatu 8–9.12.2026. Cel: jedna gra, dwa układy ekranu (pion i pozi
 
 ## Część A: układ pion + poziom
 
-### Stan (v46.1, test)
+### Stan (v46.4: układ automatyczny wdrożony; punkty 1–3 i 5 z „Kierunku” zrobione, panele nadal heurystyką)
+
+### Stan wcześniejszy (v46.1, test)
 - `poziom.html` ładuje `game.html?poziom=1`, to dodaje `html.poziom`. `assets/css/poziom.css` i `assets/js/poziom.js` zmieniają układ tylko pod tą klasą. Ramka 840×420.
 - Poziom: lewa kolumna (bohater, paski, krzyżak) · okno gry (kwadrat) · prawa kolumna (akcje). Duże panele na cały ekran w dwóch kolumnach (`.pzCols`). Okno rozmowy jako pas na dole.
 - Pion: bez zmian (ramka 420×840).
