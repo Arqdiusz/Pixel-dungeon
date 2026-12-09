@@ -1,7 +1,7 @@
 /* viewport.js — ramka gry (index.html). Wybiera układ i skaluje ramkę do ekranu.
  * Układ: Auto (z orientacji ekranu) / Pion / Poziom. Wybór w Opcjach gry zapisuje 'giermekUklad' w localStorage;
  * do testów wymusza go też adres ?uklad=pion lub ?uklad=poziom (bez zapisu).
- * Pion: ramka 420×840, poziom: 840×420. Klasę html.poziom w grze ustawia ta ramka (stan gry zostaje przy obrocie). */
+ * Pion: ramka 420 × (740–980, z proporcji ekranu), poziom: 840×420. Klasę html.poziom w grze ustawia ta ramka (stan gry zostaje przy obrocie). */
 (() => {
   'use strict';
   const KEY = 'giermekUklad';
@@ -25,7 +25,9 @@
     } catch (e) { /* przeglądarka bez blokady */ }
   };
   function fit() {
-    const l = land(), W = l ? 840 : 420, H = l ? 420 : 840;
+    const l = land(), W = l ? 840 : 420;
+    // Pion: szerokość 420, wysokość z proporcji ekranu (740–980), żeby wysoki telefon nie miał pasów; okno gry wypełnia resztę.
+    const H = l ? 420 : Math.max(740, Math.min(980, Math.round(420 * innerHeight / innerWidth)));
     stage.style.width = frame.style.width = W + 'px';
     stage.style.height = frame.style.height = H + 'px';
     const k = Math.min(innerWidth / W, innerHeight / H);

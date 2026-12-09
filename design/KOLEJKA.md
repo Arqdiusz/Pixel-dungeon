@@ -73,9 +73,10 @@ Czytaj: design/UKLAD.md (część A), assets/css/poziom.css, assets/js/poziom.js
 Zamiast `?poziom=1` klasa z orientacji ekranu (zmienia się przy obrocie, stan gry zostaje), przełącznik Auto / Pion / Poziom w Opcjach, pełny ekran z blokadą orientacji. Najpierw użytkownik ocenia `poziom.html` na telefonie. Może być robiony równolegle z krokami ciemnego motywu, bo dotyka innych plików (viewport, poziom.*).
 Zrobione 9.12 (v46.4): `viewport.js`, `uklad-v46.js`, `poziom.js` reaguje na żywo, `poziom.html` to przekierowanie, test `tools/test-uklad.js`. Pełny ekran z blokadą orientacji sprawdzić na prawdziwym telefonie.
 
-## [ ] UI: pusty obszar pod sterowaniem na wysokich telefonach (model: Sonnet, po kroku wyżej)
+## [x] UI: pusty obszar pod sterowaniem na wysokich telefonach (model: Sonnet)
 Czytaj: CLAUDE.md (Status, „Znane błędy"), assets/js/viewport.js, assets/css/viewport.css.
 Znany błąd z pionu: na wysokich telefonach pod sterowaniem zostaje pusty pas. Zrób dopiero po układzie automatycznym, bo ten krok zmienia liczenie skali ramki i może sam to załatwić. Sprawdź zrzutami proporcje 9:16, 9:19,5 i 9:21.
+Zrobione 9.12 (v46.5): wysokość ramki z proporcji ekranu, okno gry wypełnia wolne miejsce (`viewport.js`, `layout-v38.js`).
 
 ## [ ] UI: ekrany poziome do dopracowania (model: Opus, po układzie automatycznym)
 Czytaj: design/UKLAD.md (część A, „Do dopracowania").

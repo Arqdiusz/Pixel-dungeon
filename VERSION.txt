@@ -1,1 +1,1 @@
-v46.4 — Układ automatyczny pion/poziom, wybór w Opcjach
+v46.5 — Okno gry wypełnia wysokie telefony (bez pustego pasa pod sterowaniem)

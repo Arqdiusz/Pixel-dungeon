@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v46.5 — koniec pustego pasa pod sterowaniem ✅
+
+**Data:** 2026-12-09
+
+- Pion: ramka ma szerokość 420, a wysokość wynika z proporcji ekranu (740–980 zamiast stałych 840), więc wysoki telefon nie ma pasów (`viewport.js`).
+- Okno gry (`layout-v38.js`, `fitView`) wypełnia całą wolną wysokość (najwyżej 1,75 szerokości); gdy miejsca jest mało, zostaje kwadratem. Na wysokich telefonach widać więcej planszy w pionie.
+- Sprawdzone zrzutami dla 9:16, 9:19,5 i 9:21: pod sterowaniem zostaje tylko zwykły margines (ok. 14–25 px zamiast 188 px). Poziom bez zmian.
+
+---
+
 ## v46.4 — układ automatyczny pion/poziom ✅
 
 **Data:** 2026-12-09
