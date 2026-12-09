@@ -119,6 +119,7 @@
     }
     const o = [];
     if (r.rozmowyJ < ROZMOWY && r.rozmowaJDzien < dd) o.push({ text: 'Porozmawiaj z nią chwilę.', fn: rozmowa });
+    if (window.Przyslugi54) o.push(...Przyslugi54.opcje());   // v54: wstążka, pranie
     if (romansMozliwy(r) && r.rEtap === 2 && r.obietnica && dd > r.rDzien) o.push({ text: 'Przejdziemy się dalej niż do rzeki?', fn: r3 });
     const d = open(who.name);
     s(d, 'jagna', who.text || 'Matka mówi, że świat kończy się za młynem. Kiedyś sprawdzę, czy ma rację.');

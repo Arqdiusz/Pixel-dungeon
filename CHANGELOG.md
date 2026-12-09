@@ -5,6 +5,15 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v54.0 — Przysługi dla Jagny ✅
+
+**Data:** 2026-12-09
+
+- Nowy plik `przyslugi-v54.js`, dialogi w `design/DIALOGI-PRZYSLUGI.md` (wdrożone bez osobnej akceptacji, na prośbę użytkownika).
+- Trzy jednorazowe źródła zażyłości (+1): czerwona wstążka od Kupca Wojciecha (3 monety) wręczona Jagnie, pomoc przy praniu (godzina, −6 staminy), obrona Jagny przed zaczepką parobka Maćka przed łaźnią (zdarzenie losowe, raz dziennie 30%, gdy jesteś blisko Jagny; „Puść ją.”, „Odepchnij go.” za 4 staminy albo „Odejdź.” bez skutku).
+- Dostępne od kroku 2 linii rodziny, dopóki Jagna się nie gniewa. Maksymalna zażyłość ze wszystkich źródeł przekracza teraz próg romansu z zapasem.
+- Ikona wstążki (`Chars39.MISC.wstazka54`, kolory `--pg-wstazka`, `--pg-wstazka-c`). Zapisy: pola `wstazka`, `pranie`, `zaczepka`, `zaczepkaDzien` w `S.flags.rodz`. Test: `.scratch/p54/test.js`.
+
 ## v53.2 — poprawki tekstów, wszystkie uwagi zaakceptowane ✅
 
 **Data:** 2026-12-09

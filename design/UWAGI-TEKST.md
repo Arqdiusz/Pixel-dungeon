@@ -38,3 +38,6 @@ Teksty spoza zaakceptowanych plików dialogów, dopisane przy wdrożeniu. Wszyst
 - Marta, sklep: „Flaszki z dobrego szkła, a w środku moje wywary. Starą flaszkę zostawisz u mnie, umyję ją dla kogoś innego.” Wywary: „Wywar pije się w walce, nie przed nią. Działa krótko, więc nie marnuj go na byle wilka. W pasie zmieści się jeden.” Odpowiedź gracza: „Flaszki i wywary.”, „Wywary wzmacniające.”, „Wrócę później.”.
 - Nazwy: Flaszka życia, Flaszka staminy (zwykła, dobra, mistrzowska), Wywar siły, Wywar wytrwałości, Wywar skupienia (zwykły, dobry, mistrzowski).
 - Kronika: „Łyk z pasa nie kosztuje tury.”, „We flaszce: 2 łyki.”, „W tej turze już piłeś. Jeden łyk z pasa na turę.”, „Jedno wzmocnienie już działa.”, „Wzmocnienie działa tylko w walce.”, „Flaszka jest pusta. Napełnisz ją snem w obozie.”, „Dolewasz miksturę do flaszki.”, migracja: „Pas ma teraz stałe flaszki życia i staminy. Mikstury z pasa przełożyłeś do sakwy.”.
+
+## v54.0, przysługi dla Jagny (`przyslugi-v54.js`) — wdrożone bez akceptacji (prośba użytkownika), do ewentualnej oceny
+- Wszystkie teksty w `design/DIALOGI-PRZYSLUGI.md`. Kronika: „Kupujesz czerwoną wstążkę. −3 monety.”. Nowa postać tylko w dialogu: Maciek, parobek (bez postaci na mapie).

@@ -671,6 +671,8 @@ html.ciemny{color-scheme:dark;
 --zaslona:#0b0805;
 /* v53: kolory wywarów w pasie (grafika, jak --pg-…: wartość ciemna = jasna) */
 --mik-sila:#8a3a2a;--mik-wytrw:#5f8a3a;--mik-skup:#3f6fb8;
+/* v54: wstążka dla Jagny (ikona, jak --pg-…) */
+--pg-wstazka:#b8433a;--pg-wstazka-c:#8e2b20;
 --mapa-wyjscie:#d9b55a;--mapa-worek:#a8844f;--mapa-kontur:#2a1d12;--mapa-npc:#24518a;--mapa-wrog:#9a2c22;--mapa-boss:#8a5d0c;--mapa-kon:#5f4a33;--mapa-ty:#8e2b20;--mapa-ty-kontur:#fbf1dc;
 /* v48: grafiki z kroku 2 (postacie-v48.js, Kolor('--pg-…')). Grafika świata nie zmienia się z motywem, więc ciemny motyw ich nie nadpisuje (wartość ciemna = jasna). */
 --pg-atrament:#3b2a1e;--pg-bogna-a-gorset:#3e2018;--pg-bogna-a-pas:#2a1d14;--pg-bogna-a-suknia:#7a3a2c;--pg-bogna-skora:#e3b48e;--pg-bogna-wlosy:#4a3020;--pg-but-czerwien:#9a3b2f;--pg-chlop-skora:#c99470;
@@ -685,6 +687,7 @@ html.ciemny{
 --leather2:#24180f;
 --zaslona:#050302;
 --mik-sila:#8a3a2a;--mik-wytrw:#5f8a3a;--mik-skup:#3f6fb8;
+--pg-wstazka:#b8433a;--pg-wstazka-c:#8e2b20;
 --rar0:#a69f90;--rar1:#6fbf68;--rar2:#6ea0e0;--rar3:#b08ae0;--rar4:#e0a83a;
 --mapa-las:#4b5236;--mapa-las2:#384030;--mapa-droga:#5d4a33;--mapa-obrys:#b49a72;--mapa-kontur:#0e0906;
 --mapa-npc:#6ea0e0;--mapa-wrog:#e0685d;--mapa-boss:#e0a83a;--mapa-kon:#cdb48a;--mapa-ty:#c23a2a;
