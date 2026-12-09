@@ -21,6 +21,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - Nowy wygląd najpierw jako projekt do oceny w artefakcie, dopiero po akceptacji do gry.
 - Zapisy gracza są w localStorage. Zmiana map wymaga migracji stanu (patrz `upgradeState41`).
 - NPC nie wchodzą za budynki. Zwierzęta w tle nie zajmują pól.
+- Każdy nowy lub zmieniany ekran ma działać w pionie i w poziomie oraz w jasnym i ciemnym motywie. Kolory tylko ze zmiennych CSS, nie nowe `#rrggbb`. Szczegóły i plan: `design/UKLAD.md`.
 - Nazwy: **okno gry** = kwadrat z planszą, po której chodzi bohater (`#view`). **Mapa** = okno otwierane ikoną kompasu, zakładki „Mapa lokalna" i „Świat i zadania" (mapa świata).
 - Testy: zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
 
@@ -36,6 +37,7 @@ v46 (posiłki 2, `meals-v44.js`, `design/OBOZ.md`): nowe przepisy i składniki, 
 v46.1 (test): układ poziomy na stronie `poziom.html` (`poziom.css`, `poziom.js`, klasa `html.poziom` z `?poziom=1`). Kolumny: bohater i krzyżak · okno gry · akcje. Duże panele na cały ekran w dwóch kolumnach. Zwykła gra bez zmian.
 
 ## Do zrobienia
+- **Pion + poziom i ciemny motyw (ustalone 9.12):** plan w `design/UKLAD.md`, kroki w `design/KOLEJKA.md` (sekcje „UI: …"). Kolejność: projekt ciemnego motywu w artefakcie, porządek w zmiennych kolorów, motyw w grze, układ automatyczny, dopracowanie ekranów poziomych.
 - **Układ poziomy (test v46.1):** użytkownik ocenia `poziom.html` na telefonie. Jeśli zostaje: dopracować panele (Mapa, Opcje, sklepy NPC), walkę (oś tury, karta wroga), rozmiar ramki pod różne proporcje ekranu, potem zdecydować, czy poziomy staje się główny.
 - Posiłki 2 (przepisy, czas bonusu, sytość, limity, odnawianie zbiorów, błąd odpoczynku głodnego): `design/KOLEJKA.md`, spec w `design/OBOZ.md`.
 - Fabuła i zadania: bękarty Dobromira, sława, romans. Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) w `design/PROLOG.md`. Następny krok: `design/KOLEJKA.md`, „Prolog: rzeczy po rycerzu”.
