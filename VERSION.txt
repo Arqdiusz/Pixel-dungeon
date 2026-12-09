@@ -1,1 +1,1 @@
-v46.4 — Układ automatyczny pion/poziom, wybór w Opcjach
+v46.5 — Strzałki ruchu bez podpowiedzi, cieńsza strzałka krok/galop

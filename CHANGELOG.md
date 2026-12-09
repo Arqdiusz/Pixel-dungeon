@@ -5,6 +5,15 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v46.5 — strzałki ruchu bez podpowiedzi, cieńsza strzałka krok/galop ✅
+
+**Data:** 2026-12-09
+
+- Strzałki ruchu (krzyżak) nie pokazują już karty z wyjaśnieniem po przytrzymaniu (`icons-v38.js`: brak `data-help` na przyciskach `#pad`).
+- Ikona krok/galop (`ride1`, `ride2`): strzałka cieńsza (kreska 1,7 zamiast 2,4), obwódka wokół niej 3,8 zamiast 5,5 i w kolorze tła przycisku (`--knock`, domyślnie `--parch2`) zamiast ciemnej zieleni wpisanej na sztywno. Dobrze wygląda w obu motywach.
+
+---
+
 ## v46.4 — układ automatyczny pion/poziom ✅
 
 **Data:** 2026-12-09

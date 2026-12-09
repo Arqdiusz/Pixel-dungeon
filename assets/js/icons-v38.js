@@ -23,7 +23,8 @@
   };
   // Kolor tła przycisków — zasłony muszą być wpisane w rysunek, bo CSS nie sięga do wnętrza <use>.
   const BG = '#1e3028';
-  const RIDE = double => '<g opacity=".5">' + HEAD + '</g><path stroke="' + BG + '" stroke-width="5.5" d="' + chev(double) + '"/><path stroke-width="2.4" d="' + chev(double) + '"/>';
+  // v46.5: cieńsza strzałka (1,7) i obwódka w kolorze tła przycisku (zmienna --knock, jak przy ikonach Wsiądź/Zsiądź), nie na sztywno w zieleni.
+  const RIDE = double => '<g opacity=".5">' + HEAD + '</g><path stroke="var(--knock,var(--parch2))" stroke-width="3.8" d="' + chev(double) + '"/><path stroke-width="1.7" d="' + chev(double) + '"/>';
   // Atak specjalny: młot kowalski obuchem w dół, prawie dotyka ziemi (długi trzonek).
   // Wybuch z 4 kolcami zasłania dolną połowę obucha; zewnętrzne kolce rozchodzą się na boki.
   const star = (() => {
@@ -96,7 +97,7 @@
     for (const b of document.querySelectorAll('#pad button[data-dx]')) {
       if (b.dataset.icon === want) continue;
       b.innerHTML = icon(want); b.dataset.icon = want;
-      b.dataset.help = (fast ? 'Galop' : S && mounted() ? 'Jazda' : 'Marsz') + ' — ' + b.getAttribute('aria-label').toLowerCase() + '\n1 strzałka: chód / zwykła jazda, 2 strzałki: galop.';
+      b.removeAttribute('data-help');   // v46.5: strzałki ruchu bez podpowiedzi przy przytrzymaniu
     }
   }
   padPace();
