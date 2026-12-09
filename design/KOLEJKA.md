@@ -10,7 +10,7 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 - Przysługi dla Jagny (Opus). Najpierw dialogi do akceptacji.
 
 **Do oceny przez użytkownika:**
-- Romans z Jagną i obiad u Bogny (v52.0): przetestować, ocenić nowe teksty w `design/UWAGI-TEKST.md`.
+- Romans z Jagną i obiad u Bogny (v52.0): przetestować w grze (teksty zaakceptowane w v53.1).
 - Mikstury (v53.0): przetestować i dostroić liczby (`design/OBOZ.md`).
 
 ## Opisy zadań

@@ -5,6 +5,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v53.1 — teksty romansu zaakceptowane ✅
+
+**Data:** 2026-12-09
+
+- Teksty v52.0 z `design/UWAGI-TEKST.md` zaakceptowane (rozmowy z Jagną, krótkie kwestie, poprawki korektorskie).
+- Dorota przy zapłacie: „Dziesięć monet za milczenie. Bogna to dobra kobieta, ale za darmo tajemnic nie trzymam.” (`romans-v52.js`, `BOGNA-WIECZERZA.md`).
+
 ## v53.0 — Mikstury: pas z flaszkami ✅
 
 **Data:** 2026-12-09

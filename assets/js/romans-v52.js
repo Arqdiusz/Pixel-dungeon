@@ -321,7 +321,7 @@
     para(d, 'Dorota nie patrzy Ci w oczy, tylko poprawia ręcznik na stosie.');
     const koniec = (fn, t) => () => { const r2 = Z(); fn(r2); save(); const d2 = open(N.dorota); s(d2, 'dorota', t); fin(); };
     choices(d, [
-      { text: 'Ile?', meta: 'Zapłać ' + ZAPLATA + ' monet.', disabled: S.p.gold < ZAPLATA, fn: koniec(r2 => { S.p.gold -= ZAPLATA; r2.dorota = 2; }, 'Dziesięć monet za milczenie. Bogna to dobra kobieta, ale nie lubię tajemnic.') },
+      { text: 'Ile?', meta: 'Zapłać ' + ZAPLATA + ' monet.', disabled: S.p.gold < ZAPLATA, fn: koniec(r2 => { S.p.gold -= ZAPLATA; r2.dorota = 2; }, 'Dziesięć monet za milczenie. Bogna to dobra kobieta, ale za darmo tajemnic nie trzymam.') },
       { text: 'Nie wiem, o czym mówisz.', fn: koniec(() => {}, 'Jak chcesz.') },
       { text: 'Nic nie widziałaś. A jeśli komuś powiesz, pożałujesz.', fn: koniec(r2 => { r2.dorota = 2; ufa(r2, -1); Zadania.przydomek('srogi', 1); }, 'Nie ma potrzeby tak się unosić.') },
       { text: 'Powiem o tym Bognie.', fn: koniec(r2 => { r2.dorotaBogna = 1; }, 'Powiedz. Ona i tak wie, co widzę.') }

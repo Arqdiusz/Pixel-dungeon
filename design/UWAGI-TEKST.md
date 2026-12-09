@@ -17,7 +17,7 @@ Teksty spoza zaakceptowanych plików dialogów, dopisane przy wdrożeniu. Wszyst
 - 4a, gdy gracz nie był jeszcze u Bogny: bez kwestii „Znam ją. Wyrzuciła mnie za drzwi.” i bez „Bo wie, kim był jej ojciec.”, Mateusz od razu wymienia resztę imion.
 - 4c: kłamstwo przy zażyłości 0 daje 0, a nie −3 (licznik 0–10).
 
-## v52.0, romans z Jagną i obiad u Bogny (`romans-v52.js`)
+## v52.0, romans z Jagną i obiad u Bogny (`romans-v52.js`) — zaakceptowane 9.12.2026 (v53.1)
 - **Cztery rozmowy z Jagną** (raz dziennie, zażyłość +1, odpowiedź „Porozmawiaj z nią chwilę.”), nowe teksty:
   1. Jagna: „To twój koń stoi przy stajni?” / Giermek: „Chaber. Był Dobromira, teraz jest mój. Chyba.” / Jagna: „Chyba?” / Giermek: „Słucha mnie, kiedy ma ochotę.” / Jagna: „Jak mama. Ją też trzeba najpierw nakarmić, a dopiero potem o coś prosić.”
   2. Jagna: „Wiesz, ile wiader wody trzeba, żeby napełnić jedną balię? Dwadzieścia. Liczyłam.” / Giermek: „Codziennie?” / Jagna: „Codziennie, odkąd umiem unieść wiadro.” / Narracja: Jagna pokazuje Ci dłonie zaczerwienione od gorącej wody. / Jagna: „Tylko nie mów mamie, że się skarżyłam.”
@@ -32,7 +32,7 @@ Teksty spoza zaakceptowanych plików dialogów, dopisane przy wdrożeniu. Wszyst
   - Dorota: „Nie ma potrzeby tak.” → „Nie ma potrzeby tak się unosić.”
   - Jagna: „Mama się nie wypiera. Zapytałam ją. A ty tak.” → „Mama się nie wyparła. Zapytałam ją. A ty się wypierasz.”
   - Bogna w R4 (po nocy): „Obie na raz nie wchodzi w grę.” → „Obie naraz nie wchodzą w grę.”
-- Do oceny sensu: Dorota bierze dziesięć monet za milczenie, a mówi „nie lubię tajemnic”. Zostawione bez zmian.
+- Dorota przy zapłacie: „nie lubię tajemnic” → „za darmo tajemnic nie trzymam” (decyzja użytkownika, v53.1).
 
 ## v53.0, mikstury (`mikstury-v53.js`)
 - Marta, sklep: „Flaszki z dobrego szkła, a w środku moje wywary. Starą flaszkę zostawisz u mnie, umyję ją dla kogoś innego.” Wywary: „Wywar pije się w walce, nie przed nią. Działa krótko, więc nie marnuj go na byle wilka. W pasie zmieści się jeden.” Odpowiedź gracza: „Flaszki i wywary.”, „Wywary wzmacniające.”, „Wrócę później.”.

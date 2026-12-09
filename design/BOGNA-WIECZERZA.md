@@ -73,7 +73,7 @@ Po pięciu dniach od nocy, rozmowa z Dorotą (łaziebna):
 - Narracja: Dorota nie patrzy Ci w oczy, tylko poprawia ręcznik na stosie.
 
 Odpowiedź gracza (`rodz.dorota`):
-1. **Zapłacić.** „Ile?” → Dorota: „Dziesięć monet za milczenie. Bogna to dobra kobieta, ale nie lubię tajemnic.” Koszt dziesięć monet, `rodz.dorota = 2`.
+1. **Zapłacić.** „Ile?” → Dorota: „Dziesięć monet za milczenie. Bogna to dobra kobieta, ale za darmo tajemnic nie trzymam.” Koszt dziesięć monet, `rodz.dorota = 2`.
 2. **Zaprzeczyć.** „Nie wiem, o czym mówisz.” → Dorota: „Jak chcesz.” Ryzyko: po tygodniu wychodzi na jaw (patrz niżej).
 3. **Zagrozić.** „Nie masz nic, czego by nikt nie widział, a jeśli powiesz, pożałujesz.” → Dorota: „Nie ma potrzeby tak.” `rodz.dorota = 2`, Srogość +1, zaufanie Bogny −1 (Dorota powie jej o groźbie).
 4. **Powiedzieć Bognie.** Rozmowa z Bogną: „Dorota wie.” → Bogna: „Dorota jest po mojej stronie. Porozmawiam z nią.” `rodz.dorota = 2`, zaufanie Bogny +1.
