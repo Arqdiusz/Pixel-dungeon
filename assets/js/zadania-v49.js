@@ -22,10 +22,10 @@
       sciezka: ['notStarted', 'accepted', 'return', 'completed'],
       etapy: {
         notStarted: { t: 'Porozmawiaj z księdzem o propozycji.', wpis: 'Ksiądz Mateusz z Brzezin chce odzyskać kielich skradziony z kościoła.', znak: 'village' },
-        accepted: { t: 'Pokonaj Brunona Żelaznego w obozie, podnieś jego kielich i wróć.', wpis: 'Obiecałem księdzu, że odzyskam kielich od Brunona Żelaznego.', znak: 'forest' },
-        foundBeforeQuest: { t: 'Masz kielich Brunona. Zanieś go księdzu.', wpis: 'Przy Brunonie znalazłem srebrny kielich.', znak: 'village' },
+        accepted: { t: 'Pokonaj Brunona Żelaznego w obozie, podnieś jego kielich i wróć.', wpis: 'Obiecałeś księdzu, że odzyskasz kielich od Brunona Żelaznego.', znak: 'forest' },
+        foundBeforeQuest: { t: 'Masz kielich Brunona. Zanieś go księdzu.', wpis: 'Przy Brunonie znalazłeś srebrny kielich.', znak: 'village' },
         return: { t: 'Kielich w sakwie. Zwróć go księdzu.', wpis: 'Kielich odzyskany. Trzeba go zanieść do kościoła.', znak: 'village' },
-        completed: { t: 'Kielich zwrócony. Nauka mistrza objaśniona.', wpis: 'Oddałem kielich. Mateusz objaśnił mi księgę mistrza.', koniec: true }
+        completed: { t: 'Kielich zwrócony. Nauka mistrza objaśniona.', wpis: 'Oddałeś kielich. Mateusz objaśnił Ci księgę mistrza.', koniec: true }
       }
     }
   };
@@ -102,7 +102,10 @@
   const _fresh = freshState;
   freshState = function () { const r = _fresh(); init(S); S.flags.zadania49 = 1; return r; };
   const _up = upgradeState33;
-  upgradeState33 = function (st) { const r = _up(st); try { sync(st); } catch (e) { console.warn('[zadania49]', e); } return r; };
+  // v53.2: wpisy kielicha w zwrocie do gracza („Cię”), jak w reszcie dziennika. Stare zapisy: podmiana tekstów w historii.
+  const STARE = { 'Obiecałem księdzu, że odzyskam kielich od Brunona Żelaznego.': 'Obiecałeś księdzu, że odzyskasz kielich od Brunona Żelaznego.', 'Przy Brunonie znalazłem srebrny kielich.': 'Przy Brunonie znalazłeś srebrny kielich.', 'Oddałem kielich. Mateusz objaśnił mi księgę mistrza.': 'Oddałeś kielich. Mateusz objaśnił Ci księgę mistrza.' };
+  function wpisyDoGracza(st) { const z = st && st.zadania && st.zadania.kielich; if (z && z.hist) for (const h of z.hist) if (STARE[h.t]) h.t = STARE[h.t]; }
+  upgradeState33 = function (st) { const r = _up(st); try { sync(st); wpisyDoGracza(st); } catch (e) { console.warn('[zadania49]', e); } return r; };
 
   // Odkrycie zadania w trakcie rozmowy (przed render) też trafia do historii.
   const _disc = discoverQuest;

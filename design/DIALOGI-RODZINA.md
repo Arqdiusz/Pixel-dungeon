@@ -89,7 +89,7 @@ Odpowiedź gracza:
    - Marta: „Dla ciebie tak. Płacisz za siebie, nie za nią. Rumianek i szarotka, po dwa pęki: 12 monet.”
    - Zakup za 12 monet (bez pieniędzy: rozmowa się kończy, można wrócić). `rodz.droga = kupno`.
 2. **Zbieranie.** „Nazbieram sam.”
-   - Marta: „Rumianek rośnie przy strumieniu, szarotka wyżej, na skałkach. Tylko nie depcz mi grządek.”
+   - Marta: „Rumianek rośnie na łąkach, w trawie, szarotka wyżej, na skałkach. Tylko nie depcz mi grządek.”
    - Dwa pęki rumianku z łąk i dwa pęki szarotki ze skałek (punkty zbioru z `forage-v43.js`). `rodz.droga = zbieranie`.
 3. **Pogodzenie.** „Co się właściwie między wami stało?”
    - Marta: „Nalewka z szarotki to tydzień mojej pracy. Bogna dolała do niej wody i sprzedała jako moją.”

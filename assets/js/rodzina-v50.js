@@ -227,7 +227,7 @@
   function martaZbieranie() {
     const r = R(); r.droga = 'zbieranie'; posadz(); save();
     const d = open(N.marta);
-    s(d, 'marta', 'Rumianek rośnie przy strumieniu, szarotka wyżej, na skałkach. Tylko nie depcz mi grządek.');
+    s(d, 'marta', 'Rumianek rośnie na łąkach, w trawie, szarotka wyżej, na skałkach. Tylko nie depcz mi grządek.');
     progress('Zakończ', () => { closeDialog(); done(); });
   }
   function martaPogodzenie() {

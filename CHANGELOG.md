@@ -5,6 +5,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v53.2 — poprawki tekstów, wszystkie uwagi zaakceptowane ✅
+
+**Data:** 2026-12-09
+
+- Marta o rumianku: „Rumianek rośnie na łąkach, w trawie, szarotka wyżej, na skałkach.” (wcześniej „przy strumieniu”, którego na łąkach nie ma).
+- Wpisy kielicha w dzienniku w zwrocie do gracza, jak reszta dziennika („Obiecałeś księdzu…”, „Przy Brunonie znalazłeś…”, „Oddałeś kielich. Mateusz objaśnił Ci…”). Stare zapisy: podmiana tekstów w historii przy wczytaniu (`zadania-v49.js`).
+- `design/UWAGI-TEKST.md`: wszystkie uwagi do v53.0 zaakceptowane.
+
 ## v53.1 — teksty romansu zaakceptowane ✅
 
 **Data:** 2026-12-09
