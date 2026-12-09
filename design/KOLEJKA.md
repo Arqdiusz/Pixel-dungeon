@@ -76,7 +76,7 @@ Zrobione 9.12 (v46.4): `viewport.js`, `uklad-v46.js`, `poziom.js` reaguje na ży
 ## [x] UI: pusty obszar pod sterowaniem na wysokich telefonach (model: Sonnet)
 Czytaj: CLAUDE.md (Status, „Znane błędy"), assets/js/viewport.js, assets/css/viewport.css.
 Znany błąd z pionu: na wysokich telefonach pod sterowaniem zostaje pusty pas. Zrób dopiero po układzie automatycznym, bo ten krok zmienia liczenie skali ramki i może sam to załatwić. Sprawdź zrzutami proporcje 9:16, 9:19,5 i 9:21.
-Zrobione 9.12 (v46.5): wysokość ramki z proporcji ekranu, okno gry wypełnia wolne miejsce (`viewport.js`, `layout-v38.js`).
+Zrobione 9.12 (v46.6): wysokość ramki z proporcji ekranu, kolumna wyśrodkowana w pionie, okno gry zostaje kwadratem (`viewport.js`, `game.css`).
 
 ## [ ] UI: ekrany poziome do dopracowania (model: Opus, po układzie automatycznym)
 Czytaj: design/UKLAD.md (część A, „Do dopracowania").

@@ -57,8 +57,9 @@
   positionLog = function () {};
   $('recent').style.bottom = '';
 
-  // Okno gry: tuż pod panelem stanu, sterowanie zaraz pod nim. Szerokość = kolumna, wysokość = reszta ekranu (najwyżej 1,75 szerokości);
-  // gdy wolnego miejsca jest mniej niż szerokości, okno jest kwadratem.
+  // Okno gry: kwadrat tuż pod panelem stanu, sterowanie zaraz pod nim. Wolne miejsce na wysokich telefonach dzieli się
+  // po równo nad i pod kolumną (v46.6, CSS: align-content:center w pionie).
+  // Bok kwadratu = mniejsze z: szerokość kolumny, wysokość pozostała po nagłówku, panelu i sterowaniu.
   function fitView() {
     const hud = $('hud');
     if (!hud || hud.hidden) return;
@@ -66,9 +67,8 @@
     const w = hud.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const h = hud.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     const used = $('hudHead').offsetHeight + $('top').offsetHeight + $('controls').offsetHeight + gap * 4;
-    // v46.5: na wysokich telefonach okno gry rośnie w dół (do 1,75 szerokości), zamiast zostawiać pusty pas pod sterowaniem.
-    const free = h - used, vw = Math.max(160, Math.floor(Math.min(w, free))), vh = Math.max(160, Math.floor(Math.min(free, w * 1.75)));
-    if ($('view').offsetWidth !== vw || $('view').offsetHeight !== vh) { $('view').style.width = vw + 'px'; $('view').style.height = vh + 'px'; $('viewBox').style.height = vh + 'px'; }
+    const side = Math.max(160, Math.floor(Math.min(w, h - used)));
+    if ($('view').offsetWidth !== side) { $('view').style.width = $('view').style.height = side + 'px'; $('viewBox').style.height = side + 'px'; }
   }
   window.fitView38 = fitView;
   addEventListener('resize', fitView);

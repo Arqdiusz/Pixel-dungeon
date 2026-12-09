@@ -172,6 +172,7 @@ dialog{width:min(850px,calc(var(--colw) - 16px))}
 #hud #attackRow .lockedAtk{opacity:.45}
 /* ── v38: sterowanie tuż pod oknem gry, ikony 2× większe ── */
 #hud{grid-template-rows:auto auto auto auto minmax(0,1fr)}
+html:not(.poziom) #hud{grid-template-rows:repeat(4,auto);align-content:center}
 #viewBox{container-type:normal}
 #viewBox #view{margin:0 auto}
 #hud #controls{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"pad atk" "tools tools";gap:8px;align-items:center}

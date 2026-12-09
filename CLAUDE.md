@@ -25,7 +25,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - Nazwy: **okno gry** = kwadrat z planszą, po której chodzi bohater (`#view`). **Mapa** = okno otwierane ikoną kompasu, zakładki „Mapa lokalna" i „Świat i zadania" (mapa świata).
 - Testy: zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
 
-## Status (v46.5)
+## Status (v46.6)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42: menu z 4 pozycjami (Postać, Ekwipunek, Chaber, Opcje), zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
@@ -35,7 +35,8 @@ v44.1: nowe dialogi prologu (cel podróży Dobromira, dzieci w księdze, kopiec 
 v45 (`dialog-v45.js`, `design/DIALOG.md`): okno rozmowy jako stały kadr na dole kolumny, kwestie jedna po drugiej (Dalej/Wstecz), lista odpowiedzi; przechwytuje `say/para/choices/progress`, więc obejmuje wszystkie sceny i NPC. Wybór odpowiedzi w pożegnaniu Dobromira (bez skutków).
 v46 (posiłki 2, `meals-v44.js`, `design/OBOZ.md`): nowe przepisy i składniki, bonus 24 h z obozu / 12 h na drogę (sen go nie kasuje), sytość z karami od 3 (−2/−3 odnawiania STA, −25%/−50% maks. STA, przy 5 brak odnawiania), przekąski z owoców i warzyw do 50% życia, dzikie zbiory co 3 dni, głodny nie leczy się przy żadnym odpoczynku. Suszone owoce usunięte (migracja).
 Projekt ciemnego motywu (9.12, bez zmian w grze): artefakt [Ciemny motyw — trzy palety](https://claude.ai/artifact/SgkHjmRecrdYS4ixnAGryf), wybrana paleta **Gorzkie kakao**, tabela zmiennych w `design/UKLAD.md`, prototyp zrzutów w `design/ciemny-motyw/`.
-v46.5: pusty pas pod sterowaniem naprawiony: ramka w pionie ma wysokość 740–980 z proporcji ekranu, okno gry rośnie w dół (do 1,75 szerokości), nie jest już zawsze kwadratem. Do oceny na telefonie.
+v46.6: pusty pas pod sterowaniem naprawiony przez wyśrodkowanie: ramka w pionie ma wysokość 740–980 z proporcji ekranu, a kolumna (nagłówek, panel, okno gry, sterowanie) stoi na środku (`align-content:center`). Okno gry nadal kwadratowe. Do oceny na telefonie.
+v46.5: strzałki ruchu bez podpowiedzi przy przytrzymaniu, cieńsza strzałka na ikonie krok/galop (obwódka z `--knock`). Strzałka „Zsiądź” (ui-v39.js) nadal ma grubość 2,4, jeśli ma pasować do reszty, dopasować.
 v46.4: **układ automatyczny**: `index.html` + `viewport.js` wybierają pion (420×840) lub poziom (840×420) z orientacji ekranu, przełącznik Układ Auto/Pion/Poziom w Opcjach (`uklad-v46.js`, zapis `giermekUklad`, albo `?uklad=`), obrót bez utraty stanu gry, kolumny paneli składane na żywo (`poziom.js`), `poziom.html` tylko przekierowuje. Test: `tools/test-uklad.js`. Do oceny na telefonie.
 v46.3: **ciemny motyw** (Gorzkie kakao): `html.ciemny` w `theme.css`, przełącznik Motyw Auto/Jasny/Ciemny w Opcjach (`motyw-v46.js`, zapis `giermekMotyw`), `Kolor('--nazwa')` czyta zmienne w JS (mapa lokalna, rzadkość). Kontrast sprawdzony `tools/kontrast.js`, przełącznik `tools/test-motyw.js`. Naprawiony kafel juków (kolizja `--r`).
 v46.2: wszystkie kolory CSS jako zmienne w `assets/css/theme.css` (jasny motyw bez zmian, sprawdzone `tools/porownaj-style.js`). Grafika w JS (świat, postacie, portrety) ma własne kolory i się nie zmienia z motywem.
@@ -45,7 +46,7 @@ v46.1 (test): układ poziomy na stronie `poziom.html` (`poziom.css`, `poziom.js`
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
 **UI (ustalone 9.12, kroki w `design/KOLEJKA.md`, sekcja „UI: …”, plan w `design/UKLAD.md`)**
-- Kolejność: porządek w zmiennych kolorów (zrobione, v46.2), projekt ciemnego motywu (zrobiony, paleta Gorzkie kakao), motyw w grze (zrobiony, v46.3; użytkownik ocenia na telefonie), układ automatyczny pion/poziom (zrobiony, v46.4), pusty obszar pod sterowaniem (zrobiony, v46.5), dopracowanie ekranów poziomych.
+- Kolejność: porządek w zmiennych kolorów (zrobione, v46.2), projekt ciemnego motywu (zrobiony, paleta Gorzkie kakao), motyw w grze (zrobiony, v46.3; użytkownik ocenia na telefonie), układ automatyczny pion/poziom (zrobiony, v46.4), pusty obszar pod sterowaniem (zrobiony, v46.6), dopracowanie ekranów poziomych.
 - Ikony potraw (pieczone mięso, suszone grzyby i owoce, zupy) jako projekt w artefakcie; teraz tymczasowe przyciemnione surowce.
 
 **Do oceny przez użytkownika na telefonie (bez tego CC nie ruszy dalej)**

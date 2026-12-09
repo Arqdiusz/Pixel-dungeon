@@ -5,13 +5,22 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v46.5 — koniec pustego pasa pod sterowaniem ✅
+## v46.6 — kolumna wyśrodkowana na wysokich telefonach ✅
 
 **Data:** 2026-12-09
 
-- Pion: ramka ma szerokość 420, a wysokość wynika z proporcji ekranu (740–980 zamiast stałych 840), więc wysoki telefon nie ma pasów (`viewport.js`).
-- Okno gry (`layout-v38.js`, `fitView`) wypełnia całą wolną wysokość (najwyżej 1,75 szerokości); gdy miejsca jest mało, zostaje kwadratem. Na wysokich telefonach widać więcej planszy w pionie.
-- Sprawdzone zrzutami dla 9:16, 9:19,5 i 9:21: pod sterowaniem zostaje tylko zwykły margines (ok. 14–25 px zamiast 188 px). Poziom bez zmian.
+- Pion: ramka ma szerokość 420, a wysokość wynika z proporcji ekranu (740–980 zamiast stałych 840), więc wysoki telefon nie ma bocznych ani górnych pasów (`viewport.js`).
+- Wolne miejsce dzieli się po równo nad i pod kolumną (nagłówek, panel stanu, okno gry, sterowanie): `align-content:center` w `game.css`. Okno gry nadal jest kwadratem.
+- Sprawdzone zrzutami dla 9:16, 9:19,5 i 9:21. Poziom bez zmian.
+
+---
+
+## v46.5 — strzałki ruchu bez podpowiedzi, cieńsza strzałka krok/galop ✅
+
+**Data:** 2026-12-09
+
+- Strzałki ruchu (krzyżak) nie pokazują już karty z wyjaśnieniem po przytrzymaniu (`icons-v38.js`: brak `data-help` na przyciskach `#pad`).
+- Ikona krok/galop (`ride1`, `ride2`): strzałka cieńsza (kreska 1,7 zamiast 2,4), obwódka wokół niej 3,8 zamiast 5,5 i w kolorze tła przycisku (`--knock`, domyślnie `--parch2`) zamiast ciemnej zieleni wpisanej na sztywno. Dobrze wygląda w obu motywach.
 
 ---
 

@@ -1,1 +1,1 @@
-v46.5 — Okno gry wypełnia wysokie telefony (bez pustego pasa pod sterowaniem)
+v46.6 — Kolumna wyśrodkowana na wysokich telefonach (bez pustego pasa pod sterowaniem)
