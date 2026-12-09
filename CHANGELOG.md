@@ -5,6 +5,18 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v52.0 — Romans z Jagną i obiad u Bogny ✅
+
+**Data:** 2026-12-09
+
+- Nowy plik `romans-v52.js` (teksty: `design/DIALOGI-RODZINA-2.md`, R1–R4, i `design/BOGNA-WIECZERZA.md`).
+- Zażyłość Jagny: nowe źródło, rozmowa z Jagną raz dziennie (+1, cztery rozmowy, nowe teksty w `design/UWAGI-TEKST.md`). Przysługi (wstążka, pranie, zaczepka) odłożone.
+- Romans: R1 spacer nad rzeką (zażyłość co najmniej 6 po scenie 4c, „Dziś nie mogę” = wraca jutro), R2 rozmowa o wyjeździe (odmowa: wraca po 3 dniach), R3 noc po obietnicy (przyciemnienie ekranu, 6:00 następnego dnia, pełne zasoby), R4 Bogna wie (wariant od zaufania 5).
+- Obiad u Bogny: dzień po 4d albo po 6a, zaufanie co najmniej 3. Noc (zaufanie +2, tajemnica), odmowa (zaufanie +3, sława +1, Litościwy +1) albo wyjście bez słowa (zaufanie −1, wraca po 3 dniach). Przy trwającym romansie obiad kończy się na wyjściu Jagny.
+- Tajemnica: po 5 dniach Dorota zaczepia przy łaźni (zapłata 10 monet, zaprzeczenie, groźba ze Srogim +1, powiedzenie Bognie). Bez uciszenia Jagna dowiaduje się po tygodniu: romans zamknięty, Bogna milczy tydzień. Po nocy z Bogną R4 wymaga wyboru między nimi, a przy grobie (6a) Bogna dodaje kwestię o tajemnicach.
+- Przyciemnienie: zmienna `--zaslona` w `theme.css` (jasna i ciemna).
+- Zapisy: nowe pola w `S.flags.rodz` (migracja w `upgradeState33`), `bognaWpisDzien` zapisywany przy 4d. Test: `.scratch/r52/test.js`.
+
 ## v51.0 — Rodzina z łaźni, kroki 4–6 ✅
 
 **Data:** 2026-12-09

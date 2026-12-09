@@ -1,4 +1,4 @@
-# Obiad u Bogny: wspomnienia, słabość i tajemnica (szkic z 9.12.2026, opcja, do akceptacji)
+# Obiad u Bogny: wspomnienia, słabość i tajemnica (zaakceptowane 9.12.2026, opcja, wdrożone w v52.0; poprawki korektorskie w `UWAGI-TEKST.md`)
 
 Opcjonalna scena dla dorosłych bohaterów, bez dosłowności (przyciemnienie ekranu jak w romansie z Jagną). Gracz nie musi z niej skorzystać, a odmowa jest pełnoprawną drogą z nagrodą. Giermek jest pełnoletni (w dzienniku i opisach nie podajemy wieku, ale żadna scena nie może go przedstawiać jako dziecko).
 Stan: `rodz.bognaNoc` (0 brak, 1 noc, 2 odmowa), `rodz.tajemnica` (1, gdy Dorota lub ktoś inny wie), `rodz.dorota` (0 nie wie, 1 wie, 2 uciszona, 3 sprawa wyszła). Zaufanie Bogny jest jak w `DIALOGI-RODZINA-2.md`.

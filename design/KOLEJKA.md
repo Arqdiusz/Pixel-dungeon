@@ -9,19 +9,20 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 **Zacznij od planu lub pytania do użytkownika:**
 - Mikstury (Opus). Najpierw potwierdzenie ustaleń.
 
-**Od ręki (dialogi zaakceptowane 9.12.2026):**
-- Romans z Jagną i obiad u Bogny (Opus). Najpierw plan do akceptacji.
+**Do oceny przez użytkownika:**
+- Romans z Jagną i obiad u Bogny (v52.0): przetestować, ocenić nowe teksty w `design/UWAGI-TEKST.md`.
 
 ## Opisy zadań
 
-### [ ] Romans z Jagną i obiad u Bogny, opcja (Opus, krok 4 zrobiony)
-Czytaj: design/ZADANIA.md (sekcja „Romans z Jagną”), sceny R1–R4 w design/DIALOGI-RODZINA-2.md i design/BOGNA-WIECZERZA.md (zaakceptowane 9.12.2026). Liczniki `zazylosc` i `zaufanieBogny` już są w `S.flags.rodz` (`rodzina-v50.js`). Najpierw plan do akceptacji: liczniki zażyłości Jagny i zaufania Bogny w stanie gry (z migracją zapisów), źródła punktów, odpowiedź otwierana przy zażyłości 6 i więcej, krótkie sceny bez dosłowności. Teksty po drugiej korekcie jak w CLAUDE.md.
+### [ ] Przysługi dla Jagny (Opus, po romansie)
+Czytaj: design/ZADANIA.md, sekcja „Romans z Jagną”. Źródła zażyłości bez tekstów: wstążka lub drobiazg z wyprawy, pomoc przy praniu przed łaźnią, obrona przed zaczepką w wiosce lub karczmie (zdarzenie losowe), po +1. Najpierw dialogi do akceptacji. Też dalszy ciąg romansu po R4: czy Jagna zostaje, czy rusza z graczem (decyzja użytkownika).
 
 ### [ ] Mikstury (Opus, w dowolnym momencie)
 Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw potwierdź z użytkownikiem ustalenia.
 
 ## Zrobione
 
+- [x] Romans z Jagną (R1–R4) i obiad u Bogny z wątkiem Doroty. v52.0 (`romans-v52.js`). Zażyłość: rozmowy z Jagną raz dziennie (+1, 4 razy). Przysługi odłożone.
 - [x] 4. Rodzina z łaźni, etap 2: kroki 4–6 (księga, zbroja po dziadku, grób z wyjściem „Trakt”). v51.0. Krótka kwestia o imionach z v48.1 zastąpiona sceną 4a. Brak: rozkopany grób (po handlu), wizyty Bogny przy kopcu.
 - [x] 4. Rodzina z łaźni, etap 1: kroki 1–3 (Gniewosz, Bogna, Jagna, zioła z trzema drogami u Marty). v50.0 (`rodzina-v50.js`).
 - [x] 3. Dziennik zadań i sława. v49.0 (`zadania-v49.js`). Nowe zadanie = wpis w `Zadania.DEF`, sława przez `Zadania.slawa(n, powód)`.

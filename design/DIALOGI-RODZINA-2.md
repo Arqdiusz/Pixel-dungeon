@@ -1,4 +1,4 @@
-# Dialogi: linia rodziny z łaźni, kroki 4–6 i romans z Jagną (zaakceptowane 9.12.2026; kroki 4–6 wdrożone w v51.0, romans R1–R4 czeka)
+# Dialogi: linia rodziny z łaźni, kroki 4–6 i romans z Jagną (zaakceptowane 9.12.2026; kroki 4–6 wdrożone w v51.0, romans R1–R4 w v52.0)
 
 Ciąg dalszy `design/DIALOGI-RODZINA.md` (kroki 1–3). Format i stan jak tam: `S.flags.rodz = {krok, jagnaOdp, zazylosc, zaufanieBogny}`. Dochodzą pola `rodz.imiona`, `rodz.wpisBogna`, `rodz.przepis` (gracz ma przepisany wpis) i `rodz.grob` (komu powiedziano).
 Zasady tekstu: narracja zwraca się do gracza wielką literą („Cię”, „Tobą”), kwestie postaci mówią małą („ci”, „cię”). Głosy: Bogna sucha i twarda, Jagna żywa i ciekawska, Gniewosz oszczędny w słowach, Mateusz spokojny i z odrobiną ironii.

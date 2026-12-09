@@ -396,7 +396,7 @@
     s(d, 'bogna', 'Czytaj.');
     const dalej = kartka => () => {
       const r = R(); if (r.bognaWpis) return;
-      r.bognaWpis = 1;
+      r.bognaWpis = 1; r.bognaWpisDzien = dzien();
       if (kartka) { S.p.bag = S.p.bag.filter(i => i.questId !== 'wpis48'); r.zaufanieBogny += 2; } else r.zaufanieBogny += 1;
       wpis('Księga i listy: Bogna wysłuchała wpisu o swojej matce. Prosiła, żebyś wrócił jutro.'); save();
       const d2 = open(N.bogna);
@@ -523,6 +523,7 @@
     const d = open(N.bogna);
     g(d, 'Pochowałem go pod starym dębem przy trakcie. Chcesz tam pójść?');
     s(d, 'bogna', 'Powiedz drogę. Pójdę sama.');
+    if (r.bognaNoc === 1) s(d, 'bogna', 'Ty i ja mamy swoje tajemnice. Ten kopiec będzie jedną z nich.');
     para(d, 'Wieczorem widzisz Bognę idącą traktem z pękiem rumianku w ręku.');
     fin();
   }
