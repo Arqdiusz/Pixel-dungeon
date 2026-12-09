@@ -35,9 +35,9 @@ v44.1: nowe dialogi prologu (cel podróży Dobromira, dzieci w księdze, kopiec 
 v45 (`dialog-v45.js`, `design/DIALOG.md`): okno rozmowy jako stały kadr na dole kolumny, kwestie jedna po drugiej (Dalej/Wstecz), lista odpowiedzi; przechwytuje `say/para/choices/progress`, więc obejmuje wszystkie sceny i NPC. Wybór odpowiedzi w pożegnaniu Dobromira (bez skutków).
 v46 (posiłki 2, `meals-v44.js`, `design/OBOZ.md`): nowe przepisy i składniki, bonus 24 h z obozu / 12 h na drogę (sen go nie kasuje), sytość z karami od 3 (−2/−3 odnawiania STA, −25%/−50% maks. STA, przy 5 brak odnawiania), przekąski z owoców i warzyw do 50% życia, dzikie zbiory co 3 dni, głodny nie leczy się przy żadnym odpoczynku. Suszone owoce usunięte (migracja).
 Projekt ciemnego motywu (9.12, bez zmian w grze): artefakt [Ciemny motyw — trzy palety](https://claude.ai/artifact/SgkHjmRecrdYS4ixnAGryf), wybrana paleta **Gorzkie kakao**, tabela zmiennych w `design/UKLAD.md`, prototyp zrzutów w `design/ciemny-motyw/`.
-v46.6: pusty pas pod sterowaniem naprawiony przez wyśrodkowanie: ramka w pionie ma wysokość 740–980 z proporcji ekranu, a kolumna (nagłówek, panel, okno gry, sterowanie) stoi na środku (`align-content:center`). Okno gry nadal kwadratowe. Do oceny na telefonie.
+v46.6: pusty pas pod sterowaniem naprawiony przez wyśrodkowanie: ramka w pionie ma wysokość 740–980 z proporcji ekranu, a kolumna (nagłówek, panel, okno gry, sterowanie) stoi na środku (`align-content:center`). Okno gry nadal kwadratowe. Zaakceptowane.
 v46.5: strzałki ruchu bez podpowiedzi przy przytrzymaniu, cieńsza strzałka na ikonie krok/galop (obwódka z `--knock`). Strzałka „Zsiądź” (ui-v39.js) nadal ma grubość 2,4, jeśli ma pasować do reszty, dopasować.
-v46.4: **układ automatyczny**: `index.html` + `viewport.js` wybierają pion (420×840) lub poziom (840×420) z orientacji ekranu, przełącznik Układ Auto/Pion/Poziom w Opcjach (`uklad-v46.js`, zapis `giermekUklad`, albo `?uklad=`), obrót bez utraty stanu gry, kolumny paneli składane na żywo (`poziom.js`), `poziom.html` tylko przekierowuje. Test: `tools/test-uklad.js`. Do oceny na telefonie.
+v46.4: **układ automatyczny**: `index.html` + `viewport.js` wybierają pion (420×840) lub poziom (840×420) z orientacji ekranu, przełącznik Układ Auto/Pion/Poziom w Opcjach (`uklad-v46.js`, zapis `giermekUklad`, albo `?uklad=`), obrót bez utraty stanu gry, kolumny paneli składane na żywo (`poziom.js`), `poziom.html` tylko przekierowuje. Test: `tools/test-uklad.js`. Zaakceptowane.
 v46.3: **ciemny motyw** (Gorzkie kakao): `html.ciemny` w `theme.css`, przełącznik Motyw Auto/Jasny/Ciemny w Opcjach (`motyw-v46.js`, zapis `giermekMotyw`), `Kolor('--nazwa')` czyta zmienne w JS (mapa lokalna, rzadkość). Kontrast sprawdzony `tools/kontrast.js`, przełącznik `tools/test-motyw.js`. Naprawiony kafel juków (kolizja `--r`).
 v46.2: wszystkie kolory CSS jako zmienne w `assets/css/theme.css` (jasny motyw bez zmian, sprawdzone `tools/porownaj-style.js`). Grafika w JS (świat, postacie, portrety) ma własne kolory i się nie zmienia z motywem.
 v46.1 (test): układ poziomy na stronie `poziom.html` (`poziom.css`, `poziom.js`, klasa `html.poziom` z `?poziom=1`). Kolumny: bohater i krzyżak · okno gry · akcje. Duże panele na cały ekran w dwóch kolumnach. Zwykła gra bez zmian.
@@ -45,14 +45,14 @@ v46.1 (test): układ poziomy na stronie `poziom.html` (`poziom.css`, `poziom.js`
 ## Do zrobienia
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
-**UI (ustalone 9.12, kroki w `design/KOLEJKA.md`, sekcja „UI: …”, plan w `design/UKLAD.md`)**
-- Kolejność: porządek w zmiennych kolorów (zrobione, v46.2), projekt ciemnego motywu (zrobiony, paleta Gorzkie kakao), motyw w grze (zrobiony, v46.3; użytkownik ocenia na telefonie), układ automatyczny pion/poziom (zrobiony, v46.4), pusty obszar pod sterowaniem (zrobiony, v46.6), dopracowanie ekranów poziomych.
+**UI** (kroki w `design/KOLEJKA.md`, plan w `design/UKLAD.md`)
+- Zaakceptowane na telefonie: ciemny motyw (v46.3), układ automatyczny (v46.4), wyśrodkowanie kolumny (v46.6).
+- Teraz: dopracowanie ekranów poziomych (najpierw informacje o miejscu i czasie w oknie gry). Potem drobne poprawki ciemnego motywu (lista od użytkownika).
 - Ikony potraw (pieczone mięso, suszone grzyby i owoce, zupy) jako projekt w artefakcie; teraz tymczasowe przyciemnione surowce.
 
-**Do oceny przez użytkownika na telefonie (bez tego CC nie ruszy dalej)**
-- Układ poziomy (test v46.1, `poziom.html`). Jeśli zostaje: dopracować panele (Mapa, Opcje, sklepy NPC), walkę (oś tury, karta wroga), rozmiar ramki pod różne proporcje ekranu, potem zdecydować, czy poziomy staje się główny.
+**Do oceny przez użytkownika na telefonie**
 - Okno rozmowy v45 (wysokość kadru, długie listy odpowiedzi w sklepach NPC).
-- Nowy układ UI v42 (róg okna gry, kronika, menu). Ewentualnie dalsze porządki w pasku akcji.
+- Układ UI v42 (róg okna gry, kronika, menu). Ewentualnie dalsze porządki w pasku akcji.
 - Posiłki 2 (v46): przetestować i dostroić liczby (`design/OBOZ.md`). Później ryby (wędka) i kasza (zakup we wsi).
 - Polowanie i zbieractwo (v43): przetestować i dostroić liczby.
 
