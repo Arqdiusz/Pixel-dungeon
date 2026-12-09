@@ -211,8 +211,11 @@ function fem2Body(Bd,cx,ct,hy){
 function fem2Hem(Bd){return Bd.hipHigh?Bd.hp-1.5:Bd.wa+(Bd.hp-Bd.wa)*.82+(Bd.tum||0)*.4}
 // nogawka: biodro dalej się rozszerza do najszerszego punktu w udzie, potem zwęża ku kolanu
 function fem2Leg(Bd,cx,hy,sx,lw){
- const he=fem2Hem(Bd), hp=Bd.hipHigh?he+.5:Bd.hp, lx=cx+sx*Math.max(lw*.62,Bd.hp*.42), mxY=Bd.hipHigh?hy+2:hy+(Bd.hipDrop??9);
- const d=`M${fx(cx+sx*.5)} ${hy-6}L${fx(cx+sx*.5)} ${hy+12}C${fx(cx+sx*1.5)} ${hy+30} ${fx(lx-sx*lw*.5)} 228 ${fx(lx-sx*lw/2)} 248L${fx(lx+sx*lw/2)} 248C${fx(lx+sx*lw*.62)} 230 ${fx(cx+sx*hp)} ${fx(mxY+22)} ${fx(cx+sx*hp)} ${fx(mxY)}C${fx(cx+sx*hp)} ${fx(mxY-6)} ${fx(cx+sx*(he+.6))} ${hy-3} ${fx(cx+sx*he)} ${hy-6}Z`;
+ // edytor: udo (grubość ud niezależnie od bioder), lgap (prześwit między udami), kolX (rozstaw kolan)
+ const ud=Bd.udo??1, gp=Bd.lgap||0;
+ const he=fem2Hem(Bd), hp=Bd.hipHigh?he+.5:Bd.hp, lxd=Math.max(lw*.62,Bd.hp*.42)+(Bd.kolX||0), lx=cx+sx*lxd, mxY=Bd.hipHigh?hy+2:hy+(Bd.hipDrop??9);
+ const ox=ud===1?hp:lxd+(hp-lxd)*ud, ig=gp+Math.max(0,1-ud)*Math.max(0,lxd-lw*.5-1.5)*.7;
+ const d=`M${fx(cx+sx*(.5+gp))} ${hy-6}L${fx(cx+sx*(.5+gp))} ${hy+12}C${fx(cx+sx*(1.5+ig))} ${hy+30} ${fx(lx-sx*lw*.5)} 228 ${fx(lx-sx*lw/2)} 248L${fx(lx+sx*lw/2)} 248C${fx(lx+sx*lw*.62)} 230 ${fx(cx+sx*ox)} ${fx(mxY+22)} ${fx(cx+sx*hp)} ${fx(mxY)}C${fx(cx+sx*hp)} ${fx(mxY-6)} ${fx(cx+sx*(he+.6))} ${hy-3} ${fx(cx+sx*he)} ${hy-6}Z`;
  return {d,lx};
 }
 // kształt jednej piersi: punkt dla kąta t (0 = na zewnątrz, 90° = dół, 180° = do środka)
@@ -254,7 +257,7 @@ function bust2(Bd,cx,ct,bh,fill,mode='all',maskId){
  for(const k of [-1,1]){
   const rr=Math.max(.5,r*(Bd.basym?(k<0?1.1:.9):1)*(1-k*basz)), x0=cx+bdx+k*(gap+rr*bsx*(shp==='athletic'?1.15:.98)), yk=y0+k*bdy/2, rot=k*tilt*Math.PI/180;
   const cu=Math.cos(rot),su=Math.sin(rot),co=Math.cos(obr),so=Math.sin(obr),ox=cx+bdx;
-  const P=t=>{let [u,v]=f(t,rr);u*=k*bsx;v*=bsy;const x=x0+u*cu-v*su-ox,y=yk+u*su+v*cu-y0;return [ox+x*co-y*so,y0+x*so+y*co]};
+  const P=t=>{let [u,v]=f(t,rr);u*=k*bsx;v*=bsy;if(!obr)return [x0+u*cu-v*su,yk+u*su+v*cu];const x=x0+u*cu-v*su-ox,y=yk+u*su+v*cu-y0;return [ox+x*co-y*so,y0+x*so+y*co]};
   const arc=(a,b,n=28)=>{let d='';for(let i=0;i<=n;i++){const t=(a+(b-a)*i/n)*Math.PI/180,[x,y]=P(t);d+=(i?'L':'M')+fx(x)+' '+fx(y)}return d};
   const full=arc(-180,180,48)+'Z';
   // krok 1: wypełnienie materiałem (bez obrysu — zlewa się z torsem)
@@ -294,7 +297,25 @@ const NOSES={
 };
 
 // ---------- głowa we własnych współrzędnych (środek 100,52) ----------
+// edytor: dodatkowe kształty twarzy (proporcje względem hw i hh; k = gładkość żuchwy, 0 = kanty)
+const JAWS={
+ round:{fw:.97,cw:1.03,jw:.88,jy:.58,cy:.9,chw:.42,by:.96,k:1},
+ oval:{fw:.93,cw:1,jw:.7,jy:.62,cy:.95,chw:.3,by:1.08,k:1},
+ heart:{fw:1.02,cw:.98,jw:.6,jy:.6,cy:.95,chw:.14,by:1.1,k:.8},
+ triangle:{fw:.88,cw:.94,jw:1.04,jy:.6,cy:.94,chw:.52,by:1.03,k:.7},
+ diamond:{fw:.84,cw:1.07,jw:.64,jy:.6,cy:.95,chw:.16,by:1.1,k:.45},
+ rectangle:{fw:.99,cw:1,jw:.98,jy:.7,cy:.98,chw:.56,by:1.12,k:.35},
+ long:{fw:.93,cw:.94,jw:.74,jy:.66,cy:1,chw:.34,by:1.2,k:.9}
+};
+function jawPath(F,J){const {hw,hh}=F, jaw=F.jaw||0, jW=F.jawW||1, chS=(F.chin??.45)/.45;
+ const R=[[0,52-hh,1],[hw*.75,51.5-hh*.75,1],[hw*J.fw,52-hh*.35,1],[hw*J.cw,50,1],[hw*J.jw*jW+jaw*.35,52+hh*J.jy,J.k],[Math.max(.5,hw*J.chw*chS+jaw*.15),52+hh*J.cy,J.k],[0,52+hh*J.by+1,1]];
+ const P=[...R.map(([x,y,k])=>[100+x,y,k]),...R.slice(1,-1).reverse().map(([x,y,k])=>[100-x,y,k])], n=P.length;
+ let d=`M${fx(P[0][0])} ${fx(P[0][1])}`;
+ for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n];
+  const k1=b[2]/6,k2=c[2]/6;d+=`C${fx(b[0]+(c[0]-a[0])*k1)} ${fx(b[1]+(c[1]-a[1])*k1)} ${fx(c[0]-(e[0]-b[0])*k2)} ${fx(c[1]-(e[1]-b[1])*k2)} ${fx(c[0])} ${fx(c[1])}`}
+ return d+'Z'}
 function headShape(F){const {hw,hh,jaw}=F;
+ if(JAWS[F.jawShape]) return jawPath(F,JAWS[F.jawShape]);
  if(F.jawShape==='square'){const j=F.jawW||1,cw=hw*(F.chin||.45)*j,jw=hw*j+jaw*.2;return `M${100-hw} 50Q${100-hw} ${52-hh} 100 ${52-hh}Q${100+hw} ${52-hh} ${100+hw} 50Q${100+hw} ${52+hh*.3} ${100+jw} ${52+hh*.55}Q${100+jw} ${52+hh*.8} ${100+hw*.82*j} ${52+hh*.86}L${100+cw} ${52+hh+1}Q100 ${52+hh+1.6} ${100-cw} ${52+hh+1}L${100-hw*.82*j} ${52+hh*.86}Q${100-jw} ${52+hh*.8} ${100-jw} ${52+hh*.55}Q${100-hw} ${52+hh*.3} ${100-hw} 50Z`}
  return `M${100-hw} 50Q${100-hw} ${52-hh} 100 ${52-hh}Q${100+hw} ${52-hh} ${100+hw} 50Q${100+hw+jaw*.3} ${52+hh*.7} ${100+hw*.5+jaw} ${52+hh*.92}Q100 ${52+hh+2} ${100-hw*.5-jaw} ${52+hh*.92}Q${100-hw-jaw*.3} ${52+hh*.7} ${100-hw} 50Z`}
 const LONGS=['long','part','fringe','wavy'], ACC=['wreath','kerchief','ribbon'];
