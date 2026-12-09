@@ -27,6 +27,7 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 ### [ ] UI: ekrany poziome do dopracowania (Opus)
 Czytaj: design/UKLAD.md (część A, „Do dopracowania”), assets/css/poziom.css, assets/js/poziom.js.
 Najpierw główne okno gry: na telefonie użytkownika w poziomie źle widać informacje o miejscu, godzinie i czasie. Dalej Mapa, Opcje, sklepy NPC, walka (oś tury, karta wroga), okno rozmowy, proporcje różnych telefonów. Każdy panel deklaruje własne kolumny (`data-kol`). Zasada nr 1 z UKLAD.md: pion i poziom, jasny i ciemny motyw.
+Stan 9.12: v46.7 naprawia nagłówek okna gry (miejsce, dzień, godzina w osobnych wierszach). Przegląd zrzutów 915×412: okno rozmowy (odpowiedzi w jednej kolumnie, widać 3–4, reszta pod przewinięciem), Mapa lokalna (mała mapa w szerokim pudełku, legenda i opis pod spodem), Opcje (Motyw i Układ pod przewinięciem), mapa świata (stopka ucięta). Chaber, Ekwipunek i Postać są czytelne. Propozycje czekają na decyzję użytkownika.
 
 ### [ ] UI: poprawki ciemnego motywu (Sonnet)
 Motyw Gorzkie kakao (v46.3) jest zaakceptowany. Użytkownik poda listę drobnych poprawek. Uwagi z projektu (artefakt): wyłączone opcje za słabe, manekin w Ekwipunku, ikony potraw na ciemnym kaflu.
