@@ -58,7 +58,12 @@ const GROUPS=[
   R('C.body.sh','Barki',18,42,.5,30,FEM),R('C.body.ch','Klatka piersiowa',16,42,.5,28,FEM),R('C.body.wa','Talia',11,34,.5,18,FEM),R('C.body.hp','Biodra',18,46,.5,32,FEM),R('C.body.wy','Wysokość talii',.36,.58,.005,.44,FEM),R('C.body.tum','Brzuszek',0,8,.1,0,FEM),
   R('C.body.sw','Barki',24,68,.5,46,MALE),R('C.body.w','Biodra i pas',12,40,.5,26,MALE),R('C.body.belly','Brzuch',0,26,.5,6,MALE),R('C.body.ct','Wysokość barków',84,108,.5,96,MALE),R('C.body.hy','Wysokość bioder',186,206,.5,196,MALE),
   R('C.body.lw','Grubość nóg',8,26,.5,14),R('C.body.arm','Grubość rąk',8,32,.5,14),R('C.body.fr','Wielkość dłoni',5,16,.1,9),R('C.body.nw','Szerokość szyi',.6,1.6,.01,1)]},
- {n:'Biust',k:'biust',iff:FEM,c:[S('C.body.btpl','Kształt',[['kule','kule'],['zlaczone','złączone'],['lezki','łezki'],['drobne','drobne'],['rozchylone','rozchylone'],['boczne','boczne'],['smukle','smukłe'],['plytkie','płytkie'],['plaskie','płaskie']],'kule'),R('C.body.bsz','Wielkość',.05,1,.01,.5)]},
+ {n:'Biust',k:'biust',iff:FEM,c:[S('C.body.btpl','Kształt',[['kule','kule'],['zlaczone','złączone'],['lezki','łezki'],['drobne','drobne'],['rozchylone','rozchylone'],['boczne','boczne'],['smukle','smukłe'],['plytkie','płytkie'],['plaskie','płaskie']],'kule'),R('C.body.bsz','Wielkość',.05,1,.01,.5),
+  R('C.body.bgap','Rozstaw na klatce (+ szerzej)',-6,12,.1,s=>(BUST3[s.C.body.btpl]||{}).gap??.6),R('C.body.btilt','Obrót każdej piersi (°, + na boki)',-45,45,1,s=>(BUST3[s.C.body.btpl]||{}).tilt||0),
+  R('C.body.blift','Wysokość na klatce (+ w dół)',-10,10,.1,0),R('C.body.bdx','Przesunięcie w poziomie',-8,8,.1,0),R('C.body.bobr','Obrót pary wokół środka klatki (°)',-30,30,1,0),
+  R('C.body.bsx','Szerokość kształtu',.5,1.6,.01,1),R('C.body.bsy','Wysokość kształtu',.5,1.6,.01,1),
+  R('C.body.basz','Asymetria wielkości (+ lewa większa)',-.4,.4,.01,0),R('C.body.bdy','Asymetria wysokości (+ prawa niżej)',-6,6,.1,0),
+  B('C.body.bfree','Bez ograniczenia pasem (mogą zejść niżej)')]},
  {n:'Poza: ręce, nogi, głowa',k:'poza',c:[R('C.pose.rA','Prawa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.rL','Prawa ręka: długość',.6,1.4,.01,1),R('C.pose.lA','Lewa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.lL','Lewa ręka: długość',.6,1.4,.01,1),
   R('C.pose.barkX','Barki: rozstaw',-8,10,.1,0),R('C.pose.barkY','Barki: wysokość (+ w dół)',-8,10,.1,0),R('C.pose.legX','Nogi: rozstaw',-6,10,.1,0),
   R('C.pose.gx','Głowa: przesunięcie w poziomie',-12,12,.1,0),R('C.pose.gy','Głowa: przesunięcie w pionie',-14,14,.1,0),R('C.pose.gr','Głowa: przechylenie (°)',-30,30,1,0),R('C.pose.gs','Głowa: wielkość',.7,1.4,.01,1)]},
@@ -127,10 +132,18 @@ function drawMap(){
 }
 
 // ---------- kontrolki ----------
+const BUST3=C39.BUST3||{kule:{gap:.4},zlaczone:{gap:0},lezki:{gap:.6},drobne:{gap:.8},rozchylone:{gap:4,tilt:-18},boczne:{gap:3},smukle:{gap:.8},plytkie:{gap:1.2},plaskie:{gap:1}};
+const DV=(c,s)=>typeof c.def==='function'?c.def(s):c.def;
+// skrajne zakresy: suwaki sięgają daleko poza zwykłe wartości
+const SK='edytor-postaci-skrajne';let SKR=true;try{SKR=localStorage.getItem(SK)!=='0'}catch(e){}
+function lim(c){if(!SKR)return [c.min,c.max];const span=c.max-c.min,ang=/°/.test(c.l)||/\.(r|o|gr|rA|lA|wR|iR)$/.test(c.p);
+ if(ang)return [Math.min(c.min,-180),Math.max(c.max,180)];
+ const mn=c.min>=0?(c.min>0?+(c.min*.1).toFixed(3):0):c.min-span*1.5;return [mn,+(c.max+span*1.5).toFixed(3)]}
+const poza=(c,v)=>v<c.min-1e-9||v>c.max+1e-9;
 const fmt=(v,st0)=>{const d=st0>=1?0:st0>=.1?1:2;return Number(v).toFixed(d)};
 function ctlHTML(c,i){
  const id='k'+i, v=get(st,c.p);
- if(c.t==='r'){const val=v??c.def;return `<div class="row" data-i="${i}"><label for="${id}">${esc(c.l)}</label><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="${c.st}" value="${val}"><input type="number" class="num" aria-label="${esc(c.l)}, wartość" min="${c.min}" max="${c.max}" step="${c.st}" value="${fmt(val,c.st)}"><button type="button" class="rs" title="Domyślnie" aria-label="${esc(c.l)}: wartość domyślna">↺</button></div>`}
+ if(c.t==='r'){const val=v??DV(c,st),[mn,mx]=lim(c);return `<div class="row${poza(c,val)?' poza':''}" data-i="${i}"><label for="${id}">${esc(c.l)}</label><input type="range" id="${id}" min="${mn}" max="${mx}" step="${c.st}" value="${val}"><input type="number" class="num" aria-label="${esc(c.l)}, wartość" min="${mn}" max="${mx}" step="${c.st}" value="${fmt(val,c.st)}"><button type="button" class="rs" title="Domyślnie" aria-label="${esc(c.l)}: wartość domyślna">↺</button></div>`}
  if(c.t==='s'){const val=v??c.def??'';return `<div class="row sel" data-i="${i}"><label for="${id}">${esc(c.l)}</label><select id="${id}">${c.o.map(([a,b])=>`<option value="${esc(a)}"${String(val)===String(a)?' selected':''}>${esc(b)}</option>`).join('')}</select></div>`}
  if(c.t==='c'){return `<div class="row col" data-i="${i}"><label for="${id}">${esc(c.l)}</label><input type="color" id="${id}" value="${toHex(v||'#c8b88f')}"><span class="hex">${toHex(v||'#c8b88f')}</span></div>`}
  if(c.t==='b'){return `<div class="row chk" data-i="${i}"><label><input type="checkbox" id="${id}"${v?' checked':''}> ${esc(c.l)}</label></div>`}
@@ -162,7 +175,7 @@ function onCtl(e){
  if(el.classList.contains('ex')){if(e.type==='input')return;push();const ex=new Set(st.C.face.extras||[]);el.checked?ex.add(el.value):ex.delete(el.value);st.C.face.extras=[...ex];draw();return}
  if(el.classList.contains('keys')){push();st.C.eq.keys=el.checked?(st.C.eq.keys||toHex('--pg-zelazo')):undefined;buildControls();draw();return}
  if(!row)return;const c=CTL[+row.dataset.i];
- if(c.t==='r'){let v=+el.value;if(isNaN(v))return;v=Math.min(c.max,Math.max(c.min,v));set(st,c.p,v);
+ if(c.t==='r'){let v=+el.value;if(isNaN(v))return;const [mn,mx]=lim(c);v=Math.min(mx,Math.max(mn,v));set(st,c.p,v);row.classList.toggle('poza',poza(c,v));
   if(el.type==='range')row.querySelector('.num').value=fmt(v,c.st);else if(e.type==='change')row.querySelector('input[type=range]').value=v}
  else if(c.t==='s'){set(st,c.p,el.value===''&&c.p!=='C.face.jawShape'?null:el.value||undefined);if(c.p==='C.look.beard'&&!el.value)st.C.look.beard=null;buildControls()}
  else if(c.t==='c'){set(st,c.p,el.value);row.querySelector('.hex').textContent=el.value}
@@ -191,6 +204,9 @@ function filtr(){const q=$('szukaj').value.trim().toLowerCase();for(const d of d
  for(const r of d.querySelectorAll('.row,.extras label,.sub')){const hit=!q||r.textContent.toLowerCase().includes(q)||d.querySelector('summary').textContent.toLowerCase().includes(q);r.hidden=!hit;any=any||hit}
  d.hidden=!any;if(q&&any)d.open=true}}
 $('szukaj').addEventListener('input',filtr);
+$('skrajne').checked=SKR;$('skrajne').addEventListener('change',e=>{SKR=e.target.checked;try{localStorage.setItem(SK,SKR?'1':'0')}catch(_){};
+ if(!SKR){let ch=false;for(const c of ALLR){const v=get(st,c.p);if(typeof v==='number'&&poza(c,v)){if(!ch){push();ch=true}set(st,c.p,Math.min(c.max,Math.max(c.min,v)))}}if(ch)draw()}
+ buildControls()});
 
 // ---------- 3 propozycje ----------
 const ZAKRES={twarz:['glowa','oczy','brwi','nos','usta','uszy','policzki','wlosy','zarost','nakrycie'],cialo:['cialo','biust','poza'],stroj:['stroj','przedmioty'],wszystko:null};
@@ -203,7 +219,7 @@ function hsl(hex,dh,dl){let [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)
 function mutate(src,scope,str){
  const s=clone(src),gs=ZAKRES[scope];
  for(const c of ALLR){if(gs&&!gs.includes(c.g))continue;if(c.p.includes('tf.')&&c.p.match(/P\./))continue;if(c.iff&&!c.iff(s))continue;
-  if(Math.random()>.55)continue;const v=get(s,c.p)??c.def;let nv=v+(Math.random()*2-1)*str*(c.max-c.min)*.18;
+  if(Math.random()>.55)continue;const v=Math.min(c.max,Math.max(c.min,get(s,c.p)??DV(c,s)));let nv=v+(Math.random()*2-1)*str*(c.max-c.min)*.18;
   if(/\.(r|o)$/.test(c.p)||c.p.includes('pose.'))nv=v+(Math.random()*2-1)*str*(c.max-c.min)*.08;
   nv=Math.min(c.max,Math.max(c.min,Math.round(nv/c.st)*c.st));set(s,c.p,+nv.toFixed(3))}
  const sw=(p,list,g)=>{if((!gs||gs.includes(g))&&Math.random()<str*.3)set(s,p,list[Math.floor(Math.random()*list.length)][0])};

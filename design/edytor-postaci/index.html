@@ -62,6 +62,10 @@ select,input[type=number],input[type=search],textarea{font:16px 'Alegreya Sans',
 .panel{padding:12px max(2vw,12px) 40px}
 .szuk{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .szuk input{flex:1}
+.skr{display:flex;gap:6px;align-items:flex-start;font-size:13px;margin:0 0 10px;color:var(--onbg)}
+.skr input{margin-top:2px}
+.row.poza .num{border-color:var(--wax-fg);color:var(--wax-fg);font-weight:700}
+.row.poza label{color:var(--wax-fg)}
 details{border:2px solid var(--line);background:var(--parch2);margin-bottom:8px}
 summary{font:700 20px 'Cormorant Garamond',Georgia,serif;padding:8px 12px;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .gbody{padding:4px 12px 10px}
@@ -129,6 +133,7 @@ textarea{width:100%;min-height:90px;font-size:13px;font-family:ui-monospace,mono
  </div>
  <main class="panel">
   <div class="szuk"><label for="szukaj" class="sr">Szukaj</label><input type="search" id="szukaj" placeholder="Szukaj suwaka, np. oczy, obrót, talia"></div>
+  <label class="skr"><input type="checkbox" id="skrajne"> Skrajne zakresy suwaków (do zabawy, wartości poza zwykłymi są podświetlone)</label>
   <div id="grupy"></div>
   <section class="eks" aria-label="Eksport i import">
    <h2>Gotowe? Skopiuj ustawienia</h2>

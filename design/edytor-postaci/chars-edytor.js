@@ -238,20 +238,23 @@ const BUST3={
  smukle:{shape:'slender',arc:[-55,235],gap:.8,drop:.03}
 };
 function bust2(Bd,cx,ct,bh,fill,mode='all',maskId){
+ const free=!!Bd.bfree||(Bd.blift||0)>0; // edytor: własne obniżenie nie jest przycinane do pasa
  const T=BUST3[Bd.btpl]; if(T){Bd={...Bd,bshape:T.shape,bgap:Bd.bgap??T.gap,btilt:Bd.btilt??T.tilt,blift:(Bd.blift||0)+(T.drop||0)*bh};}
+ const bsx=Bd.bsx??1, bsy=Bd.bsy??1, bdx=Bd.bdx||0, bdy=Bd.bdy||0, basz=Bd.basz||0, obr=(Bd.bobr||0)*Math.PI/180;
  const z=Bd.bsz??.4, shp=Bd.bshape||'round', f=BUST2[shp]||BUST2.round;
  if(z<=.02) return '';
  let r=4.5+11*z, gap=Bd.bgap??.6, y0=ct+bh*(.25+.05*z)+(Bd.blift||0), tilt=Bd.btilt||0;
  if(shp==='slender') y0+=bh*.04; if(shp==='perky') y0-=bh*.03; if(shp==='athletic') y0-=bh*.02;
- if(Bd.v2){ // piersi nie mogą zachodzić na pas pod talią
+ if(Bd.v2&&!free){ // piersi nie mogą zachodzić na pas pod talią
   const belt=ct+bh*(Bd.wy||.52)+1, k2=shp==='slender'?1.3:shp==='athletic'?.6:1.15, room=()=>belt-(y0+r*k2);
   if(room()<0) y0=Math.max(ct+bh*.16+r*.5,y0+room());
   if(room()<0) r=Math.max(3,(belt-y0)/k2);
  }
  let s='',sO='',sF='',sL='';
  for(const k of [-1,1]){
-  const rr=r*(Bd.basym?(k<0?1.1:.9):1), x0=cx+k*(gap+rr*(shp==='athletic'?1.15:.98)), rot=k*tilt*Math.PI/180;
-  const P=t=>{let [u,v]=f(t,rr);u*=k;const cu=Math.cos(rot),su=Math.sin(rot);return [x0+u*cu-v*su,y0+u*su+v*cu]};
+  const rr=Math.max(.5,r*(Bd.basym?(k<0?1.1:.9):1)*(1-k*basz)), x0=cx+bdx+k*(gap+rr*bsx*(shp==='athletic'?1.15:.98)), yk=y0+k*bdy/2, rot=k*tilt*Math.PI/180;
+  const cu=Math.cos(rot),su=Math.sin(rot),co=Math.cos(obr),so=Math.sin(obr),ox=cx+bdx;
+  const P=t=>{let [u,v]=f(t,rr);u*=k*bsx;v*=bsy;const x=x0+u*cu-v*su-ox,y=yk+u*su+v*cu-y0;return [ox+x*co-y*so,y0+x*so+y*co]};
   const arc=(a,b,n=28)=>{let d='';for(let i=0;i<=n;i++){const t=(a+(b-a)*i/n)*Math.PI/180,[x,y]=P(t);d+=(i?'L':'M')+fx(x)+' '+fx(y)}return d};
   const full=arc(-180,180,48)+'Z';
   // krok 1: wypełnienie materiałem (bez obrysu — zlewa się z torsem)
@@ -824,7 +827,7 @@ function itemSVG(it,mode='tile'){
  cache.set(key,out);return out;
 }
 const flush=()=>{for(const k of [...cache.keys()])if(k.startsWith('hero:'))cache.delete(k)};
-window.Chars39={svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,figure,weapon,shield,helm,bandit,beast,beastRoll};
+window.Chars39={svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,BUST3,figure,weapon,shield,helm,bandit,beast,beastRoll};
 
 console.log('[chars-v39] załadowany — postacie SVG.');
 })();
