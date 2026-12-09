@@ -1,0 +1,246 @@
+/* edytor.js — edytor postaci: suwaki do parametrów silnika chars-edytor.js (ciało, poza, części twarzy, strój), postać na mapie, 3 propozycje, eksport. */
+{
+const {K,POSTACIE,sprite,ground}=window.W2, C39=window.Chars39, H=C39.HEROES;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const get=(o,p)=>p.split('.').reduce((a,k)=>a==null?undefined:a[k],o);
+const set=(o,p,v)=>{const ks=p.split('.');let a=o;for(const k of ks.slice(0,-1)){if(a[k]==null||typeof a[k]!=='object')a[k]={};a=a[k]}if(v===undefined)delete a[ks.at(-1)];else a[ks.at(-1)]=v};
+const toHex=v=>{if(!v)return '#000000';if(v.startsWith('--'))v=K(v);if(/^#[0-9a-f]{3}$/i.test(v))v='#'+[...v.slice(1)].map(c=>c+c).join('');return v.slice(0,7).toLowerCase()};
+
+// ---------- postać na mapie: parametry edytora → parametry sprite() ----------
+function mapFromOld(m){const c=v=>v?toHex(v):undefined;return {plec:m.f?'k':'m',syl:m.f?(m.wide?'pelna':'smukla'):({thin:'chudy',belly:'brzuch'}[m.build]||'barczysty'),
+ nakrycie:m.kerch?'chusta':m.hat==='straw'?'kapelusz':m.hat==='cap'?'czapka':'brak',wl:m.bald?'lyse':m.braid?'warkocz':m.longhair?'dlugie':'krotkie',
+ fartuch:!!m.apron,klucze:!!m.keys,rekawy:!!m.rolled,mruz:!!m.squint,zarost:m.beard||'brak',narzedzie:({fork:'widly'}[m.tool]||m.tool||'brak'),
+ skin:c(m.skin),hair:c(m.hair),dress:c(m.dress||m.cloth),bodice:c(m.bodice||m.dress),skirt:c(m.skirt||m.dress||m.cloth),sash:c(m.sash||m.dress),apron:c(m.apron)||toHex('--pg-len'),kerch:c(m.kerch)||toHex('--pg-len'),cloth:c(m.cloth||m.dress)}}
+function mapFromC(C){const L=C.look,E=C.eq,fem=!!C.body.fem;return {plec:fem?'k':'m',syl:fem?((C.body.hp||30)>33?'pelna':'smukla'):((C.body.belly||0)>12?'brzuch':(C.body.sw||40)<34?'chudy':'barczysty'),
+ nakrycie:E.helm==='kerchief'?'chusta':E.helm==='straw'?'kapelusz':['cap','chaperon','hood','coif'].includes(E.helm)?'czapka':'brak',
+ wl:L.style==='bald'?'lyse':L.style==='braid'?'warkocz':['long','part','wavy','fringe'].includes(L.style)?'dlugie':'krotkie',
+ fartuch:!!E.apron||E.armor==='farmer',klucze:!!E.keys,rekawy:!!E.rolled,mruz:C.face.eyes==='mruz'||C.face.eyes==='narrow',zarost:['full','moustache','stubble'].includes(L.beard)?L.beard:'brak',
+ narzedzie:({pitchfork:'widly',spear:'spear',hammer:'hammer',hatchet:'hatchet'}[E.weapon])||'brak',
+ skin:toHex(L.skin),hair:toHex(L.hair),dress:toHex(E.col||'#c8b88f'),bodice:toHex(E.bodice||E.col||'#c8b88f'),skirt:toHex(E.skirt||E.col||'#c8b88f'),sash:toHex(E.sash||E.col||'#c8b88f'),apron:toHex(E.apronCol||'--pg-len'),kerch:toHex(E.kerch||'--pg-len'),cloth:toHex(E.col||'#c8b88f')}}
+function spriteParams(M){const k=M.plec==='k';return {f:k,wide:k&&M.syl==='pelna',build:{chudy:'thin',brzuch:'belly'}[M.syl]||'broad',skin:M.skin,hair:M.hair,
+ dress:k?M.dress:undefined,bodice:k?M.bodice:undefined,skirt:k?M.skirt:undefined,sash:k?M.sash:undefined,cloth:M.cloth,
+ apron:M.fartuch?(k?M.apron:M.apron):undefined,kerch:k&&M.nakrycie==='chusta'?M.kerch:undefined,hat:!k&&M.nakrycie==='kapelusz'?'straw':!k&&M.nakrycie!=='brak'?'cap':undefined,
+ keys:M.klucze,rolled:M.rekawy,squint:M.mruz,braid:M.wl==='warkocz',longhair:M.wl==='dlugie',bald:M.wl==='lyse',beard:M.zarost==='brak'?null:M.zarost,tool:({widly:'fork'}[M.narzedzie])||(M.narzedzie==='brak'?null:M.narzedzie)}}
+
+// ---------- postacie startowe ----------
+const BASES=[];
+for(const p of POSTACIE)for(const v of p.w)BASES.push({id:p.id,name:p.name,v:v.k,t:v.t,make:()=>({C:Object.assign(v.C(),{pose:{}}),M:mapFromOld(v.m)})});
+const GAME=[['giermek','Giermek'],['dobromir','Dobromir'],['brunon','Brunon'],['mateusz','Ksiądz Mateusz'],['kupiec','Kupiec'],['rolnik','Rolnik'],['jagna','Jagna (stara)'],['zosia','Zosia'],['marysia','Marysia'],['hanka','Hanka'],['dorota','Dorota'],['agata','Agata'],['kasia','Kasia'],['ewa','Ewa']];
+for(const [k,n] of GAME)BASES.push({id:'gra-'+k,name:n,v:'',t:'z gry',make:()=>{const C=clone(H[k]);C.pose={};C.face.extras=C.face.extras||[];return {C,M:mapFromC(C)}}});
+const CHARS=[...new Map(BASES.map(b=>[b.id,b.name])).entries()];
+
+// ---------- opisy kontrolek ----------
+const FEM=s=>!!s.C.body.v2, MALE=s=>!s.C.body.v2;
+const opt=a=>a.map(x=>Array.isArray(x)?x:[x,x]);
+const R=(p,l,min,max,st,def,iff)=>({t:'r',p,l,min,max,st,def,iff});
+const S=(p,l,opts,def,iff)=>({t:'s',p,l,o:opt(opts),def,iff});
+const Cc=(p,l,iff,def)=>({t:'c',p,l,iff,def});
+const B=(p,l,iff)=>({t:'b',p,l,iff});
+function TFC(part,pair,sub){const b=`C.face.tf.${part}${sub||''}`;return pair?[
+  R(b+'.d','Rozstaw (od środka twarzy)',-8,8,.1,0),R(b+'.y','Przesunięcie w pionie (+ w dół)',-10,10,.1,0),R(b+'.s','Wielkość',.4,2,.01,1),
+  R(b+'.sx','Szerokość',.4,2,.01,1),R(b+'.sy','Wysokość kształtu',.4,2,.01,1),R(b+'.r','Obrót wokół własnej osi (°)',-60,60,1,0),R(b+'.o','Obrót wokół środka twarzy (°)',-40,40,1,0)]
+ :[R(b+'.x','Przesunięcie w poziomie',-12,12,.1,0),R(b+'.y','Przesunięcie w pionie (+ w dół)',-12,12,.1,0),R(b+'.s','Wielkość',.4,2,.01,1),
+  R(b+'.sx','Szerokość',.4,2,.01,1),R(b+'.sy','Wysokość kształtu',.4,2,.01,1),R(b+'.r','Obrót wokół własnej osi (°)',-60,60,1,0),R(b+'.o','Obrót wokół środka twarzy (°)',-40,40,1,0)]}
+const EYES=[['mruz','zmrużone (rodzinne)'],['doe','sarnie'],['round','okrągłe'],['bright','błyszczące'],['hero','spod powiek'],['narrow','kreski'],['sleepy','senne'],['happy','roześmiane'],['wide','wytrzeszczone'],['angry','gniewne'],['cross','zez'],['patch','opaska']];
+const MOUTHS=[['lips','usta pełne'],['lipsSmile','usta w uśmiechu'],['laugh','śmiech'],['smile','uśmiech'],['halfsmile','półuśmiech'],['smirk','krzywy uśmiech'],['flat','prosta linia'],['frown','smutne'],['grin','szeroki uśmiech'],['chad','zęby'],['tooth','jeden ząb'],['gape','rozdziawione'],['snarl','warczenie']];
+const NOSES=[['n_greek','grecki'],['straight','prosty'],['small','mały'],['n_button','guzik'],['n_snub','zadarty'],['n_long','długi'],['n_round','okrągły'],['n_broad','szeroki'],['n_strong','mocny'],['n_roman','rzymski'],['n_hookish','haczykowaty'],['n_broken','złamany'],['n_wings','skrzydełka'],['n_tri','trójkąt'],['n_dots','dziurki'],['n_shadow','cień'],['big','duży'],['hook','orli'],['bulb','kartofel']];
+const HAIRS=[['bun','kok'],['braid','warkocz'],['part','przedziałek, długie'],['wavy','falowane'],['long','długie'],['fringe','grzywka'],['short','krótkie'],['swept','zaczesane'],['messy','zmierzwione'],['tousled','rozczochrane'],['quiff','czub'],['slick','gładkie'],['tonsure','tonsura'],['bald','łysy']];
+const HELMS=[['none','brak'],['kerchief','chusta'],['ribbon','wstążka'],['wreath','wianek'],['straw','słomkowy kapelusz'],['cap','czapka'],['chaperon','kaptur z ogonem'],['hood','kaptur'],['coif','czepiec kolczy'],['nasal','hełm z nosalem'],['kettle','kapalin'],['great','hełm garnczkowy']];
+const ARMORS=[['dress','suknia z gorsetem'],['shift','koszula i spódnica'],['farmer','koszula z fartuchem'],['shirt','koszula'],['tunic','kaftan'],['robe','suknia kupiecka'],['cassock','sutanna'],['gambeson','przeszywanica'],['leather','skórznia'],['mail','kolczuga'],['plate','płyty']];
+const WEAPONS=[['none','nic'],['pitchfork','widły'],['spear','oszczep'],['hammer','młotek'],['hatchet','toporek'],['axe','topór'],['club','pałka'],['staff','kij'],['dagger','sztylet'],['short','krótki miecz'],['sword','miecz'],['mace','buzdygan'],['great','miecz dwuręczny'],['maul','młot dwuręczny'],['flower','kwiat'],['besom','wiecheć']];
+const LEFTS=[['none','nic'],['towel','ręcznik'],['bucket','cebrzyk'],['basket','koszyk'],['purse','sakiewka'],['book','księga'],['round','tarcza okrągła'],['buckler','puklerz'],['heater','tarcza'],['kite','tarcza migdałowa']];
+const EXTRAS=[['freckles','piegi'],['nosefreckles','piegi na nosie'],['blush','rumieńce'],['dimples','dołeczki'],['mole','pieprzyk'],['cheekbones','kości policzkowe'],['kurze','kurze łapki'],['wrinkles','zmarszczki'],['cleft','dołek w brodzie'],['scar','blizna'],['doublechin','podwójny podbródek'],['unibrow','zrośnięte brwi']];
+
+const GROUPS=[
+ {n:'Ciało: wzrost i proporcje',open:1,k:'cialo',c:[R('C.body.h','Wzrost',.7,1.25,.01,1),R('C.body.hs','Wielkość głowy',.75,1.2,.01,.95),R('C.body.nk','Długość szyi',0,10,.1,5),
+  R('C.body.sh','Barki',18,42,.5,30,FEM),R('C.body.ch','Klatka piersiowa',16,42,.5,28,FEM),R('C.body.wa','Talia',11,34,.5,18,FEM),R('C.body.hp','Biodra',18,46,.5,32,FEM),R('C.body.wy','Wysokość talii',.36,.58,.005,.44,FEM),R('C.body.tum','Brzuszek',0,8,.1,0,FEM),
+  R('C.body.sw','Barki',24,68,.5,46,MALE),R('C.body.w','Biodra i pas',12,40,.5,26,MALE),R('C.body.belly','Brzuch',0,26,.5,6,MALE),R('C.body.ct','Wysokość barków',84,108,.5,96,MALE),R('C.body.hy','Wysokość bioder',186,206,.5,196,MALE),
+  R('C.body.lw','Grubość nóg',8,26,.5,14),R('C.body.arm','Grubość rąk',8,32,.5,14),R('C.body.fr','Wielkość dłoni',5,16,.1,9),R('C.body.nw','Szerokość szyi',.6,1.6,.01,1)]},
+ {n:'Biust',k:'biust',iff:FEM,c:[S('C.body.btpl','Kształt',[['kule','kule'],['zlaczone','złączone'],['lezki','łezki'],['drobne','drobne'],['rozchylone','rozchylone'],['boczne','boczne'],['smukle','smukłe'],['plytkie','płytkie'],['plaskie','płaskie']],'kule'),R('C.body.bsz','Wielkość',.05,1,.01,.5)]},
+ {n:'Poza: ręce, nogi, głowa',k:'poza',c:[R('C.pose.rA','Prawa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.rL','Prawa ręka: długość',.6,1.4,.01,1),R('C.pose.lA','Lewa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.lL','Lewa ręka: długość',.6,1.4,.01,1),
+  R('C.pose.barkX','Barki: rozstaw',-8,10,.1,0),R('C.pose.barkY','Barki: wysokość (+ w dół)',-8,10,.1,0),R('C.pose.legX','Nogi: rozstaw',-6,10,.1,0),
+  R('C.pose.gx','Głowa: przesunięcie w poziomie',-12,12,.1,0),R('C.pose.gy','Głowa: przesunięcie w pionie',-14,14,.1,0),R('C.pose.gr','Głowa: przechylenie (°)',-30,30,1,0),R('C.pose.gs','Głowa: wielkość',.7,1.4,.01,1)]},
+ {n:'Głowa i twarz',k:'glowa',c:[R('C.face.hw','Szerokość twarzy',12,22,.1,16),R('C.face.hh','Wysokość twarzy',16,25,.1,20.5),R('C.face.jaw','Szczęka',0,7,.1,0),S('C.face.jawShape','Kształt szczęki',[['','owalna'],['square','kanciasta']],''),R('C.face.chin','Broda (kanciasta)',.2,.8,.01,.45,s=>s.C.face.jawShape==='square'),R('C.face.jawW','Szerokość żuchwy (kanciasta)',.6,1.2,.01,1,s=>s.C.face.jawShape==='square'),B('C.face.fem','Rysy kobiece (rzęsy, usta)'),Cc('C.look.skin','Skóra')]},
+ {n:'Oczy',open:1,k:'oczy',c:[S('C.face.eyes','Rodzaj',EYES,'mruz'),R('C.face.mruz','Siła zmrużenia',0,1,.01,.7,s=>s.C.face.eyes==='mruz'),Cc('C.face.eyeCol','Kolor tęczówki',s=>['mruz','doe'].includes(s.C.face.eyes)),{t:'pair',part:'oczy'},...TFC('oczy',1)]},
+ {n:'Brwi',k:'brwi',c:[S('C.face.browShape','Kształt',[['','proste'],['arch','łuk']],''),R('C.face.brow','Nachylenie (− gniewne, + zmartwione)',-1.2,1.2,.01,0),R('C.face.browW','Grubość',.8,3.4,.05,1.6),R('C.face.browUp','Uniesienie',-3,5,.1,0),R('C.face.browArch','Uniesiona prawa brew',0,4,.1,0),{t:'pair',part:'brwi'},...TFC('brwi',1)]},
+ {n:'Nos',k:'nos',c:[S('C.face.nose','Rodzaj',NOSES,'n_greek'),...TFC('nos',0)]},
+ {n:'Usta',k:'usta',c:[S('C.face.mouth','Rodzaj',MOUTHS,'lips'),Cc('C.face.lipCol','Kolor ust'),...TFC('usta',0)]},
+ {n:'Uszy',k:'uszy',c:[R('C.face.ears','Wielkość uszu',.5,1.5,.01,1),{t:'pair',part:'uszy'},...TFC('uszy',1)]},
+ {n:'Policzki i znaki',k:'policzki',c:[{t:'x'},{t:'pair',part:'policzki'},...TFC('policzki',1)]},
+ {n:'Włosy',open:1,k:'wlosy',c:[S('C.look.style','Fryzura',HAIRS,'bun'),Cc('C.look.hair','Kolor włosów'),...TFC('wlosy',0)]},
+ {n:'Zarost',k:'zarost',c:[S('C.look.beard','Rodzaj',[['','brak'],['stubble','zarost'],['shadow','cień zarostu'],['jawline','wzdłuż żuchwy'],['moustache','wąs'],['full','pełna broda'],['long','długa broda']],''),...TFC('zarost',0)]},
+ {n:'Nakrycie głowy',k:'nakrycie',c:[S('C.eq.helm','Rodzaj',HELMS,'none'),Cc('C.eq.kerch','Kolor chusty',s=>s.C.eq.helm==='kerchief'),...TFC('nakrycie',0)]},
+ {n:'Strój',open:1,k:'stroj',c:[S('C.eq.armor','Strój',ARMORS,'dress'),Cc('C.eq.col','Kolor stroju'),Cc('C.eq.bodice','Gorset',s=>s.C.eq.armor==='dress'),Cc('C.eq.skirt','Spódnica',s=>['dress','shift'].includes(s.C.eq.armor)),Cc('C.eq.sash','Pas',s=>['dress','shift'].includes(s.C.eq.armor)),
+  B('C.eq.rolled','Podwinięte rękawy'),B('C.eq.apron','Fartuch',FEM),Cc('C.eq.apronCol','Kolor fartucha',s=>s.C.eq.apron||s.C.eq.armor==='farmer'),{t:'keys'},
+  S('C.eq.pants','Spodnie',[['worn','zużyte'],['linen','lniane'],['leather','skórzane'],['quilt','pikowane'],['chausses','nogawice kolcze'],['plate','płytowe']],'worn',MALE),
+  S('C.eq.boots','Buty',[['lapcie','łapcie'],['shoes','trzewiki'],['boots','buty'],['fur','buty z futrem'],['riding','jeździeckie'],['steel','stalowe'],['gonca','trzewiki gońca']],'shoes'),
+  Cc('C.look.herald','Barwa herbowa 1',s=>['tunic','gambeson'].includes(s.C.eq.armor)||['heater','kite','round'].includes(s.C.eq.left)),Cc('C.look.herald2','Barwa herbowa 2',s=>['heater','kite'].includes(s.C.eq.left))]},
+ {n:'Przedmioty w dłoniach',k:'przedmioty',c:[S('C.eq.weapon','Prawa dłoń',WEAPONS,'none'),R('C.pose.wR','Prawa: obrót (°)',-90,90,1,0),R('C.pose.wS','Prawa: wielkość',.5,1.6,.01,1),
+  S('C.eq.left','Lewa dłoń',LEFTS,'none'),R('C.pose.iX','Lewa: przesunięcie w poziomie',-20,20,.5,0),R('C.pose.iY','Lewa: przesunięcie w pionie',-20,20,.5,0),R('C.pose.iR','Lewa: obrót (°)',-90,90,1,0),R('C.pose.iS','Lewa: wielkość',.5,1.6,.01,1)]},
+ {n:'Postać na mapie',open:1,k:'mapa',c:[{t:'mapcol'},S('M.plec','Sylwetka: płeć',[['k','kobieta'],['m','mężczyzna']],'k'),S('M.syl','Sylwetka',[['pelna','pełna'],['smukla','smukła'],['barczysty','barczysty'],['chudy','chudy'],['brzuch','z brzuchem']],'smukla'),
+  S('M.nakrycie','Nakrycie',[['brak','brak'],['chusta','chusta'],['kapelusz','kapelusz'],['czapka','czapka']],'brak'),S('M.wl','Włosy',[['krotkie','krótkie'],['dlugie','długie'],['warkocz','warkocz'],['lyse','łysy']],'krotkie'),
+  S('M.zarost','Zarost',[['brak','brak'],['stubble','zarost'],['moustache','wąs'],['full','broda']],'brak',s=>s.M.plec==='m'),S('M.narzedzie','Narzędzie',[['brak','brak'],['widly','widły'],['spear','oszczep'],['hammer','młotek'],['hatchet','toporek']],'brak',s=>s.M.plec==='m'),
+  B('M.fartuch','Fartuch'),B('M.klucze','Klucze',s=>s.M.plec==='k'),B('M.rekawy','Podwinięte rękawy',s=>s.M.plec==='k'),B('M.mruz','Zmrużone oczy',s=>s.M.plec==='k'),
+  Cc('M.skin','Skóra'),Cc('M.hair','Włosy'),Cc('M.dress','Góra stroju',s=>s.M.plec==='k'),Cc('M.bodice','Gorset',s=>s.M.plec==='k'),Cc('M.skirt','Spódnica',s=>s.M.plec==='k'),Cc('M.sash','Pas',s=>s.M.plec==='k'),Cc('M.cloth','Odzienie',s=>s.M.plec==='m'),Cc('M.apron','Fartuch',s=>s.M.fartuch),Cc('M.kerch','Chusta',s=>s.M.nakrycie==='chusta'&&s.M.plec==='k')]}
+];
+const ALLR=GROUPS.flatMap(g=>g.c.filter(c=>c.t==='r').map(c=>({...c,g:g.k})));
+
+// ---------- stan, cofanie, zapis ----------
+let st=null, hist=[], fut=[], cur={id:'bogna',v:'A'};
+const KEY='edytor-postaci:';
+const save=()=>{try{localStorage.setItem(KEY+cur.id,JSON.stringify({v:cur.v,st}));localStorage.setItem(KEY+'ostatnia',cur.id)}catch(e){}};
+function push(){hist.push(JSON.stringify(st));if(hist.length>80)hist.shift();fut=[];undoBtns()}
+function undoBtns(){$('cofnij').disabled=!hist.length;$('ponow').disabled=!fut.length}
+function load(id,v,fresh){
+ if(st)push();
+ let saved=null;if(!fresh){try{saved=JSON.parse(localStorage.getItem(KEY+id)||'null')}catch(e){}}
+ const base=BASES.find(b=>b.id===id&&(v==null||b.v===v))||BASES.find(b=>b.id===id);
+ cur={id,v:saved&&!fresh?saved.v:base.v};st=saved&&!fresh?saved.st:base.make();
+ st.C.face.tf=st.C.face.tf||{};st.C.pose=st.C.pose||{};
+ $('postac').value=id;buildVariants();buildControls();draw();save();
+}
+function buildVariants(){
+ const bs=BASES.filter(b=>b.id===cur.id);
+ $('warianty').innerHTML=bs.map(b=>`<button type="button" class="vb" data-v="${esc(b.v)}" aria-pressed="${b.v===cur.v}">${b.v?esc(b.v)+'. ':''}${esc(b.t)}</button>`).join('');
+}
+
+// ---------- rysowanie ----------
+const sized=(svg,vb)=>{let s=svg.replace('<svg','<svg width="100%" height="100%" preserveAspectRatio="xMidYMid meet"');if(vb)s=s.replace(/viewBox="[^"]*"/,`viewBox="${vb}"`);return s};
+const noHands=C=>({...C.eq,weapon:'none',left:'none'});
+const faceSvg=C=>{const svg=C39.figure(C,noHands(C),'portrait'),m=svg.match(/viewBox="([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+)"/);if(!m)return sized(svg);const [x,y,w]=[+m[1],+m[2],+m[3]];return sized(svg,`${(x+w*.16).toFixed(1)} ${(y+w*.04).toFixed(1)} ${(w*.68).toFixed(1)} ${(w*.68).toFixed(1)}`)};
+let raf=0;function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw0)}
+function draw0(){
+ const C=st.C;
+ $('pCal').innerHTML=sized(C39.figure(C,C.eq));
+ $('pPor').innerHTML=sized(C39.figure(C,noHands(C),'portrait'));
+ $('pTw').innerHTML=faceSvg(C);
+ drawMap();
+ $('eksport').value=exportText();save();
+}
+function cnv(el,w,h){el.width=w;el.height=h;const g=el.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,w,h);return g}
+function drawMap(){
+ const m=spriteParams(st.M);
+ let g=cnv($('mapa1'),96,30);[['down',0],['right',0],['up',0],['down',Math.PI/2]].forEach(([d,p],i)=>sprite(g,12+i*24,16,m,d,p));
+ g=cnv($('mapa2'),64,32);ground(g,2,1,-1);g.fillStyle=K('--pg-cien');g.fillRect(9,26,14,3);g.fillRect(41,26,14,3);sprite(g,16,17,m,'down',0);sprite(g,48,17,m,'right',0);
+}
+
+// ---------- kontrolki ----------
+const fmt=(v,st0)=>{const d=st0>=1?0:st0>=.1?1:2;return Number(v).toFixed(d)};
+function ctlHTML(c,i){
+ const id='k'+i, v=get(st,c.p);
+ if(c.t==='r'){const val=v??c.def;return `<div class="row" data-i="${i}"><label for="${id}">${esc(c.l)}</label><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="${c.st}" value="${val}"><input type="number" class="num" aria-label="${esc(c.l)}, wartość" min="${c.min}" max="${c.max}" step="${c.st}" value="${fmt(val,c.st)}"><button type="button" class="rs" title="Domyślnie" aria-label="${esc(c.l)}: wartość domyślna">↺</button></div>`}
+ if(c.t==='s'){const val=v??c.def??'';return `<div class="row sel" data-i="${i}"><label for="${id}">${esc(c.l)}</label><select id="${id}">${c.o.map(([a,b])=>`<option value="${esc(a)}"${String(val)===String(a)?' selected':''}>${esc(b)}</option>`).join('')}</select></div>`}
+ if(c.t==='c'){return `<div class="row col" data-i="${i}"><label for="${id}">${esc(c.l)}</label><input type="color" id="${id}" value="${toHex(v||'#c8b88f')}"><span class="hex">${toHex(v||'#c8b88f')}</span></div>`}
+ if(c.t==='b'){return `<div class="row chk" data-i="${i}"><label><input type="checkbox" id="${id}"${v?' checked':''}> ${esc(c.l)}</label></div>`}
+ return '';
+}
+let CTL=[];
+function buildControls(){
+ CTL=[];const openState={};for(const d of document.querySelectorAll('#grupy details'))openState[d.dataset.k]=d.open;
+ const h=GROUPS.map(g=>{if(g.iff&&!g.iff(st))return '';
+  const rows=g.c.map(c=>{
+   if(c.iff&&!c.iff(st))return '';
+   if(c.t==='pair'){const on=!!st.C.face.tf[c.part+'P'];let x=`<div class="row chk"><label><input type="checkbox" class="split" data-part="${c.part}"${on?' checked':''}> Lewe i prawe osobno</label></div>`;
+    if(on){x+=`<p class="sub">Lewe (na obrazku po lewej):</p>`;}return x}
+   if(c.t==='x')return `<div class="extras">${EXTRAS.map(([k,l])=>`<label><input type="checkbox" class="ex" value="${k}"${(st.C.face.extras||[]).includes(k)?' checked':''}> ${esc(l)}</label>`).join('')}</div>`;
+   if(c.t==='keys')return st.C.body.v2?`<div class="row chk"><label><input type="checkbox" class="keys"${st.C.eq.keys?' checked':''}> Pęk kluczy przy pasie</label></div>`+(st.C.eq.keys?ctlHTML(Cc('C.eq.keys','Kolor kluczy'),CTL.push(Cc('C.eq.keys','Kolor kluczy'))-1):''):'';
+   if(c.t==='mapcol')return `<div class="row"><button type="button" class="btn" id="mapZPortretu">Weź kolory i sylwetkę z portretu</button></div>`;
+   const i=CTL.push(c)-1;return ctlHTML(c,i)}).join('');
+  // dla par rozdzielonych: zestaw dla prawej strony
+  const pr=g.c.find(c=>c.t==='pair');let extra='';
+  if(pr&&st.C.face.tf[pr.part+'P']){extra=`<p class="sub">Prawe:</p>`+TFC(pr.part,1,'P').map(c=>ctlHTML(c,CTL.push(c)-1)).join('')}
+  const open=openState[g.k]??!!g.open;
+  return `<details data-k="${g.k}"${open?' open':''}><summary>${esc(g.n)}</summary><div class="gbody">${rows}${extra}<div class="gfoot"><button type="button" class="btn small zeruj" data-k="${g.k}">Przywróć grupę z wariantu</button></div></div></details>`}).join('');
+ $('grupy').innerHTML=h;filtr();
+}
+function onCtl(e){
+ const el=e.target,row=el.closest('[data-i]');
+ if(e.type==='input'&&(el.type==='checkbox'||el.tagName==='SELECT'))return;
+ if(el.classList.contains('split')){push();const p=el.dataset.part,tf=st.C.face.tf;if(el.checked)tf[p+'P']=clone(tf[p]||{});else delete tf[p+'P'];buildControls();draw();return}
+ if(el.classList.contains('ex')){if(e.type==='input')return;push();const ex=new Set(st.C.face.extras||[]);el.checked?ex.add(el.value):ex.delete(el.value);st.C.face.extras=[...ex];draw();return}
+ if(el.classList.contains('keys')){push();st.C.eq.keys=el.checked?(st.C.eq.keys||toHex('--pg-zelazo')):undefined;buildControls();draw();return}
+ if(!row)return;const c=CTL[+row.dataset.i];
+ if(c.t==='r'){let v=+el.value;if(isNaN(v))return;v=Math.min(c.max,Math.max(c.min,v));set(st,c.p,v);
+  if(el.type==='range')row.querySelector('.num').value=fmt(v,c.st);else if(e.type==='change')row.querySelector('input[type=range]').value=v}
+ else if(c.t==='s'){set(st,c.p,el.value===''&&c.p!=='C.face.jawShape'?null:el.value||undefined);if(c.p==='C.look.beard'&&!el.value)st.C.look.beard=null;buildControls()}
+ else if(c.t==='c'){set(st,c.p,el.value);row.querySelector('.hex').textContent=el.value}
+ else if(c.t==='b'){set(st,c.p,el.checked||undefined);buildControls()}
+ draw();
+}
+$('grupy').addEventListener('pointerdown',e=>{if(e.target.matches('input[type=range]'))push()});
+$('grupy').addEventListener('keydown',e=>{if(e.target.matches('input[type=range]')&&!e.repeat)push()});
+$('grupy').addEventListener('focusin',e=>{if(e.target.matches('.num,input[type=color]'))push()});
+$('grupy').addEventListener('input',onCtl);
+$('grupy').addEventListener('change',e=>{if(e.target.matches('select,input[type=checkbox]:not(.split):not(.keys):not(.ex)'))push();onCtl(e)});
+$('grupy').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('rs')){push();const c=CTL[+b.closest('[data-i]').dataset.i];set(st,c.p,undefined);buildControls();draw()}
+ if(b.classList.contains('zeruj')){push();const k=b.dataset.k,base=(BASES.find(x=>x.id===cur.id&&x.v===cur.v)||BASES.find(x=>x.id===cur.id)).make();
+  const g=GROUPS.find(g=>g.k===k);
+  for(const c of g.c){if(c.p)set(st,c.p,clone(get(base,c.p)))}
+  if(['oczy','brwi','nos','usta','uszy','policzki','wlosy','zarost','nakrycie'].includes(k)){delete st.C.face.tf[k];delete st.C.face.tf[k+'P']}
+  if(k==='policzki')st.C.face.extras=clone(base.C.face.extras||[]);
+  if(k==='stroj')st.C.eq.keys=base.C.eq.keys;
+  if(k==='mapa')st.M=base.M;
+  buildControls();draw()}
+ if(b.id==='mapZPortretu'){push();st.M=mapFromC(st.C);buildControls();draw()}
+});
+function filtr(){const q=$('szukaj').value.trim().toLowerCase();for(const d of document.querySelectorAll('#grupy details')){let any=false;
+ for(const r of d.querySelectorAll('.row,.extras label,.sub')){const hit=!q||r.textContent.toLowerCase().includes(q)||d.querySelector('summary').textContent.toLowerCase().includes(q);r.hidden=!hit;any=any||hit}
+ d.hidden=!any;if(q&&any)d.open=true}}
+$('szukaj').addEventListener('input',filtr);
+
+// ---------- 3 propozycje ----------
+const ZAKRES={twarz:['glowa','oczy','brwi','nos','usta','uszy','policzki','wlosy','zarost','nakrycie'],cialo:['cialo','biust','poza'],stroj:['stroj','przedmioty'],wszystko:null};
+let props=[];
+function rnd(a,b){return a+(b-a)*Math.random()}
+function hsl(hex,dh,dl){let [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;
+ if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}
+ h=(h+dh+1)%1;l=Math.min(.92,Math.max(.08,l+dl));const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};
+ return '#'+[h+1/3,h,h-1/3].map(t=>Math.round((s?f(t):l)*255).toString(16).padStart(2,'0')).join('')}
+function mutate(src,scope,str){
+ const s=clone(src),gs=ZAKRES[scope];
+ for(const c of ALLR){if(gs&&!gs.includes(c.g))continue;if(c.p.includes('tf.')&&c.p.match(/P\./))continue;if(c.iff&&!c.iff(s))continue;
+  if(Math.random()>.55)continue;const v=get(s,c.p)??c.def;let nv=v+(Math.random()*2-1)*str*(c.max-c.min)*.18;
+  if(/\.(r|o)$/.test(c.p)||c.p.includes('pose.'))nv=v+(Math.random()*2-1)*str*(c.max-c.min)*.08;
+  nv=Math.min(c.max,Math.max(c.min,Math.round(nv/c.st)*c.st));set(s,c.p,+nv.toFixed(3))}
+ const sw=(p,list,g)=>{if((!gs||gs.includes(g))&&Math.random()<str*.3)set(s,p,list[Math.floor(Math.random()*list.length)][0])};
+ sw('C.face.eyes',EYES.filter(e=>!['patch','cross','angry','wide'].includes(e[0])||!s.C.body.v2),'oczy');sw('C.face.mouth',MOUTHS.slice(0,10),'usta');sw('C.face.nose',NOSES.slice(0,12),'nos');sw('C.look.style',HAIRS.slice(0,12),'wlosy');
+ if(s.C.body.v2)sw('C.body.btpl',[['kule'],['zlaczone'],['lezki'],['drobne'],['rozchylone']],'biust');
+ if(!gs||gs.includes('stroj')){for(const p of ['C.eq.col','C.eq.bodice','C.eq.skirt','C.eq.sash','C.eq.kerch','C.eq.apronCol','C.look.hair']){const v=get(s,p);if(v&&v.startsWith('#')&&Math.random()<.6)set(s,p,hsl(toHex(v),rnd(-.08,.08)*str,rnd(-.12,.12)*str))}}
+ return s;
+}
+function propozycje(){
+ const sc=$('zakres').value,str=+$('sila').value;props=[0,1,2].map(()=>mutate(st,sc,str));
+ $('props').innerHTML=props.map((p,i)=>`<figure class="prop"><div class="pf">${sized(C39.figure(p.C,p.C.eq))}</div><div class="pt">${faceSvg(p.C)}</div><figcaption><button type="button" class="btn small" data-p="${i}">Weź propozycję ${i+1}</button></figcaption></figure>`).join('');
+}
+$('generuj').addEventListener('click',propozycje);
+$('props').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;push();st=props[+b.dataset.p];props=[];$('props').innerHTML='<p class="hint">Wzięte. Możesz wygenerować kolejne trzy od tej wersji.</p>';buildControls();draw()});
+
+// ---------- eksport, import ----------
+function exportText(){return JSON.stringify({postac:cur.id,wariant:cur.v,C:{body:st.C.body,face:st.C.face,look:st.C.look,eq:st.C.eq,pose:st.C.pose},mapa:st.M})}
+$('kopiuj').addEventListener('click',async()=>{const t='Edytor postaci: '+exportText();try{await navigator.clipboard.writeText(t);flash('kopiuj','Skopiowane')}catch(e){$('eksport').select();flash('kopiuj','Zaznaczone, skopiuj ręcznie')}});
+$('wczytaj').addEventListener('click',()=>{const t=$('import').value.trim();const j=t.indexOf('{');try{const o=JSON.parse(t.slice(j));if(!o.C||!o.C.body)throw 0;push();if(o.postac&&CHARS.some(c=>c[0]===o.postac))cur={id:o.postac,v:o.wariant||''};st={C:o.C,M:o.mapa||mapFromC(o.C)};st.C.face.tf=st.C.face.tf||{};st.C.pose=st.C.pose||{};$('postac').value=cur.id;buildVariants();buildControls();draw();$('importMsg').textContent='Wczytane.'}catch(e){$('importMsg').textContent='To nie wygląda na ustawienia z edytora. Wklej cały skopiowany tekst.'}});
+function flash(id,t){const b=$(id),o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,2200)}
+
+// ---------- górny pasek ----------
+$('postac').innerHTML=`<optgroup label="Nowe postacie">${CHARS.filter(c=>!c[0].startsWith('gra-')).map(([i,n])=>`<option value="${i}">${esc(n)}</option>`).join('')}</optgroup><optgroup label="Postacie z gry">${CHARS.filter(c=>c[0].startsWith('gra-')).map(([i,n])=>`<option value="${i}">${esc(n)}</option>`).join('')}</optgroup>`;
+$('postac').addEventListener('change',e=>load(e.target.value,null,false));
+$('warianty').addEventListener('click',e=>{const b=e.target.closest('.vb');if(b)load(cur.id,b.dataset.v,true)});
+$('cofnij').addEventListener('click',()=>{if(!hist.length)return;fut.push(JSON.stringify(st));st=JSON.parse(hist.pop());undoBtns();buildControls();draw()});
+$('ponow').addEventListener('click',()=>{if(!fut.length)return;hist.push(JSON.stringify(st));st=JSON.parse(fut.pop());undoBtns();buildControls();draw()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.matches('input[type=number],textarea')){e.preventDefault();$(e.shiftKey?'ponow':'cofnij').click()}});
+// motyw: jak w grze (html.ciemny), Auto = widok / przeglądarka
+const MK='edytor-postaci-motyw';let tryb='auto';try{tryb=localStorage.getItem(MK)||'auto'}catch(e){}
+function motyw(){const vt=document.documentElement.dataset.theme,dark=tryb==='ciemny'||tryb==='auto'&&(vt?vt==='dark':matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('ciemny',dark);for(const b of document.querySelectorAll('#motyw button'))b.setAttribute('aria-pressed',b.dataset.t===tryb)}
+$('motyw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tryb=b.dataset.t;try{localStorage.setItem(MK,tryb)}catch(_){};motyw()});
+new MutationObserver(motyw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',motyw);
+motyw();
+let start='bogna';try{start=localStorage.getItem(KEY+'ostatnia')||'bogna'}catch(e){}
+if(!CHARS.some(c=>c[0]===start))start='bogna';
+load(start,null,false);hist=[];undoBtns();
+window.EDYTOR={get st(){return st},load,mutate};
+}
