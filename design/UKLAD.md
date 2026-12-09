@@ -35,6 +35,38 @@ Mapa (zakładki lokalna i świat), Opcje, sklepy i usługi NPC, walka (oś tury 
 ### Stan kolorów (do uporządkowania)
 Są zmienne w `:root`: `--parch`, `--parch2`, `--p`, `--onbg`, `--onbgmut`, `--ink`, `--mut`, `--line`, `--frame`, `--leather`, `--leather2`, `--gold`, `--wax`, `--wax2`, `--hp`, `--sta`, `--horse`, `--good`, `--bad`, `--blue`, `--rc` (rzadkość) i `--gc-edge`. Oprócz nich w CSS jest ok. 190 kolorów wpisanych na sztywno (game.css 68, ui-v40.css 68, ui-v39.css 48, dialog-v45.css 5, viewport.css 3), głównie odcienie pergaminu i brązu.
 
+### Projekt palet (9.12, czeka na wybór)
+Artefakt „Ciemny motyw — trzy palety” (link w CLAUDE.md, Status). Zrzuty z gry: 6 ekranów (gra, Ekwipunek, Postać, Obóz, rozmowa, walka), pion i poziom, jasny + 3 palety. Ciemne wersje zrobił prototyp `design/ciemny-motyw/dark-proto.js` (przemapowanie kolorów policzonych przez przeglądarkę, nie trafia do gry), parametry palet w `palettes.js`, zrzuty `shots.js` (serwer na porcie 8765, `OUT=.scratch/ciemny/out node design/ciemny-motyw/shots.js`).
+
+| Zmienna | Jasny | Gorzkie kakao | Ciemny orzech | Węgiel z miedzią |
+|---|---|---|---|---|
+| `--parch` (tło okna, pergamin) | `#eadcb9` | `#37251e` | `#3d3225` | `#2c2826` |
+| `--parch2` (tło karty i pola) | `#f4ead2` | `#422d24` | `#493c2c` | `#36312e` |
+| `--leather` (skóra wokół) | `#2a1c12` | `#18110e` | `#1c1712` | `#141312` |
+| `--leather2` (skóra jaśniejsza) | `#3a2617` | `#1b1310` | `#1f1a14` | `#171514` |
+| `--frame` (ramka okna) | `#4a3220` | `#493529` | `#504431` | `#413a35` |
+| `--line` (linie i podziały) | `#b49a72` | `#684b3b` | `#6f5e44` | `#5b514a` |
+| `--ink` (tekst główny) | `#2b1d12` | `#eddec7` | `#ede3cc` | `#e4ddd5` |
+| `--mut` (tekst drugorzędny) | `#5f4a33` | `#d9bb8e` | `#d7c395` | `#c5b7a8` |
+| `--onbg` (tekst na skórze) | `#efe3c6` | `#ead8bb` | `#e8dbbd` | `#dcd4c9` |
+| `--onbgmut` (tekst na skórze, drugorzędny) | `#c9b48f` | `#dcbf94` | `#d9c597` | `#c6b9aa` |
+| `--wax` (wosk, przycisk główny) | `#8e2b20` | `#922f24` | `#933329` | `#8f3227` |
+| `--wax2` (wosk jasny) | `#b4473a` | `#ba4d40` | `#bb5346` | `#b75043` |
+| `--gold` (złoto) | `#b5851f` | `#ba8a24` | `#bb8d2a` | `#b66128` |
+| `--good` (dobrze, tekst) | `#2f6b2a` | `#88ce82` | `#93d28d` | `#88ce82` |
+| `--bad` (źle, tekst) | `#9a2c22` | `#e07a71` | `#e2867d` | `#e07a71` |
+| `--blue` (niebieski, tekst) | `#24518a` | `#75a2db` | `#82aade` | `#75a2db` |
+| nazwa w rozmowie (imię mówiącego) | `#8a2e1e` | `#e08171` | `#e38c7d` | `#e08171` |
+
+Uwagi z zrzutów, do uwzględnienia przy wdrożeniu:
+- Wyłączone opcje (przezroczystość) na ciemnym tle prawie znikają: w ciemnym motywie jaśniejszy kolor zamiast samej `opacity`.
+- Manekin w Ekwipunku: osobna zmienna, trochę jaśniejsza od tła panelu.
+- Tymczasowe przyciemnione ikony potraw są ledwo widoczne na ciemnym kaflu: jaśniejsze tło kafla albo obrys.
+- Wosk, złoto i paski zostają. W Węglu złoto → miedź (także pasek staminy).
+- Kontrast: tekst 10–11:1, drugorzędny 7–8:1, imię w rozmowie i dobrze/źle ≥ 4,7:1.
+
+**Wybrana paleta:** (do wpisania po decyzji użytkownika)
+
 ### Plan
 1. **Projekt najpierw w artefakcie** (zasada: nowy wygląd do oceny przed wdrożeniem). 2–3 palety ciemnego brązu (np. gorzki kakao, ciemny orzech, węgiel z miedzią), pokazane na tych samych ekranach: gra, Ekwipunek, Postać, Obóz, okno rozmowy, walka. Wybór użytkownika, dopiero potem kod.
 2. **Zmienne**: ujednolicić. Dopisać zmienne dla wszystkiego, co dziś jest wpisane na sztywno (tło panelu, tło karty, kafelek ekwipunku, obramowanie, tekst główny i drugorzędny, tło pól, przyciski, zakładki, paski, cienie). Najpierw bez zmiany wyglądu jasnego motywu (te same wartości).
