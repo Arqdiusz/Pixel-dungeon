@@ -46,6 +46,7 @@ Etap 3, automat (użytkownik pracuje tylko przez GitHub i chce, żeby działo si
 ## [ ] UI: ciemny motyw, projekt (model: Opus, zrób przed kodowaniem motywu)
 Czytaj: design/UKLAD.md (część B), design/STYL.md, assets/css/ui-v39.css, ui-v40.css.
 Projekt do oceny w artefakcie, nie wdrażaj do gry: 3 palety ciemnego brązu pokazane na tych samych ekranach (gra, Ekwipunek, Postać, Obóz, okno rozmowy, walka), w pionie i w poziomie. Po wyborze użytkownika zapisz paletę w design/UKLAD.md.
+Stan 9.12: artefakt gotowy (https://claude.ai/artifact/SgkHjmRecrdYS4ixnAGryf), tabela zmiennych w UKLAD.md. Zostało: wybór palety i wpis „Wybrana paleta”.
 
 ## [ ] UI: porządek w zmiennych kolorów (model: Sonnet)
 Czytaj: design/UKLAD.md (część B, punkt 2).
