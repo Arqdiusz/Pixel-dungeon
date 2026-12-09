@@ -8,7 +8,6 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 
 **Od ręki, bez czekania na użytkownika:**
 - Scena Mateusza z tarczą (Sonnet). Zatwierdzona 9.12.2026.
-- 2. Grafiki (Opus). Projekt do oceny, nie kod w grze.
 
 **Zacznij od planu lub pytania do użytkownika:**
 - 3. Dziennik zadań i sława (Opus). Najpierw plan do akceptacji.
@@ -22,12 +21,6 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 ### [ ] Scena Mateusza z tarczą (Sonnet)
 Czytaj: design/PROLOG.md (sekcje „Mateusz rozpoznaje tarczę” i „Po kielichu”), design/DIALOG.md, kod rozmowy z Mateuszem (`priestDialog` w story.js).
 Wdróż zatwierdzoną scenę: przy pierwszej rozmowie z Mateuszem, jeśli gracz ma tarczę Dobromira w ekwipunku lub jukach, Mateusz ją rozpoznaje, wybór odpowiedzi bez skutków, dalej zwykłe zadanie z kielichem. Po oddaniu kielicha dopisz kwestię o imionach w księdze (pierwsze: Bogna, z łaźni). Stare zapisy mają działać. Teksty po drugiej korekcie jak w CLAUDE.md.
-
-### [ ] 2. Grafiki (Opus)
-Czytaj: design/STYL.md, design/ZADANIA.md.
-Projekt do oceny, po 3 warianty: Bogna (szefowa łaźni ok. 40 lat, córka Dobromira; portret i postać na mapie, opis w `design/ZADANIA.md`), grób Dobromira (kopiec pod starym dębem). Rysuje Claude Code, tutaj tylko spisujemy instrukcje. Do sprawdzenia: czy istniejący portret Jagny pasuje do córki Bogny. Bez nowych budynków. Nie wdrażaj do gry. Po wyborze użytkownika zapisz wzorce w design/, commit, push.
-Uwaga: rysowanie robi się w osobnej sesji, a Claude z czatu daje do niej dokładny tekst do wklejenia.
-Stan 9.12: projekt gotowy, [artefakt](https://claude.ai/artifact/Grsuc9rgcmX21mGa8iYNGy), źródła `design/grafiki-krok2/`. Wybór użytkownika (9.12): Bogna A, Jagna B, Stach A, Olek A, Jakub Bednarz A, grób A, przepisany wpis C, napierśnik dopasowany A, trzewiki gońca C, skóra Alfy A, kaftan z Alfy B. Postacie można później dopracować w edytorze (`design/edytor-postaci/`) i podmienić ustawieniami JSON; następny krok: wzorce do `design/` i wdrożenie.
 
 ### [ ] 3. Dziennik zadań i sława (Opus)
 Czytaj: design/ZARYS.md, design/ZADANIA.md.
@@ -45,6 +38,7 @@ Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw
 
 ## Zrobione
 
+- [x] 2. Grafiki: projekt w artefakcie, wybór użytkownika, wdrożone w v48.0 (`postacie-v48.js`).
 - [x] Prolog: rzeczy po rycerzu. v47.0 (`rycerz-v47.js`). Statystyki hełmu i napierśnika wybrał Claude (użytkownik: „na razie losowo”), do dostrojenia. Odkup czeka na handel u Kupca.
 - [x] UI: ekrany poziome. v46.7 nagłówek okna gry, v46.8 sakwa i Opcje w rogu okna gry, nowe Opcje, zwarta rozmowa, Mapa i Świat w dwóch kolumnach, v46.9 karty w walce i ramka z proporcji ekranu, v46.10 naprawa zmiany układu na telefonie. Zaakceptowane.
 - [x] UI: pusty pas pod sterowaniem na wysokich telefonach. v46.6, zaakceptowane.

@@ -668,6 +668,14 @@ html.ciemny{color-scheme:dark;
 --rar0:#5d5a50;--rar1:#2f6b2a;--rar2:#24518a;--rar3:#5f3389;--rar4:#8a5d0c;
 --mapa-tlo:var(--parch);--mapa-las:#8f9466;--mapa-las2:#6f7a4c;--mapa-droga:#d6bf8c;--mapa-budynek:var(--parch2);--mapa-obrys:var(--frame);--mapa-napis:var(--ink);
 --mapa-wyjscie:#d9b55a;--mapa-worek:#a8844f;--mapa-kontur:#2a1d12;--mapa-npc:#24518a;--mapa-wrog:#9a2c22;--mapa-boss:#8a5d0c;--mapa-kon:#5f4a33;--mapa-ty:#8e2b20;--mapa-ty-kontur:#fbf1dc;
+/* v48: grafiki z kroku 2 (postacie-v48.js, Kolor('--pg-…')). Grafika świata nie zmienia się z motywem, więc ciemny motyw ich nie nadpisuje (wartość ciemna = jasna). */
+--pg-atrament:#3b2a1e;--pg-bogna-a-gorset:#3e2018;--pg-bogna-a-pas:#2a1d14;--pg-bogna-a-suknia:#7a3a2c;--pg-bogna-skora:#e3b48e;--pg-bogna-wlosy:#4a3020;--pg-but-czerwien:#9a3b2f;--pg-chlop-skora:#c99470;
+--pg-chlop-skora2:#dcae86;--pg-cien:rgba(0,0,0,.22);--pg-dab-pien:#5e4228;--pg-dab-pien2:#4a3320;--pg-dab1:#1f4526;--pg-dab2:#2a5a2e;--pg-dab3:#36703a;--pg-dab4:#4c8640;
+--pg-drewno:#8a5f3a;--pg-drewno3:#4a3322;--pg-herb1:#2f5d8a;--pg-herb2:#d2b25c;--pg-jagna-b-gorset:#34482a;--pg-jagna-b-pas:#c9a35a;--pg-jagna-b-suknia:#5f7d4a;--pg-jagna-b-wlosy:#5a3622;
+--pg-jagna-skora:#efc6a0;--pg-jakub-a-odzienie:#9a8a68;--pg-jakub-a-wlosy:#6b4528;--pg-len:#efe7d2;--pg-nogi:#34392d;--pg-oko:#243026;--pg-olek-a-odzienie:#7a6446;--pg-olek-a-wlosy:#c9a35a;
+--pg-olek-skora:#e8bb92;--pg-perg:#eadcb9;--pg-pieczec:#9a2c22;--pg-rod-oczy:#5b6e78;--pg-rzemien:#6b4426;--pg-skora-braz:#7a4d2a;--pg-skorzany:#6b4a2e;--pg-slomka:#d9b964;
+--pg-stach-a-odzienie:#d8ccab;--pg-stach-a-wlosy:#8a8478;--pg-stal:#b9c2c6;--pg-stal-j:#e4eaec;--pg-trawa-j:#648d47;--pg-usta:#a9534a;--pg-usta2:#c0605a;--pg-wilk:#8f8c86;
+--pg-wilk-d:#5e5b57;--pg-wilk-j:#c9c5bb;--pg-zelazo:#8b8f8a;--pg-zelazo-d:#5d625f;--pg-ziemia:#6b4f33;--pg-ziemia-j:#93744e;--pg-ziemia2:#7d5e3e;--pg-zloto:#d2b25c;
 }
 html.ciemny{
 --leather2:#24180f;

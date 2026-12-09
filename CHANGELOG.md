@@ -5,6 +5,18 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v48.0 — grafiki z kroku 2: Bogna, Jagna, Stach, Olek, Jakub, grób, ikony ✅
+
+**Data:** 2026-12-09
+
+- Wybór użytkownika z artefaktu „Grafiki do oceny: Brzeziny”: Bogna A, Jagna B, Stach A, Olek A, Jakub Bednarz A, grób A, przepisany wpis C, napierśnik dopasowany A, Trzewiki Gońca C, skóra Alfy A, kaftan z Alfy B.
+- Silnik postaci (`chars-v39.js`) przejęty z edytora postaci: oczy `mruz`, kurze łapki, `eq.kerch`, `eq.apronCol`, `eq.keys`, przesunięcia części twarzy (`F.tf`), poza (`C.pose`), więcej ustawień biustu, uda niezależne od bioder, nowe kształty twarzy. Obecne postacie wyglądają tak samo (różnice tylko w wygładzaniu krawędzi).
+- Nowy plik `postacie-v48.js`: portrety (Chars39.HEROES, rozpoznawanie po imieniu w rozmowie, kadr twarzy liczony z popiersia), postacie na mapie z płaskich prostokątów i 5 nowych NPC we wsi: Bogna i Jagna przy łaźni, Stach przy polach, Olek przy ulach Marty, Jakub Bednarz koło karczmy. Na razie po jednej kwestii, pełne rozmowy w kroku 4.
+- Grób Dobromira: kopiec z krzyżem pod starym dębem na trakcie prologu (mapa „Napad Brunona”), po zakończeniu prologu. Droga z powrotem na trakt jeszcze nie istnieje (krok 4).
+- Ikony: Trzewiki Gońca (para ze złotym mankietem), Skóra Alfy jako pancerz dostaje ikonę kaftana futrem na zewnątrz; przygotowane ikony przepisanego wpisu, napierśnika dopasowanego i skóry Alfy (trofeum) dla przyszłych zadań.
+- Kolory nowych grafik jako zmienne `--pg-…` w `theme.css` (blok „ręczne”, ta sama wartość w obu motywach).
+- Zapisy: migracja w `upgradeState33` (`S.flags.npc48`, `S.flags.grob48`).
+
 ## v47.0 — rzeczy po rycerzu ✅
 
 **Data:** 2026-12-09
