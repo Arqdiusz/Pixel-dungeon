@@ -18,7 +18,7 @@ const U = 'http://127.0.0.1:8765/index.html';
   const h0 = await hero();
   await p.screenshot({ path: '.scratch/uklad/pion.png' });
   await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(600);
-  i = await info(); ok(i.w === '840px' && i.h === '420px' && i.land, 'obrót → 840×420 + klasa poziom ' + JSON.stringify(i));
+  i = await info(); ok(i.w === '909px' && i.h === '420px' && i.land, 'obrót → 909×420 (z proporcji 844×390) + klasa poziom ' + JSON.stringify(i));
   ok(await hero() === h0, 'stan gry zostaje po obrocie ' + h0);
   await p.screenshot({ path: '.scratch/uklad/poziom.png' });
   await F().evaluate(() => panel('gear')); await p.waitForTimeout(500);
@@ -42,10 +42,14 @@ const U = 'http://127.0.0.1:8765/index.html';
   await p.reload(); await p.waitForTimeout(1200);
   i = await info(); ok(i.w === '420px' && !i.land, 'po przeładowaniu wybór zostaje');
   await p.evaluate(() => localStorage.setItem('giermekUklad', 'poziom')); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(600);
-  i = await info(); ok(i.land && i.w === '840px', 'Poziom wymuszony na ekranie pionowym');
+  i = await info(); ok(i.land && i.w === '840px', 'Poziom wymuszony na ekranie pionowym (najwęższa ramka 840)');
   await p.screenshot({ path: '.scratch/uklad/wymuszony-poziom.png' });
   await p.evaluate(() => localStorage.setItem('giermekUklad', 'auto')); await p.reload(); await p.waitForTimeout(1200);
   i = await info(); ok(!i.land, 'Auto na ekranie pionowym → pion');
+  for (const [w, h, want] of [[915, 412, '933px'], [960, 412, '960px'], [1024, 600, '840px']]) {
+    await p.evaluate(() => localStorage.setItem('giermekUklad', 'auto')); await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400);
+    i = await info(); ok(i.land && i.w === want, 'poziom ' + w + '×' + h + ' → szerokość ramki ' + want + ' ' + JSON.stringify(i));
+  }
   await p.goto('http://127.0.0.1:8765/poziom.html'); await p.waitForTimeout(1500);
   ok(/uklad=poziom/.test(p.url()), 'poziom.html przekierowuje: ' + p.url());
   ok(errs.length === 0, 'brak błędów w konsoli ' + JSON.stringify(errs.slice(0, 3)));

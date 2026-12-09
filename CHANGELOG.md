@@ -5,6 +5,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v46.9 — poziom: karty w walce bez przewijania, ramka bez pasów po bokach ✅
+
+**Data:** 2026-12-09
+
+- Poziom, karta wroga i karta bohatera w walce: szersza (do 800), postać i liczby po lewej, ataki po prawej. Wcześniej sekcja „Ataki” była pod przewinięciem (`poziom.css`).
+- Poziom, proporcje telefonów: ramka ma wysokość 420, a szerokość z proporcji ekranu (840–960), więc telefony 19,5:9, 20:9 i 21:9 nie mają pasów po bokach. Dodatkowe miejsce trafia do bocznych kolumn (`viewport.js`). Tablet 16:10 zostaje przy 840 z wąskimi pasami u góry i u dołu.
+- `tools/test-uklad.js`: sprawdza szerokość ramki dla 844×390, 915×412, 960×412 i 1024×600.
+
 ## v46.8 — Opcje od razu, sakwa w nagłówku, czytelniejsze ekrany poziome ✅
 
 **Data:** 2026-12-09

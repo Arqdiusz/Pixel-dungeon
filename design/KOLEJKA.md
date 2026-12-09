@@ -6,8 +6,8 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 
 ## Co brać teraz
 
-**W toku:**
-- UI: ekrany poziome do dopracowania (Opus).
+**Czeka na ocenę na telefonie:**
+- UI: ekrany poziome (v46.7–v46.9). Poprawki po uwagach użytkownika.
 
 **Od ręki, bez czekania na użytkownika:**
 - 2. Grafiki (Opus). Projekt do oceny, nie kod w grze.
@@ -23,11 +23,6 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 - Scena Mateusza z tarczą. Czeka na zatwierdzenie.
 
 ## Opisy zadań
-
-### [ ] UI: ekrany poziome do dopracowania (Opus)
-Czytaj: design/UKLAD.md (część A, „Do dopracowania”), assets/css/poziom.css, assets/js/poziom.js.
-Najpierw główne okno gry: na telefonie użytkownika w poziomie źle widać informacje o miejscu, godzinie i czasie. Dalej Mapa, Opcje, sklepy NPC, walka (oś tury, karta wroga), okno rozmowy, proporcje różnych telefonów. Każdy panel deklaruje własne kolumny (`data-kol`). Zasada nr 1 z UKLAD.md: pion i poziom, jasny i ciemny motyw.
-Stan 9.12: v46.7 nagłówek okna gry (miejsce, dzień, godzina w osobnych wierszach). v46.8: sakwa w nagłówku, ikona Opcji w rogu okna gry, nowy panel Opcje, zwarte odpowiedzi w rozmowie, Mapa lokalna i Świat w dwóch kolumnach. Zostały: sklepy i usługi NPC, karta wroga w walce, proporcje telefonów, `data-kol` w pozostałych panelach. Czeka na ocenę użytkownika na telefonie.
 
 ### [ ] UI: poprawki ciemnego motywu (Sonnet)
 Motyw Gorzkie kakao (v46.3) jest zaakceptowany. Użytkownik poda listę drobnych poprawek. Uwagi z projektu (artefakt): wyłączone opcje za słabe, manekin w Ekwipunku, ikony potraw na ciemnym kaflu.
@@ -54,6 +49,7 @@ Czytaj: design/OBOZ.md i punkt o miksturach w Do zrobienia w CLAUDE.md. Najpierw
 
 ## Zrobione
 
+- [x] UI: ekrany poziome. v46.7 nagłówek okna gry, v46.8 sakwa i Opcje w rogu okna gry, nowe Opcje, zwarta rozmowa, Mapa i Świat w dwóch kolumnach, v46.9 karty w walce i ramka z proporcji ekranu. Czeka na ocenę na telefonie.
 - [x] UI: pusty pas pod sterowaniem na wysokich telefonach. v46.6, zaakceptowane.
 - [x] UI: układ automatyczny pion/poziom, przełącznik w Opcjach. v46.4, zaakceptowane.
 - [x] UI: ciemny motyw w grze (Gorzkie kakao). v46.3, zaakceptowany, drobne poprawki osobno.

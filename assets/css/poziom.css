@@ -1,6 +1,6 @@
 /* poziom.css — TESTOWY układ poziomy (strona poziom.html, gra z ?poziom=1).
  * Wszystko pod html.poziom, zwykła gra pionowa nie jest dotknięta.
- * Ekran 840×420: lewa kolumna (bohater, paski, krzyżak) · okno gry (kwadrat) · prawa kolumna (akcje).
+ * Ekran (840–960)×420: lewa kolumna (bohater, paski, krzyżak) · okno gry (kwadrat) · prawa kolumna (akcje).
  * Panele (Obóz, Ekwipunek, Postać…) otwierają się na całą szerokość ekranu. */
 html.poziom{--side:calc(100vh - 12px)}
 html.poziom body.v39 #hud{width:100vw!important;max-width:none!important;display:grid!important;grid-template-columns:minmax(0,1fr) var(--side) minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;column-gap:10px!important;row-gap:4px!important;padding:6px 10px!important}
@@ -66,3 +66,11 @@ html.poziom body.v40 #dialogBody .mapLayout>.questList{flex:1 1 0;min-width:0;ov
 html.poziom body.v40 #dialogBody .mapLayout>div{display:flex;flex-direction:column;gap:6px}
 html.poziom body.v40 #dialogBody .mapLayout .worldGrid{flex:none;height:auto!important;grid-template-rows:repeat(4,50px)!important}
 html.poziom body.v40 #dialogBody .mapLayout>div>p{margin:0;font-size:13px}
+
+/* Karta wroga i karta bohatera w walce, poziom (v46.9): szersza, postać i liczby po lewej, ataki po prawej, bez przewijania. */
+html.poziom body.v39 #cardBody{width:min(800px,100%)}
+html.poziom body.v39 #cardBody .c39.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;row-gap:8px;align-content:start}
+html.poziom body.v39 #cardBody .c39.card>*{grid-column:1/-1}
+html.poziom body.v39 #cardBody .c39.card>.c39Body{grid-column:1;grid-row:3}
+html.poziom body.v39 #cardBody .c39.card>.c39List{grid-column:2;grid-row:3/span 3;align-self:start}
+html.poziom body.v39 #cardBody .c39.card>.c39Head{padding-right:52px}

@@ -1,1 +1,1 @@
-v46.8 — Opcje od razu, sakwa w nagłówku, czytelniejsze ekrany poziome
+v46.9 — Poziom: karty w walce bez przewijania, ramka bez pasów po bokach
