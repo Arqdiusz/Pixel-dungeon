@@ -32,8 +32,9 @@ Mapa (zakładki lokalna i świat), Opcje, sklepy i usługi NPC, walka (oś tury 
 - Klasa `html.ciemny` na elemencie głównym. Zmienia tylko wartości zmiennych, nie układ.
 - Marka T&J (granat) nie dotyczy gry, tu liczą się brązy skórzane.
 
-### Stan kolorów (do uporządkowania)
-Są zmienne w `:root`: `--parch`, `--parch2`, `--p`, `--onbg`, `--onbgmut`, `--ink`, `--mut`, `--line`, `--frame`, `--leather`, `--leather2`, `--gold`, `--wax`, `--wax2`, `--hp`, `--sta`, `--horse`, `--good`, `--bad`, `--blue`, `--rc` (rzadkość) i `--gc-edge`. Oprócz nich w CSS jest ok. 190 kolorów wpisanych na sztywno (game.css 68, ui-v40.css 68, ui-v39.css 48, dialog-v45.css 5, viewport.css 3), głównie odcienie pergaminu i brązu.
+### Stan kolorów (v46.2: uporządkowane)
+Wszystkie kolory CSS są zmiennymi w `assets/css/theme.css` (`:root`, ładowany pierwszy; wartości = jasny motyw). Nazwa bez przyrostka = rola naturalna (`--ink` tekst, `--parch` tło, `--frame` linia…). Ten sam kolor w innej roli ma przyrostek: `-fg` tekst, `-bg` tło, `-ln` linia/ramka, `-sh` cień/pierścień, `-def` zmienna własna (rzadkość `--rc`, `--gc-edge`). `--k-…` = kolor bez nazwy (ok. 270), nazwa zawiera wartość jasnego motywu. Ciemny motyw = blok `html.ciemny{…}` nadpisujący te zmienne (specyficzność wyższa niż `:root`), nie reguły. Nie zmieniono: maski, `viewport.css` (ramka `index.html`/`poziom.html`), kolory w JS.
+Sprawdzenie zmian w arkuszach: `tools/porownaj-style.js` (obliczone style wszystkich elementów, stary vs nowy CSS).
 
 ### Projekt palet (9.12, wybrane: Gorzkie kakao)
 Artefakt „Ciemny motyw — trzy palety” (link w CLAUDE.md, Status). Zrzuty z gry: 6 ekranów (gra, Ekwipunek, Postać, Obóz, rozmowa, walka), pion i poziom, jasny + 3 palety. Ciemne wersje zrobił prototyp `design/ciemny-motyw/dark-proto.js` (przemapowanie kolorów policzonych przez przeglądarkę, nie trafia do gry), parametry palet w `palettes.js`, zrzuty `shots.js` (serwer na porcie 8765, `OUT=.scratch/ciemny/out node design/ciemny-motyw/shots.js`).
@@ -72,7 +73,7 @@ Uwagi z zrzutów, do uwzględnienia przy wdrożeniu:
 
 ### Plan
 1. **Projekt najpierw w artefakcie** (zasada: nowy wygląd do oceny przed wdrożeniem). 2–3 palety ciemnego brązu (np. gorzki kakao, ciemny orzech, węgiel z miedzią), pokazane na tych samych ekranach: gra, Ekwipunek, Postać, Obóz, okno rozmowy, walka. Wybór użytkownika, dopiero potem kod.
-2. **Zmienne**: ujednolicić. Dopisać zmienne dla wszystkiego, co dziś jest wpisane na sztywno (tło panelu, tło karty, kafelek ekwipunku, obramowanie, tekst główny i drugorzędny, tło pól, przyciski, zakładki, paski, cienie). Najpierw bez zmiany wyglądu jasnego motywu (te same wartości).
+2. **Zmienne** (zrobione w v46.2, patrz wyżej): ujednolicić. Dopisać zmienne dla wszystkiego, co dziś jest wpisane na sztywno (tło panelu, tło karty, kafelek ekwipunku, obramowanie, tekst główny i drugorzędny, tło pól, przyciski, zakładki, paski, cienie). Najpierw bez zmiany wyglądu jasnego motywu (te same wartości).
 3. **Ciemny motyw**: blok `html.ciemny{...}` z nowymi wartościami zmiennych. Panele ciemne (brąz zamiast pergaminu), tekst jasny (`--onbg`), akcenty bez zmian lub rozjaśnione dla czytelności. Rzadkość (`--rc`) i kolory pasków sprawdzić pod kątem kontrastu.
 4. **Elementy rysowane w JS/SVG** (ikony, `Chars39`, kafelki ekwipunku, tła kart): sprawdzić, czy nie mają jasnego tła wpisanego w kodzie (`fill`, `style`). Ikony potraw i przedmiotów muszą dobrze wyglądać na ciemnym tle (obrys lub jaśniejsze tło kafla).
 5. **Okno gry** (mapa, postacie): bez zmian, to płaszczyzna z gry. Ewentualnie tylko ramka i HUD.

@@ -5,6 +5,18 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v46.2 — porządek w zmiennych kolorów (bez zmian wyglądu) ✅
+
+**Data:** 2026-12-09
+
+- Wszystkie kolory z `game.css`, `ui-v39.css`, `ui-v40.css` i `dialog-v45.css` (ok. 550 użyć, 292 różne kolory) zamienione na zmienne `var(--…)`. Wartości jasnego motywu bez zmian.
+- Nowy plik `assets/css/theme.css` (ładowany pierwszy, w `:root`): 16 dawnych zmiennych (`--parch`, `--ink`…, przeniesione z `body.v39` i `body.v40`), `--hp`, `--sta`, `--horse`, 6 nowych nazw (`--onwax`, `--waxdk`, `--edge`, `--edge2`, `--hi`, `--amber`) i kolory bez nazwy `--k-…`. Ten sam kolor w innej roli ma przyrostek: `-fg` tekst, `-bg` tło, `-ln` linia, `-sh` cień, `-def` zmienna własna (np. rzadkość `--rc`).
+- Pominięte celowo: maski (`mask`), identyfikator `#face39`, `viewport.css` (osobna ramka), kolory w JS.
+- Sprawdzenie: obliczone style 18 948 elementów i stanów (15 ekranów, pion i poziom, ze `::before`/`::after`) identyczne ze starym CSS (`tools/porownaj-style.js`), zrzuty ekranu bez różnic poza szumem rastrowym na zaokrągleniach (1–2 poziomy jasności).
+- Dalej: ciemny motyw w grze (paleta Gorzkie kakao) tylko nadpisze wartości tych zmiennych.
+
+---
+
 ## v46.1 — test układu poziomego ✅
 
 **Data:** 2026-12-08

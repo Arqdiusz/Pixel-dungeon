@@ -1,22 +1,22 @@
 /* dialog-v45.css — okno rozmowy, wariant A: stały kadr na dole kolumny gry, portret po lewej, lista odpowiedzi. */
 body.v40 dialog#dialog.cv45{position:fixed;inset:auto auto var(--cv45-bottom,0) var(--cv45-left,0);margin:0;transform:none;
   width:var(--cv45-width,100vw)!important;min-height:var(--cv45-min,37dvh);max-height:var(--cv45-max,80dvh)!important;height:auto;
-  padding:8px!important;background:#2e2012!important;border:0!important;border-radius:0!important;box-shadow:0 -6px 20px rgba(0,0,0,.45)!important}
-body.v40 dialog#dialog.cv45::backdrop{background:rgba(14,9,4,.38)}
+  padding:8px!important;background:var(--k-2e2012-bg)!important;border:0!important;border-radius:0!important;box-shadow:0 -6px 20px var(--k-rgba-0-0-0-p45-sh)!important}
+body.v40 dialog#dialog.cv45::backdrop{background:var(--k-rgba-14-9-4-p38-bg)}
 body.v40 dialog#dialog.cv45 #dialogTitle,body.v40 dialog#dialog.cv45 #dialogFoot,body.v40 dialog#dialog.cv45 .x40{display:none!important}
-body.v40 dialog#dialog.cv45 #dialogBody{flex:1 1 auto;display:flex;padding:0!important;background:var(--parch);border:2px solid #8b6a3e;box-shadow:inset 0 0 0 2px #fff5dd88;overflow:hidden}
+body.v40 dialog#dialog.cv45 #dialogBody{flex:1 1 auto;display:flex;padding:0!important;background:var(--parch);border:2px solid var(--k-8b6a3e-ln);box-shadow:inset 0 0 0 2px var(--k-fff5dd88-sh);overflow:hidden}
 .cv45root{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px}
 .cv45main{flex:1;min-height:0;display:flex;gap:12px;overflow-y:auto;overscroll-behavior:contain}
 body.v40 .cv45face{width:92px;height:92px}
 .cv45col{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.cv45name{font:700 24px/1 var(--disp);color:#8a2e1e}
+.cv45name{font:700 24px/1 var(--disp);color:var(--k-8a2e1e-fg)}
 body.v40 #dialogBody p.cv45text{font:400 18px/1.4 var(--body)!important;color:var(--ink);margin:0}
 body.v40 #dialogBody p.cv45narr{font:italic 400 18px/1.45 var(--body)!important;color:var(--ink);margin:0}
 body.v40 #dialogBody p.cv45fine{font:14px/1.5 var(--body)!important;color:var(--mut)!important;margin:0}
 .cv45choices{margin-top:6px}
 body.v40 .cv45choices .choices button{min-height:52px}
 .cv45nav{flex:none;display:flex;align-items:center;gap:8px}
-.cv45cnt{flex:1;text-align:center;font:500 13px var(--body);color:#6b5636}
-body.v40 dialog#dialog.cv45 button.cv45next{color:#fbf1dc!important;background:var(--wax)!important;border-color:#4a1810!important;box-shadow:inset 0 0 0 2px var(--wax2)!important;font-size:17px}
+.cv45cnt{flex:1;text-align:center;font:500 13px var(--body);color:var(--k-6b5636-fg)}
+body.v40 dialog#dialog.cv45 button.cv45next{color:var(--onwax)!important;background:var(--wax)!important;border-color:var(--waxdk)!important;box-shadow:inset 0 0 0 2px var(--wax2)!important;font-size:17px}
 body.v40 dialog#dialog.cv45 button.cv45back:disabled{visibility:hidden}
 .cv45root:focus{outline:none}

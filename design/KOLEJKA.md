@@ -48,9 +48,10 @@ Czytaj: design/UKLAD.md (część B), design/STYL.md, assets/css/ui-v39.css, ui-
 Projekt do oceny w artefakcie, nie wdrażaj do gry: 3 palety ciemnego brązu pokazane na tych samych ekranach (gra, Ekwipunek, Postać, Obóz, okno rozmowy, walka), w pionie i w poziomie. Po wyborze użytkownika zapisz paletę w design/UKLAD.md.
 Stan 9.12: artefakt gotowy (https://claude.ai/artifact/SgkHjmRecrdYS4ixnAGryf), tabela zmiennych w UKLAD.md. Wybrana paleta: **Gorzkie kakao** (zapisana w UKLAD.md).
 
-## [ ] UI: porządek w zmiennych kolorów (model: Sonnet)
+## [x] UI: porządek w zmiennych kolorów (model: Sonnet)
 Czytaj: design/UKLAD.md (część B, punkt 2).
 Zamień kolory wpisane na sztywno w CSS na zmienne, bez zmiany wyglądu jasnego motywu. Sprawdź zrzutami, że przed i po wygląda tak samo (gra, Ekwipunek, Postać, Obóz, Mapa, Opcje, okno rozmowy).
+Zrobione 9.12 (v46.2): `assets/css/theme.css`, sprawdzone `tools/porownaj-style.js` (0 różnic w obliczonych stylach). Zostały w JS kolory interfejsu: `eq-v40.js`, `ui-v39.js`, `init-03.js`, `combatfx-v38.js` i drobne w `ui.js`, `init-01/02.js`, `equipment.js`: przejrzeć przy kroku „ciemny motyw w grze”.
 
 ## [ ] UI: ciemny motyw w grze (model: Sonnet, po porządku w zmiennych; paleta Gorzkie kakao)
 Czytaj: design/UKLAD.md (część B).
