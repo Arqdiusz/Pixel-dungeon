@@ -6,20 +6,16 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 
 ## Co brać teraz
 
-**Zacznij od planu lub pytania do użytkownika:**
-- Dalszy ciąg romansu po R4 (Opus): decyzja, czy Jagna rusza z graczem.
-
 **Do oceny przez użytkownika:**
 - Romans z Jagną i obiad u Bogny (v52.0): przetestować w grze (teksty zaakceptowane w v53.1).
 - Mikstury (v53.0): przetestować i dostroić liczby (`design/OBOZ.md`).
+- Przysługi (v54.0) i dalszy ciąg romansu (v55.0): teksty wdrożone bez akceptacji, do ewentualnej oceny.
 
 ## Opisy zadań
 
-### [ ] Dalszy ciąg romansu po R4 (Opus, czeka na decyzję użytkownika)
-Czy Jagna zostaje w Brzezinach, czy rusza z graczem na drogę (towarzyszka? osobna mechanika). Najpierw decyzja użytkownika i dialogi.
-
 ## Zrobione
 
+- [x] Dalszy ciąg romansu po R4: Jagna zostaje w Brzezinach (decyzja użytkownika), R5, wieczory z Jagną, Bogna po tygodniu. v55.0 (`romans-v52.js`, `design/DIALOGI-ROMANS-DALEJ.md`).
 - [x] Przysługi dla Jagny: wstążka, pranie, zaczepka przed łaźnią. v54.0 (`przyslugi-v54.js`, `design/DIALOGI-PRZYSLUGI.md`).
 - [x] Mikstury: pas z flaszkami życia i staminy, jakość, łyki odnawiane snem, wzmocnienie tylko w walce i jedno naraz, sklep u Marty. v53.0 (`mikstury-v53.js`). Lepsze flaszki w łupach: później.
 - [x] Romans z Jagną (R1–R4) i obiad u Bogny z wątkiem Doroty. v52.0 (`romans-v52.js`). Zażyłość: rozmowy z Jagną raz dziennie (+1, 4 razy). Przysługi odłożone.

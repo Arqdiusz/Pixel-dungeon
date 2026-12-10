@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v55.0 — Jagna zostaje w Brzezinach ✅
+
+**Data:** 2026-12-10
+
+- Decyzja użytkownika: Jagna nie rusza z graczem. Dialogi w `design/DIALOGI-ROMANS-DALEJ.md` (wdrożone bez osobnej akceptacji).
+- R5: dwa dni po R4 Jagna zwalnia gracza z obietnicy i zostaje w Brzezinach (trzy warianty zależne od grobu Dobromira, trzy odpowiedzi, pamiątka: wstążka na rękojeści miecza albo chusteczka z rumiankiem).
+- Po R5: nowa kwestia Jagny i opcja „Spędźmy razem wieczór.” raz na trzy dni (do wieczora, pełna stamina, trzy narracje na zmianę).
+- Bogna po tygodniu od R4 z niskim zaufaniem: jednorazowa kwestia, przy zaufaniu ≥ 5 zaufanie +1.
+- Zapisy: pola `r4Niskie`, `r4DzienB`, `r4Tydzien`, `wieczorDzien`, `wieczory` w `S.flags.rodz`. Test: `.scratch/r55/test.js`.
+
 ## v54.0 — Przysługi dla Jagny ✅
 
 **Data:** 2026-12-09

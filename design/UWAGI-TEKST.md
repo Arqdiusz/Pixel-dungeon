@@ -41,3 +41,6 @@ Teksty spoza zaakceptowanych plików dialogów, dopisane przy wdrożeniu. Wszyst
 
 ## v54.0, przysługi dla Jagny (`przyslugi-v54.js`) — wdrożone bez akceptacji (prośba użytkownika), do ewentualnej oceny
 - Wszystkie teksty w `design/DIALOGI-PRZYSLUGI.md`. Kronika: „Kupujesz czerwoną wstążkę. −3 monety.”. Nowa postać tylko w dialogu: Maciek, parobek (bez postaci na mapie).
+
+## v55.0, Jagna zostaje w Brzezinach (`romans-v52.js`) — wdrożone bez akceptacji, do ewentualnej oceny
+- Wszystkie teksty w `design/DIALOGI-ROMANS-DALEJ.md`. Kronika: „Wieczór z Jagną. Stamina pełna.”.

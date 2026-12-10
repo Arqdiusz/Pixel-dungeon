@@ -5,6 +5,7 @@
  * R1 przy zażyłości ≥ 6 po scenie 4c; R2 dzień później (odmowa: wraca po 3 dniach); R3 po obietnicy; R4 u Bogny dzień po R3.
  * Obiad u Bogny: dzień po 4d albo po 6a, zaufanie ≥ 3, bez R3. Noc → Dorota zaczepia po 5 dniach przy łaźni,
  * a bez uciszenia Jagna dowiaduje się po tygodniu. Sceny nocne bez dosłowności, z przyciemnieniem ekranu.
+ * v55.0: R5 (Jagna zostaje w Brzezinach), wieczory z Jagną, Bogna po tygodniu; teksty w design/DIALOGI-ROMANS-DALEJ.md.
  * Stan: pola w S.flags.rodz (lista w POLA), migracja w upgradeState33. */
 (() => {
   'use strict';
@@ -14,7 +15,7 @@
   // obietnica, romans (0, 1 noc, −1 zamknięty), r4Wybor; obiad (0/1), obiadOdl, bognaWpisDzien, bognaNoc (0/1 noc/2 odmowa),
   // bognaNocDzien, dorota (0 nie wie, 1 wie, 2 uciszona, 3 sprawa wyszła), dorotaScena, dorotaDzien, dorotaBogna,
   // tajemnica (0/1 Dorota wie/2 dwie tajemnice), tajWygasla, jagnaWie, jagnaGniew, ciszaBogny, ciszaJagny (dzień końca blokady)
-  const POLA = { rozmowyJ: 0, rozmowaJDzien: -1, rEtap: 0, rDzien: -1, rOdl: -1, obietnica: 0, romans: 0, r4Wybor: null, obiad: 0, obiadOdl: -1, bognaWpisDzien: -1, bognaNoc: 0, bognaNocDzien: -1, dorota: 0, dorotaScena: 0, dorotaDzien: -1, dorotaBogna: 0, tajemnica: 0, tajWygasla: 0, jagnaWie: 0, jagnaGniew: 0, ciszaBogny: -1, ciszaJagny: -1 };
+  const POLA = { rozmowyJ: 0, rozmowaJDzien: -1, rEtap: 0, rDzien: -1, rOdl: -1, obietnica: 0, romans: 0, r4Wybor: null, obiad: 0, obiadOdl: -1, bognaWpisDzien: -1, bognaNoc: 0, bognaNocDzien: -1, dorota: 0, dorotaScena: 0, dorotaDzien: -1, dorotaBogna: 0, tajemnica: 0, tajWygasla: 0, jagnaWie: 0, jagnaGniew: 0, ciszaBogny: -1, ciszaJagny: -1, r4Niskie: 0, r4Tydzien: 0, wieczorDzien: -1, wieczory: 0 };
   function Z(st = S) {
     const r = Rodzina50.R(st);
     for (const [k, v] of Object.entries(POLA)) if (r[k] === undefined) r[k] = v;
@@ -117,12 +118,14 @@
       if (r.rEtap === 0 && dd > r.rOdl) return r1();
       if (r.rEtap === 1 && dd > r.rDzien && dd > r.rOdl) return r2();
     }
+    if (romansMozliwy(r) && r.romans === 1 && r.rEtap === 4 && dd - r.rDzien >= 2) return r5();
     const o = [];
     if (r.rozmowyJ < ROZMOWY && r.rozmowaJDzien < dd) o.push({ text: 'Porozmawiaj z nią chwilę.', fn: rozmowa });
     if (window.Przyslugi54) o.push(...Przyslugi54.opcje());   // v54: wstążka, pranie
     if (romansMozliwy(r) && r.rEtap === 2 && r.obietnica && dd > r.rDzien) o.push({ text: 'Przejdziemy się dalej niż do rzeki?', fn: r3 });
+    if (zostaje(r) && dd - r.wieczorDzien >= 3) o.push({ text: 'Spędźmy razem wieczór.', meta: 'Do wieczora. Stamina pełna. Raz na trzy dni.', fn: wieczor });
     const d = open(who.name);
-    s(d, 'jagna', who.text || 'Matka mówi, że świat kończy się za młynem. Kiedyś sprawdzę, czy ma rację.');
+    s(d, 'jagna', zostaje(r) ? 'Wracaj cały. Ja tu będę.' : who.text || 'Matka mówi, że świat kończy się za młynem. Kiedyś sprawdzę, czy ma rację.');
     choices(d, [...o, bye]);
     log('Rozmowa: ' + who.name);
   }
@@ -199,7 +202,7 @@
     if (r.bognaNoc === 1 && !r.tajWygasla) return r4Wybor(d);
     s(d, 'bogna', 'Jagna jest dorosła, ale jest też moja. Skrzywdzisz ją, a zostanie po tobie tylko ten wgnieciony napierśnik.');
     if (r.zaufanieBogny >= 5) s(d, 'bogna', 'Ale nie jesteś taki jak on. Ojciec odjechał, ty jeszcze tu stoisz.');
-    else s(d, 'bogna', 'Masz tydzień, żeby mnie przekonać, że nie jesteś kolejnym, który odjedzie.');
+    else { s(d, 'bogna', 'Masz tydzień, żeby mnie przekonać, że nie jesteś kolejnym, który odjedzie.'); r.r4Niskie = 1; r.r4DzienB = dzien(); }
     r.rEtap = 4; r.rDzien = dzien();
     wpis('Romans z Jagną: Bogna wie. Zależy od Ciebie, czy ją przekonasz.'); save();
     fin();
@@ -219,6 +222,57 @@
       { text: 'Zostawiam Jagnę.', fn: wyb('jagna') },
       { text: 'Nie mogę wybrać.', fn: wyb('nikt') }
     ]);
+  }
+
+  /* ── R5. Jagna zostaje w Brzezinach (decyzja użytkownika 10.12.2026) ── */
+  const zostaje = r => romansMozliwy(r) && r.romans === 1 && r.rEtap >= 5;
+  function r5() {
+    const r = Z();
+    const d = open(N.jagna);
+    s(d, 'jagna', 'Myślałam o tym, o co cię wtedy pytałam. O drodze.');
+    g(d, 'I?');
+    if (r.grob === 'bogna' && r.grobEtap === 2) s(d, 'jagna', 'Mama chodzi na trakt, pod ten dąb. Wraca cicha, ale jakby lżejsza. Nie zostawię jej teraz.');
+    else if (r.grob === 'jagna' && r.grobEtap) s(d, 'jagna', 'Ktoś musi doglądać kopca, a mama nie może o nim wiedzieć. Obiecałam ci to.');
+    else s(d, 'jagna', 'Mama nigdy tego nie powie, ale beze mnie sobie nie poradzi. A ja bez niej chyba też nie.');
+    s(d, 'jagna', 'Zwalniam cię z obietnicy. Nie zabierzesz mnie na drogę. Zostaję w Brzezinach.');
+    const odp = (zz, t) => () => {
+      const r2 = Z(); if (r2.rEtap !== 4) return;
+      r2.rEtap = 5; r2.rDzien = dzien(); r2.obietnica = 0; zaz(r2, zz);
+      wpis('Romans z Jagną: Jagna zostaje w Brzezinach. Zwolniła Cię z obietnicy, ale czeka, aż wrócisz.'); save();
+      const d2 = open(N.jagna);
+      s(d2, 'jagna', t);
+      if (r2.wstazka === 2) para(d2, 'Jagna rozplata czerwoną wstążkę i zawiązuje ją na rękojeści Twojego miecza.');
+      else para(d2, 'Jagna wciska Ci w dłoń lnianą chusteczkę z wyhaftowanym rumiankiem.');
+      s(d2, 'jagna', 'Żebyś wiedział, dokąd wracać.');
+      fin();
+    };
+    choices(d, [
+      { text: 'Rozumiem. Będę wracał.', fn: odp(1, 'Wiem. Dlatego mogę zostać.') },
+      { text: 'Mogę zostać z tobą.', fn: odp(0, 'Nie możesz. Ty masz drogę, a ja łaźnię. Ale możesz wracać.') },
+      { text: 'Szkoda. Liczyłem, że pojedziesz.', fn: odp(0, 'Ja też liczyłam. Ale ktoś musi zostać.') }
+    ]);
+  }
+  const WIECZORY = [
+    'Siedzicie na pomoście przy łaźni. Jagna opowiada, kto we wsi z kim się kłóci, a Ty słuchasz bardziej jej głosu niż słów.',
+    'Jagna uczy Cię splatać wianki z rumianku. Twój rozpada się w rękach, a ona śmieje się do łez.',
+    'Nosisz z Jagną wodę do balii, a potem siedzicie przy piecu, aż nad stodołą pojawi się pierwsza gwiazda.'
+  ];
+  function wieczor() {
+    const r = Z(), dd = dzien(); if (!zostaje(r) || dd - r.wieczorDzien < 3) return;
+    doWieczora(); r.wieczorDzien = dzien(); S.p.sta = total('sta', S.p);
+    const t = WIECZORY[r.wieczory % WIECZORY.length]; r.wieczory++;
+    log('Wieczór z Jagną. Stamina pełna.', 'heal'); save(); render();
+    const d = open('Wieczór z Jagną', 'scene');
+    para(d, t);
+    fin();
+  }
+  function r4Tydzien() {
+    const r = Z(); if (r.r4Tydzien) return;
+    r.r4Tydzien = 1;
+    const d = open(N.bogna);
+    if (r.zaufanieBogny >= 5) { ufa(r, 1); s(d, 'bogna', 'Zostałeś. Może jednak nie jesteś taki jak on.'); }
+    else s(d, 'bogna', 'Dalej tu jesteś. Zobaczymy, na jak długo.');
+    save(); fin();
   }
 
   /* ── Obiad u Bogny ─────────────────────────────────────────────── */
@@ -361,6 +415,7 @@
   function bogna(who, n) {
     const r = Z(), dd = dzien();
     if (r.rEtap === 3 && dd > r.rDzien && !ciszaB(r, dd)) return r4();
+    if (r.r4Niskie && !r.r4Tydzien && r.romans === 1 && r.rEtap >= 4 && dd - r.r4DzienB >= 7 && !ciszaB(r, dd)) return r4Tydzien();
     if (ciszaB(r, dd)) {
       const d = open(who.name); s(d, 'bogna', 'Kąpiel możesz wziąć. Rozmawiać nie będziemy.');
       choices(d, [{ text: 'Kąpiel.', meta: 'Koszt: 3 monety, godzina. Stamina pełna.', disabled: S.p.gold < 3, fn: kapiel }, bye]); return;
@@ -421,5 +476,5 @@
     return out;
   };
 
-  window.Romans52 = { Z, POLA, PROG, rozmowa, r1, r2, r3, r4, zaproszenie, dorota, jagnaWie, obiadGotowy, jagnaZnaPrawde };
+  window.Romans52 = { Z, POLA, PROG, rozmowa, r1, r2, r3, r4, r5, wieczor, r4Tydzien, zaproszenie, dorota, jagnaWie, obiadGotowy, jagnaZnaPrawde };
 })();
