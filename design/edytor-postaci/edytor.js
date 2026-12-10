@@ -54,20 +54,23 @@ const LEFTS=[['none','nic'],['towel','ręcznik'],['bucket','cebrzyk'],['basket',
 const EXTRAS=[['freckles','piegi'],['nosefreckles','piegi na nosie'],['blush','rumieńce'],['dimples','dołeczki'],['mole','pieprzyk'],['cheekbones','kości policzkowe'],['kurze','kurze łapki'],['wrinkles','zmarszczki'],['cleft','dołek w brodzie'],['scar','blizna'],['doublechin','podwójny podbródek'],['unibrow','zrośnięte brwi']];
 
 const GROUPS=[
- {n:'Ciało: wzrost i proporcje',open:1,k:'cialo',c:[R('C.body.tusza','Tusza całej sylwetki (− szczuplej, + grubiej)',-1,1,.01,0),R('C.body.h','Wzrost',.7,1.25,.01,1),R('C.body.hs','Wielkość głowy',.75,1.2,.01,.95),R('C.body.nk','Długość szyi',0,10,.1,5),
-  R('C.body.sh','Barki',18,42,.5,30,FEM),R('C.body.ch','Klatka piersiowa',16,42,.5,28,FEM),R('C.body.wa','Talia',11,34,.5,18,FEM),R('C.body.hp','Biodra',18,46,.5,32,FEM),R('C.body.wy','Wysokość talii',.36,.58,.005,.44,FEM),R('C.body.tum','Brzuszek',0,8,.1,0,FEM),
-  R('C.body.sw','Barki',24,68,.5,46,MALE),R('C.body.w','Biodra i pas',12,40,.5,26,MALE),R('C.body.belly','Brzuch',0,26,.5,6,MALE),R('C.body.ct','Wysokość barków',84,108,.5,s=>s.C.body.v2?100:96),R('C.body.mies','Mięśnie (zarys)',0,1,.01,0),
-  R('C.body.pos','Pośladki (przód i profil)',0,2.5,.01,1),R('C.body.arm','Grubość rąk',8,32,.5,14),R('C.body.fr','Wielkość dłoni',5,16,.1,9),R('C.body.nw','Szerokość szyi',.6,1.6,.01,1),R('C.pose.barkX','Barki: rozstaw',-8,10,.1,0),R('C.pose.barkY','Barki: wysokość (+ w dół)',-8,10,.1,0)]},
+ {n:'Sylwetka',open:1,k:'cialo',c:[{t:'hint',h:'Ciało w trybie Kukła rysuje się z jednego modelu: każdy suwak zmienia przód i profil naraz.'},R('C.body.tusza','Tusza całej sylwetki (− szczuplej, + grubiej)',-1,1,.01,0),R('C.body.h','Wzrost',.7,1.25,.01,1),R('C.body.hs','Wielkość głowy',.75,1.2,.01,.95),R('C.body.nk','Długość szyi',0,10,.1,5),R('C.body.nw','Szerokość szyi',.6,1.6,.01,1),
+  R('C.body.ct','Wysokość barków',84,108,.5,s=>s.C.body.v2?100:96),R('C.body.mies','Mięśnie (zarys)',0,1,.01,0)]},
+ {n:'Tułów',open:1,k:'tulow',c:[{t:'sub',h:'Z przodu'},R('C.body.sh','Barki',18,42,.5,30,FEM),R('C.body.ch','Klatka piersiowa',16,42,.5,28,FEM),R('C.body.wa','Talia',11,34,.5,18,FEM),R('C.body.hp','Biodra',18,46,.5,32,FEM),R('C.body.wy','Wysokość talii',.36,.58,.005,.44,FEM),
+  R('C.body.sw','Barki',24,68,.5,46,MALE),R('C.body.w','Biodra i pas',12,40,.5,26,MALE),R('C.pose.barkX','Barki: rozstaw',-8,10,.1,0),R('C.pose.barkY','Barki: wysokość (+ w dół)',-8,10,.1,0),
+  {t:'sub',h:'Z boku'},R('C.profil.tulow','Głębokość tułowia',.6,1.6,.01,1),R('C.body.klG','Głębokość klatki',.6,1.5,.01,1),R('C.profil.plecy','Zaokrąglenie pleców (garb)',-1,3,.01,0),R('C.body.ledz','Wcięcie lędźwi',0,1.2,.01,.35)]},
+ {n:'Brzuch',open:1,k:'brzuch',c:[R('C.body.tum','Wielkość brzucha',0,8,.1,0,FEM),R('C.body.belly','Wielkość brzucha',0,26,.5,6,MALE),R('C.body.brzY','Wysokość (+ niżej)',.2,.8,.01,.52),R('C.body.brzOp','Opadanie (fałd nad udami)',0,1,.01,0)]},
+ {n:'Pośladki',open:1,k:'posladki',c:[R('C.body.pos','Wielkość',0,2.5,.01,1),R('C.body.posY','Wysokość (+ niżej)',.35,.85,.01,.66),R('C.body.posOp','Opadanie',0,1,.01,0)]},
+ {n:'Ręce',k:'rece',c:[R('C.body.arm','Grubość rąk',8,32,.5,14),R('C.body.fr','Wielkość dłoni',5,16,.1,9),R('C.profil.reka','Ręka z boku: kąt (°, + do przodu)',-60,120,1,0)]},
  {n:'Nogi',open:1,k:'nogi',c:[{t:'hint',h:'Nogi zmieniają przód i profil naraz (w trybie Kukła).'},
   {t:'sub',h:'Krok'},R('C.body.hy','Wysokość kroku (+ niżej, krótsze nogi)',172,206,.5,s=>s.C.body.v2?186:196),R('C.body.lgap','Prześwit między udami',0,8,.1,0,FEM),R('C.pose.legX','Rozstaw nóg z przodu',-6,10,.1,0),R('C.profil.krok','Krok z boku (rozstaw, °)',0,50,1,0),R('C.profil.unies','Krok z boku: uniesienie przedniej nogi',0,1,.01,0),
   {t:'sub',h:'Uda'},R('C.body.lw','Grubość nóg (całe nogi)',8,26,.5,14),R('C.body.udo','Grubość ud z przodu',.3,1.6,.01,1,FEM),R('C.body.udoP','Grubość ud z boku',.5,1.6,.01,1),
   {t:'sub',h:'Kolana'},R('C.body.kol','Szerokość kolan',.6,1.5,.01,1),R('C.body.kolX','Rozstaw kolan',-6,8,.1,0,FEM),
   {t:'sub',h:'Łydki'},R('C.body.lyd','Pełność łydek',.6,1.7,.01,1),R('C.body.lydY','Wysokość łydki (+ niżej)',.15,.55,.01,.3),
   {t:'sub',h:'Stopy'},R('C.body.kost','Grubość kostek i stóp',.6,1.6,.01,1),R('C.profil.stopa','Długość stopy (z boku)',.6,1.6,.01,1)]},
- {n:'Profil (widok z boku)',open:1,k:'profil',c:[{t:'hint',h:'Przód i profil (w trybie Kukła) rysują się z jednego modelu ciała: barki, biust, talia, brzuch, biodra, pośladki i nogi zmieniają oba widoki naraz. Tu poprawiasz tylko to, czego z przodu nie widać: głębokość tułowia, garb, nos, brodę, krok. Kształt biustu z boku wynika z kształtu wybranego w grupie Biust, a suwaki poniżej go dostrajają.'},
-  R('C.profil.tulow','Głębokość tułowia',.6,1.6,.01,1),R('C.profil.biust','Biust z boku: wysunięcie',0,2,.01,1,FEM),R('C.profil.bOpad','Biust z boku: opadanie',-.5,1.2,.01,0,FEM),R('C.profil.bSzczyt','Biust z boku: wysokość szczytu (+ niżej)',-.3,.3,.01,0,FEM),R('C.profil.bGora','Biust z boku: pełność góry',-1,.8,.01,0,FEM),R('C.profil.bDol','Biust z boku: pełność dołu',-.8,.6,.01,0,FEM),R('C.profil.plecy','Zaokrąglenie pleców (garb)',-1,3,.01,0),
+ {n:'Profil: twarz i postawa',open:1,k:'profil',c:[{t:'hint',h:'Rzeczy widoczne tylko z boku. Kształt ciała z boku ustawiasz w grupach Tułów, Brzuch, Pośladki, Biust i Nogi.'},
   R('C.profil.nos','Długość nosa',.4,2.2,.01,1),R('C.profil.garb','Garb nosa (− wklęsły)',-1.5,2.5,.05,0),R('C.profil.czubek','Czubek nosa (− zadarty, + opadły)',-2,2.5,.05,0),R('C.profil.usta','Wydatność ust z boku',.3,2,.01,1),R('C.profil.broda','Broda (− cofnięta, + wysunięta)',-4,4,.1,0),R('C.profil.zuchwa','Kąt żuchwy (− wyżej, + niżej)',-2,2,.05,0),R('C.profil.glowaX','Głowa w przód',-10,10,.1,0),R('C.profil.pochyl','Pochylenie całej postaci (°)',-20,20,1,0),
-  R('C.profil.reka','Ręka: kąt (°, + do przodu)',-60,120,1,0),B('C.profil.lewo','Patrzy w lewo')]},
+  B('C.profil.lewo','Patrzy w lewo')]},
  {n:'Wiek',open:1,k:'wiek',c:[S('C.face.age','Wiek',[['mlody','młoda dorosła'],['dojrzaly','dojrzała dorosła'],['stary','staruszka']],s=>C39.ageDefault(s.C.face),FEM),
   S('C.face.age','Wiek',[['mlody','młody dorosły'],['dojrzaly','dojrzały dorosły'],['stary','staruszek']],s=>C39.ageDefault(s.C.face),MALE),
   R('C.look.siwy','Siwizna włosów',0,1,.01,s=>({stary:.75,dojrzaly:.12}[s.C.face.age]||0)),
@@ -76,7 +79,8 @@ const GROUPS=[
   R('C.body.bgap','Rozstaw na klatce (+ szerzej)',-6,12,.1,s=>(BUST3[s.C.body.btpl]||{}).gap??.6),R('C.body.btilt','Obrót każdej piersi (°, + na boki)',-45,45,1,s=>(BUST3[s.C.body.btpl]||{}).tilt||0),
   R('C.body.blift','Wysokość na klatce (+ w dół)',-10,10,.1,0),R('C.body.bdx','Przesunięcie w poziomie',-8,8,.1,0),R('C.body.bobr','Obrót pary wokół środka klatki (°)',-30,30,1,0),
   R('C.body.bsx','Szerokość kształtu',.5,1.6,.01,1),R('C.body.bsy','Wysokość kształtu',.5,1.6,.01,1),
-  R('C.body.basz','Asymetria wielkości (+ lewa większa)',-.4,.4,.01,0),R('C.body.bdy','Asymetria wysokości (+ prawa niżej)',-6,6,.1,0)]},
+  R('C.body.basz','Asymetria wielkości (+ lewa większa)',-.4,.4,.01,0),R('C.body.bdy','Asymetria wysokości (+ prawa niżej)',-6,6,.1,0),
+  {t:'sub',h:'Z boku'},R('C.profil.biust','Wysunięcie',0,2,.01,1),R('C.profil.bOpad','Opadanie',-.5,1.2,.01,0),R('C.profil.bSzczyt','Wysokość szczytu (+ niżej)',-.3,.3,.01,0),R('C.profil.bGora','Pełność góry',-1,.8,.01,0),R('C.profil.bDol','Pełność dołu',-.8,.6,.01,0)]},
  {n:'Poza: ręce i głowa',k:'poza',c:[R('C.pose.rA','Prawa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.rL','Prawa ręka: długość',.6,1.4,.01,1),R('C.pose.lA','Lewa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.lL','Lewa ręka: długość',.6,1.4,.01,1),
   
   R('C.pose.gx','Głowa: przesunięcie w poziomie',-12,12,.1,0),R('C.pose.gy','Głowa: przesunięcie w pionie',-14,14,.1,0),R('C.pose.gr','Głowa: przechylenie (°)',-30,30,1,0),R('C.pose.gs','Głowa: wielkość',.7,1.4,.01,1)]},
@@ -240,7 +244,7 @@ $('skrajne').checked=SKR;$('skrajne').addEventListener('change',e=>{SKR=e.target
  buildControls()});
 
 // ---------- 3 propozycje ----------
-const ZAKRES={twarz:['glowa','oczy','brwi','nos','usta','uszy','policzki','wlosy','zarost','nakrycie'],cialo:['cialo','biust','poza'],stroj:['stroj','przedmioty'],wszystko:null};
+const ZAKRES={twarz:['glowa','oczy','brwi','nos','usta','uszy','policzki','wlosy','zarost','nakrycie'],cialo:['cialo','tulow','brzuch','posladki','nogi','rece','biust','poza'],stroj:['stroj','przedmioty'],wszystko:null};
 let props=[];
 function rnd(a,b){return a+(b-a)*Math.random()}
 function hsl(hex,dh,dl){let [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;
