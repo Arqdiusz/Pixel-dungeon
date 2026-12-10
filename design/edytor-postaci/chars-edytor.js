@@ -1324,7 +1324,7 @@ function profile(C,eq){
   s+=gs2.map(([y,l])=>`<path fill="none" stroke="${INK}" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 2" ${NS} d="M42 ${fx(y)}H178"/><text x="40" y="${fx(y+1.7)}" text-anchor="end" font-size="6.5" fill="${INK}" opacity=".7" font-family="sans-serif">${l}</text>`).join('');}
  return s+'</g></svg>';
 }
-window.Chars39={profile,PROFIL_DEF,ageDefault,svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,BUST3,figure,weapon,shield,helm,bandit,beast,beastRoll};
+window.Chars39={_k:{INK,NS,fx,o,ln,splC,limb,hand,bustG,bust2,BUST2,nudeFoot,footLines,face,TF,helm,hairBack,profHead,prepC,LONGS,ANK,GRD,shade,chestW,BOOT,LEATHER},profile,PROFIL_DEF,ageDefault,svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,BUST3,figure,weapon,shield,helm,bandit,beast,beastRoll};
 
 console.log('[chars-v39] załadowany — postacie SVG.');
 })();
