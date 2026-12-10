@@ -147,6 +147,10 @@ function front(C,eq={}){
   const aT=bust&&m.G?m.G.y0+m.G.sides[1].rr+3:m.yA+12;
   d+=`<path ${L} d="M${CX} ${fx(aT)}V${fx(nY-3)}"/>`+[.3,.62].map(f=>{const y=lerp(aT,nY-3,f);return `<path ${L} d="M${fx(CX-wa*.42)} ${fx(y+1)}Q${fx(CX-wa*.2)} ${fx(y-1)} ${CX} ${fx(y)}Q${fx(CX+wa*.2)} ${fx(y-1)} ${fx(CX+wa*.42)} ${fx(y+1)}"/>`}).join('');}  // brzuch
  s+=d+(bust?bust2(m.B,CX,ct,m.bh,skin,'lines'):'');
+ // piersi leżą na rękach: tam, gdzie zachodzą na ramię, cienki obrys całego brzegu (wycięty do kształtu rąk)
+ if(bust&&m.G){const id='ra'+(Math.random()*1e6|0);let e='';
+  for(const S of m.G.sides){let q='';for(let i=0;i<=48;i++){const [x,y]=S.P((-180+360*i/48)*Math.PI/180);q+=(i?'L':'M')+fx(x)+' '+fx(y)}e+=q+'Z';}
+  s+=`<defs><clipPath id="${id}">${arm.map(a=>`<path d="${a}"/>`).join('')}</clipPath></defs><path clip-path="url(#${id})" fill="none" stroke="${INK}" stroke-width="1.8" stroke-opacity=".85" stroke-linejoin="round" ${NS} d="${e}"/>`;}
  s+=hand(A.rH[0],A.rH[1],m.fr,skin,1,'open')+hand(A.lH[0],A.lH[1],m.fr,skin,-1,'open');
  s+=H.front;
  if(eq._guides) s+=guides(m,46,154);
