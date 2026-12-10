@@ -468,9 +468,9 @@ function side(C,eq={}){
  const legB=[...legBr,[-aw*1.05,257],[-aw*1.3,265],[-aw*.6,GRD]];
  const legF=[[aw+fl-.4,GRD],[aw+fl,265.5],[aw+fl*.55,261.5],[aw*1.1,255],...ROWS.filter(y=>y>286).reverse().map(y=>[frontAt(y),ym(y)])];
  const X=p=>[CX+p[0],p[1]];
- const nearB=legB.map(X).map(rot(kr*.5)), nearF=legF.map(X).map(rot(kr*.5));
+ const nearB=legB.map(X).map(rot(kr*.5)); let nearF;
  const back=[[-HW2*.3,headCY+HH*.5],[-NB*.95,headCY+HH*.98],[-NB*1.2,ct-3],...torsoB].map(X);
- let bustD='', crease='', bBot=ct+bh*.38, chestY=ct+bh*.22;
+ let bustD='', bAnc=null, crease='', bBot=ct+bh*.38, chestY=ct+bh*.22;
  if(G&&Pf.biust>0){const S=G.sides[1], T0=PBUST[m.B.btpl]||PBUST.kule, bsy=m.B.bsy??1, rr=S.rr;
   const apex=clamp(T0.apex+(Pf.bSzczyt||0),.2,.9), uf=clamp(T0.uf+(Pf.bGora||0),0,1.3), lf=clamp(T0.lf+(Pf.bDol||0),.1,1.4), droop=Math.max(0,T0.droop+(Pf.bOpad||0));
   const dep=rr*(m.B.bsx??1)*1.1*T0.d*Pf.biust, y0=G.y0+(m.B.bdy||0)/2, wall=CX+frontAt(tab(YM.map(([r,o])=>[o,r]),G.y0))*.97;
@@ -480,8 +480,18 @@ function side(C,eq={}){
   // obrys biustu: punkty kształtu przez gładką krzywą (okrągło, bez kantów); pełność góry i dołu przesuwa punkty pośrednie
   const P1=[lerp(Tp[0],A[0],.42+.38*uf),lerp(Tp[1],yA,.55)], P2=[A[0],yA], P3=[A[0]-dep*(.16-.14*Math.min(1,lf)),lerp(yA,yBot,.55)], P4=[lerp(Bt[0],A[0],.25),yBot], P5=[lerp(wall,Bt[0],.35),yBot-(yBot-yF)*.2];
   bustD=M(Tp)+run([Tp,P1,P2,P3,P4,P5,Fp],[1,1.4],[-1,-.6])+'Z';
+  bAnc={w:wall-CX,pts:[P2,P3,P4].map(q=>[q[0]-CX,q[1]])};
   crease=`<path ${ln(INK,.3,2)} d="M${fx(wall-1)} ${fx(yF-1)}Q${fx(lerp(wall,Bt[0],.6))} ${fx(yBot-rr*.12)} ${fx(lerp(Bt[0],A[0],.6))} ${fx(lerp(yBot,yA,.35))}"/>`;}
  const torsoF=ROWS.filter(y=>y<=286).reverse().map(y=>[frontAt(y),ym(y)]).filter(p=>(!bustD||p[1]>bBot-2||p[1]<chestY)&&p[1]>ct+bh*.1);  // przy szyi bez punktów wzoru: szyja przechodzi w klatkę jednym łukiem (bez guzka na gardle)
+ // przód od biustu (talii) do połowy uda: jeden łagodny łuk bez wcięć (bez ostrego kąta pod biustem i między brzuchem a udem)
+ {const y0=bustD?bBot-2:yW, y1=lerp(yC,yK,.8), P=[...torsoF,...legF].filter(p=>p[1]>=y0-.01&&p[1]<=y1+.01).sort((a,b)=>a[1]-b[1]), H=[];
+  // brzuch blisko biustu: łuk zaczyna się od dołu piersi (bez wcięcia); płaski brzuch: zostaje fałd pod biustem
+  if(bAnc&&P.length){const bm=Math.max(...P.filter(q=>q[1]<yC).map(q=>q[0])), ap=bAnc.pts[0][0], k=clamp((bm-bAnc.w)/Math.max(1,ap-bAnc.w),0,1)**.6;
+   if(k>.05){const an=bAnc.pts.slice(1).map(q=>[lerp(bAnc.w,q[0]-1.2,k),q[1]]).filter(q=>q[1]<P[0][1]-1);P.unshift(...an);P.sort((a,b)=>a[1]-b[1]);
+    if(k>.1){torsoF.push(...an);torsoF.sort((a,b)=>b[1]-a[1]);}}}  // obrys ciała idzie pod spodem piersi do linii brzucha
+  for(const q of P){while(H.length>1){const a=H[H.length-2],b=H[H.length-1];if((b[1]-a[1])*(q[0]-a[0])-(b[0]-a[0])*(q[1]-a[1])>=0)H.pop();else break;}H.push(q);}  // otoczka wypukła od strony brzucha
+  if(H.length>1) for(const q of P){const x=ixy(H.map(h=>[h[0],h[1]]),q[1]);if(x>q[0])q[0]=x;}}
+ nearF=legF.map(X).map(rot(kr*.5));
  const frontT=[...torsoF,[NF*1.15,ct],[NF,lerp(headCY+HH*.86,ct,.4)],[HW2*.3,headCY+HH*.86]].map(X);
  const A1=[...back,...nearB], A2=[...nearF,...frontT];
  const body=M(A1[0])+run(A1,[-.25,1],[1,0])+`L${fx(A2[0][0])} ${fx(A2[0][1])}`+run(A2,[.5,-1],[-.2,-1])+`L${CX} ${fx(headCY)}Z`;
