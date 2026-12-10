@@ -53,7 +53,7 @@ function model(C){
 // ręce z przodu (te same długości w profilu)
 function arms(m,C){
  const P=C.pose||{}, aY=m.V2?Math.max(0,(m.arm-12.5)*.6):0;
- const SR=[CX-m.sh+(m.V2?8:5)-(P.barkX||0),m.ct+13+aY+(P.barkY||0)], SL=[2*CX-SR[0],SR[1]];
+ const SR=[CX-m.sh+(m.V2?Math.min(8,m.arm*.55):5)-(P.barkX||0),m.ct+13+aY+(P.barkY||0)], SL=[2*CX-SR[0],SR[1]];
  const ox=Math.max(m.hp+2,m.ch+3,m.wa+m.tum*.35+2)+m.fr*.9, hY=SR[1]+(m.hy+6-SR[1])*.7;
  const rotA=(S,H,a,l)=>{const dx=H[0]-S[0],dy=H[1]-S[1],r=a*Math.PI/180,c=Math.cos(r),q=Math.sin(r),L=l??1;return [S[0]+(dx*c-dy*q)*L,S[1]+(dx*q+dy*c)*L]};
  const rH=rotA(SR,[CX-ox,hY],P.rA||0,P.rL), lH=rotA(SL,[CX+ox,hY-3],-(P.lA||0),P.lL);
@@ -80,8 +80,9 @@ const wrap=(m,inner,label,flip)=>`<svg viewBox="0 -24 200 324" xmlns="http://www
 function front(C,eq={}){
  C=prepC(C); const m=model(C), skin=C.look.skin, A=arms(m,C), {NW,ct,hs,headCY,sh,ch,wa,hp,tum,g,tW,xL,kn,cf,an,xK,xA}=m;
  // bok ciała (x od środka), od szyi do kostki
+ const SD=(sh-NW)*.36+2;  // spadek barków: jeden łagodny łuk od szyi do ramienia
  const tO=g+2*tW, HX=Math.max(hp,tO-1);  // biodro i udo jednym łukiem do kolana, łydka bez fali
- const side=[[NW*.98,headCY+12*hs],[NW,ct-3],[lerp(NW,sh,.55),ct+2.5],[sh-1.5,ct+7.5],[sh,m.yS+3],[ch,m.yA],[lerp(ch,wa,.55),lerp(m.yA,m.yW,.5)],[wa+tum*.12,m.yW],[lerp(wa,Math.max(hp,tO-1),.62)+tum*.35,m.yBel],[HX,m.yH],[HX*.975,m.yC+4],[lerp(HX*.975,xK+kn,.52),lerp(m.yC+4,m.yK,.5)],[xK+kn,m.yK],[lerp(xK+kn,xA+an,.4)+Math.min(1,(cf-kn)*.3),m.yCf],[xA+an+.2,ANK-5],[xA+an,ANK]];
+ const side=[[NW*.98,headCY+12*hs],[NW,ct-3],[lerp(NW,sh,.5),ct-3+SD*.5],[lerp(NW,sh,.88),ct-3+SD],[sh,ct-3+SD*1.55],[ch,m.yA],[lerp(ch,wa,.55),lerp(m.yA,m.yW,.5)],[wa+tum*.12,m.yW],[lerp(wa,Math.max(hp,tO-1),.62)+tum*.35,m.yBel],[HX,m.yH],[HX*.975,m.yC+4],[lerp(HX*.975,xK+kn,.52),lerp(m.yC+4,m.yK,.5)],[xK+kn,m.yK],[lerp(xK+kn,xA+an,.4)+Math.min(1,(cf-kn)*.3),m.yCf],[xA+an+.2,ANK-5],[xA+an,ANK]];
  const inner=[[xA-an,ANK],[xA-an-.2,ANK-5],[lerp(xA-an,xK-kn*.86,.6)-Math.min(.8,(cf-kn)*.25),m.yCf],[xK-kn*.86,m.yK],[lerp(g+.4,xK-kn*.86,.55),lerp(m.yC+5,m.yK,.55)],[g+.4,m.yC+5]];
  const L=p=>[CX-p[0],p[1]], R=p=>[CX+p[0],p[1]];
  const sL=side.map(L), iL=inner.map(L), iR=inner.slice().reverse().map(R), sR=side.slice().reverse().map(R);
@@ -190,7 +191,7 @@ function side(C,eq={}){
  C=prepC(C); const m=model(C), Pf=m.Pf, D=m.D, skin=C.look.skin, A=arms(m,C), {NW,ct,hs,headCY,bh,G}=m;
  const kr=Pf.krok, piv=[CX,m.yH+4], dn=(GRD-piv[1])*(1-Math.cos(kr*.5*Math.PI/180));
  const rot=(a)=>p=>{const r=a*Math.PI/180,c=Math.cos(r),q=Math.sin(r),x=p[0]-piv[0],y=p[1]-piv[1];return [piv[0]+x*c-y*q,piv[1]+x*q+y*c]};
- const NB=NW*1.25, NF=NW*1.0;  // szyja z boku grubsza, lekko w przód
+ const NB=NW*1.1, NF=NW*1.0;  // szyja z boku: ta sama grubość co z przodu (NW, suwak szyi), lekko w przód
  // biust z boku: ta sama wysokość i wielkość co z przodu; ciężki: prosty stok od obojczyka, okrągły dół
  const HW2=Math.max(m.F.hw,m.F.hh*.9)*hs, HH=m.F.hh*hs;
  let bustD='', crease='', bBot=ct+bh*.38, chestY=ct+bh*.22;
@@ -198,7 +199,7 @@ function side(C,eq={}){
   const apex=clamp(T0.apex+(Pf.bSzczyt||0),.2,.9), uf=clamp(T0.uf+(Pf.bGora||0),0,1.3), lf=clamp(T0.lf+(Pf.bDol||0),.1,1.4), droop=Math.max(0,T0.droop+(Pf.bOpad||0));
   const dep=rr*(m.B.bsx??1)*1.1*T0.d*Pf.biust, y0=G.y0+(m.B.bdy||0)/2, wall=CX+D.Fc*.86;
   const yTop=Math.max(ct+5,y0-rr*bsy*1.25), yBot=y0+rr*bsy*(.95+droop*.55), yA=lerp(yTop,yBot,apex), yF=y0+rr*bsy*.75;
-  const Tp=yTop-2<ct+bh*.1?[CX+lerp(HW2*.3,D.Fc*.8,.55),ct+1]:[CX+D.Fc*.8,ct+bh*.1], A=[wall+dep,yA], Bt=[wall+dep*(.5-droop*.1),yBot], Fp=[wall-5,yF];
+  const Tp=yTop-2<ct+bh*.1?[CX+NF*1.15,ct]:[CX+D.Fc*.8,ct+bh*.1], A=[wall+dep,yA], Bt=[wall+dep*(.5-droop*.1),yBot], Fp=[wall-5,yF];
   bBot=Math.max(yF,yBot-rr*.3); chestY=yTop+2;
   // obrys biustu: punkty kształtu przez gładką krzywą (okrągło, bez kantów); pełność góry i dołu przesuwa punkty pośrednie
   const P1=[lerp(Tp[0],A[0],.42+.38*uf),lerp(Tp[1],yA,.55)], P2=[A[0],yA], P3=[A[0]-dep*(.16-.14*Math.min(1,lf)),lerp(yA,yBot,.55)], P4=[lerp(Bt[0],A[0],.25),yBot], P5=[lerp(wall,Bt[0],.35),yBot-(yBot-yF)*.2];
@@ -211,9 +212,9 @@ function side(C,eq={}){
  const X=p=>[CX+p[0],p[1]];
  const nearB=legB.map(X).map(rot(kr*.5)), nearF=legF.map(X).map(rot(kr*.5));
  // plecy: kark, zaokrąglona górna część pleców, wcięcie lędźwi, okrągły pośladek
- const BP=D.Bh+D.pos, back=[[-HW2*.3,headCY+HH*.5],[-lerp(HW2*.44,D.Bc,.62)-D.hunch*.3,ct+bh*.07],[-D.Bc,ct+bh*.27],[-lerp(D.Bw,D.Bc,.25),m.yW-2],[-lerp(D.Bw,BP,.7),lerp(m.yW,m.yH,.45)],[-BP,lerp(m.yW,m.yH,.92)],[-BP*.93,lerp(m.yH,m.yC,.62)],[-lerp(D.tb,BP*.86,.55),m.yC+3]].map(X);
+ const BP=D.Bh+D.pos, back=[[-HW2*.3,headCY+HH*.5],[-NB*.95,headCY+HH*.98],[-NB*1.2,ct-3],[-lerp(NB*1.06,D.Bc,.6)-D.hunch*.3,ct+bh*.08],[-D.Bc,ct+bh*.27],[-lerp(D.Bw,D.Bc,.25),m.yW-2],[-lerp(D.Bw,BP,.7),lerp(m.yW,m.yH,.45)],[-BP,lerp(m.yW,m.yH,.92)],[-BP*.93,lerp(m.yH,m.yC,.62)],[-lerp(D.tb,BP*.86,.55),m.yC+3]].map(X);
  const bel=Math.max(D.Fw,D.Fh)*.95+D.tum;
- const frontT=[[D.tf+1,m.yC],[D.Fh*.92+D.tum*.6,m.yH],[bel,m.yBel+2],[D.Fw*.96+D.tum*.55,lerp(m.yW,m.yBel,.3)],[D.Fc*.97,Math.max(bBot-1,m.yW-bh*.14)],[D.Fc*(bustD?.86:1),chestY],[D.Fc*.8,ct+bh*.1],[lerp(HW2*.3,D.Fc*.8,.55),ct+1],[HW2*.3,headCY+HH*.86]].map(X);
+ const frontT=[[D.tf+1,m.yC],[D.Fh*.92+D.tum*.6,m.yH],[bel,m.yBel+2],[D.Fw*.96+D.tum*.55,lerp(m.yW,m.yBel,.3)],[D.Fc*.97,Math.max(bBot-1,m.yW-bh*.14)],[D.Fc*(bustD?.86:1),chestY],[D.Fc*.8,ct+bh*.1],[NF*1.15,ct],[NF,lerp(headCY+HH*.86,ct,.4)],[HW2*.3,headCY+HH*.86]].map(X);
  const A1=[...back,...nearB], A2=[...nearF,...frontT];
  const body=M(A1[0])+run(A1,[-.25,1],[1,0])+`L${fx(A2[0][0])} ${fx(A2[0][1])}`+run(A2,[.5,-1],[-.2,-1])+`L${CX} ${fx(headCY)}Z`;
  // tylna noga (krok): ciemniejsza, za ciałem
