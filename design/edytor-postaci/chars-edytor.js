@@ -246,9 +246,10 @@ function nudeFoot(cx,k,a,b,rev){const c=(a+b)/2, A=(a-b)/2, P=q=>[cx+k*(c+q[0]),
  const pts=[[A,ANK],...footPts(A),[-A,ANK]].map(P);
  return splC(rev?pts.reverse():pts,[0,1],[0,-1]);}
 // linie bosej stopy: palce (paluch osobno), kostki, ścięgno palucha. X: lokalne u → x
-function footLines(X,A,op=1){  // jedna krótka kreska oddziela paluch, nic więcej (styl jak dłonie)
- const g=GRD, T=toes(A,g), u=T.xi+T.bw+.3;
- return `<path fill="none" stroke="${INK}" stroke-linecap="round" ${NS} stroke-opacity="${fx(.35*op)}" stroke-width="1.1" d="M${X(u)} ${fx(g-.4)}Q${X(u-.1)} ${fx(g-1.6)} ${X(u+.4)} ${fx(g-2.6)}"/>`;}
+function footLines(X,A,op=1){  // lekkie znaki palców jak na dłoni: kreska przy paluchu i dwie krótsze dalej, obrys zostaje gładki
+ const g=GRD, T=toes(A,g), u=T.xi+T.bw+.3, L=(o2,w)=>`fill="none" stroke="${INK}" stroke-linecap="round" ${NS} stroke-opacity="${fx(o2*op)}" stroke-width="${w}"`;
+ let d='';for(let i=1;i<3;i++){const v=u+T.w*i*1.05;d+=`M${X(v)} ${fx(g-.9-i*.4)}l${fx(+X(v+.3)-X(v))} -1.3`;}
+ return `<path ${L(.35,1.1)} d="M${X(u)} ${fx(g-.4)}Q${X(u-.1)} ${fx(g-1.6)} ${X(u+.4)} ${fx(g-2.6)}"/><path ${L(.25,1)} d="${d}"/>`;}
 // zamknięty obrys buta: górna krawędź (top, dip = ugięcie do środka), cholewa po nodze (hf = połowa nogi na wysokości y), stopa
 function shoeD(X,A,hf,top,o={},dip=0){
  const t=o.t??1.3, O=FOOT_OUT(A,t), I=FOOT_IN(A,t), f=footPts(A,o);
@@ -811,6 +812,15 @@ function prepC(C){
  if(siwy>0) L.hair=mixHex(L.hair,'#d4cfc2',Math.min(1,siwy));
  return c;
 }
+// dłoń: kulka jak dotąd, do tego lekkie znaki. open = luźna (kciuk z przodu od strony ciała, dwie kreski palców na dole),
+// fist = pięść na rękojeści (palce owinięte poziomymi kreskami, kciuk łukiem na wierzchu). side: +1 gdy środek ciała jest po prawej.
+function hand(x,y,fr,skin,side,mode){x=+x;y=+y;const P=(a,b)=>`${fx(x+side*a*fr)} ${fx(y+b*fr)}`, L=op=>`fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="1.1" stroke-linecap="round" ${NS}`;
+ if(mode==='fist') return `<circle ${o(skin)} cx="${fx(x)}" cy="${fx(y)}" r="${fr}"/>`
+  +`<path ${L(.45)} d="M${P(-.72,-.22)}Q${P(-.2,-.32)} ${P(.3,-.18)}M${P(-.8,.18)}Q${P(-.25,.1)} ${P(.28,.22)}M${P(-.62,.56)}Q${P(-.2,.5)} ${P(.22,.6)}"/>`
+  +`<path ${L(.5)} d="M${P(.78,-.5)}Q${P(.45,-.78)} ${P(-.05,-.55)}"/>`;
+ return `<ellipse ${o(skin)} transform="rotate(${-side*28} ${fx(x+side*fr*.86)} ${fx(y-fr*.2)})" cx="${fx(x+side*fr*.86)}" cy="${fx(y-fr*.2)}" rx="${fx(fr*.36)}" ry="${fx(fr*.6)}"/>`
+  +`<circle ${o(skin)} cx="${fx(x)}" cy="${fx(y)}" r="${fr}"/>`
+  +`<path ${L(.35)} d="M${P(-.18,.96)}L${P(-.12,.5)}M${P(.24,.92)}L${P(.22,.48)}"/>`;}
 function figure(C,eq,vb){
  C=prepC(C);
  // Styl „pół-chibi”: większa głowa, krótsze nogi (tułów niżej), krótsza szyja — budowa z parametrów postaci.
@@ -948,22 +958,22 @@ function figure(C,eq,vb){
   const gx=cx-6, gdx=gx-SR[0], g1=[gx,SR[1]+Math.sqrt(Math.max(0,(reach*1.05)**2-gdx*gdx))], g2=[g1[0]+dv[0]*fr*1.75,g1[1]+dv[1]*fr*1.75];
   s+=`<path ${o(colG)} d="${limb(SR,[g1[0]-fr*.3,g1[1]-fr*.4],arm,16,1)}"/>`;
   s+=`<g transform="translate(${g1[0]} ${g1[1]}) rotate(${ang}) scale(${wS.toFixed(2)})">${weapon(eq.weapon)}</g>`;
-  s+=`<circle ${o(Lk.skin)} cx="${g1[0]}" cy="${g1[1]}" r="${fr}"/><path ${ln(INK,.5,1.2)} d="M${g1[0]-fr*.5} ${g1[1]-fr*.25}h${fr}"/>`;
+  s+=hand(g1[0],g1[1],fr,Lk.skin,g1[0]<cx?1:-1,'fist');
   s+=`<path ${o(colG)} d="${limb(SL,[g2[0]+fr*.4,g2[1]-fr*.2],arm,16,-1)}"/>`;
-  s+=`<circle ${o(Lk.skin)} cx="${g2[0].toFixed(1)}" cy="${g2[1].toFixed(1)}" r="${fr}"/><path ${ln(INK,.5,1.2)} d="M${(g2[0]-fr*.5).toFixed(1)} ${(g2[1]-fr*.25).toFixed(1)}h${fr}"/>`;
+  s+=hand(g2[0],g2[1],fr,Lk.skin,g2[0]<cx?1:-1,'fist');
  } else if(U){
   s+=armFill.join('')+armSoft;
   if(!O&&eq.weapon!=='none') s+=`<g transform="translate(${rH[0]} ${rH[1]}) rotate(${-8+(P.wR||0)}) scale(${(wS*(P.wS??1)).toFixed(2)})">${weapon(eq.weapon)}</g>`;
-  if(!O) s+=`<circle ${o(Lk.skin)} cx="${rH[0]}" cy="${rH[1]}" r="${fr}"/><path ${ln(INK,.5,1.2)} d="M${rH[0]-fr*.5} ${rH[1]-fr*.25}h${fr}"/>`;
-  if(!O) s+=`<circle ${o(Lk.skin)} cx="${lH[0]}" cy="${lH[1]}" r="${fr}"/>`;
+  if(!O) s+=hand(rH[0],rH[1],fr,Lk.skin,1,eq.weapon!=='none'||eq.fist?'fist':'open');
+  if(!O) s+=hand(lH[0],lH[1],fr,Lk.skin,-1,left!=='none'||eq.fist?'fist':'open');
  } else {
   const ARMD=(S,H,sign)=>{if(!eq.rolled)return `<path ${o(colG)} d="${limb(S,H,arm,V2?5:10,sign)}"/>`;
    const M=[S[0]+(H[0]-S[0])*.48,S[1]+(H[1]-S[1])*.48];
    return `<path ${o(Lk.skin)} d="${limb(S,H,arm*.82,V2?5:10,sign)}"/><path ${o(colG)} d="${limb(S,M,arm*1.08,3,sign)}"/>`;};
   s+=ARMD(SR,[rH[0],rH[1]-fr*.5],1);
   if(!O&&eq.weapon!=='none') s+=`<g transform="translate(${rH[0]} ${rH[1]}) rotate(${-8+(P.wR||0)}) scale(${(wS*(P.wS??1)).toFixed(2)})">${weapon(eq.weapon)}</g>`;
-  if(!O) s+=`<circle ${o(Lk.skin)} cx="${rH[0]}" cy="${rH[1]}" r="${fr}"/><path ${ln(INK,.5,1.2)} d="M${rH[0]-fr*.5} ${rH[1]-fr*.25}h${fr}"/>`;
-  s+=ARMD(SL,[lH[0],lH[1]-fr*.5],-1)+(O?'':`<circle ${o(Lk.skin)} cx="${lH[0]}" cy="${lH[1]}" r="${fr}"/>`);
+  if(!O) s+=hand(rH[0],rH[1],fr,Lk.skin,1,eq.weapon!=='none'||eq.fist?'fist':'open');
+  s+=ARMD(SL,[lH[0],lH[1]-fr*.5],-1)+(O?'':hand(lH[0],lH[1],fr,Lk.skin,-1,left!=='none'||eq.fist?'fist':'open'));
  }
  if(V2&&eq.armor!=='plate'&&!two) s+=bust2(C.body,cx,ct,bh,colG,'fill')+bust2(C.body,cx,ct,bh,colG,'lines',id+'m');  // biust: wypełnienie tym samym materiałem, linie tylko poza rękami  // biust: wypełnienie tym samym materiałem, linie tylko poza rękami
  if(!O&&left!=='none') s+=`<g transform="translate(${(lH[0]+3+(P.iX||0)).toFixed(1)} ${(lH[1]-4+(P.iY||0)).toFixed(1)}) rotate(${P.iR||0}) scale(${(P.iS??1)}) scale(${(1+(sw-50)/100).toFixed(2)})">${shield(left,Lk)}</g>`;  // tarcza trzymana w lewej dłoni
