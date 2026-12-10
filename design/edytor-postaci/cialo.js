@@ -23,8 +23,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const M=(p)=>`M${fx(p[0])} ${fx(p[1])}`;
 // gładki obrys: krzywa B-sklejana (C2, bez załamań), punkty lekko odsunięte, żeby krzywa szła blisko nich; końce trafiają dokładnie
 const SMK=.15;
-const run=(pts,t0,t1)=>{const n=pts.length; if(n<3) return splC(pts,t0,t1);
- const Q0=pts.map((p,i)=>{if(i===0||i===n-1)return p;const a=pts[i-1],c=pts[i+1];return [p[0]+SMK*(p[0]-(a[0]+c[0])/2),p[1]+SMK*(p[1]-(a[1]+c[1])/2)];});
+const run=(pts,t0,t1,sk=SMK)=>{const n=pts.length; if(n<3) return splC(pts,t0,t1);
+ const Q0=pts.map((p,i)=>{if(i===0||i===n-1)return p;const a=pts[i-1],c=pts[i+1];return [p[0]+sk*(p[0]-(a[0]+c[0])/2),p[1]+sk*(p[1]-(a[1]+c[1])/2)];});
  const Q=[Q0[0],Q0[0],...Q0,Q0[n-1],Q0[n-1]], f=(u,v,w)=>[u,v,w];let d='';
  for(let j=0;j<Q.length-3;j++){const A=Q[j],B=Q[j+1],C=Q[j+2],E=Q[j+3];
   const b1=[(4*B[0]+2*C[0])/6,(4*B[1]+2*C[1])/6], b2=[(2*B[0]+4*C[0])/6,(2*B[1]+4*C[1])/6], b3=[(B[0]+4*C[0]+E[0])/6,(B[1]+4*C[1]+E[1])/6];
@@ -49,6 +49,8 @@ let RF=null; const refF=()=>RF||(RF=fland(model({body:{...WZOR1},face:{hh:20.5,h
 let RD=null; const refD=()=>RD||(RD=model({body:{...WZOR1},face:{hh:20.5,hw:16},profil:{}}).D);
 // grubość obrysu ciała (kukła): u kobiet cieńsza, suwak body.obrys
 const OW=m=>(m.B.obrys??(m.fem||m.V2?2.6:3.6)).toFixed(2);
+// wygładzanie Taubina (bez kurczenia): usuwa garby i załamania, zostawia duże kształty (pośladek, łopatki); końce stoją
+const gladz=(P,it=4)=>{for(let k=0;k<it*2;k++){const l=k%2?-.53:.5, Q=P.map(p=>p.slice());for(let i=1;i<P.length-1;i++)for(const j of [0,1])P[i][j]=Q[i][j]+l*((Q[i-1][j]+Q[i+1][j])/2-Q[i][j]);}return P;};
 const bump=(y,c,w)=>Math.max(0,1-((y-c)/w)**2);
 
 function model(C){
@@ -67,7 +69,7 @@ function model(C){
  const tW=Math.max(lw*.6,(hp-g)/2*ud), xL=g+tW, kn=Math.max(lw*.52,tW*.58)*(B.kol??1), cf=Math.max(lw*.55,tW*.6)*(B.lyd??1), an=lw*.27*(B.kost??1), xK=Math.max(kn+g+.5,xL*.66+kolX), xA=Math.max(an+g+1,xK*.94);
  // ---- przekroje z boku (model v3, 10.12): każda wartość z jednego suwaka, bez łańcuchów max() ----
  // kształty: lędźwie (wcięcie), brzuch (wysokość, opadanie), pośladki (wysokość, opadanie), głębokość klatki
- const Sk={ledz:B.ledz??.35,brzY:B.brzY??.43,brzOp:B.brzOp??0,posY:B.posY??.575,posOp:B.posOp??0,klG:B.klG??1};
+ const Sk={ledz:B.ledz??.35,brzY:B.brzY??.43,brzOp:B.brzOp??0,posY:B.posY??.575,posOp:B.posOp??0,klG:B.klG??1,pec:B.pec??1,pecY:B.pecY??.45};
  const T=Pf.tulow, hunch=Pf.plecy*3;
  const D={Fc:ch*.68*T*Sk.klG, Bc:ch*.64*T+hunch, Fw:wa*.74*T, Bw:wa*.66*T, Fh:hp*.54*T, Bh:hp*.62*T, tum:tum*1.8, hunch};
  D.BP=D.Bh+hp*.24*pos;                                   // pośladek: najdalej w tył
@@ -462,14 +464,15 @@ function side(C,eq={}){
  const bulB=y=>{const yy=st(y-pSh,254,Sk.posOp);return Math.max(0,tab(PRF,yy,1)-tab(PRB,yy))}, bulF=y=>{const yy=st(y-bA,242,Sk.brzOp);return Math.max(0,tab(PRF,yy,2)-tab(PRFB,yy))};
  const kB=(BP-D.Bh)/(R.BP-R.Bh), kF=D.tum/R.tum;
  const backAt=yr=>{const base=yr>=200&&yr<=290?tab(PRB,yr):tab(PRF,yr,1);return base*fac(LB,yr)+bulB(yr)*kB*SW*Math.sqrt(fac(LB,yr)/fac(LB,254))-(Sk.ledz-.35)*5*bump(yr,214,20)};
- const frontAt=yr=>{const base=yr>=200&&yr<=290?tab(PRFB,yr):tab(PRF,yr,2);return base*fac(LF,yr)+bulF(yr)*kF*SW};
+ const frontAt=yr=>{const base=yr>=200&&yr<=290?tab(PRFB,yr):tab(PRF,yr,2);return base*fac(LF,yr)+bulF(yr)*kF*SW+Sk.pec*D.Fc*.24*(b=>b*b*(3-2*b))(Math.min(1,bump(yr,lerp(146,176,Sk.pecY),30)*1.6))};  // klatka (mięśnie piersiowe): wysunięcie i wysokość
  const ROWS=PRF.map(r=>r[0]);
  const torsoB=ROWS.filter(y=>y<=286).map(y=>[-backAt(y),ym(y)]), legBr=ROWS.filter(y=>y>286).map(y=>[-backAt(y),ym(y)]);
+ const nb=[-NB*1.2,ct-3]; gladz([[-NB*.95,headCY+HH*.98],nb,...torsoB,...legBr],8);  // plecy, pośladek i tył nogi jedną gładką linią
  const legB=[...legBr,[-aw*1.05,257],[-aw*1.3,265],[-aw*.6,GRD]];
  const legF=[[aw+fl-.4,GRD],[aw+fl,265.5],[aw+fl*.55,261.5],[aw*1.1,255],...ROWS.filter(y=>y>286).reverse().map(y=>[frontAt(y),ym(y)])];
  const X=p=>[CX+p[0],p[1]];
  const nearB=legB.map(X).map(rot(kr*.5)); let nearF;
- const back=[[-HW2*.3,headCY+HH*.5],[-NB*.95,headCY+HH*.98],[-NB*1.2,ct-3],...torsoB].map(X);
+ const back=[[-HW2*.3,headCY+HH*.5],[-NB*.95,headCY+HH*.98],nb,...torsoB].map(X);
  let bustD='', bAnc=null, crease='', bBot=ct+bh*.38, chestY=ct+bh*.22;
  if(G&&Pf.biust>0){const S=G.sides[1], T0=PBUST[m.B.btpl]||PBUST.kule, bsy=m.B.bsy??1, rr=S.rr;
   const apex=clamp(T0.apex+(Pf.bSzczyt||0),.2,.9), uf=clamp(T0.uf+(Pf.bGora||0),0,1.3), lf=clamp(T0.lf+(Pf.bDol||0),.1,1.4), droop=Math.max(0,T0.droop+(Pf.bOpad||0));
@@ -479,12 +482,12 @@ function side(C,eq={}){
   bBot=Math.max(yF,yBot-rr*.3); chestY=yTop+2;
   // obrys biustu: punkty kształtu przez gładką krzywą (okrągło, bez kantów); pełność góry i dołu przesuwa punkty pośrednie
   const P1=[lerp(Tp[0],A[0],.42+.38*uf),lerp(Tp[1],yA,.55)], P2=[A[0],yA], P3=[A[0]-dep*(.16-.14*Math.min(1,lf)),lerp(yA,yBot,.55)], P4=[lerp(Bt[0],A[0],.25),yBot], P5=[lerp(wall,Bt[0],.35),yBot-(yBot-yF)*.2];
-  bustD=M(Tp)+run([Tp,P1,P2,P3,P4,P5,Fp],[1,1.4],[-1,-.6])+'Z';
+  const BP0=gladz([Tp,P1,P2,P3,P4,P5,Fp].map(q=>q.slice()),2); bustD=M(Tp)+run(BP0,[1,1.4],[-1,-.6],0)+'Z';  // bez wyostrzania: zaokrąglony czubek
   bAnc={w:wall-CX,pts:[P2,P3,P4].map(q=>[q[0]-CX,q[1]])};
   crease=`<path ${ln(INK,.3,2)} d="M${fx(wall-1)} ${fx(yF-1)}Q${fx(lerp(wall,Bt[0],.6))} ${fx(yBot-rr*.12)} ${fx(lerp(Bt[0],A[0],.6))} ${fx(lerp(yBot,yA,.35))}"/>`;}
  const torsoF=ROWS.filter(y=>y<=286).reverse().map(y=>[frontAt(y),ym(y)]).filter(p=>(!bustD||p[1]>bBot-2||p[1]<chestY)&&p[1]>ct+bh*.1);  // przy szyi bez punktów wzoru: szyja przechodzi w klatkę jednym łukiem (bez guzka na gardle)
  // przód od biustu (talii) do połowy uda: jeden łagodny łuk bez wcięć (bez ostrego kąta pod biustem i między brzuchem a udem)
- {const y0=bustD?bBot-2:yW, y1=lerp(yC,yK,.8), P=[...torsoF,...legF].filter(p=>p[1]>=y0-.01&&p[1]<=y1+.01).sort((a,b)=>a[1]-b[1]), H=[];
+ {const y0=bustD?bBot-2:ct+bh*.18, y1=lerp(yC,yK,.8), P=[...torsoF,...legF].filter(p=>p[1]>=y0-.01&&p[1]<=y1+.01).sort((a,b)=>a[1]-b[1]), H=[];
   // brzuch blisko biustu: łuk zaczyna się od dołu piersi (bez wcięcia); płaski brzuch: zostaje fałd pod biustem
   if(bAnc&&P.length){const bm=Math.max(...P.filter(q=>q[1]<yC).map(q=>q[0])), ap=bAnc.pts[0][0], k=clamp((bm-bAnc.w)/Math.max(1,ap-bAnc.w),0,1)**.6;
    if(k>.05){const an=bAnc.pts.slice(1).map(q=>[lerp(bAnc.w,q[0]-1.2,k),q[1]]).filter(q=>q[1]<P[0][1]-1);P.unshift(...an);P.sort((a,b)=>a[1]-b[1]);
@@ -528,10 +531,11 @@ function side(C,eq={}){
  s+=`<path ${sl(.75,2.2)} d="M${fx(SH[0]-aT*.55)} ${fx(SH[1]+aT*.9)}Q${fx(SH[0])} ${fx(SH[1]-aT*.15)} ${fx(SH[0]+aT*.6)} ${fx(SH[1]+aT*.75)}"/>`;  // bark (mięsień naramienny)
  s+=`<circle ${o(skin)} cx="${fx(Hn[0])}" cy="${fx(Hn[1])}" r="${m.fr}"/>`;
  if(!U||U.S.BT.bare||U.S.BT.open) s+=`<path ${sl(.3,1.2)} d="M${fx(CX+aw*.05)} ${fx(ANK+2)}q1 2 0 3.5"/>`;  // kostka
- if(H.face){const nk=[[CX-HW2*.5,headCY+HH*.44],[CX-HW2*.1,headCY+HH*.5],[CX+HW2*.26,headCY+HH*.84],[CX+HW2*.3,ct],[CX-HW2*.5,ct]];
+ if(H.face){const hw2=Math.max(m.F.hw,m.F.hh*.9), hh=m.F.hh, Q=(x,y)=>fx(100+x)+' '+fx(52+y), bot=(ct-headCY-(P.gy||0))/(hs*(P.gs??1));
+  // szyja zakrywa dół żuchwy: łata w układzie głowy (idzie razem z przesunięciem, obrotem i wielkością głowy), przycięta do ciała
+  const nk=[[-hw2*.62,hh*.4],[-hw2*.1,hh*.5],[hw2*.26,hh*.84],[hw2*.3,bot],[-hw2*.9,bot]];
   s+=`<defs><clipPath id="${id}b"><path d="${body}"/></clipPath></defs><g class="glowa-p" transform="${HT}"><g transform="${HS}"><g class="glowa">${H.face}</g></g></g>`;
-  s+=`<path clip-path="url(#${id}b)" fill="${skin}" d="M${nk.map(p=>fx(p[0])+' '+fx(p[1])).join('L')}Z"/>`;  // szyja zakrywa dół żuchwy: miękkie przejście
-  s+=`<path ${sl(.45,1.4)} d="M${fx(CX+HW2*.3)} ${fx(headCY+HH*.86)}Q${fx(CX+HW2*.05)} ${fx(headCY+HH*.84)} ${fx(CX-HW2*.12)} ${fx(headCY+HH*.66)}"/>`;  // linia żuchwy
+  s+=`<g clip-path="url(#${id}b)"><g transform="${HT}"><g transform="${HS}"><path fill="${skin}" d="M${nk.map(p=>Q(p[0],p[1])).join('L')}Z"/><path fill="none" stroke="${INK}" stroke-opacity=".45" stroke-width="${fx(1.4/hs)}" stroke-linecap="round" ${NS} d="M${Q(hw2*.3,hh*.86)}Q${Q(hw2*.05,hh*.84)} ${Q(-hw2*.12,hh*.66)}"/></g></g></g>`;  // linia żuchwy
   s+=`<g transform="${HT}"><g transform="${HS}">${H.top}</g></g>`;}
  else s+=`<g class="glowa-p" transform="${HT}"><g transform="${HS}"><g class="glowa">${H.head}</g></g></g>`;
  s+='</g>';
