@@ -29,6 +29,7 @@ const BASES=[];
 for(const p of POSTACIE)for(const v of p.w)BASES.push({id:p.id,name:p.name,v:v.k,t:v.t,make:()=>{const C=clone(v.C());C.pose=C.pose||{};return {C,M:mapFromOld(v.m)}}});
 const GAME=[['giermek','Giermek'],['dobromir','Dobromir'],['brunon','Brunon'],['mateusz','Ksiądz Mateusz'],['kupiec','Kupiec'],['rolnik','Rolnik'],['jagna','Jagna (stara)'],['zosia','Zosia'],['marysia','Marysia'],['hanka','Hanka'],['dorota','Dorota'],['agata','Agata'],['kasia','Kasia'],['ewa','Ewa']];
 for(const [k,n] of GAME)BASES.push({id:'gra-'+k,name:n,v:'',t:'z gry',make:()=>{const C=clone(H[k]);C.pose=C.pose||{};C.face.extras=C.face.extras||[];return {C,M:mapFromC(C)}}});
+BASES.push({id:'wzor1',name:'Wzór: Propozycja 1',v:'',t:'kukła ze wzoru',make:()=>{const b=BASES.find(x=>x.id==='bogna').make();b.C.body={...b.C.body,...Cialo.WZOR1};b.C.name='Propozycja 1';return b}});  // ciało dokładnie jak wzór, punkt wyjścia do zmian
 const CHARS=[...new Map(BASES.map(b=>[b.id,b.name])).entries()];
 
 // ---------- opisy kontrolek ----------
@@ -59,8 +60,8 @@ const GROUPS=[
  {n:'Tułów',open:1,k:'tulow',c:[{t:'sub',h:'Z przodu'},R('C.body.sh','Barki',18,42,.5,30,FEM),R('C.body.ch','Klatka piersiowa',16,42,.5,28,FEM),R('C.body.wa','Talia',11,34,.5,18,FEM),R('C.body.hp','Biodra',18,46,.5,32,FEM),R('C.body.wy','Wysokość talii',.36,.58,.005,.44,FEM),
   R('C.body.sw','Barki',24,68,.5,46,MALE),R('C.body.w','Biodra i pas',12,40,.5,26,MALE),R('C.pose.barkX','Barki: rozstaw',-8,10,.1,0),R('C.pose.barkY','Barki: wysokość (+ w dół)',-8,10,.1,0),
   {t:'sub',h:'Z boku'},R('C.profil.tulow','Głębokość tułowia',.6,1.6,.01,1),R('C.body.klG','Głębokość klatki',.6,1.5,.01,1),R('C.profil.plecy','Zaokrąglenie pleców (garb)',-1,3,.01,0),R('C.body.ledz','Wcięcie lędźwi',0,1.2,.01,.35)]},
- {n:'Brzuch',open:1,k:'brzuch',c:[R('C.body.tum','Wielkość brzucha',0,8,.1,0,FEM),R('C.body.belly','Wielkość brzucha',0,26,.5,6,MALE),R('C.body.brzY','Wysokość (+ niżej)',.2,.8,.01,.52),R('C.body.brzOp','Opadanie (fałd nad udami)',0,1,.01,0)]},
- {n:'Pośladki',open:1,k:'posladki',c:[R('C.body.pos','Wielkość',0,2.5,.01,1),R('C.body.posY','Wysokość (+ niżej)',.35,.85,.01,.66),R('C.body.posOp','Opadanie',0,1,.01,0)]},
+ {n:'Brzuch',open:1,k:'brzuch',c:[R('C.body.tum','Wielkość brzucha',0,8,.1,0,FEM),R('C.body.belly','Wielkość brzucha',0,26,.5,6,MALE),R('C.body.brzY','Wysokość (+ niżej)',.15,.75,.01,.43),R('C.body.brzOp','Opadanie (fałd nad udami)',0,1,.01,0)]},
+ {n:'Pośladki',open:1,k:'posladki',c:[R('C.body.pos','Wielkość',0,2.5,.01,1),R('C.body.posY','Wysokość (+ niżej)',.3,.8,.01,.575),R('C.body.posOp','Opadanie',0,1,.01,0)]},
  {n:'Ręce',k:'rece',c:[R('C.body.arm','Grubość rąk',8,32,.5,14),R('C.body.fr','Wielkość dłoni',5,16,.1,9),R('C.profil.reka','Ręka z boku: kąt (°, + do przodu)',-60,120,1,0)]},
  {n:'Nogi',open:1,k:'nogi',c:[{t:'hint',h:'Nogi zmieniają przód i profil naraz (w trybie Kukła).'},
   {t:'sub',h:'Krok'},R('C.body.hy','Wysokość kroku (+ niżej, krótsze nogi)',172,206,.5,s=>s.C.body.v2?186:196),R('C.body.lgap','Prześwit między udami',0,8,.1,0,FEM),R('C.pose.legX','Rozstaw nóg z przodu',-6,10,.1,0),R('C.profil.krok','Krok z boku (rozstaw, °)',0,50,1,0),R('C.profil.unies','Krok z boku: uniesienie przedniej nogi',0,1,.01,0),
