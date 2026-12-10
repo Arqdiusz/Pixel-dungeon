@@ -19,3 +19,8 @@
 --kd-swit-sciana:#3a3c44;--kd-swit-sciana2:#4a4d56;--kd-swit-niebo:#9fb3c2;--kd-swit-niebo2:#c9d6dc;--kd-swit-skora:#c9a690;--kd-swit-skora-c:#a08474;
 --kd-swit-len:#c8c6bc;--kd-swit-len-c:#9e9c94;--kd-swit-pierzyna:#8f8a7c;--kd-swit-pas:#6a4a44;--kd-swit-wlosy:#3a2a22;--kd-swit-drewno:#4a3a30;
 }
+/* v2 (SVG, obłe): dodatkowe odcienie */
+:root{
+--kd-b-skora2:#d6a47e;--kd-b-cien:#8f6248;--kd-b-oczy:#5b6e78;--kd-tusz:#221c16;--kd-cien-cialo:#5a3a2a;
+--kd-sciana-deska:#3a281c;--kd-sciana-deska2:#2e2016;--kd-blask2:#ffd98a;--kd-szum-woda:#6f8a96;
+}
