@@ -1,0 +1,21 @@
+/* Propozycja do theme.css, blok „ręczne”: kolory kadrów (przerywników).
+ * Kadry to grafika nocy, więc nie zmieniają się z motywem: wartość ciemna = jasna.
+ * W JS: Kolor('--kd-…'). */
+:root{
+/* izba nocą */
+--kd-czern:#120c08;--kd-sciana0:#24180f;--kd-sciana1:#33231a;--kd-sciana2:#4a3324;--kd-sciana-lit:#6b4a2e;--kd-cien-sciana:#3a2618;
+--kd-blask:#f2b860;--kd-plomien:#f6d36b;--kd-plomien2:#fff3c0;--kd-wosk:#efe7d2;--kd-wosk-c:#c9bfa6;--kd-zar:#d9532c;--kd-dym:#6e655c;
+--kd-drewno:#8a5f3a;--kd-drewno-j:#a5754b;--kd-drewno2:#6b4a2e;--kd-drewno3:#4a3322;--kd-podloga:#3a281b;
+--kd-zelazo:#5d625f;--kd-zelazo-j:#8b8f8a;--kd-butelka:#2d3d2a;--kd-butelka-j:#4f6a46;--kd-korek:#a5754b;--kd-glina:#9a5f3c;--kd-glina-j:#b8774c;--kd-glina-c:#6e4128;
+/* Bogna */
+--kd-b-skora:#e3b48e;--kd-b-skora-j:#efc9a6;--kd-b-skora-c:#c99470;--kd-b-skora-d:#9c6b4c;--kd-kostki:#d98a78;
+--kd-b-wlosy:#4a3020;--kd-b-wlosy-j:#6b4528;--kd-b-wlosy-d:#2e1d13;--kd-siwe:#8a7a6a;
+--kd-suknia:#7a3a2c;--kd-suknia-j:#96503c;--kd-suknia-c:#5a2a20;--kd-gorset:#3e2018;--kd-pas:#2a1d14;
+--kd-len:#efe7d2;--kd-len-c:#cfc3a4;--kd-len-d:#a39878;--kd-plaszcz:#4a6a8a;--kd-plaszcz-j:#5d81a3;--kd-plaszcz-c:#34506b;
+--kd-oko:#243026;--kd-usta:#a9534a;--kd-usta2:#c0605a;--kd-rumieniec:#d98a78;
+/* Giermek */
+--kd-g-skora:#e8bb92;--kd-g-skora-c:#b98a68;--kd-g-wlosy:#6b4528;--kd-g-wlosy-d:#3b2618;--kd-g-tunika:#3f7a4a;--kd-g-tunika-c:#2c5735;--kd-sylweta:#0c0806;
+/* świt */
+--kd-swit-sciana:#3a3c44;--kd-swit-sciana2:#4a4d56;--kd-swit-niebo:#9fb3c2;--kd-swit-niebo2:#c9d6dc;--kd-swit-skora:#c9a690;--kd-swit-skora-c:#a08474;
+--kd-swit-len:#c8c6bc;--kd-swit-len-c:#9e9c94;--kd-swit-pierzyna:#8f8a7c;--kd-swit-pas:#6a4a44;--kd-swit-wlosy:#3a2a22;--kd-swit-drewno:#4a3a30;
+}

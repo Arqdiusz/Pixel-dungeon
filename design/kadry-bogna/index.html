@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kadry: noc u Bogny</title>
+<meta name="claude:search" content="Projekt przerywników do pikselowej gry RPG: osiem kadrów z płaskich prostokątów, które zastępują okno gry w nocnej scenie po obiedzie. Odtwarzacz z tekstem rozmowy i przyciemnieniem między kadrami, galeria z opisem ujęć i wyborem wariantów A albo B, kopiowanie wyboru. Sceny bez nagości: plecy, cienie na ścianie, gasnąca świeca, świt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="kadry.css">
+<style>
+/* VOICE  arkusz roboczy dla jednej sceny: cichy, zmysłowy, rysunki najważniejsze
+   IDEA   storyboard z pracowni: numerowane kadry na pergaminie, nad nimi ekran gry, w którym scena się odtwarza
+   PICTURE odtwarzacz: kwadratowy kadr (jak okno gry) i okno rozmowy pod nim
+   COLOUR zmienne gry z theme.css (pergamin, skóra, wosk), kadry w nocnej palecie --kd-… z kadry.css
+   TYPE   Cormorant Garamond + Alegreya Sans, jak w grze
+   LAYOUT laptop: odtwarzacz po lewej, opis sceny po prawej; telefon: jedno pod drugim; niżej siatka kadrów */
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}html.ciemny{color-scheme:dark}
+body{margin:0;background:var(--parch);color:var(--ink);font:16px/1.5 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,46px);text-wrap:balance;color:var(--onbg)}
+h2{font-size:32px}h3{font-size:21px}
+p{margin:.3em 0}
+code{font-size:14px;overflow-wrap:anywhere}
+.top{background:var(--leather);color:var(--onbg);padding:28px max(5vw,16px) 30px}
+.top .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:start}
+.top p{color:var(--onbgmut);max-width:62ch}
+.top ul{color:var(--onbgmut);padding-left:1.1em;margin:.6em 0}
+.ekran{background:var(--kd-czern);border:2px solid var(--onbgmut);display:flex;flex-direction:column}
+.kadr{position:relative;aspect-ratio:1/1;overflow:hidden}
+.kadr canvas{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.zaslona{position:absolute;inset:0;background:var(--kd-czern);opacity:0;transition:opacity .45s;pointer-events:none}
+.zaslona.on{opacity:1}
+.rozm{background:var(--parch2);color:var(--ink);border-top:2px solid var(--onbgmut);padding:12px 14px;min-height:118px;display:flex;flex-direction:column;gap:8px}
+.kto{font-weight:800;color:var(--wax-fg);min-height:1.5em}
+.tekst{flex:1}
+.tekst.narr{font-style:italic;color:var(--mut)}
+.nav{display:flex;gap:8px;align-items:center}
+.nav span{flex:1;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+button{font:700 16px 'Alegreya Sans',sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--line);background:var(--parch);color:var(--ink);cursor:pointer;box-shadow:inset 0 -1px 0 var(--line)}
+button:hover{background:var(--parch2)}
+button:focus-visible,.pick input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.gl{background:var(--wax);color:var(--onbg);border-color:var(--waxdk)}
+button:disabled{opacity:.45;cursor:default}
+main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.sek{padding:34px 0 14px;border-bottom:2px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-bottom:16px}
+.sh p{color:var(--mut);max-width:72ch}
+.siatka{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.karta{background:var(--parch2);border:2px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px}
+.karta.wyb{border-color:var(--wax)}
+.karta canvas{width:100%;aspect-ratio:1/1;display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:var(--kd-czern)}
+.karta h3 small{font:600 14px 'Alegreya Sans',sans-serif;color:var(--mut)}
+.karta .opis{font-size:15px;color:var(--mut)}
+.karta .cyt{font-size:15px;border-left:3px solid var(--line);padding-left:8px}
+.nowy{font-size:13px;font-weight:800;color:var(--wax-fg)}
+.pick{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}
+.pick input{width:22px;height:22px;accent-color:var(--wax);margin:0}
+.dwa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.dwa ul{padding-left:1.1em;margin:.4em 0}
+.dwa li{margin:.25em 0}
+.pasek{position:fixed;left:0;right:0;bottom:0;background:var(--leather);color:var(--onbg);padding:10px max(3vw,16px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;z-index:5}
+.pasek span{flex:1;min-width:14em}
+@media(max-width:980px){.siatka{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr)}.dwa{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.siatka{gap:10px}.karta{padding:8px}}
+@media(prefers-reduced-motion:reduce){.zaslona{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="ekran" aria-label="Odtwarzacz sceny">
+    <div class="kadr"><canvas id="cv" width="128" height="128" role="img" aria-label="Kadr sceny"></canvas><div class="zaslona" id="zas"></div></div>
+    <div class="rozm">
+      <div class="kto" id="kto"></div>
+      <div class="tekst" id="tekst"></div>
+      <div class="nav"><button id="wstecz">Wstecz</button><span id="licz"></span><button class="gl" id="dalej">Dalej</button></div>
+    </div>
+  </div>
+  <div>
+    <h1>Kadry: noc u Bogny</h1>
+    <p>Propozycja przerywników do części 3 „Obiadu u Bogny”, po wyborze „Zostanę.”. Nie film, tylko nieruchome kadry w miejscu okna gry, a pod nimi zwykłe okno rozmowy. Jedyny ruch to migotanie świecy, między kadrami krótkie przyciemnienie.</p>
+    <ul>
+      <li>Bogna rozbiera się tylko tyłem: plecy do pasa albo cień na lnianej zasłonie.</li>
+      <li>Przodem tylko okryta: lniana koszula zsunięta z ramienia albo płaszcz kąpielowy z łaźni.</li>
+      <li>Sama noc to cienie na ścianie, ubrania na podłodze i gasnąca świeca. Potem od razu świt.</li>
+      <li>Kadr 128×128 pikseli z płaskich prostokątów, w palecie nocy; wygląda tak samo w jasnym i ciemnym motywie.</li>
+    </ul>
+    <p>Odtwarzacz pokazuje warianty zaznaczone niżej. Teksty oznaczone „nowy” czekają na akceptację, reszta jest z <code>BOGNA-WIECZERZA.md</code>.</p>
+  </div>
+</div></header>
+
+<main>
+<section class="sek">
+  <div class="sh"><h2>Kadry po kolei</h2><p>Przy kadrach 4 i 5 wybierz wariant. Kliknięcie kadru otwiera go w odtwarzaczu.</p></div>
+  <div class="siatka" id="siatka"></div>
+</section>
+
+<section class="sek">
+  <div class="dwa">
+    <div>
+      <h2>Jak to działa w grze</h2>
+      <ul>
+        <li>Kadr zajmuje okno gry (kwadrat), w pionie i w poziomie. Okno rozmowy i przyciski Dalej/Wstecz zostają jak w <code>DIALOG.md</code>.</li>
+        <li>Przejście: przyciemnienie 0,45 s (<code>--zaslona</code>), po kadrze 7 sekunda czerni i od razu świt o 6:00.</li>
+        <li>Nowy plik, np. <code>kadry-v56.js</code>: <code>Kadry.pokaz('swit')</code> wołane w kwestiach sceny. Ten sam silnik posłuży potem dla Jagny (R3, wieczory) i pożegnania Dobromira.</li>
+        <li>W Opcjach przełącznik „Kadry intymne: pokazuj / tylko przyciemnienie”. Wyłączone dają dzisiejsze zachowanie.</li>
+        <li>Pominięcie: przytrzymanie Dalej przeskakuje do świtu.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Granice</h2>
+      <ul>
+        <li>Żadnej nagości z przodu, żadnego kadru samego aktu. Między kadrem z koszulą a świtem są tylko cienie i świeca.</li>
+        <li>Plecy kończą się na suknię zsuniętą na biodra, dłonie ją trzymają.</li>
+        <li>Giermek widziany z tyłu albo jako cień, zawsze dorosły, nigdy przodem w łóżku poza snem o świcie.</li>
+        <li>Dekolt koszuli zakrywa dłoń Bogny; płaszcz kończy się nad piersiami, ręce skrzyżowane pod nimi.</li>
+        <li>Siwe pasmo we włosach i kurze łapki: Bogna jest dojrzałą kobietą, nie dziewczyną z łaźni.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="pasek"><span id="wybor"></span><button id="kopiuj">Kopiuj wybór</button></div>
+
+<script src="kadry.js"></script>
+<script>
+{
+// kadry: k = klucz w Kadry, w = warianty; kroki: kolejne kwestie odtwarzacza
+const KADRY = [
+  {n:1,t:'Dłoń',k:'dlon',o:'Zbliżenie stołu po obiedzie: nalewka, dwa kubki, świeca. Dłoń Bogny na dłoni Giermka, kostki zaczerwienione od wody.'},
+  {n:2,t:'Klucz',k:'klucz',o:'Drzwi izby z bliska. Ręka Giermka w zielonym rękawie przekręca klucz. Światło świecy z lewej.'},
+  {n:3,t:'Chusta',k:'chusta',o:'Bogna tyłem, jeszcze ubrana, rozwiązuje chustę. Sznurowanie gorsetu na plecach, uniesione łokcie.',nowy:1},
+  {n:4,t:'Suknia',w:[
+    {k:'plecy',l:'A',t:'Plecy',o:'Suknia zsunięta do bioder, nagie plecy, włosy przerzucone przez ramię. Światło z lewej rysuje łopatki i kręgosłup.'},
+    {k:'zaslona',l:'B',t:'Zasłona',o:'Lniana zasłona z łaźni, za nią świeca i sam cień Bogny. Suknia przewieszona przez drążek, Giermek w cieniu z przodu.'}],nowy:1},
+  {n:5,t:'Przodem',w:[
+    {k:'koszula',l:'A',t:'Koszula',o:'Lniana koszula zsunięta z jednego ramienia, dłoń przytrzymuje ją na piersi. Rozpuszczone włosy, półuśmiech.'},
+    {k:'plaszcz',l:'B',t:'Płaszcz',o:'Wełniany płaszcz kąpielowy z łaźni, opuszczony z obu ramion, ręce skrzyżowane. Odważniej, ale nadal okryta.'}],nowy:1},
+  {n:6,t:'Cienie',k:'cienie',o:'Dwa cienie na ścianie tuż przed pocałunkiem, kołyszą się z płomieniem. Na podłodze tunika, pas, suknia i chusta.'},
+  {n:7,t:'Świeca',k:'gasnie',o:'Czerń, zgaszony knot, smuga dymu. Tu kończy się noc.'},
+  {n:8,t:'Świt',k:'swit',o:'Szare światło z okna. Giermek śpi pod pierzyną, Bogna w koszuli siedzi tyłem na brzegu łóżka i zaplata warkocz.',nowy:1},
+];
+const KROKI = [
+  {n:1,kto:'',tx:'Bogna kładzie dłoń na Twojej. Jest ciepła i szorstka od wody.'},
+  {n:1,kto:'Giermek',tx:'„Zostanę.”'},
+  {n:2,kto:'Bogna',tx:'„Zamknij drzwi na klucz.”'},
+  {n:3,kto:'',tx:'Bogna odwraca się plecami i rozwiązuje chustę. Włosy ma dłuższe, niż myślałeś.',nowy:1},
+  {n:4,kto:'',v:{plecy:'Suknia zsuwa się jej z ramion aż do bioder. Bogna nie odwraca głowy.',zaslona:'Za lnianą zasłoną świeca rysuje jej cień. Suknia wisi już na drążku.'},nowy:1},
+  {n:5,kto:'',v:{koszula:'Narzuca lnianą koszulę i odwraca się do Ciebie.',plaszcz:'Narzuca wełniany płaszcz z łaźni i odwraca się do Ciebie.'},nowy:1},
+  {n:5,kto:'Bogna',tx:'„Długo jeszcze będziesz tak stał?”',nowy:1},
+  {n:6,kto:'',tx:'Świeca dogasa, a na dole cicho szumi woda w rurach łaźni.'},
+  {n:7,kto:'',tx:'Reszta nocy zostaje między wami.'},
+  {n:8,kto:'',tx:'Budzi Cię szare światło. Bogna siedzi na brzegu łóżka i zaplata warkocz.',nowy:1},
+  {n:8,kto:'Bogna',tx:'„Wyjdziesz tylnymi drzwiami. I to się nie zdarzyło. Rozumiesz?”'},
+];
+const MK='kadry-bogna-wybor';
+let wyb={4:'plecy',5:'koszula'};
+try{Object.assign(wyb,JSON.parse(localStorage.getItem(MK)||'{}'))}catch(e){}
+const $=id=>document.getElementById(id);
+const kluczKadru=n=>{const k=KADRY[n-1];return k.k||wyb[n]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// galeria
+const cyt=n=>KROKI.filter(s=>s.n===n).map(s=>`<p class="cyt">${s.kto?'<b>'+esc(s.kto)+':</b> ':''}${esc(s.tx||Object.values(s.v).join(' / '))}</p>`).join('');
+$('siatka').innerHTML=KADRY.flatMap(k=>k.w?k.w.map(w=>`<article class="karta" data-n="${k.n}" data-k="${w.k}">
+  <canvas width="128" height="128" data-k="${w.k}" role="img" aria-label="Kadr ${k.n}${w.l}: ${esc(w.t)}"></canvas>
+  <h3>${k.n}${w.l}. ${esc(w.t)} <small>${esc(k.t)}</small></h3>
+  <p class="opis">${esc(w.o)}</p>
+  <p class="cyt">${esc(KROKI.find(s=>s.n===k.n&&s.v).v[w.k])}</p>
+  ${k.nowy?'<span class="nowy">nowy tekst</span>':''}
+  <label class="pick"><input type="radio" name="w${k.n}" value="${w.k}" ${wyb[k.n]===w.k?'checked':''}> Wybieram ${k.n}${w.l}</label>
+</article>`):[`<article class="karta" data-n="${k.n}" data-k="${k.k}">
+  <canvas width="128" height="128" data-k="${k.k}" role="img" aria-label="Kadr ${k.n}: ${esc(k.t)}"></canvas>
+  <h3>${k.n}. ${esc(k.t)}</h3>
+  <p class="opis">${esc(k.o)}</p>
+  ${cyt(k.n)}
+  ${k.nowy?'<span class="nowy">nowy tekst</span>':''}
+</article>`]).join('');
+
+// odtwarzacz
+let i=0,t=0,obecny=null;
+const cv=$('cv'),zas=$('zas');
+const tekstKroku=s=>s.tx||s.v[kluczKadru(s.n)];
+function pokaz(nowy){
+  const s=KROKI[i],k=kluczKadru(s.n);
+  $('kto').textContent=s.kto;
+  const tx=$('tekst');tx.textContent=tekstKroku(s);tx.className='tekst'+(s.kto?'':' narr');
+  $('licz').textContent=`kadr ${s.n} z 8 · ${i+1}/${KROKI.length}`;
+  $('wstecz').disabled=i===0;$('dalej').textContent=i===KROKI.length-1?'Od nowa':'Dalej';
+  if(k!==obecny){
+    if(obecny&&nowy!==false){zas.classList.add('on');setTimeout(()=>{obecny=k;Kadry.rysuj(cv,k,t);zas.classList.remove('on')},s.n===8?950:450)}
+    else{obecny=k;Kadry.rysuj(cv,k,t)}
+  }
+}
+$('dalej').onclick=()=>{i=i===KROKI.length-1?0:i+1;pokaz()};
+$('wstecz').onclick=()=>{if(i>0){i--;pokaz()}};
+document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight'){$('dalej').click()}else if(e.key==='ArrowLeft'){$('wstecz').click()}});
+$('siatka').addEventListener('click',e=>{
+  const r=e.target.closest('input[type=radio]');
+  if(r){wyb[r.name.slice(1)]=r.value;try{localStorage.setItem(MK,JSON.stringify(wyb))}catch(_){};oznacz();obecny=null;pokaz(false);return}
+  const c=e.target.closest('canvas');if(!c)return;
+  const n=+c.closest('.karta').dataset.n;
+  if(KADRY[n-1].w){wyb[n]=c.dataset.k;try{localStorage.setItem(MK,JSON.stringify(wyb))}catch(_){};const inp=c.closest('.karta').querySelector('input');if(inp)inp.checked=true;oznacz()}
+  i=KROKI.findIndex(s=>s.n===n);pokaz();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
+function oznacz(){
+  for(const a of document.querySelectorAll('.karta')){const n=+a.dataset.n;a.classList.toggle('wyb',!!KADRY[n-1].w&&wyb[n]===a.dataset.k)}
+  const l=n=>KADRY[n-1].w.find(w=>w.k===wyb[n]);
+  $('wybor').textContent=`Wybór: 4${l(4).l} ${l(4).t}, 5${l(5).l} ${l(5).t}`;
+}
+$('kopiuj').onclick=async()=>{const s=$('wybor').textContent;try{await navigator.clipboard.writeText('Kadry noc u Bogny. '+s);$('kopiuj').textContent='Skopiowano'}catch(e){$('kopiuj').textContent='Zaznacz i skopiuj tekst obok'}setTimeout(()=>$('kopiuj').textContent='Kopiuj wybór',2000)};
+
+// migotanie świecy: odtwarzacz i miniatury
+const ruch=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mini=[...document.querySelectorAll('.karta canvas')];
+function klatka(){mini.forEach(c=>Kadry.rysuj(c,c.dataset.k,t));if(obecny&&!zas.classList.contains('on'))Kadry.rysuj(cv,obecny,t)}
+if(ruch)setInterval(()=>{t++;klatka()},180);
+
+// motyw strony jak w grze (html.ciemny), z widoku albo przeglądarki
+function motyw(){const vt=document.documentElement.dataset.theme;document.documentElement.classList.toggle('ciemny',vt?vt==='dark':matchMedia('(prefers-color-scheme: dark)').matches)}
+new MutationObserver(motyw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',motyw);
+motyw();oznacz();klatka();pokaz(false);
+}
+</script>
+</body>
+</html>
