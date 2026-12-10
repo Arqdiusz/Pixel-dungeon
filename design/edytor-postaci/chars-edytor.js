@@ -235,9 +235,7 @@ function footPts(A,o={}){
   case 'point': front=[[xo+t+L*.45,263.2+L*.08],[xo+1+t+L,g-1.4-L*.12],[A+2+t+L*.25,g-.3],[-A+.6,g],[xi-t*.8+.2,g-1.2]]; break;
   case 'square': front=[[xo+.4+t,262.6],[xo+.6+t,g-.8],[A+2+t,g-.1],[-A,g],[xi-.2-t,g-.6]]; break;
   case 'round': front=[[xo+t,262.8],[xo-1+t,g-1.9],[A-.4,g-.8],[-A+.8,g],[xi-t*.8+.2,g-1.3]]; break;
-  default:{const T=toes(A,g), P=[[xo,262.6]];
-   for(let i=T.tip.length-1;i>=0;i--){P.push(T.tip[i]); if(i>0){const x=i===1?xi+T.bw:xi+T.bw+T.w*(i-1), y=Math.min(T.tip[i][1],T.tip[i-1][1])-(i===1?1:.6); P.push([x,y]);}}
-   front=[...P,[xi+.2,g-1.3]];}
+  default: front=[[xo,262.4],[xo-.6,g-1.9],[A+.6,g-.9],[-A+.4,g],[xi+.1,g-1.4]];  // miękka, zaokrąglona stopa bez osobnych palców (jak kulka dłoni), skos palców zostaje
  }
  return [...FOOT_OUT(A,t).slice(1),...front,...FOOT_IN(A,t).slice(0,-1)];
 }
@@ -248,13 +246,9 @@ function nudeFoot(cx,k,a,b,rev){const c=(a+b)/2, A=(a-b)/2, P=q=>[cx+k*(c+q[0]),
  const pts=[[A,ANK],...footPts(A),[-A,ANK]].map(P);
  return splC(rev?pts.reverse():pts,[0,1],[0,-1]);}
 // linie bosej stopy: palce (paluch osobno), kostki, ścięgno palucha. X: lokalne u → x
-function footLines(X,A,op=1){
- const g=GRD, T=toes(A,g), L=`fill="none" stroke="${INK}" stroke-linecap="round" ${NS}`;
- let d=`M${X(T.xi+T.bw)} ${fx(g-.9)}Q${X(T.xi+T.bw-.2)} ${fx(g-2.4)} ${X(T.xi+T.bw+.5)} ${fx(g-3.4)}`;  // paluch
- for(let i=1;i<4;i++){const u=T.xi+T.bw+T.w*i, y=T.tip[i][1]-1.1;d+=`M${X(u)} ${fx(y)}l${fx(+X(u+.5)-X(u))} -1.8`;}
- const nx=T.tip[0][0], nail=`M${X(nx-1.1)} ${fx(g-1.2)}Q${X(nx)} ${fx(g-2.6)} ${X(nx+1.1)} ${fx(g-1.2)}`;
- return `<path ${L} stroke-opacity="${fx(.4*op)}" stroke-width="1" d="${d}"/>`
-  +`<path ${L} stroke-opacity="${fx(.22*op)}" stroke-width=".9" d="${nail}M${X(A-.2)} 252.4q${fx(X(A+.7)-X(A-.2))} 1.2 0 2.6M${X(-A+.5)} 252.2q${fx(X(-A-.4)-X(-A+.5))} 1 0 2.2M${X(-A+1.4)} 255.4Q${X(-A+1.8)} 259.5 ${X(T.xi+T.bw*.7)} 263"/>`;}
+function footLines(X,A,op=1){  // jedna krótka kreska oddziela paluch, nic więcej (styl jak dłonie)
+ const g=GRD, T=toes(A,g), u=T.xi+T.bw+.3;
+ return `<path fill="none" stroke="${INK}" stroke-linecap="round" ${NS} stroke-opacity="${fx(.35*op)}" stroke-width="1.1" d="M${X(u)} ${fx(g-.4)}Q${X(u-.1)} ${fx(g-1.6)} ${X(u+.4)} ${fx(g-2.6)}"/>`;}
 // zamknięty obrys buta: górna krawędź (top, dip = ugięcie do środka), cholewa po nodze (hf = połowa nogi na wysokości y), stopa
 function shoeD(X,A,hf,top,o={},dip=0){
  const t=o.t??1.3, O=FOOT_OUT(A,t), I=FOOT_IN(A,t), f=footPts(A,o);
