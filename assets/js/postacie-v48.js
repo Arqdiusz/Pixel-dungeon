@@ -15,6 +15,7 @@
   const NONE = { helm: 'none', pants: 'leather', weapon: 'none', left: 'none', boots: 'shoes' };
   const man = (name, body, face, look, eq) => ({ name, body, face: { ears: 1, extras: [], ...face }, look: { beard: null, herald: H.rolnik.look.herald, herald2: H.rolnik.look.herald2, ...look }, eq: { ...NONE, pants: 'worn', boots: 'lapcie', ...eq } });
   function heroes() {
+    H.giermek.look = { ...H.giermek.look, skin: K('--pg-giermek-skora') || H.giermek.look.skin, hair: K('--pg-giermek-wlosy') || H.giermek.look.hair };  // v56.1: kolory Giermka ze zmiennych
     H.bogna = {  // v56: ustawienia autora z edytora (10.12, wspólny model ciała, cialo:true): ciało, twarz, profil i strój jak w edytorze
       name: 'Bogna, gospodyni łaźni', cialo: true,
       body: {"ct":88,"hy":183,"wy":0.365,"hipHigh":true,"lw":16,"arm":13,"fr":7.2,"hs":1.01,"nk":5.8,"h":0.92,"fem":true,"v2":true,"sw":30,"w":18,"belly":0,"sh":21.5,"ch":17.5,"wa":18.5,"hp":28.5,"bsz":0.78,"btpl":"rozchylone","tusza":0.24,"mies":0,"obrys":1.9,"klG":0.86,"ledz":0.97,"tum":2.6,"brzY":0.39,"brzOp":0.77,"pos":1.74,"posY":0.59,"posOp":0.83,"bgap":1.1,"btilt":-2,"blift":8.6,"bdx":1.4,"bsy":1.3,"basz":0.03,"bsx":1.21,"bdy":2,"pec":1.1,"pecY":0.22,"lgap":0,"udo":0.9,"udoP":0.83,"kol":1,"kolX":1,"lyd":0.94,"lydY":0.34,"kost":0.86,"nw":0.85},

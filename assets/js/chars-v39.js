@@ -30,12 +30,13 @@ const FEM_BUSTS=['drobne','rozchylone','zlaczone','lezki','kule','plaskie','plyt
 function femType(t,v){const [,o,bt]=t,m=v[1],b={...o};for(const k of ['ch','wa','hp'])b[k]=o[k]*m.w;b.sh=o.sh*(1+(m.w-1)*.6);b.tum=(o.tum||0)+(m.tum||0);
  return {...FEM_B0,...b,lw:13*m.lw,arm:13*m.arm,fr:9*(1+(m.w-1)*.5),nk:5+(m.nk||0),bsz:Math.max(.08,Math.min(1,.45+m.bsz+(o.tum?.15:0))),btpl:bt,_hw:m.hw}}
 const HEROES={
- giermek:{name:'Giermek',cialo:true,note:'Młody rycerz, twardziel: przeciętna sylwetka, wąska kanciasta szczęka z dołkiem w brodzie, rzymski nos, spojrzenie spod powiek z uniesioną brwią, półuśmiech, krótkie włosy, piegi i zarost wzdłuż linii żuchwy. Ustawienia z edytora od autora (10.12).',
-  body:{sw:37.42,w:26.14,belly:6.75,hy:180.6,lw:18.38,arm:12.01,fr:10.33,hs:1.105,nk:9,h:1.1,nw:1.01,ct:96.9},
-  face:{hw:15.2,hh:21.5,jaw:4.4,jawW:0.82,jawShape:'square',chin:0.38,eyes:'hero',brow:-0.41,browW:2.5,browArch:1.9,mouth:'halfsmile',nose:'n_roman',ears:1,extras:['cleft','freckles'],tf:{oczy:{d:-0.8,sy:1.23,r:-12,o:5}},browUp:-1.7},
-  look:{skin:'#edd0b6',hair:'#6b4528',style:'short',beard:'jawline',herald:'#3f7a4a',herald2:'#d9b55a'},
+ giermek:{name:'Giermek',cialo:true,note:'Młody rycerz, twardziel: szczupły, wąska kanciasta szczęka z dołkiem w brodzie, rzymski nos, spojrzenie spod powiek z uniesioną brwią, półuśmiech, krótkie włosy, piegi i zarost wzdłuż linii żuchwy. v56.1: ustawienia autora z edytora (10.12, wspólny model ciała).',
+  body:{sw:35,w:20,belly:2.5,ct:102,hy:180,lw:15.5,arm:18,fr:13.9,hs:1.05,nk:8,h:1.06,nw:1.14,tusza:0.38,pec:1.49,pecY:0,klG:1.1,mies:0.81,ledz:0.32,brzY:0.24,brzOp:0.14,pos:1.76,obrys:2.8,posY:0.53,posOp:0.51,lydY:0.35,kost:1.33},
+  face:{hw:16.3,hh:22,jaw:0,jawW:0.8,jawShape:'square',chin:0.4,eyes:'hero',brow:-0.15,browW:2.5,browArch:1.6,mouth:'halfsmile',nose:'n_roman',ears:1,extras:['freckles','cleft'],tf:{}},
+  look:{skin:'#e8bb92',hair:'#6b4528',style:'short',beard:'jawline',herald:'#3f7a4a',herald2:'#d9b55a'},  // v56.1: skóra i włosy nadpisywane z --pg-giermek-… w postacie-v48.js
   eq:{helm:'none',armor:'tunic',pants:'worn',weapon:'short',left:'none'},
-  pose:{rA:-4,rL:1.08,lA:4,barkX:1.8,barkY:-9.2,gx:-2.8,gr:6,gs:0.86,wR:20,wS:1.02,iX:-2.5}},
+  pose:{barkX:-2.9,barkY:-0.4,wS:1.15,wR:0,iX:8.5,iR:37},
+  profil:{tulow:0.83,plecy:2.21,unies:0,stopa:1.2,glowaX:0.6,pochyl:1}},
  dobromir:{name:'Pan Dobromir',note:'Szeroki w barkach, z lekkim brzuszkiem. Spokojne, zmrużone oczy, duży nos, siwa broda.',
   body:{sw:52,w:29,belly:7,ct:93,hy:196,lw:18,arm:22,fr:12,hs:.93,nk:4,h:1.05},
   face:{hw:18,hh:21,jaw:4,eyes:'narrow',brow:.35,mouth:'flat',nose:'big',ears:1.1,extras:['wrinkles']},

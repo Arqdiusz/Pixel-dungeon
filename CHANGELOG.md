@@ -5,6 +5,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v56.1 — Giermek z nowymi ustawieniami z edytora ✅
+
+**Data:** 2026-12-10
+
+- Giermek (`Chars39.HEROES.giermek`) według aktualnego JSON-a Arka z edytora postaci: szczuplejszy (barki 35, talia 20, mały brzuch), wyższa klatka i dłuższe ręce, mięśnie 0,81, wysunięta klatka z boku, pełniejsze pośladki, mocniejsze kostki, grubszy obrys; szersza twarz bez cofniętej żuchwy, brwi niżej uniesione, bez przesunięć oczu; nowa poza (barki, broń trzymana niżej i bardziej pochylona) i profil (tułów, plecy, stopa, głowa).
+- Skóra cieplejsza (`--pg-giermek-skora`), włosy bez zmian (`--pg-giermek-wlosy`), kolory ze zmiennych w `theme.css`, podstawiane w `postacie-v48.js`.
+- Rysunek w grze identyczny z edytorem (porównanie SVG). Bogna bez zmian, sprite na mapie bez zmian.
+
 ## v56.0 — Bogna i Giermek na nowym modelu ciała ✅
 
 **Data:** 2026-12-10
