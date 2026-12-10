@@ -98,6 +98,13 @@ window.Kadry = (() => {
   // Giermek z tyłu jako ciemna sylwetka na pierwszym planie (ujęcie zza jego ramienia)
   const giermekZTylu = (x, y, s) => { const f = filtr('sylweta'); return `<g filter="url(#${f})">${fig(GIERMEK(), { ...EQ.giermek(), _tyl: 1 }, x, y, s)}</g>`; };
 
+  // dłoń Bogny: 0 = zbliża się nad stołem (cień pod nią), 1 = splecione, kciuk Giermka na jej dłoni
+  const dlonBogny = (t, chwyt) => {
+    const kost = (x, y) => E(x - 10, y - 6, 3.4, 2.4, fl('kostki', .75)) + E(x - 4, y - 12, 3.4, 2.4, fl('kostki', .75)) + E(x + 3, y - 14, 3, 2.2, fl('kostki', .6));
+    if (!chwyt) return E(120, 150, 16, 5, fl('cien-cialo', .35)) + walec(214, 98, 152, 120, 28, 'suknia') + E(156, 118, 7, 15, o('len')) + dlon(126, 126, 19, K('b-skora'), 1) + kost(126, 126);
+    return walec(214, 108, 142, 136, 28, 'suknia') + E(146, 134, 7, 15, o('len')) + dlon(110, 144, 19, K('b-skora'), 1) + kost(110, 144)
+      + `<ellipse transform="rotate(-30 99 139)" cx="99" cy="139" rx="8" ry="4.4" fill="${K('g-skora')}" stroke="${I()}" stroke-width=".55"/>`;
+  };
   /* --- kadry: każda funkcja zwraca treść SVG 200×200 --- */
   const S = {
     dlon(t) { // 1: dłoń Bogny na dłoni Giermka (dłonie jak w grze: kulki z kciukiem)
@@ -107,10 +114,11 @@ window.Kadry = (() => {
       s += P('M74 78C82 78 82 92 74 92', `fill="none" stroke="${I()}" stroke-width="4.4"`) + P('M74 78C82 78 82 92 74 92', `fill="none" stroke="${K('glina')}" stroke-width="2.2"`) + RR(52, 72, 22, 26, 4, o('glina')) + E(63, 73, 11, 2.5, o('glina-c'));
       s += RR(126, 78, 18, 21, 3.5, o('glina')) + E(135, 79, 9, 2, o('glina-c'));
       s += swieca(170, 62, 34, t) + blask(170, 54, 84, t);
-      s += walec(-14, 196, 66, 158, 34, 'g-tunika') + dlon(86, 152, 22, K('g-skora'), -1);
-      s += walec(214, 108, 146, 132, 28, 'suknia') + E(150, 130, 7, 15, o('len')) + dlon(118, 140, 19, K('b-skora'), 1);
-      s += E(108, 134, 3.4, 2.4, fl('kostki', .75)) + E(114, 128, 3.4, 2.4, fl('kostki', .75)) + E(121, 126, 3, 2.2, fl('kostki', .6));
-      return s;
+      s += walec(-14, 196, 66, 158, 34, 'g-tunika') + dlon(86, 152, 22, K('g-skora'), -1) + '<!--bogna-->';
+      return s + dlonBogny(t, 0);
+    },
+    dlon2(t) { // 1, druga kwestia: Giermek odwraca dłoń i chwyta jej dłoń
+      return S.dlon(t).replace(/<!--bogna-->[\s\S]*$/, '') + dlonBogny(t, 1);
     },
     klucz(t) { // 2: Giermek przekręca klucz
       let s = `<rect ${fl('drewno3')} width="200" height="200"/>`;
@@ -266,7 +274,8 @@ window.Kadry = (() => {
     let s = sciana() + RR(176, -5, 30, 210, 3, o('drewno3')) + blask(10, 70, 130, t, .6);
     const x = 96, y = 330, sc = 1.32;
     const nisko = w === 'koszula2'; if (nisko) w = 'koszula';
-    const C = w === 'koszula' ? zm(BOGNA(), { style: 'bun' }) : zm(BOGNA(), { style: 'long' }, { rA: -8, lA: 12 }, { mruz: .6 });
+    const B0 = BOGNA(), zaczepna = { mruz: 1.25, tf: { ...B0.face.tf, usta: { ...B0.face.tf.usta, r: -16, x: -.6, y: .2 } } };
+    const C = w === 'koszula' ? zm(B0, { style: 'bun' }, nisko ? { gr: -12, gx: -1.2 } : {}, nisko ? zaczepna : {}) : zm(BOGNA(), { style: 'long' }, { rA: -8, lA: 12 }, { mruz: .6 });
     const C2 = C39.prepC(C), g = geo(C), kk = C.body.h, G = C39.bustG(C2.body, 100, g.ct, g.bh);
     const wnetrze = b => `<g transform="translate(${x} ${y}) scale(${sc}) translate(-100 -272) translate(100 272) scale(${kk}) translate(-100 -272)">${b}</g>`;
     if (w === 'koszula') {
@@ -295,8 +304,7 @@ window.Kadry = (() => {
         const xc = (xl + xr) / 2, k = Math.sign(xc - 100), h = (xr - xl) * .3, xt = 100 + k * hwG * .78, mid = (lo + hi) / 2;
         const A = (x) => 100 + (x - 100);
         pasma += `<path fill="${kol}" stroke="${I()}" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="M${A(xt - k * 3)} ${y0 + 2}C${A(xt - k * 3)} ${lo - 4} ${xc - k * h * .9} ${lo + 2} ${xc - k * h} ${mid}C${xc - k * h * 1.02} ${hi - 4} ${xc - k * h * .6} ${hi + 4} ${xc - k * 1} ${hi + 11}C${xc + k * h * .4} ${hi + 6} ${xc + k * h * 1.05} ${hi - 2} ${xc + k * h * 1.1} ${mid + 2}C${xc + k * h * 1.1} ${lo + 4} ${A(xt + k * 10)} ${lo - 6} ${100 + k * (hwG + 2.5)} ${y0 - 12}Q${100 + k * hwG * .9} ${y0 - 4} ${A(xt - k * 3)} ${y0 + 2}Z"/>`;
-        for (const f of [-.45, 0, .45]) cien += `<path fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1" vector-effect="non-scaling-stroke" d="M${xt + k * (1 + f * 6)} ${y0 + 3}C${xt + k * f * 4} ${lo} ${xc + k * h * f * 1.3} ${lo + 4} ${xc + k * h * f * 1.5} ${mid}S${xc + k * h * f} ${hi + 2} ${xc + k * h * f * .5} ${hi + 7}"/>`;
-        cien += `<path fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M${xc - k * h} ${mid + 5}Q${xc} ${hi + 3} ${xc + k * h * 1.08} ${mid + 6}"/>`;
+        for (const f of [-.45, 0, .45]) cien += `<path fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1" vector-effect="non-scaling-stroke" d="M${xt + k * (1 + f * 6)} ${y0 + 3}C${xt + k * f * 4} ${lo} ${xc + k * h * f * .9} ${lo + 4} ${xc + k * h * f * .8} ${mid}L${xc + k * h * f * .5} ${hi + 6}"/>`;
       });
       s += wnetrze(pasma + cien + koszulaNaBiodrach(C));
     }

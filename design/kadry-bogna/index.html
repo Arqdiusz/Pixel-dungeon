@@ -141,13 +141,13 @@ main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
 {
 // kadry: k = klucz w Kadry, w = warianty; kroki: kolejne kwestie odtwarzacza
 const KADRY = [
-  {n:1,t:'Dłoń',k:'dlon',o:'Zbliżenie stołu po obiedzie: nalewka, dwa kubki, świeca. Dłoń Bogny na dłoni Giermka, kostki zaczerwienione od wody.'},
+  {n:1,t:'Dłoń',k:'dlon',o:'Zbliżenie stołu po obiedzie: nalewka, dwa kubki, świeca. Dłoń Bogny zbliża się do dłoni Giermka, kostki ma zaczerwienione od wody. Przy „Zostanę.” Giermek chwyta jej dłoń.'},
   {n:2,t:'Klucz',k:'klucz',o:'Drzwi izby z bliska. Ręka Giermka w rękawie tuniki przekręca klucz. Światło świecy z lewej.'},
   {n:3,t:'Chusta',k:'chusta',o:'Bogna tyłem, jeszcze ubrana, zdejmuje chustę. Sznurowanie gorsetu na plecach, uniesione łokcie.',nowy:1},
   {n:4,t:'Suknia',w:[
     {k:'suknia',l:'A',t:'Suknia opada',o:'Suknia leży u stóp, Bogna stoi tyłem w samej koszuli. Świeca z boku, len kryje sylwetkę.'},
     {k:'halka',l:'B',t:'Pod światło',o:'To samo ujęcie, ale świeca stoi przed nią: przez cienki len widać zarys talii i bioder.'}],nowy:1},
-  {n:5,t:'Koszula',k:'koszula',o:'Bogna odwraca się przodem, włosy ma spięte w kok. Koszula zsunęła się z prawego ramienia: widać nagie ramię i górę piersi, podwinięty rąbek zakrywa resztę. Przy jej pytaniu koszula zsuwa się niżej.',nowy:1},
+  {n:5,t:'Koszula',k:'koszula',o:'Bogna odwraca się przodem, włosy ma spięte w kok. Koszula zsunęła się z prawego ramienia: widać nagie ramię i górę piersi, podwinięty rąbek zakrywa resztę. Przy jej pytaniu koszula zsuwa się niżej, a Bogna przechyla głowę, mruży oczy i uśmiecha się kącikiem ust.',nowy:1},
   {n:6,t:'Piersi',w:[
     {k:'piersi',l:'A',t:'Przodem',o:'Koszula zsunięta na biodra. Dwa pasma rozpuszczonych włosów spadają z ramion przez środek piersi, po bokach widać ich zarys. Bogna patrzy na Giermka.'},
     {k:'zaslona',l:'B',t:'Za zasłoną',o:'Ten sam moment jako cień na lnianej zasłonie: profil twarzy, biust i biodra z modelu Bogny, koszula zebrana na biodrach.'}],nowy:1},
@@ -161,7 +161,7 @@ const KADRY = [
 ];
 const KROKI = [
   {n:1,kto:'',tx:'Bogna kładzie dłoń na Twojej. Jest ciepła i szorstka od wody.'},
-  {n:1,kto:'Giermek',tx:'„Zostanę.”'},
+  {n:1,k:'dlon2',kto:'Giermek',tx:'„Zostanę.”'},
   {n:2,kto:'Bogna',tx:'„Zamknij drzwi na klucz.”'},
   {n:3,kto:'',tx:'Bogna odwraca się plecami i zdejmuje chustę. Włosy ma dłuższe, niż myślałeś.',nowy:1},
   {n:4,kto:'',v:{suknia:'Rozsznurowuje gorset. Suknia opada jej do stóp i Bogna zostaje w samej koszuli.',halka:'Rozsznurowuje gorset i suknia opada. Świeca prześwieca przez cienką koszulę.'},nowy:1},
