@@ -156,23 +156,24 @@ window.Kadry = (() => {
       s += glowaTyl(100, 34, 16, 19) + P(WLOSY_TYL, o('b-wlosy')) + P('M92 42C90 62 89 82 92 98M100 42C100 62 101 82 100 102M108 42C110 62 111 82 108 98', ln(.25, 1)) + P('M90 22C86 32 86 44 88 54', ln(.8, 1, 'siwe'));
       return s;
     },
-    cienie(t) { // 8: dwa cienie na ścianie tuż przed pocałunkiem
-      const d = 4 + mig(t) * .6;
-      let s = `<rect ${fl('sciana1')} width="200" height="200"/>` + blask(100, 140, 150, t, .6);
-      for (let x = -4; x < 200; x += 23) s += P(`M${x} 0L${x} 178`, ln(.25, 1));
-      const on = 'M70 38C84 36 96 44 97 54C98 57 101 60 103 62C101 64 99 64 99 65C100 67 100 69 98 70C99 72 98 75 95 77C92 80 88 80 86 82C88 88 92 90 98 92C110 96 118 110 120 130L120 214L12 214L12 130C14 108 32 96 52 92C58 90 60 86 60 80C52 74 50 64 52 54C54 44 60 39 70 38Z';
-      s += `<g fill="${K('cien-sciana')}" fill-opacity=".6"><path transform="translate(${-d} 0)" d="${on}"/><g transform="translate(${d} 0)"><path d="${PROFIL_ONA_DUZY}"/><path d="M140 40C156 50 160 80 156 116C152 112 148 110 146 112C150 86 148 62 136 46Z"/></g></g>`;
-      s += `<rect ${o('podloga')} x="-5" y="176" width="210" height="30"/>`;
-      s += P('M8 196C10 184 26 180 44 184C56 186 60 194 58 200Z', o('g-tunika')) + P('M14 188Q30 182 50 190', ln(.4, 3, 'g-tunika-c')) + RR(6, 182, 40, 4, 2, o('pas')) + RR(62, 172, 9, 18, 3, o('drewno3')) + RR(72, 176, 9, 14, 3, o('drewno3'));
-      s += P('M124 200C126 186 146 180 168 184C184 186 194 192 196 200Z', o('suknia')) + P('M134 192Q150 186 176 190', ln(.6, 3, 'gorset')) + P('M116 198C118 186 134 184 146 190C150 194 150 198 148 202Z', o('len'));
-      return s + swieca(100, 142, 40, t);
-    },
+    cienie(t) { return scenaCieni(t, 'pocalunek'); },  // 8: pocałunek
+    prowadzi(t) { return scenaCieni(t, 'prowadzi'); }, // 9: prowadzi za rękę do łóżka
+    poslanie(t) { return scenaCieni(t, 'poslanie'); },  // 10: na posłaniu
     gasnie(t) {
       let s = `<rect ${fl('czern')} width="200" height="200"/>` + blask(100, 96, 34, 0, .12);
       s += RR(84, 104, 32, 110, 4, o('wosk-c')) + P('M86 104C86 112 90 116 90 124C90 128 94 128 94 122C94 114 96 110 98 104Z', fl('wosk')) + E(100, 104, 16, 3, o('wosk'));
       s += P('M100 103L100 94', ln(1, 1.6)) + `<circle ${fl(t % 2 ? 'zar' : 'kostki')} cx="100" cy="93.5" r="1.4"/>`;
       s += P('M100 92C96 84 104 76 100 68C96 60 104 52 100 44C96 36 104 28 100 18', `fill="none" stroke="${K('dym')}" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 6" stroke-dashoffset="${t * 6}"`);
       return s;
+    },
+    dlonie(t) { // 12: splecione dłonie na pościeli o świcie
+      let s = `<rect ${fl('swit-len')} width="200" height="200"/>`;
+      for (const d of ['M-5 40C40 52 90 30 140 50C170 62 190 50 205 56', 'M-5 120C30 108 70 132 110 118C150 104 180 128 205 118', 'M20 200C40 170 60 160 90 166', 'M140 0C150 30 170 40 205 36']) s += P(d, ln(.35, 2.2, 'swit-len-c'));
+      s += P('M-10 150C20 140 50 132 72 126L80 150C58 158 30 168 -10 180Z', o('swit-skora-c')) + P('M210 70C180 80 150 92 128 102L136 124C158 116 184 104 210 96Z', o('swit-skora'));
+      s += P('M70 118C82 108 104 108 114 118C122 128 118 144 106 150C92 156 76 152 70 142C66 134 66 124 70 118Z', o('swit-skora-c'));
+      s += P('M132 98C120 96 104 104 98 118C94 130 100 142 112 144C124 146 136 138 140 126C142 116 140 104 132 98Z', o('swit-skora')) + P('M104 126C112 128 122 126 130 118', ln(.3, 1.2));
+      s += E(124, 112, 2.5, 1.8, fl('kostki', .5));
+      return s + `<rect fill="${K('swit-niebo')}" fill-opacity=".12" width="200" height="200"/>`;
     },
     swit(t) {
       let s = `<rect ${fl('swit-sciana')} width="200" height="200"/>`;
@@ -195,6 +196,35 @@ window.Kadry = (() => {
       return s + `<rect fill="${K('swit-niebo')}" fill-opacity=".08" width="200" height="200"/>`;
     },
   };
+
+  // cienie na ścianie: on (z lewej, profil w prawo) i ona (z prawej, profil w lewo); dwa odcienie, żeby nachodzące kształty były czytelne
+  const ON_STOI = 'M76 24C88 22 98 30 99 40C100 43 102 46 104 49C102 51 101 51 101 52C102 54 102 56 100 57C101 59 100 62 98 63C96 66 92 67 90 68C91 74 92 78 96 80C104 84 108 92 108 104C108 120 104 134 104 150C104 170 104 190 104 214L46 214C48 190 50 170 52 150C52 126 48 100 56 84C60 78 62 72 62 66C56 58 56 44 60 36C64 28 70 24 76 24Z';
+  const ONA_STOI = 'M128 30C118 30 110 36 108 44C107 47 106 49 104 52C106 53 107 54 107 55C106 56 106 58 107 59C106 60 106 62 108 63C109 65 111 66 113 66C113 70 112 74 110 78C104 82 98 90 97 100C97 108 101 112 107 113C106 120 107 128 109 134C106 142 104 152 104 162C104 176 106 192 106 214L136 214C136 196 138 182 140 170C148 162 150 148 144 140C138 134 134 126 134 116C134 104 136 94 136 86C134 80 134 76 136 72C142 66 144 54 142 44C140 34 134 30 128 30Z';
+  const ONA_WLOSY = 'M134 34C146 42 151 62 147 92C145 100 141 104 138 104C140 88 140 70 132 52Z';
+  const ONA_UNIES = 'M118 18C108 18 100 24 99 32C98 35 96 37 94 40C96 41 97 42 97 43C96 45 96 47 98 48C98 50 99 52 102 53C102 57 100 62 98 66C92 70 88 78 88 88C88 96 92 100 98 101C98 108 100 114 102 118C96 120 86 120 76 122C70 124 66 128 66 134C64 144 64 156 66 168C68 172 72 172 72 168C72 156 74 142 78 134C88 136 104 136 118 134C128 132 133 124 131 114C129 104 126 94 126 84C126 76 128 70 130 64C134 56 134 40 130 30C127 22 123 18 118 18Z';
+  const ONA_LEZY = 'M28 128C28 118 34 112 42 112C44 108 46 106 48 106C50 104 52 104 53 102C54 104 55 105 56 106C58 108 60 110 62 112C66 103 72 99 79 101C85 103 87 109 89 114C97 115 105 113 113 110C121 104 132 94 142 92C148 92 151 98 151 104C153 114 157 124 163 132L168 138L40 140C34 140 28 136 28 128Z';
+  const ON_LEZY = 'M24 98C24 88 30 82 38 82C46 82 52 88 52 96C58 94 64 90 72 90C80 90 86 94 92 96C104 98 118 96 132 92C146 88 160 92 172 100L178 112L40 116C30 114 24 108 24 98Z';
+  const ON_POCHYL = 'M58 74C62 64 72 60 80 62C86 64 90 70 90 76C94 78 98 80 102 80C116 78 132 70 146 74C160 78 168 92 168 110L168 140L112 140C108 128 100 116 90 108C84 104 76 102 70 100C64 98 62 94 62 90C58 88 56 82 58 74Z';
+  function scenaCieni(t, poza) {
+    const d = mig(t) * .6, sc = (dd, op, tr = '') => `<path fill="${K('cien-sciana')}" fill-opacity="${op}" transform="translate(${tr || '0 0'})" d="${dd}"/>`;
+    const ramie = (pts, w, op) => `<path d="${pts}" fill="none" stroke="${K('cien-sciana')}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    let s = `<rect ${fl('sciana1')} width="200" height="200"/>` + blask(100, 150, 160, t, .6);
+    for (let x = -4; x < 200; x += 23) s += P(`M${x} 0L${x} 178`, ln(.22, 1));
+    s += `<g transform="translate(${d} 0)">`;
+    if (poza === 'pocalunek') {
+      s += sc(ON_STOI, .62, '-10 0') + `<g transform="translate(6 0)">${sc(ONA_STOI, .5)}${sc(ONA_WLOSY, .5)}</g>` + ramie('M126 86C114 72 98 64 70 64', 7, .5) + ramie('M82 92C100 108 122 118 146 122', 8, .62);
+    } else if (poza === 'prowadzi') { // ona idzie w prawo i ciągnie go za rękę; on za nią
+      s += sc(ON_STOI, .62, '-46 0') + `<g transform="translate(232 0) scale(-1 1)">${sc(ONA_STOI, .5)}${sc(ONA_WLOSY, .5)}</g>` + ramie('M98 92C86 108 72 116 56 118', 7, .5) + ramie('M40 92C46 104 50 112 54 118', 8, .62) + `<circle fill="${K('cien-sciana')}" fill-opacity=".6" cx="55" cy="118" r="5"/>`;
+    } else { // na posłaniu: leżą obok siebie, on za nią z ręką na jej talii
+      s += `<path fill="${K('cien-sciana')}" fill-opacity=".45" d="M0 140L200 140L200 150L0 150Z"/>`;
+      s += sc(ON_LEZY, .42, '6 -26') + `<g transform="translate(-14 -30) scale(1.22)">${sc(ONA_LEZY, .6)}${sc('M28 132C18 126 20 112 32 108C40 106 46 110 46 114C38 114 32 120 30 128Z', .6)}</g>` + ramie('M84 72C96 80 104 92 108 104', 7, .42);
+    }
+    s += '</g>';
+    s += `<rect ${o('podloga')} x="-5" y="176" width="210" height="30"/>`;
+    if (poza === 'poslanie') s += RR(-6, 150, 212, 30, 6, o('len-d')) + P('M-6 158C60 154 140 160 206 156', ln(.3, 1.2)) + RR(-6, 176, 212, 30, 3, o('drewno3'));
+    else s += P('M8 196C10 184 26 180 44 184C56 186 60 194 58 200Z', o('g-tunika')) + RR(6, 182, 40, 4, 2, o('pas')) + RR(62, 172, 9, 18, 3, o('drewno3')) + RR(72, 176, 9, 14, 3, o('drewno3')) + P('M124 200C126 186 146 180 168 184C184 186 194 192 196 200Z', o('suknia')) + P('M116 198C118 186 134 184 146 190C150 194 150 198 148 202Z', o('len'));
+    return s + swieca(poza === 'poslanie' ? 186 : 100, poza === 'poslanie' ? 128 : 142, poza === 'poslanie' ? 22 : 40, t);
+  }
 
   // Bogna tyłem w koszuli, suknia u stóp; podSwiatlo: świeca przed nią, len prześwieca
   const KOSZULA_TYL = sym([100, 56], [[[92, 55], [84, 56], [78, 60]], [[71, 62], [67, 70], [68, 80]], [[69, 92], [74, 100], [76, 110]], [[74, 122], [66, 132], [66, 146]], [[66, 170], [68, 190], [68, 214]], [[80, 216], [92, 217], [100, 217]]]);
@@ -238,15 +268,18 @@ window.Kadry = (() => {
       s += P('M146 104C156 112 158 136 156 160C156 176 156 192 158 206L136 206C138 180 142 150 144 128Z', o('len')) + P('M150 120C152 150 150 180 152 204', ln(.25, 1));
       const reka = 'M56 104C44 110 39 130 40 150C40 160 42 168 47 172C59 166 74 156 86 150L89 139C77 144 63 151 55 155C55 140 58 122 63 112Z';
       s += P(reka, o('b-skora')) + E(91, 143, 8, 7, o('b-skora')) + P('M86 141L95 139M86 145L96 144M87 149L95 148', ln(.35, 1)) + E(93, 139, 2, 1.4, fl('kostki', .6));
-    } else { // piersi: koszula zsunięta do pasa, przedramię zasłania biust, kosmyk włosów na ramieniu
-      s += P(lB, ln(.55, 1.3)) + P(pB, ln(.55, 1.3)) + P('M99 136Q100 146 99 156', ln(.4, 1.1)) + P('M60 106Q76 112 92 106', ln(.25, 1)) + P(mx('M60 106Q76 112 92 106'), ln(.25, 1));
-      s += P('M100 172C99 176 100 180 101 182', ln(.35, 1));
+    } else { // piersi: koszula zsunięta do pasa; jedną pierś kryje kosmyk włosów, drugą dłoń z rąbkiem koszuli
+      const lP = 'M58 124C50 140 54 160 70 166C82 170 94 164 99 152', pP = mx(lP);
+      s += P(lP, ln(.6, 1.3)) + P(pP, ln(.6, 1.3)) + P('M99 128C100 138 100 146 99 152', ln(.45, 1.1)) + P('M62 120C70 116 80 118 88 124', ln(.25, 1)) + P(mx('M62 120C70 116 80 118 88 124'), ln(.25, 1)) + P('M60 106Q76 112 92 106', ln(.22, 1)) + P(mx('M60 106Q76 112 92 106'), ln(.22, 1));
       s += P('M56 182C70 174 130 174 144 182C148 192 150 200 152 210L48 210C50 200 52 192 56 182Z', o('len')) + P('M62 186Q100 180 138 186M70 194L66 210M100 186L100 210M128 194L134 210', ln(.3, 1.1));
-      s += P('M146 104C156 112 160 132 160 150C160 160 158 168 156 174L146 172C148 160 148 148 146 136C145 124 144 114 140 108Z', o('b-skora2')) + P('M146 172C150 178 148 186 142 190C136 192 130 190 130 186C134 182 140 178 146 172Z', o('b-skora2'));
-      s += P('M122 82C131 98 133 118 129 138C127 148 121 152 116 150C120 132 120 110 112 92Z', o('b-wlosy')) + P('M124 96C126 112 126 126 122 140', ln(.3, 1));
-      s += P('M56 104C46 110 42 128 42 148C42 156 43 162 46 166L57 160C55 150 55 136 57 126C58 118 60 110 63 108Z', o('b-skora'));
-      s += P('M43 156C64 146 108 138 146 134C153 134 157 140 155 146C120 152 76 162 54 170C45 172 41 164 43 156Z', o('b-skora')) + P('M58 162C88 154 120 148 148 145', ln(.2, 1));
-      s += E(150, 140, 8, 7.5, o('b-skora')) + P('M146 135L150 144M150 134L155 143', ln(.35, 1)) + E(148, 137, 2, 1.4, fl('kostki', .6));
+      // lewa ręka (po lewej kadru) w dół, dłoń trzyma koszulę na biodrze
+      s += P('M56 104C46 110 42 128 42 148C42 160 44 170 48 178L58 176C55 164 55 150 56 136C57 124 60 112 63 108Z', o('b-skora')) + E(54, 182, 7, 8, o('b-skora'));
+      // kosmyk przez lewe ramię na lewą pierś
+      s += P('M76 78C66 92 62 110 64 128C66 142 70 154 78 166C82 170 88 168 88 162C84 150 82 138 82 124C82 108 86 94 92 84Z', o('b-wlosy')) + P('M74 96C72 116 74 140 82 160', ln(.3, 1)) + P('M84 92C82 112 82 132 86 150', ln(.25, 1));
+      // prawa ręka: łokieć w dół, dłoń z rąbkiem koszuli na prawej piersi
+      s += P('M144 104C154 110 158 128 156 146C155 156 152 164 146 170L136 164C140 156 142 146 142 136C142 126 140 116 136 110Z', o('b-skora2'));
+      s += P('M106 140C112 132 124 130 134 134C142 138 146 148 142 156C136 162 124 164 114 160C106 156 102 148 106 140Z', o('len')) + P('M110 146C118 142 128 142 138 146', ln(.3, 1));
+      s += E(136, 156, 9, 8, o('b-skora2')) + E(134, 152, 2, 1.4, fl('kostki', .5));
     }
     s += g.przod;
     return s + sylwetkaGiermka();

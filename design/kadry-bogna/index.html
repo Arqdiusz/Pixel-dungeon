@@ -91,7 +91,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
     <ul>
       <li>Suknia opada, Bogna zostaje w koszuli. Przodem zsuwa ją do pasa, ale biust zasłania przedramię. Całą koszulę zrzuca już tyłem.</li>
       <li>Przodem nigdy w pełni naga: koszula, potem ręka i włosy.</li>
-      <li>Sama noc to cienie na ścianie, ubrania na podłodze i gasnąca świeca. Potem od razu świt.</li>
+      <li>Noc to trzy kadry cieni na ścianie (pocałunek, za rękę, posłanie), potem gasnąca świeca i świt.</li>
       <li>Kadry w palecie nocy wyglądają tak samo w jasnym i ciemnym motywie. Pierwsza, kanciasta wersja jest w <code>kadry-v1.js</code>.</li>
     </ul>
     <p>Odtwarzacz pokazuje warianty zaznaczone niżej. Teksty oznaczone „nowy” czekają na akceptację, reszta jest z <code>BOGNA-WIECZERZA.md</code>.</p>
@@ -110,7 +110,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
       <h2>Jak to działa w grze</h2>
       <ul>
         <li>Kadr zajmuje okno gry (kwadrat), w pionie i w poziomie. Okno rozmowy i przyciski Dalej/Wstecz zostają jak w <code>DIALOG.md</code>.</li>
-        <li>Przejście: przyciemnienie 0,45 s (<code>--zaslona</code>), po kadrze 9 sekunda czerni i od razu świt o 6:00.</li>
+        <li>Przejście: przyciemnienie 0,45 s (<code>--zaslona</code>), po kadrze 11 sekunda czerni i od razu świt o 6:00.</li>
         <li>Nowy plik, np. <code>kadry-v56.js</code>: <code>Kadry.pokaz('swit')</code> wołane w kwestiach sceny. Ten sam silnik posłuży potem dla Jagny (R3, wieczory) i pożegnania Dobromira.</li>
         <li>W Opcjach przełącznik „Kadry intymne: pokazuj / tylko przyciemnienie”. Wyłączone dają dzisiejsze zachowanie.</li>
         <li>Pominięcie: przytrzymanie Dalej przeskakuje do świtu.</li>
@@ -119,7 +119,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
     <div>
       <h2>Granice</h2>
       <ul>
-        <li>Przodem biust zawsze zasłonięty (ręka, włosy, koszula), bez szczegółów. Żadnego kadru samego aktu: po kadrze 7 są tylko cienie i świeca.</li>
+        <li>Przodem biust zawsze częściowo zasłonięty (dłoń, kosmyk włosów, koszula), bez szczegółów. Żadnego kadru samego aktu: cienie kończą się na objęciu na posłaniu, potem świeca.</li>
         <li>Widok z tyłu pokazuje zarys pośladków, ale dół ciała tonie w cieniu, bez szczegółów.</li>
         <li>Giermek widziany z tyłu albo jako cień, zawsze dorosły, nigdy przodem w łóżku poza snem o świcie.</li>
         <li>Nagość tylko tyłem, a dół ciała tonie w cieniu.</li>
@@ -146,12 +146,15 @@ const KADRY = [
     {k:'halka',l:'B',t:'Pod światło',o:'To samo ujęcie, ale świeca stoi przed nią: przez cienki len widać zarys talii i bioder.'}],nowy:1},
   {n:5,t:'Koszula',k:'koszula',o:'Bogna odwraca się przodem. Koszula zsunięta z jednego ramienia, dłoń przytrzymuje ją na piersi. Rozpuszczone włosy, półuśmiech.',nowy:1},
   {n:6,t:'Piersi',w:[
-    {k:'piersi',l:'A',t:'Przodem',o:'Koszula zsunięta do pasa. Przedramię zasłania biust, widać tylko jego zarys i kosmyk włosów na ramieniu. Bogna patrzy na Giermka.'},
+    {k:'piersi',l:'A',t:'Przodem',o:'Koszula zsunięta do pasa. Widać dekolt i boczny zarys piersi; jedną kryje kosmyk włosów, drugą dłoń z rąbkiem koszuli. Bogna patrzy na Giermka.'},
     {k:'zaslona',l:'B',t:'Za zasłoną',o:'Ten sam moment jako cień na lnianej zasłonie: profil, biust i biodra, koszula zsuwana do pasa.'}],nowy:1},
   {n:7,t:'Wszystko',k:'plecy',o:'Bogna odwraca się plecami i wypuszcza koszulę z dłoni. Widać plecy, talię i zarys pośladków, dół ciała ginie w cieniu.',nowy:1},
-  {n:8,t:'Cienie',k:'cienie',o:'Dwa cienie na ścianie tuż przed pocałunkiem, kołyszą się z płomieniem. Na podłodze tunika, pas, suknia i koszula.'},
-  {n:9,t:'Świeca',k:'gasnie',o:'Czerń, zgaszony knot, smuga dymu. Tu kończy się noc.'},
-  {n:10,t:'Świt',k:'swit',o:'Szare światło z okna. Giermek śpi na boku pod pierzyną, Bogna w koszuli siedzi tyłem na brzegu łóżka i zaplata warkocz.',nowy:1},
+  {n:8,t:'Pocałunek',k:'cienie',o:'Cienie na ścianie: Bogna przyciąga Giermka za kark, jego ręka na jej plecach. Jej profil: biust, talia, biodra, włosy do łopatek.',nowy:1},
+  {n:9,t:'Za rękę',k:'prowadzi',o:'Cienie: Bogna idzie w stronę łóżka i ciągnie Giermka za rękę.',nowy:1},
+  {n:10,t:'Posłanie',k:'poslanie',o:'Cienie nad krawędzią łóżka: Bogna leży z podkurczonym kolanem, Giermek za nią obejmuje ją w talii. Świeca przy łóżku dogasa.'},
+  {n:11,t:'Świeca',k:'gasnie',o:'Czerń, zgaszony knot, smuga dymu. Tu kończy się noc.'},
+  {n:12,t:'Dłonie',k:'dlonie',o:'Szare światło na pościeli: dłoń Bogny wciąż splecona z dłonią Giermka.',nowy:1},
+  {n:13,t:'Świt',k:'swit',o:'Giermek śpi na boku pod pierzyną, Bogna w koszuli siedzi tyłem na brzegu łóżka i zaplata warkocz.',nowy:1},
 ];
 const KROKI = [
   {n:1,kto:'',tx:'Bogna kładzie dłoń na Twojej. Jest ciepła i szorstka od wody.'},
@@ -163,10 +166,13 @@ const KROKI = [
   {n:5,kto:'Bogna',tx:'„Długo jeszcze będziesz tak stał?”',nowy:1},
   {n:6,kto:'',v:{piersi:'Rozwiązuje troczki i zsuwa koszulę do pasa. Zasłania się ręką, ale tylko na chwilę.',zaslona:'Cofa się za zasłonę. Na płótnie widać, jak zsuwa koszulę do pasa.'},nowy:1},
   {n:7,kto:'',tx:'Odwraca się plecami i wypuszcza koszulę z dłoni.',nowy:1},
-  {n:8,kto:'',tx:'Świeca dogasa, a na dole cicho szumi woda w rurach łaźni.'},
-  {n:9,kto:'',tx:'Reszta nocy zostaje między wami.'},
-  {n:10,kto:'',tx:'Budzi Cię szare światło. Bogna siedzi na brzegu łóżka i zaplata warkocz.',nowy:1},
-  {n:10,kto:'Bogna',tx:'„Wyjdziesz tylnymi drzwiami. I to się nie zdarzyło. Rozumiesz?”'},
+  {n:8,kto:'',tx:'Świeca rzuca wasze cienie na ścianę. Bogna przyciąga Cię za kark.',nowy:1},
+  {n:9,kto:'',tx:'Bierze Cię za rękę i prowadzi do łóżka.',nowy:1},
+  {n:10,kto:'',tx:'Świeca dogasa, a na dole cicho szumi woda w rurach łaźni.'},
+  {n:11,kto:'',tx:'Reszta nocy zostaje między wami.'},
+  {n:12,kto:'',tx:'Budzi Cię szare światło. Wasze dłonie wciąż są splecione.',nowy:1},
+  {n:13,kto:'',tx:'Bogna siedzi już na brzegu łóżka i zaplata warkocz.',nowy:1},
+  {n:13,kto:'Bogna',tx:'„Wyjdziesz tylnymi drzwiami. I to się nie zdarzyło. Rozumiesz?”'},
 ];
 const MK='kadry-bogna-wybor',MT='kadry-bogna-tryb';
 let tryb='wektor';try{tryb=localStorage.getItem(MT)||'wektor'}catch(e){}
@@ -204,7 +210,7 @@ function pokaz(nowy){
   $('licz').textContent=`kadr ${s.n} z ${KADRY.length} · ${i+1}/${KROKI.length}`;
   $('wstecz').disabled=i===0;$('dalej').textContent=i===KROKI.length-1?'Od nowa':'Dalej';
   if(k!==obecny){
-    if(obecny&&nowy!==false){zas.classList.add('on');setTimeout(()=>{obecny=k;Kadry.rysuj(cv,k,t,tryb);zas.classList.remove('on')},s.n===10?950:450)}
+    if(obecny&&nowy!==false){zas.classList.add('on');setTimeout(()=>{obecny=k;Kadry.rysuj(cv,k,t,tryb);zas.classList.remove('on')},s.n===12?950:450)}
     else{obecny=k;Kadry.rysuj(cv,k,t,tryb)}
   }
 }
