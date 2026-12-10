@@ -21,7 +21,7 @@ html{color-scheme:light}html.ciemny{color-scheme:dark}
 body{margin:0;background:var(--parch);color:var(--ink);font:16px/1.45 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.05;margin:0}
 h1{font-size:32px}h2{font-size:22px}
-.top{background:var(--leather);color:var(--onbg);padding:10px max(2vw,12px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.top{position:sticky;top:0;z-index:6;background:var(--leather);color:var(--onbg);padding:10px max(2vw,12px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .top h1{color:var(--onbg);margin-right:6px}
 .top label{font-weight:700;color:var(--onbgmut);font-size:15px}
 select,input[type=number],input[type=search],textarea{font:16px 'Alegreya Sans',sans-serif;color:var(--ink);background:var(--parch2);border:2px solid var(--line);min-height:40px;padding:4px 8px}
@@ -39,7 +39,7 @@ select,input[type=number],input[type=search],textarea{font:16px 'Alegreya Sans',
 #motyw button[aria-pressed=true]{background:var(--onbg);color:var(--leather)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;align-items:start}
-.left{position:sticky;top:0;max-height:100vh;overflow:auto;padding:12px max(2vw,12px);border-right:2px solid var(--line);background:var(--parch)}
+.left{position:sticky;top:var(--hh,0px);max-height:calc(100vh - var(--hh,0px));overflow:auto;padding:12px max(2vw,12px);border-right:2px solid var(--line);background:var(--parch)}
 .pod{background:var(--parch)}
 .widoki{display:flex;gap:12px;margin:8px 0 0}.widok{display:flex;gap:6px;flex:1}.widok .vb{flex:1;min-height:40px;background:var(--parch2);color:var(--ink);border-color:var(--line)}.widok .vb[aria-pressed=true]{background:var(--ink);color:var(--parch2)}
 .views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.views3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
@@ -63,8 +63,8 @@ select,input[type=number],input[type=search],textarea{font:16px 'Alegreya Sans',
 .hint{color:var(--mut);font-size:14px;margin:4px 0;grid-column:1/-1}
 .podsek{grid-column:1/-1;margin:10px 0 2px;font-size:14px;font-weight:700;color:var(--ink,inherit);border-bottom:1px solid var(--mut);padding-bottom:2px}
 .panel{padding:12px max(2vw,12px) 40px}
-.szuk{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.szuk input{flex:1}
+.szuk{display:flex;gap:8px;align-items:center;margin:-12px calc(-1*max(2vw,12px)) 8px;padding:8px max(2vw,12px);position:sticky;top:var(--hh,0px);z-index:4;background:var(--parch);border-bottom:2px solid var(--line)}
+.szuk input{flex:1;min-width:0}.szuk select{flex:0 1 46%;min-width:0}
 .skr{display:flex;gap:6px;align-items:flex-start;font-size:13px;margin:0 0 10px;color:var(--ink)}
 .skr input{margin-top:2px}
 .row.poza .num{border-color:var(--wax-fg);color:var(--wax-fg);font-weight:700}
@@ -95,6 +95,7 @@ textarea{width:100%;min-height:90px;font-size:13px;font-family:ui-monospace,mono
 @media(max-width:820px){
  .wrap{display:flex;flex-direction:column}
  .left{display:contents}
+ .top{position:static}.szuk{position:static;margin-top:0}
  .pod{position:sticky;top:0;z-index:3;border-bottom:2px solid var(--line);padding:8px 12px;order:1}
  .gen{order:2;margin:12px 12px 0}
  .panel{order:3}
@@ -136,7 +137,7 @@ textarea{width:100%;min-height:90px;font-size:13px;font-family:ui-monospace,mono
   </section>
  </div>
  <main class="panel">
-  <div class="szuk"><label for="szukaj" class="sr">Szukaj</label><input type="search" id="szukaj" placeholder="Szukaj suwaka, np. oczy, obrót, talia"></div>
+  <div class="szuk"><label for="sekcja" class="sr">Sekcja</label><select id="sekcja"><option value="">Wszystkie sekcje</option></select><label for="szukaj" class="sr">Szukaj</label><input type="search" id="szukaj" placeholder="Szukaj, np. oczy, talia"></div>
   <label class="skr"><input type="checkbox" id="skrajne"> Skrajne zakresy suwaków (do zabawy, wartości poza zwykłymi są podświetlone)</label>
   <div id="grupy"></div>
   <section class="eks" aria-label="Eksport i import">

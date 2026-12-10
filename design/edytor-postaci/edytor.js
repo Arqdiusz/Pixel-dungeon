@@ -204,7 +204,7 @@ function buildControls(){
   if(pr&&st.C.face.tf[pr.part+'P']){extra=`<p class="sub">Prawe:</p>`+TFC(pr.part,1,'P').map(c=>ctlHTML(c,CTL.push(c)-1)).join('')}
   const open=openState[g.k]??!!g.open;
   return `<details data-k="${g.k}"${open?' open':''}><summary>${esc(g.n)}</summary><div class="gbody">${rows}${extra}<div class="gfoot"><button type="button" class="btn small zeruj" data-k="${g.k}">Przywróć grupę z wariantu</button></div></div></details>`}).join('');
- $('grupy').innerHTML=h;filtr();
+ $('grupy').innerHTML=h;sekcje();filtr();
 }
 function onCtl(e){
  const el=e.target,row=el.closest('[data-i]');
@@ -240,8 +240,16 @@ $('grupy').addEventListener('click',e=>{
 });
 function filtr(){const q=$('szukaj').value.trim().toLowerCase();for(const d of document.querySelectorAll('#grupy details')){let any=false;
  for(const r of d.querySelectorAll('.row,.extras label,.sub')){const hit=!q||r.textContent.toLowerCase().includes(q)||d.querySelector('summary').textContent.toLowerCase().includes(q);r.hidden=!hit;any=any||hit}
- d.hidden=!any;if(q&&any)d.open=true}}
+ const sec=$('sekcja').value;d.hidden=!any||(!!sec&&d.dataset.k!==sec);if((q||sec)&&!d.hidden)d.open=true}}
 $('szukaj').addEventListener('input',filtr);
+// menu sekcji: lista grup z bieżącej postaci; wybór pokazuje tylko tę sekcję (z polem szukaj obok)
+function sekcje(){const sel=$('sekcja'),v=sel.value,ds=[...document.querySelectorAll('#grupy details')];
+ sel.innerHTML='<option value="">Wszystkie sekcje</option>'+ds.map(d=>`<option value="${esc(d.dataset.k)}">${esc(d.querySelector('summary').textContent)}</option>`).join('');
+ sel.value=ds.some(d=>d.dataset.k===v)?v:''}
+$('sekcja').addEventListener('change',()=>{filtr();const bar=document.querySelector('.szuk'),d=document.querySelector('#grupy details:not([hidden])');if(!d)return;
+ const off=Math.max(0,...[bar,document.querySelector('.pod')].filter(e=>getComputedStyle(e).position==='sticky').map(e=>e.getBoundingClientRect().bottom));window.scrollBy({top:d.getBoundingClientRect().top-off-8,behavior:'instant'})});
+// przyklejony nagłówek: jego wysokość dla przyklejonego podglądu i paska szukania
+const hh=()=>{const t=document.querySelector('.top');document.documentElement.style.setProperty('--hh',(getComputedStyle(t).position==='sticky'?t.offsetHeight:0)+'px')};hh();addEventListener('resize',hh);
 $('skrajne').checked=SKR;$('skrajne').addEventListener('change',e=>{SKR=e.target.checked;try{localStorage.setItem(SK,SKR?'1':'0')}catch(_){};
  if(!SKR){let ch=false;for(const c of ALLR){const v=get(st,c.p);if(typeof v==='number'&&poza(c,v)){if(!ch){push();ch=true}set(st,c.p,Math.min(c.max,Math.max(c.min,v)))}}if(ch)draw()}
  buildControls()});
