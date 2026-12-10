@@ -6,6 +6,13 @@ const K=Chars39._k, {INK,NS,fx,o,ln,splC,limb,hand,bustG,bust2,BUST2,nudeFoot,fa
 const CX=100, HEAD={head:1.45,drop:14,neck:.5}, lerp=(a,b,t)=>a+(b-a)*t;
 const PROF={tulow:1,biust:1,plecy:0,nos:1,broda:0,glowaX:0,pochyl:0,krok:0,reka:0,stopa:1,lewo:false};
 // biust z boku według kształtu z przodu: wysokość szczytu (0 góra, 1 dół), pełność góry i dołu, opadanie, wysunięcie
+// nosy z boku według rodzaju nosa z przodu: l długość, h garb (+) albo wklęsłość (−), d opadanie czubka, r zaokrąglenie czubka
+const NOSEP={n_greek:{l:1,h:.2,d:0,r:.3},straight:{l:1,h:0,d:.3,r:.3},small:{l:.68,h:0,d:0,r:.5},n_button:{l:.6,h:-.4,d:-1,r:1},n_snub:{l:.78,h:-.9,d:-1.4,r:.6},n_long:{l:1.35,h:.1,d:.9,r:.3},
+ n_round:{l:.92,h:0,d:.2,r:1},n_broad:{l:.95,h:.1,d:.3,r:.8},n_strong:{l:1.15,h:.5,d:.4,r:.6},n_roman:{l:1.25,h:1.3,d:.5,r:.3},n_hookish:{l:1.3,h:1,d:1.6,r:.2},n_broken:{l:1.05,h:.9,d:.3,r:.4},
+ n_wings:{l:.95,h:0,d:.3,r:.6},n_tri:{l:1,h:.2,d:.4,r:.2},n_dots:{l:.85,h:0,d:.2,r:.6},n_shadow:{l:.9,h:0,d:.3,r:.4},big:{l:1.4,h:.4,d:.6,r:.8},hook:{l:1.35,h:1.5,d:2.2,r:.2},bulb:{l:1.05,h:0,d:.5,r:1.3}};
+// kształt twarzy z boku według kształtu z przodu: fh czoło, cf wysunięcie brody, by dół brody, cw szerokość brody, jw kąt żuchwy, jy jego wysokość
+const JAWP={round:{fh:.4,cf:-.4,by:.97,cw:.6,jw:.88,jy:.6},oval:{fh:.2,cf:0,by:1,cw:.45,jw:.72,jy:.62},heart:{fh:.6,cf:.3,by:1.03,cw:.2,jw:.6,jy:.6},triangle:{fh:-.2,cf:.2,by:1,cw:.7,jw:1,jy:.62},
+ diamond:{fh:-.3,cf:.4,by:1.04,cw:.25,jw:.66,jy:.62},rectangle:{fh:0,cf:.5,by:1.06,cw:.75,jw:.98,jy:.72},long:{fh:.1,cf:.3,by:1.12,cw:.4,jw:.74,jy:.68},square:{fh:0,cf:.6,by:1.03,cw:.8,jw:.95,jy:.72}};
 const PBUST={kule:{apex:.52,uf:.9,lf:.95,droop:.1,d:1},zlaczone:{apex:.52,uf:.8,lf:.9,droop:.1,d:1},lezki:{apex:.68,uf:.15,lf:1.05,droop:.35,d:1.05},drobne:{apex:.5,uf:.55,lf:.7,droop:0,d:.8},
  rozchylone:{apex:.58,uf:.45,lf:.8,droop:.15,d:.9},boczne:{apex:.6,uf:.45,lf:.8,droop:.2,d:.82},smukle:{apex:.74,uf:.05,lf:.6,droop:.5,d:.95},plytkie:{apex:.42,uf:.25,lf:.65,droop:0,d:.8},plaskie:{apex:.5,uf:.3,lf:.4,droop:0,d:.55}};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -107,16 +114,19 @@ function front(C,eq={}){
 function headSide(F,Lk,eq,P){
  const hw=Math.max(F.hw,F.hh*.9), hh=F.hh, ex=F.extras||[], X=v=>fx(100+v), Y=v=>fx(52+v), fem=!!F.fem;
  const tf=k=>(F.tf&&F.tf[k])||{};
- const nT=F.nose||'', nL=(/long|roman|hook|big/.test(nT)?1.25:/snub|button|small/.test(nT)?.75:1)*(P.nos??1)*(tf('nos').s||1)*(fem?.85:1.1), up=/snub|button/.test(nT)?1:0;
- const br=(P.broda||0)*.8+(F.chin??.4)*1.2, sq=F.jawShape==='square', jaw=F.jaw||0;
- const f0=hw*.9;  // linia twarzy (czoło, policzek)
+ const NP=NOSEP[F.nose]||NOSEP.straight, J=JAWP[F.jawShape]||JAWP.oval, ts=tf('nos'), tu=tf('usta');
+ const nL=3.8*NP.l*(P.nos??1)*(ts.s||1)*(ts.sx||1)*(fem?.88:1.08), hump=NP.h*(fem?.8:1)+(P.garb||0), droop=NP.d+(P.czubek||0), tipR=NP.r, nY=(ts.y||0)*.5;
+ const chS=(F.chin??.45), br=(P.broda||0)*.8+(chS-.45)*3+J.cf, jaw=F.jaw||0, jW=(F.jawW||1);
+ const f0=hw*(.86+J.fh*.06);  // linia twarzy (czoło, policzek)
+ const lipP=(fem?1.5:.9)*(P.usta??1)*(tu.sy||1)*(/lips/.test(F.mouth||'')||fem?1:.7), lipH=hh*.06*(tu.sy||1);
  // obrys: kark -> tył czaszki -> czubek -> czoło -> nos -> usta -> broda -> żuchwa
- const skull=[[-hw*.55,hh*.55],[-hw*1.02,hh*.05],[-hw*.92,-hh*.62],[-hw*.25,-hh*1.02],[hw*.5,-hh*.86],[f0,-hh*.35],[f0+.4,-hh*.08]];
- const nose=[[f0+.6+nL*.6,hh*.1],[f0+nL*4.2,hh*.24-up*.8],[f0+nL*3.6,hh*.31],[f0+.9,hh*.33]];
- const mouth=[[f0+1.6,hh*.4],[f0+1.0,hh*.47],[f0+1.4,hh*.54],[f0+.2,hh*.62]];
- const chin=[[f0+1.4+br,hh*.76],[f0-1+br*.6,hh*.9],[hw*.45,hh*(sq?.95:.92)],[hw*(sq?.05:.12)-jaw*.3,hh*(sq?.8:.72)],[-hw*.25,hh*.5]];
+ const skull=[[-hw*.55,hh*.55],[-hw*1.02,hh*.05],[-hw*.92,-hh*.62],[-hw*.25,-hh*1.02],[hw*.5,-hh*(.86+J.fh*.04)],[f0+J.fh*.6,-hh*.36],[f0+.3,-hh*.1+nY]];
+ const nose=[[f0+.6+nL*.42+hump,hh*.06+nY],[f0+nL*(1-tipR*.15),hh*(.2+droop*.04)+nY-tipR*.6],[f0+nL,hh*(.24+droop*.06)+nY],[f0+nL*(.78-tipR*.1),hh*(.3+droop*.03)+nY+tipR*.4],[f0+.8,hh*.33+nY]];
+ const mY=hh*.47+(tu.y||0)*.5, chY=hh*(.78+(J.by-1)*.5);
+ const mouth=[[f0+lipP,mY-lipH*1.2],[f0+.6,mY],[f0+lipP*.9,mY+lipH*1.1],[f0+.1,mY+lipH*2.4]];
+ const chin=[[f0+1.2+br,chY-hh*.03],[f0-.6+br*.7,chY+hh*.09],[hw*(.3+J.cw*.25),chY+hh*.13],[-hw*(.02+(J.jw-.7)*.35)*jW-jaw*.3,hh*(J.jy+.12+(P.zuchwa||0)*.06)],[-hw*.25,hh*.5]];
  const T=p=>[100+p[0],52+p[1]];
- const all=[...skull,...nose].map(T);
+ const all=[...skull,...nose].map(T);  // nos w jednym obrysie z czołem
  const d=`M${X(skull[0][0])} ${Y(skull[0][1])}`+splC(all,[-.5,-1],[-1,.1])+`L${X(mouth[0][0])} ${Y(mouth[0][1])}`+splC([...mouth,...chin].map(T),[-.2,1],[-1,-.6])+'Z';
  const hair=Lk.hair, sty=Lk.style, kerch=eq.helm==='kerchief', helm=eq.helm&&!['none','kerchief','ribbon','wreath'].includes(eq.helm);
  const O=c=>`fill="${c}" stroke="${INK}" stroke-width="2" stroke-linejoin="round" ${NS}`;
@@ -141,10 +151,14 @@ function headSide(F,Lk,eq,P){
  s+=`<path ${ln(shadeH(hair),1,Math.max(1.3,(F.browW||1.8)*.85))} d="M${X(eyX-ew*.75)} ${Y(bY+.8)}Q${X(eyX)} ${Y(bY-1.6)} ${X(eyX+ew*.65)} ${Y(bY+.3+(F.brow||0)*1.2)}"/>`;
  // usta: wypełnione wargi
  const lc=F.lipCol||(fem?'#b0574c':'#a8705e');
- if(fem||/lips/.test(F.mouth||'')) s+=`<path fill="${lc}" stroke="${INK}" stroke-width="1" stroke-linejoin="round" ${NS} d="M${X(f0-.6)} ${Y(hh*.38)}Q${X(f0+1.4)} ${Y(hh*.37)} ${X(f0+1.6)} ${Y(hh*.41)}Q${X(f0+.9)} ${Y(hh*.47)} ${X(f0-1.2)} ${Y(hh*.47)}Q${X(f0+1.1)} ${Y(hh*.48)} ${X(f0+1.3)} ${Y(hh*.53)}Q${X(f0+.6)} ${Y(hh*.6)} ${X(f0-.8)} ${Y(hh*.55)}Z"/>`;
- else s+=`<path ${ln(INK,.6,1.3)} d="M${X(f0-1.6)} ${Y(hh*.47)}L${X(f0+1)} ${Y(hh*.47)}"/>`;
+ const cid='hs'+(Math.random()*1e6|0);
+ if(fem||/lips/.test(F.mouth||'')){  // wargi: soczewki przy obrysie, wewnętrzny brzeg zaokrąglony (nie prostokąt)
+  const a=X(f0+lipP+3), ux=f0-.9*(tu.sx||1), lx=f0-.7*(tu.sx||1);
+  s+=`<clipPath id="${cid}"><path d="${d}"/></clipPath><g clip-path="url(#${cid})"><path fill="${lc}" d="M${a} ${Y(mY-lipH*1.45)}Q${X(ux)} ${Y(mY-lipH*1.6)} ${X(ux-.5)} ${Y(mY-lipH*.2)}L${a} ${Y(mY-lipH*.1)}Z"/><path fill="${lc}" d="M${a} ${Y(mY+lipH*.1)}L${X(lx-.6)} ${Y(mY+lipH*.15)}Q${X(lx)} ${Y(mY+lipH*1.9)} ${a} ${Y(mY+lipH*1.75)}Z"/><path fill="#fff" opacity=".18" d="M${a} ${Y(mY+lipH*.5)}Q${X(f0)} ${Y(mY+lipH*.6)} ${X(f0+.2)} ${Y(mY+lipH*1.1)}L${a} ${Y(mY+lipH*1.2)}Z"/></g>`;
+ } else s+=`<path ${ln(INK,.6,1.3)} d="M${X(f0-1.6)} ${Y(mY)}L${X(f0+.8)} ${Y(mY)}"/>`;
+ s+=`<path ${ln(INK,.55,1.1)} d="M${X(f0-1.9)} ${Y(mY+.25)}Q${X(f0-.6)} ${Y(mY-.15)} ${X(f0+.6)} ${Y(mY)}"/><path fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" ${NS} d="${d}"/>`;
  // nozdrze, rumieniec, piegi, zmarszczki
- s+=`<path ${ln(INK,.4,1)} d="M${X(f0+nL*1.6)} ${Y(hh*.28)}q${fx(nL*.6)} .8 ${fx(nL*1.1)} .2"/>`;
+ s+=`<path ${ln(INK,.4,1)} d="M${X(f0+nL*.45)} ${Y(hh*.27+nY)}q${fx(nL*.2)} ${fx(hh*.05)} ${fx(nL*.45)} ${fx(hh*.03)}"/>`;
  if(ex.includes('blush')) s+=`<ellipse fill="#d9776a" opacity=".32" cx="${X(hw*.42)}" cy="${Y(hh*.22)}" rx="${fx(hw*.22)}" ry="${fx(hh*.1)}"/>`;
  if(ex.includes('freckles')) s+=[[.3,.12],[.42,.16],[.52,.1],[.36,.2],[.48,.22],[.6,.17]].map(([a,b])=>`<circle fill="#a8654c" opacity=".55" cx="${X(hw*a)}" cy="${Y(hh*b)}" r=".55"/>`).join('');
  if(ex.includes('kurze')) s+=`<path ${ln(INK,.3,.9)} d="M${X(hw*.22)} ${Y(hh*.22)}q-1 1.6 -.6 3.2M${X(hw*.3)} ${Y(hh*.32)}q-.8 1.2 -.4 2.4"/>`;
@@ -170,14 +184,15 @@ function side(C,eq={}){
  const rot=(a)=>p=>{const r=a*Math.PI/180,c=Math.cos(r),q=Math.sin(r),x=p[0]-piv[0],y=p[1]-piv[1];return [piv[0]+x*c-y*q,piv[1]+x*q+y*c]};
  const NB=NW*1.25, NF=NW*1.0;  // szyja z boku grubsza, lekko w przód
  // biust z boku: ta sama wysokość i wielkość co z przodu; ciężki: prosty stok od obojczyka, okrągły dół
+ const HW2=Math.max(m.F.hw,m.F.hh*.9)*hs, HH=m.F.hh*hs;
  let bustD='', crease='', bBot=ct+bh*.38, chestY=ct+bh*.22;
  if(G&&Pf.biust>0){const S=G.sides[1], T0=PBUST[m.B.btpl]||PBUST.kule, bsy=m.B.bsy??1, rr=S.rr;
   const apex=clamp(T0.apex+(Pf.bSzczyt||0),.2,.9), uf=clamp(T0.uf+(Pf.bGora||0),0,1.3), lf=clamp(T0.lf+(Pf.bDol||0),.1,1.4), droop=Math.max(0,T0.droop+(Pf.bOpad||0));
-  const dep=rr*(m.B.bsx??1)*1.45*T0.d*Pf.biust, y0=G.y0+(m.B.bdy||0)/2, wall=CX+D.Fc*.9;
+  const dep=rr*(m.B.bsx??1)*1.1*T0.d*Pf.biust, y0=G.y0+(m.B.bdy||0)/2, wall=CX+D.Fc*.86;
   const yTop=Math.max(ct+5,y0-rr*bsy*1.25), yBot=y0+rr*bsy*(.95+droop*.55), yA=lerp(yTop,yBot,apex), yF=y0+rr*bsy*.75;
-  const Tp=[CX+D.Fc*.5,yTop-2], A=[wall+dep,yA], Bt=[wall+dep*(.5-droop*.1),yBot], Fp=[wall-5,yF];
+  const Tp=yTop-2<ct+bh*.1?[CX+lerp(HW2*.3,D.Fc*.8,.55),ct+1]:[CX+D.Fc*.8,ct+bh*.1], A=[wall+dep,yA], Bt=[wall+dep*(.5-droop*.1),yBot], Fp=[wall-5,yF];
   bBot=Math.max(yF,yBot-rr*.3); chestY=yTop+2;
-  bustD=`M${fx(Tp[0])} ${fx(Tp[1])}C${fx(wall+dep*.55*uf)} ${fx(yTop+(yA-yTop)*.08)} ${fx(A[0])} ${fx(yA-(yA-yTop)*(.22+.33*uf))} ${fx(A[0])} ${fx(A[1])}`
+  bustD=`M${fx(Tp[0])} ${fx(Tp[1])}C${fx(lerp(Tp[0],A[0],.15+.25*uf))} ${fx(lerp(Tp[1],yA,.42-.1*uf))} ${fx(A[0])} ${fx(yA-(yA-Tp[1])*(.18+.3*uf))} ${fx(A[0])} ${fx(A[1])}`
    +`C${fx(A[0])} ${fx(yA+(yBot-yA)*(.25+.32*lf))} ${fx(Bt[0]+(A[0]-Bt[0])*(.3+.3*lf))} ${fx(yBot)} ${fx(Bt[0])} ${fx(yBot)}`
    +`C${fx(Bt[0]-dep*.35)} ${fx(yBot)} ${fx(Fp[0]+3)} ${fx(lerp(Fp[1],yBot,.7))} ${fx(Fp[0])} ${fx(Fp[1])}Z`;
   crease=`<path ${ln(INK,.3,2)} d="M${fx(wall-1)} ${fx(yF-1)}Q${fx(lerp(wall,Bt[0],.6))} ${fx(yBot-rr*.12)} ${fx(lerp(Bt[0],A[0],.6))} ${fx(lerp(yBot,yA,.35))}"/>`;}
@@ -188,9 +203,9 @@ function side(C,eq={}){
  const X=p=>[CX+p[0],p[1]];
  const nearB=legB.map(X).map(rot(kr*.5)), nearF=legF.map(X).map(rot(kr*.5));
  // plecy: kark, zaokrąglona górna część pleców, wcięcie lędźwi, okrągły pośladek
- const HW2=Math.max(m.F.hw,m.F.hh*.9)*hs, HH=m.F.hh*hs, BP=D.Bh+D.pos, back=[[-HW2*.4,headCY+HH*.6],[-lerp(HW2*.44,D.Bc,.62)-D.hunch*.3,ct+bh*.07],[-D.Bc,ct+bh*.27],[-lerp(D.Bw,D.Bc,.25),m.yW-2],[-lerp(D.Bw,BP,.55),lerp(m.yW,m.yH,.5)],[-BP,lerp(m.yH,m.yC,.25)],[-BP*.95,lerp(m.yH,m.yC,.78)],[-lerp(D.tb,BP*.92,.5),m.yC+5]].map(X);
+ const BP=D.Bh+D.pos, back=[[-HW2*.3,headCY+HH*.5],[-lerp(HW2*.44,D.Bc,.62)-D.hunch*.3,ct+bh*.07],[-D.Bc,ct+bh*.27],[-lerp(D.Bw,D.Bc,.25),m.yW-2],[-lerp(D.Bw,BP,.7),lerp(m.yW,m.yH,.45)],[-BP,lerp(m.yW,m.yH,.92)],[-BP*.93,lerp(m.yH,m.yC,.62)],[-lerp(D.tb,BP*.86,.55),m.yC+3]].map(X);
  const bel=Math.max(D.Fw,D.Fh)*.95+D.tum;
- const frontT=[[D.tf+1,m.yC],[D.Fh*.92+D.tum*.6,m.yH],[bel,m.yBel+2],[D.Fw*.96+D.tum*.55,lerp(m.yW,m.yBel,.3)],[D.Fc*.97,Math.max(bBot-1,m.yW-bh*.14)],[D.Fc,chestY],[D.Fc*.74,ct+5],[lerp(HW2*.3,D.Fc*.74,.5),lerp(headCY+HH*.86,ct+5,.6)],[HW2*.3,headCY+HH*.86]].map(X);
+ const frontT=[[D.tf+1,m.yC],[D.Fh*.92+D.tum*.6,m.yH],[bel,m.yBel+2],[D.Fw*.96+D.tum*.55,lerp(m.yW,m.yBel,.3)],[D.Fc*.97,Math.max(bBot-1,m.yW-bh*.14)],[D.Fc*(bustD?.86:1),chestY],[D.Fc*.8,ct+bh*.1],[lerp(HW2*.3,D.Fc*.8,.55),ct+1],[HW2*.3,headCY+HH*.86]].map(X);
  const A1=[...back,...nearB], A2=[...nearF,...frontT];
  const body=M(A1[0])+run(A1,[-.25,1],[1,0])+`L${fx(A2[0][0])} ${fx(A2[0][1])}`+run(A2,[.5,-1],[-.2,-1])+`L${CX} ${fx(headCY)}Z`;
  // tylna noga (krok): ciemniejsza, za ciałem
@@ -214,14 +229,14 @@ function side(C,eq={}){
  const sl=(op,w=1.4)=>`fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" ${NS}`;
  let d='';
  if(m.tum>1.2) d+=`<path ${sl(Math.min(.4,.1+m.tum*.04),2)} d="M${fx(CX+bel-D.tum*.55-2)} ${fx(m.yH+1+m.tum*.3)}Q${fx(CX+D.Fh*.75)} ${fx(m.yH+4)} ${fx(CX+D.Fh*.55)} ${fx(m.yC-4)}"/>`;  // fałd pod brzuchem ku pachwinie
- d+=`<path ${sl(.3,1.8)} d="M${fx(CX-BP*.25)} ${fx(m.yC+4)}Q${fx(CX-BP*.5)} ${fx(m.yC+8)} ${fx(CX-BP*.74)} ${fx(m.yC+5.5)}"/>`;  // fałd pod pośladkiem
+ d+=`<path ${sl(.3,1.8)} d="M${fx(CX-BP*.3)} ${fx(m.yC+1)}Q${fx(CX-BP*.55)} ${fx(m.yC+5)} ${fx(CX-BP*.82)} ${fx(m.yC+1.5)}"/>`;  // fałd pod pośladkiem
  if((m.B.mies||0)>.02){const op=.12+.4*m.B.mies; d+=`<path ${sl(op,1.3)} d="M${fx(CX-D.kb*.45)} ${fx(m.yK+3)}Q${fx(CX-D.sb*.75)} ${fx(m.yCf-1)} ${fx(CX-D.sb*.35)} ${fx(m.yCf+7)}"/><path ${sl(op,1.3)} d="M${fx(CX+D.tf*.6)} ${fx(yT)}Q${fx(CX+D.tf*.5)} ${fx(lerp(yT,m.yK,.5))} ${fx(CX+D.kf*.4)} ${fx(m.yK-3)}"/>`;}
  s+=d;
  s+=`<g clip-path="url(#${id}a)"><path fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" ${NS} d="${armD}"/></g>`;  // ręka: linie na ciele, góra zlana z barkiem
  s+=`<path ${sl(.75,2.2)} d="M${fx(SH[0]-aT*.55)} ${fx(SH[1]+aT*.9)}Q${fx(SH[0])} ${fx(SH[1]-aT*.15)} ${fx(SH[0]+aT*.6)} ${fx(SH[1]+aT*.75)}"/>`;  // bark (mięsień naramienny)
  s+=`<circle ${o(skin)} cx="${fx(Hn[0])}" cy="${fx(Hn[1])}" r="${m.fr}"/>`;
  s+=`<path ${sl(.3,1.2)} d="M${fx(nearF[4][0]-aw*.9)} ${fx(ANK+2)}q1 2 0 3.5"/>`;  // kostka
- if(H.face){const nk=[[CX-HW2*.38,headCY+HH*.64],[CX+HW2*.26,headCY+HH*.84],[CX+HW2*.3,ct],[CX-HW2*.5,ct]];
+ if(H.face){const nk=[[CX-HW2*.5,headCY+HH*.44],[CX-HW2*.1,headCY+HH*.5],[CX+HW2*.26,headCY+HH*.84],[CX+HW2*.3,ct],[CX-HW2*.5,ct]];
   s+=`<defs><clipPath id="${id}b"><path d="${body}"/></clipPath></defs><g class="glowa-p" transform="${HT}"><g transform="${HS}"><g class="glowa">${H.face}</g></g></g>`;
   s+=`<path clip-path="url(#${id}b)" fill="${skin}" d="M${nk.map(p=>fx(p[0])+' '+fx(p[1])).join('L')}Z"/>`;  // szyja zakrywa dół żuchwy: miękkie przejście
   s+=`<path ${sl(.45,1.4)} d="M${fx(CX+HW2*.3)} ${fx(headCY+HH*.86)}Q${fx(CX+HW2*.05)} ${fx(headCY+HH*.84)} ${fx(CX-HW2*.12)} ${fx(headCY+HH*.66)}"/>`;  // linia żuchwy
