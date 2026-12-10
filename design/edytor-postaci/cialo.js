@@ -13,6 +13,10 @@ const NOSEP={n_greek:{l:1,h:.2,d:0,r:.3},straight:{l:1,h:0,d:.3,r:.3},small:{l:.
 // kształt twarzy z boku według kształtu z przodu: fh czoło, cf wysunięcie brody, by dół brody, cw szerokość brody, jw kąt żuchwy, jy jego wysokość
 const JAWP={round:{fh:.4,cf:-.4,by:.97,cw:.6,jw:.88,jy:.6},oval:{fh:.2,cf:0,by:1,cw:.45,jw:.72,jy:.62},heart:{fh:.6,cf:.3,by:1.03,cw:.2,jw:.6,jy:.6},triangle:{fh:-.2,cf:.2,by:1,cw:.7,jw:1,jy:.62},
  diamond:{fh:-.3,cf:.4,by:1.04,cw:.25,jw:.66,jy:.62},rectangle:{fh:0,cf:.5,by:1.06,cw:.75,jw:.98,jy:.72},long:{fh:.1,cf:.3,by:1.12,cw:.4,jw:.74,jy:.68},square:{fh:0,cf:.6,by:1.03,cw:.8,jw:.95,jy:.72}};
+// oczy z boku (odpowiedniki rodzajów z przodu): o otwarcie, lo dolna powieka, t skos (+ zewnętrzny kącik w górę), ir tęczówka, lid powieka nachodzi, fold fałd, wing kreska, dark ciemna źrenica, hl drugi błysk, lw grubość powieki, m: line/happy/patch
+const EYEP={migdal:{o:1,lo:1,t:.4,ir:1},duze:{o:1.35,lo:1.3,t:0,ir:1.15,hl:1},kocie:{o:.85,lo:.8,t:1.5,ir:.95,wing:1,lw:1.15},opadajace:{o:.95,lo:1.1,t:-1.2,ir:1,fold:.45},bystre:{o:.75,lo:.85,t:.35,ir:.95,fold:.4,lw:1.2},spokojne:{o:.85,lo:1,t:0,ir:1,lid:.42,fold:.4},
+ mruz:{o:1,lo:.95,t:0,ir:1},doe:{o:1.3,lo:1.2,t:.2,ir:1.25,dark:1,hl:1},round:{o:1.25,lo:1.25,t:0,ir:.85},bright:{o:1.15,lo:1.1,t:0,ir:1.2,dark:1,hl:1},hero:{o:.95,lo:.9,t:0,ir:1,lid:.38,lw:1.2},
+ narrow:{m:'line'},sleepy:{o:.9,lo:1,t:-.3,ir:1,lid:.55},happy:{m:'happy'},wide:{o:1.5,lo:1.4,t:0,ir:.7},angry:{o:.9,lo:.9,t:-.6,ir:.9,lid:.25,lw:1.3},cross:{o:1.2,lo:1.2,t:0,ir:.85,cross:1},patch:{m:'patch'}};
 const PBUST={kule:{apex:.52,uf:.9,lf:.95,droop:.1,d:1},zlaczone:{apex:.52,uf:.8,lf:.9,droop:.1,d:1},lezki:{apex:.68,uf:.15,lf:1.05,droop:.35,d:1.05},drobne:{apex:.5,uf:.55,lf:.7,droop:0,d:.8},
  rozchylone:{apex:.58,uf:.45,lf:.8,droop:.15,d:.9},boczne:{apex:.6,uf:.45,lf:.8,droop:.2,d:.82},smukle:{apex:.74,uf:.05,lf:.6,droop:.5,d:.95},plytkie:{apex:.42,uf:.25,lf:.65,droop:0,d:.8},plaskie:{apex:.5,uf:.3,lf:.4,droop:0,d:.55}};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -151,12 +155,27 @@ function headSide(F,Lk,eq,P){
  // ucho (pod włosami, gdy włosy długie)
  const eS=(F.ears||1), eY=tf('uszy').y||0;
  s+=`<ellipse ${O(Lk.skin)} cx="${X(-hw*.12)}" cy="${Y(hh*.06+eY)}" rx="${fx(hw*.2*eS)}" ry="${fx(hh*.2*eS)}"/><path ${ln(INK,.35,1.1)} d="M${X(-hw*.12+.8)} ${Y(hh*.06+eY-hh*.1)}q${fx(-hw*.1)} ${fx(hh*.1)} 0 ${fx(hh*.2)}"/>`;
- // oko na wprost (migdał, tęczówka z przodu), rzęsy, brew
+ // oko z boku według rodzaju oczu z przodu (EYEP): otwarcie, dolna powieka, skos, tęczówka, fałd, kreska
  const eyX=hw*.55+(tf('oczy').x||0)*.3, eyY=-hh*.12+(tf('oczy').y||0)*.6, mr=F.eyes==='mruz'?(F.mruz??.7):0, ew=hw*.34, eh=hh*.12*(1-mr*.35);
- s+=`<path fill="#fff" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round" ${NS} d="M${X(eyX-ew*.55)} ${Y(eyY)}Q${X(eyX+ew*.1)} ${Y(eyY-eh*1.6)} ${X(eyX+ew*.55)} ${Y(eyY-eh*.1)}Q${X(eyX+ew*.1)} ${Y(eyY+eh*1.1)} ${X(eyX-ew*.55)} ${Y(eyY)}Z"/>`;
- s+=`<circle fill="${F.eyeCol||'#4a3626'}" cx="${X(eyX+ew*.22)}" cy="${Y(eyY-eh*.15)}" r="${fx(eh*1.05)}"/><circle fill="${INK}" cx="${X(eyX+ew*.3)}" cy="${Y(eyY-eh*.15)}" r="${fx(eh*.5)}"/><circle fill="#fff" cx="${X(eyX+ew*.12)}" cy="${Y(eyY-eh*.5)}" r="${fx(eh*.3)}"/>`;
- s+=`<path fill="none" stroke="${INK}" stroke-width="${fem?2:1.6}" stroke-linecap="round" ${NS} d="M${X(eyX-ew*.7)} ${Y(eyY-eh*.2)}Q${X(eyX+ew*.1)} ${Y(eyY-eh*1.75)} ${X(eyX+ew*.6)} ${Y(eyY-eh*.15)}"/>`;
- if(fem) s+=`<path ${ln(INK,.9,1.1)} d="M${X(eyX-ew*.62)} ${Y(eyY-eh*.4)}l${fx(-ew*.28)} ${fx(-eh*.5)}M${X(eyX-ew*.4)} ${Y(eyY-eh*.9)}l${fx(-ew*.2)} ${fx(-eh*.65)}"/>`;
+ const EP=EYEP[F.eyes]||EYEP.migdal, mz=F.eyes==='mruz'?(F.mruz??.7):0, op=EP.o*(1-mz*.5), eid='he'+(Math.random()*1e6|0), eCol=F.eyeCol||'#4a3626';
+ const bk=[eyX-ew*.55,eyY-(EP.t||0)*eh*.38], fr=[eyX+ew*.55,eyY+eh*.05], uA=eyY-eh*1.6*op, lA=eyY+eh*1.1*(EP.lo??1)*Math.max(.5,op);
+ const eyeD=`M${X(bk[0])} ${Y(bk[1])}Q${X(eyX+ew*.05)} ${Y(uA)} ${X(fr[0])} ${Y(fr[1])}Q${X(eyX+ew*.05)} ${Y(lA)} ${X(bk[0])} ${Y(bk[1])}Z`;
+ const lidD=`M${X(bk[0]-ew*.08)} ${Y(bk[1]+.1)}Q${X(eyX+ew*.05)} ${Y(uA)} ${X(fr[0])} ${Y(fr[1])}`;
+ if(EP.m==='line') s+=`<path ${ln(INK,.95,1.8)} d="M${X(bk[0])} ${Y(eyY)}Q${X(eyX)} ${Y(eyY+eh*.35)} ${X(fr[0])} ${Y(eyY+eh*.1)}"/>`;
+ else if(EP.m==='happy') s+=`<path ${ln(INK,.95,1.9)} d="M${X(bk[0])} ${Y(eyY+eh*.5)}Q${X(eyX)} ${Y(eyY-eh*1.3)} ${X(fr[0])} ${Y(eyY+eh*.4)}"/>`;
+ else if(EP.m==='patch') s+=`<path fill="${INK}" d="M${X(eyX-ew*.6)} ${Y(eyY-eh*1.4)}Q${X(eyX+ew*.75)} ${Y(eyY-eh*1.8)} ${X(eyX+ew*.7)} ${Y(eyY+eh*.2)}Q${X(eyX+ew*.4)} ${Y(eyY+eh*1.6)} ${X(eyX-ew*.55)} ${Y(eyY+eh*1.1)}Z"/><path ${ln(INK,1,1.3)} d="M${X(eyX-ew*.6)} ${Y(eyY-eh*1)}L${X(-hw*.6)} ${Y(-hh*.5)}"/>`;
+ else{
+  const iR=eh*1.05*(EP.ir||1)*(EP.lo>1.2?1.1:1), iX=eyX+ew*(EP.cross?.36:.22), iY=eyY+eh*(.05+(EP.dy||0));
+  s+=`<clipPath id="${eid}"><path d="${eyeD}"/></clipPath><path fill="#fff" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round" ${NS} d="${eyeD}"/>`;
+  s+=`<g clip-path="url(#${eid})"><circle fill="${EP.dark?INK:eCol}" cx="${X(iX)}" cy="${Y(iY)}" r="${fx(iR)}"/><circle fill="${INK}" cx="${X(iX+ew*.07)}" cy="${Y(iY)}" r="${fx(iR*(EP.dark?.6:.48))}"/>`;
+  if(EP.dark&&F.eyeCol) s+=`<circle fill="${eCol}" cx="${X(iX)}" cy="${Y(iY+iR*.15)}" r="${fx(iR*.72)}"/><circle fill="${INK}" cx="${X(iX+ew*.06)}" cy="${Y(iY+iR*.15)}" r="${fx(iR*.38)}"/>`;
+  s+=`<circle fill="#fff" cx="${X(iX-iR*.35)}" cy="${Y(iY-iR*.45)}" r="${fx(iR*.3)}"/>`+(EP.hl?`<circle fill="#fff" cx="${X(iX+iR*.3)}" cy="${Y(iY+iR*.4)}" r="${fx(iR*.15)}"/>`:'');
+  if(EP.lid) s+=`<path fill="${Lk.skin}" d="M${X(bk[0]-1)} ${Y(uA-eh)}L${X(fr[0]+1)} ${Y(uA-eh)}L${X(fr[0]+1)} ${Y(fr[1]-.2)}Q${X(eyX)} ${Y(lerp(uA,lA,EP.lid))} ${X(bk[0]-1)} ${Y(lerp(bk[1],lA,EP.lid*.5))}Z"/><path ${ln(INK,.8,1.2)} d="M${X(bk[0])} ${Y(lerp(bk[1],lA,EP.lid*.5))}Q${X(eyX)} ${Y(lerp(uA,lA,EP.lid))} ${X(fr[0])} ${Y(fr[1]-.2)}"/>`;
+  s+=`</g><path fill="none" stroke="${INK}" stroke-width="${fx((fem?2:1.6)*(EP.lw||1))}" stroke-linecap="round" ${NS} d="${lidD}"/>`;
+  if(EP.fold) s+=`<path ${ln(INK,.45,1)} d="M${X(bk[0]+ew*.05)} ${Y(bk[1]-eh*.75)}Q${X(eyX+ew*.05)} ${Y(uA-eh*EP.fold*1.6)} ${X(fr[0]-ew*.15)} ${Y(fr[1]-eh*.9)}"/>`;
+  if(EP.wing) s+=`<path ${ln(INK,.95,1.5)} d="M${X(bk[0])} ${Y(bk[1])}l${fx(-ew*.32)} ${fx(-eh*.75)}"/>`;
+ }
+ if(fem&&!['line','happy','patch'].includes(EP.m)) s+=`<path ${ln(INK,.9,1.1)} d="M${X(bk[0]-ew*.05)} ${Y(bk[1]-eh*.35)}l${fx(-ew*.28)} ${fx(-eh*.5)}M${X(bk[0]+ew*.17)} ${Y(bk[1]-eh*.9*op)}l${fx(-ew*.2)} ${fx(-eh*.65)}"/>`;
  const bY=eyY-hh*.22+(tf('brwi').y||0)*.5-(F.browUp||0)*.4;
  s+=`<path ${ln(shadeH(hair),1,Math.max(1.3,(F.browW||1.8)*.85))} d="M${X(eyX-ew*.75)} ${Y(bY+.8)}Q${X(eyX)} ${Y(bY-1.6)} ${X(eyX+ew*.65)} ${Y(bY+.3+(F.brow||0)*1.2)}"/>`;
  // usta: wypełnione wargi
