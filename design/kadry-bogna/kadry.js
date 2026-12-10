@@ -205,6 +205,10 @@ window.Kadry = (() => {
   const ONA_LEZY = 'M28 128C28 118 34 112 42 112C44 108 46 106 48 106C50 104 52 104 53 102C54 104 55 105 56 106C58 108 60 110 62 112C66 103 72 99 79 101C85 103 87 109 89 114C97 115 105 113 113 110C121 104 132 94 142 92C148 92 151 98 151 104C153 114 157 124 163 132L168 138L40 140C34 140 28 136 28 128Z';
   const ON_LEZY = 'M24 98C24 88 30 82 38 82C46 82 52 88 52 96C58 94 64 90 72 90C80 90 86 94 92 96C104 98 118 96 132 92C146 88 160 92 172 100L178 112L40 116C30 114 24 108 24 98Z';
   const ON_POCHYL = 'M58 74C62 64 72 60 80 62C86 64 90 70 90 76C94 78 98 80 102 80C116 78 132 70 146 74C160 78 168 92 168 110L168 140L112 140C108 128 100 116 90 108C84 104 76 102 70 100C64 98 62 94 62 90C58 88 56 82 58 74Z';
+  // posłanie: leżą na boku, twarzami w lewo; on za nią, jedna całość pod kocem (cały kształt w kadrze)
+  const POSLANIE_PODUSZKA = 'M14 142C14 130 24 124 38 124C52 124 64 130 66 142Z';
+  const POSLANIE_ON = 'M36 106C38 96 48 90 58 92C66 94 70 100 70 106C72 108 74 108 76 106C84 98 98 96 110 100C124 104 140 108 154 116C168 122 180 132 186 144L186 148L40 148C34 140 34 120 36 106Z';
+  const POSLANIE_ONA = 'M28 126C26 116 32 108 42 107C50 106 56 110 58 117C60 119 62 120 64 120C72 122 82 128 92 132C100 120 112 110 124 112C134 114 140 124 144 134C152 138 164 138 174 142C180 144 184 146 184 148L34 148C28 144 28 134 28 126Z';
   function scenaCieni(t, poza) {
     const d = mig(t) * .6, sc = (dd, op, tr = '') => `<path fill="${K('cien-sciana')}" fill-opacity="${op}" transform="translate(${tr || '0 0'})" d="${dd}"/>`;
     const ramie = (pts, w, op) => `<path d="${pts}" fill="none" stroke="${K('cien-sciana')}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -216,8 +220,8 @@ window.Kadry = (() => {
     } else if (poza === 'prowadzi') { // ona idzie w prawo i ciągnie go za rękę; on za nią
       s += sc(ON_STOI, .62, '-46 0') + `<g transform="translate(232 0) scale(-1 1)">${sc(ONA_STOI, .5)}${sc(ONA_WLOSY, .5)}</g>` + ramie('M98 92C86 108 72 116 56 118', 7, .5) + ramie('M40 92C46 104 50 112 54 118', 8, .62) + `<circle fill="${K('cien-sciana')}" fill-opacity=".6" cx="55" cy="118" r="5"/>`;
     } else { // na posłaniu: leżą obok siebie, on za nią z ręką na jej talii
-      s += `<path fill="${K('cien-sciana')}" fill-opacity=".45" d="M0 140L200 140L200 150L0 150Z"/>`;
-      s += sc(ON_LEZY, .42, '6 -26') + `<g transform="translate(-14 -30) scale(1.22)">${sc(ONA_LEZY, .6)}${sc('M28 132C18 126 20 112 32 108C40 106 46 110 46 114C38 114 32 120 30 128Z', .6)}</g>` + ramie('M84 72C96 80 104 92 108 104', 7, .42);
+      s += `<path fill="${K('cien-sciana')}" fill-opacity=".4" d="M0 140L200 140L200 150L0 150Z"/>`;
+      s += `<g transform="translate(-30 -44) scale(1.3)">${sc(POSLANIE_PODUSZKA, .5)}${sc(POSLANIE_ON, .5)}${sc(POSLANIE_ONA, .62)}${ramie('M68 110C82 110 98 114 112 122', 5, .5)}</g>`;
     }
     s += '</g>';
     s += `<rect ${o('podloga')} x="-5" y="176" width="210" height="30"/>`;
