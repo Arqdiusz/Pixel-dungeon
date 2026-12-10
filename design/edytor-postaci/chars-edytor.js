@@ -1190,7 +1190,130 @@ function itemSVG(it,mode='tile'){
  cache.set(key,out);return out;
 }
 const flush=()=>{for(const k of [...cache.keys()])if(k.startsWith('hero:'))cache.delete(k)};
-window.Chars39={ageDefault,svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,BUST3,figure,weapon,shield,helm,bandit,beast,beastRoll};
+// ---------- postać z profilu (patrzy w prawo): liczona z parametrów przodu + C.profil (suwaki profilu) ----------
+// Te same wysokości co z przodu (barki, biodra, kostki, środek głowy), więc sylwetka pasuje do widoku z przodu i do kadrów scen.
+const PROFIL_DEF={tulow:1,biust:1,brzuch:1,posladki:1,plecy:0,nos:1,broda:0,glowaX:0,pochyl:0,krok:0,reka:0,stopa:1,lewo:false};
+function profHead(F,Lk,eq,P,nude){
+ const hw=F.hw, hh=F.hh, ch=52+hh, fx2=fx, ex=F.extras||[];
+ const fr=100+hw*.86, nl=(F.nose==='n_long'||F.nose==='n_roman'||F.nose==='n_hookish'||F.nose==='big'?6.2:F.nose==='n_snub'||F.nose==='n_button'||F.nose==='small'?3.4:4.6)*P.nos;
+ const ns=(F.tf&&F.tf.nos&&F.tf.nos.s)||1, nL=nl*Math.max(.5,ns), nY=(F.tf&&F.tf.nos&&F.tf.nos.y)||0;
+ const chinX=100+hw*.66+(F.chin??.4)*4+P.broda, jaw=F.jaw||0, sq=F.jawShape==='square';
+ // obrys głowy od karku przez czubek, czoło, nos, usta do brody i żuchwy
+ const top=[[100-hw*.55,52+hh*.62],[100-hw*1.02,52+hh*.1],[100-hw*.95,52-hh*.62],[100-hw*.2,52-hh-1.2],[100+hw*.55,52-hh*.72],[fr,52-hh*.22]];
+ const nose=[[fr+.6,46+nY],[fr+.3+nL*.35,51+nY],[fr+nL,57.5+nY],[fr+nL*.45,60.2+nY],[fr+.6,60.6+nY]];
+ const low=[[fr+1.1,64],[fr+.3,66.2],[fr+.9,68.2],[chinX,ch-2.4],[chinX-1.5,ch+.8],[100+hw*.2,ch-1+jaw*.2],[100-hw*(sq?.25:.15)-jaw*.4,52+hh*(sq?.72:.66)]];
+ const d=`M${fx2(top[0][0])} ${fx2(top[0][1])}`+splC(top,[-.4,-1],[.3,1])+splC([top[top.length-1],...nose.slice(0,3)],[.3,1],[.2,1])+`L${fx2(nose[3][0])} ${fx2(nose[3][1])}Q${fx2(nose[4][0]-.6)} ${fx2(nose[4][1]-.2)} ${fx2(nose[4][0])} ${fx2(nose[4][1])}`+splC([nose[4],...low],[.2,1],[-1,-.3])+'Z';
+ const hair=Lk.hair, sty=Lk.style, kerch=eq.helm==='kerchief', helm=eq.helm&&!['none','kerchief','ribbon','wreath'].includes(eq.helm);
+ let back='', s='', front='';
+ // włosy za głową: długie, warkocz, kok
+ if(!kerch&&!helm){
+  if(LONGS.includes(sty)) back+=`<path ${o(hair)} d="M${fx2(100-hw*.2)} ${fx2(52-hh-1.5)}Q${fx2(100-hw*1.3)} ${fx2(52-hh*.6)} ${fx2(100-hw*1.2)} 70Q${fx2(100-hw*1.25)} 86 ${fx2(100-hw*.9)} 96Q${fx2(100-hw*.2)} 94 ${fx2(100-hw*.1)} 70Q${fx2(100)} 56 ${fx2(100-hw*.2)} ${fx2(52-hh-1.5)}Z"/>`;
+  if(sty==='braid'){for(let i=0;i<4;i++)back+=`<ellipse ${o(hair)} cx="${fx2(100-hw*.95+i*.4)}" cy="${fx2(70+i*7)}" rx="4.2" ry="4.6"/>`;}
+  if(sty==='bun') back+=`<circle ${o(hair)} cx="${fx2(100-hw*.92)}" cy="${fx2(52-hh*.62)}" r="8"/>`;
+ }
+ if(kerch&&!nude) back+=`<path ${o(eq.kerch||'#efe7d2')} d="M${fx2(100-hw*.85)} ${fx2(52+hh*.12)}l-5 8l3.5 1l3.5 -5.5z"/>`;
+ s+=`<path ${o(Lk.skin)} d="${d}"/>`;
+ // ucho, oko, brew, usta, policzek
+ const eS=F.ears||1, eY=(F.tf&&F.tf.uszy&&F.tf.uszy.y)||0;
+ s+=`<ellipse ${o(Lk.skin)} cx="${fx2(100-hw*.12)}" cy="${fx2(54+eY)}" rx="${fx2(3.6*eS)}" ry="${fx2(6*eS)}"/><path ${ln(INK,.35,1.1)} d="M${fx2(100-hw*.12+1)} ${fx2(51+eY)}q-2 3 0 6"/>`;
+ const eyY=49+((F.tf&&F.tf.oczy&&F.tf.oczy.y)||0), eyX=100+hw*.5, mr=F.eyes==='mruz'?(F.mruz??.7):0;
+ s+=`<path fill="#fff" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round" ${NS} d="M${fx2(eyX-1.6)} ${fx2(eyY)}Q${fx2(eyX+1.5)} ${fx2(eyY-2.6+mr*1.4)} ${fx2(eyX+3.6)} ${fx2(eyY-.2)}Q${fx2(eyX+1.6)} ${fx2(eyY+2.2-mr*.8)} ${fx2(eyX-1.6)} ${fx2(eyY)}Z"/><circle fill="${F.eyeCol||INK}" cx="${fx2(eyX+2.2)}" cy="${fx2(eyY-.1)}" r="1.3"/><circle fill="${INK}" cx="${fx2(eyX+2.4)}" cy="${fx2(eyY-.1)}" r=".7"/>`;
+ const bY=eyY-5+((F.tf&&F.tf.brwi&&F.tf.brwi.y)||0)*.6-(F.browUp||0)*.5;
+ s+=`<path ${ln(Lk.hair,1,Math.max(1.2,(F.browW||1.6)*.9))} d="M${fx2(eyX-2.5)} ${fx2(bY+.6)}Q${fx2(eyX+1.5)} ${fx2(bY-1.4)} ${fx2(eyX+4.2)} ${fx2(bY+.2+(F.brow||0)*1.5)}"/>`;
+ s+=`<path ${ln(F.lipCol||'#a9534a',F.fem?.95:.6,1.6)} d="M${fx2(fr-.6)} 66.2l${fx2(1.6)} .1"/>`;
+ if(ex.includes('blush')) s+=`<ellipse fill="#d9776a" opacity=".3" cx="${fx2(100+hw*.45)}" cy="59" rx="4" ry="2.6"/>`;
+ if(ex.includes('freckles')) s+=[0,1,2,3].map(i=>`<circle fill="#b9705a" opacity=".55" cx="${fx2(100+hw*.32+i*1.8)}" cy="${fx2(56.5+(i%2)*1.6)}" r=".6"/>`).join('');
+ // zarost
+ if(Lk.beard&&!nude){const bc=Lk.beard==='full'||Lk.beard==='long';
+  s+=`<path fill="${hair}" opacity="${bc?1:.45}" d="M${fx2(100-hw*.2)} ${fx2(52+hh*.2)}Q${fx2(100+hw*.1)} ${fx2(ch-6)} ${fx2(chinX-1.5)} ${fx2(ch-3+(bc?0:.6))}L${fx2(chinX-.4)} ${fx2(ch+(Lk.beard==='long'?10:bc?3:0))}Q${fx2(100+hw*.2)} ${fx2(ch+(bc?2:-.5))} ${fx2(100-hw*.25)} ${fx2(52+hh*.62)}Z"/>`;
+  if(Lk.beard==='moustache'||bc) s+=`<path ${ln(hair,1,2.4)} d="M${fx2(fr-2)} 63.4q2 -.6 ${fx2(nL*.5+1)} .4"/>`;}
+ // włosy na głowie: czapka włosów od czoła po kark
+ if(!kerch&&!helm&&sty!=='bald'){const hl=sty==='tonsure'?.15:sty==='quiff'?-.25:0;
+  front+=`<path ${o(hair)} d="M${fx2(100+hw*.62)} ${fx2(52-hh*.78+hl*8)}Q${fx2(100+hw*.2)} ${fx2(52-hh-4.5+hl*10)} ${fx2(100-hw*.5)} ${fx2(52-hh-.8)}Q${fx2(100-hw*1.18)} ${fx2(52-hh*.4)} ${fx2(100-hw*.95)} ${fx2(52+hh*(LONGS.includes(sty)?.55:.3))}L${fx2(100-hw*.3)} ${fx2(52+hh*.12)}Q${fx2(100-hw*.25)} ${fx2(52-hh*.25)} ${fx2(100+hw*.15)} ${fx2(52-hh*.45)}Q${fx2(100+hw*.45)} ${fx2(52-hh*.55)} ${fx2(100+hw*.62)} ${fx2(52-hh*.78+hl*8)}Z"/>`;}
+ if(kerch&&!nude) front+=`<path ${o(eq.kerch||'#efe7d2')} d="M${fx2(100+hw*.5)} ${fx2(52-hh*.78)}Q${fx2(100+hw*.15)} ${fx2(52-hh-4)} ${fx2(100-hw*.55)} ${fx2(52-hh-2)}Q${fx2(100-hw*1.15)} ${fx2(52-hh*.45)} ${fx2(100-hw*.95)} ${fx2(52+hh*.22)}Q${fx2(100-hw*.55)} ${fx2(52+hh*.05)} ${fx2(100-hw*.3)} ${fx2(52-hh*.25)}Q${fx2(100+hw*.1)} ${fx2(52-hh*.62)} ${fx2(100+hw*.5)} ${fx2(52-hh*.78)}Z"/>`;
+ if(helm&&!nude){const st2=['nasal','kettle','great','coif'].includes(eq.helm), hc=st2?STEEL:eq.helm==='straw'?'#d9b964':(eq.col||'#6b4a2e');
+  front+=`<path ${o(hc)} d="M${fx2(100+hw*.85)} ${fx2(52-hh*.35)}Q${fx2(100+hw*.5)} ${fx2(52-hh-7)} ${fx2(100-hw*.4)} ${fx2(52-hh-4)}Q${fx2(100-hw*1.25)} ${fx2(52-hh*.5)} ${fx2(100-hw*1.05)} ${fx2(52-hh*.05)}Z"/>`;
+  if(eq.helm==='straw'||eq.helm==='kettle') front+=`<path ${o(hc)} d="M${fx2(100-hw*1.6)} ${fx2(52-hh*.3)}Q100 ${fx2(52-hh*.55)} ${fx2(100+hw*1.6)} ${fx2(52-hh*.45)}l0 2.4Q100 ${fx2(52-hh*.3)} ${fx2(100-hw*1.6)} ${fx2(52-hh*.05)}Z"/>`;
+  if(eq.helm==='nasal') front+=`<path ${o(STEEL)} d="M${fx2(fr-1)} ${fx2(52-hh*.4)}h2.6v${fx2(hh*.6)}h-2.6z"/>`;}
+ return {back,head:s+front};
+}
+function profile(C,eq){
+ C=prepC(C);
+ const Pf={...PROFIL_DEF,...(C.profil||{})};
+ const CH={head:1.45,drop:14,neck:.5}, B=C.body, F=C.face, Lk=C.look, cx=100, id='p'+(uid++);
+ const ct=B.ct+CH.drop, hy=B.hy+CH.drop, hs=B.hs*CH.head, nk=B.nk*CH.neck, bh=hy-ct, V2=!!B.v2, lw=B.lw, arm=B.arm, fr=B.fr;
+ const headCY=ct-nk-(F.hh+1)*hs, k=B.h||1, nude=eq.armor==='kukla', URLC={mail:'#8b8f8a',gambeson:'#d8cfae',plate:STEEL};
+ let col=nude?Lk.skin:(eq.col||SLEEVE[eq.armor]||'#8a6a42'); if(col.startsWith('url'))col=URLC[eq.armor]||'#8a6a42'; if(eq.armor==='plate'&&!nude)col=STEEL;
+ const T=Pf.tulow;
+ // głębokość tułowia (połowa) z szerokości przodu
+ const Dc=(V2?chestW(B)*.62:B.sw*.5)*T, Dw=(V2?B.wa*.78:B.w*.72)*T, Dh=(V2?B.hp*.66:B.w*.76)*T;  // pół-chibi: tułów z boku ok. 2/3 szerokości z przodu
+ const BU=V2?Math.max(0,(B.bsz??.4))*13*Pf.biust:0, tum=(V2?(B.tum||0)*1.1:(B.belly||0)*.55)*Pf.brzuch, but=(V2?B.hp*.14:2)*Pf.posladki, hunch=Pf.plecy*3;
+ const wy=V2?ct+bh*(B.wy||.52):ct+bh*.55, hipY=V2?hy-bh*.16:hy-6, byY=ct+bh*(V2?.33:.3)+(B.blift||0)*.8;
+ // obrys tułowia: od karku wokół pleców, pośladków, przez krok i z przodu w górę do szyi
+ const ud=V2?(B.udo??1):1, th=Math.max(lw*.62,(Dw+tum*.6)*.88*ud,Dw*.8+tum*.5), tb=Math.max(lw*.66,(Dh+but)*.85*ud,Dh*.7+but*.6);  // udo z przodu i z tyłu, tułów schodzi w nie gładko
+ const NW=7*hs*(B.nw||1)*.95;
+ const backP=[[cx-NW*.9,ct-3],[cx-Dc*.75-hunch*.6,ct+5],[cx-Dc-hunch,ct+bh*.3],[cx-Dw*.95,wy],[cx-Dh-but,hipY+3],[cx-tb,hy+6]];
+ const frontP=V2&&BU>.5?[[cx+th,hy+4],[cx+Dw+tum,hipY-2],[cx+Dw*.95+tum*.4,wy],[cx+Dc*.82,byY+BU*.95],[cx+Dc*.8+BU,byY+BU*.1],[cx+Dc*.85,byY-BU*.8],[cx+Dc*.72,ct+4],[cx+NW*.9,ct-3]]
+  :[[cx+th,hy+4],[cx+Dw+tum,(wy+hipY)/2],[cx+Dc*.95+tum*.3,ct+bh*.45],[cx+Dc,ct+bh*.25],[cx+Dc*.8,ct+5],[cx+NW*.9,ct-3]];
+ // noga (x0 = przesunięcie nogi w kroku), od pośladka do stopy
+ const Ky=hy+(ANK-hy)*.5, Cl=Ky+(ANK-Ky)*.36, aw=lw*.38, fl=(lw*.9+8)*Pf.stopa;
+ const leg=(x0)=>{const X=v=>cx+x0+v;
+  const mY=(hy+16+Ky)/2;
+  const pts=[[X(th),hy+2],[X(th*.97),hy+12],[X((th+lw*.42)/2+1),mY],[X(lw*.42),Ky],[X(lw*.36),Cl],[X(aw*.95),ANK],[X(aw*1.1),255],[X(aw+fl*.55),261.5],[X(aw+fl),265.5],[X(aw+fl-.4),GRD],[X(-aw*.6),GRD],[X(-aw*1.3),265],[X(-aw*1.05),257],[X(-aw),ANK],[X(-lw*.58),Cl],[X(-lw*.48),Ky+2],[X(-(tb+lw*.5)/2-1),mY],[X(-tb),hy+12],[X(-tb),hy+2]];
+  return {d:`M${fx(pts[0][0])} ${fx(pts[0][1])}`+splC(pts,[0,1],[0,-1])+'Z',X};};
+ const kr=Pf.krok, L1=leg(0), L2=leg(0), dn=(GRD-hy)*(1-Math.cos(kr*.5*Math.PI/180)), RB=`translate(0 ${fx(dn)}) rotate(${fx(-kr*.5)} ${cx} ${fx(hy)})`, RF=`translate(0 ${fx(dn)}) rotate(${fx(kr*.5)} ${cx} ${fx(hy)})`;  // krok: nogi obrócone w biodrze
+ const torsoD=`M${fx(backP[0][0])} ${fx(backP[0][1])}`+splC(backP,[-1,.3],[.2,1])+`L${fx(frontP[0][0])} ${fx(frontP[0][1])}`+splC(frontP,[.2,-1],[-1,-.2])+'Z';
+ let pc=nude?Lk.skin:(PANTS[eq.pants]||'#6b5a44'); if(pc.startsWith('url'))pc=eq.pants==='chausses'?'#8b8f8a':'#d8cfae'; const skin=Lk.skin;
+ const skirt=!nude&&V2&&(eq.armor==='dress'||eq.armor==='shift'), robe=!nude&&(eq.armor==='robe'||eq.armor==='cassock');
+ const shoe=(L)=>{if(nude)return '';const Bt=BOOT[eq.boots]||BOOT.shoes;if(Bt.bare||eq.boots==='sandaly')return eq.boots==='sandaly'?`<path ${o('#6b4a2e')} d="M${fx(L.X(-aw*1.4))} ${fx(GRD-1)}H${fx(L.X(aw+fl+.6))}V${fx(GRD+1.2)}H${fx(L.X(-aw*1.4))}Z"/>`:'';
+  const top=Math.min(Bt.top||246,250), t=Bt.t??1.3, c=Bt.c||LEATHER, X=L.X, len=(Bt.toe==='point'?(Bt.len||0)*.8:0);
+  const pts=[[X(lw*.36+t),Math.max(top,Cl)],[X(aw*.95+t),Math.max(top,ANK)],[X(aw*1.1+t),255],[X(aw+fl*.55+t*.6),261.2],[X(aw+fl+t+len),264.8],[X(aw+fl+t*.6+len),GRD+1.2],[X(-aw*.6),GRD+1.2],[X(-aw*1.3-t),265],[X(-aw*1.05-t),257],[X(-aw-t),Math.max(top,ANK)],[X(-lw*.58-t),Math.max(top,Cl)]];
+  const P0=pts.filter(p=>p[1]>=top-.1);
+  return `<path ${o(c)} d="M${fx(P0[0][0])} ${fx(top)}`+splC(P0,[0,1],[0,-1])+'Z"/>'+`<path ${o(Bt.sole||shade(c.startsWith('#')?c:'#6b4a2e',.6))} d="M${fx(X(-aw*.7))} ${fx(GRD+.2)}H${fx(X(aw+fl+t*.4+len*.8))}V${fx(GRD+1.6)}H${fx(X(-aw*.7))}Z"/>`+(Bt.cuff?`<path ${o(Bt.cuff)} d="M${fx(X(-lw*.6-t))} ${fx(top)}H${fx(X(lw*.4+t))}v5H${fx(X(-lw*.6-t))}Z"/>`:'')+(Bt.fur?`<path ${o(Bt.fur)} d="M${fx(X(-lw*.7-t))} ${fx(top+3)}q${fx(lw+t)} -6 ${fx(lw*1.2+2*t)} 0q-${fx(lw*.6)} 3 -${fx(lw*1.2+2*t)} 0z"/>`:'');};
+ let s=`<svg viewBox="0 -24 200 324" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${C.name||'Postać'} z profilu"><defs><clipPath id="${id}t"><path d="${torsoD}"/></clipPath></defs><g transform="${Pf.lewo?'translate(200 0) scale(-1 1) ':''}translate(100 272) scale(${k.toFixed(3)}) translate(-100 -272)">`;
+ s+=`<ellipse fill="#000" opacity=".25" cx="${fx(100+fl*.3)}" cy="272" rx="${fx(Math.max(26,fl+lw+kr*.6))}" ry="6"/>`;
+ s+=`<g transform="rotate(${Pf.pochyl} 100 268)">`;
+ // tylna noga (ciemniejsza), druga ręka za ciałem
+ const SH=[cx-1,ct+11], LA=(hy-ct)*.62+fr*.6, ang=Pf.reka*Math.PI/180, Hn=[SH[0]+Math.sin(ang)*LA,SH[1]+Math.cos(ang)*LA], Hb=[SH[0]+Math.sin(ang*-.6)*LA-2,SH[1]+Math.cos(ang*-.6)*LA];
+ const dark=c=>c.startsWith('#')?shade(c,.82):c;
+ s+=`<path ${o(dark(nude?skin:col))} d="${limb([SH[0]-2,SH[1]],Hb,arm,4,-1)}"/><circle ${o(dark(skin))} cx="${fx(Hb[0])}" cy="${fx(Hb[1])}" r="${fr}"/>`;
+ s+=`<g transform="${RB}"><path ${o(dark(pc))} d="${L1.d}"/>`+shoe(L1).replace(/fill="(#[0-9a-f]{6})"/g,(m,c)=>`fill="${shade(c,.82)}"`)+'</g>';
+ // szyja
+ s+=`<path ${o(skin)} d="M${fx(cx-NW)} ${fx(headCY+10*hs)}L${fx(cx+NW*.9)} ${fx(headCY+12*hs)}L${fx(cx+NW)} ${fx(ct+2)}L${fx(cx-NW)} ${fx(ct+2)}Z"/>`;
+ if(nude) s+=`<g fill="${INK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" ${NS}><path d="${torsoD}"/><path transform="${RF}" d="${L2.d}"/></g><path transform="${RF}" fill="${pc}" d="${L2.d}"/>`;  // kukła: tułów i noga jednym obrysem, bez szwu w biodrze
+ else s+=`<g transform="${RF}"><path ${o(pc)} d="${L2.d}"/>`+shoe(L2)+'</g>';
+ if(skirt){const sk=eq.skirt||col, w0=Math.max(Dh,Dw)+3;
+  s+=`<path ${o(sk)} d="M${fx(cx-Dw-1)} ${fx(wy)}C${fx(cx-Dh-but-2)} ${fx(hipY)} ${fx(cx-w0-6)} 220 ${fx(cx-w0-9-kr*.3)} 247Q${cx} 251 ${fx(cx+w0+10+kr*.3)} 246C${fx(cx+w0+5)} 220 ${fx(cx+Dw+tum+2)} ${fx(hipY)} ${fx(cx+Dw+1+tum*.4)} ${fx(wy)}Z"/><path ${ln('#000',.16,1.3)} d="M${fx(cx-2)} ${fx(hy)}L${fx(cx-4)} 246M${fx(cx+w0*.5)} ${fx(hy+4)}L${fx(cx+w0*.7)} 245"/>`;}
+ if(robe) s+=`<path ${o(col)} d="M${fx(cx-Dh-2)} ${fx(hipY-4)}L${fx(cx-Dh-10)} 247Q${cx} 251 ${fx(cx+Dw+tum+12)} 247L${fx(cx+Dw+tum+2)} ${fx(hipY-4)}Z"/>`;
+ // tułów
+ s+=nude?`<path fill="${col}" d="${torsoD}"/>`:`<path ${o(col)} d="${torsoD}"/>`;
+ let det='';
+ if(!nude){
+  if(skirt&&eq.armor==='dress') det+=`<path fill="${eq.bodice||'#2e3b52'}" d="M${fx(cx-Dc*.15)} ${fx(byY+BU*.6)}H200V${fx(wy+2)}H${fx(cx-Dc*.15)}Z"/>`;  // gorset pod biustem, z przodu
+  if(skirt) det+=`<path fill="${eq.sash||'#b8433a'}" d="M${fx(cx-Dw-4)} ${fx(wy-2)}H${fx(cx+Dw+tum+4)}V${fx(wy+3)}H${fx(cx-Dw-4)}Z"/>`;
+  if(!skirt&&!robe&&!['shirt','farmer','kukla'].includes(eq.armor)) det+=`<path fill="${eq.armor==='mail'?'#4a3626':LEATHER}" d="M0 ${fx(hy-16)}H200V${fx(hy-7)}H0Z"/>`;
+  if(eq.armor==='plate') det+=`<path ${ln('#fff',.5,1.6)} d="M${fx(cx+Dc*.6)} ${fx(ct+8)}Q${fx(cx+Dc*.9)} ${fx(ct+bh*.3)} ${fx(cx+Dc*.6)} ${fx(ct+bh*.55)}"/>`;
+  if(eq.armor==='leather'||eq.armor==='gambeson') det+=`<path ${ln('#000',.25,1.2)} d="M0 ${fx(ct+bh*.35)}H200M0 ${fx(ct+bh*.62)}H200"/>`;
+ } else {
+  if(V2&&BU>.5) det+=`<path ${ln(INK,.28,1.2)} d="M${fx(cx+Dc*.7)} ${fx(byY+BU*.9)}Q${fx(cx+Dc*.75+BU*.5)} ${fx(byY+BU*1.25)} ${fx(cx+Dc*.82+BU)} ${fx(byY+BU*.3)}"/>`;
+  det+=`<path ${ln(INK,.25,1.2)} d="M${fx(cx-Dh*.3-but*.4)} ${fx(hipY+2)}Q${fx(cx-Dh*.4-but*.6)} ${fx(hy+8)} ${fx(cx-Dh*.65-but*.6)} ${fx(hy+6)}"/>`;  // pośladek
+ }
+ s+=`<g clip-path="url(#${id}t)">${det}</g>`;
+ if(!nude&&eq.apron&&V2) s+=`<path ${o(eq.apronCol||'#efe7d2')} d="M${fx(cx+Dw*.6)} ${fx(wy+1)}Q${fx(cx+Dw+tum+5)} ${fx(hipY)} ${fx(cx+Math.max(Dh,Dw)+12)} 238l-5 1Q${fx(cx+Dw+tum+1)} ${fx(hipY+4)} ${fx(cx+Dw*.4)} ${fx(wy+3)}Z"/>`;
+ // głowa
+ const Hh=profHead(F,Lk,eq,Pf,nude), gx=(C.pose&&C.pose.gx)||0, gy=(C.pose&&C.pose.gy)||0, gs=(C.pose&&C.pose.gs)??1;
+ const HT=`translate(${(cx-100*hs+Pf.glowaX).toFixed(2)} ${(headCY-52*hs+gy).toFixed(2)}) scale(${hs})`, HS=`translate(100 52) scale(${gs}) translate(-100 -52)`;
+ s+=`<g transform="${HT}"><g transform="${HS}">${Hh.back}</g></g>`;
+ s+=`<g class="glowa-p" transform="${HT}"><g transform="${HS}"><g class="glowa">${Hh.head}</g></g></g>`;
+ // ręka z przodu
+ s+=`<path ${o(nude?skin:(eq.rolled?skin:col))} d="${limb(SH,Hn,arm,5,1)}"/>`+(eq.rolled&&!nude?`<path ${o(col)} d="${limb(SH,[SH[0]+(Hn[0]-SH[0])*.5,SH[1]+(Hn[1]-SH[1])*.5],arm*1.08,3,1)}"/>`:'');
+ s+=`<circle ${o(skin)} cx="${fx(Hn[0])}" cy="${fx(Hn[1])}" r="${fr}"/>`;
+ s+='</g>';
+ if(eq._guides){const gs2=V2?[[ct+10,'barki'],[byY,'biust'],[wy,'talia'],[hipY,'biodra'],[hy,'krok']]:[[ct+2,'barki'],[hy-34,'brzuch'],[hy,'biodra']];
+  s+=gs2.map(([y,l])=>`<path fill="none" stroke="${INK}" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 2" ${NS} d="M42 ${fx(y)}H178"/><text x="40" y="${fx(y+1.7)}" text-anchor="end" font-size="6.5" fill="${INK}" opacity=".7" font-family="sans-serif">${l}</text>`).join('');}
+ return s+'</g></svg>';
+}
+window.Chars39={profile,PROFIL_DEF,ageDefault,svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,BUST3,figure,weapon,shield,helm,bandit,beast,beastRoll};
 
 console.log('[chars-v39] załadowany — postacie SVG.');
 })();

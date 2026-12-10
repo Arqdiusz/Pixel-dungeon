@@ -41,7 +41,7 @@ select,input[type=number],input[type=search],textarea{font:16px 'Alegreya Sans',
 .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;align-items:start}
 .left{position:sticky;top:0;max-height:100vh;overflow:auto;padding:12px max(2vw,12px);border-right:2px solid var(--line);background:var(--parch)}
 .pod{background:var(--parch)}
-.widok{display:flex;gap:6px;margin:8px 0 0}.widok .vb{flex:1;min-height:40px;background:var(--parch2);color:var(--ink);border-color:var(--line)}.widok .vb[aria-pressed=true]{background:var(--ink);color:var(--parch2)}
+.widoki{display:flex;gap:12px;margin:8px 0 0}.widok{display:flex;gap:6px;flex:1}.widok .vb{flex:1;min-height:40px;background:var(--parch2);color:var(--ink);border-color:var(--line)}.widok .vb[aria-pressed=true]{background:var(--ink);color:var(--parch2)}
 .views{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:8px}
 .view{background:var(--parch2);border:2px solid var(--line);position:relative}
 .view .lab{position:absolute;left:6px;top:4px;font-size:13px;color:var(--mut)}
@@ -124,7 +124,7 @@ textarea{width:100%;min-height:90px;font-size:13px;font-family:ui-monospace,mono
  <div class="left">
  <aside class="pod" aria-label="Podgląd">
   <div class="views"><div class="view" id="pCal" aria-label="Cała postać"></div><div class="view" id="pPor" aria-label="Popiersie"></div><div class="view" id="pTw" aria-label="Twarz"></div></div>
-  <div id="widok" class="widok" role="group" aria-label="Widok postaci"><button type="button" class="vb" data-k="0" aria-pressed="true">Ubranie</button><button type="button" class="vb" data-k="1" aria-pressed="false" title="Postać bez ubrań, z liniami pomocniczymi: najpierw ustaw sylwetkę">Kukła</button></div>
+  <div class="widoki"><div id="strona" class="widok" role="group" aria-label="Strona postaci"><button type="button" class="vb" data-p="0" aria-pressed="true">Przód</button><button type="button" class="vb" data-p="1" aria-pressed="false" title="Postać z boku, liczona z ustawień przodu; popraw suwakami w grupie Profil">Profil</button></div><div id="widok" class="widok" role="group" aria-label="Widok postaci"><button type="button" class="vb" data-k="0" aria-pressed="true">Ubranie</button><button type="button" class="vb" data-k="1" aria-pressed="false" title="Postać bez ubrań, z liniami pomocniczymi: najpierw ustaw sylwetkę">Kukła</button></div></div>
   <div class="mapy"><div><canvas id="mapa1" width="96" height="30"></canvas><p class="cap">Na mapie: przód, bok, tył, krok</p></div><div><canvas id="mapa2" width="64" height="32"></canvas><p class="cap">Na kaflach, jak w oknie gry</p></div></div>
  </aside>
   <section class="gen" aria-label="Trzy propozycje">

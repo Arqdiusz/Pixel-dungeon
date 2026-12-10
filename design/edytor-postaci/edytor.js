@@ -26,9 +26,9 @@ function spriteParams(M){const k=M.plec==='k';return {f:k,wide:k&&M.syl==='pelna
 
 // ---------- postacie startowe ----------
 const BASES=[];
-for(const p of POSTACIE)for(const v of p.w)BASES.push({id:p.id,name:p.name,v:v.k,t:v.t,make:()=>({C:Object.assign(clone(v.C()),{pose:{}}),M:mapFromOld(v.m)})});
+for(const p of POSTACIE)for(const v of p.w)BASES.push({id:p.id,name:p.name,v:v.k,t:v.t,make:()=>{const C=clone(v.C());C.pose=C.pose||{};return {C,M:mapFromOld(v.m)}}});
 const GAME=[['giermek','Giermek'],['dobromir','Dobromir'],['brunon','Brunon'],['mateusz','Ksiądz Mateusz'],['kupiec','Kupiec'],['rolnik','Rolnik'],['jagna','Jagna (stara)'],['zosia','Zosia'],['marysia','Marysia'],['hanka','Hanka'],['dorota','Dorota'],['agata','Agata'],['kasia','Kasia'],['ewa','Ewa']];
-for(const [k,n] of GAME)BASES.push({id:'gra-'+k,name:n,v:'',t:'z gry',make:()=>{const C=clone(H[k]);C.pose={};C.face.extras=C.face.extras||[];return {C,M:mapFromC(C)}}});
+for(const [k,n] of GAME)BASES.push({id:'gra-'+k,name:n,v:'',t:'z gry',make:()=>{const C=clone(H[k]);C.pose=C.pose||{};C.face.extras=C.face.extras||[];return {C,M:mapFromC(C)}}});
 const CHARS=[...new Map(BASES.map(b=>[b.id,b.name])).entries()];
 
 // ---------- opisy kontrolek ----------
@@ -57,7 +57,11 @@ const GROUPS=[
  {n:'Ciało: wzrost i proporcje',open:1,k:'cialo',c:[R('C.body.tusza','Tusza całej sylwetki (− szczuplej, + grubiej)',-1,1,.01,0),R('C.body.h','Wzrost',.7,1.25,.01,1),R('C.body.hs','Wielkość głowy',.75,1.2,.01,.95),R('C.body.nk','Długość szyi',0,10,.1,5),
   R('C.body.sh','Barki',18,42,.5,30,FEM),R('C.body.ch','Klatka piersiowa',16,42,.5,28,FEM),R('C.body.wa','Talia',11,34,.5,18,FEM),R('C.body.hp','Biodra',18,46,.5,32,FEM),R('C.body.wy','Wysokość talii',.36,.58,.005,.44,FEM),R('C.body.tum','Brzuszek',0,8,.1,0,FEM),
   R('C.body.sw','Barki',24,68,.5,46,MALE),R('C.body.w','Biodra i pas',12,40,.5,26,MALE),R('C.body.belly','Brzuch',0,26,.5,6,MALE),R('C.body.ct','Wysokość barków',84,108,.5,96,MALE),R('C.body.hy','Wysokość bioder',186,206,.5,196,MALE),
-  R('C.body.lw','Grubość nóg (łydki i kolana)',8,26,.5,14),R('C.body.udo','Grubość ud (niezależnie od bioder)',.3,1.6,.01,1,FEM),R('C.body.lgap','Prześwit między udami',0,8,.1,0,FEM),R('C.body.kolX','Rozstaw kolan',-6,8,.1,0,FEM),R('C.body.arm','Grubość rąk',8,32,.5,14),R('C.body.fr','Wielkość dłoni',5,16,.1,9),R('C.body.nw','Szerokość szyi',.6,1.6,.01,1)]},
+  R('C.body.lw','Grubość nóg (łydki i kolana)',8,26,.5,14),R('C.body.udo','Grubość ud (niezależnie od bioder)',.3,1.6,.01,1,FEM),R('C.body.lgap','Prześwit między udami',0,8,.1,0,FEM),R('C.body.kolX','Rozstaw kolan',-6,8,.1,0,FEM),R('C.body.arm','Grubość rąk',8,32,.5,14),R('C.body.fr','Wielkość dłoni',5,16,.1,9),R('C.body.nw','Szerokość szyi',.6,1.6,.01,1),R('C.pose.barkX','Barki: rozstaw',-8,10,.1,0),R('C.pose.barkY','Barki: wysokość (+ w dół)',-8,10,.1,0),R('C.pose.legX','Nogi: rozstaw',-6,10,.1,0)]},
+ {n:'Profil (widok z boku)',open:1,k:'profil',c:[{t:'hint',h:'Profil liczy się sam z ustawień przodu. Tu poprawiasz to, czego z przodu nie widać: głębokość ciała, nos, brodę, krok. Przełącz podgląd na „Profil” pod rysunkiem.'},
+  R('C.profil.tulow','Głębokość tułowia',.6,1.6,.01,1),R('C.profil.biust','Biust z boku',0,2,.01,1,FEM),R('C.profil.brzuch','Brzuch z boku',0,2.5,.01,1),R('C.profil.posladki','Pośladki',0,2.5,.01,1),R('C.profil.plecy','Zaokrąglenie pleców (garb)',-1,3,.01,0),
+  R('C.profil.nos','Długość nosa',.4,2.2,.01,1),R('C.profil.broda','Broda (− cofnięta, + wysunięta)',-4,4,.1,0),R('C.profil.glowaX','Głowa w przód',-10,10,.1,0),R('C.profil.pochyl','Pochylenie całej postaci (°)',-20,20,1,0),
+  R('C.profil.krok','Krok (rozstaw nóg, °)',0,50,1,0),R('C.profil.reka','Ręka: kąt (°, + do przodu)',-60,120,1,0),R('C.profil.stopa','Długość stopy',.6,1.6,.01,1),B('C.profil.lewo','Patrzy w lewo')]},
  {n:'Wiek',open:1,k:'wiek',c:[S('C.face.age','Wiek',[['mlody','młoda dorosła'],['dojrzaly','dojrzała dorosła'],['stary','staruszka']],s=>C39.ageDefault(s.C.face),FEM),
   S('C.face.age','Wiek',[['mlody','młody dorosły'],['dojrzaly','dojrzały dorosły'],['stary','staruszek']],s=>C39.ageDefault(s.C.face),MALE),
   R('C.look.siwy','Siwizna włosów',0,1,.01,s=>({stary:.75,dojrzaly:.12}[s.C.face.age]||0)),
@@ -67,8 +71,8 @@ const GROUPS=[
   R('C.body.blift','Wysokość na klatce (+ w dół)',-10,10,.1,0),R('C.body.bdx','Przesunięcie w poziomie',-8,8,.1,0),R('C.body.bobr','Obrót pary wokół środka klatki (°)',-30,30,1,0),
   R('C.body.bsx','Szerokość kształtu',.5,1.6,.01,1),R('C.body.bsy','Wysokość kształtu',.5,1.6,.01,1),
   R('C.body.basz','Asymetria wielkości (+ lewa większa)',-.4,.4,.01,0),R('C.body.bdy','Asymetria wysokości (+ prawa niżej)',-6,6,.1,0)]},
- {n:'Poza: ręce, nogi, głowa',k:'poza',c:[R('C.pose.rA','Prawa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.rL','Prawa ręka: długość',.6,1.4,.01,1),R('C.pose.lA','Lewa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.lL','Lewa ręka: długość',.6,1.4,.01,1),
-  R('C.pose.barkX','Barki: rozstaw',-8,10,.1,0),R('C.pose.barkY','Barki: wysokość (+ w dół)',-8,10,.1,0),R('C.pose.legX','Nogi: rozstaw',-6,10,.1,0),
+ {n:'Poza: ręce i głowa',k:'poza',c:[R('C.pose.rA','Prawa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.rL','Prawa ręka: długość',.6,1.4,.01,1),R('C.pose.lA','Lewa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.lL','Lewa ręka: długość',.6,1.4,.01,1),
+  
   R('C.pose.gx','Głowa: przesunięcie w poziomie',-12,12,.1,0),R('C.pose.gy','Głowa: przesunięcie w pionie',-14,14,.1,0),R('C.pose.gr','Głowa: przechylenie (°)',-30,30,1,0),R('C.pose.gs','Głowa: wielkość',.7,1.4,.01,1)]},
  {n:'Głowa i twarz',k:'glowa',c:[R('C.face.hw','Szerokość twarzy',12,22,.1,16),R('C.face.hh','Wysokość twarzy',16,25,.1,20.5),R('C.face.jaw','Szczęka',0,7,.1,0),S('C.face.jawShape','Kształt twarzy',[['','owalna (z gry)'],['square','kanciasta (z gry)'],['oval','owal łagodny'],['round','okrągła'],['heart','serce'],['triangle','trójkąt (gruszka)'],['diamond','romb'],['rectangle','prostokąt'],['long','pociągła']],''),R('C.face.chin','Szerokość brody',.2,.8,.01,.45,s=>!!s.C.face.jawShape),R('C.face.jawW','Szerokość żuchwy',.6,1.2,.01,1,s=>!!s.C.face.jawShape),B('C.face.fem','Rysy kobiece (rzęsy, usta)'),Cc('C.look.skin','Skóra')]},
  {n:'Oczy',open:1,k:'oczy',c:[S('C.face.eyes','Rodzaj',EYES,'mruz'),R('C.face.mruz','Siła zmrużenia',0,1,.01,.7,s=>s.C.face.eyes==='mruz'),Cc('C.face.eyeCol','Kolor tęczówki',s=>['mruz','doe','migdal','duze','kocie','opadajace','bystre','spokojne'].includes(s.C.face.eyes)),{t:'pair',part:'oczy'},...TFC('oczy',1)]},
@@ -106,7 +110,7 @@ function load(id,v,fresh){
  let saved=null;if(!fresh){try{saved=JSON.parse(localStorage.getItem(KEY+id)||'null')}catch(e){}}
  const base=BASES.find(b=>b.id===id&&(v==null||b.v===v))||BASES.find(b=>b.id===id);
  cur={id,v:saved&&!fresh?saved.v:base.v};st=saved&&!fresh?saved.st:base.make();
- st.C.face.tf=st.C.face.tf||{};st.C.pose=st.C.pose||{};
+ st.C.face.tf=st.C.face.tf||{};st.C.pose=st.C.pose||{};st.C.profil=st.C.profil||{};
  $('postac').value=id;buildVariants();buildControls();draw();save();
 }
 function buildVariants(){
@@ -117,6 +121,7 @@ function buildVariants(){
 // ---------- rysowanie ----------
 const sized=(svg,vb)=>{let s=svg.replace('<svg','<svg width="100%" height="100%" preserveAspectRatio="xMidYMid meet"');if(vb)s=s.replace(/viewBox="[^"]*"/,`viewBox="${vb}"`);return s};
 // kukła: widok bez ubrań (strój w ustawieniach zostaje, zmienia się tylko rysunek)
+const KP='edytor-postaci-profil';let PROF=false;try{PROF=localStorage.getItem(KP)==='1'}catch(e){}
 const KK='edytor-postaci-kukla';let KUK=false;try{KUK=localStorage.getItem(KK)==='1'}catch(e){}
 const eqView=C=>KUK?{...C.eq,armor:'kukla',pants:'kukla',boots:'kukla',helm:'none',weapon:'none',left:'none',apron:false,keys:undefined,rolled:false,col:undefined,skirt:undefined,_guides:true}:C.eq;
 const noHands=C=>({...eqView(C),weapon:'none',left:'none',_guides:false});
@@ -132,9 +137,11 @@ function centerHead(el,face){const svg=el.querySelector('svg'),g=svg&&svg.queryS
 let raf=0;function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw0)}
 function draw0(){
  const C=st.C;
- $('pCal').innerHTML=sized(C39.figure(C,eqView(C)));
+ if(PROF){const pv=C39.profile(C,eqView(C)), pn=C39.profile(C,noHands(C)), vb=(C39.figure(C,noHands(C),'portrait').match(/viewBox="([^"]*)"/)||[])[1];
+  $('pCal').innerHTML=sized(pv);$('pPor').innerHTML=sized(pn,vb);$('pTw').innerHTML=sized(pn);}
+ else{$('pCal').innerHTML=sized(C39.figure(C,eqView(C)));
  $('pPor').innerHTML=sized(C39.figure(C,noHands(C),'portrait'));
- $('pTw').innerHTML=faceSvg(C);
+ $('pTw').innerHTML=faceSvg(C);}
  centerHead($('pPor'),0);centerHead($('pTw'),1);
  drawMap();
  $('eksport').value=exportText();save();
@@ -252,7 +259,7 @@ $('generuj').addEventListener('click',propozycje);
 $('props').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;push();st=props[+b.dataset.p];props=[];$('props').innerHTML='<p class="hint">Wzięte. Możesz wygenerować kolejne trzy od tej wersji.</p>';buildControls();draw()});
 
 // ---------- eksport, import ----------
-function exportText(){return JSON.stringify({postac:cur.id,wariant:cur.v,C:{body:st.C.body,face:st.C.face,look:st.C.look,eq:st.C.eq,pose:st.C.pose},mapa:st.M})}
+function exportText(){return JSON.stringify({postac:cur.id,wariant:cur.v,C:{body:st.C.body,face:st.C.face,look:st.C.look,eq:st.C.eq,pose:st.C.pose,profil:st.C.profil||{}},mapa:st.M})}
 $('kopiuj').addEventListener('click',async()=>{const t='Edytor postaci: '+exportText();try{await navigator.clipboard.writeText(t);flash('kopiuj','Skopiowane')}catch(e){$('eksport').select();flash('kopiuj','Zaznaczone, skopiuj ręcznie')}});
 $('wczytaj').addEventListener('click',()=>{const t=$('import').value.trim();const j=t.indexOf('{');try{const o=JSON.parse(t.slice(j));if(!o.C||!o.C.body)throw 0;push();if(o.postac&&CHARS.some(c=>c[0]===o.postac))cur={id:o.postac,v:o.wariant||''};st={C:o.C,M:o.mapa||mapFromC(o.C)};st.C.face.tf=st.C.face.tf||{};st.C.pose=st.C.pose||{};$('postac').value=cur.id;buildVariants();buildControls();draw();$('importMsg').textContent='Wczytane.'}catch(e){$('importMsg').textContent='To nie wygląda na ustawienia z edytora. Wklej cały skopiowany tekst.'}});
 function flash(id,t){const b=$(id),o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,2200)}
@@ -275,6 +282,8 @@ let start='bogna';try{start=localStorage.getItem(KEY+'ostatnia')||'bogna'}catch(
 if(!CHARS.some(c=>c[0]===start))start='bogna';
 load(start,null,false);hist=[];undoBtns();
 // ---------- przełącznik kukły ----------
+{const ps=[...document.querySelectorAll('#strona .vb')];const upd=()=>ps.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.p==='1')===PROF)));upd();
+ ps.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.p==='1';if(v===PROF)return;PROF=v;try{localStorage.setItem(KP,PROF?'1':'0')}catch(e){};upd();draw()}));}
 {const bs=[...document.querySelectorAll('#widok .vb')];const upd=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.k==='1')===KUK)));upd();
  bs.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.k==='1';if(v===KUK)return;KUK=v;try{localStorage.setItem(KK,KUK?'1':'0')}catch(e){};upd();draw();if(props.length)propozycje()}));}
 window.EDYTOR={get st(){return st},load,mutate};
