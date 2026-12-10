@@ -854,13 +854,13 @@ function figure(C,eq,vb){
  if(V2){const ox=Math.max(fem2Hem(C.body)+2,chestW(C.body)+3)+fr*.9, hyH=SR[1]+(hy+6-SR[1])*.7; rH=[cx-ox,hyH]; lH=[cx+ox,hyH-3];}
  rH=rotA(SR,rH,P.rA||0,P.rL);lH=rotA(SL,lH,-(P.lA||0),P.lL);
  const reach=Math.hypot(rH[0]-SR[0],rH[1]-SR[1]);
- const U=V2&&!two;  // sylwetka zlana: tułów + ręce + biust jako jeden obrys
+ const U=!two;  // sylwetka zlana: tułów + ręce (+ biust) jako jeden obrys, ręce wyrastają z barków bez szwu (także mężczyźni, 10.12)
  const colG=nudeOK?Lk.skin:(eq.col||SLEEVE[eq.armor]);  // kukła w kolorze skóry: szyja i dłonie bez granic
  let armD=[],armFill=[],armDefs='',armSoft='',skirtOut='',skirtFill='';
  if(U){
-  const ends=[[SR,[rH[0],rH[1]-fr*.5],1],[SL,[lH[0],lH[1]-fr*.5],-1]];
+  const dS=V2?0:arm*.42, ends=[[[SR[0],SR[1]+dS],[rH[0],rH[1]-fr*.5],1],[[SL[0],SL[1]+dS],[lH[0],lH[1]-fr*.5],-1]];  // mężczyźni: zaczep ręki trochę niżej, żeby zaokrąglony koniec nie wystawał nad bark
   ends.forEach(([S,H,sg],i)=>{
-   const d=limb(S,H,arm,5,sg); armD.push(d);
+   const d=limb(S,H,arm,V2?5:10,sg); armD.push(d);
    if(!eq.rolled){armFill[i]=`<path fill="${colG}" d="${d}"/>`;return;}
    // podwinięty rękaw: jedna ręka, rękaw w kolorze koszuli do mankietu (prosto ucięty), dalej skóra
    const dx=H[0]-S[0],dy=H[1]-S[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy*sg,ny=ux*sg,kk=.5;
