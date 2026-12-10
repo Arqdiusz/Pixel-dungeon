@@ -107,6 +107,201 @@ function guides(m,x0,x1){
 }
 const wrap=(m,inner,label,flip)=>`<svg viewBox="0 -24 200 324" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}"><g transform="${flip?'translate(200 0) scale(-1 1) ':''}translate(100 272) scale(${(m.B.h||1).toFixed(3)}) translate(-100 -272)">${inner}</g></svg>`;
 
+// ---------- ubranie (10.12): rysowane na ciele kukły i przycięte do jej obrysu, więc postać w ubraniu ma sylwetkę kukły ----------
+// spódnice i doły kaftanów to osobne kształty: od bioder (talii) w dół, nie węższe niż ciało, rozszerzają się ku dołowi
+const PATS=`<pattern id="mail" width="5" height="4.2" patternUnits="userSpaceOnUse"><rect width="5" height="4.2" fill="#8f989c"/><path d="M0 2.6a2.5 2.1 0 0 1 5 0" fill="none" stroke="#545d62" stroke-width=".9"/></pattern><pattern id="quilt" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#cdb98a"/><path d="M4 0v8" stroke="#a8925f" stroke-width="1"/></pattern>`;
+const SKIRTS=['dress','shift','robe','cassock'];
+const ubrany=eq=>!!(eq&&eq.armor&&eq.armor!=='kukla');
+let cid=0; const nid=()=>'u'+(++cid)+'x'+(Math.random()*1e4|0);
+const band=(y0,y1,f,x0=-60,x1=260)=>`<path fill="${f}" d="M${x0} ${fx(y0)}H${x1}V${fx(y1)}H${x0}Z"/>`;
+const L1=(c,op,w)=>`fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${NS}`;
+const hline=(y,c,op,w)=>`<path ${L1(c,op,w)} d="M-60 ${fx(y)}H260"/>`;
+const ixy=(P,y)=>{if(y<=P[0][1])return P[0][0];for(let k=1;k<P.length;k++)if(y<=P[k][1]){const a=P[k-1],b=P[k];return lerp(a[0],b[0],(y-a[1])/((b[1]-a[1])||1))}return P[P.length-1][0]};
+const shd=(c,k)=>/^#[0-9a-f]{6}$/i.test(c||'')?K.shade(c,k):c;
+function stroj(m,eq){
+ const a=eq.armor, col=eq.col||K.SLEEVE[a]||'#8a6a42', skirt=SKIRTS.includes(a)&&(m.V2||a==='robe'||a==='cassock');
+ const hem=skirt?{dress:ANK-3,shift:ANK-4,robe:ANK-1.5,cassock:ANK-1}[a]:lerp(m.yC,m.yK,{shirt:.14,farmer:.14,tunic:.42,gambeson:.5,leather:.32,mail:.55,plate:.36}[a]??.3);
+ const fl=skirt?{dress:9,shift:7,robe:6,cassock:4}[a]:{shirt:.5,farmer:.5,tunic:2,gambeson:2.6,leather:1.2,mail:2,plate:1.6}[a]??1;
+ const bk=eq.boots||'shoes', BT=K.BOOT[bk]||K.BOOT.shoes;
+ // wysokość cholewy: ta sama część goleni (uda) co w starym rysunku, liczona od kolana tej postaci
+ const Ko=m.yC+(ANK-m.yC)*.6, map=t=>t>=Ko?ANK-(ANK-t)/(ANK-Ko)*(ANK-m.yK):m.yK-(Ko-t)/(Ko-m.yC)*(m.yK-m.yC);
+ const top=BT.top?(BT.top>=ANK?BT.top:Math.max(m.yC+5,map(BT.top))):null;
+ const pc=skirt?null:(K.PANTS[eq.pants]||K.PANTS.worn);
+ return {a,eq,col,skirt,hem,fl,y0:skirt?m.yW:m.yH-6,mg:skirt?1.8:.8,pc,bk,BT,top,onu:BT.onuce?Math.max(m.yK+2,map(230)):null,
+  legEnd:BT.bare||BT.open?ANK-1:BT.onuce?map(230)+1:top+2,
+  neck:{dress:5,shift:5,shirt:4,farmer:4,tunic:3,robe:5,cassock:1.2,gambeson:2,leather:2,mail:2,plate:2}[a]??3,
+  belt:!['shirt','farmer','cassock','dress','shift','kukla'].includes(a), beltY:lerp(m.yW,m.yH,.45),
+  sash:(a==='dress'||a==='shift')&&skirt, apron:!!eq.apron||a==='farmer', skCol:eq.skirt||col};
+}
+// buty: c = pasy przycięte do nogi (cholewa, podeszwa, mankiet), t = na wierzchu (futro, ostroga)
+// P.cen(y): środki nóg (sznurowanie), P.sp(y): zakresy nóg [x0,x1], P.heel: pięta (profil)
+function buty(S,P){
+ const B=S.BT, k=S.bk; let c='', t='';
+ if(B.bare) return {c,t};
+ if(B.sandal){c+=band(GRD-1.4,GRD+6,shd(B.c,.72))+band(ANK+.6,ANK+2.6,B.c)+hline(ANK+.6,INK,.6,1)+hline(ANK+2.6,INK,.6,1)+band(ANK+9,ANK+11,B.c)+hline(ANK+9,INK,.6,1)+hline(ANK+11,INK,.6,1);return {c,t};}
+ const top=S.top, sole=B.sole||shd(B.c,.6);
+ if(B.onuce){c+=band(S.onu,ANK+1,B.onuce)+[0,1,2].map(i=>hline(lerp(S.onu,ANK,(i+.6)/3.4),'#000',.18,1)).join('');
+  let d='';for(const [x0,x1] of P.sp(lerp(S.onu,ANK,.5))){const n=3;for(let i=0;i<n;i++){const ya=lerp(S.onu,ANK,i/n),yb=lerp(S.onu,ANK,(i+1)/n);d+=`M${fx(x0-1)} ${fx(ya)}L${fx(x1+1)} ${fx(yb)}M${fx(x1+1)} ${fx(ya)}L${fx(x0-1)} ${fx(yb)}`;}}
+  c+=`<path ${L1(B.str,.95,1.3)} d="${d}"/>`;}
+ c+=band(top,GRD+6,B.c)+band(GRD-1.6,GRD+6,sole)+hline(GRD-1.6,'#000',.35,1);
+ c+=hline(top,INK,.95,1.5);  // brzeg cholewy
+ if(B.fold) c+=band(top,top+5,B.fold)+hline(top+5,'#000',.3,1);
+ if(B.cuff){const h=k==='riding'?7:5; c+=band(top,top+h,B.cuff)+hline(top+h,'#000',.35,1.1);}
+ if(B.wood) c+=hline(ANK+9,'#5a3d1e',.45,1)+hline(ANK+13,'#5a3d1e',.45,1)+hline(top+1.2,'#fff',.25,1.3);
+ if(k==='lapcie'){let w='';for(let x=-20;x<230;x+=4)w+=`M${x} ${fx(top)}l9 ${fx(GRD-top)}M${x+9} ${fx(top)}l-9 ${fx(GRD-top)}`;c+=`<path ${L1('#5d4a1f',.45,1)} d="${w}"/>`+hline(top+1.5,B.str,.9,1.4);}
+ if(k==='shoes'){c+=band(ANK+2.4,ANK+4.6,shd(B.c,.78))+hline(ANK+2.4,INK,.5,1);for(const x of P.cen(ANK+3))c+=`<path fill="none" stroke="${K.GOLD}" stroke-width="1.1" ${NS} d="M${fx(x-1)} ${fx(ANK+2.4)}h2.2v2.4h-2.2z"/>`;}
+ if(B.lace){const y0=B.cuff?top+6:top+1.8, y1=ANK+3, n=Math.max(3,Math.round((y1-y0)/3.4)), w2=1.6;let d='';
+  for(let i=0;i<n;i++){const ya=y0+(y1-y0)*i/n, yb=y0+(y1-y0)*(i+1)/n;for(const x of P.cen((ya+yb)/2))d+=`M${fx(x-w2)} ${fx(ya)}L${fx(x+w2)} ${fx(yb)}M${fx(x+w2)} ${fx(ya)}L${fx(x-w2)} ${fx(yb)}`;}
+  c+=`<path ${L1(INK,.9,2.3)} d="${d}"/><path ${L1(B.lace,1,1.1)} d="${d}"/>`;}
+ if(k==='steel'){let d='';for(const x of P.cen(lerp(top,ANK,.5)))d+=`M${fx(x)} ${fx(top+2)}V${fx(ANK-3)}`;c+=`<path ${L1('#fff',.6,1.5)} d="${d}"/>`+band(ANK-3,ANK+1.5,K.STEEL_D)+[ANK+5,ANK+9,ANK+13].map(y=>hline(y,INK,.7,1.1)+hline(y+1.1,'#fff',.45,.9)).join('');}
+ if(B.spur&&!P.heel) c+=band(ANK+1.4,ANK+3.2,K.STEEL_D)+hline(ANK+1.4,INK,.5,1);
+ if(k==='cizmy') c+=band(ANK,ANK+2.2,B.strap)+hline(ANK,INK,.5,1)+hline(ANK+2.2,INK,.5,1);
+ if(B.fur){for(const [x0,x1] of P.sp(top)){const a=x0-2.2,b=x1+2.2,y=top+1,N=7;let d=`M${fx(a)} ${fx(y+4)}`;
+   for(let i=0;i<=N;i++){const u=lerp(a,b,i/N);d+=`Q${fx(u-(b-a)/N/2)} ${fx(y-3.4+(i%2)*1.2)} ${fx(u)} ${fx(y-1.2+(i%3)*.5)}`;}
+   d+=`L${fx(b)} ${fx(y+4)}`;for(let i=N;i>=0;i--){const u=lerp(a,b,i/N);d+=`Q${fx(u+(b-a)/N/2)} ${fx(y+7.2-(i%2)*1.3)} ${fx(u)} ${fx(y+5.2+(i%3)*.5)}`;}
+   t+=`<path fill="${B.fur}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round" ${NS} d="${d}Z"/>`;}}
+ if(B.spur&&P.heel){const [x,y]=P.heel;t+=`<path ${L1(INK,1,3)} d="M${fx(x+1)} ${fx(y)}h-3.4"/><path ${L1(K.STEEL,1,1.4)} d="M${fx(x+1)} ${fx(y)}h-3.4"/><circle fill="${K.STEEL}" stroke="${INK}" stroke-width="1.1" ${NS} cx="${fx(x-3.6)}" cy="${fx(y)}" r="1.7"/>`;}
+ return {c,t};
+}
+// nakolanniki i łaty na spodniach (knees: [x,y,szerokość])
+function kolana(S,knees){
+ const p=S.eq.pants; let c='', t='';
+ if(!S.pc) return {c,t};
+ knees.forEach(([x,y,w],i)=>{
+  if(p==='worn'&&i===0) c+=`<path fill="#8a7658" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round" ${NS} d="M${fx(x-w*.55)} ${fx(y-4)}l${fx(w*1.1)} -.6l.4 8l${fx(-w*1.1)} .6z"/>`;
+  if(p==='leather') c+=`<ellipse fill="#5e4b37" stroke="${INK}" stroke-opacity=".7" stroke-width="1.1" ${NS} cx="${fx(x)}" cy="${fx(y)}" rx="${fx(w*.8)}" ry="${fx(w*.64)}"/>`;
+  if(p==='chausses'||p==='plate') t+=`<ellipse ${o(K.STEEL)} cx="${fx(x)}" cy="${fx(y)}" rx="${fx(w*.92)}" ry="${fx(w*.74)}"/><path ${ln('#fff',.5,1.1)} d="M${fx(x-w*.4)} ${fx(y-1.5)}q${fx(w*.4)} -2.2 ${fx(w*.8)} 0"/>`;});
+ return {c,t};
+}
+// rękaw podwinięty: od łokcia w dół skóra, mankiet
+function rekaw(S,armD,Sh,Hh,arm,skin,id){
+ if(!S.eq.rolled) return `<path fill="${S.col}" d="${armD}"/>`;
+ const dx=Hh[0]-Sh[0],dy=Hh[1]-Sh[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,nx=-uy,ny=ux,Mx=Sh[0]+dx*.5,My=Sh[1]+dy*.5,big=80,hw=arm*.5+1.4;
+ const cl=`<clipPath id="${id}"><path d="M${fx(Sh[0]-ux*big+nx*big)} ${fx(Sh[1]-uy*big+ny*big)}L${fx(Mx+nx*big)} ${fx(My+ny*big)}L${fx(Mx-nx*big)} ${fx(My-ny*big)}L${fx(Sh[0]-ux*big-nx*big)} ${fx(Sh[1]-uy*big-ny*big)}Z"/></clipPath>`;
+ const a=[Mx-ux*2.4,My-uy*2.4], b=[Mx+ux*.6,My+uy*.6];
+ return `<defs>${cl}</defs><path fill="${skin}" d="${armD}"/><path fill="${S.col}" clip-path="url(#${id})" d="${armD}"/><path fill="${shd(S.col,.9)}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round" ${NS} d="M${fx(a[0]+nx*hw)} ${fx(a[1]+ny*hw)}L${fx(b[0]+nx*hw)} ${fx(b[1]+ny*hw)}L${fx(b[0]-nx*hw)} ${fx(b[1]-ny*hw)}L${fx(a[0]-nx*hw)} ${fx(a[1]-ny*hw)}Z"/>`;
+}
+// fartuch: kształt od pasa w dół (xs(y): połowa szerokości), z własnym obrysem
+const fartuch=(S,pts)=>`<path ${o(S.eq.apronCol||(S.a==='farmer'?'#b9ab84':'#efe7d2'))} d="${M(pts[0])}${run(pts,[0,1],[0,-1])}Z"/>`;
+function klucze(K2,kx,ky){let s=`<circle fill="none" stroke="${INK}" stroke-width="3.4" ${NS} cx="${fx(kx)}" cy="${fx(ky)}" r="3.2"/><circle fill="none" stroke="${K2}" stroke-width="1.7" ${NS} cx="${fx(kx)}" cy="${fx(ky)}" r="3.2"/>`;
+ for(const [dx,len,r] of [[-2.2,12,14],[0,15,0],[2.4,10,-16]]) s+=`<g transform="rotate(${r} ${fx(kx)} ${fx(ky+3)})"><path ${o(K2)} d="M${fx(kx+dx-1.1)} ${fx(ky+2.5)}h2.2v${len}h-2.2z"/><path ${o(K2)} d="M${fx(kx+dx+1.1)} ${fx(ky+len-2)}h2.6v2.2h-2.6zM${fx(kx+dx+1.1)} ${fx(ky+len-6)}h1.8v2h-1.8z"/></g>`;
+ return s;}
+
+// ubranie z przodu. X: outer/inn (bok ciała i środek nóg), body, arm, A (ręce), skin
+function ubiorF(m,eq,X){
+ const S=stroj(m,eq), id=nid(), {ct,yW,yH,yC,yK,bh,NW,sh,wa,G}=m, a=S.a;
+ const oX=y=>ixy(X.outer,y), iX=y=>y<X.inn[0][1]?0:Math.max(0,ixy(X.inn,y));
+ // dół: spódnica albo poła kaftana
+ const N=18; let w=0; const Ls=[];
+ for(let i=0;i<=N;i++){const t=i/N,y=lerp(S.y0,S.hem,t);w=Math.max(w,oX(y)+S.mg);Ls.push([w+S.fl*t**1.5,y]);}
+ const sL=Ls.map(p=>[CX-p[0],p[1]]), sR=Ls.slice().reverse().map(p=>[CX+p[0],p[1]]), cv=S.skirt?2.4:1.4;
+ const skD=M(sL[0])+run(sL,[0,1],[.2,1])+`Q${CX} ${fx(S.hem+cv*2)} ${fx(sR[0][0])} ${fx(sR[0][1])}`+run(sR,[.2,-1],[0,-1])+'Z';
+ const hemD=`M${fx(sL[N][0])} ${fx(S.hem)}Q${CX} ${fx(S.hem+cv*2)} ${fx(sR[0][0])} ${fx(S.hem)}`;
+ const clipB=`<clipPath id="${id}b"><path d="${X.body}"/></clipPath>`, clipBS=`<clipPath id="${id}s"><path d="${X.body}"/><path d="${skD}"/></clipPath>`;
+ let L='';  // w obrysie ciała
+ if(S.pc) L+=band(yW,S.legEnd,S.pc)+hline(S.legEnd,'#000',.3,1.1);
+ const knees=[[CX-m.xK,yK,m.kn],[CX+m.xK,yK,m.kn]], KN=kolana(S,knees); L+=KN.c;
+ const BT=buty(S,{cen:y=>[CX-(oX(y)+iX(y))/2,CX+(oX(y)+iX(y))/2],sp:y=>[[CX-oX(y),CX-iX(y)],[CX+iX(y),CX+oX(y)]]}); L+=BT.c;
+ const nd=S.neck, nT=ct-3, nC=nT+nd*2;
+ L+=`<path fill="${S.col}" d="M-60 ${fx(nT)}H${fx(CX-NW-.6)}Q${CX} ${fx(nC)} ${fx(CX+NW+.6)} ${fx(nT)}H260V${fx(S.skirt?yH:S.hem)}H-60Z"/>`;
+ // szczegóły stroju na tułowiu
+ const bb=G?G.y0+G.sides[1].rr*.8:ct+bh*.3;  // dół biustu
+ if(a==='dress'){L+=`<path fill="#f2ead6" d="M-60 ${fx(nT)}H${fx(CX-NW-.6)}Q${CX} ${fx(nC)} ${fx(CX+NW+.6)} ${fx(nT)}H260V${fx(ct+3)}H${fx(CX+sh*.95)}Q${CX} ${fx(ct+15)} ${fx(CX-sh*.95)} ${fx(ct+3)}H-60Z"/><path ${L1(INK,.45,1.1)} d="M${fx(CX-sh*.95)} ${fx(ct+3)}Q${CX} ${fx(ct+15)} ${fx(CX+sh*.95)} ${fx(ct+3)}"/>`;
+  const pw=wa*.82, yT=Math.min(bb,yW-8);
+  L+=`<path fill="${eq.bodice||'#2e3b52'}" stroke="${INK}" stroke-opacity=".5" stroke-width="1" ${NS} d="M${fx(CX-pw*1.08)} ${fx(yT)}L${fx(CX-pw*.86)} ${fx(yW+2)}H${fx(CX+pw*.86)}L${fx(CX+pw*1.08)} ${fx(yT)}Z"/>`;
+  const n=Math.max(2,Math.round((yW+1-yT)/4.5));let z='';for(let i=0;i<n;i++){const ya=lerp(yT+1,yW+1,i/n),yb=lerp(yT+1,yW+1,(i+1)/n);z+=`M${fx(CX-2.6)} ${fx(ya)}L${fx(CX+2.6)} ${fx(yb)}M${fx(CX+2.6)} ${fx(ya)}L${fx(CX-2.6)} ${fx(yb)}`;}
+  L+=`<path ${L1('#f2ead6',.9,1)} d="${z}"/>`;}
+ if(a==='shift') L+=`<path ${L1(INK,.35,1.1)} d="M${fx(CX-4)} ${fx(nC-1)}q4 3 8 0M${CX} ${fx(nC+1)}v5"/>`;
+ if(a==='shirt'||a==='farmer') L+=`<path ${ln(INK,.5,1.2)} d="M${CX} ${fx(nC-nd)}V${fx(ct+bh*.3)}"/>`;
+ if(a==='tunic') L+=`<rect fill="#9c7c50" stroke="${INK}" stroke-width="1.1" ${NS} x="${fx(CX-wa*.85)}" y="${fx(lerp(yW,yH,.2))}" width="${fx(wa*.42)}" height="${fx(wa*.42)}" transform="rotate(8 ${fx(CX-wa*.64)} ${fx(lerp(yW,yH,.4))})"/>`;
+ if(a==='gambeson') L+=[.3,.52,.74].map(k=>hline(ct+bh*k,'#000',.22,1.1)).join('');
+ if(a==='leather'){const P2='#9a7346',ST=`stroke="${INK}" stroke-width="1.2" stroke-linejoin="round" ${NS}`, y1=ct+bh*.6;
+  L+=[-1,1].map(k=>`<path fill="${P2}" ${ST} d="M${fx(CX+k*sh*.82)} ${fx(ct+1)}L${fx(CX+k*sh*.34)} ${fx(ct+1)}L${fx(CX+k*sh*.12)} ${fx(y1)}L${fx(CX+k*sh*.5)} ${fx(y1)}Z"/>`).join('')+`<path ${ln('#2a1a0c',.5,1.3)} d="M${CX} ${fx(nC)}V${fx(yH)}"/>`+[0,1,2,3,4].map(i=>`<path ${ln('#2a1a0c',.5,1.1)} d="M${CX-3.5} ${fx(ct+9+i*bh*.1)}l7 2.6"/>`).join('');}
+ if(a==='robe') L+=`<path ${ln('#000',.25,1.2)} d="M${CX} ${fx(ct+6)}V${fx(yH)}"/><path ${o('#d8c49a')} d="M${fx(CX-sh*.92)} ${fx(ct-1)}Q${CX} ${fx(ct+16)} ${fx(CX+sh*.92)} ${fx(ct-1)}Q${CX} ${fx(ct+7)} ${fx(CX-sh*.92)} ${fx(ct-1)}Z"/>`;
+ if(a==='plate'){const pl=`M${fx(CX-sh*.78)} ${fx(ct+3)}Q${CX} ${fx(ct-3)} ${fx(CX+sh*.78)} ${fx(ct+3)}L${fx(CX+Math.max(wa,m.ch*.8)*1.02)} ${fx(yH-3)}Q${CX} ${fx(yH+3)} ${fx(CX-Math.max(wa,m.ch*.8)*1.02)} ${fx(yH-3)}Z`;
+  L+=`<path fill="${K.STEEL}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round" ${NS} d="${pl}"/><path ${ln('#fff',.5,1.6)} d="M${CX} ${fx(ct+1)}V${fx(lerp(ct,yH,.6))}"/>`;}
+ L+=`<path ${L1(INK,.85,1.3)} d="M${fx(CX-NW-.6)} ${fx(nT)}Q${CX} ${fx(nC)} ${fx(CX+NW+.6)} ${fx(nT)}"/>`;  // dekolt
+ let s=`<defs>${clipB}${clipBS}</defs><g clip-path="url(#${id}b)">${L}</g>`+BT.t+KN.t;
+ // spódnica / poła
+ const skC=S.skirt?S.skCol:S.col;
+ s+=`<path fill="${skC}" d="${skD}"/>`;
+ let F='';
+ if(S.skirt){const hp=Ls[N][0];F+=`<path ${ln('#000',.16,1.3)} d="M${fx(CX-hp*.45)} ${fx(yC+4)}L${fx(CX-hp*.62)} ${fx(S.hem-1)}M${CX} ${fx(yC+6)}V${fx(S.hem+1)}M${fx(CX+hp*.45)} ${fx(yC+4)}L${fx(CX+hp*.62)} ${fx(S.hem-1)}"/>`;
+  if(a==='robe') F+=band(S.hem-6,S.hem+6,'#d8c49a')+hline(S.hem-6,INK,.6,1.1);
+  if(a==='cassock') F+=`<path ${ln('#000',.35,1.2)} d="M${CX} ${fx(yW)}V${fx(S.hem+2)}"/>`;}
+ else if(a==='gambeson') F+=hline(lerp(yC,S.hem,.45),'#000',.22,1.1);
+ if(F) s+=`<defs><clipPath id="${id}k"><path d="${skD}"/></clipPath></defs><g clip-path="url(#${id}k)">${F}</g>`;
+ s+=`<path fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" ${NS} d="${hemD}"/>`;  // brzeg poły (na nogach)
+ // pas, szarfa
+ let P='';
+ if(S.belt) P+=band(S.beltY-2.6,S.beltY+3.4,a==='mail'?'#4a3626':K.LEATHER)+hline(S.beltY-2.6,INK,.8,1.2)+hline(S.beltY+3.4,INK,.8,1.2);
+ if(S.sash) P+=band(yW-2.2,yW+2.6,eq.sash||'#b8433a')+hline(yW-2.2,INK,.8,1.2)+hline(yW+2.6,INK,.8,1.2);
+ if(a==='cassock') P+=[-1,1].map(k=>`<path fill="#5f7a3c" stroke="${INK}" stroke-width="1.2" ${NS} d="M${fx(CX+k*(NW+1))} ${fx(ct-3)}L${fx(CX+k*(NW+3))} ${fx(yH+14)}h${fx(k*5)}L${fx(CX+k*(NW+5.5))} ${fx(ct-2)}Z"/>`).join('');
+ if(P) s+=`<g clip-path="url(#${id}s)">${P}</g>`;
+ if(S.belt) s+=`<rect fill="${K.GOLD}" stroke="${INK}" stroke-width="1.4" ${NS} x="${CX-4}" y="${fx(S.beltY-3.4)}" width="8" height="7.6" rx="1.4"/>`;
+ if(S.apron){const yA=(S.sash?yW+2.6:S.belt?S.beltY+3:yW)-.5, yB=S.skirt?S.hem-9:lerp(yC,yK,.55), w0=wa*.92, w1=S.skirt?wa*1.25:wa*1.05;
+  s+=fartuch(S,[[CX-w0,yA],[CX-lerp(w0,w1,.5)-.6,lerp(yA,yB,.5)],[CX-w1,yB],[CX,yB+1.6],[CX+w1,yB],[CX+lerp(w0,w1,.5)+.6,lerp(yA,yB,.5)],[CX+w0,yA]]);}
+ if(eq.keys) s+=klucze(eq.keys,CX+wa*.78,(S.sash?yW:S.belt?S.beltY:yW)+3.5);
+ // linia ręki na ubraniu (rękaw w tym samym kolorze co tułów)
+ s+=`<g clip-path="url(#${id}s)">${X.arm.map(d=>`<path fill="none" stroke="${INK}" stroke-opacity=".7" stroke-width="2.4" ${NS} d="${d}"/>`).join('')}</g>`;
+ const arms=X.arm.map((d,i)=>rekaw(S,d,i?X.A.SL:X.A.SR,i?X.A.lH:X.A.rH,m.arm,X.skin,id+'r'+i)).join('');
+ let over='';
+ if(a==='plate') over+=[X.A.SR,X.A.SL].map(([px,py])=>`<ellipse ${o(K.STEEL)} cx="${fx(px+(px<CX?-3:3))}" cy="${fx(py-3)}" rx="${fx(sh*.36)}" ry="${fx(sh*.27)}"/>`).join('');
+ return {S,ink:[skD],under:s,arms,bustCol:a==='plate'?K.STEEL:S.col,over};
+}
+
+// ubranie z profilu. X: body, bustD, armD, SH, Hn, aT, fA/bA (przód i tył ciała na wysokości y, bez obrotu nogi), near (obrót bliższej nogi), far: {d, T1, T2}
+function ubiorS(m,eq,X){
+ const S=stroj(m,eq), id=nid(), {ct,yW,yH,yC,yK,bh,NW,D}=m, a=S.a, kr=m.Pf.krok;
+ const N=18; let bk=0, fr=0; const Bs=[], Fs=[];
+ for(let i=0;i<=N;i++){const t=i/N,y=lerp(S.y0,S.hem,t);bk=Math.max(bk,X.bA(y)+S.mg);fr=Math.max(fr,X.fA(y)+S.mg);
+  Bs.push([CX-bk-S.fl*.8*t**1.5,y]);Fs.push([CX+fr+(S.fl*1.1+kr*(S.skirt?.45:.3))*t**1.5,y]);}
+ const cv=S.skirt?1.6:1, Fr=Fs.slice().reverse();
+ const skD=M(Bs[0])+run(Bs,[0,1],[0,1])+`Q${CX} ${fx(S.hem+cv*2)} ${fx(Fr[0][0])} ${fx(Fr[0][1])}`+run(Fr,[0,-1],[0,-1])+'Z';
+ const hemD=`M${fx(Bs[N][0])} ${fx(S.hem)}Q${CX} ${fx(S.hem+cv*2)} ${fx(Fr[0][0])} ${fx(S.hem)}`;
+ const clipB=`<clipPath id="${id}b"><path d="${X.body}"/></clipPath>`, clipBS=`<clipPath id="${id}s"><path d="${X.body}"/><path d="${skD}"/>${X.bustD?`<path d="${X.bustD}"/>`:''}</clipPath>`;
+ const sp=y=>[[CX-X.bA(y),CX+X.fA(y)]], P0={cen:y=>[CX+X.fA(y)-1.8],sp,heel:[CX-D.aw*1.15,ANK+5]};
+ // nogi: spodnie i buty w układzie bliższej nogi (krok)
+ let Lg='';
+ if(S.pc) Lg+=band(yW,S.legEnd,S.pc)+hline(S.legEnd,'#000',.3,1.1);
+ const KN=kolana(S,[[CX+D.KF*.45,yK,m.kn*.9]]), BT=buty(S,P0); Lg+=KN.c+BT.c;
+ const nd=S.neck, nB=ct+.5, nF=ct+nd*1.3;
+ let L=`<g transform="${X.near}">${Lg}</g>`;
+ L+=`<path fill="${S.col}" d="M-60 ${fx(nB)}H${fx(CX-NW*.4)}Q${fx(CX+NW*.6)} ${fx(nB)} ${fx(CX+NW*1.3)} ${fx(nF)}H260V${fx(S.skirt?yH:S.hem)}H-60Z"/>`;
+ if(a==='dress'){L+=`<path fill="#f2ead6" d="M-60 ${fx(nB)}H${fx(CX-NW*.4)}Q${fx(CX+NW*.6)} ${fx(nB)} ${fx(CX+NW*1.3)} ${fx(nF)}H260V${fx(ct+8)}H-60Z"/>`+hline(ct+8,INK,.45,1.1);
+  const yT=Math.min(X.bBot-2,yW-8);L+=band(yT,yW+2,eq.bodice||'#2e3b52')+hline(yT,INK,.5,1);}  // gorset wokół tułowia
+ if(a==='gambeson') L+=[.3,.52,.74].map(k=>hline(ct+bh*k,'#000',.22,1.1)).join('');
+ if(a==='leather') L+=hline(ct+bh*.35,'#000',.25,1.2)+hline(ct+bh*.62,'#000',.25,1.2);
+ if(a==='plate') L+=band(ct+3,yH-3,K.STEEL)+hline(ct+3,INK,.8,1.4)+hline(yH-3,INK,.8,1.4)+`<path ${ln('#fff',.5,1.6)} d="M${fx(CX+D.Fc*.55)} ${fx(ct+8)}Q${fx(CX+D.Fc*.85)} ${fx(ct+bh*.3)} ${fx(CX+D.Fc*.55)} ${fx(ct+bh*.55)}"/>`;
+ if(a==='robe') L+=`<path ${o('#d8c49a')} d="M${fx(CX-NW*1.4)} ${fx(nB-1)}Q${fx(CX+NW*.4)} ${fx(nB+5)} ${fx(CX+NW*1.4)} ${fx(nF+1)}L${fx(CX+NW*1.6)} ${fx(nF+5)}Q${fx(CX)} ${fx(nB+9)} ${fx(CX-NW*1.5)} ${fx(nB+4)}Z"/>`;
+ L+=`<path ${L1(INK,.85,1.3)} d="M${fx(CX-NW*.4)} ${fx(nB)}Q${fx(CX+NW*.6)} ${fx(nB)} ${fx(CX+NW*1.3)} ${fx(nF)}"/>`;
+ let s=`<defs>${clipB}${clipBS}</defs><g clip-path="url(#${id}b)">${L}</g><g transform="${X.near}">${BT.t+KN.t}</g>`;
+ s+=`<path fill="${S.skirt?S.skCol:S.col}" d="${skD}"/>`;
+ let F='';
+ if(S.skirt){F+=`<path ${ln('#000',.16,1.3)} d="M${fx(CX-bk*.4)} ${fx(yC+4)}L${fx(CX-bk*.55)} ${fx(S.hem-1)}M${fx(CX+fr*.45)} ${fx(yC+6)}L${fx(CX+fr*.7)} ${fx(S.hem-1)}"/>`;
+  if(a==='robe') F+=band(S.hem-6,S.hem+6,'#d8c49a')+hline(S.hem-6,INK,.6,1.1);}
+ else if(a==='gambeson') F+=hline(lerp(yC,S.hem,.45),'#000',.22,1.1);
+ if(F) s+=`<defs><clipPath id="${id}k"><path d="${skD}"/></clipPath></defs><g clip-path="url(#${id}k)">${F}</g>`;
+ s+=`<path fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" ${NS} d="${hemD}"/>`;
+ let P='';
+ if(S.belt) P+=band(S.beltY-2.6,S.beltY+3.4,a==='mail'?'#4a3626':K.LEATHER)+hline(S.beltY-2.6,INK,.8,1.2)+hline(S.beltY+3.4,INK,.8,1.2);
+ if(S.sash) P+=band(yW-2.2,yW+2.6,eq.sash||'#b8433a')+hline(yW-2.2,INK,.8,1.2)+hline(yW+2.6,INK,.8,1.2);
+ if(a==='cassock') P+=`<path fill="#5f7a3c" stroke="${INK}" stroke-width="1.2" ${NS} d="M${fx(CX+NW*1.1)} ${fx(ct)}L${fx(CX+X.fA(yW)*.75+2)} ${fx(yH+14)}h4L${fx(CX+NW*1.1+4)} ${fx(ct)}Z"/>`;
+ if(P) s+=`<g clip-path="url(#${id}s)">${P}</g>`;
+ if(S.belt) s+=`<rect fill="${K.GOLD}" stroke="${INK}" stroke-width="1.4" ${NS} x="${fx(CX+X.fA(S.beltY)-4)}" y="${fx(S.beltY-3.4)}" width="5" height="7.6" rx="1.2"/>`;
+ if(S.apron){const yA=(S.sash?yW+2.6:S.belt?S.beltY+3:yW)-.5, yB=S.skirt?S.hem-9:lerp(yC,yK,.55), fx0=X.fA(yA), fM=S.skirt?Math.max(...Fs.filter(p=>p[1]<=yB).map(p=>p[0]-CX)):fr;
+  s+=fartuch(S,[[CX+fx0-3,yA],[CX+fx0+1.4,yA],[CX+lerp(fx0,fM,.6)+2.2,lerp(yA,yB,.4)],[CX+fM+3.4,yB],[CX+fM-1.4,yB+.4],[CX+lerp(fx0,fM,.6)-1.6,lerp(yA,yB,.45)]]);}
+ const bustCol=a==='plate'?K.STEEL:S.col;
+ const arm=rekaw(S,X.armD,X.SH,X.Hn,X.aT,X.skin,id+'r');
+ // dalsza noga: spodnie i buty w jej układzie, przyciemnione
+ let far='';
+ if(X.far){const f=X.far;
+  let q='';if(S.pc) q+=`<g transform="${f.T1}">${band(yW,S.legEnd,S.pc)}</g>`;
+  const b2=buty(S,{...P0,heel:null});q+=`<g transform="${f.T2}">${b2.c}</g>`;
+  far=`<defs><clipPath id="${id}f"><path d="${f.d}"/></clipPath></defs><g clip-path="url(#${id}f)">${q}<path fill="#000" opacity=".16" d="${f.d}"/></g><path fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" ${NS} d="${f.d}"/>`;}
+ return {S,ink:[skD],under:s,arm,bustCol,far};
+}
+
 // ---------- przód ----------
 function front(C,eq={}){
  C=prepC(C); const m=model(C), skin=C.look.skin, A=arms(m,C), {NW,ct,hs,headCY,sh,ch,wa,hp,tum,g,tW,xL,kn,cf,an,xK,xA}=m;
@@ -126,9 +321,10 @@ function front(C,eq={}){
  const arm=[limb(A.SR,[A.rH[0],A.rH[1]-m.fr*.5],m.arm,m.V2?5:10,1),limb(A.SL,[A.lH[0],A.lH[1]-m.fr*.5],m.arm,m.V2?5:10,-1)];
  const bust=m.V2&&m.B.bsz>.02;
  const H=head(m,C,eq,false);
- let s=`<ellipse fill="#000" opacity=".25" cx="100" cy="272" rx="${fx(Math.max(36,xA+an+12))}" ry="7"/>`+H.back;
- s+=`<g fill="${INK}" stroke="${INK}" stroke-width="${OW(m)}" stroke-linejoin="round" ${NS}><path d="${body}"/>${arm.map(d=>`<path d="${d}"/>`).join('')}</g>`+(bust?bust2(m.B,CX,ct,m.bh,skin,'outline').replace(/stroke-width="4"/g,`stroke-width="${OW(m)}"`):'');
- s+=`<path fill="${skin}" d="${body}"/>`+arm.map(d=>`<path fill="${skin}" d="${d}"/>`).join('');
+ const U=ubrany(eq)?ubiorF(m,eq,{outer,inn,body,arm,A,skin}):null;  // ubranie: na ciele kukły, ta sama sylwetka
+ let s=(U?`<defs>${PATS}</defs>`:'')+`<ellipse fill="#000" opacity=".25" cx="100" cy="272" rx="${fx(Math.max(36,xA+an+12))}" ry="7"/>`+H.back;
+ s+=`<g fill="${INK}" stroke="${INK}" stroke-width="${OW(m)}" stroke-linejoin="round" ${NS}><path d="${body}"/>${arm.map(d=>`<path d="${d}"/>`).join('')}${U?U.ink.map(d=>`<path d="${d}"/>`).join(''):''}</g>`+(bust?bust2(m.B,CX,ct,m.bh,skin,'outline').replace(/stroke-width="4"/g,`stroke-width="${OW(m)}"`):'');
+ s+=`<path fill="${skin}" d="${body}"/>`+(U?U.under+U.arms:arm.map(d=>`<path fill="${skin}" d="${d}"/>`).join(''));
  // delikatne linie ciała
  const sl=(op,w=1.2)=>`fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" ${NS}`;
  const nY=lerp(m.yW,m.yH,.36);
@@ -148,12 +344,17 @@ function front(C,eq={}){
    if(!bust||m.B.bsz<.3) d+=`<path ${L} d="M${fx(CX+k*1.5)} ${fx(m.yA+8)}Q${fx(CX+k*ch*.5)} ${fx(m.yA+11)} ${fx(CX+k*ch*.82)} ${fx(m.yA+2)}"/>`;}  // piersiowe
   const aT=bust&&m.G?m.G.y0+m.G.sides[1].rr+3:m.yA+12;
   d+=`<path ${L} d="M${CX} ${fx(aT)}V${fx(nY-3)}"/>`+[.3,.62].map(f=>{const y=lerp(aT,nY-3,f);return `<path ${L} d="M${fx(CX-wa*.42)} ${fx(y+1)}Q${fx(CX-wa*.2)} ${fx(y-1)} ${CX} ${fx(y)}Q${fx(CX+wa*.2)} ${fx(y-1)} ${fx(CX+wa*.42)} ${fx(y+1)}"/>`}).join('');}  // brzuch
- s+=d+(bust?bust2(m.B,CX,ct,m.bh,skin,'fill')+bust2(m.B,CX,ct,m.bh,skin,'lines'):'');  // piersi nad liniami mięśni: mięśnie nie prześwitują przez biust
+ const bc=U?U.bustCol:skin;
+ s+=(U?'':d)+(bust?bust2(m.B,CX,ct,m.bh,bc,'fill')+bust2(m.B,CX,ct,m.bh,bc,'lines'):'');  // piersi nad liniami mięśni: mięśnie nie prześwitują przez biust
  // piersi leżą na rękach: tam, gdzie zachodzą na ramię, cienki obrys całego brzegu (wycięty do kształtu rąk)
  if(bust&&m.G){const id='ra'+(Math.random()*1e6|0);let e='';
   for(const S of m.G.sides){let q='';for(let i=0;i<=48;i++){const [x,y]=S.P((-180+360*i/48)*Math.PI/180);q+=(i?'L':'M')+fx(x)+' '+fx(y)}e+=q+'Z';}
   s+=`<defs><clipPath id="${id}">${arm.map(a=>`<path d="${a}"/>`).join('')}</clipPath></defs><path clip-path="url(#${id})" fill="none" stroke="${INK}" stroke-width="1.8" stroke-opacity=".85" stroke-linejoin="round" ${NS} d="${e}"/>`;}
- s+=hand(A.rH[0],A.rH[1],m.fr,skin,1,'open')+hand(A.lH[0],A.lH[1],m.fr,skin,-1,'open');
+ if(U) s+=U.over;
+ const wpn=U&&eq.weapon&&eq.weapon!=='none', two=eq.weapon==='great'||eq.weapon==='maul', lft=!two&&U&&eq.left&&eq.left!=='none', P=C.pose||{}, wS=1+(sh*1.6-50)/120;
+ if(wpn) s+=`<g transform="translate(${fx(A.rH[0])} ${fx(A.rH[1])}) rotate(${(two?-28:-8)+(P.wR||0)}) scale(${fx(wS*(P.wS??1))})">${Chars39.weapon(eq.weapon)}</g>`;
+ s+=hand(A.rH[0],A.rH[1],m.fr,skin,1,wpn||eq.fist?'fist':'open')+hand(A.lH[0],A.lH[1],m.fr,skin,-1,lft||eq.fist?'fist':'open');
+ if(lft) s+=`<g transform="translate(${fx(A.lH[0]+3+(P.iX||0))} ${fx(A.lH[1]-4+(P.iY||0))}) rotate(${P.iR||0}) scale(${P.iS??1}) scale(${fx(1+(sh*1.6-50)/100)})">${Chars39.shield(eq.left,C.look)}</g>`;
  s+=H.front;
  if(eq._guides) s+=guides(m,46,154);
  return wrap(m,s,(C.name||'Postać')+' z przodu');
@@ -286,36 +487,37 @@ function side(C,eq={}){
  const body=M(A1[0])+run(A1,[-.25,1],[1,0])+`L${fx(A2[0][0])} ${fx(A2[0][1])}`+run(A2,[.5,-1],[-.2,-1])+`L${CX} ${fx(headCY)}Z`;
  const tuck=kF>.25, yBL=ym(278+bA*.5), bel=frontAt(apF), yCv=ym(330), SB=backAt(330);
  // tylna noga (krok): ciemniejsza, za ciałem
- let farLeg='';
+ let farLeg='', far=null;
  const un=Pf.unies||0;
  if(kr>.5||un>.01){const h=un*80, b=un*95, kp=[CX,m.yK], kq=rot(-kr*.5-h)(kp);  // przednia noga: udo w przód o h°, podudzie zgięte w kolanie o b°
   const lift=p=>{const q=rot(-kr*.5-h)(p);if(p[1]<=m.yK-5)return q;const r=b*Math.PI/180,c=Math.cos(r),sn=Math.sin(r),x=q[0]-kq[0],y=q[1]-kq[1],w=Math.min(1,(p[1]-(m.yK-5))/12);const R=[kq[0]+x*c-y*sn,kq[1]+x*sn+y*c];return [lerp(q[0],R[0],w),lerp(q[1],R[1],w)]};
   const fB=legB.filter(p=>un<.2||Math.abs(p[1]-m.yK)>7).map(X).map(lift), fF=legF.map(X).map(lift), top=[[CX+TF*.8,m.yC-6],[CX-TB*.8,m.yC-6]];
   const d=M(top[1])+`L${fx(fB[0][0])} ${fx(fB[0][1])}`+run(fB,[0,1],[1,0])+`L${fx(fF[0][0])} ${fx(fF[0][1])}`+run(fF,[.5,-1],[0,-1])+`L${fx(top[0][0])} ${fx(top[0][1])}Z`;
-  farLeg=`<path ${o(K.shade(skin,.84))} d="${d}"/>`;}
+  farLeg=`<path ${o(K.shade(skin,.84))} d="${d}"/>`; far={d,T1:`rotate(${fx(-kr*.5-h)} ${fx(piv[0])} ${fx(piv[1])})`,T2:`rotate(${fx(b)} ${fx(kq[0])} ${fx(kq[1])}) rotate(${fx(-kr*.5-h)} ${fx(piv[0])} ${fx(piv[1])})`};}
  // ręka: z barku przy plecach, prosto w dół, dłoń przy biodrze; ta sama długość co z przodu
  const aT=m.arm*.85, SH=[CX-D.Bc*.42,ct+9], LA=A.len, ang=Pf.reka*Math.PI/180, Hn=[SH[0]+Math.sin(ang)*LA,SH[1]+Math.cos(ang)*LA];
  const armD=limb(SH,[Hn[0],Hn[1]-m.fr*.4],aT,3,1);
  const dk=K.shade(skin,.84), H=headSide(m.F,C.look,eq,Pf), P=C.pose||{}, gs=P.gs??1;
  const HT=`translate(${fx(CX-100*hs+Pf.glowaX)} ${fx(headCY-52*hs+(P.gy||0))}) scale(${hs})`, HS=`translate(100 52) scale(${gs}) translate(-100 -52)`;
  const id='cs'+(Math.random()*1e6|0);
- let s=`<defs><clipPath id="${id}a"><rect x="0" y="${fx(SH[1]+aT*.9)}" width="200" height="300"/></clipPath></defs>`;
+ const yinv=y=>tab(YM.map(([r,q])=>[q,r]),y), U=ubrany(eq)?ubiorS(m,eq,{body,bustD,bBot,armD,SH,Hn,aT,skin,far,near:`rotate(${fx(kr*.5)} ${fx(piv[0])} ${fx(piv[1])})`,fA:y=>frontAt(yinv(y)),bA:y=>backAt(yinv(y))}):null;
+ let s=(U?`<defs>${PATS}</defs>`:'')+`<defs><clipPath id="${id}a"><rect x="0" y="${fx(SH[1]+aT*.9)}" width="200" height="300"/></clipPath></defs>`;
  s+=`<ellipse fill="#000" opacity=".25" cx="${fx(100+fl*.3)}" cy="272" rx="${fx(Math.max(28,fl+m.lw+kr*.6))}" ry="6"/>`;
  s+=`<g transform="translate(0 ${fx(dn)}) rotate(${Pf.pochyl} 100 268)">`;
- s+=farLeg+`<g transform="${HT}"><g transform="${HS}">${H.back}</g></g>`;
+ s+=farLeg+(U?U.far:'')+`<g transform="${HT}"><g transform="${HS}">${H.back}</g></g>`;
  // jeden obrys: ciało, biust i ręka; potem wypełnienia i linie ręki na ciele
- s+=`<g fill="${INK}" stroke="${INK}" stroke-width="${OW(m)}" stroke-linejoin="round" ${NS}><path d="${body}"/>${bustD?`<path d="${bustD}"/>`:''}<path d="${armD}"/></g>`;
- s+=`<path fill="${skin}" d="${body}"/>`+(bustD?`<path fill="${skin}" d="${bustD}"/>`:'')+crease+`<path fill="${skin}" d="${armD}"/>`;
+ s+=`<g fill="${INK}" stroke="${INK}" stroke-width="${OW(m)}" stroke-linejoin="round" ${NS}><path d="${body}"/>${bustD?`<path d="${bustD}"/>`:''}<path d="${armD}"/>${U?U.ink.map(q=>`<path d="${q}"/>`).join(''):''}</g>`;
+ s+=`<path fill="${skin}" d="${body}"/>`+(U?U.under:'')+(bustD?`<path fill="${U?U.bustCol:skin}" d="${bustD}"/>`:'')+crease+(U?U.arm:`<path fill="${skin}" d="${armD}"/>`);
  const sl=(op,w=1.4)=>`fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" ${NS}`;
  let d='';
  if(tuck) d+=`<path ${sl(Math.min(.38,.12+m.tum*.035),1.8)} d="M${fx(CX+frontAt(278+bA*.5)-1.5)} ${fx(yBL+1)}Q${fx(CX+TF*.8)} ${fx(yC+1.5)} ${fx(CX+TF*.35)} ${fx(yC+3.5)}"/>`;  // fałd pod brzuchem ku pachwinie
  d+=`<path ${sl(.3,1.8)} d="M${fx(CX-TB*.3)} ${fx(yC+3.5)}Q${fx(CX-TB*.9)} ${fx(yC+5.5)} ${fx(CX-backAt(282)+1)} ${fx(ym(282))}"/>`;  // fałd pod pośladkiem
  if((m.B.mies||0)>.02){const op=.12+.4*m.B.mies; d+=`<path ${sl(op,1.3)} d="M${fx(CX-KB*.45)} ${fx(m.yK+3)}Q${fx(CX-SB*.75)} ${fx(yCv-1)} ${fx(CX-SB*.35)} ${fx(yCv+7)}"/><path ${sl(op,1.3)} d="M${fx(CX+TF*.6)} ${fx(yC+6)}Q${fx(CX+TF*.5)} ${fx(lerp(yC+6,m.yK,.5))} ${fx(CX+KF*.4)} ${fx(m.yK-3)}"/>`;}
- s+=d;
+ if(!U) s+=d;
  s+=`<g clip-path="url(#${id}a)"><path fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" ${NS} d="${armD}"/></g>`;  // ręka: linie na ciele, góra zlana z barkiem
  s+=`<path ${sl(.75,2.2)} d="M${fx(SH[0]-aT*.55)} ${fx(SH[1]+aT*.9)}Q${fx(SH[0])} ${fx(SH[1]-aT*.15)} ${fx(SH[0]+aT*.6)} ${fx(SH[1]+aT*.75)}"/>`;  // bark (mięsień naramienny)
  s+=`<circle ${o(skin)} cx="${fx(Hn[0])}" cy="${fx(Hn[1])}" r="${m.fr}"/>`;
- s+=`<path ${sl(.3,1.2)} d="M${fx(CX+aw*.05)} ${fx(ANK+2)}q1 2 0 3.5"/>`;  // kostka
+ if(!U||U.S.BT.bare||U.S.BT.open) s+=`<path ${sl(.3,1.2)} d="M${fx(CX+aw*.05)} ${fx(ANK+2)}q1 2 0 3.5"/>`;  // kostka
  if(H.face){const nk=[[CX-HW2*.5,headCY+HH*.44],[CX-HW2*.1,headCY+HH*.5],[CX+HW2*.26,headCY+HH*.84],[CX+HW2*.3,ct],[CX-HW2*.5,ct]];
   s+=`<defs><clipPath id="${id}b"><path d="${body}"/></clipPath></defs><g class="glowa-p" transform="${HT}"><g transform="${HS}"><g class="glowa">${H.face}</g></g></g>`;
   s+=`<path clip-path="url(#${id}b)" fill="${skin}" d="M${nk.map(p=>fx(p[0])+' '+fx(p[1])).join('L')}Z"/>`;  // szyja zakrywa dół żuchwy: miękkie przejście

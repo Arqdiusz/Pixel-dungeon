@@ -148,15 +148,14 @@ function centerHead(el,face){const svg=el.querySelector('svg'),g=svg&&svg.queryS
 let raf=0;function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw0)}
 function draw0(){
  const C=st.C;
- $('pCal').innerHTML=sized(KUK?Cialo.front(C,eqView(C)):C39.figure(C,eqView(C)));  // kukła: wspólny model ciała (cialo.js)
- $('pProf').innerHTML=sized(KUK?Cialo.side(C,eqView(C)):C39.profile(C,eqView(C)));
- // kukła: popiersie, twarz i profil twarzy z tego samego modelu co duże podglądy (stary silnik rysował biust inaczej)
+ // kukła i ubranie: wspólny model ciała (cialo.js); ubranie rysowane na ciele kukły
+ $('pCal').innerHTML=sized(Cialo.front(C,eqView(C)));
+ $('pProf').innerHTML=sized(Cialo.side(C,eqView(C)));
  const nh={...noHands(C),_guides:false};
- $('pPor').innerHTML=sized(KUK?Cialo.front(C,nh):C39.figure(C,nh,'portrait'));
- $('pTw').innerHTML=KUK?sized(Cialo.front(C,nh)):faceSvg(C);
- $('pTwP').innerHTML=sized(KUK?Cialo.side(C,nh):C39.profile(C,nh));
- centerHead($('pTwP'),1);
- if(KUK)centerHead($('pPor'),1.75);else centerHead($('pPor'),0);centerHead($('pTw'),1);
+ $('pPor').innerHTML=sized(Cialo.front(C,nh));
+ $('pTw').innerHTML=sized(Cialo.front(C,nh));
+ $('pTwP').innerHTML=sized(Cialo.side(C,nh));
+ centerHead($('pTwP'),1);centerHead($('pPor'),1.75);centerHead($('pTw'),1);
  drawMap();
  $('eksport').value=exportText();save();
 }
@@ -276,7 +275,7 @@ function mutate(src,scope,str){
 }
 function propozycje(){
  const sc=$('zakres').value,str=+$('sila').value;props=[0,1,2].map(()=>mutate(st,sc,str));
- $('props').innerHTML=props.map((p,i)=>`<figure class="prop"><div class="pf">${sized(C39.figure(p.C,eqView(p.C)))}</div><div class="pt">${faceSvg(p.C)}</div><figcaption><button type="button" class="btn small" data-p="${i}">Weź propozycję ${i+1}</button></figcaption></figure>`).join('');
+ $('props').innerHTML=props.map((p,i)=>`<figure class="prop"><div class="pf">${sized(Cialo.front(p.C,eqView(p.C)))}</div><div class="pt">${sized(Cialo.front(p.C,noHands(p.C)))}</div><figcaption><button type="button" class="btn small" data-p="${i}">Weź propozycję ${i+1}</button></figcaption></figure>`).join('');
 }
 $('generuj').addEventListener('click',propozycje);
 $('props').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;push();st=props[+b.dataset.p];props=[];$('props').innerHTML='<p class="hint">Wzięte. Możesz wygenerować kolejne trzy od tej wersji.</p>';buildControls();draw()});
