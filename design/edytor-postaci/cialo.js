@@ -17,7 +17,15 @@ const PBUST={kule:{apex:.52,uf:.9,lf:.95,droop:.1,d:1},zlaczone:{apex:.52,uf:.8,
  rozchylone:{apex:.58,uf:.45,lf:.8,droop:.15,d:.9},boczne:{apex:.6,uf:.45,lf:.8,droop:.2,d:.82},smukle:{apex:.74,uf:.05,lf:.6,droop:.5,d:.95},plytkie:{apex:.42,uf:.25,lf:.65,droop:0,d:.8},plaskie:{apex:.5,uf:.3,lf:.4,droop:0,d:.55}};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const M=(p)=>`M${fx(p[0])} ${fx(p[1])}`;
-const run=(pts,t0,t1)=>splC(pts,t0,t1);
+// gładki obrys: krzywa B-sklejana (C2, bez załamań), punkty lekko odsunięte, żeby krzywa szła blisko nich; końce trafiają dokładnie
+const SMK=.15;
+const run=(pts,t0,t1)=>{const n=pts.length; if(n<3) return splC(pts,t0,t1);
+ const Q0=pts.map((p,i)=>{if(i===0||i===n-1)return p;const a=pts[i-1],c=pts[i+1];return [p[0]+SMK*(p[0]-(a[0]+c[0])/2),p[1]+SMK*(p[1]-(a[1]+c[1])/2)];});
+ const Q=[Q0[0],Q0[0],...Q0,Q0[n-1],Q0[n-1]], f=(u,v,w)=>[u,v,w];let d='';
+ for(let j=0;j<Q.length-3;j++){const A=Q[j],B=Q[j+1],C=Q[j+2],E=Q[j+3];
+  const b1=[(4*B[0]+2*C[0])/6,(4*B[1]+2*C[1])/6], b2=[(2*B[0]+4*C[0])/6,(2*B[1]+4*C[1])/6], b3=[(B[0]+4*C[0]+E[0])/6,(B[1]+4*C[1]+E[1])/6];
+  d+=`C${fx(b1[0])} ${fx(b1[1])} ${fx(b2[0])} ${fx(b2[1])} ${fx(b3[0])} ${fx(b3[1])}`;}
+ return d;};
 
 function model(C){
  const B=C.body, F=C.face, V2=!!B.v2, fem=!!B.fem;
@@ -32,12 +40,12 @@ function model(C){
  // wysokości
  const yS=ct+10, yA=ct+20, yW=V2?ct+bh*(B.wy||.52):ct+bh*.55, yH=V2?hy-bh*.17:hy-8, yBel=lerp(yW,yH,.52), yC=hy, yK=hy+(ANK-hy)*.5, yCf=yK+(ANK-yK)*.38;
  // nogi: udo wypełnia biodro do krocza, kolano i łydka z grubości nóg
- const tW=Math.max(lw*.6,(hp-g)/2*ud), xL=g+tW, kn=Math.max(lw*.5,tW*.58), cf=Math.max(lw*.55,tW*.6), an=lw*.27, xK=Math.max(kn+g+.5,xL*.66+kolX), xA=Math.max(an+g+1,xK*.94);
+ const tW=Math.max(lw*.6,(hp-g)/2*ud), xL=g+tW, kn=Math.max(lw*.52,tW*.64), cf=Math.max(lw*.55,tW*.6), an=lw*.27, xK=Math.max(kn+g+.5,xL*.66+kolX), xA=Math.max(an+g+1,xK*.94);
  // głębokości z boku: tułów ok. 2/3 szerokości, kończyny okrągłe (głębokość = szerokość)
  const T=Pf.tulow, hunch=Pf.plecy*3;
  const D={Fc:ch*.66*T, Bc:ch*.62*T+hunch, Fw:wa*.7*T, Bw:wa*.55*T, Fh:hp*.55*T, Bh:hp*.64*T, tum:tum*1.6, pos:hp*.24*pos, hunch};
  Object.assign(D,{tf:Math.min(tW*.92+tum*.1,D.Fh+D.tum*.45), tb:Math.min(tW*.98+hp*.05*pos,(D.Bh+D.pos)*.86), kf:kn*1.15, kb:kn*1.08, _k:1, sf:cf*.6, sb:cf*1.12, aw:lw*.33, fl:(lw*.9+8)*Pf.stopa});
- D.kf=Math.max(D.kf,D.tf*.62); D.kb=Math.max(D.kb,D.tb*.6); D.sb=Math.max(D.sb,D.kb*1.05);
+ D.kf=Math.max(D.kf,D.tf*.68); D.kb=Math.max(D.kb,D.tb*.7); D.sb=Math.max(D.sb,D.kb*1.05);
  const G=V2?bustG(B,CX,ct,bh):null;
  return {B,F,V2,fem,ct,hy,bh,hs,nk,headCY,NW,Pf,sh,ch,wa,hp,tum,pos,lw,g,tW,xL,kn,cf,an,xK,xA,yS,yA,yW,yH,yBel,yC,yK,yCf,D,G,arm:B.arm,fr:B.fr};
 }
@@ -72,9 +80,9 @@ const wrap=(m,inner,label,flip)=>`<svg viewBox="0 -24 200 324" xmlns="http://www
 function front(C,eq={}){
  C=prepC(C); const m=model(C), skin=C.look.skin, A=arms(m,C), {NW,ct,hs,headCY,sh,ch,wa,hp,tum,g,tW,xL,kn,cf,an,xK,xA}=m;
  // bok ciała (x od środka), od szyi do kostki
- const tO=g+2*tW;
- const side=[[NW*.98,headCY+12*hs],[NW,ct-3],[lerp(NW,sh,.55),ct+2.5],[sh-1.5,ct+7.5],[sh,m.yS+3],[ch,m.yA],[lerp(ch,wa,.55),lerp(m.yA,m.yW,.5)],[wa+tum*.12,m.yW],[lerp(wa,Math.max(hp,tO-1),.62)+tum*.35,m.yBel],[Math.max(hp,tO-1),m.yH],[tO*.99,m.yC+4],[lerp(tO*.99,xK+kn,.5)+.6,lerp(m.yC+4,m.yK,.5)],[xK+kn,m.yK],[xA+cf,m.yCf],[xA+an,ANK]];
- const inner=[[xA-an,ANK],[xA-cf*.8,m.yCf],[xK-kn*.86,m.yK],[lerp(g+.4,xK-kn*.86,.55),lerp(m.yC+5,m.yK,.55)],[g+.4,m.yC+5]];
+ const tO=g+2*tW, HX=Math.max(hp,tO-1);  // biodro i udo jednym łukiem do kolana, łydka bez fali
+ const side=[[NW*.98,headCY+12*hs],[NW,ct-3],[lerp(NW,sh,.55),ct+2.5],[sh-1.5,ct+7.5],[sh,m.yS+3],[ch,m.yA],[lerp(ch,wa,.55),lerp(m.yA,m.yW,.5)],[wa+tum*.12,m.yW],[lerp(wa,Math.max(hp,tO-1),.62)+tum*.35,m.yBel],[HX,m.yH],[HX*.975,m.yC+4],[lerp(HX*.975,xK+kn,.52),lerp(m.yC+4,m.yK,.5)],[xK+kn,m.yK],[lerp(xK+kn,xA+an,.4)+Math.min(1,(cf-kn)*.3),m.yCf],[xA+an+.2,ANK-5],[xA+an,ANK]];
+ const inner=[[xA-an,ANK],[xA-an-.2,ANK-5],[lerp(xA-an,xK-kn*.86,.6)-Math.min(.8,(cf-kn)*.25),m.yCf],[xK-kn*.86,m.yK],[lerp(g+.4,xK-kn*.86,.55),lerp(m.yC+5,m.yK,.55)],[g+.4,m.yC+5]];
  const L=p=>[CX-p[0],p[1]], R=p=>[CX+p[0],p[1]];
  const sL=side.map(L), iL=inner.map(L), iR=inner.slice().reverse().map(R), sR=side.slice().reverse().map(R);
  const body=M(sL[0])+run(sL,[0,1],[0,1])+nudeFoot(CX,-1,xA+an,xA-an,false)+run(iL,[0,-1],[.2,-1])+`Q${CX} ${fx(m.yC-1.5)} ${fx(iR[0][0])} ${fx(iR[0][1])}`+run(iR,[.2,1],[0,1])+nudeFoot(CX,1,xA+an,xA-an,true)+run(sR,[0,-1],[0,-1])+'Z';
@@ -192,14 +200,14 @@ function side(C,eq={}){
   const yTop=Math.max(ct+5,y0-rr*bsy*1.25), yBot=y0+rr*bsy*(.95+droop*.55), yA=lerp(yTop,yBot,apex), yF=y0+rr*bsy*.75;
   const Tp=yTop-2<ct+bh*.1?[CX+lerp(HW2*.3,D.Fc*.8,.55),ct+1]:[CX+D.Fc*.8,ct+bh*.1], A=[wall+dep,yA], Bt=[wall+dep*(.5-droop*.1),yBot], Fp=[wall-5,yF];
   bBot=Math.max(yF,yBot-rr*.3); chestY=yTop+2;
-  bustD=`M${fx(Tp[0])} ${fx(Tp[1])}C${fx(lerp(Tp[0],A[0],.15+.25*uf))} ${fx(lerp(Tp[1],yA,.42-.1*uf))} ${fx(A[0])} ${fx(yA-(yA-Tp[1])*(.18+.3*uf))} ${fx(A[0])} ${fx(A[1])}`
-   +`C${fx(A[0])} ${fx(yA+(yBot-yA)*(.25+.32*lf))} ${fx(Bt[0]+(A[0]-Bt[0])*(.3+.3*lf))} ${fx(yBot)} ${fx(Bt[0])} ${fx(yBot)}`
-   +`C${fx(Bt[0]-dep*.35)} ${fx(yBot)} ${fx(Fp[0]+3)} ${fx(lerp(Fp[1],yBot,.7))} ${fx(Fp[0])} ${fx(Fp[1])}Z`;
+  // obrys biustu: punkty kształtu przez gładką krzywą (okrągło, bez kantów); pełność góry i dołu przesuwa punkty pośrednie
+  const P1=[lerp(Tp[0],A[0],.42+.38*uf),lerp(Tp[1],yA,.55)], P2=[A[0],yA], P3=[A[0]-dep*(.16-.14*Math.min(1,lf)),lerp(yA,yBot,.55)], P4=[lerp(Bt[0],A[0],.25),yBot], P5=[lerp(wall,Bt[0],.35),yBot-(yBot-yF)*.2];
+  bustD=M(Tp)+run([Tp,P1,P2,P3,P4,P5,Fp],[1,1.4],[-1,-.6])+'Z';
   crease=`<path ${ln(INK,.3,2)} d="M${fx(wall-1)} ${fx(yF-1)}Q${fx(lerp(wall,Bt[0],.6))} ${fx(yBot-rr*.12)} ${fx(lerp(Bt[0],A[0],.6))} ${fx(lerp(yBot,yA,.35))}"/>`;}
  // noga (x od osi), od nasady uda w dół: tył, pięta | podeszwa | palce, przód
  const aw=D.aw, fl=D.fl, yT=m.yC+9;
- const legB=[[-D.tb,yT],[-lerp(D.tb,D.kb,.5),lerp(yT,m.yK,.5)],[-D.kb,m.yK-1],[-D.sb,m.yCf],[-aw,ANK-1],[-aw*1.05,257],[-aw*1.3,265],[-aw*.6,GRD]];
- const legF=[[aw+fl-.4,GRD],[aw+fl,265.5],[aw+fl*.55,261.5],[aw*1.1,255],[aw*.95,ANK],[D.sf,m.yCf],[D.kf,m.yK-1],[lerp(D.kf,D.tf,.5),lerp(m.yK,yT,.5)],[D.tf,yT]];
+ const legB=[[-D.tb,yT],[-lerp(D.tb,D.kb,.5),lerp(yT,m.yK,.5)],[-D.kb,m.yK-1],[-(lerp(D.kb,aw,.4)+Math.min(1.2,(D.sb-D.kb)*.4)),m.yCf],[-aw*1.02,ANK-5],[-aw,ANK-1],[-aw*1.05,257],[-aw*1.3,265],[-aw*.6,GRD]];
+ const legF=[[aw+fl-.4,GRD],[aw+fl,265.5],[aw+fl*.55,261.5],[aw*1.1,255],[aw*.95,ANK],[aw*.97,ANK-5],[lerp(D.kf,aw*.95,.4),m.yCf],[D.kf,m.yK-1],[lerp(D.kf,D.tf,.5),lerp(m.yK,yT,.5)],[D.tf,yT]];
  const X=p=>[CX+p[0],p[1]];
  const nearB=legB.map(X).map(rot(kr*.5)), nearF=legF.map(X).map(rot(kr*.5));
  // plecy: kark, zaokrąglona górna część pleców, wcięcie lędźwi, okrągły pośladek
