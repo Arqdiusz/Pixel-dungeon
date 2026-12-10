@@ -87,11 +87,12 @@ main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
     <h1>Kadry: noc u Bogny</h1>
     <p>Propozycja przerywników do części 3 „Obiadu u Bogny”, po wyborze „Zostanę.”. Nie film, tylko nieruchome kadry w miejscu okna gry, a pod nimi zwykłe okno rozmowy. Jedyny ruch to migotanie świecy, między kadrami krótkie przyciemnienie.</p>
     <p>Wersja 6, narysowana od nowa: Bogna i Giermek to te same postacie co w edytorze (silnik gry, proporcje pół-chibi, ustawienia z edytora), także widziane z tyłu. Dłonie jak w grze, bez palców. Cienie na ścianie mają proporcje obu modeli, a twarze mają profil. Główna jest wersja wektorowa, pikselowa zostaje do porównania.</p>
+    <p>Wersja 6.1: cienie w ludzkich proporcjach (smukła kobieca sylwetka, ręce i nogi zwykłej długości), posłanie narysowane od nowa. W kadrze 5 włosy w koku i koszula zsunięta z jednego ramienia, w kadrze 6A włosy zakrywają piersi, ale widać ich kształt.</p>
     <div class="tryb" id="tryb" role="group" aria-label="Wersja kadrów"><button data-t="wektor" aria-pressed="true">Wektor jak postacie</button><button data-t="piksele" aria-pressed="false">Piksele 144×144</button></div>
     <ul>
-      <li>Suknia opada, Bogna zostaje w koszuli. Przodem zsuwa ją na biodra, a obie piersi zakrywają rozpuszczone włosy. Całą koszulę zrzuca już tyłem.</li>
-      <li>Przodem nigdy w pełni naga: najpierw koszula, potem włosy na piersiach i koszula na biodrach.</li>
-      <li>Noc to trzy kadry cieni na ścianie (pocałunek, za rękę, posłanie), potem gasnąca świeca i świt. Cienie mają wyraźne profile: długi, drobny nos i pełne usta Bogny, rzymski nos i broda z dołkiem Giermka.</li>
+      <li>Suknia opada, Bogna zostaje w koszuli. Przodem najpierw zsuwa ją z jednego ramienia, potem rozpuszcza włosy i zsuwa koszulę na biodra, a obie piersi zakrywają włosy. Całą koszulę zrzuca już tyłem.</li>
+      <li>Przodem nigdy w pełni naga: najpierw rąbek koszuli zakrywa dół piersi, potem włosy zakrywają obie piersi, a koszula zostaje na biodrach.</li>
+      <li>Noc to trzy kadry cieni na ścianie w ludzkich proporcjach (pocałunek, za rękę, posłanie), potem gasnąca świeca i świt. Cienie mają wyraźne profile: długi, drobny nos i pełne usta Bogny, rzymski nos i broda z dołkiem Giermka.</li>
       <li>Kadry w palecie nocy wyglądają tak samo w jasnym i ciemnym motywie. Pierwsza, kanciasta wersja jest w <code>kadry-v1.js</code>.</li>
     </ul>
     <p>Odtwarzacz pokazuje warianty zaznaczone niżej. Teksty oznaczone „nowy” czekają na akceptację, reszta jest z <code>BOGNA-WIECZERZA.md</code>.</p>
@@ -119,7 +120,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
     <div>
       <h2>Granice</h2>
       <ul>
-        <li>Przodem biust zawsze całkiem zasłonięty (koszula albo włosy), bez szczegółów. Żadnego kadru samego aktu: cienie kończą się na objęciu na posłaniu, potem świeca.</li>
+        <li>Przodem biust zawsze zasłonięty: rąbek koszuli zakrywa dół piersi, a włosy obie piersi (widać tylko kształt), bez sutków i szczegółów. Żadnego kadru samego aktu: cienie kończą się na objęciu na posłaniu, potem świeca.</li>
         <li>Widok z tyłu pokazuje zarys pośladków, ale dół ciała tonie w cieniu, bez szczegółów.</li>
         <li>Giermek widziany z tyłu albo jako cień, zawsze dorosły, nigdy przodem w łóżku poza snem o świcie.</li>
         <li>Nagość tylko tyłem, a dół ciała tonie w cieniu.</li>
@@ -145,14 +146,14 @@ const KADRY = [
   {n:4,t:'Suknia',w:[
     {k:'suknia',l:'A',t:'Suknia opada',o:'Suknia leży u stóp, Bogna stoi tyłem w samej koszuli. Świeca z boku, len kryje sylwetkę.'},
     {k:'halka',l:'B',t:'Pod światło',o:'To samo ujęcie, ale świeca stoi przed nią: przez cienki len widać zarys talii i bioder.'}],nowy:1},
-  {n:5,t:'Koszula',k:'koszula',o:'Bogna odwraca się przodem, w samej koszuli, z rozpuszczonymi włosami. Dłoń przytrzymuje koszulę na piersi.',nowy:1},
+  {n:5,t:'Koszula',k:'koszula',o:'Bogna odwraca się przodem, włosy ma spięte w kok. Koszula zsunęła się z prawego ramienia: widać nagie ramię i górę piersi, podwinięty rąbek zakrywa resztę.',nowy:1},
   {n:6,t:'Piersi',w:[
-    {k:'piersi',l:'A',t:'Przodem',o:'Koszula zsunięta na biodra. Obie piersi zakrywają długie rozpuszczone włosy. Bogna patrzy na Giermka.'},
+    {k:'piersi',l:'A',t:'Przodem',o:'Koszula zsunięta na biodra. Obie piersi zakrywają długie rozpuszczone włosy, spod nich widać wyraźny kształt biustu. Bogna patrzy na Giermka.'},
     {k:'zaslona',l:'B',t:'Za zasłoną',o:'Ten sam moment jako cień na lnianej zasłonie: profil twarzy, biust i biodra z modelu Bogny, koszula zebrana na biodrach.'}],nowy:1},
   {n:7,t:'Wszystko',k:'plecy',o:'Bogna odwraca się plecami i wypuszcza koszulę z dłoni. Włosy na plecach, talia i zarys pośladków, dół ciała ginie w cieniu.',nowy:1},
   {n:8,t:'Pocałunek',k:'cienie',o:'Cienie na ścianie zlane w jeden: Bogna na palcach obejmuje Giermka za kark, jego dłoń na jej plecach. Profile stykają się ustami.',nowy:1},
   {n:9,t:'Za rękę',k:'prowadzi',o:'Cienie: Bogna idzie w stronę łóżka i ciągnie Giermka za rękę.',nowy:1},
-  {n:10,t:'Posłanie',k:'poslanie',o:'Cienie nad krawędzią łóżka, pod jednym kocem: Bogna na wznak z podkurczonym kolanem, Giermek na boku tuż nad nią, twarzą do jej twarzy, ręką na jej talii. Świeca przy łóżku dogasa.'},
+  {n:10,t:'Posłanie',k:'poslanie',o:'Cienie nad krawędzią łóżka, pod jednym kocem: Bogna na wznak z głową na poduszce, Giermek na boku pochylony nad nią, twarzą do jej twarzy, ręką na jej talii. Świeca przy łóżku dogasa.'},
   {n:11,t:'Świeca',k:'gasnie',o:'Czerń, zgaszony knot, smuga dymu. Tu kończy się noc.'},
   {n:12,t:'Dłonie',k:'dlonie',o:'Szare światło na pościeli: dłoń Bogny wciąż splecona z dłonią Giermka.',nowy:1},
   {n:13,t:'Świt',k:'swit',o:'Giermek śpi na boku pod pierzyną, Bogna w koszuli siedzi tyłem na brzegu łóżka i zaplata warkocz.',nowy:1},
@@ -165,7 +166,7 @@ const KROKI = [
   {n:4,kto:'',v:{suknia:'Rozsznurowuje gorset. Suknia opada jej do stóp i Bogna zostaje w samej koszuli.',halka:'Rozsznurowuje gorset i suknia opada. Świeca prześwieca przez cienką koszulę.'},nowy:1},
   {n:5,kto:'',tx:'Odwraca się do Ciebie. Koszula zsuwa się jej z ramienia.',nowy:1},
   {n:5,kto:'Bogna',tx:'„Długo jeszcze będziesz tak stał?”',nowy:1},
-  {n:6,kto:'',v:{piersi:'Rozwiązuje troczki i zsuwa koszulę do pasa. Zasłania się ręką, ale tylko na chwilę.',zaslona:'Cofa się za zasłonę. Na płótnie widać, jak zsuwa koszulę do pasa.'},nowy:1},
+  {n:6,kto:'',v:{piersi:'Wyjmuje szpilki z koku i włosy opadają jej na piersi. Potem zsuwa koszulę do pasa.',zaslona:'Cofa się za zasłonę. Na płótnie widać, jak zsuwa koszulę do pasa.'},nowy:1},
   {n:7,kto:'',tx:'Odwraca się plecami i wypuszcza koszulę z dłoni.',nowy:1},
   {n:8,kto:'',tx:'Świeca rzuca wasze cienie na ścianę. Bogna przyciąga Cię za kark.',nowy:1},
   {n:9,kto:'',tx:'Bierze Cię za rękę i prowadzi do łóżka.',nowy:1},

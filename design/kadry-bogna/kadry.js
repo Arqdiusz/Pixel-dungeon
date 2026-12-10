@@ -135,9 +135,9 @@ window.Kadry = (() => {
       s += RR(16, 14, 168, 196, 0, o('len-c')) + blask(124, 100, 96, t, .75);
       for (let x = 30; x < 184; x += 20) s += P(`M${x} 16C${x - 2} 80 ${x + 2} 140 ${x} 210`, ln(.18, 3, 'len-d'));
       for (let x = 24; x < 184; x += 32) s += `<circle ${o('zelazo', 1)} cx="${x}" cy="13" r="4"/>`;
-      const mb = mBogna(), ona = { x: 120, y: 236, s: .95, nogi: NOGI_ONA, glowaRot: -4, rece: [] };
+      const mb = mBogna(), ona = { x: 120, y: 252, s: 1.24, nogi: NOGI_ONA, glowaRot: -4, rece: [] };
       ona.rece = [[[mb.kt * 9, mb.Y(-118)], [mb.kt * -2, mb.Y(-95)]], [[mb.kt * 11, mb.Y(-116)], [mb.kt * 1, mb.Y(-93)]]];
-      const k = mb.kt, Yb = mb.Y, zebr = `<g transform="translate(${ona.x} ${ona.y}) scale(${ona.s})"><path d="M${-18 * k} ${Yb(-92)}C${-20 * k} ${Yb(-101)} ${-10 * k} ${Yb(-104)} ${2 * k} ${Yb(-103)}C${15 * k} ${Yb(-104)} ${22 * k} ${Yb(-100)} ${21 * k} ${Yb(-92)}C${22 * k} ${Yb(-83)} ${12 * k} ${Yb(-79)} ${2 * k} ${Yb(-80)}C${-9 * k} ${Yb(-79)} ${-19 * k} ${Yb(-83)} ${-18 * k} ${Yb(-92)}Z"/></g>`;
+      const sc = ona.s * mb.s0, zebr = `<g transform="translate(${ona.x} ${ona.y}) scale(${sc})"><path d="M-12 -90C-13 -96 -6 -98 2 -97.6C10 -98 16 -96 16 -90C16 -84 10 -82 2 -82.6C-6 -82 -13 -84 -12 -90Z"/></g>`;
       s += `<g fill="${K('cien-mocny')}" opacity=".62">${SY.postac(mb, ona)}${zebr}</g>`;
       s += P('M30 14L54 14C56 30 54 46 56 58L50 62L46 54L40 64L34 56L28 60C30 46 28 30 30 14Z', o('suknia')) + P('M36 16L36 56', ln(.7, 4, 'gorset'));
       return s + giermekZTylu(4, 330, 1.05);
@@ -190,13 +190,14 @@ window.Kadry = (() => {
 
   /* --- cienie na ścianie z modeli (Sylwetki): proporcje pół-chibi z edytora, profile z ustawień twarzy --- */
   const SY = window.Sylwetki;
-  const mBogna = () => SY.model(C39.prepC(zm(BOGNA(), { style: 'long' })), 0), mGiermek = () => SY.model(GIERMEK(), 1);
+  // ludzkie proporcje (nie pół-chibi): cechy z modeli, sylwetka Bogny wysmuklona
+  const mBogna = () => SY.model(C39.prepC(zm(BOGNA(), { style: 'long' })), 0, 1), mGiermek = () => SY.model(GIERMEK(), 1, 1);
   const NOGI_ONA = [[[-3, -46], [-2, -4]], [[5, -46], [6, -4]]], NOGI_ON = [[[-3, -48], [-3, -4]], [[6, -48], [8, -4]]];
   // ustawia jego głowę tak, by usta spotkały się z jej ustami (szuka pochylenia głowy, potem x)
   const doUst = (mb, ona, mg, on) => {
     const u = SY.wGlowie(mb, ona, mb.prof.usta);
     let best = 1e9;
-    for (let r = 10; r >= -16; r -= 1) { const q = SY.wGlowie(mg, { ...on, x: 0, glowaRot: r }, mg.prof.usta), e = Math.abs(q[1] - u[1]); if (e < best) { best = e; on.glowaRot = r; } }
+    for (let r = 6; r >= -30; r -= 1) { const q = SY.wGlowie(mg, { ...on, x: 0, glowaRot: r }, mg.prof.usta), e = Math.abs(q[1] - u[1]); if (e < best) { best = e; on.glowaRot = r; } }
     const q = SY.wGlowie(mg, { ...on, x: 0 }, mg.prof.usta); on.x = u[0] - q[0] - .6;
   };
   function scenaCieni(t, poza) {
@@ -206,31 +207,36 @@ window.Kadry = (() => {
     const mb = mBogna(), mg = mGiermek(), grp = (op, b) => `<g fill="${cien}" opacity="${op}">${b}</g>`;
     s += `<g transform="translate(${d} 0)">`;
     if (poza === 'pocalunek') { // stoją objęci: ona na palcach obejmuje go za kark, on trzyma ją na plecach i w talii
-      const ona = { x: 128, y: 180, s: .66, nogi: [[[-4, -46], [-1, -6], 1], [[5, -46], [7, -6], 1]], glowaRot: 26, tulowRot: -6 }, on = { y: 188, s: .66, lustro: 1, nogi: NOGI_ON, tulowRot: -9 };
+      const ona = { x: 124, y: 182, s: .86, nogi: [[[-4, -46], [-1, -6], 1], [[5, -46], [7, -6], 1]], glowaRot: 20, tulowRot: -3 }, on = { y: 188, s: .86, lustro: 1, nogi: NOGI_ON, tulowRot: -4 };
       doUst(mb, ona, mg, on);
-      const kark = SY.wGlowie(mg, on, [10, -6]), plecy = [ona.x + 14 * mb.kt * ona.s, ona.y + mb.Y(-110) * ona.s], talia = [ona.x - 4, ona.y + mb.Y(-96) * ona.s];
-      ona.rece = [[SY.lok(mb, ona, kark[0] + 12, kark[1] + 8), SY.lok(mb, ona, kark[0] - 2, kark[1] - 2)], [SY.lok(mb, ona, ona.x - 12, ona.y + mb.Y(-112) * ona.s), SY.lok(mb, ona, on.x + 10, on.y + mg.Y(-120) * on.s)]];
+      const kark = SY.wGlowie(mg, on, [10, -6]), plecy = [ona.x - 5, ona.y + mb.Y(-116) * ona.s * mb.s0], talia = [ona.x - 2, ona.y + mb.Y(-100) * ona.s * mb.s0];
+      ona.rece = [[SY.lok(mb, ona, kark[0] + 17, kark[1] + 15), SY.lok(mb, ona, kark[0] + 9, kark[1] + 10)], [SY.lok(mb, ona, ona.x - 12, ona.y + mb.Y(-112) * ona.s), SY.lok(mb, ona, on.x + 10, on.y + mg.Y(-120) * on.s)]];
       on.rece = [[SY.lok(mg, on, on.x + 22, on.y + mg.Y(-112) * on.s), SY.lok(mg, on, plecy[0], plecy[1])], [SY.lok(mg, on, on.x + 12, on.y + mg.Y(-98) * on.s), SY.lok(mg, on, talia[0], talia[1])]];
       s += grp(.8, SY.postac(mg, on) + SY.postac(mb, ona));
     } else if (poza === 'prowadzi') { // idzie w prawo do łóżka i ciągnie go za rękę; on o krok za nią
-      const ona = { x: 146, y: 188, s: .66, lustro: 1, nogi: [[[-8, -46], [-14, -4]], [[10, -44], [20, -8], 1]], glowaRot: -4, tulowRot: -3 };
-      const on = { x: 54, y: 188, s: .66, lustro: 1, nogi: [[[-6, -48], [-9, -4]], [[9, -46], [16, -8], 1]], glowaRot: -2, tulowRot: -2 };
-      const reka = [100, 118];
+      const ona = { x: 134, y: 188, s: .86, lustro: 1, nogi: [[[-8, -46], [-14, -4]], [[10, -44], [20, -8], 1]], glowaRot: -4, tulowRot: -3 };
+      const on = { x: 66, y: 188, s: .86, lustro: 1, nogi: [[[-6, -48], [-9, -4]], [[9, -46], [16, -8], 1]], glowaRot: -2, tulowRot: -2 };
+      const reka = [101, 116];
       ona.rece = [[SY.lok(mb, ona, ona.x - 16, ona.y + mb.Y(-118) * ona.s), SY.lok(mb, ona, ...reka)], [SY.lok(mb, ona, ona.x + 4, ona.y + mb.Y(-114) * ona.s), SY.lok(mb, ona, ona.x + 8, ona.y + mb.Y(-92) * ona.s)]];
       on.rece = [[SY.lok(mg, on, on.x + 22, on.y + mg.Y(-120) * on.s), SY.lok(mg, on, reka[0] - 6, reka[1] + 2)], [SY.lok(mg, on, on.x - 6, on.y + mg.Y(-116) * on.s), SY.lok(mg, on, on.x - 10, on.y + mg.Y(-92) * on.s)]];
       s += grp(.8, SY.postac(mg, on)) + grp(.8, SY.postac(mb, ona));
-    } else { // posłanie: pod jednym kocem, głowy na poduszce czubkami w lewo; ona na wznak (twarz do góry),
-      // on na boku tuż nad nią, twarzą do jej twarzy, ręka na jej talii na kocu. Jeden wspólny cień.
-      const gl = (M, x, y, lu, sc) => `<g transform="translate(${x} ${y}) rotate(-90) scale(${lu ? -sc : sc} ${sc})"><path d="${M.prof.d}"/>${M.prof.w ? `<path d="${M.prof.w}"/>` : ''}</g>`;
-      const sb = mb.hg * .62, sg = mg.hg * .62, ub = [42 - 5.6 * sb, 141 - 12.2 * sb], X1 = ub[0] + 1.5 + 5.6 * sg, Y1 = ub[1] - 4 - 12.4 * sg;
-      s += '<g transform="translate(24 0)">';
-      s += `<path fill="${cien}" opacity=".45" d="M0 154C-2 144 4 138 16 138L66 138C76 138 80 146 78 154Z"/>`;     // poduszka
-      let c = gl(mb, 42, 141, 1, sb) + SY.konczyna([[42, 137, 12], [56, 139, 14]]);                                 // ona: głowa i szyja
-      c += gl(mg, X1, Y1, 0, sg) + SY.konczyna([[X1 - 3, Y1 - 1, 15], [X1 + 18, Y1 + 1, 17]]);                      // on: głowa i szyja
-      c += SY.konczyna([[X1 + 26, Y1 + 2, 28], [X1 + 56, Y1 + 12, 30], [X1 + 78, Y1 + 20, 26]]);                    // jego bark i bok
-      c += SY.konczyna([[X1 + 26, Y1 + 4, 14], [X1 + 38, Y1 + 20, 12], [X1 + 54, Y1 + 28, 10]]) + `<circle cx="${X1 + 58}" cy="${Y1 + 30}" r="${mg.dlon * .62}"/>`; // ręka na jej talii
-      c += `<path d="M54 154C54 142 60 134 74 133C86 132 96 130 104 126C112 120 124 116 136 116C144 108 150 94 160 94C170 94 174 106 178 114C188 118 198 120 206 120L206 156L54 156Z"/>`;
-      s += grp(.84, c) + '</g>';
+    } else { // posłanie: pod jednym kocem, głowy na poduszce. Ona na wznak, twarz do góry, czubek głowy w lewo;
+      // on na boku, wsparty, pochylony nad nią twarzą do jej twarzy, ręka na kocu na jej talii. Jeden wspólny cień.
+      const sb = 1.05 * mb.s0, sg = 1.08 * mg.s0;
+      const R = (p, r, lu, sc, O) => { const a = r * Math.PI / 180, x = p[0] * (lu ? -sc : sc), y = p[1] * sc; return [O[0] + x * Math.cos(a) - y * Math.sin(a), O[1] + x * Math.sin(a) + y * Math.cos(a)]; };
+      const gl = (M, O, r, lu, sc) => `<g transform="translate(${O[0].toFixed(1)} ${O[1].toFixed(1)}) rotate(${r}) scale(${lu ? -sc : sc} ${sc})"><path d="${M.prof.d}"/>${M.prof.w ? `<path d="${M.prof.w}"/>` : ''}</g>`;
+      const Ob = [50, 141], ub = R(mb.prof.usta, -90, 1, sb, Ob);              // ona: broda w (50,141), usta nad twarzą
+      const rg = -38, cel = [ub[0] + 5, ub[1] - 8], u0 = R(mg.prof.usta, rg, 0, sg, [0, 0]), Og = [cel[0] - u0[0], cel[1] - u0[1]];
+      const nd = [Math.sin(-rg * Math.PI / 180), Math.cos(rg * Math.PI / 180)];  // kierunek jego szyi (w dół i w prawo)
+      const N = [Og[0] + nd[0] * 7 * sg, Og[1] + nd[1] * 7 * sg], Bk = [N[0] + 12, N[1] + 9];
+      let c = `<path fill="${cien}" opacity=".5" d="M2 154C0 145 6 139 18 139L74 139C84 139 88 146 86 154Z"/>`;     // poduszka
+      c += gl(mb, Ob, -90, 1, sb) + SY.konczyna([[Ob[0] - 2, Ob[1] + 2, 8.4], [Ob[0] + 10, Ob[1] + 3, 9.6]]);           // ona: głowa i szyja
+      c += SY.konczyna([[Ob[0] + 8, Ob[1] + 4, 9], [Ob[0] + 20, Ob[1] + 4, 13]]);                                       // jej bark pod kocem
+      c += gl(mg, Og, rg, 0, sg) + SY.konczyna([[Og[0] - 1, Og[1] - 1, 10], [N[0], N[1], 11]]);                       // on: głowa i szyja
+      c += SY.konczyna([[N[0], N[1], 12], [Bk[0], Bk[1], 20], [Bk[0] + 22, Bk[1] + 8, 24], [Bk[0] + 46, Bk[1] + 10, 24]]); // bark i bok
+      c += SY.konczyna([[Bk[0] - 2, Bk[1] + 2, 9], [Bk[0] + 6, Bk[1] + 14, 7.6], [Bk[0] + 22, Bk[1] + 20, 6.4]]) + `<ellipse cx="${Bk[0] + 26}" cy="${Bk[1] + 20.5}" rx="4.4" ry="3.2"/>`; // ręka na jej talii
+      c += `<path d="M62 156C62 148 66 144 74 143C86 142 98 142 106 140C118 136 130 130 140 120C148 110 156 106 164 108C172 110 176 120 180 128C188 132 198 134 210 134L210 158L62 158Z"/>`; // koc: jej ciało, jego biodro
+      s += `<g transform="translate(4 -5)">${grp(.84, c)}</g>`;
     }
     s += '</g>';
     s += `<rect ${o('podloga')} x="-5" y="186" width="210" height="30"/>`;
@@ -251,14 +257,38 @@ window.Kadry = (() => {
     return s;
   }
 
-  // 5 i 6A: Bogna przodem. 5: w koszuli, ręka na piersi. 6A: koszula zsunięta na biodra, piersi kryją rozpuszczone włosy
+  // 5 i 6A: Bogna przodem. 5: włosy w koku, koszula zsunięta z prawego ramienia do połowy piersi (rąbek zakrywa resztę).
+  // 6A: koszula zsunięta na biodra, obie piersi zakrywają rozpuszczone włosy, pod nimi widać kształt biustu.
   function przodem(t, w) {
     let s = sciana() + RR(176, -5, 30, 210, 3, o('drewno3')) + blask(10, 70, 130, t, .6);
-    const C = zm(BOGNA(), { style: 'long' }, w === 'koszula' ? { rA: -58, rL: .86 } : { rA: -8, lA: 12 }, w === 'piersi' ? { mruz: .6 } : {}), x = 96, y = 330, sc = 1.32;
-    if (w === 'koszula') s += fig(C, EQ.koszula(), x, y, sc);
-    else { const C2 = C39.prepC(C); s += fig(C, EQ.kukla(), x, y, sc) + `<g transform="translate(${x} ${y}) scale(${sc}) translate(-100 -272) translate(100 272) scale(${C.body.h}) translate(-100 -272)">${pukle(C, C2.look.hair)}${koszulaNaBiodrach(C)}</g>`; }
+    const x = 96, y = 330, sc = 1.32;
+    const C = w === 'koszula' ? zm(BOGNA(), { style: 'bun' }) : zm(BOGNA(), { style: 'long' }, { rA: -8, lA: 12 }, { mruz: .6 });
+    const C2 = C39.prepC(C), g = geo(C), kk = C.body.h, G = C39.bustG(C2.body, 100, g.ct, g.bh);
+    const wnetrze = b => `<g transform="translate(${x} ${y}) scale(${sc}) translate(-100 -272) translate(100 272) scale(${kk}) translate(-100 -272)">${b}</g>`;
+    if (w === 'koszula') {
+      // prawa pierś Bogny (po lewej w kadrze): rąbek koszuli biegnie przez nią nieco poniżej środka
+      const S = G.sides[0]; let lo = 1e9, hi = -1e9, xl = 1e9, xr = -1e9;
+      for (let i = 0; i < 72; i++) { const [px, py] = S.P(i * 5 * Math.PI / 180); lo = Math.min(lo, py); hi = Math.max(hi, py); xl = Math.min(xl, px); xr = Math.max(xr, px); }
+      const yE = lo + (hi - lo) * .58, cx = 100;
+      const rab = `M-30 ${yE + 10}L${xl - 6} ${yE + 7}C${xl + 4} ${yE + 2} ${xr - 4} ${yE - 2} ${cx + 1} ${yE - 6}C${cx + 3} ${yE - 14} ${cx + 4} ${g.ct + 2} ${cx + 6} ${g.ct - 8}`;
+      const id = pre + 'rb' + (uid++);
+      defs.push(`<clipPath id="${id}"><path d="${rab}L${cx + 8} -40L240 -40L240 340L-30 340Z"/></clipPath>`);
+      s += fig(C, EQ.kukla(), x, y, sc);
+      s += `<g transform="translate(${x} ${y}) scale(${sc}) translate(-100 -272)"><g transform="translate(100 272) scale(${kk}) translate(-100 -272)"><g clip-path="url(#${id})"><g transform="translate(100 272) scale(${1 / kk}) translate(-100 -272)">${bez(C39.figure(C, EQ.koszula()))}</g></g></g></g>`;
+      // podwinięty rąbek, krawędź dekoltu i zarys piersi nad rąbkiem
+      s += wnetrze(`<path fill="none" stroke="${I()}" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M${cx + 1} ${yE - 6}C${cx + 3} ${yE - 14} ${cx + 4} ${g.ct + 8} ${cx + 4.6} ${g.ct + 1}"/><path fill="none" stroke="${I()}" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M${cx - 2} ${yE - 4}C${cx - 3} ${yE - 9} ${cx - 5} ${yE - 13} ${cx - 8} ${yE - 15}"/>`);
+      s += wnetrze(`<path fill="none" stroke="${I()}" stroke-width="6.4" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M${xl - 6} ${yE + 7}C${xl + 4} ${yE + 2} ${xr - 4} ${yE - 2} ${cx + 1} ${yE - 6}"/><path fill="none" stroke="${K('len')}" stroke-width="3.6" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M${xl - 6} ${yE + 7}C${xl + 4} ${yE + 2} ${xr - 4} ${yE - 2} ${cx + 1} ${yE - 6}"/>`);
+    } else {
+      s += fig(C, EQ.kukla(), x, y, sc);
+      // włosy na piersiach, a na nich kształt biustu (wypukłość pod włosami: wypełnienie, cień i dolny łuk)
+      const kol = C2.look.hair;
+      s += wnetrze(pukle(C, kol) + C39.bust2(C2.body, 100, g.ct, g.bh, kol, 'fill') + C39.bust2(C2.body, 100, g.ct, g.bh, kol, 'lines')
+        + G.sides.map(({ P: Pk }) => { let d = ''; for (const f of [-.5, 0, .5]) { d += 'M'; for (let i = 0; i <= 10; i++) { const tt = (-150 + 120 * i / 10) * Math.PI / 180, [px, py] = Pk(tt); d += (i ? 'L' : '') + (px + f * 6).toFixed(1) + ' ' + (py + 2 + Math.abs(f) * 4).toFixed(1); } } return `<path fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.1" vector-effect="non-scaling-stroke" d="${d}"/>`; }).join('')
+        + koszulaNaBiodrach(C));
+    }
     return s + giermekZTylu(214, 336, 1.05);
   }
+
 
   let nr = 0;
   const svg = (kadr, t = 0) => { defs = []; uid = 0; pre = 'k' + (nr++) + '_'; const b = (S[kadr] || S.gasnie)(t); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">${defs.length ? '<defs>' + defs.join('') + '</defs>' : ''}${b}</svg>`; };

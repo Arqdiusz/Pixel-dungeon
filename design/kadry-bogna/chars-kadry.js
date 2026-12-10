@@ -1214,6 +1214,6 @@ function itemSVG(it,mode='tile'){
  cache.set(key,out);return out;
 }
 const flush=()=>{for(const k of [...cache.keys()])if(k.startsWith('hero:'))cache.delete(k)};
-window.Chars39={face,hairBack,helm,prepC,TF,o,ln,INK,hand,headShape,tylGlowy,tylWlosy,ageDefault,svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,BUST3,figure,weapon,shield,helm,bandit,beast,beastRoll};
+window.Chars39={face,hairBack,helm,prepC,TF,o,ln,INK,hand,bustG,bust2,headShape,tylGlowy,tylWlosy,ageDefault,svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,BUST3,figure,weapon,shield,helm,bandit,beast,beastRoll};
 
 })();
