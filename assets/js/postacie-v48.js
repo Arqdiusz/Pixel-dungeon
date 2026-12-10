@@ -15,13 +15,14 @@
   const NONE = { helm: 'none', pants: 'leather', weapon: 'none', left: 'none', boots: 'shoes' };
   const man = (name, body, face, look, eq) => ({ name, body, face: { ears: 1, extras: [], ...face }, look: { beard: null, herald: H.rolnik.look.herald, herald2: H.rolnik.look.herald2, ...look }, eq: { ...NONE, pants: 'worn', boots: 'lapcie', ...eq } });
   function heroes() {
-    H.bogna = {  // ustawienia z edytora postaci od autora (10.12); siwizna 0.11 wliczona w --pg-bogna-wlosy-a, tusza 0.02 pominięta
-      name: 'Bogna, gospodyni łaźni',
-      body: {"ct":100,"hy":186,"wy":0.555,"hipHigh":true,"lw":15,"arm":13,"fr":8.2,"hs":1.03,"nk":8.9,"h":0.93,"fem":true,"v2":true,"sw":30,"w":18,"belly":0,"sh":26,"ch":33,"wa":25,"hp":34,"bsz":1,"btpl":"kule","tum":7.1,"udo":1.04,"lgap":1.5,"kolX":2.2,"nw":0.81,"bgap":4.2,"btilt":-18,"blift":2.7,"basz":-0.01,"bsx":0.97,"bsy":1.17,"bdy":1.4},
-      face: { ...{"hw":14.6,"hh":21.1,"jaw":7,"eyes":"mruz","mruz":0.75,"brow":-0.6,"browShape":"arch","browW":2.73,"mouth":"lips","nose":"n_long","ears":0.74,"extras":["kurze","cheekbones","freckles","blush","dimples","cleft"],"tf":{"oczy":{"d":-0.2,"y":-0.3,"s":1.04,"sx":0.97,"sy":1.07,"r":-17,"o":4},"brwi":{"sx":0.84,"sy":1.45,"r":-3,"o":-8,"d":-0.2,"y":2.2},"nos":{"x":-0.6,"s":0.53,"y":2.6},"usta":{"s":1.02,"sx":0.86,"sy":1.52,"r":-7,"o":-4,"x":-1.2,"y":0.7},"uszy":{"sx":0.73},"policzki":{"d":-3.8,"y":-0.7,"s":0.97},"nakrycie":{"x":-0.4,"sx":0.85,"s":0.85,"y":4.5,"sy":1.06}},"fem":true,"jawShape":"square","chin":0.21,"jawW":0.79,"browArch":0,"browUp":-1.7}, eyeCol: K('--pg-rod-oczy'), lipCol: K('--pg-usta') },
-      look: { skin: K('--pg-bogna-skora'), hair: K('--pg-bogna-wlosy-a'), style: 'bun', beard: null },
-      eq: { ...NONE, helm: 'kerchief', kerch: K('--pg-len'), armor: 'dress', col: K('--pg-bogna-a-suknia'), bodice: K('--pg-bogna-a-gorset'), sash: K('--pg-bogna-a-pas'), apron: true, apronCol: K('--pg-len'), keys: K('--pg-zelazo'), left: 'towel', boots: 'lapcie' },
-      pose: {"rA":6,"rL":0.97,"lA":11,"lL":1.03,"barkX":2.5,"barkY":0.4,"legX":0.3,"gx":-0.4,"gy":-0.1,"gr":-5,"gs":0.95,"iX":-3.5,"iY":10,"iS":1.49,"iR":-1}
+    H.bogna = {  // v56: ustawienia autora z edytora (10.12, wspólny model ciała, cialo:true): ciało, twarz, profil i strój jak w edytorze
+      name: 'Bogna, gospodyni łaźni', cialo: true,
+      body: {"ct":88,"hy":183,"wy":0.365,"hipHigh":true,"lw":16,"arm":13,"fr":7.2,"hs":1.01,"nk":5.8,"h":0.92,"fem":true,"v2":true,"sw":30,"w":18,"belly":0,"sh":21.5,"ch":17.5,"wa":18.5,"hp":28.5,"bsz":0.78,"btpl":"rozchylone","tusza":0.24,"mies":0,"obrys":1.9,"klG":0.86,"ledz":0.97,"tum":2.6,"brzY":0.39,"brzOp":0.77,"pos":1.74,"posY":0.59,"posOp":0.83,"bgap":1.1,"btilt":-2,"blift":8.6,"bdx":1.4,"bsy":1.3,"basz":0.03,"bsx":1.21,"bdy":2,"pec":1.1,"pecY":0.22,"lgap":0,"udo":0.9,"udoP":0.83,"kol":1,"kolX":1,"lyd":0.94,"lydY":0.34,"kost":0.86,"nw":0.85},
+      face: { ...{"hw":16.4,"hh":20.6,"jaw":0.6,"eyes":"mruz","mruz":0.75,"eyeCol":K('--pg-rod-oczy'),"brow":-0.1,"browShape":"arch","browW":1.6,"mouth":"lips","lipCol":K('--pg-usta'),"nose":"n_greek","ears":0.95,"extras":["kurze","cheekbones"],"tf":{}}, fem: true },
+      look: { skin: K('--pg-bogna-skora'), hair: K('--pg-bogna-wlosy'), style: 'bun', beard: null },
+      eq: { ...NONE, helm: 'kerchief', kerch: K('--pg-len'), armor: 'dress', col: K('--pg-bogna-a-suknia'), bodice: K('--pg-bogna-a-gorset'), sash: K('--pg-bogna-a-pas'), apron: true, apronCol: K('--pg-len'), keys: K('--pg-zelazo'), pants: 'leather', boots: 'shoes' },
+      pose: {"barkX":-2.6,"barkY":-8,"legX":0.7},
+      profil: {"tulow":0.91,"plecy":1.9,"reka":13,"biust":1.42,"bOpad":0.5,"bSzczyt":-0.25,"bGora":-0.24,"bDol":-0.03,"krok":0,"stopa":0.73}
     };
     H.jagna48 = {
       name: 'Jagna, córka Bogny',

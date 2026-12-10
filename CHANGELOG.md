@@ -5,6 +5,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v56.0 — Bogna i Giermek na nowym modelu ciała ✅
+
+**Data:** 2026-12-10
+
+- Bogna (ustawienia Arka z edytora, `edytor/postacie/bogna-arek.json`) i Giermek (ustawienia autora z edytora) rysowane w grze wspólnym modelem ciała z edytora postaci: portret w nagłówku, karta postaci, okno rozmowy.
+- Nowe pliki: `assets/js/chars-cialo.js` (silnik edytora pod nazwą `ChCialo`) i `assets/js/cialo-v56.js` (model ciała `Cialo`, kopia `design/edytor-postaci/cialo.js`). `Chars39.figure()` przełącza się na `Cialo.front` dla postaci z `cialo:true`.
+- Pozostałe postacie bez zmian (stary silnik), sprite'y na mapie bez zmian, widok z profilu nieużywany w grze. Kolory Bogny ze zmiennych `--pg-…`.
+
 ## v55.0 — Jagna zostaje w Brzezinach ✅
 
 **Data:** 2026-12-10

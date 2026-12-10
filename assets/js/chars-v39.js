@@ -30,7 +30,7 @@ const FEM_BUSTS=['drobne','rozchylone','zlaczone','lezki','kule','plaskie','plyt
 function femType(t,v){const [,o,bt]=t,m=v[1],b={...o};for(const k of ['ch','wa','hp'])b[k]=o[k]*m.w;b.sh=o.sh*(1+(m.w-1)*.6);b.tum=(o.tum||0)+(m.tum||0);
  return {...FEM_B0,...b,lw:13*m.lw,arm:13*m.arm,fr:9*(1+(m.w-1)*.5),nk:5+(m.nk||0),bsz:Math.max(.08,Math.min(1,.45+m.bsz+(o.tum?.15:0))),btpl:bt,_hw:m.hw}}
 const HEROES={
- giermek:{name:'Giermek',note:'Młody rycerz, twardziel: przeciętna sylwetka, wąska kanciasta szczęka z dołkiem w brodzie, rzymski nos, spojrzenie spod powiek z uniesioną brwią, półuśmiech, krótkie włosy, piegi i zarost wzdłuż linii żuchwy. Ustawienia z edytora od autora (10.12).',
+ giermek:{name:'Giermek',cialo:true,note:'Młody rycerz, twardziel: przeciętna sylwetka, wąska kanciasta szczęka z dołkiem w brodzie, rzymski nos, spojrzenie spod powiek z uniesioną brwią, półuśmiech, krótkie włosy, piegi i zarost wzdłuż linii żuchwy. Ustawienia z edytora od autora (10.12).',
   body:{sw:37.42,w:26.14,belly:6.75,hy:180.6,lw:18.38,arm:12.01,fr:10.33,hs:1.105,nk:9,h:1.1,nw:1.01,ct:96.9},
   face:{hw:15.2,hh:21.5,jaw:4.4,jawW:0.82,jawShape:'square',chin:0.38,eyes:'hero',brow:-0.41,browW:2.5,browArch:1.9,mouth:'halfsmile',nose:'n_roman',ears:1,extras:['cleft','freckles'],tf:{oczy:{d:-0.8,sy:1.23,r:-12,o:5}},browUp:-1.7},
   look:{skin:'#edd0b6',hair:'#6b4528',style:'short',beard:'jawline',herald:'#3f7a4a',herald2:'#d9b55a'},
@@ -507,7 +507,15 @@ function bootSvg(kind,x,sx,lw){
  return s;}
 
 // ---------- postać z parametrów ----------
+// v56: postać z flagą cialo:true rysuje wspólny model ciała z edytora (ubranie na ciele kukły). Kadr popiersia jak w figure().
+function figureCialo(C,eq,vb){
+ const svg=Cialo.front(C,{...eq,_guides:false});
+ if(vb!=='portrait') return svg;
+ const B=C.body, F=C.face, ct=B.ct+14, hs=B.hs*1.45, nk=B.nk*.5, headCY=ct-nk-(F.hh+1)*hs, headTop=headCY-31*hs, kk=B.h||1, hT=272-(272-headTop)*kk, pw=110*kk;
+ return svg.replace(/viewBox="[^"]*"/,`viewBox="${(100-pw/2).toFixed(1)} ${(hT-4*kk).toFixed(1)} ${pw.toFixed(1)} ${(pw*1.1).toFixed(1)}"`);
+}
 function figure(C,eq,vb){
+ if(C&&C.cialo&&window.Cialo) return figureCialo(C,eq,vb);  // v56: postać na wspólnym modelu ciała z edytora (cialo-v56.js)
  // Styl „pół-chibi”: większa głowa, krótsze nogi (tułów niżej), krótsza szyja — budowa z parametrów postaci.
  const CH={head:1.45,drop:14,neck:.5};
  const {sw,w,belly:b,lw,arm,fr}=C.body, ct=C.body.ct+CH.drop, hy=C.body.hy+CH.drop, hs=C.body.hs*CH.head, nk=C.body.nk*CH.neck, cx=100, id='f'+(uid++), Lk=C.look, F=C.face;
