@@ -1245,32 +1245,42 @@ function profile(C,eq){
  const headCY=ct-nk-(F.hh+1)*hs, k=B.h||1, nude=eq.armor==='kukla', URLC={mail:'#8b8f8a',gambeson:'#d8cfae',plate:STEEL};
  let col=nude?Lk.skin:(eq.col||SLEEVE[eq.armor]||'#8a6a42'); if(col.startsWith('url'))col=URLC[eq.armor]||'#8a6a42'; if(eq.armor==='plate'&&!nude)col=STEEL;
  const T=Pf.tulow;
- // głębokość tułowia (połowa) z szerokości przodu
- const Dc=(V2?chestW(B)*.62:B.sw*.5)*T, Dw=(V2?B.wa*.78:B.w*.72)*T, Dh=(V2?B.hp*.66:B.w*.76)*T;  // pół-chibi: tułów z boku ok. 2/3 szerokości z przodu
- const BU=V2?Math.max(0,(B.bsz??.4))*13*Pf.biust:0, tum=(V2?(B.tum||0)*1.1:(B.belly||0)*.55)*Pf.brzuch, but=(V2?B.hp*.14:2)*Pf.posladki, hunch=Pf.plecy*3;
- const wy=V2?ct+bh*(B.wy||.52):ct+bh*.55, hipY=V2?hy-bh*.16:hy-6, byY=ct+bh*(V2?.33:.3)+(B.blift||0)*.8;
- // obrys tułowia: od karku wokół pleców, pośladków, przez krok i z przodu w górę do szyi
- const ud=V2?(B.udo??1):1, th=Math.max(lw*.62,(Dw+tum*.6)*.88*ud,Dw*.8+tum*.5), tb=Math.max(lw*.66,(Dh+but)*.85*ud,Dh*.7+but*.6);  // udo z przodu i z tyłu, tułów schodzi w nie gładko
- const NW=7*hs*(B.nw||1)*.95;
- const backP=[[cx-NW*.9,ct-3],[cx-Dc*.75-hunch*.6,ct+5],[cx-Dc-hunch,ct+bh*.3],[cx-Dw*.95,wy],[cx-Dh-but,hipY+3],[cx-tb,hy+6]];
- const frontP=V2&&BU>.5?[[cx+th,hy+4],[cx+Dw+tum,hipY-2],[cx+Dw*.95+tum*.4,wy],[cx+Dc*.82,byY+BU*.95],[cx+Dc*.8+BU,byY+BU*.1],[cx+Dc*.85,byY-BU*.8],[cx+Dc*.72,ct+4],[cx+NW*.9,ct-3]]
-  :[[cx+th,hy+4],[cx+Dw+tum,(wy+hipY)/2],[cx+Dc*.95+tum*.3,ct+bh*.45],[cx+Dc,ct+bh*.25],[cx+Dc*.8,ct+5],[cx+NW*.9,ct-3]];
- // noga (x0 = przesunięcie nogi w kroku), od pośladka do stopy
- const Ky=hy+(ANK-hy)*.5, Cl=Ky+(ANK-Ky)*.36, aw=lw*.38, fl=(lw*.9+8)*Pf.stopa;
+ // głębokość ciała z boku (połowy, od osi ciała), liczona z szerokości przodu
+ const Dc=(V2?chestW(B)*.68:B.sw*.52)*T, Dw=(V2?B.wa*.8:B.w*.76)*T, Dh=(V2?B.hp*.7:B.w*.8)*T;
+ const tum=(V2?(B.tum||0)*1.1:(B.belly||0)*.55)*Pf.brzuch, but=(V2?B.hp*.16:2.5)*Pf.posladki, hunch=Pf.plecy*3;
+ const wy=V2?ct+bh*(B.wy||.52):ct+bh*.55, hipY=V2?hy-bh*.17:hy-7;
+ const ud=V2?(B.udo??1):1, th=Math.max(lw*.62,Dh*.78*ud+tum*.15), tb=Math.max(lw*.66,(Dh*.86+but*.45)*ud);  // udo z przodu i z tyłu u nasady
+ const NW=7*hs*(B.nw||1)*.95, yT=hy+9;
+ // biust z boku: z tej samej geometrii co z przodu (wysokość, wielkość, kształt), głębokość z suwaka
+ const G=V2&&Pf.biust>0?bustG(B,cx,ct,bh):null;
+ let bustD='', bTop=ct+bh*.2, bBot=ct+bh*.4;
+ if(G){const S=G.sides[1], rr=S.rr, f=BUST2[G.shp]||BUST2.round, bsy=B.bsy??1, dep=rr*(B.bsx??1)*.95*Pf.biust, y0=G.y0+(B.bdy||0)/2;
+  const wall=cx+Dc*.9, c0=wall+dep*.12, P=[];
+  for(let a=-90;a<=130;a+=10){const t=a*Math.PI/180;let [u,v]=f(t,rr);u=Math.max(0,u)/rr;P.push([c0+u*dep,y0+v*bsy]);}
+  const top=[wall-4,Math.max(ct+8,y0-rr*bsy*1.9)], bot=[wall-10,y0+rr*bsy*.75];
+  bTop=top[1]; bBot=Math.max(...P.map(p=>p[1]));
+  bustD=`M${fx(cx+NW*.9)} ${fx(ct+1)}Q${fx(wall+dep*.1)} ${fx(Math.max(ct+6,y0-rr*bsy*1.3))} ${fx(P[0][0])} ${fx(P[0][1])}`+P.slice(1).map(p=>`L${fx(p[0])} ${fx(p[1])}`).join('')+`Q${fx(P[P.length-1][0]-2)} ${fx(bot[1]+1)} ${fx(bot[0])} ${fx(bot[1])}Z`;}
+ const byY=G?G.y0:ct+bh*.3;
+ const chestY=G?Math.min(bTop+6,ct+bh*.2):ct+bh*.22;
+ const Ky=hy+(ANK-hy)*.6, Cl=Ky+(ANK-Ky)*.3, aw=lw*.36, fl=(lw*.9+8)*Pf.stopa, kf=lw*.54, kb=lw*.54, cb=lw*(V2?.64:.58);
+ // tułów: od karku wokół pleców i pośladków do uda, z przodu od uda przez brzuch i klatkę do szyi
+ const backP=[[cx-NW*.7,ct-5],[cx-NW*1.05-hunch*.3,ct+1],[cx-Dc*.82-hunch*.7,ct+bh*.12],[cx-Dc-hunch,ct+bh*.3],[cx-Dw*(V2?.8:.9)-hunch*.2,wy+3],[cx-Dh*.92-but*.45,hipY],[cx-Dh-but,(hipY+hy)/2+3],[cx-Dh*.93-but*.85,hy+6],[cx-tb,yT]];
+ const frontP=[[cx+th,yT],[cx+th+1+tum*.1,hy+1],[cx+Dh*.74+tum*.75,hipY-1],[cx+Dw*.9+tum,(wy+hipY)/2-2],[cx+Dw*.92+tum*.35,wy],[cx+Dc*.96,G?Math.max(bBot,wy-bh*.12):ct+bh*.38],[cx+Dc*.95,chestY],[cx+Dc*.72,ct+4],[cx+NW*.95,ct],[cx+NW*.6,ct-5]];
+ const torsoD=`M${fx(backP[0][0])} ${fx(backP[0][1])}`+splC(backP,[-1,.4],[-tb*.38+kb*.38,Ky-5-yT])+`L${fx(frontP[0][0])} ${fx(frontP[0][1])}`+splC(frontP,[th*.45-kf*.45,yT-(yT+Ky)/2],[-1,-.5])+'Z';
+ const neckD=`M${fx(cx-NW*.8)} ${fx(headCY+5*hs)}C${fx(cx-NW*.85)} ${fx(ct-6)} ${fx(cx-NW*1.05)} ${fx(ct-1)} ${fx(cx-NW*1.2)} ${fx(ct+4)}L${fx(cx+NW*1.1)} ${fx(ct+4)}C${fx(cx+NW*.95)} ${fx(ct-2)} ${fx(cx+NW*.8)} ${fx(ct-6)} ${fx(cx+NW*.75)} ${fx(headCY+12*hs)}Z`;
+ // noga od nasady uda do stopy: udo zwęża się gładko do kolana, łydka z tyłu, goleń prosta
  const leg=(x0)=>{const X=v=>cx+x0+v;
-  const mY=(hy+16+Ky)/2;
-  const pts=[[X(th),hy+2],[X(th*.97),hy+12],[X((th+lw*.42)/2+1),mY],[X(lw*.42),Ky],[X(lw*.36),Cl],[X(aw*.95),ANK],[X(aw*1.1),255],[X(aw+fl*.55),261.5],[X(aw+fl),265.5],[X(aw+fl-.4),GRD],[X(-aw*.6),GRD],[X(-aw*1.3),265],[X(-aw*1.05),257],[X(-aw),ANK],[X(-lw*.58),Cl],[X(-lw*.48),Ky+2],[X(-(tb+lw*.5)/2-1),mY],[X(-tb),hy+12],[X(-tb),hy+2]];
+  const pts=[[X(th*.8),hy-8],[X(th),yT],[X(th*.55+kf*.45),(yT+Ky)/2],[X(kf),Ky],[X(lw*.38),Cl],[X(aw*.95),ANK],[X(aw*1.1),255],[X(aw+fl*.55),261.5],[X(aw+fl),265.5],[X(aw+fl-.4),GRD],[X(-aw*.6),GRD],[X(-aw*1.3),265],[X(-aw*1.05),257],[X(-aw),ANK-1],[X(-cb*.8),Cl+5],[X(-cb),Cl-2],[X(-tb*.62-kb*.38),Ky-5],[X(-tb),yT],[X(-tb*.8),hy-8]];
   return {d:`M${fx(pts[0][0])} ${fx(pts[0][1])}`+splC(pts,[0,1],[0,-1])+'Z',X};};
  const kr=Pf.krok, L1=leg(0), L2=leg(0), dn=(GRD-hy)*(1-Math.cos(kr*.5*Math.PI/180)), RB=`translate(0 ${fx(dn)}) rotate(${fx(-kr*.5)} ${cx} ${fx(hy)})`, RF=`translate(0 ${fx(dn)}) rotate(${fx(kr*.5)} ${cx} ${fx(hy)})`;  // krok: nogi obrócone w biodrze
- const torsoD=`M${fx(backP[0][0])} ${fx(backP[0][1])}`+splC(backP,[-1,.3],[.2,1])+`L${fx(frontP[0][0])} ${fx(frontP[0][1])}`+splC(frontP,[.2,-1],[-1,-.2])+'Z';
  let pc=nude?Lk.skin:(PANTS[eq.pants]||'#6b5a44'); if(pc.startsWith('url'))pc=eq.pants==='chausses'?'#8b8f8a':'#d8cfae'; const skin=Lk.skin;
  const skirt=!nude&&V2&&(eq.armor==='dress'||eq.armor==='shift'), robe=!nude&&(eq.armor==='robe'||eq.armor==='cassock');
  const shoe=(L)=>{if(nude)return '';const Bt=BOOT[eq.boots]||BOOT.shoes;if(Bt.bare||eq.boots==='sandaly')return eq.boots==='sandaly'?`<path ${o('#6b4a2e')} d="M${fx(L.X(-aw*1.4))} ${fx(GRD-1)}H${fx(L.X(aw+fl+.6))}V${fx(GRD+1.2)}H${fx(L.X(-aw*1.4))}Z"/>`:'';
   const top=Math.min(Bt.top||246,250), t=Bt.t??1.3, c=Bt.c||LEATHER, X=L.X, len=(Bt.toe==='point'?(Bt.len||0)*.8:0);
-  const pts=[[X(lw*.36+t),Math.max(top,Cl)],[X(aw*.95+t),Math.max(top,ANK)],[X(aw*1.1+t),255],[X(aw+fl*.55+t*.6),261.2],[X(aw+fl+t+len),264.8],[X(aw+fl+t*.6+len),GRD+1.2],[X(-aw*.6),GRD+1.2],[X(-aw*1.3-t),265],[X(-aw*1.05-t),257],[X(-aw-t),Math.max(top,ANK)],[X(-lw*.58-t),Math.max(top,Cl)]];
+  const pts=[[X(lw*.38+t),Math.max(top,Cl)],[X(aw*.95+t),Math.max(top,ANK)],[X(aw*1.1+t),255],[X(aw+fl*.55+t*.6),261.2],[X(aw+fl+t+len),264.8],[X(aw+fl+t*.6+len),GRD+1.2],[X(-aw*.6),GRD+1.2],[X(-aw*1.3-t),265],[X(-aw*1.05-t),257],[X(-aw-t),Math.max(top,ANK-1)],[X(-cb*.82-t),Math.max(top,Cl+4)]];
   const P0=pts.filter(p=>p[1]>=top-.1);
-  return `<path ${o(c)} d="M${fx(P0[0][0])} ${fx(top)}`+splC(P0,[0,1],[0,-1])+'Z"/>'+`<path ${o(Bt.sole||shade(c.startsWith('#')?c:'#6b4a2e',.6))} d="M${fx(X(-aw*.7))} ${fx(GRD+.2)}H${fx(X(aw+fl+t*.4+len*.8))}V${fx(GRD+1.6)}H${fx(X(-aw*.7))}Z"/>`+(Bt.cuff?`<path ${o(Bt.cuff)} d="M${fx(X(-lw*.6-t))} ${fx(top)}H${fx(X(lw*.4+t))}v5H${fx(X(-lw*.6-t))}Z"/>`:'')+(Bt.fur?`<path ${o(Bt.fur)} d="M${fx(X(-lw*.7-t))} ${fx(top+3)}q${fx(lw+t)} -6 ${fx(lw*1.2+2*t)} 0q-${fx(lw*.6)} 3 -${fx(lw*1.2+2*t)} 0z"/>`:'');};
- let s=`<svg viewBox="0 -24 200 324" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${C.name||'Postać'} z profilu"><defs><clipPath id="${id}t"><path d="${torsoD}"/></clipPath></defs><g transform="${Pf.lewo?'translate(200 0) scale(-1 1) ':''}translate(100 272) scale(${k.toFixed(3)}) translate(-100 -272)">`;
+  return `<path ${o(c)} d="M${fx(P0[0][0])} ${fx(top)}`+splC(P0,[0,1],[0,-1])+'Z"/>'+`<path ${o(Bt.sole||shade(c.startsWith('#')?c:'#6b4a2e',.6))} d="M${fx(X(-aw*.7))} ${fx(GRD+.2)}H${fx(X(aw+fl+t*.4+len*.8))}V${fx(GRD+1.6)}H${fx(X(-aw*.7))}Z"/>`+(Bt.cuff?`<path ${o(Bt.cuff)} d="M${fx(X(-cb*.85-t))} ${fx(top)}H${fx(X(lw*.42+t))}v5H${fx(X(-cb*.85-t))}Z"/>`:'')+(Bt.fur?`<path ${o(Bt.fur)} d="M${fx(X(-cb*.9-t))} ${fx(top+3)}q${fx(lw+t)} -6 ${fx(lw*1.2+2*t)} 0q-${fx(lw*.6)} 3 -${fx(lw*1.2+2*t)} 0z"/>`:'');};
+ let s=`<svg viewBox="0 -24 200 324" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${C.name||'Postać'} z profilu"><defs><clipPath id="${id}t"><path d="${torsoD}"/>${bustD?`<path d="${bustD}"/>`:''}</clipPath></defs><g transform="${Pf.lewo?'translate(200 0) scale(-1 1) ':''}translate(100 272) scale(${k.toFixed(3)}) translate(-100 -272)">`;
  s+=`<ellipse fill="#000" opacity=".25" cx="${fx(100+fl*.3)}" cy="272" rx="${fx(Math.max(26,fl+lw+kr*.6))}" ry="6"/>`;
  s+=`<g transform="rotate(${Pf.pochyl} 100 268)">`;
  // tylna noga (ciemniejsza), druga ręka za ciałem
@@ -1278,28 +1288,29 @@ function profile(C,eq){
  const dark=c=>c.startsWith('#')?shade(c,.82):c;
  s+=`<path ${o(dark(nude?skin:col))} d="${limb([SH[0]-2,SH[1]],Hb,arm,4,-1)}"/><circle ${o(dark(skin))} cx="${fx(Hb[0])}" cy="${fx(Hb[1])}" r="${fr}"/>`;
  s+=`<g transform="${RB}"><path ${o(dark(pc))} d="${L1.d}"/>`+shoe(L1).replace(/fill="(#[0-9a-f]{6})"/g,(m,c)=>`fill="${shade(c,.82)}"`)+'</g>';
- // szyja
- s+=`<path ${o(skin)} d="M${fx(cx-NW)} ${fx(headCY+10*hs)}L${fx(cx+NW*.9)} ${fx(headCY+12*hs)}L${fx(cx+NW)} ${fx(ct+2)}L${fx(cx-NW)} ${fx(ct+2)}Z"/>`;
- if(nude) s+=`<g fill="${INK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" ${NS}><path d="${torsoD}"/><path transform="${RF}" d="${L2.d}"/></g><path transform="${RF}" fill="${pc}" d="${L2.d}"/>`;  // kukła: tułów i noga jednym obrysem, bez szwu w biodrze
- else s+=`<g transform="${RF}"><path ${o(pc)} d="${L2.d}"/>`+shoe(L2)+'</g>';
- if(skirt){const sk=eq.skirt||col, w0=Math.max(Dh,Dw)+3;
-  s+=`<path ${o(sk)} d="M${fx(cx-Dw-1)} ${fx(wy)}C${fx(cx-Dh-but-2)} ${fx(hipY)} ${fx(cx-w0-6)} 220 ${fx(cx-w0-9-kr*.3)} 247Q${cx} 251 ${fx(cx+w0+10+kr*.3)} 246C${fx(cx+w0+5)} 220 ${fx(cx+Dw+tum+2)} ${fx(hipY)} ${fx(cx+Dw+1+tum*.4)} ${fx(wy)}Z"/><path ${ln('#000',.16,1.3)} d="M${fx(cx-2)} ${fx(hy)}L${fx(cx-4)} 246M${fx(cx+w0*.5)} ${fx(hy+4)}L${fx(cx+w0*.7)} 245"/>`;}
+ // przednia noga: u kukły w jednym obrysie z tułowiem
+ if(!nude) s+=`<g transform="${RF}"><path ${o(pc)} d="${L2.d}"/>`+shoe(L2)+'</g>';
+ if(skirt){const sk=eq.skirt||col, w0=Math.max(Dh+but*.6,Dw+tum)+3;
+  s+=`<path ${o(sk)} d="M${fx(cx-Dw-1)} ${fx(wy)}C${fx(cx-Dh-but-2)} ${fx(hipY)} ${fx(cx-w0-6)} 220 ${fx(cx-w0-9-kr*.3)} 247Q${cx} 251 ${fx(cx+w0+10+kr*.3)} 246C${fx(cx+w0+5)} 220 ${fx(cx+Dw+tum+3)} ${fx(hipY)} ${fx(cx+Dw+1+tum*.4)} ${fx(wy)}Z"/><path ${ln('#000',.16,1.3)} d="M${fx(cx-2)} ${fx(hy)}L${fx(cx-4)} 246M${fx(cx+w0*.5)} ${fx(hy+4)}L${fx(cx+w0*.7)} 245"/>`;}
  if(robe) s+=`<path ${o(col)} d="M${fx(cx-Dh-2)} ${fx(hipY-4)}L${fx(cx-Dh-10)} 247Q${cx} 251 ${fx(cx+Dw+tum+12)} 247L${fx(cx+Dw+tum+2)} ${fx(hipY-4)}Z"/>`;
- // tułów
- s+=nude?`<path fill="${col}" d="${torsoD}"/>`:`<path ${o(col)} d="${torsoD}"/>`;
+ // szyja, tułów i biust jednym obrysem (bez szwów), potem wypełnienia
+ const uni=[neckD,torsoD,bustD].filter(Boolean).map(d=>`<path d="${d}"/>`).join('')+(nude?`<path transform="${RF}" d="${L2.d}"/>`:'');
+ s+=`<g fill="${INK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" ${NS}>${uni}</g>`;
+ if(nude) s+=`<path transform="${RF}" fill="${pc}" d="${L2.d}"/>`;
+ s+=`<path fill="${skin}" d="${neckD}"/><path fill="${col}" d="${torsoD}"/>`+(bustD?`<path fill="${col}" d="${bustD}"/>`:'');
  let det='';
  if(!nude){
-  if(skirt&&eq.armor==='dress') det+=`<path fill="${eq.bodice||'#2e3b52'}" d="M${fx(cx-Dc*.15)} ${fx(byY+BU*.6)}H200V${fx(wy+2)}H${fx(cx-Dc*.15)}Z"/>`;  // gorset pod biustem, z przodu
+  det+=`<path ${ln(INK,1,1.4)} d="M${fx(cx-NW*1.3)} ${fx(ct+3)}Q${fx(cx)} ${fx(ct+(V2?7:5))} ${fx(cx+NW*1.2)} ${fx(ct+3)}"/>`;  // dekolt / kołnierz
+  if(skirt&&eq.armor==='dress') det+=`<path fill="${eq.bodice||'#2e3b52'}" d="M${fx(cx-Dc*.2)} ${fx(G?bBot-3:ct+bh*.4)}H200V${fx(wy+2)}H${fx(cx-Dc*.2)}Z"/>`;  // gorset pod biustem, z przodu
   if(skirt) det+=`<path fill="${eq.sash||'#b8433a'}" d="M${fx(cx-Dw-4)} ${fx(wy-2)}H${fx(cx+Dw+tum+4)}V${fx(wy+3)}H${fx(cx-Dw-4)}Z"/>`;
-  if(!skirt&&!robe&&!['shirt','farmer','kukla'].includes(eq.armor)) det+=`<path fill="${eq.armor==='mail'?'#4a3626':LEATHER}" d="M0 ${fx(hy-16)}H200V${fx(hy-7)}H0Z"/>`;
+  if(!skirt&&!robe&&!['shirt','farmer','kukla'].includes(eq.armor)) det+=`<path fill="${eq.armor==='mail'?'#4a3626':LEATHER}" d="M0 ${fx(hipY-4)}H200V${fx(hipY+4)}H0Z"/>`;
   if(eq.armor==='plate') det+=`<path ${ln('#fff',.5,1.6)} d="M${fx(cx+Dc*.6)} ${fx(ct+8)}Q${fx(cx+Dc*.9)} ${fx(ct+bh*.3)} ${fx(cx+Dc*.6)} ${fx(ct+bh*.55)}"/>`;
   if(eq.armor==='leather'||eq.armor==='gambeson') det+=`<path ${ln('#000',.25,1.2)} d="M0 ${fx(ct+bh*.35)}H200M0 ${fx(ct+bh*.62)}H200"/>`;
  } else {
-  if(V2&&BU>.5) det+=`<path ${ln(INK,.28,1.2)} d="M${fx(cx+Dc*.7)} ${fx(byY+BU*.9)}Q${fx(cx+Dc*.75+BU*.5)} ${fx(byY+BU*1.25)} ${fx(cx+Dc*.82+BU)} ${fx(byY+BU*.3)}"/>`;
-  det+=`<path ${ln(INK,.25,1.2)} d="M${fx(cx-Dh*.3-but*.4)} ${fx(hipY+2)}Q${fx(cx-Dh*.4-but*.6)} ${fx(hy+8)} ${fx(cx-Dh*.65-but*.6)} ${fx(hy+6)}"/>`;  // pośladek
+  det+=`<path ${ln(INK,.25,1.2)} d="M${fx(cx-Dh*.35-but*.3)} ${fx(hy+4)}Q${fx(cx-Dh*.6-but*.5)} ${fx(hy+9)} ${fx(cx-Dh*.85-but*.7)} ${fx(hy+5)}"/>`;  // fałd pod pośladkiem
  }
  s+=`<g clip-path="url(#${id}t)">${det}</g>`;
- if(!nude&&eq.apron&&V2) s+=`<path ${o(eq.apronCol||'#efe7d2')} d="M${fx(cx+Dw*.6)} ${fx(wy+1)}Q${fx(cx+Dw+tum+5)} ${fx(hipY)} ${fx(cx+Math.max(Dh,Dw)+12)} 238l-5 1Q${fx(cx+Dw+tum+1)} ${fx(hipY+4)} ${fx(cx+Dw*.4)} ${fx(wy+3)}Z"/>`;
+ if(!nude&&eq.apron&&V2) s+=`<path ${o(eq.apronCol||'#efe7d2')} d="M${fx(cx+Dw*.6)} ${fx(wy+1)}Q${fx(cx+Dw+tum+5)} ${fx(hipY)} ${fx(cx+Math.max(Dh,Dw+tum)+12)} 238l-5 1Q${fx(cx+Dw+tum+1)} ${fx(hipY+4)} ${fx(cx+Dw*.4)} ${fx(wy+3)}Z"/>`;
  // głowa
  const Hh=profHead(F,Lk,eq,Pf,nude), gx=(C.pose&&C.pose.gx)||0, gy=(C.pose&&C.pose.gy)||0, gs=(C.pose&&C.pose.gs)??1;
  const HT=`translate(${(cx-100*hs+Pf.glowaX).toFixed(2)} ${(headCY-52*hs+gy).toFixed(2)}) scale(${hs})`, HS=`translate(100 52) scale(${gs}) translate(-100 -52)`;
