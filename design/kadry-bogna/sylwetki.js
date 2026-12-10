@@ -22,7 +22,7 @@ window.Sylwetki = (() => {
   const ksztalt = os => { const F = [], Bk = []; os.forEach(([p, f, b], i) => { const a = os[Math.max(0, i - 1)][0], c = os[Math.min(os.length - 1, i + 1)][0], dx = c[0] - a[0], dy = c[1] - a[1], n = Math.hypot(dx, dy) || 1, nx = -dy / n, ny = dx / n; F.push([p[0] + nx * f, p[1] + ny * f]); Bk.push([p[0] - nx * b, p[1] - ny * b]); }); return [...F, ...Bk.reverse()]; };
   // noga z profilu: udo, kolano, łydka z tyłu, wąska kostka, stopa (na palcach: pięta w górze)
   const noga = (bio, kol, kos, k, fem, pieta) => {
-    const T = [[0, fem ? 8.6 : 9, fem ? 8.4 : 8], [.45, 6.8, fem ? 7.4 : 7], [.9, 4.8, 4.6], [1, 4.2, 4]], L = [[.16, 3.8, 4.6], [.32, 3.6, fem ? 5.4 : 5.8], [.6, 3, 4], [.85, 2.3, 2.6], [1, 2, 2.1]];
+    const T = fem ? [[0, 8.8, 11], [.22, 8.4, 10], [.52, 7.2, 7.8], [.9, 4.8, 4.6], [1, 4.2, 4]] : [[0, 9, 8], [.45, 6.8, 7], [.9, 4.8, 4.6], [1, 4.2, 4]], L = [[.16, 3.8, 4.6], [.32, 3.6, fem ? 5.4 : 5.8], [.6, 3, 4], [.85, 2.3, 2.6], [1, 2, 2.1]];
     const os = [...T.map(([t, f, b]) => [wzdluz(bio, kol, t), f * k, b * k]), ...L.map(([t, f, b]) => [wzdluz(kol, kos, t), f * k, b * k])];
     const P = ksztalt(os), [ax, ay] = kos, s = k * (fem ? .95 : 1.1);
     const stopa = pieta ? `M${f1(ax - 2 * s)} ${f1(ay - 1)}C${f1(ax - 4 * s)} ${f1(ay + 3 * s)} ${f1(ax - 6 * s)} ${f1(ay + 7 * s)} ${f1(ax - 7 * s)} ${f1(ay + 8.5 * s)}C${f1(ax - 5 * s)} ${f1(ay + 9.5 * s)} ${f1(ax - 3 * s)} ${f1(ay + 8 * s)} ${f1(ax - 1 * s)} ${f1(ay + 6 * s)}C${f1(ax + 1 * s)} ${f1(ay + 4 * s)} ${f1(ax + 2.6 * s)} ${f1(ay + 1 * s)} ${f1(ax + 2 * s)} ${f1(ay - 1)}Z`
@@ -31,9 +31,9 @@ window.Sylwetki = (() => {
   };
   // ręka: bark (zaokrąglony), ramię, łokieć, przedramię, nadgarstek i dłoń wzdłuż przedramienia
   const reka = (bark, lok, dl, k) => {
-    const os = [[bark, 4.4 * k, 4.6 * k], [wzdluz(bark, lok, .4), 3.6 * k, 3.8 * k], [lok, 2.5 * k, 2.7 * k], [wzdluz(lok, dl, .28), 3 * k, 3 * k], [dl, 1.9 * k, 1.9 * k]];
+    const os = [[bark, 4.4 * k, 4.6 * k], [wzdluz(bark, lok, .4), 3.6 * k, 3.8 * k], [lok, 2.8 * k, 2.9 * k], [wzdluz(lok, dl, .28), 3 * k, 3 * k], [dl, 1.9 * k, 1.9 * k]];
     const a = Math.atan2(dl[1] - lok[1], dl[0] - lok[0]) * 180 / Math.PI, hx = dl[0] + Math.cos(a * Math.PI / 180) * 3.6 * k, hy = dl[1] + Math.sin(a * Math.PI / 180) * 3.6 * k;
-    return `<circle cx="${f1(bark[0])}" cy="${f1(bark[1])}" r="${f1(4.6 * k)}"/><path d="${gladko(ksztalt(os))}"/><ellipse transform="rotate(${f1(a)} ${f1(hx)} ${f1(hy)})" cx="${f1(hx)}" cy="${f1(hy)}" rx="${f1(4.6 * k)}" ry="${f1(2.5 * k)}"/>`;
+    return `<circle cx="${f1(bark[0])}" cy="${f1(bark[1])}" r="${f1(4 * k)}"/><path d="${gladko(ksztalt(os))}"/><ellipse transform="rotate(${f1(a)} ${f1(hx)} ${f1(hy)})" cx="${f1(hx)}" cy="${f1(hy)}" rx="${f1(4.6 * k)}" ry="${f1(2.5 * k)}"/>`;
   };
   const C = (...q) => 'C' + q.map(p => f1(p[0]) + ' ' + f1(p[1])).join(' ');
 
@@ -103,9 +103,11 @@ window.Sylwetki = (() => {
    * Giermka, biust, talia i biodra Bogny (wyszczuplone, sylwetka klepsydry), profil twarzy i włosy z ustawień. --- */
   // tułów z profilu w ludzkich proporcjach, rysowany gładką krzywą przez punkty (twarz w lewo)
   function tulowLudzki(B, m) {
-    if (!m) { const b = .8 + Math.min(1.2, B.bsz ?? .5) * .35, hp = Math.min(1.1, (B.hp || 34) / 32);
-      return gladko([[-3.6, -152], [-6.4, -148], [-9.4, -143], [-9.6 - 5 * b, -138.6], [-10.4 - 7.4 * b, -133], [-9.6 - 6.4 * b, -128.4], [-11.2, -125.6], [-9.6, -120.8], [-8.6, -114], [-9.8, -106], [-10.4, -99], [-8.4, -92], [-3, -87.4],
-        [4, -86.6], [10 * hp, -88.6], [14 * hp, -94], [14.4 * hp, -100], [11.6, -107], [7.6, -114], [7.8, -121], [9.6, -129], [11, -137], [10.4, -144], [7.4, -149.6], [2.6, -153.4]]); }
+    if (!m) { // dojrzała kobieta: duży, ciężki biust opadający (szczyt nisko, fałd pod biustem), pełny brzuch, szerokie biodra i pośladki
+      const b = .9 + Math.min(1.2, B.bsz ?? .5) * .3, hp = Math.min(1.26, (B.hp || 34) / 32);
+      return gladko([[-3.6, -152], [-6.4, -148], [-9, -143.6], [-10.2 - 1.2 * b, -140], [-10.8 - 3.4 * b, -136.6], [-11 - 5.8 * b, -133.4], [-11 - 7.4 * b, -130], [-10.8 - 7.8 * b, -127], [-10.2 - 6.8 * b, -124.4], [-9.8 - 4.4 * b, -122.6], [-10, -121.2],
+        [-9.2, -117.4], [-8.8, -112], [-10, -105.4], [-11, -99.4], [-9.8, -93], [-3.4, -87.6],
+        [4, -86.6], [11 * hp, -87.8], [15.4 * hp, -92.6], [16 * hp, -99], [13.4 * hp, -105.6], [8.6, -112.6], [7.4, -119], [8.8, -127], [10.8, -136], [10.4, -144], [7.4, -149.6], [2.6, -153.4]]); }
     const k = (B.sw || 31) / 31, be = Math.min(5, (B.belly || 0) * .55);
     return gladko([[-5, -153], [-9.6, -149.6], [-13 * k, -143], [-14.6 * k, -136], [-14 * k, -129], [-12.6, -122], [-12.4 - be * .5, -114], [-12.8 - be, -106], [-12 - be * .6, -98], [-9, -91], [-2, -87.4],
       [6, -87], [11.4, -89.6], [13, -95], [12.4, -102], [9.2, -111], [9.4, -120], [11.6 * k, -130], [12.6 * k, -140], [11.4 * k, -148], [7, -154], [1, -155.6]]);

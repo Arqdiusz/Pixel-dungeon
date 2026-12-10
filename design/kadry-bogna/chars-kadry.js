@@ -844,7 +844,7 @@ function figure(C,eq,vb){
  const V2=!!C.body.v2;
  const NK={w:7*hs*(C.body.nw||1),top:headCY+16*hs};  // szyja kukły
  const nude=eq.armor==='kukla', lgx=(C.pose&&C.pose.legX)||0;  // kukła: nagie ciało jednym obrysem (tułów + nogi)
- const body=V2?fem2Body(C.body,cx,ct,hy,{bust:eq.armor!=='plate',nude:nude&&{lw,lgx,neck:NK}}):C.body.fem
+ const body=V2?fem2Body(C.body,cx,ct,hy,{bust:eq.armor!=='plate'&&!eq._tyl,nude:nude&&{lw,lgx,neck:NK}}):C.body.fem
   ?femBody(C.body,cx,ct,hy,sw,w,b,HP,BU)
   :maleBody(cx,ct,hy,sw,w,b,nude&&{lw,lgx,lc:Math.max(10,w*.48),neck:NK});
  const nudeOK=nude&&(V2?C.body.hipHigh&&!C.body.angular:!C.body.fem);
@@ -916,7 +916,7 @@ function figure(C,eq,vb){
  if(!O&&LONGS.includes(Lk.style)&&eq.helm!=='great') s+=`<g transform="translate(${(cx-100*hs).toFixed(2)} ${(headCY-52*hs).toFixed(2)}) scale(${hs})"><g transform="${HT}">${TF(F,'wlosy',hairBack({...F,back:true},Lk,eq),100,52-F.hh,0)}</g></g>`;
  // szyja, tułów
  if(!O&&!nudeOK) s+=`<path ${o(Lk.skin)} d="M${cx-7*hs*(C.body.nw||1)} ${headCY+16*hs}h${14*hs*(C.body.nw||1)}V${ct+4}h-${14*hs*(C.body.nw||1)}z"/>`;
- if(U) s+=`<g fill="${INK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" ${NS}><path d="${body}"/>${armD.map(d=>`<path d="${d}"/>`).join('')}${skirtOut?`<path d="${skirtOut}"/>`:''}</g>`+(eq.armor!=='plate'?bust2(C.body,cx,ct,bh0,colG,'outline'):'')+skirtFill;  // biust może wystawać poza tułów: duży biust poszerza sylwetkę
+ if(U) s+=`<g fill="${INK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" ${NS}><path d="${body}"/>${armD.map(d=>`<path d="${d}"/>`).join('')}${skirtOut?`<path d="${skirtOut}"/>`:''}</g>`+(eq.armor!=='plate'&&!eq._tyl?bust2(C.body,cx,ct,bh0,colG,'outline'):'')+skirtFill;  // biust może wystawać poza tułów: duży biust poszerza sylwetkę
  s+=U?`<path fill="${colG}" d="${body}"/>`:`<path ${o(colG)} d="${body}"/>`;
  if(nudeOK){ // kukła: stopy na wierzchu (bez szwu w kostce) i delikatne linie ciała: pępek, pachwiny, kolana
   const Bd=C.body, bhN=hy-ct, G=V2?fem2LegP(Bd,hy,lw,true):legGeo(hy-6,maleLegP(lw,Math.max(10,w*.48)));
@@ -936,7 +936,8 @@ function figure(C,eq,vb){
    h=`<path ${sp} stroke-opacity=".22" stroke-width="1.2" d="M${cx} ${fx(ct+8)}Q${fx(cx+.6)} ${fx(wyT)} ${cx} ${fx(hipY-6)}"/>`
     +`<path ${sp} stroke-opacity=".2" stroke-width="1.2" d="M${fx(cx-Bd.sh*.62)} ${fx(ct+bhN*.22)}Q${fx(cx-Bd.sh*.4)} ${fx(ct+bhN*.34)} ${fx(cx-Bd.sh*.16)} ${fx(ct+bhN*.26)}M${fx(cx+Bd.sh*.62)} ${fx(ct+bhN*.22)}Q${fx(cx+Bd.sh*.4)} ${fx(ct+bhN*.34)} ${fx(cx+Bd.sh*.16)} ${fx(ct+bhN*.26)}"/>`
     +`<path ${sp} stroke-opacity=".32" stroke-width="1.2" d="M${fx(cx-5)} ${fx(hipY-7)}q1.2 1.6 2.4 0M${fx(cx+5)} ${fx(hipY-7)}q-1.2 1.6 -2.4 0"/>`
-    +`<path ${sp} stroke-opacity=".38" stroke-width="1.3" d="M${cx} ${fx(hipY-3)}V${fx(hy+1)}"/>`;
+    +`<path ${sp} stroke-opacity=".38" stroke-width="1.3" d="M${cx} ${fx(hipY-3)}V${fx(hy+4)}"/>`
+    +`<path ${sp} stroke-opacity=".34" stroke-width="1.3" d="M${fx(cx-hw*.86)} ${fx(hy-3)}C${fx(cx-hw*.7)} ${fx(hy+7)} ${fx(cx-hw*.2)} ${fx(hy+8)} ${fx(cx-.8)} ${fx(hy+3)}M${fx(cx+hw*.86)} ${fx(hy-3)}C${fx(cx+hw*.7)} ${fx(hy+7)} ${fx(cx+hw*.2)} ${fx(hy+8)} ${fx(cx+.8)} ${fx(hy+3)}"/>`;
   }
   s+=`<g clip-path="url(#${id})">${h}</g>`+feet;
  }
@@ -981,7 +982,7 @@ function figure(C,eq,vb){
   s+=`<path ${o(colG)} d="${limb(SL,[g2[0]+fr*.4,g2[1]-fr*.2],arm,16,-1)}"/>`;
   s+=hand(g2[0],g2[1],fr,Lk.skin,g2[0]<cx?1:-1,'fist');
  } else if(U){
-  s+=armFill.join('')+armSoft;
+  s+=armFill.join('')+(eq._tyl?'':armSoft);
   if(!O&&eq.weapon!=='none') s+=`<g transform="translate(${rH[0]} ${rH[1]}) rotate(${-8+(P.wR||0)}) scale(${(wS*(P.wS??1)).toFixed(2)})">${weapon(eq.weapon)}</g>`;
   if(!O) s+=hand(rH[0],rH[1],fr,Lk.skin,1,eq.weapon!=='none'||eq.fist?'fist':'open');
   if(!O) s+=hand(lH[0],lH[1],fr,Lk.skin,-1,left!=='none'||eq.fist?'fist':'open');

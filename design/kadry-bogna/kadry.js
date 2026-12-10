@@ -65,6 +65,8 @@ window.Kadry = (() => {
     look: { skin: K('g-skora'), hair: K('g-wlosy'), style: 'short', beard: 'jawline' },
     pose: { rA: -4, rL: 1.08, lA: 4, barkX: 1.8, barkY: -9.2, gx: -2.8, gr: 6, gs: .86 } });
   const zm = (C, look = {}, pose = {}, face = {}) => ({ ...C, look: { ...C.look, ...look }, pose: { ...C.pose, ...pose }, face: { ...C.face, ...face } });
+  // pełniejsze biodra i pośladki dojrzałej kobiety (prośba Arka 10.12): do kadrów nago tyłem i do cieni
+  const pelna = C => ({ ...C, body: { ...C.body, hp: C.body.hp + 5, udo: (C.body.udo || 1) + .1, lgap: 0 } });
   const EQ = {
     suknia: () => ({ helm: 'kerchief', kerch: K('len'), armor: 'dress', col: K('suknia'), bodice: K('gorset'), sash: K('pas'), apron: true, apronCol: K('len'), keys: K('zelazo-j'), pants: 'leather', boots: 'lapcie', weapon: 'none', left: 'none' }),
     koszula: () => ({ helm: 'none', armor: 'shift', col: K('len'), pants: 'linen', boots: 'bose', weapon: 'none', left: 'none' }),
@@ -128,7 +130,7 @@ window.Kadry = (() => {
     },
     suknia(t) { return wKoszuli(t, false); },   // 4A: suknia opadła, Bogna tyłem w koszuli
     halka(t) { return wKoszuli(t, true); },     // 4B: to samo pod światło
-    koszula(t) { return przodem(t, 'koszula'); }, // 5: przodem w koszuli, włosy rozpuszczone
+    koszula(t) { return przodem(t, 'koszula'); }, // 5: przodem, kok, koszula zsunięta z ramienia
     piersi(t) { return przodem(t, 'piersi'); },   // 6A: koszula zsunięta na biodra, piersi kryją włosy
     zaslona(t) { // 6B: cień na płótnie
       let s = sciana() + RR(6, 10, 188, 6, 2, o('drewno2'));
@@ -145,14 +147,15 @@ window.Kadry = (() => {
     plecy(t) { // 7: zrzuca koszulę, tyłem, w świetle świecy z lewej; dół ciała w cieniu
       let s = sciana() + RR(164, -5, 14, 210, 3, o('drewno3')) + RR(156, 132, 60, 80, 6, o('len-d')) + P('M156 150C176 146 196 148 214 146', ln(.3, 1));
       s += RR(10, 128, 34, 6, 2, o('drewno2')) + P('M14 134L12 210M40 134L42 210', ln(.9, 4, 'drewno3')) + swieca(27, 100, 28, t) + blask(27, 94, 110, t, .55);
-      const C = zm(BOGNA(), { style: 'long' }, { lA: 4 });
-      s += fig(C, { ...EQ.kukla(), _tyl: 1 }, 100, 238, .9);
+      const C = pelna(zm(BOGNA(), { style: 'long' }, { lA: 4 }));
+      s += fig(C, { ...EQ.kukla(), _tyl: 1 }, 100, 230, .9);
       // koszula wypuszczana z dłoni (po prawej)
       s += P('M134 166C142 170 146 184 144 198C142 206 146 212 148 216L122 216C126 208 128 198 128 188C128 178 128 170 134 166Z', o('len')) + P('M134 176C136 190 134 204 138 214M140 178C142 192 140 204 143 214', ln(.25, 1));
-      return s + cienDol(150, 205, .6) + cienBok(150, 200, .25);
+      return s + cienDol(176, 204, .62) + cienBok(150, 200, .25);
     },
     cienie(t) { return scenaCieni(t, 'pocalunek'); },  // 8: pocałunek
     prowadzi(t) { return scenaCieni(t, 'prowadzi'); }, // 9: prowadzi za rękę do łóżka
+    koszula2(t) { return przodem(t, 'koszula2'); }, // 5, druga kwestia: koszula zsunięta niżej
     poslanie(t) { return scenaCieni(t, 'poslanie'); },  // 10: na posłaniu
     gasnie(t) {
       let s = `<rect ${fl('czern')} width="200" height="200"/>` + blask(100, 96, 34, 0, .12);
@@ -191,7 +194,7 @@ window.Kadry = (() => {
   /* --- cienie na ścianie z modeli (Sylwetki): proporcje pół-chibi z edytora, profile z ustawień twarzy --- */
   const SY = window.Sylwetki;
   // ludzkie proporcje (nie pół-chibi): cechy z modeli, sylwetka Bogny wysmuklona
-  const mBogna = () => SY.model(C39.prepC(zm(BOGNA(), { style: 'long' })), 0, 1), mGiermek = () => SY.model(GIERMEK(), 1, 1);
+  const mBogna = () => SY.model(C39.prepC(pelna(zm(BOGNA(), { style: 'long' }))), 0, 1), mGiermek = () => SY.model(GIERMEK(), 1, 1);
   const NOGI_ONA = [[[-3, -46], [-2, -4]], [[5, -46], [6, -4]]], NOGI_ON = [[[-3, -48], [-3, -4]], [[6, -48], [8, -4]]];
   // ustawia jego głowę tak, by usta spotkały się z jej ustami (szuka pochylenia głowy, potem x)
   const doUst = (mb, ona, mg, on) => {
@@ -262,6 +265,7 @@ window.Kadry = (() => {
   function przodem(t, w) {
     let s = sciana() + RR(176, -5, 30, 210, 3, o('drewno3')) + blask(10, 70, 130, t, .6);
     const x = 96, y = 330, sc = 1.32;
+    const nisko = w === 'koszula2'; if (nisko) w = 'koszula';
     const C = w === 'koszula' ? zm(BOGNA(), { style: 'bun' }) : zm(BOGNA(), { style: 'long' }, { rA: -8, lA: 12 }, { mruz: .6 });
     const C2 = C39.prepC(C), g = geo(C), kk = C.body.h, G = C39.bustG(C2.body, 100, g.ct, g.bh);
     const wnetrze = b => `<g transform="translate(${x} ${y}) scale(${sc}) translate(-100 -272) translate(100 272) scale(${kk}) translate(-100 -272)">${b}</g>`;
@@ -269,7 +273,7 @@ window.Kadry = (() => {
       // prawa pierś Bogny (po lewej w kadrze): rąbek koszuli biegnie przez nią nieco poniżej środka
       const S = G.sides[0]; let lo = 1e9, hi = -1e9, xl = 1e9, xr = -1e9;
       for (let i = 0; i < 72; i++) { const [px, py] = S.P(i * 5 * Math.PI / 180); lo = Math.min(lo, py); hi = Math.max(hi, py); xl = Math.min(xl, px); xr = Math.max(xr, px); }
-      const yE = lo + (hi - lo) * .58, cx = 100;
+      const yE = lo + (hi - lo) * (nisko ? .74 : .58), cx = 100;
       const rab = `M-30 ${yE + 10}L${xl - 6} ${yE + 7}C${xl + 4} ${yE + 2} ${xr - 4} ${yE - 2} ${cx + 1} ${yE - 6}C${cx + 3} ${yE - 14} ${cx + 4} ${g.ct + 2} ${cx + 6} ${g.ct - 8}`;
       const id = pre + 'rb' + (uid++);
       defs.push(`<clipPath id="${id}"><path d="${rab}L${cx + 8} -40L240 -40L240 340L-30 340Z"/></clipPath>`);
@@ -282,9 +286,19 @@ window.Kadry = (() => {
       s += fig(C, EQ.kukla(), x, y, sc);
       // włosy na piersiach, a na nich kształt biustu (wypukłość pod włosami: wypełnienie, cień i dolny łuk)
       const kol = C2.look.hair;
-      s += wnetrze(pukle(C, kol) + C39.bust2(C2.body, 100, g.ct, g.bh, kol, 'fill') + C39.bust2(C2.body, 100, g.ct, g.bh, kol, 'lines')
-        + G.sides.map(({ P: Pk }) => { let d = ''; for (const f of [-.5, 0, .5]) { d += 'M'; for (let i = 0; i <= 10; i++) { const tt = (-150 + 120 * i / 10) * Math.PI / 180, [px, py] = Pk(tt); d += (i ? 'L' : '') + (px + f * 6).toFixed(1) + ' ' + (py + 2 + Math.abs(f) * 4).toFixed(1); } } return `<path fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.1" vector-effect="non-scaling-stroke" d="${d}"/>`; }).join('')
-        + koszulaNaBiodrach(C));
+      // dwa węższe pasma z ramion pionowo przez środek każdej piersi; po bokach widać zarys biustu
+      const y0 = g.hc + C.face.hh * g.hs * .92, hwG = C.face.hw * g.hs;
+      let pasma = '', cien = '';
+      G.sides.forEach(({ P: Pk }) => {
+        let lo = 1e9, hi = -1e9, xl = 1e9, xr = -1e9;
+        for (let i = 0; i < 72; i++) { const [px, py] = Pk(i * 5 * Math.PI / 180); lo = Math.min(lo, py); hi = Math.max(hi, py); xl = Math.min(xl, px); xr = Math.max(xr, px); }
+        const xc = (xl + xr) / 2, k = Math.sign(xc - 100), h = (xr - xl) * .3, xt = 100 + k * hwG * .78, mid = (lo + hi) / 2;
+        const A = (x) => 100 + (x - 100);
+        pasma += `<path fill="${kol}" stroke="${I()}" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="M${A(xt - k * 3)} ${y0 + 2}C${A(xt - k * 3)} ${lo - 4} ${xc - k * h * .9} ${lo + 2} ${xc - k * h} ${mid}C${xc - k * h * 1.02} ${hi - 4} ${xc - k * h * .6} ${hi + 4} ${xc - k * 1} ${hi + 11}C${xc + k * h * .4} ${hi + 6} ${xc + k * h * 1.05} ${hi - 2} ${xc + k * h * 1.1} ${mid + 2}C${xc + k * h * 1.1} ${lo + 4} ${A(xt + k * 10)} ${lo - 6} ${100 + k * (hwG + 2.5)} ${y0 - 12}Q${100 + k * hwG * .9} ${y0 - 4} ${A(xt - k * 3)} ${y0 + 2}Z"/>`;
+        for (const f of [-.45, 0, .45]) cien += `<path fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1" vector-effect="non-scaling-stroke" d="M${xt + k * (1 + f * 6)} ${y0 + 3}C${xt + k * f * 4} ${lo} ${xc + k * h * f * 1.3} ${lo + 4} ${xc + k * h * f * 1.5} ${mid}S${xc + k * h * f} ${hi + 2} ${xc + k * h * f * .5} ${hi + 7}"/>`;
+        cien += `<path fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M${xc - k * h} ${mid + 5}Q${xc} ${hi + 3} ${xc + k * h * 1.08} ${mid + 6}"/>`;
+      });
+      s += wnetrze(pasma + cien + koszulaNaBiodrach(C));
     }
     return s + giermekZTylu(214, 336, 1.05);
   }
