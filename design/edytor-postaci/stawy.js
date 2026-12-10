@@ -59,7 +59,10 @@ function szkielet(C){
  const node=(name,parent,pivot,R)=>{const P=parent?nodes[parent]:null;const Rw=P?mul(P.Rw,R):R;const pw=P?P.X(pivot):ap(Rw,sub(pivot,H0));
   const n={Rw,X:p=>add(pw,ap(Rw,sub(p,pivot)))};nodes[name]=n;return n};
  node('miednica',null,H0,Rr);
- node('klatka','miednica',[CX,yW,0],mm(Rz(S.tb),Rx(-S.tp),Ry(S.to)));
+ // kręgosłup zgina się w dwóch miejscach (talia i pół drogi do pachy), każde po połowie kąta: gładki łuk pleców
+ const yM0=lerp(yA,yW,.5), Rh=mm(Rz(S.tb/2),Rx(-S.tp/2),Ry(S.to/2));
+ node('kreg','miednica',[CX,yW,0],Rh);
+ node('klatka','kreg',[CX,yM0,0],Rh);
  node('glowa','klatka',[CX,ct,0],mm(Rz(S.gb),Rx(-S.gp),Ry(S.go)));
  // ręce: bark z modelu, dłoń zwisa jak w kukle z przodu
  const pose0={...C,pose:{...(C.pose||{}),rA:0,lA:0,rL:1,lL:1}};
@@ -85,13 +88,19 @@ function szkielet(C){
  // tułów: przekroje {y, półszerokość, przód, tył}
  const SD=(sh-NW)*.36+2;
  const sec=(y,w,F,Bk)=>ring(CX,y,(F-Bk)/2,w,(F+Bk)/2);
- const TC=[sec(ct-2,NW*1.05,NW*.9,NW*.9),sec(yS-1,sh*.97,D.Fc*.8,D.Bc*.9),sec(yA,ch,D.Fc,D.Bc),
-  sec(lerp(yA,yW,.5),lerp(ch,wa,.5),lerp(D.Fc,D.Fw,.55),lerp(D.Bc,D.Bw,.5)),sec(yW,wa,D.Fw,D.Bw)];
- const TP=[sec(yW,wa,D.Fw,D.Bw),sec(yBel,lerp(wa,hp,.62)+tum*.35,D.bel,lerp(D.Bw,D.Bh,.7)),sec(yH,Math.max(hp,g+2*tW-1),D.Fh,D.Bh*.95),sec(lerp(yH,yC,.6),g+2*tW*.95,D.TF*1.1,D.Bh*.75)];
  // pośladki: dwie okrągłe bryły na miednicy (pełne przy każdym zgięciu uda), wypukłość z suwaka pośladków
  const pR=Math.max(D.BP*.58,hp*.42), pY=lerp(yH,yC,.2)+(m.Sk.posOp||0)*4, POS=[-1,1].map(k=>ell(CX+k*hp*.43,pY,-(D.BP-pR*.95),hp*.56,Math.max(pR,(yC-yH)*.85),pR));
+ // plecy: jeden łuk od łopatek do szczytu pośladków (bez wcięcia w talii), lekko wypukły
+ // parabola przez kark, łopatki i szczyt pośladków: jeden wypukły łuk
+ const yP=pY-pR*.35, P0=[ct,NW*.9], P1=[yA,D.Bc], P2=[yP,D.BP*.97];
+ const plecy=y=>{y=Math.max(ct,Math.min(yP,y));return P0[1]*(y-P1[0])*(y-P2[0])/((P0[0]-P1[0])*(P0[0]-P2[0]))+P1[1]*(y-P0[0])*(y-P2[0])/((P1[0]-P0[0])*(P1[0]-P2[0]))+P2[1]*(y-P0[0])*(y-P1[0])/((P2[0]-P0[0])*(P2[0]-P1[0]))};
+ const Bk=(y,b)=>Math.max(b*.8,plecy(y)), yM=lerp(yA,yW,.5);
+ const TC=[sec(ct-2,NW*1.05,NW*.9,NW*.9),sec(lerp(ct,yS,.55),lerp(NW,sh,.6),lerp(NW*.9,D.Fc*.8,.5),Bk(lerp(ct,yS,.55),NW)),sec(yS-1,sh*.97,D.Fc*.8,Bk(yS-1,D.Bc*.7)),sec(yA,ch,D.Fc,Bk(yA,D.Bc*.8)),
+  sec(yM,lerp(ch,wa,.5),lerp(D.Fc,D.Fw,.55),Bk(yM,lerp(D.Bc,D.Bw,.5))),sec(yW,wa,D.Fw,Bk(yW,D.Bw))];
+ const TP=[sec(yW,wa,D.Fw,Bk(yW,D.Bw)),sec(yBel,lerp(wa,hp,.62)+tum*.35,D.bel,Bk(yBel,lerp(D.Bw,D.Bh,.7))),sec(yH,Math.max(hp,g+2*tW-1),D.Fh,D.Bh*.95),sec(lerp(yH,yC,.6),g+2*tW*.95,D.TF*1.1,D.Bh*.75)];
  const kl=nodes.klatka, mi=nodes.miednica;
- const tors=[...piece(0,TC).map(P=>tr(kl,P)),...piece(0,TP).map(P=>tr(mi,P)),...POS.map(P=>tr(mi,P)),tr(mi,ell(CX,yW,(D.Fw-D.Bw)/2,wa*.98,6,(D.Fw+D.Bw)/2*.98))];
+ const kr=nodes.kreg, TCp=piece(0,TC), wM=lerp(ch,wa,.5), fM=lerp(D.Fc,D.Fw,.55), bM=Bk(yM,lerp(D.Bc,D.Bw,.5));
+ const tors=[...TCp.slice(0,-1).map(P=>tr(kl,P)),tr(kr,TCp[TCp.length-1]),tr(kr,ell(CX,yM,(fM-bM)/2,wM*.98,6,(fM+bM)/2*.98)),...piece(0,TP).map(P=>tr(mi,P)),...POS.map(P=>tr(mi,P)),tr(mi,ell(CX,yW,(D.Fw-Bk(yW,D.Bw))/2,wa*.98,6,(D.Fw+Bk(yW,D.Bw))/2*.98))];
  // szyja: w układzie głowy od nasady do żuchwy
  const gl=nodes.glowa, HR=[19*hs,24*hs,21.5*hs], HC=[CX,headCY-3*hs,0];
  const szyja=piece(0,[ring(CX,ct+3,0,NW,NW*.95),ring(CX,headCY+16*hs,-HR[2]*.15,NW*.92,NW*.9)]).map(P=>tr(gl,P));
