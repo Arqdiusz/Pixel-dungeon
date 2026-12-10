@@ -948,7 +948,7 @@ function figure(C,eq,vb){
   for(const [dx,len,rot] of [[-2.2,13,14],[0,16,0],[2.4,11,-16]]) s+=`<g transform="rotate(${rot} ${kx} ${ky+3})"><path ${o(K)} d="M${kx+dx-1.1} ${ky+2.5}h2.2v${len}h-2.2z"/><path ${o(K)} d="M${kx+dx+1.1} ${ky+len-2}h2.6v2.2h-2.6zM${kx+dx+1.1} ${ky+len-6}h1.8v2h-1.8z"/></g>`;}
  if(!['shirt','farmer','cassock','dress','shift','kukla'].includes(eq.armor)) s+=`<rect ${o(GOLD)} x="95.5" y="${fx(beltY-1.5+(C.body.v2?1:0))}" width="9" height="12" rx="1.5"/>`;
  // głowa
- if(!O) s+=`<g transform="translate(${(cx-100*hs).toFixed(2)} ${(headCY-52*hs).toFixed(2)}) scale(${hs})"><g transform="${HT}">${face(F,Lk,eq)}${TF(F,'nakrycie',helm(eq),100,34,0)}</g></g>`;
+ if(!O) s+=`<g transform="translate(${(cx-100*hs).toFixed(2)} ${(headCY-52*hs).toFixed(2)}) scale(${hs})"><g transform="${HT}"><g class="glowa">${face(F,Lk,eq)}</g>${TF(F,'nakrycie',helm(eq),100,34,0)}</g></g>`;
  // ręce
  if(eq.armor==='plate') for(const [px,py] of [SR,SL]) s+=`<ellipse ${o(STEEL)} cx="${px+(px<cx?-4:4)}" cy="${py-4}" rx="${sw*.32}" ry="${sw*.24}"/>`;
  const wS=1+(sw-50)/120;
