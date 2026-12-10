@@ -247,12 +247,29 @@ $('grupy').addEventListener('click',e=>{
   if(k==='stroj')st.C.eq.keys=base.C.eq.keys;
   if(k==='mapa')st.M=base.M;
   buildControls();draw()}
- if(b.classList.contains('poz')){push();st.C.staw=Stawy.poza(b.dataset.poza);if(TRYB!==2)ustawTryb(2);buildControls();draw()}
+ if(b.classList.contains('poz')){push();st.C.staw=Stawy.poza(b.dataset.poza);if(TRYB!==2){ustawTryb(2);FILTR='stawy';try{localStorage.setItem(FK,FILTR)}catch(e){}}buildControls();draw()}
  if(b.id==='mapZPortretu'){push();st.M=mapFromC(st.C);buildControls();draw()}
 });
-function filtr(){const q=$('szukaj').value.trim().toLowerCase();for(const d of document.querySelectorAll('#grupy details')){let any=false;
- for(const r of d.querySelectorAll('.row,.extras label,.sub')){const hit=!q||r.textContent.toLowerCase().includes(q)||d.querySelector('summary').textContent.toLowerCase().includes(q);r.hidden=!hit;any=any||hit}
- const sec=$('sekcja').value;d.hidden=!any||(!!sec&&d.dataset.k!==sec);if((q||sec)&&!d.hidden)d.open=true}}
+// filtr trybu: pokazuje tylko suwaki wybranego trybu (podgląd bez zmian)
+const TRYBY=[['','Wszystko'],['front','Front'],['profil','Profil'],['cialo','Kukła (ciało)'],['stawy','Ruchoma (stawy)'],['twarz','Twarz'],['stroj','Strój i mapa']];
+const G_CIALO=['cialo','tulow','brzuch','posladki','rece','nogi','biust'], G_TWARZ=['wiek','glowa','oczy','brwi','nos','usta','uszy','policzki','wlosy','zarost','nakrycie'];
+const TYLKO_BOK=/^C\.profil\.|^C\.body\.(klG|pec|pecY|ledz|brzY|brzOp|posY|posOp|udoP)$/;
+const FK='edytor-postaci-filtr';let FILTR='';try{FILTR=localStorage.getItem(FK)||''}catch(e){}
+function grupaOK(k){const f=FILTR;if(!f)return true;
+ if(f==='cialo')return G_CIALO.includes(k);if(f==='stawy')return k==='stawy';if(f==='twarz')return G_TWARZ.includes(k);if(f==='stroj')return ['stroj','przedmioty','mapa'].includes(k);
+ if(f==='front')return [...G_CIALO,...G_TWARZ,'poza'].includes(k);if(f==='profil')return [...G_CIALO,'profil'].includes(k);return true}
+function wierszOK(c){if(!c||!c.p)return true;if(FILTR==='front')return !TYLKO_BOK.test(c.p);if(FILTR==='profil')return TYLKO_BOK.test(c.p);return true}
+function filtr(){const q=$('szukaj').value.trim().toLowerCase();for(const d of document.querySelectorAll('#grupy details')){let any=false;const gk=d.dataset.k,gOK=grupaOK(gk);
+ for(const r of d.querySelectorAll('.row,.extras label,.sub,.pozy')){const c=r.dataset.i!=null?CTL[+r.dataset.i]:null;
+  const ok=gOK&&(c?wierszOK(c):!(FILTR==='profil'&&gk!=='profil'));
+  const hit=ok&&(!q||r.textContent.toLowerCase().includes(q)||d.querySelector('summary').textContent.toLowerCase().includes(q));r.hidden=!hit;if(hit&&(c||r.matches('.extras label,.pozy')))any=true;else if(hit&&!r.matches('.sub'))any=any}
+ // nagłówki podsekcji i podpowiedzi bez widocznych suwaków pod nimi: ukryte
+ for(const h of d.querySelectorAll('.podsek,.hint')){if(FILTR||q){let n=h.nextElementSibling,vis=false;while(n&&!n.matches('.podsek')){if(n.matches('.row,.extras,.pozy')&&!n.hidden&&(!n.matches('.extras')||[...n.querySelectorAll('label')].some(l=>!l.hidden))){vis=true;break}n=n.nextElementSibling}h.hidden=!vis}else h.hidden=false}
+ const sec=$('sekcja').value;d.hidden=!any||(!!sec&&d.dataset.k!==sec);if((q||sec||FILTR)&&!d.hidden)d.open=true}
+ for(const b of document.querySelectorAll('#filtrTryb button'))b.setAttribute('aria-pressed',String(b.dataset.f===FILTR))}
+function ustawFiltr(f){FILTR=f;try{localStorage.setItem(FK,f)}catch(e){};$('sekcja').value='';filtr();const g=$('grupy');if(g.getBoundingClientRect().top<0)window.scrollBy({top:g.getBoundingClientRect().top-120,behavior:'instant'})}
+$('filtrTryb').innerHTML=TRYBY.map(([f,t])=>`<button type="button" class="vb" data-f="${f}" aria-pressed="${f===FILTR}">${esc(t)}</button>`).join('');
+$('filtrTryb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ustawFiltr(b.dataset.f)});
 $('szukaj').addEventListener('input',filtr);
 // menu sekcji: lista grup z bieżącej postaci; wybór pokazuje tylko tę sekcję (z polem szukaj obok)
 function sekcje(){const sel=$('sekcja'),v=sel.value,ds=[...document.querySelectorAll('#grupy details')];
@@ -320,7 +337,7 @@ load(start,null,false);hist=[];undoBtns();
 const wbs=[...document.querySelectorAll('#widok .vb')];
 function ustawTryb(v){TRYB=v;KUK=v>0;try{localStorage.setItem(KK,String(v))}catch(e){};wbs.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===TRYB)))}
 ustawTryb(TRYB);
-wbs.forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.k;if(v===TRYB)return;ustawTryb(v);draw();if(props.length)propozycje()}));
+wbs.forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.k;if(v===TRYB)return;ustawTryb(v);ustawFiltr(['','cialo','stawy'][v]);draw();if(props.length)propozycje()}));
 window.EDYTOR={get st(){return st},load,mutate};
 }
 
