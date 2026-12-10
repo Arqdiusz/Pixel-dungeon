@@ -102,12 +102,13 @@ const ALLR=GROUPS.flatMap(g=>g.c.filter(c=>c.t==='r').map(c=>({...c,g:g.k})));
 // ---------- stan, cofanie, zapis ----------
 let st=null, hist=[], fut=[], cur={id:'bogna',v:'A'};
 const KEY='edytor-postaci:';
-const save=()=>{try{localStorage.setItem(KEY+cur.id,JSON.stringify({v:cur.v,st}));localStorage.setItem(KEY+'ostatnia',cur.id)}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY+cur.id,JSON.stringify({v:cur.v,st,r:1}));localStorage.setItem(KEY+'ostatnia',cur.id)}catch(e){}};
 function push(){hist.push(JSON.stringify(st));if(hist.length>80)hist.shift();fut=[];undoBtns()}
 function undoBtns(){$('cofnij').disabled=!hist.length;$('ponow').disabled=!fut.length}
 function load(id,v,fresh){
  if(st)push();
  let saved=null;if(!fresh){try{saved=JSON.parse(localStorage.getItem(KEY+id)||'null')}catch(e){}}
+ if(saved&&(saved.r||0)<1&&(id==='bogna'||id==='gra-giermek'))saved=null;  // 10.12: Bogna i Giermek wrócili do ustawień domyślnych, stare zapisy pomijane raz
  const base=BASES.find(b=>b.id===id&&(v==null||b.v===v))||BASES.find(b=>b.id===id);
  cur={id,v:saved&&!fresh?saved.v:base.v};st=saved&&!fresh?saved.st:base.make();
  st.C.face.tf=st.C.face.tf||{};st.C.pose=st.C.pose||{};st.C.profil=st.C.profil||{};

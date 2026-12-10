@@ -30,12 +30,11 @@ const FEM_BUSTS=['drobne','rozchylone','zlaczone','lezki','kule','plaskie','plyt
 function femType(t,v){const [,o,bt]=t,m=v[1],b={...o};for(const k of ['ch','wa','hp'])b[k]=o[k]*m.w;b.sh=o.sh*(1+(m.w-1)*.6);b.tum=(o.tum||0)+(m.tum||0);
  return {...FEM_B0,...b,lw:13*m.lw,arm:13*m.arm,fr:9*(1+(m.w-1)*.5),nk:5+(m.nk||0),bsz:Math.max(.08,Math.min(1,.45+m.bsz+(o.tum?.15:0))),btpl:bt,_hw:m.hw}}
 const HEROES={
- giermek:{name:'Giermek',note:'Młody rycerz, twardziel: przeciętna sylwetka, wąska kanciasta szczęka z dołkiem w brodzie, rzymski nos, spojrzenie spod powiek z uniesioną brwią, półuśmiech, krótkie włosy, piegi i zarost wzdłuż linii żuchwy. Ustawienia z edytora od autora (10.12).',
-  body:{sw:37.9,w:26.7,belly:7,hy:180.6,lw:18.8,arm:12.3,fr:10.4,hs:1.105,nk:9,h:1.1,nw:1.03,tusza:-0.07,ct:96.9},
-  face:{hw:15.3,hh:21.5,jaw:4.4,jawW:0.82,jawShape:'square',chin:0.38,eyes:'hero',brow:-0.41,browW:2.5,browArch:1.9,mouth:'halfsmile',nose:'n_roman',ears:1,extras:['cleft','freckles'],tf:{oczy:{d:-0.8,sy:1.23,r:-12,o:5}},browUp:-1.7},
-  look:{skin:'#edd0b6',hair:'#6b4528',style:'short',beard:'jawline',herald:'#3f7a4a',herald2:'#d9b55a'},
-  eq:{helm:'none',armor:'tunic',pants:'worn',weapon:'short',left:'none'},
-  pose:{rA:-4,rL:1.08,lA:4,barkX:1.8,barkY:-9.2,gx:-2.8,gr:6,gs:0.86,wR:20,wS:1.02,iX:-2.5}},
+ giermek:{name:'Giermek',note:'Młody rycerz, twardziel: przeciętna sylwetka, wąska kanciasta szczęka z dołkiem w brodzie, rzymski nos, spojrzenie spod powiek z uniesioną brwią, półuśmiech, krótkie włosy, piegi i zarost wzdłuż linii żuchwy.',
+  body:{sw:31,w:20,belly:0,ct:98,hy:196,lw:16,arm:16,fr:10.5,hs:.98,nk:6,h:1,nw:1.08},
+  face:{hw:16.3,hh:22,jaw:0,jawW:.8,jawShape:'square',chin:.4,eyes:'hero',brow:-.15,browW:2.5,browArch:1.6,mouth:'halfsmile',nose:'n_roman',ears:1,extras:['freckles','cleft']},
+  look:{skin:'#e8bb92',hair:'#6b4528',style:'short',beard:'jawline',herald:'#3f7a4a',herald2:'#d9b55a'},
+  eq:{helm:'none',armor:'tunic',pants:'worn',weapon:'short',left:'none'}},
  dobromir:{name:'Pan Dobromir',note:'Szeroki w barkach, z lekkim brzuszkiem. Spokojne, zmrużone oczy, duży nos, siwa broda.',
   body:{sw:52,w:29,belly:7,ct:93,hy:196,lw:18,arm:22,fr:12,hs:.93,nk:4,h:1.05},
   face:{hw:18,hh:21,jaw:4,eyes:'narrow',brow:.35,mouth:'flat',nose:'big',ears:1.1,extras:['wrinkles']},
