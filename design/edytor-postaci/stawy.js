@@ -36,7 +36,7 @@ const poza=k=>{const P=JSON.parse(JSON.stringify(POZY[k]||{}));delete P.t;return
 // ---------- geometria ----------
 const NR=28;
 // przekrój: elipsa w płaszczyźnie poziomej (x szerokość, z głębokość), środek z przesunięciem w z
-const ring=(x,y,z,rx,rz)=>{const P=[];for(let i=0;i<NR;i++){const t=i/NR*2*Math.PI;P.push([x+rx*Math.cos(t),y,z+rz*Math.sin(t)])}return P};
+const ring=(x,y,z,rx,rz)=>{const P=[];for(let i=0;i<NR;i++){const t=i/NR*2*Math.PI;P.push([x+rx*Math.cos(t),y,z+rz*Math.sin(t)])}P.q={x,y,z,rx,rz};return P};
 // elipsoida o półosiach rx,ry,rz
 const ell=(x,y,z,rx,ry,rz)=>{const P=[];for(let j=1;j<10;j++){const v=j/10*Math.PI,sv=Math.sin(v),cv=Math.cos(v);for(let i=0;i<20;i++){const u=i/20*2*Math.PI;P.push([x+rx*sv*Math.cos(u),y-ry*cv,z+rz*sv*Math.sin(u)])}}P.push([x,y-ry,z],[x,y+ry,z]);return P};
 function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(P.length<3)return P;
@@ -66,7 +66,7 @@ function szkielet(C){
  const A=(()=>{const P=pose0.pose,aY=m.V2?Math.max(0,(m.arm-12.5)*.6):0;const SR=[CX-m.sh+(m.V2?Math.min(8,m.arm*.55):5)-(P.barkX||0),m.ct+13+aY+(P.barkY||0)];
   const hY=SR[1]+(m.hy+6-SR[1])*.7, ox=Math.max(m.hp+2,m.ch+3,m.wa+m.tum*.35+2)+m.fr*.9, dxh=Math.abs((CX-ox)-SR[0]);
   return {SR,len:Math.max(30,Math.hypot(dxh,hY-SR[1])),a0:Math.atan2(dxh,hY-SR[1])/rad}})();
- const ru=m.arm*.55, rh=Math.max((m.V2?5:10)*.5,m.arm*.3), rd=m.arm*.5, Lu=A.len*.5, Lf=A.len*.46;
+ const ru=m.arm*.55, rh=Math.max((m.V2?5:10)*.5,m.arm*.3), rd=m.arm*.62, Lu=A.len*.5, Lf=A.len*.46;
  for(const k of [-1,1]){const J=k<0?S.rP:S.rL, s=side(k), id=k<0?'P':'L', x=CX+k*(CX-A.SR[0]);
   node('ramie'+id,'klatka',[x,A.SR[1],0],mm(Rz(s*(J.b+A.a0)),Rx(J.p),Ry(-s*J.o)));
   node('przedr'+id,'ramie'+id,[x,A.SR[1]+Lu,0],Rx(J.l));
@@ -78,12 +78,14 @@ function szkielet(C){
  // ---------- części (grupy) ----------
  const G=[];  // {pts:[[poly3d...]], fill, n:nazwa}
  const skin=C.look.skin;
- const piece=(n,rings)=>{const P=[];for(let i=0;i<rings.length-1;i++)P.push(rings[i].concat(rings[i+1]));return P};
+ const bryla=(rings,i)=>{const q=rings[i].q;if(!q)return rings[i];const d=Math.min(...[rings[i-1],rings[i+1]].filter(Boolean).map(r=>Math.hypot(r.q.x-q.x,r.q.y-q.y,r.q.z-q.z)));
+  const ry=Math.min(Math.max(q.rx,q.rz)*.9,Math.max(d*.95,Math.min(q.rx,q.rz)*.45));return ell(q.x,q.y,q.z,q.rx,ry,q.rz)};
+ const piece=(n,rings)=>{const E=rings.map((r,i)=>bryla(rings,i)),P=[];for(let i=0;i<rings.length-1;i++)P.push(E[i].concat(E[i+1]));return P};
  const tr=(nd,P)=>P.map(nd.X);
  // tułów: przekroje {y, półszerokość, przód, tył}
  const SD=(sh-NW)*.36+2;
  const sec=(y,w,F,Bk)=>ring(CX,y,(F-Bk)/2,w,(F+Bk)/2);
- const TC=[sec(ct-2,NW*1.05,NW*.9,NW*.9),sec(ct+SD*.6,lerp(NW,sh,.75),D.Fc*.6,D.Bc*.75),sec(yS-1,sh*.97,D.Fc*.8,D.Bc*.9),sec(yA,ch,D.Fc,D.Bc),
+ const TC=[sec(ct-2,NW*1.05,NW*.9,NW*.9),sec(yS-1,sh*.97,D.Fc*.8,D.Bc*.9),sec(yA,ch,D.Fc,D.Bc),
   sec(lerp(yA,yW,.5),lerp(ch,wa,.5),lerp(D.Fc,D.Fw,.55),lerp(D.Bc,D.Bw,.5)),sec(yW,wa,D.Fw,D.Bw)];
  const TP=[sec(yW,wa,D.Fw,D.Bw),sec(yBel,lerp(wa,hp,.62)+tum*.35,D.bel,lerp(D.Bw,D.BP,.6)),sec(yH,Math.max(hp,g+2*tW-1),D.Fh,D.BP),sec(lerp(yH,yC,.6),g+2*tW*.95,D.TF*1.1,D.Bh*.9)];
  const kl=nodes.klatka, mi=nodes.miednica;
@@ -109,7 +111,7 @@ function szkielet(C){
   G.push({n:'udo',P:[tr(u,ell(hipX,hipY,tz,tW*.95,tW*.55,D.TD/2*.95)),...piece(0,[ring(hipX,hipY,tz,tW,D.TD/2),ring(lerp(hipX,xk,.5),lerp(hipY,yK,.5),lerp(tz,kz,.5),lerp(tW,kn,.6),lerp(D.TD,D.KD,.6)/2),ring(xk,yK,kz,kn,D.KD/2)]).map(P=>tr(u,P))],fill:skin});
   const fl=D.fl, fh=GRD-ANK;
   G.push({n:'lydka',P:[tr(l,ell(xk,yK,kz,kn,kn,D.KD/2)),...piece(0,[ring(xk,yK,kz,kn,D.KD/2),ring(xc,yCv,-cW*.15,cW,cW*1.05),ring(xa,ANK,0,an,D.aw*1.2)]).map(P=>tr(l,P))],fill:skin});
-  G.push({n:'stopa',P:[tr(st,ell(xa,ANK+fh*.25,0,an*1.05,fh*.55,D.aw*1.2)),tr(st,ell(xa+k*1,ANK+fh*.62,fl*.32,an*1.1,fh*.38,fl*.58))],fill:skin});}
+  G.push({n:'stopa',P:[tr(st,ell(xa,ANK+fh*.25,0,an*1.2,fh*.6,D.aw*1.35)),tr(st,ell(xa+k*1,ANK+fh*.6,fl*.32,an*1.3,fh*.45,fl*.6))],fill:skin});}
  // głowa: elipsoida, twarz i włosy z punktów na powierzchni
  const nos=naGlowie(HC,HR,0,.2,1.0), ns=HR[0]*.13*(m.Pf.nos??1);  // nos: wypukłość na obrysie z boku
  G.push({n:'glowa',P:[tr(gl,ell(...HC,...HR).concat(ell(nos[0],nos[1],nos[2]-ns*.3,ns*.8,ns*1.3,ns*1.4)))],fill:skin,glowa:true});
@@ -132,7 +134,8 @@ function rysuj(C,opt={}){
  for(const g of G){g.P=g.P.map(P=>P.map(pr));let z=0,n=0;for(const P of g.P)for(const p of P){z+=p[2];n++}g.z=z/n+(/ramie|przedr/.test(g.n)?3:0)+(g.n==='szyja'?-60:0);g.H=g.P.map(P=>hull(P))}
  G.sort((a,b)=>a.z-b.z);
  const X=p=>pr(gl.X(p));
- let s=`<ellipse fill="#000" opacity=".22" cx="${fx(CX)}" cy="${fx(GRD+3)}" rx="${fx((maxX-minX)/2+10)}" ry="6"/>`;
+ const kk=(m.B.h||1), br=(3.4/kk).toFixed(2), ob=(ow/2/kk).toFixed(2);
+ let s=`<defs><filter id="stObly" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${br}" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter><filter id="stObrys" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${br}" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9" result="t"/><feMorphology in="t" operator="dilate" radius="${ob}"/></filter></defs><ellipse fill="#000" opacity=".22" cx="${fx(CX)}" cy="${fx(GRD+3)}" rx="${fx((maxX-minX)/2+10)}" ry="6"/>`;
  // ława: pod najniższym punktem miednicy
  if(S.lawa){const T=G.find(g=>g.n==='tulow');let by=-1e9,x0=1e9,x1=-1e9;for(const P of T.P)for(const p of P){if(p[1]>by)by=p[1];}
   for(const P of T.P)for(const p of P)if(p[1]>by-12){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0])}
@@ -142,13 +145,14 @@ function rysuj(C,opt={}){
  const hairBack=[], hairFront=[], bun=[];
  if(!bald){for(let i=0;i<=24;i++)for(let j=0;j<=12;j++){const u=i/24*2*Math.PI, v=-Math.PI/2+j/12*Math.PI*.62, p=naGlowie(HC,HR,u,v,1.07);
    const front=Math.cos(u)>.15, top=v<-.5;if(!front||top)hairBack.push(X(p));}
-  if(['bun','braid'].includes(C.look.style)){const b=naGlowie(HC,HR,Math.PI,-1.0,1.08), r=8.5*m.hs;for(let i=0;i<14;i++){const t=i/14*2*Math.PI;for(let j=0;j<5;j++){const v=(j/4-.5)*Math.PI;bun.push(X([b[0]+r*Math.cos(t)*Math.cos(v),b[1]+r*Math.sin(v),b[2]+r*Math.sin(t)*Math.cos(v)]))}}}}
+  if(['bun','braid'].includes(C.look.style)){const b=naGlowie(HC,HR,Math.PI,-1.0,1.08), r=8.5*m.hs;for(let i=0;i<32;i++){const t=i/32*2*Math.PI;for(let j=0;j<11;j++){const v=(j/10-.5)*Math.PI;bun.push(X([b[0]+r*Math.cos(t)*Math.cos(v),b[1]+r*Math.sin(v),b[2]+r*Math.sin(t)*Math.cos(v)]))}}}}
  for(const g of G){
   const bunD=bun.length?`<path fill="${hair}" stroke="${INK}" stroke-width="${ow}" stroke-linejoin="round" ${NS} d="${pathOf(hull(bun))}"/>`:'', bunPrzod=bun.length&&bun.reduce((a,p)=>a+p[2],0)/bun.length>X(HC)[2];
   if(g.glowa&&bun.length&&!bunPrzod){s+=`<path fill="${hair}" stroke="${INK}" stroke-width="${ow}" stroke-linejoin="round" ${NS} d="${pathOf(hull(bun))}"/>`;}
   if(g.glowa&&hairBack.length){const H=hull(hairBack);s+=`<path fill="${hair}" stroke="${INK}" stroke-width="${ow}" stroke-linejoin="round" ${NS} d="${pathOf(H)}"/>`;}
-  s+=`<g fill="${INK}" stroke="${INK}" stroke-width="${ow}" stroke-linejoin="round" ${NS}>${g.H.map(H=>`<path d="${pathOf(H)}"/>`).join('')}</g>`;
-  s+=`<g fill="${g.fill}">${g.H.map(H=>`<path d="${pathOf(H)}"/>`).join('')}</g>`;
+  const dd=g.H.map(H=>`<path d="${pathOf(H)}"/>`).join('');
+  if(g.glowa){s+=`<g fill="${INK}" stroke="${INK}" stroke-width="${ow}" stroke-linejoin="round" ${NS}>${dd}</g><g fill="${g.fill}">${dd}</g>`;}
+  else s+=`<g fill="${INK}" filter="url(#stObrys)">${dd}</g><g fill="${g.fill}" filter="url(#stObly)">${dd}</g>`;  // obłe: rozmycie i próg zaokrąglają złączenia części
   if(g.glowa){
    // twarz: tylko części zwrócone do widza
    const vis=(u,v)=>{const p=X(naGlowie(HC,HR,u,v,1)),c=X(HC);return p[2]-c[2]>HR[2]*.12?p:null};
@@ -160,10 +164,11 @@ function rysuj(C,opt={}){
    s+=F.join('');
    // włosy na powierzchni głowy: siatka, rysowane tylko oczka zwrócone do widza
    if(!bald){const NU=56,NV=28,v0=-Math.PI/2,v1=.42,c=X(HC);let d='';
-    const jestW=(u,v)=>v<-.42+.84*Math.max(0,Math.min(1,(.6-Math.cos(u))/.6));  // linia włosów: czoło, łagodnie w dół do skroni
-    for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const u0=i/NU*2*Math.PI,u1=(i+1)/NU*2*Math.PI,va=v0+(v1-v0)*j/NV,vb=v0+(v1-v0)*(j+1)/NV,um=(u0+u1)/2,vm=(va+vb)/2;
-     if(!jestW(um,vm))continue;const q=X(naGlowie(HC,HR,um,vm,1));if(q[2]-c[2]<=0)continue;
-     const P=[[u0,va],[u1,va],[u1,vb],[u0,vb]].map(([u,v])=>X(naGlowie(HC,HR,u,v,1.005)));d+=pathOf(P);}
+    const lim=u=>Math.min(v1,-.42+.84*Math.max(0,Math.min(1,(.6-Math.cos(u))/.6)));  // linia włosów: czoło, łagodnie w dół do skroni
+    for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const u0=i/NU*2*Math.PI,u1=(i+1)/NU*2*Math.PI,va=v0+(v1-v0)*j/NV,vb=v0+(v1-v0)*(j+1)/NV,um=(u0+u1)/2;
+     const l0=lim(u0),l1=lim(u1);if(va>=Math.max(l0,l1))continue;const vm=(va+Math.min(vb,(l0+l1)/2))/2;
+     const q=X(naGlowie(HC,HR,um,vm,1));if(q[2]-c[2]<=0)continue;
+     const P=[[u0,Math.min(va,l0)],[u1,Math.min(va,l1)],[u1,Math.min(vb,l1)],[u0,Math.min(vb,l0)]].map(([u,v])=>X(naGlowie(HC,HR,u,v,1.005)));d+=pathOf(P);}
     if(d)s+=`<path fill="${hair}" stroke="${hair}" stroke-width=".8" stroke-linejoin="round" d="${d}"/>`;}
    if(bunPrzod)s+=bunD;
   }
