@@ -1,0 +1,178 @@
+// Ruchoma kukła (10.12): szkielet 3D liczony z wymiarów modelu ciała (Cialo.model), stawy na zawiasach.
+// Każda część to stos przekrojów (elips) albo elipsoida; rysunek = otoczki rzutów, najpierw obrys, potem wypełnienie,
+// części posortowane od najdalszej. Kąty w C.staw (stopnie), widok: obrót kamery wokół pionu i z góry.
+(function(){
+const K=Chars39._k, {INK,NS,fx,prepC,ANK,GRD}=K;
+const CX=100, rad=Math.PI/180, lerp=(a,b,t)=>a+(b-a)*t;
+// ---------- wektory i macierze ----------
+const Rx=a=>{const c=Math.cos(a*rad),s=Math.sin(a*rad);return [1,0,0, 0,c,-s, 0,s,c]};
+const Ry=a=>{const c=Math.cos(a*rad),s=Math.sin(a*rad);return [c,0,s, 0,1,0, -s,0,c]};
+const Rz=a=>{const c=Math.cos(a*rad),s=Math.sin(a*rad);return [c,-s,0, s,c,0, 0,0,1]};
+const mul=(A,B)=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)r.push(A[i*3]*B[j]+A[i*3+1]*B[3+j]+A[i*3+2]*B[6+j]);return r};
+const mm=(...Ms)=>Ms.reduce(mul);
+const ap=(M,v)=>[M[0]*v[0]+M[1]*v[1]+M[2]*v[2],M[3]*v[0]+M[4]*v[1]+M[5]*v[2],M[6]*v[0]+M[7]*v[1]+M[8]*v[2]];
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const I3=[1,0,0,0,1,0,0,0,1];
+
+// ---------- pozy bazowe ----------
+const L0={p:0,b:0,o:0,l:0}, N0={p:0,b:0,o:0,k:0,s:0};
+const POZY={
+ stoi:{t:'Stoi'},
+ swob:{t:'Stoi swobodnie',gb:4,go:-8,tb:-2,rP:{b:6,l:12},rL:{b:5,l:18,o:-10},nP:{b:3},nL:{b:-2,k:8,o:-8}},
+ idzie:{t:'Idzie',widok:90,tp:4,rP:{p:-24,l:12},rL:{p:26,l:22},nP:{p:24,k:8,s:-10},nL:{p:-18,k:24,s:16}},
+ lawa:{t:'Siedzi na ławie',lawa:1,tp:4,gp:4,rP:{p:24,b:4,l:48},rL:{p:24,b:-2,l:48},nP:{p:88,b:4,k:88},nL:{p:88,b:-2,k:88}},
+ ziemia:{t:'Siedzi na ziemi',tp:-12,rP:{p:-32,b:12,l:4},rL:{p:-32,b:12,l:4},nP:{p:86,b:6,k:4,s:-10},nL:{p:86,b:6,k:4,s:-10}},
+ kuczna:{t:'Siedzi z kolanami pod brodą',widok:90,tp:24,gp:8,rP:{p:50,l:70},rL:{p:50,l:70},nP:{p:120,k:140},nL:{p:120,k:140}},
+ kleczy:{t:'Klęczy',nP:{k:90,s:40},nL:{k:90,s:40}},
+ plecy:{t:'Leży na plecach',widok:90,cp:-90,gp:-6,rP:{b:8,l:6},rL:{b:8,l:6},nP:{p:4},nL:{p:30,k:50}},
+ bok:{t:'Leży na boku',cb:-90,tp:8,gp:6,rP:{p:40,l:60},rL:{p:24,b:-40,l:20},nP:{p:34,k:44},nL:{p:22,k:30}},
+ brzuch:{t:'Leży na brzuchu',widok:90,cp:90,gp:-40,rP:{p:160,b:20,l:100},rL:{p:160,b:20,l:100},nL:{k:30}},
+ rece:{t:'Ręce w górę',rP:{b:128,l:24},rL:{b:128,l:24}}
+};
+const pelna=S=>{S=S||{};return {cp:0,cb:0,co:0,tp:0,tb:0,to:0,gp:0,gb:0,go:0,widok:0,widokP:0,lawa:0,...S,rP:{...L0,...(S.rP||{})},rL:{...L0,...(S.rL||{})},nP:{...N0,...(S.nP||{})},nL:{...N0,...(S.nL||{})}}};
+// poza z listy jako ustawienia C.staw (bez pola t)
+const poza=k=>{const P=JSON.parse(JSON.stringify(POZY[k]||{}));delete P.t;return {poza:k,...P}};
+
+// ---------- geometria ----------
+const NR=28;
+// przekrój: elipsa w płaszczyźnie poziomej (x szerokość, z głębokość), środek z przesunięciem w z
+const ring=(x,y,z,rx,rz)=>{const P=[];for(let i=0;i<NR;i++){const t=i/NR*2*Math.PI;P.push([x+rx*Math.cos(t),y,z+rz*Math.sin(t)])}return P};
+// elipsoida o półosiach rx,ry,rz
+const ell=(x,y,z,rx,ry,rz)=>{const P=[];for(let j=1;j<10;j++){const v=j/10*Math.PI,sv=Math.sin(v),cv=Math.cos(v);for(let i=0;i<20;i++){const u=i/20*2*Math.PI;P.push([x+rx*sv*Math.cos(u),y-ry*cv,z+rz*sv*Math.sin(u)])}}P.push([x,y-ry,z],[x,y+ry,z]);return P};
+function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(P.length<3)return P;
+ const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+ for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+ for(let i=P.length-1;i>=0;i--){const p=P[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+ return lo.slice(0,-1).concat(up.slice(0,-1))}
+const pathOf=H=>'M'+H.map(p=>fx(p[0])+' '+fx(p[1])).join('L')+'Z';
+
+// ---------- szkielet ----------
+function szkielet(C){
+ const m=Cialo.model(C), S=pelna(C.staw), B=m.B, D=m.D;
+ const {ct,hs,headCY,NW,sh,ch,wa,hp,tum,g,tW,xK,xA,kn,cf,an,yA,yS,yW,yH,yBel,yC,yK}=m;
+ const H0=[CX,yH,0];                                       // korzeń: środek miednicy
+ const side=k=>k<0?1:-1;                                   // k=-1 prawa strona postaci (lewa na ekranie)
+ // macierze stawów
+ const Rv=mm(Rx(-S.widokP),Ry(S.widok));
+ const Rr=mm(Rv,Rz(S.cb),Rx(-S.cp),Ry(S.co));
+ const nodes={};
+ const node=(name,parent,pivot,R)=>{const P=parent?nodes[parent]:null;const Rw=P?mul(P.Rw,R):R;const pw=P?P.X(pivot):ap(Rw,sub(pivot,H0));
+  const n={Rw,X:p=>add(pw,ap(Rw,sub(p,pivot)))};nodes[name]=n;return n};
+ node('miednica',null,H0,Rr);
+ node('klatka','miednica',[CX,yW,0],mm(Rz(S.tb),Rx(-S.tp),Ry(S.to)));
+ node('glowa','klatka',[CX,ct,0],mm(Rz(S.gb),Rx(-S.gp),Ry(S.go)));
+ // ręce: bark z modelu, dłoń zwisa jak w kukle z przodu
+ const pose0={...C,pose:{...(C.pose||{}),rA:0,lA:0,rL:1,lL:1}};
+ const A=(()=>{const P=pose0.pose,aY=m.V2?Math.max(0,(m.arm-12.5)*.6):0;const SR=[CX-m.sh+(m.V2?Math.min(8,m.arm*.55):5)-(P.barkX||0),m.ct+13+aY+(P.barkY||0)];
+  const hY=SR[1]+(m.hy+6-SR[1])*.7, ox=Math.max(m.hp+2,m.ch+3,m.wa+m.tum*.35+2)+m.fr*.9, dxh=Math.abs((CX-ox)-SR[0]);
+  return {SR,len:Math.max(30,Math.hypot(dxh,hY-SR[1])),a0:Math.atan2(dxh,hY-SR[1])/rad}})();
+ const ru=m.arm*.55, rh=Math.max((m.V2?5:10)*.5,m.arm*.3), rd=m.arm*.5, Lu=A.len*.5, Lf=A.len*.46;
+ for(const k of [-1,1]){const J=k<0?S.rP:S.rL, s=side(k), id=k<0?'P':'L', x=CX+k*(CX-A.SR[0]);
+  node('ramie'+id,'klatka',[x,A.SR[1],0],mm(Rz(s*(J.b+A.a0)),Rx(J.p),Ry(-s*J.o)));
+  node('przedr'+id,'ramie'+id,[x,A.SR[1]+Lu,0],Rx(J.l));
+  const hx=x+k*1.5, hipX=CX+k*(g+tW*.9), hipY=lerp(yH,yC,.35), N=k<0?S.nP:S.nL;
+  node('udo'+id,'miednica',[hipX,hipY,0],mm(Rz(s*N.b),Rx(N.p),Ry(-s*N.o)));
+  node('lydka'+id,'udo'+id,[CX+k*xK,yK,0],Rx(-N.k));
+  node('stopa'+id,'lydka'+id,[CX+k*xA,ANK,0],Rx(-N.s));
+  nodes['ramie'+id].geo={x,y:A.SR[1],hx};nodes['udo'+id].geo={hipX,hipY};}
+ // ---------- części (grupy) ----------
+ const G=[];  // {pts:[[poly3d...]], fill, n:nazwa}
+ const skin=C.look.skin;
+ const piece=(n,rings)=>{const P=[];for(let i=0;i<rings.length-1;i++)P.push(rings[i].concat(rings[i+1]));return P};
+ const tr=(nd,P)=>P.map(nd.X);
+ // tułów: przekroje {y, półszerokość, przód, tył}
+ const SD=(sh-NW)*.36+2;
+ const sec=(y,w,F,Bk)=>ring(CX,y,(F-Bk)/2,w,(F+Bk)/2);
+ const TC=[sec(ct-2,NW*1.05,NW*.9,NW*.9),sec(ct+SD*.6,lerp(NW,sh,.75),D.Fc*.6,D.Bc*.75),sec(yS-1,sh*.97,D.Fc*.8,D.Bc*.9),sec(yA,ch,D.Fc,D.Bc),
+  sec(lerp(yA,yW,.5),lerp(ch,wa,.5),lerp(D.Fc,D.Fw,.55),lerp(D.Bc,D.Bw,.5)),sec(yW,wa,D.Fw,D.Bw)];
+ const TP=[sec(yW,wa,D.Fw,D.Bw),sec(yBel,lerp(wa,hp,.62)+tum*.35,D.bel,lerp(D.Bw,D.BP,.6)),sec(yH,Math.max(hp,g+2*tW-1),D.Fh,D.BP),sec(lerp(yH,yC,.6),g+2*tW*.95,D.TF*1.1,D.Bh*.9)];
+ const kl=nodes.klatka, mi=nodes.miednica;
+ const tors=[...piece(0,TC).map(P=>tr(kl,P)),...piece(0,TP).map(P=>tr(mi,P)),tr(mi,ell(CX,yW,(D.Fw-D.Bw)/2,wa*.98,6,(D.Fw+D.Bw)/2*.98))];
+ // szyja: w układzie głowy od nasady do żuchwy
+ const gl=nodes.glowa, HR=[19*hs,24*hs,21.5*hs], HC=[CX,headCY-3*hs,0];
+ const szyja=piece(0,[ring(CX,ct+3,0,NW,NW*.95),ring(CX,headCY+16*hs,-HR[2]*.15,NW*.92,NW*.9)]).map(P=>tr(gl,P));
+ G.push({n:'szyja',P:szyja,fill:skin});
+ G.push({n:'tulow',P:tors,fill:skin});
+ // biust (bez szczegółów): elipsoidy z kształtu piersi z przodu
+ if(m.V2&&m.G){const pB=(m.Pf.biust??1);for(const sd of m.G.sides){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<36;i++){const [x,y]=sd.P(i*10*rad);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const rx=(x1-x0)/2, ry=(y1-y0)/2, rz=Math.min(rx,ry)*.95*pB, yc=(y0+y1)/2, zc=lerp(D.Fc*.55,D.Fc*.3,0)+rz*.35;
+  G.push({n:'piers',P:[tr(kl,ell((x0+x1)/2,yc,zc,rx*.98,ry,rz))],fill:skin});}}
+ // ręce
+ for(const id of ['P','L']){const k=id==='P'?-1:1, r=nodes['ramie'+id], f=nodes['przedr'+id], {x,y,hx}=r.geo;
+  G.push({n:'ramie',P:[tr(r,ell(x,y+ru*.2,0,ru*1.05,ru*1.1,ru*1.05)),...piece(0,[ring(x,y+ru*.4,0,ru,ru*.95),ring(x,y+Lu,0,lerp(ru,rh,.4),lerp(ru,rh,.4)*.95)]).map(P=>tr(r,P))],fill:skin});
+  const re=lerp(ru,rh,.4);
+  G.push({n:'przedr',P:[tr(f,ell(x,y+Lu,0,re,re,re)),...piece(0,[ring(x,y+Lu,0,re,re*.95),ring(x,y+Lu+Lf*.35,0,lerp(re,rh,.3),lerp(re,rh,.3)*.9),ring(hx,y+Lu+Lf,0,rh*.9,rh*.75)]).map(P=>tr(f,P)),tr(f,ell(hx,y+Lu+Lf+rd*.6,0,rd,rd*1.05,rd*.85))],fill:skin});}
+ // nogi
+ const lY=B.lydY??.3, yCv=yK+(ANK-yK)*lY, cW=Math.max(cf*.95,kn*1.04*(B.lyd??1));
+ for(const id of ['P','L']){const k=id==='P'?-1:1, u=nodes['udo'+id], l=nodes['lydka'+id], st=nodes['stopa'+id], {hipX,hipY}=u.geo;
+  const xk=CX+k*xK, xa=CX+k*xA, xc=CX+k*lerp(xK,xA,lY), tz=(D.TF-D.TB)/2, kz=(D.KF-D.KB)/2;
+  G.push({n:'udo',P:[tr(u,ell(hipX,hipY,tz,tW*.95,tW*.55,D.TD/2*.95)),...piece(0,[ring(hipX,hipY,tz,tW,D.TD/2),ring(lerp(hipX,xk,.5),lerp(hipY,yK,.5),lerp(tz,kz,.5),lerp(tW,kn,.6),lerp(D.TD,D.KD,.6)/2),ring(xk,yK,kz,kn,D.KD/2)]).map(P=>tr(u,P))],fill:skin});
+  const fl=D.fl, fh=GRD-ANK;
+  G.push({n:'lydka',P:[tr(l,ell(xk,yK,kz,kn,kn,D.KD/2)),...piece(0,[ring(xk,yK,kz,kn,D.KD/2),ring(xc,yCv,-cW*.15,cW,cW*1.05),ring(xa,ANK,0,an,D.aw*1.2)]).map(P=>tr(l,P))],fill:skin});
+  G.push({n:'stopa',P:[tr(st,ell(xa,ANK+fh*.25,0,an*1.05,fh*.55,D.aw*1.2)),tr(st,ell(xa+k*1,ANK+fh*.62,fl*.32,an*1.1,fh*.38,fl*.58))],fill:skin});}
+ // głowa: elipsoida, twarz i włosy z punktów na powierzchni
+ const nos=naGlowie(HC,HR,0,.2,1.0), ns=HR[0]*.13*(m.Pf.nos??1);  // nos: wypukłość na obrysie z boku
+ G.push({n:'glowa',P:[tr(gl,ell(...HC,...HR).concat(ell(nos[0],nos[1],nos[2]-ns*.3,ns*.8,ns*1.3,ns*1.4)))],fill:skin,glowa:true});
+ return {m,S,G,gl,HC,HR,nodes};
+}
+
+// punkt na powierzchni głowy w kierunku (u w poziomie, v w pionie), w radianach
+const naGlowie=(HC,HR,u,v,s=1)=>[HC[0]+HR[0]*s*Math.sin(u)*Math.cos(v),HC[1]+HR[1]*s*Math.sin(v),HC[2]+HR[2]*s*Math.cos(u)*Math.cos(v)];
+
+function rysuj(C,opt={}){
+ C=prepC(C);
+ const S0=pelna(C.staw), C2={...C,staw:{...S0,widok:S0.widok+(opt.obrot||0)}};
+ const {m,S,G,gl,HC,HR}=szkielet(C2);
+ const hair=C.look.hair||'#5a3a22', bald=C.look.style==='bald', ow=2.6;
+ // rzut: po ziemi (najniższy punkt na GRD)
+ let maxY=-1e9,minY=1e9,minX=1e9,maxX=-1e9;
+ for(const g of G)for(const P of g.P)for(const p of P){maxY=Math.max(maxY,p[1]);minY=Math.min(minY,p[1]);minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0])}
+ const dy=GRD-maxY, dx=CX-(minX+maxX)/2;
+ const pr=p=>[p[0]+dx,p[1]+dy,p[2]];
+ for(const g of G){g.P=g.P.map(P=>P.map(pr));let z=0,n=0;for(const P of g.P)for(const p of P){z+=p[2];n++}g.z=z/n+(/ramie|przedr/.test(g.n)?3:0)+(g.n==='szyja'?-60:0);g.H=g.P.map(P=>hull(P))}
+ G.sort((a,b)=>a.z-b.z);
+ const X=p=>pr(gl.X(p));
+ let s=`<ellipse fill="#000" opacity=".22" cx="${fx(CX)}" cy="${fx(GRD+3)}" rx="${fx((maxX-minX)/2+10)}" ry="6"/>`;
+ // ława: pod najniższym punktem miednicy
+ if(S.lawa){const T=G.find(g=>g.n==='tulow');let by=-1e9,x0=1e9,x1=-1e9;for(const P of T.P)for(const p of P){if(p[1]>by)by=p[1];}
+  for(const P of T.P)for(const p of P)if(p[1]>by-12){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0])}
+  const W=getComputedStyle(document.documentElement).getPropertyValue('--pg-drewno').trim()||'#8a6a44', a=x0-10, b=x1+10, t=by-1;
+  s+=`<g stroke="${INK}" stroke-width="2" stroke-linejoin="round" ${NS} fill="${W}"><path d="M${fx(a+4)} ${fx(t+5)}H${fx(a+10)}V${fx(GRD+2)}H${fx(a+4)}Z"/><path d="M${fx(b-10)} ${fx(t+5)}H${fx(b-4)}V${fx(GRD+2)}H${fx(b-10)}Z"/><path d="M${fx(a)} ${fx(t)}H${fx(b)}V${fx(t+6)}H${fx(a)}Z"/></g>`;}
+ // włosy z tyłu głowy (rzucone pod głowę)
+ const hairBack=[], hairFront=[], bun=[];
+ if(!bald){for(let i=0;i<=24;i++)for(let j=0;j<=12;j++){const u=i/24*2*Math.PI, v=-Math.PI/2+j/12*Math.PI*.62, p=naGlowie(HC,HR,u,v,1.07);
+   const front=Math.cos(u)>.15, top=v<-.5;if(!front||top)hairBack.push(X(p));}
+  if(['bun','braid'].includes(C.look.style)){const b=naGlowie(HC,HR,Math.PI,-1.0,1.08), r=8.5*m.hs;for(let i=0;i<14;i++){const t=i/14*2*Math.PI;for(let j=0;j<5;j++){const v=(j/4-.5)*Math.PI;bun.push(X([b[0]+r*Math.cos(t)*Math.cos(v),b[1]+r*Math.sin(v),b[2]+r*Math.sin(t)*Math.cos(v)]))}}}}
+ for(const g of G){
+  const bunD=bun.length?`<path fill="${hair}" stroke="${INK}" stroke-width="${ow}" stroke-linejoin="round" ${NS} d="${pathOf(hull(bun))}"/>`:'', bunPrzod=bun.length&&bun.reduce((a,p)=>a+p[2],0)/bun.length>X(HC)[2];
+  if(g.glowa&&bun.length&&!bunPrzod){s+=`<path fill="${hair}" stroke="${INK}" stroke-width="${ow}" stroke-linejoin="round" ${NS} d="${pathOf(hull(bun))}"/>`;}
+  if(g.glowa&&hairBack.length){const H=hull(hairBack);s+=`<path fill="${hair}" stroke="${INK}" stroke-width="${ow}" stroke-linejoin="round" ${NS} d="${pathOf(H)}"/>`;}
+  s+=`<g fill="${INK}" stroke="${INK}" stroke-width="${ow}" stroke-linejoin="round" ${NS}>${g.H.map(H=>`<path d="${pathOf(H)}"/>`).join('')}</g>`;
+  s+=`<g fill="${g.fill}">${g.H.map(H=>`<path d="${pathOf(H)}"/>`).join('')}</g>`;
+  if(g.glowa){
+   // twarz: tylko części zwrócone do widza
+   const vis=(u,v)=>{const p=X(naGlowie(HC,HR,u,v,1)),c=X(HC);return p[2]-c[2]>HR[2]*.12?p:null};
+   const eyeR=2.3*hs(m), F=[];
+   for(const e of [-1,1]){const p=vis(e*.36,.05);if(p)F.push(`<ellipse fill="${INK}" cx="${fx(p[0])}" cy="${fx(p[1])}" rx="${fx(eyeR*.8)}" ry="${fx(eyeR)}"/>`);
+    const b1=vis(e*.2,-.16),b2=vis(e*.55,-.15);if(b1&&b2)F.push(`<path fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" ${NS} d="M${fx(b1[0])} ${fx(b1[1])}L${fx(b2[0])} ${fx(b2[1])}"/>`);}
+   const n1=vis(0,.1),n2=vis(0,.32);if(n1&&n2)F.push(`<path fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round" ${NS} opacity=".7" d="M${fx(n1[0])} ${fx(n1[1])}L${fx(n2[0])} ${fx(n2[1])}"/>`);
+   const u1=vis(-.22,.5),u2=vis(0,.53),u3=vis(.22,.5);if(u1&&u2&&u3)F.push(`<path fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" ${NS} d="M${fx(u1[0])} ${fx(u1[1])}Q${fx(u2[0])} ${fx(u2[1]+1)} ${fx(u3[0])} ${fx(u3[1])}"/>`);
+   s+=F.join('');
+   // włosy na powierzchni głowy: siatka, rysowane tylko oczka zwrócone do widza
+   if(!bald){const NU=56,NV=28,v0=-Math.PI/2,v1=.42,c=X(HC);let d='';
+    const jestW=(u,v)=>v<-.42+.84*Math.max(0,Math.min(1,(.6-Math.cos(u))/.6));  // linia włosów: czoło, łagodnie w dół do skroni
+    for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const u0=i/NU*2*Math.PI,u1=(i+1)/NU*2*Math.PI,va=v0+(v1-v0)*j/NV,vb=v0+(v1-v0)*(j+1)/NV,um=(u0+u1)/2,vm=(va+vb)/2;
+     if(!jestW(um,vm))continue;const q=X(naGlowie(HC,HR,um,vm,1));if(q[2]-c[2]<=0)continue;
+     const P=[[u0,va],[u1,va],[u1,vb],[u0,vb]].map(([u,v])=>X(naGlowie(HC,HR,u,v,1.005)));d+=pathOf(P);}
+    if(d)s+=`<path fill="${hair}" stroke="${hair}" stroke-width=".8" stroke-linejoin="round" d="${d}"/>`;}
+   if(bunPrzod)s+=bunD;
+  }
+ }
+ // kadr: stała skala jak w kukle, poszerzany, gdy poza wychodzi poza ramkę
+ const bx0=Math.min(0,minX+dx-12), bx1=Math.max(200,maxX+dx+12), by0=Math.min(-24,minY+dy-12), by1=300;
+ return `<svg viewBox="${fx(bx0)} ${fx(by0)} ${fx(bx1-bx0)} ${fx(by1-by0)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${opt.label||'Ruchoma kukła'}"><g transform="translate(100 ${GRD}) scale(${(m.B.h||1).toFixed(3)}) translate(-100 ${-GRD})">${s}</g></svg>`;
+}
+const hs=m=>m.hs;
+
+window.Stawy={rysuj,szkielet,POZY,poza,pelna};
+})();
