@@ -58,7 +58,7 @@ const GROUPS=[
   R('C.body.sh','Barki',18,42,.5,30,FEM),R('C.body.ch','Klatka piersiowa',16,42,.5,28,FEM),R('C.body.wa','Talia',11,34,.5,18,FEM),R('C.body.hp','Biodra',18,46,.5,32,FEM),R('C.body.wy','Wysokość talii',.36,.58,.005,.44,FEM),R('C.body.tum','Brzuszek',0,8,.1,0,FEM),
   R('C.body.sw','Barki',24,68,.5,46,MALE),R('C.body.w','Biodra i pas',12,40,.5,26,MALE),R('C.body.belly','Brzuch',0,26,.5,6,MALE),R('C.body.ct','Wysokość barków',84,108,.5,96,MALE),R('C.body.hy','Wysokość bioder',186,206,.5,196,MALE),
   R('C.body.lw','Grubość nóg (łydki i kolana)',8,26,.5,14),R('C.body.udo','Grubość ud (niezależnie od bioder)',.3,1.6,.01,1,FEM),R('C.body.lgap','Prześwit między udami',0,8,.1,0,FEM),R('C.body.kolX','Rozstaw kolan',-6,8,.1,0,FEM),R('C.body.arm','Grubość rąk',8,32,.5,14),R('C.body.fr','Wielkość dłoni',5,16,.1,9),R('C.body.nw','Szerokość szyi',.6,1.6,.01,1),R('C.pose.barkX','Barki: rozstaw',-8,10,.1,0),R('C.pose.barkY','Barki: wysokość (+ w dół)',-8,10,.1,0),R('C.pose.legX','Nogi: rozstaw',-6,10,.1,0)]},
- {n:'Profil (widok z boku)',open:1,k:'profil',c:[{t:'hint',h:'Profil liczy się sam z ustawień przodu. Tu poprawiasz to, czego z przodu nie widać: głębokość ciała, nos, brodę, krok. Przełącz podgląd na „Profil” pod rysunkiem.'},
+ {n:'Profil (widok z boku)',open:1,k:'profil',c:[{t:'hint',h:'Profil liczy się sam z ustawień przodu. Tu poprawiasz to, czego z przodu nie widać: głębokość ciała, nos, brodę, krok. Profil widać obok postaci z przodu.'},
   R('C.profil.tulow','Głębokość tułowia',.6,1.6,.01,1),R('C.profil.biust','Biust z boku',0,2,.01,1,FEM),R('C.profil.brzuch','Brzuch z boku',0,2.5,.01,1),R('C.profil.posladki','Pośladki',0,2.5,.01,1),R('C.profil.plecy','Zaokrąglenie pleców (garb)',-1,3,.01,0),
   R('C.profil.nos','Długość nosa',.4,2.2,.01,1),R('C.profil.broda','Broda (− cofnięta, + wysunięta)',-4,4,.1,0),R('C.profil.glowaX','Głowa w przód',-10,10,.1,0),R('C.profil.pochyl','Pochylenie całej postaci (°)',-20,20,1,0),
   R('C.profil.krok','Krok (rozstaw nóg, °)',0,50,1,0),R('C.profil.reka','Ręka: kąt (°, + do przodu)',-60,120,1,0),R('C.profil.stopa','Długość stopy',.6,1.6,.01,1),B('C.profil.lewo','Patrzy w lewo')]},
@@ -121,7 +121,6 @@ function buildVariants(){
 // ---------- rysowanie ----------
 const sized=(svg,vb)=>{let s=svg.replace('<svg','<svg width="100%" height="100%" preserveAspectRatio="xMidYMid meet"');if(vb)s=s.replace(/viewBox="[^"]*"/,`viewBox="${vb}"`);return s};
 // kukła: widok bez ubrań (strój w ustawieniach zostaje, zmienia się tylko rysunek)
-const KP='edytor-postaci-profil';let PROF=false;try{PROF=localStorage.getItem(KP)==='1'}catch(e){}
 const KK='edytor-postaci-kukla';let KUK=false;try{KUK=localStorage.getItem(KK)==='1'}catch(e){}
 const eqView=C=>KUK?{...C.eq,armor:'kukla',pants:'kukla',boots:'kukla',helm:'none',weapon:'none',left:'none',apron:false,keys:undefined,rolled:false,col:undefined,skirt:undefined,_guides:true}:C.eq;
 const noHands=C=>({...eqView(C),weapon:'none',left:'none',_guides:false});
@@ -137,11 +136,12 @@ function centerHead(el,face){const svg=el.querySelector('svg'),g=svg&&svg.queryS
 let raf=0;function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw0)}
 function draw0(){
  const C=st.C;
- if(PROF){const pv=C39.profile(C,eqView(C)), pn=C39.profile(C,noHands(C)), vb=(C39.figure(C,noHands(C),'portrait').match(/viewBox="([^"]*)"/)||[])[1];
-  $('pCal').innerHTML=sized(pv);$('pPor').innerHTML=sized(pn,vb);$('pTw').innerHTML=sized(pn);}
- else{$('pCal').innerHTML=sized(C39.figure(C,eqView(C)));
+ $('pCal').innerHTML=sized(C39.figure(C,eqView(C)));
+ $('pProf').innerHTML=sized(C39.profile(C,eqView(C)));
  $('pPor').innerHTML=sized(C39.figure(C,noHands(C),'portrait'));
- $('pTw').innerHTML=faceSvg(C);}
+ $('pTw').innerHTML=faceSvg(C);
+ $('pTwP').innerHTML=sized(C39.profile(C,noHands(C)));
+ centerHead($('pTwP'),1);
  centerHead($('pPor'),0);centerHead($('pTw'),1);
  drawMap();
  $('eksport').value=exportText();save();
@@ -282,8 +282,6 @@ let start='bogna';try{start=localStorage.getItem(KEY+'ostatnia')||'bogna'}catch(
 if(!CHARS.some(c=>c[0]===start))start='bogna';
 load(start,null,false);hist=[];undoBtns();
 // ---------- przełącznik kukły ----------
-{const ps=[...document.querySelectorAll('#strona .vb')];const upd=()=>ps.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.p==='1')===PROF)));upd();
- ps.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.p==='1';if(v===PROF)return;PROF=v;try{localStorage.setItem(KP,PROF?'1':'0')}catch(e){};upd();draw()}));}
 {const bs=[...document.querySelectorAll('#widok .vb')];const upd=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.k==='1')===KUK)));upd();
  bs.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.k==='1';if(v===KUK)return;KUK=v;try{localStorage.setItem(KK,KUK?'1':'0')}catch(e){};upd();draw();if(props.length)propozycje()}));}
 window.EDYTOR={get st(){return st},load,mutate};

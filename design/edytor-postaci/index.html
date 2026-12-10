@@ -42,11 +42,11 @@ select,input[type=number],input[type=search],textarea{font:16px 'Alegreya Sans',
 .left{position:sticky;top:0;max-height:100vh;overflow:auto;padding:12px max(2vw,12px);border-right:2px solid var(--line);background:var(--parch)}
 .pod{background:var(--parch)}
 .widoki{display:flex;gap:12px;margin:8px 0 0}.widok{display:flex;gap:6px;flex:1}.widok .vb{flex:1;min-height:40px;background:var(--parch2);color:var(--ink);border-color:var(--line)}.widok .vb[aria-pressed=true]{background:var(--ink);color:var(--parch2)}
-.views{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:8px}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.views3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .view{background:var(--parch2);border:2px solid var(--line);position:relative}
 .view .lab{position:absolute;left:6px;top:4px;font-size:13px;color:var(--mut)}
-#pCal{grid-row:span 2;aspect-ratio:200/324}
-#pPor{aspect-ratio:1/1.1}#pTw{aspect-ratio:1/1}
+#pCal,#pProf{aspect-ratio:200/324}
+#pPor,#pTw,#pTwP{aspect-ratio:1/1}
 .view svg{display:block}
 .mapy{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px;background:var(--parch2);border:2px solid var(--line);padding:8px}
 .mapy canvas{image-rendering:pixelated;image-rendering:crisp-edges}
@@ -101,15 +101,14 @@ textarea{width:100%;min-height:90px;font-size:13px;font-family:ui-monospace,mono
  .top select,.vb,.tbtn,#motyw button{min-height:40px;font-size:14px;padding:0 10px}
  .mapy{margin-top:6px;padding:4px}
  #props{grid-template-columns:repeat(3,minmax(0,1fr))}
- .views{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}
- #pCal{grid-row:auto;aspect-ratio:auto;height:min(25vh,210px)}#pPor,#pTw{aspect-ratio:auto;height:min(25vh,210px)}
+ #pCal,#pProf{aspect-ratio:auto;height:min(34vh,300px)}#pPor,#pTw,#pTwP{aspect-ratio:auto;height:min(20vh,150px)}
  #mapa1{width:192px;height:60px}#mapa2{width:128px;height:64px}
  .row{grid-template-columns:minmax(0,1fr) 64px 32px;grid-template-areas:"l n r" "i i i";row-gap:0;padding:4px 0}
  .row>label{grid-area:l}.row>input[type=range]{grid-area:i}.row>.num{grid-area:n;width:64px}.row>.rs{grid-area:r}
  .row.sel,.row.col{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:none}
  .row.col .hex{display:none}
 }
-@media(max-width:820px) and (orientation:landscape){.pod{position:static}.views{grid-template-columns:repeat(3,minmax(0,1fr))}#pCal,#pPor,#pTw{height:60vh}}
+@media(max-width:820px) and (orientation:landscape){.pod{position:static}.views3{grid-template-columns:repeat(3,minmax(0,1fr))}#pCal,#pProf{aspect-ratio:auto;height:60vh}#pPor,#pTw,#pTwP{aspect-ratio:auto;height:30vh}}
 </style>
 </head>
 <body>
@@ -123,8 +122,9 @@ textarea{width:100%;min-height:90px;font-size:13px;font-family:ui-monospace,mono
 <div class="wrap">
  <div class="left">
  <aside class="pod" aria-label="Podgląd">
-  <div class="views"><div class="view" id="pCal" aria-label="Cała postać"></div><div class="view" id="pPor" aria-label="Popiersie"></div><div class="view" id="pTw" aria-label="Twarz"></div></div>
-  <div class="widoki"><div id="strona" class="widok" role="group" aria-label="Strona postaci"><button type="button" class="vb" data-p="0" aria-pressed="true">Przód</button><button type="button" class="vb" data-p="1" aria-pressed="false" title="Postać z boku, liczona z ustawień przodu; popraw suwakami w grupie Profil">Profil</button></div><div id="widok" class="widok" role="group" aria-label="Widok postaci"><button type="button" class="vb" data-k="0" aria-pressed="true">Ubranie</button><button type="button" class="vb" data-k="1" aria-pressed="false" title="Postać bez ubrań, z liniami pomocniczymi: najpierw ustaw sylwetkę">Kukła</button></div></div>
+  <div class="views"><div class="view" id="pCal" aria-label="Cała postać z przodu"></div><div class="view" id="pProf" aria-label="Cała postać z profilu"></div></div>
+  <div class="views3"><div class="view" id="pPor" aria-label="Popiersie"></div><div class="view" id="pTw" aria-label="Twarz z przodu"></div><div class="view" id="pTwP" aria-label="Twarz z profilu"></div></div>
+  <div class="widoki"><div id="widok" class="widok" role="group" aria-label="Widok postaci"><button type="button" class="vb" data-k="0" aria-pressed="true">Ubranie</button><button type="button" class="vb" data-k="1" aria-pressed="false" title="Postać bez ubrań, z liniami pomocniczymi: najpierw ustaw sylwetkę">Kukła</button></div></div>
   <div class="mapy"><div><canvas id="mapa1" width="96" height="30"></canvas><p class="cap">Na mapie: przód, bok, tył, krok</p></div><div><canvas id="mapa2" width="64" height="32"></canvas><p class="cap">Na kaflach, jak w oknie gry</p></div></div>
  </aside>
   <section class="gen" aria-label="Trzy propozycje">
