@@ -27,8 +27,8 @@ function spriteParams(M){const k=M.plec==='k';return {f:k,wide:k&&M.syl==='pelna
 // ---------- postacie startowe ----------
 const BASES=[];
 for(const p of POSTACIE)for(const v of p.w)BASES.push({id:p.id,name:p.name,v:v.k,t:v.t,make:()=>{const C=clone(v.C());C.pose=C.pose||{};return {C,M:mapFromOld(v.m)}}});
-const GAME=[['giermek','Giermek'],['dobromir','Dobromir'],['brunon','Brunon'],['mateusz','Ksiądz Mateusz'],['kupiec','Kupiec'],['rolnik','Rolnik'],['jagna','Jagna (stara)'],['zosia','Zosia'],['marysia','Marysia'],['hanka','Hanka'],['dorota','Dorota'],['agata','Agata'],['kasia','Kasia'],['ewa','Ewa']];
-for(const [k,n] of GAME)BASES.push({id:'gra-'+k,name:n,v:'',t:'z gry',make:()=>{const C=clone(H[k]);C.pose=C.pose||{};C.face.extras=C.face.extras||[];return {C,M:mapFromC(C)}}});
+const GAME=[['giermek','Giermek'],['bogna','Bogna, gospodyni łaźni'],['jagna48','Jagna, córka Bogny'],['stach','Stach, rolnik'],['olek','Olek'],['jakub','Jakub Bednarz'],['dobromir','Dobromir'],['brunon','Brunon'],['mateusz','Ksiądz Mateusz'],['kupiec','Kupiec'],['rolnik','Rolnik'],['jagna','Jagna (stara)'],['zosia','Zosia'],['marysia','Marysia'],['hanka','Hanka'],['dorota','Dorota'],['agata','Agata'],['kasia','Kasia'],['ewa','Ewa']];
+for(const [k,n] of GAME)if(H[k])BASES.push({id:'gra-'+k,name:n,v:'',t:'z gry',make:()=>{const C=clone(H[k]);C.pose=C.pose||{};C.face.extras=C.face.extras||[];return {C,M:mapFromC(C)}}});
 BASES.push({id:'wzor1',name:'Wzór: Propozycja 1',v:'',t:'kukła ze wzoru',make:()=>{const b=BASES.find(x=>x.id==='bogna').make();b.C.body={...b.C.body,...Cialo.WZOR1};b.C.name='Propozycja 1';return b}});  // ciało dokładnie jak wzór, punkt wyjścia do zmian
 const CHARS=[...new Map(BASES.map(b=>[b.id,b.name])).entries()];
 
