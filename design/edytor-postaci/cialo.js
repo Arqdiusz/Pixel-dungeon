@@ -467,7 +467,12 @@ function side(C,eq={}){
  const frontAt=yr=>{const base=yr>=200&&yr<=290?tab(PRFB,yr):tab(PRF,yr,2);return base*fac(LF,yr)+bulF(yr)*kF*SW+Sk.pec*D.Fc*.24*(b=>b*b*(3-2*b))(Math.min(1,bump(yr,lerp(146,176,Sk.pecY),30)*1.6))};  // klatka (mięśnie piersiowe): wysunięcie i wysokość
  const ROWS=PRF.map(r=>r[0]);
  const torsoB=ROWS.filter(y=>y<=286).map(y=>[-backAt(y),ym(y)]), legBr=ROWS.filter(y=>y>286).map(y=>[-backAt(y),ym(y)]);
- const nb=[-NB*1.2,ct-3]; gladz([[-NB*.95,headCY+HH*.98],nb,...torsoB,...legBr],8);  // plecy, pośladek i tył nogi jedną gładką linią
+ const nb=[-NB*1.2,ct-3], nk0=[-NB*.95,headCY+HH*.98]; gladz([nk0,nb,...torsoB,...legBr],8);
+ // kark i górne plecy aż do talii: jeden łagodny łuk (bez garbu pod karkiem i wcięcia pod łopatkami); garb tylko wybrzusza łuk
+ {const up=[nk0,nb,...torsoB.filter(p=>p[1]<=yW)], n=up.length-1;
+  if(n>2){for(let k=0;k<40;k++){const Q=up.map(p=>p[0]);for(let i=1;i<n;i++)up[i][0]=(Q[i-1]+Q[i+1])/2;}
+   const y0=up[0][1], y1=up[n][1];for(let i=1;i<n;i++){const t=(up[i][1]-y0)/(y1-y0||1);up[i][0]-=(1.2+D.hunch*.45)*Math.sin(Math.PI*Math.min(1,t*1.15));}}}
+ gladz([nk0,nb,...torsoB,...legBr],6);  // jeszcze raz całe plecy: łagodne przejście łuku karku w lędźwie  // plecy, pośladek i tył nogi jedną gładką linią
  const legB=[...legBr,[-aw*1.05,257],[-aw*1.3,265],[-aw*.6,GRD]];
  const legF=[[aw+fl-.4,GRD],[aw+fl,265.5],[aw+fl*.55,261.5],[aw*1.1,255],...ROWS.filter(y=>y>286).reverse().map(y=>[frontAt(y),ym(y)])];
  const X=p=>[CX+p[0],p[1]];
@@ -513,7 +518,8 @@ function side(C,eq={}){
  const dk=K.shade(skin,.84), H=headSide(m.F,C.look,eq,Pf), P=C.pose||{}, gs=P.gs??1;
  const HT=`translate(${fx(CX-100*hs+Pf.glowaX)} ${fx(headCY-52*hs+(P.gy||0))}) scale(${hs})`, HS=`translate(100 52) scale(${gs}) translate(-100 -52)`;
  const id='cs'+(Math.random()*1e6|0);
- const yinv=y=>tab(YM.map(([r,q])=>[q,r]),y), U=ubrany(eq)?ubiorS(m,eq,{body,bustD,bBot,armD,SH,Hn,aT,skin,far,near:`rotate(${fx(kr*.5)} ${fx(piv[0])} ${fx(piv[1])})`,fA:y=>frontAt(yinv(y)),bA:y=>backAt(yinv(y))}):null;
+ const BPt=[...torsoB,...legBr].slice().sort((a,b)=>a[1]-b[1]), FP=[...torsoF,...legF.filter(p=>p[1]<ANK)].filter(p=>p[1]>=ym(200)).sort((a,b)=>a[1]-b[1]);  // ubranie po rzeczywistym (wygładzonym) obrysie
+ const yinv=y=>tab(YM.map(([r,q])=>[q,r]),y), U=ubrany(eq)?ubiorS(m,eq,{body,bustD,bBot,armD,SH,Hn,aT,skin,far,near:`rotate(${fx(kr*.5)} ${fx(piv[0])} ${fx(piv[1])})`,fA:y=>FP.length?ixy(FP,y):frontAt(yinv(y)),bA:y=>-ixy(BPt,y)}):null;
  let s=(U?`<defs>${PATS}</defs>`:'')+`<defs><clipPath id="${id}a"><rect x="0" y="${fx(SH[1]+aT*.9)}" width="200" height="300"/></clipPath></defs>`;
  s+=`<ellipse fill="#000" opacity=".25" cx="${fx(100+fl*.3)}" cy="272" rx="${fx(Math.max(28,fl+m.lw+kr*.6))}" ry="6"/>`;
  s+=`<g transform="translate(0 ${fx(dn)}) rotate(${Pf.pochyl} 100 268)">`;
