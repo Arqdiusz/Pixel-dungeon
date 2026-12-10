@@ -30,6 +30,7 @@ select,input[type=number],input[type=search],textarea{font:16px 'Alegreya Sans',
 .btn.small{min-height:36px;font-size:14px;padding:0 10px}
 .tbtn{background:transparent;color:var(--onbg);border-color:var(--onbgmut)}
 .tbtn:disabled{opacity:.45;cursor:default}
+.tbtn[aria-pressed=true]{background:var(--onbg);color:var(--leather)}
 #warianty{display:flex;flex-wrap:wrap;gap:4px}
 .vb{background:transparent;color:var(--onbg);border-color:var(--onbgmut)}
 .vb[aria-pressed=true]{background:var(--onbg);color:var(--leather)}
@@ -62,7 +63,7 @@ select,input[type=number],input[type=search],textarea{font:16px 'Alegreya Sans',
 .panel{padding:12px max(2vw,12px) 40px}
 .szuk{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .szuk input{flex:1}
-.skr{display:flex;gap:6px;align-items:flex-start;font-size:13px;margin:0 0 10px;color:var(--onbg)}
+.skr{display:flex;gap:6px;align-items:flex-start;font-size:13px;margin:0 0 10px;color:var(--ink)}
 .skr input{margin-top:2px}
 .row.poza .num{border-color:var(--wax-fg);color:var(--wax-fg);font-weight:700}
 .row.poza label{color:var(--wax-fg)}
@@ -116,6 +117,7 @@ textarea{width:100%;min-height:90px;font-size:13px;font-family:ui-monospace,mono
  <label for="postac">Postać</label><select id="postac"></select>
  <div id="warianty" role="group" aria-label="Wariant startowy"></div>
  <button type="button" class="tbtn" id="cofnij" title="Ctrl+Z">Cofnij</button><button type="button" class="tbtn" id="ponow" title="Ctrl+Shift+Z">Ponów</button>
+ <button type="button" class="tbtn" id="kukla" aria-pressed="false" title="Postać bez ubrań, z liniami pomocniczymi: najpierw ustaw sylwetkę">Kukła</button>
  <div id="motyw" role="group" aria-label="Motyw strony"><button type="button" data-t="auto">Auto</button><button type="button" data-t="jasny">Jasny</button><button type="button" data-t="ciemny">Ciemny</button></div>
 </header>
 <div class="wrap">

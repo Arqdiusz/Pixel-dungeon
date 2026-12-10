@@ -26,7 +26,7 @@ function spriteParams(M){const k=M.plec==='k';return {f:k,wide:k&&M.syl==='pelna
 
 // ---------- postacie startowe ----------
 const BASES=[];
-for(const p of POSTACIE)for(const v of p.w)BASES.push({id:p.id,name:p.name,v:v.k,t:v.t,make:()=>({C:Object.assign(v.C(),{pose:{}}),M:mapFromOld(v.m)})});
+for(const p of POSTACIE)for(const v of p.w)BASES.push({id:p.id,name:p.name,v:v.k,t:v.t,make:()=>({C:Object.assign(clone(v.C()),{pose:{}}),M:mapFromOld(v.m)})});
 const GAME=[['giermek','Giermek'],['dobromir','Dobromir'],['brunon','Brunon'],['mateusz','Ksiądz Mateusz'],['kupiec','Kupiec'],['rolnik','Rolnik'],['jagna','Jagna (stara)'],['zosia','Zosia'],['marysia','Marysia'],['hanka','Hanka'],['dorota','Dorota'],['agata','Agata'],['kasia','Kasia'],['ewa','Ewa']];
 for(const [k,n] of GAME)BASES.push({id:'gra-'+k,name:n,v:'',t:'z gry',make:()=>{const C=clone(H[k]);C.pose={};C.face.extras=C.face.extras||[];return {C,M:mapFromC(C)}}});
 const CHARS=[...new Map(BASES.map(b=>[b.id,b.name])).entries()];
@@ -43,7 +43,7 @@ function TFC(part,pair,sub){const b=`C.face.tf.${part}${sub||''}`;return pair?[
   R(b+'.sx','Szerokość',.4,2,.01,1),R(b+'.sy','Wysokość kształtu',.4,2,.01,1),R(b+'.r','Obrót wokół własnej osi (°)',-60,60,1,0),R(b+'.o','Obrót wokół środka twarzy (°)',-40,40,1,0)]
  :[R(b+'.x','Przesunięcie w poziomie',-12,12,.1,0),R(b+'.y','Przesunięcie w pionie (+ w dół)',-12,12,.1,0),R(b+'.s','Wielkość',.4,2,.01,1),
   R(b+'.sx','Szerokość',.4,2,.01,1),R(b+'.sy','Wysokość kształtu',.4,2,.01,1),R(b+'.r','Obrót wokół własnej osi (°)',-60,60,1,0),R(b+'.o','Obrót wokół środka twarzy (°)',-40,40,1,0)]}
-const EYES=[['mruz','zmrużone (rodzinne)'],['doe','sarnie'],['round','okrągłe'],['bright','błyszczące'],['hero','spod powiek'],['narrow','kreski'],['sleepy','senne'],['happy','roześmiane'],['wide','wytrzeszczone'],['angry','gniewne'],['cross','zez'],['patch','opaska']];
+const EYES=[['migdal','rysowane: migdałowe'],['duze','rysowane: duże, łagodne'],['kocie','rysowane: kocie'],['opadajace','rysowane: opadające'],['bystre','rysowane: bystre'],['spokojne','rysowane: półprzymknięte'],['mruz','zmrużone (rodzinne)'],['doe','sarnie'],['round','okrągłe'],['bright','błyszczące'],['hero','spod powiek'],['narrow','kreski'],['sleepy','senne'],['happy','roześmiane'],['wide','wytrzeszczone'],['angry','gniewne'],['cross','zez'],['patch','opaska']];
 const MOUTHS=[['lips','usta pełne'],['lipsSmile','usta w uśmiechu'],['laugh','śmiech'],['smile','uśmiech'],['halfsmile','półuśmiech'],['smirk','krzywy uśmiech'],['flat','prosta linia'],['frown','smutne'],['grin','szeroki uśmiech'],['chad','zęby'],['tooth','jeden ząb'],['gape','rozdziawione'],['snarl','warczenie']];
 const NOSES=[['n_greek','grecki'],['straight','prosty'],['small','mały'],['n_button','guzik'],['n_snub','zadarty'],['n_long','długi'],['n_round','okrągły'],['n_broad','szeroki'],['n_strong','mocny'],['n_roman','rzymski'],['n_hookish','haczykowaty'],['n_broken','złamany'],['n_wings','skrzydełka'],['n_tri','trójkąt'],['n_dots','dziurki'],['n_shadow','cień'],['big','duży'],['hook','orli'],['bulb','kartofel']];
 const HAIRS=[['bun','kok'],['braid','warkocz'],['part','przedziałek, długie'],['wavy','falowane'],['long','długie'],['fringe','grzywka'],['short','krótkie'],['swept','zaczesane'],['messy','zmierzwione'],['tousled','rozczochrane'],['quiff','czub'],['slick','gładkie'],['tonsure','tonsura'],['bald','łysy']];
@@ -54,21 +54,24 @@ const LEFTS=[['none','nic'],['towel','ręcznik'],['bucket','cebrzyk'],['basket',
 const EXTRAS=[['freckles','piegi'],['nosefreckles','piegi na nosie'],['blush','rumieńce'],['dimples','dołeczki'],['mole','pieprzyk'],['cheekbones','kości policzkowe'],['kurze','kurze łapki'],['wrinkles','zmarszczki'],['cleft','dołek w brodzie'],['scar','blizna'],['doublechin','podwójny podbródek'],['unibrow','zrośnięte brwi']];
 
 const GROUPS=[
- {n:'Ciało: wzrost i proporcje',open:1,k:'cialo',c:[R('C.body.h','Wzrost',.7,1.25,.01,1),R('C.body.hs','Wielkość głowy',.75,1.2,.01,.95),R('C.body.nk','Długość szyi',0,10,.1,5),
+ {n:'Ciało: wzrost i proporcje',open:1,k:'cialo',c:[R('C.body.tusza','Tusza całej sylwetki (− szczuplej, + grubiej)',-1,1,.01,0),R('C.body.h','Wzrost',.7,1.25,.01,1),R('C.body.hs','Wielkość głowy',.75,1.2,.01,.95),R('C.body.nk','Długość szyi',0,10,.1,5),
   R('C.body.sh','Barki',18,42,.5,30,FEM),R('C.body.ch','Klatka piersiowa',16,42,.5,28,FEM),R('C.body.wa','Talia',11,34,.5,18,FEM),R('C.body.hp','Biodra',18,46,.5,32,FEM),R('C.body.wy','Wysokość talii',.36,.58,.005,.44,FEM),R('C.body.tum','Brzuszek',0,8,.1,0,FEM),
   R('C.body.sw','Barki',24,68,.5,46,MALE),R('C.body.w','Biodra i pas',12,40,.5,26,MALE),R('C.body.belly','Brzuch',0,26,.5,6,MALE),R('C.body.ct','Wysokość barków',84,108,.5,96,MALE),R('C.body.hy','Wysokość bioder',186,206,.5,196,MALE),
   R('C.body.lw','Grubość nóg (łydki i kolana)',8,26,.5,14),R('C.body.udo','Grubość ud (niezależnie od bioder)',.3,1.6,.01,1,FEM),R('C.body.lgap','Prześwit między udami',0,8,.1,0,FEM),R('C.body.kolX','Rozstaw kolan',-6,8,.1,0,FEM),R('C.body.arm','Grubość rąk',8,32,.5,14),R('C.body.fr','Wielkość dłoni',5,16,.1,9),R('C.body.nw','Szerokość szyi',.6,1.6,.01,1)]},
+ {n:'Wiek',open:1,k:'wiek',c:[S('C.face.age','Wiek',[['mlody','młoda dorosła'],['dojrzaly','dojrzała dorosła'],['stary','staruszka']],s=>C39.ageDefault(s.C.face),FEM),
+  S('C.face.age','Wiek',[['mlody','młody dorosły'],['dojrzaly','dojrzały dorosły'],['stary','staruszek']],s=>C39.ageDefault(s.C.face),MALE),
+  R('C.look.siwy','Siwizna włosów',0,1,.01,s=>({stary:.75,dojrzaly:.12}[s.C.face.age]||0)),
+  {t:'hint',h:'Wiek zmienia twarz sam: zmarszczki, worki pod oczami, siwiznę i postawę. Kształt oczu, nosa, ust i fryzura zostają.'}]},
  {n:'Biust',k:'biust',iff:FEM,c:[S('C.body.btpl','Kształt',[['kule','kule'],['zlaczone','złączone'],['lezki','łezki'],['drobne','drobne'],['rozchylone','rozchylone'],['boczne','boczne'],['smukle','smukłe'],['plytkie','płytkie'],['plaskie','płaskie']],'kule'),R('C.body.bsz','Wielkość',.05,1,.01,.5),
   R('C.body.bgap','Rozstaw na klatce (+ szerzej)',-6,12,.1,s=>(BUST3[s.C.body.btpl]||{}).gap??.6),R('C.body.btilt','Obrót każdej piersi (°, + na boki)',-45,45,1,s=>(BUST3[s.C.body.btpl]||{}).tilt||0),
   R('C.body.blift','Wysokość na klatce (+ w dół)',-10,10,.1,0),R('C.body.bdx','Przesunięcie w poziomie',-8,8,.1,0),R('C.body.bobr','Obrót pary wokół środka klatki (°)',-30,30,1,0),
   R('C.body.bsx','Szerokość kształtu',.5,1.6,.01,1),R('C.body.bsy','Wysokość kształtu',.5,1.6,.01,1),
-  R('C.body.basz','Asymetria wielkości (+ lewa większa)',-.4,.4,.01,0),R('C.body.bdy','Asymetria wysokości (+ prawa niżej)',-6,6,.1,0),
-  B('C.body.bfree','Bez ograniczenia pasem (mogą zejść niżej)')]},
+  R('C.body.basz','Asymetria wielkości (+ lewa większa)',-.4,.4,.01,0),R('C.body.bdy','Asymetria wysokości (+ prawa niżej)',-6,6,.1,0)]},
  {n:'Poza: ręce, nogi, głowa',k:'poza',c:[R('C.pose.rA','Prawa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.rL','Prawa ręka: długość',.6,1.4,.01,1),R('C.pose.lA','Lewa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.lL','Lewa ręka: długość',.6,1.4,.01,1),
   R('C.pose.barkX','Barki: rozstaw',-8,10,.1,0),R('C.pose.barkY','Barki: wysokość (+ w dół)',-8,10,.1,0),R('C.pose.legX','Nogi: rozstaw',-6,10,.1,0),
   R('C.pose.gx','Głowa: przesunięcie w poziomie',-12,12,.1,0),R('C.pose.gy','Głowa: przesunięcie w pionie',-14,14,.1,0),R('C.pose.gr','Głowa: przechylenie (°)',-30,30,1,0),R('C.pose.gs','Głowa: wielkość',.7,1.4,.01,1)]},
  {n:'Głowa i twarz',k:'glowa',c:[R('C.face.hw','Szerokość twarzy',12,22,.1,16),R('C.face.hh','Wysokość twarzy',16,25,.1,20.5),R('C.face.jaw','Szczęka',0,7,.1,0),S('C.face.jawShape','Kształt twarzy',[['','owalna (z gry)'],['square','kanciasta (z gry)'],['oval','owal łagodny'],['round','okrągła'],['heart','serce'],['triangle','trójkąt (gruszka)'],['diamond','romb'],['rectangle','prostokąt'],['long','pociągła']],''),R('C.face.chin','Szerokość brody',.2,.8,.01,.45,s=>!!s.C.face.jawShape),R('C.face.jawW','Szerokość żuchwy',.6,1.2,.01,1,s=>!!s.C.face.jawShape),B('C.face.fem','Rysy kobiece (rzęsy, usta)'),Cc('C.look.skin','Skóra')]},
- {n:'Oczy',open:1,k:'oczy',c:[S('C.face.eyes','Rodzaj',EYES,'mruz'),R('C.face.mruz','Siła zmrużenia',0,1,.01,.7,s=>s.C.face.eyes==='mruz'),Cc('C.face.eyeCol','Kolor tęczówki',s=>['mruz','doe'].includes(s.C.face.eyes)),{t:'pair',part:'oczy'},...TFC('oczy',1)]},
+ {n:'Oczy',open:1,k:'oczy',c:[S('C.face.eyes','Rodzaj',EYES,'mruz'),R('C.face.mruz','Siła zmrużenia',0,1,.01,.7,s=>s.C.face.eyes==='mruz'),Cc('C.face.eyeCol','Kolor tęczówki',s=>['mruz','doe','migdal','duze','kocie','opadajace','bystre','spokojne'].includes(s.C.face.eyes)),{t:'pair',part:'oczy'},...TFC('oczy',1)]},
  {n:'Brwi',k:'brwi',c:[S('C.face.browShape','Kształt',[['','proste'],['arch','łuk']],''),R('C.face.brow','Nachylenie (− gniewne, + zmartwione)',-1.2,1.2,.01,0),R('C.face.browW','Grubość',.8,3.4,.05,1.6),R('C.face.browUp','Uniesienie',-3,5,.1,0),R('C.face.browArch','Uniesiona prawa brew',0,4,.1,0),{t:'pair',part:'brwi'},...TFC('brwi',1)]},
  {n:'Nos',k:'nos',c:[S('C.face.nose','Rodzaj',NOSES,'n_greek'),...TFC('nos',0)]},
  {n:'Usta',k:'usta',c:[S('C.face.mouth','Rodzaj',MOUTHS,'lips'),Cc('C.face.lipCol','Kolor ust'),...TFC('usta',0)]},
@@ -113,12 +116,15 @@ function buildVariants(){
 
 // ---------- rysowanie ----------
 const sized=(svg,vb)=>{let s=svg.replace('<svg','<svg width="100%" height="100%" preserveAspectRatio="xMidYMid meet"');if(vb)s=s.replace(/viewBox="[^"]*"/,`viewBox="${vb}"`);return s};
-const noHands=C=>({...C.eq,weapon:'none',left:'none'});
+// kukła: widok bez ubrań (strój w ustawieniach zostaje, zmienia się tylko rysunek)
+const KK='edytor-postaci-kukla';let KUK=false;try{KUK=localStorage.getItem(KK)==='1'}catch(e){}
+const eqView=C=>KUK?{...C.eq,armor:'kukla',pants:'kukla',boots:'kukla',helm:'none',weapon:'none',left:'none',apron:false,keys:undefined,rolled:false,col:undefined,skirt:undefined,_guides:true}:C.eq;
+const noHands=C=>({...eqView(C),weapon:'none',left:'none',_guides:false});
 const faceSvg=C=>{const svg=C39.figure(C,noHands(C),'portrait'),m=svg.match(/viewBox="([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+)"/);if(!m)return sized(svg);const [x,y,w]=[+m[1],+m[2],+m[3]];return sized(svg,`${(x+w*.16).toFixed(1)} ${(y+w*.04).toFixed(1)} ${(w*.68).toFixed(1)} ${(w*.68).toFixed(1)}`)};
 let raf=0;function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw0)}
 function draw0(){
  const C=st.C;
- $('pCal').innerHTML=sized(C39.figure(C,C.eq));
+ $('pCal').innerHTML=sized(C39.figure(C,eqView(C)));
  $('pPor').innerHTML=sized(C39.figure(C,noHands(C),'portrait'));
  $('pTw').innerHTML=faceSvg(C);
  drawMap();
@@ -144,7 +150,7 @@ const fmt=(v,st0)=>{const d=st0>=1?0:st0>=.1?1:2;return Number(v).toFixed(d)};
 function ctlHTML(c,i){
  const id='k'+i, v=get(st,c.p);
  if(c.t==='r'){const val=v??DV(c,st),[mn,mx]=lim(c);return `<div class="row${poza(c,val)?' poza':''}" data-i="${i}"><label for="${id}">${esc(c.l)}</label><input type="range" id="${id}" min="${mn}" max="${mx}" step="${c.st}" value="${val}"><input type="number" class="num" aria-label="${esc(c.l)}, wartość" min="${mn}" max="${mx}" step="${c.st}" value="${fmt(val,c.st)}"><button type="button" class="rs" title="Domyślnie" aria-label="${esc(c.l)}: wartość domyślna">↺</button></div>`}
- if(c.t==='s'){const val=v??c.def??'';return `<div class="row sel" data-i="${i}"><label for="${id}">${esc(c.l)}</label><select id="${id}">${c.o.map(([a,b])=>`<option value="${esc(a)}"${String(val)===String(a)?' selected':''}>${esc(b)}</option>`).join('')}</select></div>`}
+ if(c.t==='s'){const val=v??DV(c,st)??'';return `<div class="row sel" data-i="${i}"><label for="${id}">${esc(c.l)}</label><select id="${id}">${c.o.map(([a,b])=>`<option value="${esc(a)}"${String(val)===String(a)?' selected':''}>${esc(b)}</option>`).join('')}</select></div>`}
  if(c.t==='c'){return `<div class="row col" data-i="${i}"><label for="${id}">${esc(c.l)}</label><input type="color" id="${id}" value="${toHex(v||'#c8b88f')}"><span class="hex">${toHex(v||'#c8b88f')}</span></div>`}
  if(c.t==='b'){return `<div class="row chk" data-i="${i}"><label><input type="checkbox" id="${id}"${v?' checked':''}> ${esc(c.l)}</label></div>`}
  return '';
@@ -159,6 +165,7 @@ function buildControls(){
     if(on){x+=`<p class="sub">Lewe (na obrazku po lewej):</p>`;}return x}
    if(c.t==='x')return `<div class="extras">${EXTRAS.map(([k,l])=>`<label><input type="checkbox" class="ex" value="${k}"${(st.C.face.extras||[]).includes(k)?' checked':''}> ${esc(l)}</label>`).join('')}</div>`;
    if(c.t==='keys')return st.C.body.v2?`<div class="row chk"><label><input type="checkbox" class="keys"${st.C.eq.keys?' checked':''}> Pęk kluczy przy pasie</label></div>`+(st.C.eq.keys?ctlHTML(Cc('C.eq.keys','Kolor kluczy'),CTL.push(Cc('C.eq.keys','Kolor kluczy'))-1):''):'';
+   if(c.t==='hint')return `<p class="hint">${esc(c.h)}</p>`;
    if(c.t==='mapcol')return `<div class="row"><button type="button" class="btn" id="mapZPortretu">Weź kolory i sylwetkę z portretu</button></div>`;
    const i=CTL.push(c)-1;return ctlHTML(c,i)}).join('');
   // dla par rozdzielonych: zestaw dla prawej strony
@@ -230,7 +237,7 @@ function mutate(src,scope,str){
 }
 function propozycje(){
  const sc=$('zakres').value,str=+$('sila').value;props=[0,1,2].map(()=>mutate(st,sc,str));
- $('props').innerHTML=props.map((p,i)=>`<figure class="prop"><div class="pf">${sized(C39.figure(p.C,p.C.eq))}</div><div class="pt">${faceSvg(p.C)}</div><figcaption><button type="button" class="btn small" data-p="${i}">Weź propozycję ${i+1}</button></figcaption></figure>`).join('');
+ $('props').innerHTML=props.map((p,i)=>`<figure class="prop"><div class="pf">${sized(C39.figure(p.C,eqView(p.C)))}</div><div class="pt">${faceSvg(p.C)}</div><figcaption><button type="button" class="btn small" data-p="${i}">Weź propozycję ${i+1}</button></figcaption></figure>`).join('');
 }
 $('generuj').addEventListener('click',propozycje);
 $('props').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;push();st=props[+b.dataset.p];props=[];$('props').innerHTML='<p class="hint">Wzięte. Możesz wygenerować kolejne trzy od tej wersji.</p>';buildControls();draw()});
@@ -258,5 +265,9 @@ motyw();
 let start='bogna';try{start=localStorage.getItem(KEY+'ostatnia')||'bogna'}catch(e){}
 if(!CHARS.some(c=>c[0]===start))start='bogna';
 load(start,null,false);hist=[];undoBtns();
+// ---------- przełącznik kukły ----------
+{const b=$('kukla');const upd=()=>{b.setAttribute('aria-pressed',KUK)};upd();
+ b.addEventListener('click',()=>{KUK=!KUK;try{localStorage.setItem(KK,KUK?'1':'0')}catch(e){};upd();draw();if(props.length)propozycje()});}
 window.EDYTOR={get st(){return st},load,mutate};
 }
+
