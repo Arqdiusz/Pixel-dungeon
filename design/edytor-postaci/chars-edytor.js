@@ -1312,7 +1312,7 @@ function profile(C,eq){
  s+=`<g clip-path="url(#${id}t)">${det}</g>`;
  if(!nude&&eq.apron&&V2) s+=`<path ${o(eq.apronCol||'#efe7d2')} d="M${fx(cx+Dw*.6)} ${fx(wy+1)}Q${fx(cx+Dw+tum+5)} ${fx(hipY)} ${fx(cx+Math.max(Dh,Dw+tum)+12)} 238l-5 1Q${fx(cx+Dw+tum+1)} ${fx(hipY+4)} ${fx(cx+Dw*.4)} ${fx(wy+3)}Z"/>`;
  // głowa
- const Hh=profHead(F,Lk,eq,Pf,nude), gx=(C.pose&&C.pose.gx)||0, gy=(C.pose&&C.pose.gy)||0, gs=(C.pose&&C.pose.gs)??1;
+ const Hh=(window.Cialo?Cialo.headSide:profHead)(F,Lk,eq,Pf,nude), gx=(C.pose&&C.pose.gx)||0, gy=(C.pose&&C.pose.gy)||0, gs=(C.pose&&C.pose.gs)??1;
  const HT=`translate(${(cx-100*hs+Pf.glowaX).toFixed(2)} ${(headCY-52*hs+gy).toFixed(2)}) scale(${hs})`, HS=`translate(100 52) scale(${gs}) translate(-100 -52)`;
  s+=`<g transform="${HT}"><g transform="${HS}">${Hh.back}</g></g>`;
  s+=`<g class="glowa-p" transform="${HT}"><g transform="${HS}"><g class="glowa">${Hh.head}</g></g></g>`;
