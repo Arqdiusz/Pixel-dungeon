@@ -59,11 +59,13 @@ window.Kadry = (() => {
       fem: true, jawShape: 'square', chin: .21, jawW: .79, browArch: 0, browUp: -1.7 },
     look: { skin: K('b-skora'), hair: K('b-wlosy'), style: 'bun', beard: null, siwy: .11 },
     pose: { rA: 6, rL: .97, lA: 11, lL: 1.03, barkX: 2.5, barkY: .4, legX: .3, gx: -.4, gy: -.1, gr: -5, gs: .95 } });
+  // Giermek według aktualnych ustawień Arka z edytora (10.12, 18:34)
   const GIERMEK = () => ({ name: 'Giermek',
-    body: { sw: 37.9, w: 26.7, belly: 7, hy: 180.6, lw: 18.8, arm: 12.3, fr: 10.4, hs: 1.105, nk: 9, h: 1.1, nw: 1.03, tusza: -.07, ct: 96.9 },
-    face: { hw: 15.3, hh: 21.5, jaw: 4.4, jawW: .82, jawShape: 'square', chin: .38, eyes: 'hero', brow: -.41, browW: 2.5, browArch: 1.9, mouth: 'halfsmile', nose: 'n_roman', ears: 1, extras: ['cleft', 'freckles'], tf: { oczy: { d: -.8, sy: 1.23, r: -12, o: 5 } }, browUp: -1.7 },
+    body: { sw: 35, w: 20, belly: 2.5, ct: 102, hy: 180, lw: 15.5, arm: 18, fr: 13.9, hs: 1.05, nk: 8, h: 1.06, nw: 1.14, tusza: .38, pec: 1.49, pecY: 0, klG: 1.1, mies: .81, ledz: .32, brzY: .24, brzOp: .14, pos: 1.76, obrys: 2.8, posY: .53, posOp: .51, lydY: .35, kost: 1.33 },
+    face: { hw: 16.3, hh: 22, jaw: 0, jawW: .8, jawShape: 'square', chin: .4, eyes: 'hero', brow: -.15, browW: 2.5, browArch: 1.6, mouth: 'halfsmile', nose: 'n_roman', ears: 1, extras: ['freckles', 'cleft'], tf: {} },
     look: { skin: K('g-skora'), hair: K('g-wlosy'), style: 'short', beard: 'jawline' },
-    pose: { rA: -4, rL: 1.08, lA: 4, barkX: 1.8, barkY: -9.2, gx: -2.8, gr: 6, gs: .86 } });
+    pose: { barkX: -2.9, barkY: -.4 },
+    profil: { tulow: .83, plecy: 2.21, unies: 0, stopa: 1.2, glowaX: .6, pochyl: 1 } });
   const zm = (C, look = {}, pose = {}, face = {}) => ({ ...C, look: { ...C.look, ...look }, pose: { ...C.pose, ...pose }, face: { ...C.face, ...face } });
   // pełniejsze biodra i pośladki dojrzałej kobiety (prośba Arka 10.12): do kadrów nago tyłem i do cieni
   const pelna = C => ({ ...C, body: { ...C.body, hp: C.body.hp + 5, udo: (C.body.udo || 1) + .1, lgap: 0 } });
@@ -231,7 +233,7 @@ window.Kadry = (() => {
     const hipY = 272 + (m.yH - 4 - 272) * h, zg = (o.zgiecie || 0) * (o.lewo ? -1 : 1), id = pre + 'zg' + (uid++);
     let tresc = svg;
     if (zg) { defs.push(`<clipPath id="${id}d"><rect x="-60" y="${(hipY - 3).toFixed(1)}" width="320" height="400"/></clipPath><clipPath id="${id}g"><rect x="-60" y="-200" width="320" height="${(hipY + 204).toFixed(1)}"/></clipPath>`);
-      tresc = `<g clip-path="url(#${id}d)">${svg}</g><g transform="rotate(${zg} 100 ${hipY.toFixed(1)})"><g clip-path="url(#${id}g)">${svg}</g></g><ellipse cx="100" cy="${hipY.toFixed(1)}" rx="${(m.D.Bh * h * 1.2).toFixed(1)}" ry="${(m.D.Bh * h * .7).toFixed(1)}"/>`; }
+      tresc = `<g clip-path="url(#${id}d)">${svg}</g><g transform="rotate(${zg} 100 ${hipY.toFixed(1)})"><g clip-path="url(#${id}g)">${svg}</g></g><ellipse cx="100" cy="${hipY.toFixed(1)}" rx="${(Math.max(m.D.Bh, m.D.Fh) * h * 1.15).toFixed(1)}" ry="${(m.D.Bh * h * .9).toFixed(1)}"/>`; }
     // punkt z układu postaci (twarz w prawo) do kadru
     const pk = (p) => {
       const r = (o.pochyl || 0) * Math.PI / 180; let x = 100 + (p[0] - 100) * Math.cos(r) - (p[1] - 268) * Math.sin(r), y = 268 + (p[0] - 100) * Math.sin(r) + (p[1] - 268) * Math.cos(r);
