@@ -143,18 +143,20 @@ function centerHead(el,face){const svg=el.querySelector('svg'),g=svg&&svg.queryS
  const M=svg.getScreenCTM().inverse().multiply(g.getScreenCTM()),pts=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>[M.a*x+M.c*y+M.e,M.b*x+M.d*y+M.f]);
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.min(Math.max(...ys),y0+(x1-x0)*1.25),cxh=(x0+x1)/2,cyh=(y0+y1)/2;  // długi warkocz nie powiększa kadru głowy
  const v=svg.getAttribute('viewBox').split(' ').map(Number);
- if(face){const S=Math.max(x1-x0,y1-y0)*1.32;svg.setAttribute('viewBox',`${(cxh-S/2).toFixed(1)} ${(cyh-S*.46).toFixed(1)} ${S.toFixed(1)} ${S.toFixed(1)}`);}
+ if(face){const S=Math.max(x1-x0,y1-y0)*1.32*(face>1?face/1.32:1);svg.setAttribute('viewBox',`${(cxh-S/2).toFixed(1)} ${(cyh-S*(face>1?.36:.46)).toFixed(1)} ${S.toFixed(1)} ${S.toFixed(1)}`);}
  else svg.setAttribute('viewBox',`${(cxh-v[2]/2).toFixed(1)} ${Math.min(v[1],y0-v[3]*.05).toFixed(1)} ${v[2]} ${v[3]}`);}
 let raf=0;function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw0)}
 function draw0(){
  const C=st.C;
  $('pCal').innerHTML=sized(KUK?Cialo.front(C,eqView(C)):C39.figure(C,eqView(C)));  // kukła: wspólny model ciała (cialo.js)
  $('pProf').innerHTML=sized(KUK?Cialo.side(C,eqView(C)):C39.profile(C,eqView(C)));
- $('pPor').innerHTML=sized(C39.figure(C,noHands(C),'portrait'));
- $('pTw').innerHTML=faceSvg(C);
- $('pTwP').innerHTML=sized(C39.profile(C,noHands(C)));
+ // kukła: popiersie, twarz i profil twarzy z tego samego modelu co duże podglądy (stary silnik rysował biust inaczej)
+ const nh={...noHands(C),_guides:false};
+ $('pPor').innerHTML=sized(KUK?Cialo.front(C,nh):C39.figure(C,nh,'portrait'));
+ $('pTw').innerHTML=KUK?sized(Cialo.front(C,nh)):faceSvg(C);
+ $('pTwP').innerHTML=sized(KUK?Cialo.side(C,nh):C39.profile(C,nh));
  centerHead($('pTwP'),1);
- centerHead($('pPor'),0);centerHead($('pTw'),1);
+ if(KUK)centerHead($('pPor'),1.75);else centerHead($('pPor'),0);centerHead($('pTw'),1);
  drawMap();
  $('eksport').value=exportText();save();
 }
