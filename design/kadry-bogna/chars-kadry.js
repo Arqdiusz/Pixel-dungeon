@@ -1,4 +1,4 @@
-/* chars-kadry.js — kopia design/edytor-postaci/chars-edytor.js (gałąź edytora, 10.12); zmiany: eksport face, hairBack, helm, prepC, TF (głowy do kadrów) i oczy 'sen' (zamknięte). */
+/* chars-kadry.js — kopia design/edytor-postaci/chars-edytor.js (gałąź edytora, 10.12); zmiany: eksport face, hairBack, helm, prepC, TF, hand; oczy 'sen' (zamknięte); dłonie bez znaków palców; widok z tyłu eq._tyl (tył głowy, włosy na plecach, plecy kukły bez szczegółów przodu). */
 /* chars-edytor.js — kopia dla edytora: + przesunięcia części twarzy (F.tf) i poza (C.pose). Poprzednio: chars-proj.js — kopia chars-v39.js z gry z łatkami projektu (oczy 'mruz', extras 'kurze', eq.kerch, eq.apronCol także w 'farmer', eq.keys). */
 /* chars-v39.js — postacie wektorowe (SVG) w grze: portrety na osi tury, całe postacie na kartach.
  * Silnik rysowania z makiet (.scratch), zamknięty w module, żeby nie zderzał się z globalami gry. */
@@ -461,6 +461,16 @@ function headShape(F){const {hw,hh,jaw}=F;
  if(F.jawShape==='square'){const j=F.jawW||1,cw=hw*(F.chin||.45)*j,jw=hw*j+jaw*.2;return `M${100-hw} 50Q${100-hw} ${52-hh} 100 ${52-hh}Q${100+hw} ${52-hh} ${100+hw} 50Q${100+hw} ${52+hh*.3} ${100+jw} ${52+hh*.55}Q${100+jw} ${52+hh*.8} ${100+hw*.82*j} ${52+hh*.86}L${100+cw} ${52+hh+1}Q100 ${52+hh+1.6} ${100-cw} ${52+hh+1}L${100-hw*.82*j} ${52+hh*.86}Q${100-jw} ${52+hh*.8} ${100-jw} ${52+hh*.55}Q${100-hw} ${52+hh*.3} ${100-hw} 50Z`}
  return `M${100-hw} 50Q${100-hw} ${52-hh} 100 ${52-hh}Q${100+hw} ${52-hh} ${100+hw} 50Q${100+hw+jaw*.3} ${52+hh*.7} ${100+hw*.5+jaw} ${52+hh*.92}Q100 ${52+hh+2} ${100-hw*.5-jaw} ${52+hh*.92}Q${100-hw-jaw*.3} ${52+hh*.7} ${100-hw} 50Z`}
 const LONGS=['long','part','fringe','wavy'], ACC=['wreath','kerchief','ribbon'];
+// kadry: tył głowy (uszy, czaszka we włosach, kok) i długie włosy na plecach
+function tylGlowy(F,Lk,eq){const {hw,hh}=F, er=3.2*(F.ears||1);
+ let s=`<ellipse ${o(Lk.skin)} cx="${100-hw-1.2}" cy="56" rx="${er}" ry="${er*1.5}"/><ellipse ${o(Lk.skin)} cx="${100+hw+1.2}" cy="56" rx="${er}" ry="${er*1.5}"/>`;
+ s+=`<path ${o(Lk.skin)} d="M${100-hw*.42} 70V${52+hh+6}H${100+hw*.42}V70Z"/>`;
+ s+=`<path ${o(Lk.hair)} d="${headShape(F)}"/><path ${ln('#000',.22,1.1)} d="M${100-hw*.5} ${52+hh*.55}Q100 ${52+hh*.75} ${100+hw*.5} ${52+hh*.55}"/>`;
+ if(Lk.style==='bun'&&eq.helm!=='kerchief') s+=`<circle ${o(Lk.hair)} cx="100" cy="${52-hh*.2}" r="9"/>`;
+ if(Lk.style==='short'||Lk.style==='messy') s+=`<path ${ln('#000',.25,1.1)} d="M${100-hw*.6} ${52+hh*.2}Q100 ${52+hh*.4} ${100+hw*.6} ${52+hh*.2}"/>`;
+ return s;}
+function tylWlosy(F,Lk){const {hw,hh}=F;
+ return `<path ${o(Lk.hair)} d="M${100-hw-2} 44Q${100-hw-6} 74 ${100-hw*.7} ${104}Q100 ${110} ${100+hw*.7} ${104}Q${100+hw+6} 74 ${100+hw+2} 44Q100 ${52-hh-7} ${100-hw-2} 44Z"/><path ${ln('#000',.22,1.1)} d="M${100-hw*.4} 60Q${100-hw*.5} 84 ${100-hw*.35} 102M100 58V106M${100+hw*.4} 60Q${100+hw*.5} 84 ${100+hw*.35} 102"/>`;}
 function hairBack(F,Lk,eq){
  if(eq.helm==='great')return '';
  const {hw,hh}=F;
@@ -818,11 +828,9 @@ function prepC(C){
 // fist = pięść na rękojeści (palce owinięte poziomymi kreskami, kciuk łukiem na wierzchu). side: +1 gdy środek ciała jest po prawej.
 function hand(x,y,fr,skin,side,mode){x=+x;y=+y;const P=(a,b)=>`${fx(x+side*a*fr)} ${fx(y+b*fr)}`, L=op=>`fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="1.1" stroke-linecap="round" ${NS}`;
  if(mode==='fist') return `<circle ${o(skin)} cx="${fx(x)}" cy="${fx(y)}" r="${fr}"/>`
-  +`<path ${L(.45)} d="M${P(-.72,-.22)}Q${P(-.2,-.32)} ${P(.3,-.18)}M${P(-.8,.18)}Q${P(-.25,.1)} ${P(.28,.22)}M${P(-.62,.56)}Q${P(-.2,.5)} ${P(.22,.6)}"/>`
   +`<path ${L(.5)} d="M${P(.78,-.5)}Q${P(.45,-.78)} ${P(-.05,-.55)}"/>`;
  return `<ellipse ${o(skin)} transform="rotate(${-side*28} ${fx(x+side*fr*.86)} ${fx(y-fr*.2)})" cx="${fx(x+side*fr*.86)}" cy="${fx(y-fr*.2)}" rx="${fx(fr*.36)}" ry="${fx(fr*.6)}"/>`
-  +`<circle ${o(skin)} cx="${fx(x)}" cy="${fx(y)}" r="${fr}"/>`
-  +`<path ${L(.35)} d="M${P(-.18,.96)}L${P(-.12,.5)}M${P(.24,.92)}L${P(.22,.48)}"/>`;}
+  +`<circle ${o(skin)} cx="${fx(x)}" cy="${fx(y)}" r="${fr}"/>`;}
 function figure(C,eq,vb){
  C=prepC(C);
  // Styl „pół-chibi”: większa głowa, krótsze nogi (tułów niżej), krótsza szyja — budowa z parametrów postaci.
@@ -923,6 +931,13 @@ function figure(C,eq,vb){
   if(V2){const nw2=NK.w*.86; h+=`<path ${L1} stroke-opacity=".28" stroke-width="1.2" d="M${fx(cx-nw2+1)} ${fx(ct+2.5)}Q${fx(cx-Bd.sh*.45)} ${fx(ct+1)} ${fx(cx-Bd.sh*.72)} ${fx(ct+3.5)}M${fx(cx+nw2-1)} ${fx(ct+2.5)}Q${fx(cx+Bd.sh*.45)} ${fx(ct+1)} ${fx(cx+Bd.sh*.72)} ${fx(ct+3.5)}"/>`;}  // obojczyki
   if(V2&&(Bd.tum||0)>1.5) h+=`<path ${L1} stroke-opacity="${fx(Math.min(.3,.08+(Bd.tum-1.5)*.04))}" stroke-width="1.2" d="M${fx(cx-Bd.wa*.55)} ${fx(hipY-3)}Q${cx} ${fx(hipY+2)} ${fx(cx+Bd.wa*.55)} ${fx(hipY-3)}"/>`;
   if(!V2) h+=`<path ${L1} stroke-opacity=".28" stroke-width="1.3" d="M${fx(cx-sw*.62)} ${fx(ct+bhN*.34)}Q${fx(cx-sw*.3)} ${fx(ct+bhN*.42)} ${fx(cx-2)} ${fx(ct+bhN*.36)}M${fx(cx+sw*.62)} ${fx(ct+bhN*.34)}Q${fx(cx+sw*.3)} ${fx(ct+bhN*.42)} ${fx(cx+2)} ${fx(ct+bhN*.36)}"/>`;
+  if(eq._tyl){ // kadry: plecy zamiast przodu (kręgosłup, łopatki, dołeczki nad pośladkami, szpara między pośladkami)
+   const wyT=ct+bhN*(Bd.wy||.52), sp=`fill="none" stroke="${INK}" stroke-linecap="round" ${NS}`;
+   h=`<path ${sp} stroke-opacity=".22" stroke-width="1.2" d="M${cx} ${fx(ct+8)}Q${fx(cx+.6)} ${fx(wyT)} ${cx} ${fx(hipY-6)}"/>`
+    +`<path ${sp} stroke-opacity=".2" stroke-width="1.2" d="M${fx(cx-Bd.sh*.62)} ${fx(ct+bhN*.22)}Q${fx(cx-Bd.sh*.4)} ${fx(ct+bhN*.34)} ${fx(cx-Bd.sh*.16)} ${fx(ct+bhN*.26)}M${fx(cx+Bd.sh*.62)} ${fx(ct+bhN*.22)}Q${fx(cx+Bd.sh*.4)} ${fx(ct+bhN*.34)} ${fx(cx+Bd.sh*.16)} ${fx(ct+bhN*.26)}"/>`
+    +`<path ${sp} stroke-opacity=".32" stroke-width="1.2" d="M${fx(cx-5)} ${fx(hipY-7)}q1.2 1.6 2.4 0M${fx(cx+5)} ${fx(hipY-7)}q-1.2 1.6 -2.4 0"/>`
+    +`<path ${sp} stroke-opacity=".38" stroke-width="1.3" d="M${cx} ${fx(hipY-3)}V${fx(hy+1)}"/>`;
+  }
   s+=`<g clip-path="url(#${id})">${h}</g>`+feet;
  }
  let det='';
@@ -942,15 +957,17 @@ function figure(C,eq,vb){
  if(eq.armor==='robe') det+=`<path ${o('#d8c49a')} d="M${cx-sw+2} ${ct+4}Q${cx} ${ct+22} ${cx+sw-2} ${ct+4}Q${cx} ${ct-12} ${cx-sw+2} ${ct+4}Z"/>`;
  if(eq.armor==='plate') det+=`<path ${o(STEEL)} d="${plate}"/><path ${ln('#fff',.5,1.6)} d="M100 ${ct-2}v${bh*.55}"/>`;
  if(!['shirt','farmer','cassock','dress','shift','kukla'].includes(eq.armor)) det+=C.body.v2?`<path ${o(eq.armor==='mail'?'#4a3626':LEATHER)} d="M${fx(bx)} ${fx(beltY-1)}Q${cx} ${fx(beltY+3)} ${fx(bx+bw)} ${fx(beltY-1)}V${fx(beltY+7.5)}Q${cx} ${fx(beltY+11.5)} ${fx(bx)} ${fx(beltY+7.5)}Z"/>`:`<rect ${o(eq.armor==='mail'?'#4a3626':LEATHER)} x="${bx}" y="${beltY}" width="${bw}" height="9"/>`;  // pas na biodrach lekko opada do środka
+ if(eq._tyl) det=eq.armor==='dress'&&C.body.v2?`<path ${ln('#f2ead6',.9,1)} d="M${fx(cx-3)} ${fx(ct+bh*.3)}l6 4.5l-6 4.5l6 4.5l-6 4.5l6 4.5l-6 4.5M${fx(cx+3)} ${fx(ct+bh*.3)}l-6 4.5l6 4.5l-6 4.5l6 4.5l-6 4.5l6 4.5"/>`:'';
  s+=`<g clip-path="url(#${id})">${det}</g>`+(U&&skirtOut&&eq.skirt&&eq.skirt!==colG?`<path fill="none" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round" ${NS} clip-path="url(#${id}h)" d="${body}"/>`:'')+(U?'':`<path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${body}"/>`);
- if(eq.apron&&C.body.v2){const ap=C.body.wa*1.05;s+=`<path ${o(eq.apronCol||'#efe7d2')} d="M${fx(cx-ap)} ${fx(beltY)}C${fx(cx-ap-3)} 200 ${fx(cx-ap-5)} 226 ${fx(cx-ap-4)} 238Q${cx} 242 ${fx(cx+ap+4)} 238C${fx(cx+ap+5)} 226 ${fx(cx+ap+3)} 200 ${fx(cx+ap)} ${fx(beltY)}Z"/>`;}
+ if(eq.apron&&C.body.v2&&!eq._tyl){const ap=C.body.wa*1.05;s+=`<path ${o(eq.apronCol||'#efe7d2')} d="M${fx(cx-ap)} ${fx(beltY)}C${fx(cx-ap-3)} 200 ${fx(cx-ap-5)} 226 ${fx(cx-ap-4)} 238Q${cx} 242 ${fx(cx+ap+4)} 238C${fx(cx+ap+5)} 226 ${fx(cx+ap+3)} 200 ${fx(cx+ap)} ${fx(beltY)}Z"/>`;}
  if((eq.armor==='dress'||eq.armor==='shift')&&C.body.v2) s+=`<path fill="${eq.sash||'#b8433a'}" stroke="${INK}" stroke-width="1.4" ${NS} d="M${fx(cx-C.body.wa-1)} ${fx(beltV2-2)}Q${cx} ${fx(beltV2+1)} ${fx(cx+C.body.wa+1)} ${fx(beltV2-2)}V${fx(beltV2+2.5)}Q${cx} ${fx(beltV2+5.5)} ${fx(cx-C.body.wa-1)} ${fx(beltV2+2.5)}Z"/>`;
- if(eq.keys&&C.body.v2){const kx=+fx(cx+C.body.wa*.78), ky=+fx((eq.armor==='dress'||eq.armor==='shift'?beltV2:beltY+1)+3.5), K=eq.keys;
+ if(eq.keys&&C.body.v2&&!eq._tyl){const kx=+fx(cx+C.body.wa*.78), ky=+fx((eq.armor==='dress'||eq.armor==='shift'?beltV2:beltY+1)+3.5), K=eq.keys;
   s+=`<circle fill="none" stroke="${INK}" stroke-width="3.6" ${NS} cx="${kx}" cy="${ky}" r="3.4"/><circle fill="none" stroke="${K}" stroke-width="1.8" ${NS} cx="${kx}" cy="${ky}" r="3.4"/>`;
   for(const [dx,len,rot] of [[-2.2,13,14],[0,16,0],[2.4,11,-16]]) s+=`<g transform="rotate(${rot} ${kx} ${ky+3})"><path ${o(K)} d="M${kx+dx-1.1} ${ky+2.5}h2.2v${len}h-2.2z"/><path ${o(K)} d="M${kx+dx+1.1} ${ky+len-2}h2.6v2.2h-2.6zM${kx+dx+1.1} ${ky+len-6}h1.8v2h-1.8z"/></g>`;}
  if(!['shirt','farmer','cassock','dress','shift','kukla'].includes(eq.armor)) s+=`<rect ${o(GOLD)} x="95.5" y="${fx(beltY-1.5+(C.body.v2?1:0))}" width="9" height="12" rx="1.5"/>`;
  // głowa
- if(!O) s+=`<g transform="translate(${(cx-100*hs).toFixed(2)} ${(headCY-52*hs).toFixed(2)}) scale(${hs})"><g transform="${HT}">${face(F,Lk,eq)}${TF(F,'nakrycie',helm(eq),100,34,0)}</g></g>`;
+ if(!O) s+=`<g transform="translate(${(cx-100*hs).toFixed(2)} ${(headCY-52*hs).toFixed(2)}) scale(${hs})"><g transform="${HT}">${eq._tyl?tylGlowy(F,Lk,eq):face(F,Lk,eq)}${TF(F,'nakrycie',helm(eq),100,34,0)}</g></g>`;
+ if(!O&&eq._tyl&&LONGS.includes(Lk.style)&&eq.helm!=='great') s+=`<g transform="translate(${(cx-100*hs).toFixed(2)} ${(headCY-52*hs).toFixed(2)}) scale(${hs})"><g transform="${HT}">${tylWlosy(F,Lk,eq)}</g></g>`;
  // ręce
  if(eq.armor==='plate') for(const [px,py] of [SR,SL]) s+=`<ellipse ${o(STEEL)} cx="${px+(px<cx?-4:4)}" cy="${py-4}" rx="${sw*.32}" ry="${sw*.24}"/>`;
  const wS=1+(sw-50)/120;
@@ -977,7 +994,7 @@ function figure(C,eq,vb){
   if(!O) s+=hand(rH[0],rH[1],fr,Lk.skin,1,eq.weapon!=='none'||eq.fist?'fist':'open');
   s+=ARMD(SL,[lH[0],lH[1]-fr*.5],-1)+(O?'':hand(lH[0],lH[1],fr,Lk.skin,-1,left!=='none'||eq.fist?'fist':'open'));
  }
- if(V2&&eq.armor!=='plate'&&!two) s+=bust2(C.body,cx,ct,bh,colG,'fill')+bust2(C.body,cx,ct,bh,colG,'lines',id+'m');  // biust: wypełnienie tym samym materiałem, linie tylko poza rękami  // biust: wypełnienie tym samym materiałem, linie tylko poza rękami
+ if(V2&&eq.armor!=='plate'&&!two&&!eq._tyl) s+=bust2(C.body,cx,ct,bh,colG,'fill')+bust2(C.body,cx,ct,bh,colG,'lines',id+'m');  // biust: wypełnienie tym samym materiałem, linie tylko poza rękami  // biust: wypełnienie tym samym materiałem, linie tylko poza rękami
  if(!O&&left!=='none') s+=`<g transform="translate(${(lH[0]+3+(P.iX||0)).toFixed(1)} ${(lH[1]-4+(P.iY||0)).toFixed(1)}) rotate(${P.iR||0}) scale(${(P.iS??1)}) scale(${(1+(sw-50)/100).toFixed(2)})">${shield(left,Lk)}</g>`;  // tarcza trzymana w lewej dłoni
   if(eq._guides){ // kukła: linie pomocnicze z podpisami (do ustawiania proporcji)
   const B=C.body, gs=V2?(()=>{const wyY=ct+bh*(B.wy||.52), sY=ct+10;return [[sY,'barki'],[Math.min(ct+bh*.3,sY+(wyY-sY)*.55),'klatka'],[wyY,'talia'],[hy-bh*.16,'biodra'],[hy,'krok']]})()
@@ -1197,6 +1214,6 @@ function itemSVG(it,mode='tile'){
  cache.set(key,out);return out;
 }
 const flush=()=>{for(const k of [...cache.keys()])if(k.startsWith('hero:'))cache.delete(k)};
-window.Chars39={face,hairBack,helm,prepC,TF,o,ln,INK,ageDefault,svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,BUST3,figure,weapon,shield,helm,bandit,beast,beastRoll};
+window.Chars39={face,hairBack,helm,prepC,TF,o,ln,INK,hand,headShape,tylGlowy,tylWlosy,ageDefault,svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,BUST3,figure,weapon,shield,helm,bandit,beast,beastRoll};
 
 })();

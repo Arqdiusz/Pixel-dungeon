@@ -2,7 +2,7 @@
  * Głowy z profilem liczonym z ustawień postaci (nos, usta, broda, szczęka, włosy, zarost z edytora postaci),
  * ciało z części: tułów z profilu (biust, brzuch, biodra z body), szyja, ręce i nogi zwężane ku dłoniom i stopom.
  * Części rysowane pełnym kolorem w grupie, przezroczystość ma grupa: zlewają się w jeden cień bez szwów.
- * Układ lokalny: stopy w (0,0), wzrost 186, postać patrzy w lewo (−x). lustro = patrzy w prawo. */
+ * Układ lokalny: stopy w (0,0), proporcje jak figure() z gry, postać patrzy w lewo (−x). lustro = patrzy w prawo. */
 window.Sylwetki = (() => {
   const f1 = v => +(+v).toFixed(1), rad = a => a * Math.PI / 180;
   // kończyna zwężana: punkty [x,y,szerokość]; obrys z zaokrąglonymi stawami
@@ -20,7 +20,6 @@ window.Sylwetki = (() => {
   /* --- profil głowy z ustawień twarzy (F, look). Wysokość 30: czubek y=−30, broda y=0, ucho x≈0, twarz w lewo.
    * Trzy równe piętra twarzy (czoło, nos, usta z brodą), nos, usta, broda i szczęka z ustawień postaci. --- */
   const NOS = { n_long: { d: 1.2, h: 0, z: .4 }, n_roman: { d: 1.15, h: .9, z: 0 }, n_greek: { d: 1, h: 0, z: 0 }, n_button: { d: .7, h: -.4, z: -.6 }, n_broad: { d: .95, h: .2, z: .2 } };
-  const HG = 1; // skala głowy w ciele (30 jednostek przy wzroście 186, jak w grze nieco większa)
   function profil(F, Lk, m) {
     const tf = F.tf || {}, nos = NOS[F.nose] || { d: 1, h: .3, z: 0 }, ns = (tf.nos && tf.nos.s) || 1;
     const us = Math.min(1.6, ((tf.usta && tf.usta.s) || 1) * ((tf.usta && tf.usta.sy) || 1)), ch = F.chin ?? .45, bd = Lk.beard ? .5 : 0;
@@ -62,39 +61,47 @@ window.Sylwetki = (() => {
       + C([13 * k, -138], [13 * k, -148], [9, -153]) + C([4, -156], [-1, -155.4], [-5, -152]) + 'Z';
   }
 
-  /* --- postać z modelu: C = {body, face, look} (jak w edytorze) --- */
+  /* --- postać z modelu: C = {body, face, look} (jak w edytorze). Proporcje jak w figure() z gry (styl pół-chibi:
+   * głowa ×1,45, tułów niżej o 14, szyja ×0,5, stopy na y=272, całość ×body.h). Szablon (stopy 0, krok −87, szyja −150,
+   * broda −157,5, głowa 30) przeliczany na te poziomy; szerokości z body (sw/hp, lw, arm, fr). --- */
   const model = (Cm, m) => {
-    const B = Cm.body, sk = B.fem ? .86 : 1;
-    return { C: Cm, m, prof: profil(Cm.face, Cm.look, m), tul: tulow(B), s0: B.h || 1,
-      szyja: [[1.5, -157.5], [2.5, -150], (m ? 10.5 : 8.6) * (B.nw || 1)], bark: [2, -147.5],
-      biodra: [[-2, -92], [5, -92]], noga: [(B.fem ? 14 * (B.udo || 1) : 13), m ? 8.4 : 7.4, m ? 5.4 : 4.6],
-      reka: [(B.arm || 15) * .62 * sk + 1.5, (B.arm || 15) * .46 * sk + 1.2, (B.fr || 9) * .4 + .8], dlon: m ? 3.8 : 3.2 };
+    const B = Cm.body, F = Cm.face, h = B.h || 1, ct = B.ct + 14, hy = B.hy + 14, hs = (B.hs || 1) * 1.45, nk = (B.nk || 0) * .5;
+    const headCY = ct - nk - (F.hh + 1) * hs, chin = headCY + F.hh * hs, R = y => (272 - y) * h;
+    const kn = [[0, 0], [-87, -R(hy)], [-150, -R(ct)], [-157.5, -R(chin)]];
+    const Y = y => { if (y >= 0) return y; for (let i = 1; i < kn.length; i++) if (y >= kn[i][0]) { const [a0, b0] = kn[i - 1], [a1, b1] = kn[i]; return b0 + (y - a0) * (b1 - b0) / (a1 - a0); } const [a1, b1] = kn[kn.length - 1]; return b1 + (y - a1) * (b1 - kn[kn.length - 2][1]) / (a1 - kn[kn.length - 2][0]); };
+    const szer = B.fem ? 2 * Math.max(B.hp || 34, B.sh || 26) : 2 * (B.sw || 31), gl = .6 * szer * h, kt = gl / (B.fem ? 31 : 27.5);
+    const map = d => { let i = 0, xv = 0; return d.replace(/-?\d+(\.\d+)?/g, v => { if (i++ % 2 === 0) { xv = +v; return v; } return v; }).replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => f1(x * kt) + ' ' + f1(Y(+y))); };
+    const P = ([x, y]) => [f1(x * kt), f1(Y(y))];
+    const hg = 2 * F.hh * hs * h / 30, lw = (B.lw || 16) * h, ar = (B.arm || 14) * h;
+    return { C: Cm, m, prof: profil(F, Cm.look, m), tul: map(tulow(B)), Y, P, hg, kt, krokY: Y(-88), s0: 1,
+      szyja: [P([1.5, -157.5]), P([2.5, -150]), 7 * hs * (B.nw || 1) * 1.7 * h], bark: P([2, -147.5]),
+      biodra: [P([-2, -92]), P([5, -92])], noga: [lw * .95, lw * .62, lw * .48],
+      reka: [ar * .95, ar * .78, ar * .66], dlon: (B.fr || 10) * h * .95 };
   };
-  // transformacje: ciało (pozycja, skala, lustro), tułów obrócony wokół bioder, głowa wokół szczytu szyi
-  const glowaTr = (M) => { const [nx, ny] = M.szyja[0]; return { nx, ny }; };
   // punkt (x,y) z układu głowy do świata
   function wGlowie(M, o, p) {
     const s = o.s * M.s0, lx = o.lustro ? -1 : 1, [nx, ny] = M.szyja[0];
-    let x = p[0] * HG + nx - 1, y = p[1] * HG + ny + 1.5;
+    let x = p[0] * M.hg + nx - 1, y = p[1] * M.hg + ny + 1.5;
     const rot = (x0, y0, a, cx, cy) => { const c = Math.cos(rad(a)), sn = Math.sin(rad(a)); return [cx + (x0 - cx) * c - (y0 - cy) * sn, cy + (x0 - cx) * sn + (y0 - cy) * c]; };
-    [x, y] = rot(x, y, o.glowaRot || 0, nx, ny); [x, y] = rot(x, y, o.tulowRot || 0, 0, -88);
+    [x, y] = rot(x, y, o.glowaRot || 0, nx, ny); [x, y] = rot(x, y, o.tulowRot || 0, 0, M.krokY);
     return [o.x + x * s * lx, o.y + y * s];
   }
+  // świat → układ postaci (już przeliczony na proporcje modelu; ręce podaje się w tym układzie)
   const lok = (M, o, X, Y) => [(X - o.x) / (o.s * M.s0 * (o.lustro ? -1 : 1)), (Y - o.y) / (o.s * M.s0)];
-  // o: {x, y, s, lustro, nogi:[[kolano, kostka, pieta?]x2], rece:[[łokieć, dłoń]x2], tulowRot, glowaRot, bezNog}
+  // o: {x, y, s, lustro, nogi:[[kolano, kostka, pieta?]x2] w szablonie, rece:[[łokieć, dłoń]x2] w układzie postaci, tulowRot, glowaRot, bezNog}
   function postac(M, o) {
-    const s = o.s * M.s0, sx = s * (o.lustro ? -1 : 1);
+    const s = o.s * M.s0, sx = s * (o.lustro ? -1 : 1), kl = M.kt * .8;
     let nogi = '';
-    if (!o.bezNog) o.nogi.forEach(([kol, kos, pieta], i) => {
-      const bio = M.biodra[i], [wb, wk, wa] = M.noga;
-      nogi += konczyna([[bio[0], bio[1], wb], [(bio[0] + kol[0]) / 2, (bio[1] + kol[1]) / 2, wb * .84], [kol[0], kol[1], wk], [kol[0] + (kos[0] - kol[0]) * .35 + 1.2, kol[1] + (kos[1] - kol[1]) * .35, wk * 1.05], [kos[0], kos[1], wa]]);
-      nogi += pieta ? konczyna([[kos[0], kos[1], wa], [kos[0] - 3, kos[1] + 4, wa * .8]]) : konczyna([[kos[0], kos[1], wa], [kos[0] - 8, kos[1] + 2.5, wa * .7]]);
+    if (!o.bezNog) o.nogi.forEach(([kol0, kos0, pieta], i) => {
+      const bio = M.biodra[i], [wb, wk, wa] = M.noga, kol = [kol0[0] * kl, M.Y(kol0[1])], kos = [kos0[0] * kl, M.Y(kos0[1])], st = wa * 1.6;
+      nogi += konczyna([[bio[0], bio[1], wb], [(bio[0] + kol[0]) / 2, (bio[1] + kol[1]) / 2, wb * .86], [kol[0], kol[1], wk], [kol[0] + (kos[0] - kol[0]) * .35, kol[1] + (kos[1] - kol[1]) * .35, wk * 1.04], [kos[0], kos[1], wa]]);
+      nogi += pieta ? konczyna([[kos[0], kos[1], wa], [kos[0] - st * .4, kos[1] + st * .5, wa * .8]]) : konczyna([[kos[0], kos[1], wa], [kos[0] - st, kos[1] + wa * .4, wa * .75]]);
     });
-    const g = glowaTr(M, o);
-    const glowa = `<g transform="rotate(${o.glowaRot || 0} ${g.nx} ${g.ny}) translate(${g.nx - 1} ${g.ny + 1.5}) scale(${HG})"><path d="${M.prof.d}"/>${M.prof.w ? `<path d="${M.prof.w}"/>` : ''}</g>`;
-    const rece = (o.rece || []).map(([lk, dl]) => konczyna([[...M.bark, M.reka[0]], [lk[0], lk[1], M.reka[1]], [dl[0], dl[1], M.reka[2]]]) + `<ellipse cx="${f1(dl[0])}" cy="${f1(dl[1])}" rx="${M.dlon}" ry="${f1(M.dlon * 1.25)}"/>`).join('');
-    const gora = `<g transform="rotate(${o.tulowRot || 0} 0 -88)"><path d="${M.tul}"/>${konczyna([[...M.szyja[0], M.szyja[2]], [...M.szyja[1], M.szyja[2] * 1.2]])}${glowa}${rece}</g>`;
+    const [nx, ny] = M.szyja[0];
+    const glowa = `<g transform="rotate(${o.glowaRot || 0} ${nx} ${ny}) translate(${f1(nx - 1)} ${f1(ny + 1.5)}) scale(${f1(M.hg * 1000) / 1000})"><path d="${M.prof.d}"/>${M.prof.w ? `<path d="${M.prof.w}"/>` : ''}</g>`;
+    const rece = (o.rece || []).map(([lk, dl]) => konczyna([[...M.bark, M.reka[0]], [lk[0], lk[1], M.reka[1]], [dl[0], dl[1], M.reka[2]]]) + `<circle cx="${f1(dl[0])}" cy="${f1(dl[1])}" r="${f1(M.dlon)}"/>`).join('');
+    const gora = `<g transform="rotate(${o.tulowRot || 0} 0 ${f1(M.krokY)})"><path d="${M.tul}"/>${konczyna([[...M.szyja[0], M.szyja[2]], [...M.szyja[1], M.szyja[2] * 1.1]])}${glowa}${rece}</g>`;
     return `<g transform="translate(${f1(o.x)} ${f1(o.y)}) scale(${f1(sx * 1000) / 1000} ${f1(s * 1000) / 1000})">${nogi}${gora}</g>`;
   }
-  return { model, postac, profil, wGlowie, lok, konczyna, HG };
+  return { model, postac, profil, wGlowie, lok, konczyna };
 })();

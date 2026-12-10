@@ -86,11 +86,11 @@ main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
   <div>
     <h1>Kadry: noc u Bogny</h1>
     <p>Propozycja przerywników do części 3 „Obiadu u Bogny”, po wyborze „Zostanę.”. Nie film, tylko nieruchome kadry w miejscu okna gry, a pod nimi zwykłe okno rozmowy. Jedyny ruch to migotanie świecy, między kadrami krótkie przyciemnienie.</p>
-    <p>Wersja 5: Bogna według ustawień z edytora postaci (twarz, siwe pasmo, proporcje: szersza talia, pełne biodra). Cienie składane z tych samych modeli: profil głowy liczony z nosa, ust, brody i włosów postaci, mocniejszy kontrast ściany i cienia. Główna jest wersja wektorowa, pikselowa zostaje do porównania.</p>
+    <p>Wersja 6, narysowana od nowa: Bogna i Giermek to te same postacie co w edytorze (silnik gry, proporcje pół-chibi, ustawienia z edytora), także widziane z tyłu. Dłonie jak w grze, bez palców. Cienie na ścianie mają proporcje obu modeli, a twarze mają profil. Główna jest wersja wektorowa, pikselowa zostaje do porównania.</p>
     <div class="tryb" id="tryb" role="group" aria-label="Wersja kadrów"><button data-t="wektor" aria-pressed="true">Wektor jak postacie</button><button data-t="piksele" aria-pressed="false">Piksele 144×144</button></div>
     <ul>
-      <li>Suknia opada, Bogna zostaje w koszuli. Przodem zsuwa ją do pasa, ale biust zasłania przedramię. Całą koszulę zrzuca już tyłem.</li>
-      <li>Przodem nigdy w pełni naga: koszula, potem ręka i włosy.</li>
+      <li>Suknia opada, Bogna zostaje w koszuli. Przodem zsuwa ją na biodra, a obie piersi zakrywają rozpuszczone włosy. Całą koszulę zrzuca już tyłem.</li>
+      <li>Przodem nigdy w pełni naga: najpierw koszula, potem włosy na piersiach i koszula na biodrach.</li>
       <li>Noc to trzy kadry cieni na ścianie (pocałunek, za rękę, posłanie), potem gasnąca świeca i świt. Cienie mają wyraźne profile: długi, drobny nos i pełne usta Bogny, rzymski nos i broda z dołkiem Giermka.</li>
       <li>Kadry w palecie nocy wyglądają tak samo w jasnym i ciemnym motywie. Pierwsza, kanciasta wersja jest w <code>kadry-v1.js</code>.</li>
     </ul>
@@ -119,7 +119,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
     <div>
       <h2>Granice</h2>
       <ul>
-        <li>Przodem biust zawsze częściowo zasłonięty (dłoń, kosmyk włosów, koszula), bez szczegółów. Żadnego kadru samego aktu: cienie kończą się na objęciu na posłaniu, potem świeca.</li>
+        <li>Przodem biust zawsze całkiem zasłonięty (koszula albo włosy), bez szczegółów. Żadnego kadru samego aktu: cienie kończą się na objęciu na posłaniu, potem świeca.</li>
         <li>Widok z tyłu pokazuje zarys pośladków, ale dół ciała tonie w cieniu, bez szczegółów.</li>
         <li>Giermek widziany z tyłu albo jako cień, zawsze dorosły, nigdy przodem w łóżku poza snem o świcie.</li>
         <li>Nagość tylko tyłem, a dół ciała tonie w cieniu.</li>
@@ -140,16 +140,16 @@ main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
 // kadry: k = klucz w Kadry, w = warianty; kroki: kolejne kwestie odtwarzacza
 const KADRY = [
   {n:1,t:'Dłoń',k:'dlon',o:'Zbliżenie stołu po obiedzie: nalewka, dwa kubki, świeca. Dłoń Bogny na dłoni Giermka, kostki zaczerwienione od wody.'},
-  {n:2,t:'Klucz',k:'klucz',o:'Drzwi izby z bliska. Ręka Giermka w zielonym rękawie przekręca klucz. Światło świecy z lewej.'},
+  {n:2,t:'Klucz',k:'klucz',o:'Drzwi izby z bliska. Ręka Giermka w rękawie tuniki przekręca klucz. Światło świecy z lewej.'},
   {n:3,t:'Chusta',k:'chusta',o:'Bogna tyłem, jeszcze ubrana, zdejmuje chustę. Sznurowanie gorsetu na plecach, uniesione łokcie.',nowy:1},
   {n:4,t:'Suknia',w:[
     {k:'suknia',l:'A',t:'Suknia opada',o:'Suknia leży u stóp, Bogna stoi tyłem w samej koszuli. Świeca z boku, len kryje sylwetkę.'},
     {k:'halka',l:'B',t:'Pod światło',o:'To samo ujęcie, ale świeca stoi przed nią: przez cienki len widać zarys talii i bioder.'}],nowy:1},
-  {n:5,t:'Koszula',k:'koszula',o:'Bogna odwraca się przodem. Koszula zsunięta z jednego ramienia, dłoń przytrzymuje ją na piersi. Rozpuszczone włosy, półuśmiech.',nowy:1},
+  {n:5,t:'Koszula',k:'koszula',o:'Bogna odwraca się przodem, w samej koszuli, z rozpuszczonymi włosami. Dłoń przytrzymuje koszulę na piersi.',nowy:1},
   {n:6,t:'Piersi',w:[
-    {k:'piersi',l:'A',t:'Przodem',o:'Koszula zsunięta do pasa. Widać dekolt i boczny zarys piersi; jedną kryje kosmyk włosów, drugą dłoń z rąbkiem koszuli. Bogna patrzy na Giermka.'},
+    {k:'piersi',l:'A',t:'Przodem',o:'Koszula zsunięta na biodra. Obie piersi zakrywają długie rozpuszczone włosy. Bogna patrzy na Giermka.'},
     {k:'zaslona',l:'B',t:'Za zasłoną',o:'Ten sam moment jako cień na lnianej zasłonie: profil twarzy, biust i biodra z modelu Bogny, koszula zebrana na biodrach.'}],nowy:1},
-  {n:7,t:'Wszystko',k:'plecy',o:'Bogna odwraca się plecami i wypuszcza koszulę z dłoni. Widać plecy, talię i zarys pośladków, dół ciała ginie w cieniu.',nowy:1},
+  {n:7,t:'Wszystko',k:'plecy',o:'Bogna odwraca się plecami i wypuszcza koszulę z dłoni. Włosy na plecach, talia i zarys pośladków, dół ciała ginie w cieniu.',nowy:1},
   {n:8,t:'Pocałunek',k:'cienie',o:'Cienie na ścianie zlane w jeden: Bogna na palcach obejmuje Giermka za kark, jego dłoń na jej plecach. Profile stykają się ustami.',nowy:1},
   {n:9,t:'Za rękę',k:'prowadzi',o:'Cienie: Bogna idzie w stronę łóżka i ciągnie Giermka za rękę.',nowy:1},
   {n:10,t:'Posłanie',k:'poslanie',o:'Cienie nad krawędzią łóżka, pod jednym kocem: Bogna na wznak z podkurczonym kolanem, Giermek na boku tuż nad nią, twarzą do jej twarzy, ręką na jej talii. Świeca przy łóżku dogasa.'},
