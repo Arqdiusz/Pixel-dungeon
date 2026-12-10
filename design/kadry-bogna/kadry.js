@@ -145,10 +145,11 @@ window.Kadry = (() => {
       s += RR(16, 14, 168, 196, 0, o('len-c')) + blask(124, 100, 96, t, .75);
       for (let x = 30; x < 184; x += 20) s += P(`M${x} 16C${x - 2} 80 ${x + 2} 140 ${x} 210`, ln(.18, 3, 'len-d'));
       for (let x = 24; x < 184; x += 32) s += `<circle ${o('zelazo', 1)} cx="${x}" cy="13" r="4"/>`;
-      const mb = mBogna(), ona = { x: 120, y: 252, s: 1.24, nogi: NOGI_ONA, glowaRot: -4, rece: [] };
-      ona.rece = [[[mb.kt * 9, mb.Y(-118)], [mb.kt * -2, mb.Y(-95)]], [[mb.kt * 11, mb.Y(-116)], [mb.kt * 1, mb.Y(-93)]]];
-      const sc = ona.s * mb.s0, zebr = `<g transform="translate(${ona.x} ${ona.y}) scale(${sc})"><path d="M-12 -90C-13 -96 -6 -98 2 -97.6C10 -98 16 -96 16 -90C16 -84 10 -82 2 -82.6C-6 -82 -13 -84 -12 -90Z"/></g>`;
-      s += `<g fill="${K('cien-mocny')}" opacity=".62">${SY.postac(mb, ona)}${zebr}</g>`;
+      // cień Bogny z profilu edytora, twarzą w lewo (ku Giermkowi); koszula zebrana na biodrach
+      const ona = profil(BOGNA_P(), { x: 124, y: 204, s: .6, lewo: 1, reka: 8 }), D = ona.m.D, yb = ona.m.yH - 8, pF = ona.pk([100 + D.Fh * 1.25, yb]), pB = ona.pk([100 - D.Bh * 1.35, yb]), bi = [(pF[0] + pB[0]) / 2 + 2, (pF[1] + pB[1]) / 2], w = 31 * ona.s;
+      const zebr = `<ellipse cx="${bi[0].toFixed(1)}" cy="${bi[1].toFixed(1)}" rx="${(w * 1.42).toFixed(1)}" ry="${(w * .32).toFixed(1)}"/><ellipse cx="${(bi[0] - w * .55).toFixed(1)}" cy="${(bi[1] + 2).toFixed(1)}" rx="${(w * .7).toFixed(1)}" ry="${(w * .28).toFixed(1)}"/>`;
+      const f = filtr('cien-mocny');
+      s += `<g opacity=".62"><g filter="url(#${f})">${ona.g}${zebr}</g></g>`;
       s += P('M30 14L54 14C56 30 54 46 56 58L50 62L46 54L40 64L34 56L28 60C30 46 28 30 30 14Z', o('suknia')) + P('M36 16L36 56', ln(.7, 4, 'gorset'));
       return s + giermekZTylu(4, 330, 1.05);
     },
@@ -211,43 +212,72 @@ window.Kadry = (() => {
     for (let r = 6; r >= -30; r -= 1) { const q = SY.wGlowie(mg, { ...on, x: 0, glowaRot: r }, mg.prof.usta), e = Math.abs(q[1] - u[1]); if (e < best) { best = e; on.glowaRot = r; } }
     const q = SY.wGlowie(mg, { ...on, x: 0 }, mg.prof.usta); on.x = u[0] - q[0] - .6;
   };
+  /* --- cienie z widoku profilu edytora postaci (Cialo.side): proporcje modeli, gładkie obrysy --- */
+  // Bogna według ustawień Arka z edytora (edytor/postacie/bogna-arek.json, 10.12), włosy rozpuszczone
+  const BOGNA_P = () => ({ name: 'Bogna',
+    body: { ct: 88, hy: 183, wy: .365, hipHigh: true, lw: 16, arm: 13, fr: 7.2, hs: 1.01, nk: 5.8, h: .92, fem: true, v2: true, sw: 30, w: 18, belly: 0, sh: 21.5, ch: 17.5, wa: 18.5, hp: 28.5, bsz: .78, btpl: 'rozchylone', tusza: .24, mies: 0, obrys: 1.9, klG: .86, ledz: .97, tum: 2.6, brzY: .39, brzOp: .77, pos: 1.74, posY: .59, posOp: .83, bgap: 1.1, btilt: -2, blift: 8.6, bdx: 1.4, bsy: 1.3, basz: .03, bsx: 1.21, bdy: 2, pec: 1.1, pecY: .22, lgap: 0, udo: .9, udoP: .83, kol: 1, kolX: 1, lyd: .94, lydY: .34, kost: .86, nw: .85 },
+    face: { hw: 16.4, hh: 20.6, jaw: .6, eyes: 'mruz', mruz: .75, eyeCol: K('b-oczy'), brow: -.1, browShape: 'arch', browW: 1.6, mouth: 'lips', lipCol: K('usta'), nose: 'n_greek', ears: .95, extras: ['kurze', 'cheekbones'], fem: true, tf: {} },
+    look: { skin: K('b-skora'), hair: K('b-wlosy'), style: 'long', beard: null },
+    pose: { barkX: -2.6, barkY: -8, legX: .7 },
+    profil: { tulow: .91, plecy: 1.9, reka: 13, biust: 1.42, bOpad: .5, bSzczyt: -.25, bGora: -.24, bDol: -.03, krok: 0, stopa: .73 } });
+  const GLOWA_CIEN = .85;  // głowa w cieniu nieco mniejsza niż w pół-chibi, żeby sylwetka była bardziej ludzka
+  const doCienia = C => ({ ...C, body: { ...C.body, hs: C.body.hs * GLOWA_CIEN } });
+  // o: {x, y (stopy), s, lewo (twarzą w lewo), krok, reka (kąt bliższej ręki, + w przód), pochyl, rot (obrót całości)}
+  const profil = (C0, o) => {
+    const C = { ...doCienia(C0), profil: { ...(C0.profil || {}), lewo: !!o.lewo, krok: o.krok || 0, reka: o.reka ?? (C0.profil || {}).reka ?? 0, pochyl: o.pochyl || 0 } };
+    const svg = bez(window.Cialo.side(C, { armor: 'kukla' })).replace(/<ellipse fill="#000" opacity="\.25"[^>]*\/>/, '');
+    const m = window.Cialo.model(C), h = C.body.h || 1, HW2 = Math.max(m.F.hw, m.F.hh * .9) * m.hs, HH = m.F.hh * m.hs;
+    // zgięcie w biodrach: górna połowa obrócona wokół bioder (w przód o o.zgiecie stopni)
+    const hipY = 272 + (m.yH - 4 - 272) * h, zg = (o.zgiecie || 0) * (o.lewo ? -1 : 1), id = pre + 'zg' + (uid++);
+    let tresc = svg;
+    if (zg) { defs.push(`<clipPath id="${id}d"><rect x="-60" y="${(hipY - 3).toFixed(1)}" width="320" height="400"/></clipPath><clipPath id="${id}g"><rect x="-60" y="-200" width="320" height="${(hipY + 204).toFixed(1)}"/></clipPath>`);
+      tresc = `<g clip-path="url(#${id}d)">${svg}</g><g transform="rotate(${zg} 100 ${hipY.toFixed(1)})"><g clip-path="url(#${id}g)">${svg}</g></g><ellipse cx="100" cy="${hipY.toFixed(1)}" rx="${(m.D.Bh * h * 1.2).toFixed(1)}" ry="${(m.D.Bh * h * .7).toFixed(1)}"/>`; }
+    // punkt z układu postaci (twarz w prawo) do kadru
+    const pk = (p) => {
+      const r = (o.pochyl || 0) * Math.PI / 180; let x = 100 + (p[0] - 100) * Math.cos(r) - (p[1] - 268) * Math.sin(r), y = 268 + (p[0] - 100) * Math.sin(r) + (p[1] - 268) * Math.cos(r);
+      x = 100 + (x - 100) * h; y = 272 + (y - 272) * h; if (o.lewo) x = 200 - x;
+      if (zg && y < hipY) { const q = zg * Math.PI / 180, dx = x - 100, dy = y - hipY; x = 100 + dx * Math.cos(q) - dy * Math.sin(q); y = hipY + dx * Math.sin(q) + dy * Math.cos(q); }
+      const R = (o.rot || 0) * Math.PI / 180, X = (x - 100) * o.s, Y = (y - 272) * o.s;
+      return [o.x + X * Math.cos(R) - Y * Math.sin(R), o.y + X * Math.sin(R) + Y * Math.cos(R)];
+    };
+    return { g: `<g transform="translate(${o.x} ${o.y}) rotate(${o.rot || 0}) scale(${o.s}) translate(-100 -272)">${tresc}</g>`, pk, m,
+      bark: pk([100 - m.D.Bc * .42, m.ct + 9]), usta: pk([100 + HW2 * .98, m.headCY + HH * .42]), kark: pk([100 - HW2 * .55, m.headCY + HH * .55]),
+      talia: pk([100, m.yW]), plecy: pk([100 - m.D.Bc * .9, m.ct + 26]), s: o.s * h, ramie: m.arm * .85 * o.s * h };
+  };
+  // ręka cienia: bark → łokieć → dłoń, zwężająca się, z dłonią
+  const rekaC = (P, lok, dl) => { const w = P.ramie; return SY.konczyna([[...P.bark, w * 1.05], [...lok, w * .78], [...dl, w * .6]]) + `<circle cx="${dl[0].toFixed(1)}" cy="${dl[1].toFixed(1)}" r="${(w * .42).toFixed(1)}"/>`; };
+
   function scenaCieni(t, poza) {
-    const d = mig(t) * .6, cien = K('cien-mocny');
+    const d = mig(t) * .6;
     let s = `<rect ${fl('sciana-lit')} width="200" height="200"/>` + blask(100, poza === 'poslanie' ? 110 : 120, 170, t, .75);
     for (let x = -4; x < 200; x += 23) s += P(`M${x} 0L${x} 178`, ln(.25, 1));
-    const mb = mBogna(), mg = mGiermek(), grp = (op, b) => `<g fill="${cien}" opacity="${op}">${b}</g>`;
+    const f = filtr('cien-mocny'), grp = (b) => `<g opacity=".82"><g filter="url(#${f})">${b}</g></g>`;
     s += `<g transform="translate(${d} 0)">`;
-    if (poza === 'pocalunek') { // stoją objęci: ona na palcach obejmuje go za kark, on trzyma ją na plecach i w talii
-      const ona = { x: 124, y: 182, s: .86, nogi: [[[-4, -46], [-1, -6], 1], [[5, -46], [7, -6], 1]], glowaRot: 20, tulowRot: -3 }, on = { y: 188, s: .86, lustro: 1, nogi: NOGI_ON, tulowRot: -4 };
-      doUst(mb, ona, mg, on);
-      const kark = SY.wGlowie(mg, on, [10, -6]), plecy = [ona.x - 5, ona.y + mb.Y(-116) * ona.s * mb.s0], talia = [ona.x - 2, ona.y + mb.Y(-100) * ona.s * mb.s0];
-      ona.rece = [[SY.lok(mb, ona, kark[0] + 17, kark[1] + 15), SY.lok(mb, ona, kark[0] + 9, kark[1] + 10)], [SY.lok(mb, ona, ona.x - 12, ona.y + mb.Y(-112) * ona.s), SY.lok(mb, ona, on.x + 10, on.y + mg.Y(-120) * on.s)]];
-      on.rece = [[SY.lok(mg, on, on.x + 22, on.y + mg.Y(-112) * on.s), SY.lok(mg, on, plecy[0], plecy[1])], [SY.lok(mg, on, on.x + 12, on.y + mg.Y(-98) * on.s), SY.lok(mg, on, talia[0], talia[1])]];
-      s += grp(.8, SY.postac(mg, on) + SY.postac(mb, ona));
-    } else if (poza === 'prowadzi') { // idzie w prawo do łóżka i ciągnie go za rękę; on o krok za nią
-      const ona = { x: 134, y: 188, s: .86, lustro: 1, nogi: [[[-8, -46], [-14, -4]], [[10, -44], [20, -8], 1]], glowaRot: -4, tulowRot: -3 };
-      const on = { x: 66, y: 188, s: .86, lustro: 1, nogi: [[[-6, -48], [-9, -4]], [[9, -46], [16, -8], 1]], glowaRot: -2, tulowRot: -2 };
-      const reka = [101, 116];
-      ona.rece = [[SY.lok(mb, ona, ona.x - 16, ona.y + mb.Y(-118) * ona.s), SY.lok(mb, ona, ...reka)], [SY.lok(mb, ona, ona.x + 4, ona.y + mb.Y(-114) * ona.s), SY.lok(mb, ona, ona.x + 8, ona.y + mb.Y(-92) * ona.s)]];
-      on.rece = [[SY.lok(mg, on, on.x + 22, on.y + mg.Y(-120) * on.s), SY.lok(mg, on, reka[0] - 6, reka[1] + 2)], [SY.lok(mg, on, on.x - 6, on.y + mg.Y(-116) * on.s), SY.lok(mg, on, on.x - 10, on.y + mg.Y(-92) * on.s)]];
-      s += grp(.8, SY.postac(mg, on)) + grp(.8, SY.postac(mb, ona));
-    } else { // posłanie: pod jednym kocem, głowy na poduszce. Ona na wznak, twarz do góry, czubek głowy w lewo;
-      // on na boku, wsparty, pochylony nad nią twarzą do jej twarzy, ręka na kocu na jej talii. Jeden wspólny cień.
-      const sb = 1.05 * mb.s0, sg = 1.08 * mg.s0;
-      const R = (p, r, lu, sc, O) => { const a = r * Math.PI / 180, x = p[0] * (lu ? -sc : sc), y = p[1] * sc; return [O[0] + x * Math.cos(a) - y * Math.sin(a), O[1] + x * Math.sin(a) + y * Math.cos(a)]; };
-      const gl = (M, O, r, lu, sc) => `<g transform="translate(${O[0].toFixed(1)} ${O[1].toFixed(1)}) rotate(${r}) scale(${lu ? -sc : sc} ${sc})"><path d="${M.prof.d}"/>${M.prof.w ? `<path d="${M.prof.w}"/>` : ''}</g>`;
-      const Ob = [50, 141], ub = R(mb.prof.usta, -90, 1, sb, Ob);              // ona: broda w (50,141), usta nad twarzą
-      const rg = -38, cel = [ub[0] + 5, ub[1] - 8], u0 = R(mg.prof.usta, rg, 0, sg, [0, 0]), Og = [cel[0] - u0[0], cel[1] - u0[1]];
-      const nd = [Math.sin(-rg * Math.PI / 180), Math.cos(rg * Math.PI / 180)];  // kierunek jego szyi (w dół i w prawo)
-      const N = [Og[0] + nd[0] * 7 * sg, Og[1] + nd[1] * 7 * sg], Bk = [N[0] + 12, N[1] + 9];
-      let c = `<path fill="${cien}" opacity=".5" d="M2 154C0 145 6 139 18 139L74 139C84 139 88 146 86 154Z"/>`;     // poduszka
-      c += gl(mb, Ob, -90, 1, sb) + SY.konczyna([[Ob[0] - 2, Ob[1] + 2, 8.4], [Ob[0] + 10, Ob[1] + 3, 9.6]]);           // ona: głowa i szyja
-      c += SY.konczyna([[Ob[0] + 8, Ob[1] + 4, 9], [Ob[0] + 20, Ob[1] + 4, 13]]);                                       // jej bark pod kocem
-      c += gl(mg, Og, rg, 0, sg) + SY.konczyna([[Og[0] - 1, Og[1] - 1, 10], [N[0], N[1], 11]]);                       // on: głowa i szyja
-      c += SY.konczyna([[N[0], N[1], 12], [Bk[0], Bk[1], 20], [Bk[0] + 22, Bk[1] + 8, 24], [Bk[0] + 46, Bk[1] + 10, 24]]); // bark i bok
-      c += SY.konczyna([[Bk[0] - 2, Bk[1] + 2, 9], [Bk[0] + 6, Bk[1] + 14, 7.6], [Bk[0] + 22, Bk[1] + 20, 6.4]]) + `<ellipse cx="${Bk[0] + 26}" cy="${Bk[1] + 20.5}" rx="4.4" ry="3.2"/>`; // ręka na jej talii
-      c += `<path d="M62 156C62 148 66 144 74 143C86 142 98 142 106 140C118 136 130 130 140 120C148 110 156 106 164 108C172 110 176 120 180 128C188 132 198 134 210 134L210 158L62 158Z"/>`; // koc: jej ciało, jego biodro
-      s += `<g transform="translate(4 -5)">${grp(.84, c)}</g>`;
+    if (poza === 'pocalunek') { // stoją objęci: ona obejmuje go za kark, on trzyma ją na plecach, usta się stykają
+      const sk = .62, y = 192, B0 = BOGNA_P(), G0 = GIERMEK();
+      // on pochyla się w biodrach i lekko w przód, tak by jego usta zeszły do jej ust; ona staje na palcach (3 px)
+      const ona0 = profil(B0, { x: 0, y: y - 6, s: sk, pochyl: 5, reka: -4 }), opt = a => ({ x: 0, y, s: sk, lewo: 1, pochyl: 5, zgiecie: a, reka: -4 });
+      let pg = 0, on0 = profil(G0, opt(0));
+      for (let a = 0; a <= 40; a += .5) { const t0 = profil(G0, opt(a)); if (Math.abs(t0.usta[1] - ona0.usta[1] + .6) < Math.abs(on0.usta[1] - ona0.usta[1] + .6)) { on0 = t0; pg = a; } }
+      const ona = profil(B0, { x: 99 - ona0.usta[0], y: y - 6, s: sk, pochyl: 5, reka: -4 }), on = profil(G0, { ...opt(pg), x: 101.4 - on0.usta[0] });
+      const kark = on.kark, plecy = ona.plecy;
+      const jej = rekaC(ona, [ona.bark[0] + 13, ona.bark[1] - 9], [kark[0] + 1, kark[1] + 1]);
+      const jego = rekaC(on, [on.bark[0] - 14, on.bark[1] + 12], [plecy[0] + 4, plecy[1] + 6]);
+      s += grp(ona.g + on.g + jej + jego);
+    } else if (poza === 'prowadzi') { // ona idzie w prawo do łóżka i ciągnie go za rękę; on o krok za nią
+      const ona = profil(BOGNA_P(), { x: 140, y: 192, s: .62, krok: 22, reka: 0, pochyl: 3 }), on = profil(GIERMEK(), { x: 58, y: 192, s: .62, krok: 16, reka: 0, pochyl: 1 });
+      const sp = [(ona.bark[0] + on.bark[0]) / 2 + 2, Math.max(ona.bark[1], on.bark[1]) + 22];
+      const jej = rekaC(ona, [ona.bark[0] - 13, ona.bark[1] + 12], [sp[0] + 2, sp[1]]), jego = rekaC(on, [on.bark[0] + 14, on.bark[1] + 13], [sp[0] - 2, sp[1] + 1]);
+      s += grp(ona.g + on.g + jej + jego);
+    } else { // posłanie: pod jednym kocem; ona na wznak (twarz do góry), on na boku tuż nad nią, twarzą do niej, ręka na kocu
+      const sk = .5, B0 = BOGNA_P(), G0 = GIERMEK();
+      const ona = profil(B0, { x: 168, y: 130, s: sk, rot: -90, reka: 0 });
+      // on leży na boku za nią, wsparty na łokciu: nogi poziomo, tułów uniesiony (zgięcie w biodrach), twarz nad jej twarzą
+      const oo = { s: sk, rot: -90, lewo: 1, reka: 0, zgiecie: -34 }, on0 = profil(G0, { ...oo, x: 0, y: 0 });
+      const on = profil(G0, { ...oo, x: ona.usta[0] + 9 - on0.usta[0], y: ona.usta[1] - 11 - on0.usta[1] });
+      const talia = ona.talia, dl = [talia[0] + 6, 134];
+      const koc = `<path d="M${(ona.bark[0] - 4).toFixed(1)} 160C${(ona.bark[0] - 2).toFixed(1)} 146 ${(ona.bark[0] + 8).toFixed(1)} 140 ${(ona.bark[0] + 22).toFixed(1)} 138C${(talia[0] - 6).toFixed(1)} 136 ${(talia[0] + 14).toFixed(1)} 130 ${(talia[0] + 30).toFixed(1)} 124C${(talia[0] + 44).toFixed(1)} 116 ${(talia[0] + 58).toFixed(1)} 118 ${(talia[0] + 66).toFixed(1)} 126C${(talia[0] + 78).toFixed(1)} 132 200 132 214 134L214 160Z"/>`;
+      s += grp(ona.g + on.g + koc + rekaC(on, [on.bark[0] + 16, on.bark[1] + 6], dl));
     }
     s += '</g>';
     s += `<rect ${o('podloga')} x="-5" y="186" width="210" height="30"/>`;
