@@ -22,5 +22,5 @@
 /* v2 (SVG, obłe): dodatkowe odcienie */
 :root{
 --kd-b-skora2:#d6a47e;--kd-b-cien:#8f6248;--kd-b-oczy:#5b6e78;--kd-tusz:#221c16;--kd-cien-cialo:#5a3a2a;
---kd-sciana-deska:#3a281c;--kd-sciana-deska2:#2e2016;--kd-blask2:#ffd98a;--kd-szum-woda:#6f8a96;
+--kd-sciana-deska:#3a281c;--kd-cien-mocny:#1d120b;--kd-sciana-deska2:#2e2016;--kd-blask2:#ffd98a;--kd-szum-woda:#6f8a96;
 }

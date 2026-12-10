@@ -86,12 +86,12 @@ main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
   <div>
     <h1>Kadry: noc u Bogny</h1>
     <p>Propozycja przerywników do części 3 „Obiadu u Bogny”, po wyborze „Zostanę.”. Nie film, tylko nieruchome kadry w miejscu okna gry, a pod nimi zwykłe okno rozmowy. Jedyny ruch to migotanie świecy, między kadrami krótkie przyciemnienie.</p>
-    <p>Wersja 3: obłe kształty, twarze Bogny i Giermka z silnika postaci gry. Kolejność: suknia, koszula, piersi, wszystko. Główna jest wersja wektorowa, pikselowa zostaje do porównania.</p>
+    <p>Wersja 5: Bogna według ustawień z edytora postaci (twarz, siwe pasmo, proporcje: szersza talia, pełne biodra). Cienie składane z tych samych modeli: profil głowy liczony z nosa, ust, brody i włosów postaci, mocniejszy kontrast ściany i cienia. Główna jest wersja wektorowa, pikselowa zostaje do porównania.</p>
     <div class="tryb" id="tryb" role="group" aria-label="Wersja kadrów"><button data-t="wektor" aria-pressed="true">Wektor jak postacie</button><button data-t="piksele" aria-pressed="false">Piksele 144×144</button></div>
     <ul>
       <li>Suknia opada, Bogna zostaje w koszuli. Przodem zsuwa ją do pasa, ale biust zasłania przedramię. Całą koszulę zrzuca już tyłem.</li>
       <li>Przodem nigdy w pełni naga: koszula, potem ręka i włosy.</li>
-      <li>Noc to trzy kadry cieni na ścianie (pocałunek, za rękę, posłanie), potem gasnąca świeca i świt.</li>
+      <li>Noc to trzy kadry cieni na ścianie (pocałunek, za rękę, posłanie), potem gasnąca świeca i świt. Cienie mają wyraźne profile: długi, drobny nos i pełne usta Bogny, rzymski nos i broda z dołkiem Giermka.</li>
       <li>Kadry w palecie nocy wyglądają tak samo w jasnym i ciemnym motywie. Pierwsza, kanciasta wersja jest w <code>kadry-v1.js</code>.</li>
     </ul>
     <p>Odtwarzacz pokazuje warianty zaznaczone niżej. Teksty oznaczone „nowy” czekają na akceptację, reszta jest z <code>BOGNA-WIECZERZA.md</code>.</p>
@@ -133,6 +133,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
 <div class="pasek"><span id="wybor"></span><button id="kopiuj">Kopiuj wybór</button></div>
 
 <script src="chars-kadry.js"></script>
+<script src="sylwetki.js"></script>
 <script src="kadry.js"></script>
 <script>
 {
@@ -147,11 +148,11 @@ const KADRY = [
   {n:5,t:'Koszula',k:'koszula',o:'Bogna odwraca się przodem. Koszula zsunięta z jednego ramienia, dłoń przytrzymuje ją na piersi. Rozpuszczone włosy, półuśmiech.',nowy:1},
   {n:6,t:'Piersi',w:[
     {k:'piersi',l:'A',t:'Przodem',o:'Koszula zsunięta do pasa. Widać dekolt i boczny zarys piersi; jedną kryje kosmyk włosów, drugą dłoń z rąbkiem koszuli. Bogna patrzy na Giermka.'},
-    {k:'zaslona',l:'B',t:'Za zasłoną',o:'Ten sam moment jako cień na lnianej zasłonie: profil, biust i biodra, koszula zsuwana do pasa.'}],nowy:1},
+    {k:'zaslona',l:'B',t:'Za zasłoną',o:'Ten sam moment jako cień na lnianej zasłonie: profil twarzy, biust i biodra z modelu Bogny, koszula zebrana na biodrach.'}],nowy:1},
   {n:7,t:'Wszystko',k:'plecy',o:'Bogna odwraca się plecami i wypuszcza koszulę z dłoni. Widać plecy, talię i zarys pośladków, dół ciała ginie w cieniu.',nowy:1},
-  {n:8,t:'Pocałunek',k:'cienie',o:'Cienie na ścianie: Bogna przyciąga Giermka za kark, jego ręka na jej plecach. Jej profil: biust, talia, biodra, włosy do łopatek.',nowy:1},
+  {n:8,t:'Pocałunek',k:'cienie',o:'Cienie na ścianie zlane w jeden: Bogna na palcach obejmuje Giermka za kark, jego dłoń na jej plecach. Profile stykają się ustami.',nowy:1},
   {n:9,t:'Za rękę',k:'prowadzi',o:'Cienie: Bogna idzie w stronę łóżka i ciągnie Giermka za rękę.',nowy:1},
-  {n:10,t:'Posłanie',k:'poslanie',o:'Cienie nad krawędzią łóżka: Bogna leży z podkurczonym kolanem, Giermek za nią obejmuje ją w talii. Świeca przy łóżku dogasa.'},
+  {n:10,t:'Posłanie',k:'poslanie',o:'Cienie nad krawędzią łóżka, pod jednym kocem: Bogna na wznak z podkurczonym kolanem, Giermek na boku tuż nad nią, twarzą do jej twarzy, ręką na jej talii. Świeca przy łóżku dogasa.'},
   {n:11,t:'Świeca',k:'gasnie',o:'Czerń, zgaszony knot, smuga dymu. Tu kończy się noc.'},
   {n:12,t:'Dłonie',k:'dlonie',o:'Szare światło na pościeli: dłoń Bogny wciąż splecona z dłonią Giermka.',nowy:1},
   {n:13,t:'Świt',k:'swit',o:'Giermek śpi na boku pod pierzyną, Bogna w koszuli siedzi tyłem na brzegu łóżka i zaplata warkocz.',nowy:1},
