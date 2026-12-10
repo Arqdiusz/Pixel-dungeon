@@ -141,7 +141,7 @@ const faceSvg=C=>{const svg=C39.figure(C,noHands(C),'portrait'),m=svg.match(/vie
 function centerHead(el,face){const svg=el.querySelector('svg'),g=svg&&svg.querySelector('.glowa');if(!g)return;
  let b;try{b=g.getBBox()}catch(e){return}if(!b.width)return;
  const M=svg.getScreenCTM().inverse().multiply(g.getScreenCTM()),pts=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>[M.a*x+M.c*y+M.e,M.b*x+M.d*y+M.f]);
- const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cxh=(x0+x1)/2,cyh=(y0+y1)/2;
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.min(Math.max(...ys),y0+(x1-x0)*1.25),cxh=(x0+x1)/2,cyh=(y0+y1)/2;  // długi warkocz nie powiększa kadru głowy
  const v=svg.getAttribute('viewBox').split(' ').map(Number);
  if(face){const S=Math.max(x1-x0,y1-y0)*1.32;svg.setAttribute('viewBox',`${(cxh-S/2).toFixed(1)} ${(cyh-S*.46).toFixed(1)} ${S.toFixed(1)} ${S.toFixed(1)}`);}
  else svg.setAttribute('viewBox',`${(cxh-v[2]/2).toFixed(1)} ${Math.min(v[1],y0-v[3]*.05).toFixed(1)} ${v[2]} ${v[3]}`);}
