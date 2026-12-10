@@ -56,7 +56,7 @@ const EXTRAS=[['freckles','piegi'],['nosefreckles','piegi na nosie'],['blush','r
 
 const GROUPS=[
  {n:'Sylwetka',open:1,k:'cialo',c:[{t:'hint',h:'Ciało w trybie Kukła rysuje się z jednego modelu: każdy suwak zmienia przód i profil naraz.'},R('C.body.tusza','Tusza całej sylwetki (− szczuplej, + grubiej)',-1,1,.01,0),R('C.body.h','Wzrost',.7,1.25,.01,1),R('C.body.hs','Wielkość głowy',.75,1.2,.01,.95),R('C.body.nk','Długość szyi',0,10,.1,5),R('C.body.nw','Szerokość szyi',.6,1.6,.01,1),
-  R('C.body.ct','Wysokość barków',84,108,.5,s=>s.C.body.v2?100:96),R('C.body.mies','Mięśnie (zarys)',0,1,.01,0)]},
+  R('C.body.ct','Wysokość barków',84,108,.5,s=>s.C.body.v2?100:96),R('C.body.mies','Mięśnie (zarys)',0,1,.01,0),R('C.body.obrys','Grubość obrysu ciała (kukła)',1,5,.1,s=>s.C.body.v2||s.C.body.fem?2.6:3.6)]},
  {n:'Tułów',open:1,k:'tulow',c:[{t:'sub',h:'Z przodu'},R('C.body.sh','Barki',18,42,.5,30,FEM),R('C.body.ch','Klatka piersiowa',16,42,.5,28,FEM),R('C.body.wa','Talia',11,34,.5,18,FEM),R('C.body.hp','Biodra',18,46,.5,32,FEM),R('C.body.wy','Wysokość talii',.36,.58,.005,.44,FEM),
   R('C.body.sw','Barki',24,68,.5,46,MALE),R('C.body.w','Biodra i pas',12,40,.5,26,MALE),R('C.pose.barkX','Barki: rozstaw',-8,10,.1,0),R('C.pose.barkY','Barki: wysokość (+ w dół)',-8,10,.1,0),
   {t:'sub',h:'Z boku'},R('C.profil.tulow','Głębokość tułowia',.6,1.6,.01,1),R('C.body.klG','Głębokość klatki',.6,1.5,.01,1),R('C.profil.plecy','Zaokrąglenie pleców (garb)',-1,3,.01,0),R('C.body.ledz','Wcięcie lędźwi',0,1.2,.01,.35)]},

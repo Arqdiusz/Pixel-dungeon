@@ -47,6 +47,8 @@ const FRI=[[292,1],[298,1.7],[304,3],[310,4.5],[316,5],[322,4.5],[328,4.2],[334,
 const fland=m=>{const lY=m.B.lydY??.3,cX=lerp(m.xK,m.xA,lY),cW=Math.max(m.cf*.95,m.kn*1.04*(m.B.lyd??1)),HX=Math.max(m.hp,m.g+2*m.tW-1);return {A:m.ch,W:m.wa+m.tum*.12,B:lerp(m.wa,HX,.62)+m.tum*.35,H:HX,T:m.g+2*m.tW,K:m.xK+m.kn,C:cX+cW,N:m.xA+m.an,iT:m.g+.4,iK:m.xK-m.kn*.84,iC:cX-cW*.88,iN:m.xA-m.an}};
 let RF=null; const refF=()=>RF||(RF=fland(model({body:{...WZOR1},face:{hh:20.5,hw:16},profil:{}})));
 let RD=null; const refD=()=>RD||(RD=model({body:{...WZOR1},face:{hh:20.5,hw:16},profil:{}}).D);
+// grubość obrysu ciała (kukła): u kobiet cieńsza, suwak body.obrys
+const OW=m=>(m.B.obrys??(m.fem||m.V2?2.6:3.6)).toFixed(2);
 const bump=(y,c,w)=>Math.max(0,1-((y-c)/w)**2);
 
 function model(C){
@@ -125,7 +127,7 @@ function front(C,eq={}){
  const bust=m.V2&&m.B.bsz>.02;
  const H=head(m,C,eq,false);
  let s=`<ellipse fill="#000" opacity=".25" cx="100" cy="272" rx="${fx(Math.max(36,xA+an+12))}" ry="7"/>`+H.back;
- s+=`<g fill="${INK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" ${NS}><path d="${body}"/>${arm.map(d=>`<path d="${d}"/>`).join('')}</g>`+(bust?bust2(m.B,CX,ct,m.bh,skin,'outline'):'');
+ s+=`<g fill="${INK}" stroke="${INK}" stroke-width="${OW(m)}" stroke-linejoin="round" ${NS}><path d="${body}"/>${arm.map(d=>`<path d="${d}"/>`).join('')}</g>`+(bust?bust2(m.B,CX,ct,m.bh,skin,'outline').replace(/stroke-width="4"/g,`stroke-width="${OW(m)}"`):'');
  s+=`<path fill="${skin}" d="${body}"/>`+arm.map(d=>`<path fill="${skin}" d="${d}"/>`).join('')+(bust?bust2(m.B,CX,ct,m.bh,skin,'fill'):'');
  // delikatne linie ciała
  const sl=(op,w=1.2)=>`fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" ${NS}`;
@@ -302,7 +304,7 @@ function side(C,eq={}){
  s+=`<g transform="translate(0 ${fx(dn)}) rotate(${Pf.pochyl} 100 268)">`;
  s+=farLeg+`<g transform="${HT}"><g transform="${HS}">${H.back}</g></g>`;
  // jeden obrys: ciało, biust i ręka; potem wypełnienia i linie ręki na ciele
- s+=`<g fill="${INK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" ${NS}><path d="${body}"/>${bustD?`<path d="${bustD}"/>`:''}<path d="${armD}"/></g>`;
+ s+=`<g fill="${INK}" stroke="${INK}" stroke-width="${OW(m)}" stroke-linejoin="round" ${NS}><path d="${body}"/>${bustD?`<path d="${bustD}"/>`:''}<path d="${armD}"/></g>`;
  s+=`<path fill="${skin}" d="${body}"/>`+(bustD?`<path fill="${skin}" d="${bustD}"/>`:'')+crease+`<path fill="${skin}" d="${armD}"/>`;
  const sl=(op,w=1.4)=>`fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" ${NS}`;
  let d='';
