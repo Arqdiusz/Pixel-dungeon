@@ -87,9 +87,11 @@ function szkielet(C){
  const sec=(y,w,F,Bk)=>ring(CX,y,(F-Bk)/2,w,(F+Bk)/2);
  const TC=[sec(ct-2,NW*1.05,NW*.9,NW*.9),sec(yS-1,sh*.97,D.Fc*.8,D.Bc*.9),sec(yA,ch,D.Fc,D.Bc),
   sec(lerp(yA,yW,.5),lerp(ch,wa,.5),lerp(D.Fc,D.Fw,.55),lerp(D.Bc,D.Bw,.5)),sec(yW,wa,D.Fw,D.Bw)];
- const TP=[sec(yW,wa,D.Fw,D.Bw),sec(yBel,lerp(wa,hp,.62)+tum*.35,D.bel,lerp(D.Bw,D.BP,.6)),sec(yH,Math.max(hp,g+2*tW-1),D.Fh,D.BP),sec(lerp(yH,yC,.6),g+2*tW*.95,D.TF*1.1,D.Bh*.9)];
+ const TP=[sec(yW,wa,D.Fw,D.Bw),sec(yBel,lerp(wa,hp,.62)+tum*.35,D.bel,lerp(D.Bw,D.Bh,.7)),sec(yH,Math.max(hp,g+2*tW-1),D.Fh,D.Bh*.95),sec(lerp(yH,yC,.6),g+2*tW*.95,D.TF*1.1,D.Bh*.75)];
+ // pośladki: dwie okrągłe bryły na miednicy (pełne przy każdym zgięciu uda), wypukłość z suwaka pośladków
+ const pR=Math.max(D.BP*.58,hp*.42), pY=lerp(yH,yC,.2)+(m.Sk.posOp||0)*4, POS=[-1,1].map(k=>ell(CX+k*hp*.43,pY,-(D.BP-pR*.95),hp*.56,Math.max(pR,(yC-yH)*.85),pR));
  const kl=nodes.klatka, mi=nodes.miednica;
- const tors=[...piece(0,TC).map(P=>tr(kl,P)),...piece(0,TP).map(P=>tr(mi,P)),tr(mi,ell(CX,yW,(D.Fw-D.Bw)/2,wa*.98,6,(D.Fw+D.Bw)/2*.98))];
+ const tors=[...piece(0,TC).map(P=>tr(kl,P)),...piece(0,TP).map(P=>tr(mi,P)),...POS.map(P=>tr(mi,P)),tr(mi,ell(CX,yW,(D.Fw-D.Bw)/2,wa*.98,6,(D.Fw+D.Bw)/2*.98))];
  // szyja: w układzie głowy od nasady do żuchwy
  const gl=nodes.glowa, HR=[19*hs,24*hs,21.5*hs], HC=[CX,headCY-3*hs,0];
  const szyja=piece(0,[ring(CX,ct+3,0,NW,NW*.95),ring(CX,headCY+16*hs,-HR[2]*.15,NW*.92,NW*.9)]).map(P=>tr(gl,P));
