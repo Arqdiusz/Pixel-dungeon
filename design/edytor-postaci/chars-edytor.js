@@ -217,10 +217,54 @@ function nudeLeg(L,hipPt,crY,io,lgx){
  const inn=[[I(X(la-aw)),ANK],...(L.noCalf?[]:[[I(X(la-cw*.92)),Cl]]),[I(X(lx-kI)),Ky],[I(X(io)),crY+(Ky-crY)*.3],[io,crY]];
  return {out,inn};}
 // cała kukła: oba boki tułowia przechodzą w nogi, krocze zaokrąglone (bez dołu tuniki)
-// bosa stopa doklejona do nogi (nosek na zewnątrz): od zewnętrznej kostki do wewnętrznej; k = strona
-function nudeFoot(cx,k,a,b,rev){const X=v=>fx(cx+k*v);
- if(!rev) return `C${X(a+.6)} 254 ${X(a+6.2)} 255.5 ${X(a+8)} 260.5Q${X(a+9.2)} 267.5 ${X(a+4.3)} 267.5L${X(b-1.2)} 267.5Q${X(b-2.8)} 267.5 ${X(b-2.5)} 262Q${X(b-2)} 255 ${X(b)} ${ANK}`;
- return `Q${X(b-2)} 255 ${X(b-2.5)} 262Q${X(b-2.8)} 267.5 ${X(b-1.2)} 267.5L${X(a+4.3)} 267.5Q${X(a+9.2)} 267.5 ${X(a+8)} 260.5C${X(a+6.2)} 255.5 ${X(a+.6)} 254 ${X(a)} ${ANK}`;}
+// ---------- stopa: jeden kształt dla bosej stopy (kukła, „boso”) i dla butów nakładanych na nią ----------
+// widok z przodu, palce lekko na zewnątrz. u = odległość od środka kostki (dodatnia na zewnątrz), y w dół, A = połowa kostki.
+// o.t grubość buta (obrys stopy poszerzony), o.toe nosek ('foot' palce, 'round', 'point' ciżma, 'square' drewniak),
+// o.len długość szpica, o.sole podeszwa (dół niżej). Buty liczą obrys z tych samych punktów, więc zawsze pasują na stopę.
+const GRD=268.6;
+const FOOT_OUT=(A,t)=>[[A+t*.95,ANK],[A+.7+t*.8,254.2],[A+3+t,260.4]];
+const FOOT_IN=(A,t)=>[[-A-2-t,263.4],[-A-1.1-t*.9,257.8],[-A-.4-t*.75,253.8],[-A-t*.95,ANK]];
+// palce bosej stopy: paluch od środka ciała największy i najniżej, małe palce coraz wyżej (stopa skręcona na zewnątrz)
+function toes(A,g){const xi=-A-1.7, xo=A+4.6, W=xo-xi, bw=W*.31, n=4, w=(W*.94-bw)/n;
+ const tip=[[xi+bw*.5,g]]; for(let i=0;i<n;i++) tip.push([xi+bw+w*(i+.5),g-.35-i*.5]);
+ return {xi,xo,bw,w,tip};}
+function footPts(A,o={}){
+ const t=o.t||0, g=GRD+(o.sole||0)+t*.3, L=o.len||0, xi=-A-1.7, xo=A+4.6;
+ let front;
+ switch(o.toe||'foot'){
+  case 'point': front=[[xo+t+L*.45,263.2+L*.08],[xo+1+t+L,g-1.4-L*.12],[A+2+t+L*.25,g-.3],[-A+.6,g],[xi-t*.8+.2,g-1.2]]; break;
+  case 'square': front=[[xo+.4+t,262.6],[xo+.6+t,g-.8],[A+2+t,g-.1],[-A,g],[xi-.2-t,g-.6]]; break;
+  case 'round': front=[[xo+t,262.8],[xo-1+t,g-1.9],[A-.4,g-.8],[-A+.8,g],[xi-t*.8+.2,g-1.3]]; break;
+  default:{const T=toes(A,g), P=[[xo,262.6]];
+   for(let i=T.tip.length-1;i>=0;i--){P.push(T.tip[i]); if(i>0){const x=i===1?xi+T.bw:xi+T.bw+T.w*(i-1), y=Math.min(T.tip[i][1],T.tip[i-1][1])-(i===1?1:.6); P.push([x,y]);}}
+   front=[...P,[xi+.2,g-1.3]];}
+ }
+ return [...FOOT_OUT(A,t).slice(1),...front,...FOOT_IN(A,t).slice(0,-1)];
+}
+// punkt na brzegu (łamana) na wysokości y
+function edgeAt(poly,y){for(let i=0;i<poly.length-1;i++){const [a,b]=[poly[i],poly[i+1]],lo=Math.min(a[1],b[1]),hi=Math.max(a[1],b[1]);if(y>=lo&&y<=hi){const k=(y-a[1])/((b[1]-a[1])||1);return a[0]+(b[0]-a[0])*k}}return poly[0][0]}
+// bosa stopa doklejona do nogi kukły: od zewnętrznej kostki (a) do wewnętrznej (b), k = strona
+function nudeFoot(cx,k,a,b,rev){const c=(a+b)/2, A=(a-b)/2, P=q=>[cx+k*(c+q[0]),q[1]];
+ const pts=[[A,ANK],...footPts(A),[-A,ANK]].map(P);
+ return splC(rev?pts.reverse():pts,[0,1],[0,-1]);}
+// linie bosej stopy: palce (paluch osobno), kostki, ścięgno palucha. X: lokalne u → x
+function footLines(X,A,op=1){
+ const g=GRD, T=toes(A,g), L=`fill="none" stroke="${INK}" stroke-linecap="round" ${NS}`;
+ let d=`M${X(T.xi+T.bw)} ${fx(g-.9)}Q${X(T.xi+T.bw-.2)} ${fx(g-2.4)} ${X(T.xi+T.bw+.5)} ${fx(g-3.4)}`;  // paluch
+ for(let i=1;i<4;i++){const u=T.xi+T.bw+T.w*i, y=T.tip[i][1]-1.1;d+=`M${X(u)} ${fx(y)}l${fx(+X(u+.5)-X(u))} -1.8`;}
+ const nx=T.tip[0][0], nail=`M${X(nx-1.1)} ${fx(g-1.2)}Q${X(nx)} ${fx(g-2.6)} ${X(nx+1.1)} ${fx(g-1.2)}`;
+ return `<path ${L} stroke-opacity="${fx(.4*op)}" stroke-width="1" d="${d}"/>`
+  +`<path ${L} stroke-opacity="${fx(.22*op)}" stroke-width=".9" d="${nail}M${X(A-.2)} 252.4q${fx(X(A+.7)-X(A-.2))} 1.2 0 2.6M${X(-A+.5)} 252.2q${fx(X(-A-.4)-X(-A+.5))} 1 0 2.2M${X(-A+1.4)} 255.4Q${X(-A+1.8)} 259.5 ${X(T.xi+T.bw*.7)} 263"/>`;}
+// zamknięty obrys buta: górna krawędź (top, dip = ugięcie do środka), cholewa po nodze (hf = połowa nogi na wysokości y), stopa
+function shoeD(X,A,hf,top,o={},dip=0){
+ const t=o.t??1.3, O=FOOT_OUT(A,t), I=FOOT_IN(A,t), f=footPts(A,o);
+ let out=[], inn=[];
+ if(top<ANK){const n=top<238?3:top<246?2:1;for(let i=0;i<n;i++){const y=top+(ANK-top)*i/n;out.push([hf(y)+t,y]);}
+  out.push(O[0]);inn.push(I[I.length-1]);for(let i=n-1;i>=0;i--){const y=top+(ANK-top)*i/n;inn.push([-hf(y)-t,y]);}}
+ else{out=[[edgeAt(O,top),top]];inn=[[edgeAt(I,top),top]];}
+ const fp=f.filter(q=>q[1]>top+.6), pts=[...out,...fp,...inn];
+ const a=out[0], b=inn[inn.length-1];
+ return `M${X(b[0])} ${fx(b[1])}Q${X((a[0]+b[0])/2)} ${fx(top+dip)} ${X(a[0])} ${fx(a[1])}`+splC(pts.map(q=>[+X(q[0]),q[1]]),[0,1],[0,-1])+'Z';}
 function nudeLegs(cx,sideR,sideL,hipR,hipL,L,crY,io,lgx,tHip){
  const P=(k,q)=>[cx+k*q[0],q[1]];
  const R=nudeLeg(L,hipR,crY,io,lgx), Lf=nudeLeg(L,hipL,crY,io,lgx);
@@ -633,29 +677,96 @@ const KUKLA='#d9c8a6';  // kukła: neutralny kolor jasnego drewna, bez ubrań
 const SLEEVE={kukla:KUKLA,leather:'#7a5636',dress:'#4f6f9a',shift:'#ece4d0',cassock:'#2e2b33',robe:'#7d2f2b',farmer:'#e2d8b8',shirt:'#d9cfae',tunic:'#8a6a42',gambeson:'url(#quilt)',mail:'url(#mail)',plate:'url(#quilt)'};
 const PANTS={kukla:KUKLA,linen:'#d4cba9',quilt:'url(#quilt)',plate:'#aab4b8',worn:'#6b5a44',leather:'#463729',chausses:'url(#mail)'};
 
-// ---------- buty (osobny slot) ----------
+// ---------- buty (osobny slot): nakładane na stopę, obrys z footPts ----------
+// top = górna krawędź (y), toe/t/len = kształt na stopie, sole = kolor podeszwy, open = spod widać bosą stopę
 const BOOT={
  kukla:{c:KUKLA,bare:1},
- lapcie:{c:'#b79b5e',weave:1},
- shoes:{c:LEATHER},
- boots:{c:'#5a3d24',shaft:1},
- fur:{c:'#6b4a2e',shaft:1,fur:'#ddd6c4'},
- riding:{c:'#7a4a2a',shaft:1,cuff:'#b07a4c'},
- steel:{c:STEEL,steel:1},
- gonca:{c:'#9a3b2f',shaft:1,cuff:GOLD}};
+ bose:{bare:1},
+ lapcie:{c:'#b79b5e',top:249,toe:'round',t:1.4,sole:'#8a6f3e',onuce:'#e6dcc2',str:'#5d4a1f'},
+ shoes:{c:LEATHER,top:246.5,toe:'round',dip:1.6,sole:'#3e2a19'},
+ sznurowane:{c:'#7a5634',top:234,toe:'round',sole:'#3e2a19',lace:'#e6d9b8',tongue:'#93693f'},
+ boots:{c:'#5a3d24',top:226,toe:'round',sole:'#2e1f12',fold:'#74512f'},
+ fur:{c:'#6b4a2e',top:229,toe:'round',t:1.6,sole:'#2e1f12',fur:'#ddd6c4',fur2:'#b9ae96'},
+ riding:{c:'#7a4a2a',top:214,toe:'round',sole:'#2e1f12',cuff:'#b07a4c',spur:1},
+ steel:{c:STEEL,top:224,toe:'point',len:1.2,t:1.5,sole:'#3a3a38',steel:1},
+ gonca:{c:'#9a3b2f',top:231,toe:'point',len:2.4,sole:'#4a1f17',cuff:GOLD,lace:GOLD},
+ cizmy:{c:'#43384f',top:249.5,toe:'point',len:7,t:1,dip:2.2,sole:'#221c24',strap:'#2c2433',btn:GOLD},
+ sandaly:{open:1,c:'#8a5f3a',sandal:1},
+ drewniaki:{open:1,c:'#b48a55',top:255.5,toe:'square',t:2.3,dip:-1.6,sole:'#7a5a33',wood:1}};
+// bosa stopa jako osobny kształt (postać w ubraniu, sandały, drewniaki)
+function bareFoot(X,A,skin){const P=[[A,248],[A*.98,ANK],...footPts(A),[-A*.98,ANK],[-A,248]];
+ return `<path ${o(skin)} d="M${X(-A)} 248L${X(A)} 248`+splC(P.slice(1,-1).map(q=>[+X(q[0]),q[1]]),[0,1],[0,-1])+`Z"/>`+footLines(X,A);}
+// pod spodem (przed nogawką): bosa stopa tam, gdzie but jej nie zakrywa
+function footUnder(kind,x,sx,lw,LG,skin){const B=BOOT[kind]||BOOT.shoes;if(!(B.open||kind==='bose'))return '';
+ const X=v=>fx(x+sx*v), A=LG?LG.aw:lw*.38, hf=()=>A;
+ const sole=B.sandal?`<path ${o(shade(B.c,.72))} d="${shoeD(X,A,hf,263.5,{t:.8,sole:1.5,toe:'round'})}"/>`:'';  // sandał: podeszwa pod stopą
+ return sole+bareFoot(X,A,skin||'#e3b48e');}
 function bootSvg(kind,x,sx,lw,LG){
- const B=BOOT[kind]||BOOT.shoes, X=v=>fx(x+sx*v), aw=LG?LG.aw:lw*.38, a=aw+(B.bare?.4:1.5), top=B.shaft?247:244;
- // stopa: cholewka przy kostce, zaokrąglony nosek na zewnątrz, piętka z tyłu
- const foot=`M${X(-a)} ${top}L${X(a)} ${top}C${X(a+.4)} 253 ${X(a+6.5)} 255 ${X(a+8.4)} 260.5Q${X(a+9.6)} 267.5 ${X(a+4.5)} 267.5L${X(-a-1.4)} 267.5Q${X(-a-3)} 267.5 ${X(-a-2.6)} 262Q${X(-a-2)} 254 ${X(-a)} ${top}Z`;
- const s1=LG?LG.half(224-0)+1.3:lw/2+2.5, w1=s1*2;
+ const B=BOOT[kind]||BOOT.shoes; if(B.bare) return '';
+ const X=v=>fx(x+sx*v), A=LG?LG.aw:lw*.38, hf=y=>LG?LG.half(Math.min(ANK,y)):lw*.4, D=(v)=>fx(sx*v);
+ const L1=(c,op,w)=>`fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${NS}`;
  let s='';
- if(B.shaft) s+=`<path ${o(B.c)} d="M${X(-s1)} 224L${X(s1)} 224L${X(a+.2)} 249L${X(-a-.2)} 249Z"/>`;
- s+=`<path ${o(B.c)} d="${foot}"/>`;
- if(!B.shaft&&!B.weave&&!B.steel&&!B.bare) s+=`<path ${ln('#000',.3,1.1)} d="M${X(-a+1.2)} ${top+3.2}Q${X(0)} ${top+4.6} ${X(a-1.2)} ${top+3.2}"/>`;
- if(B.weave) s+=`<path ${ln('#5d4a1f',.55,1)} d="M${X(-a+1)} ${top+4}l${fx(sx*(2*a+3))} 4M${X(-a)} ${top+10}l${fx(sx*(2*a+6))} 4M${X(-a+1)} ${top+16}l${fx(sx*(2*a+7))} 3"/>`;
- if(B.steel) s+=`<path ${ln('#fff',.55,1.5)} d="M${X(-s1+3)} 228V244"/><path ${o(STEEL_D)} d="M${X(-a-.5)} 246h${fx(sx*(2*a+1))}v4.5h${fx(-sx*(2*a+1))}z"/>`;
- if(B.cuff) s+=`<path ${o(B.cuff)} d="M${X(-s1-.6)} 221.5h${fx(sx*(w1+1.2))}v6h${fx(-sx*(w1+1.2))}z"/>`;
- if(B.fur) s+=[0,1,2,3].map(i=>`<circle ${o(B.fur)} cx="${X(-s1+1.5+i*(w1-3)/3)}" cy="224" r="3.1"/>`).join('');
+ if(B.sandal){ // rzemyki: przez nasadę palców, po bokach do kostki, pasek na kostce z guzem
+  const T=toes(A,GRD), y=T.tip[0][1]-3.6, R=(d,w=1.8)=>`<path ${L1(INK,1,w+1.6)} d="${d}"/><path ${L1(B.c,1,w)} d="${d}"/>`;
+  s+=R(`M${X(T.xi-.4)} ${fx(y+.4)}Q${X((T.xi+T.xo)/2)} ${fx(y-1.6)} ${X(T.xo-.2)} ${fx(y-1.4)}`,2);
+  s+=R(`M${X(-A-1.3)} ${fx(y+.2)}Q${X(-A-.2)} 257 ${X(-A+.2)} 252.4M${X(T.xo-.8)} ${fx(y-1.3)}Q${X(A+1.6)} 256.5 ${X(A+.6)} 252.4`,1.4);
+  s+=`<path ${o(B.c)} d="M${X(-A-.7)} 250.4Q${X(0)} 252.2 ${X(A+.9)} 250.4v2.4Q${X(0)} 254.6 ${X(-A-.7)} 252.8Z"/><circle fill="${GOLD}" stroke="${INK}" stroke-width="1" ${NS} cx="${X(A+.4)}" cy="251.6" r="1.1"/>`;
+  return s;}
+ const top=B.top, op={t:B.t??1.3,toe:B.toe,len:B.len};
+ const up=shoeD(X,A,hf,top,op,B.dip||0), sole=shoeD(X,A,hf,top,{...op,sole:1.4},B.dip||0);
+ const id='bt'+(uid++), ht=y=>hf(Math.min(ANK,y))+(op.t), clip=`<clipPath id="${id}"><path d="${up}"/></clipPath>`;
+ if(B.onuce){ // onuce: płótno owinięte na goleni, rzemyki na krzyż
+  const y0=230, w=y=>ht(y)+.6;
+  s+=`<path ${o(B.onuce)} d="M${X(-w(y0))} ${y0}L${X(w(y0))} ${y0}L${X(w(250))} 250L${X(-w(250))} 250Z"/><path ${L1('#000',.18,1)} d="M${X(-w(235))} 235.5L${X(w(235))} 234M${X(-w(241))} 241.5L${X(w(241))} 240M${X(-w(246))} 247L${X(w(246))} 245.5"/>`;
+  s+=`<path ${L1(B.str,.95,1.3)} d="M${X(-w(232))} 232L${X(w(238))} 238L${X(-w(244))} 244L${X(w(250))} 250M${X(w(232))} 232L${X(-w(238))} 238L${X(w(244))} 244L${X(-w(250))} 250"/>`;}
+ s+=`<defs>${clip}</defs><path ${o(B.sole||shade(B.c,.6))} d="${sole}"/><path ${o(B.c)} d="${up}"/>`;
+ let det='';  // szczegóły przycięte do buta
+ const hl=`<path ${L1('#fff',.28,1.3)} d="M${X(-A-op.t+1.2)} 256Q${X(-A-op.t+.6)} 260 ${X(-A-op.t+1)} 263"/>`;  // odblask po wewnętrznej stronie
+ if(B.wood){ // drewniak: słoje, ciemniejsza krawędź otworu, wycięcie przy kostce
+  det+=`<path ${L1('#5a3d1e',.45,1)} d="M${X(-A-2)} 258.5Q${X(0)} 257.6 ${X(A+6)} 259.5M${X(-A-2.5)} 262.2Q${X(1)} 261 ${X(A+7)} 263.2M${X(-A)} 266Q${X(2)} 265 ${X(A+5)} 266.6"/>`;
+  det+=`<path ${L1('#fff',.25,1.4)} d="M${X(-A-1.4)} 257.2Q${X(0)} 255.6 ${X(A+3)} 256.2"/>`;}
+ else if(B.toe==='round'||B.toe==='point') det+=hl;
+ if(kind==='lapcie'){ // łyko plecione w kratkę
+  let w='';for(let i=-4;i<8;i++){const y=244+i*3.4;w+=`M${X(-A-4)} ${fx(y)}L${X(A+9)} ${fx(y+6)}M${X(-A-4)} ${fx(y+6)}L${X(A+9)} ${fx(y)}`;}
+  det+=`<path ${L1('#5d4a1f',.45,1)} d="${w}"/><path ${L1(B.str,.9,1.4)} d="M${X(-A-1)} ${top+1.5}Q${X(0)} ${top+3.5} ${X(A+1.4)} ${top+1.5}"/>`;}
+ if(kind==='shoes'){ // trzewik: szew na przodzie, pasek z klamerką na podbiciu
+  det+=`<path ${L1('#000',.3,1)} d="M${X(.4)} ${top+2.4}Q${X(1.6)} 257 ${X(1.8)} 262"/><path ${o(shade(B.c,.78))} d="M${X(-A-1.3)} 252.4Q${X(.5)} 254.4 ${X(A+2.4)} 252.2v2.4Q${X(.5)} 256.8 ${X(-A-1.2)} 254.8Z"/><path fill="none" stroke="${GOLD}" stroke-width="1.2" ${NS} d="M${X(A-.6)} 252.4h${D(2)}v2.6h${D(-2)}z"/>`;}
+ if(B.lace){ // sznurowanie na przodzie: język, oczka, sznurek na krzyż
+  const y0=B.cuff?top+6:top+1.5, y1=252, n=Math.max(3,Math.round((y1-y0)/3.4)), lw2=1.7;
+  if(B.tongue) det+=`<path ${o(B.tongue)} d="M${X(-lw2-.8)} ${top-.5}L${X(lw2+.8)} ${top-.5}L${X(lw2+.4)} ${y1+1}Q${X(0)} ${y1+2.2} ${X(-lw2-.4)} ${y1+1}Z"/>`;
+  let d='';for(let i=0;i<n;i++){const ya=y0+(y1-y0)*i/n, yb=y0+(y1-y0)*(i+1)/n;d+=`M${X(-lw2)} ${fx(ya)}L${X(lw2)} ${fx(yb)}M${X(lw2)} ${fx(ya)}L${X(-lw2)} ${fx(yb)}`;}
+  det+=`<path ${L1(INK,.9,2.4)} d="${d}"/><path ${L1(B.lace,1,1.2)} d="${d}"/>`;}
+ if(B.fold) det+=`<path ${o(B.fold)} d="M${X(-ht(top)-.6)} ${top}L${X(ht(top)+.6)} ${top}L${X(ht(top+6)+.4)} ${top+6.5}Q${X(0)} ${top+7.6} ${X(-ht(top+6)-.4)} ${top+6.5}Z"/>`
+  +[0,1,2].map(i=>`<path ${o(GOLD)} d="M${X(ht(236+i*5)-1.6)} ${236+i*5}h${D(2.4)}v1.6h${D(-2.4)}z"/>`).join('')
+  +`<path ${L1('#000',.3,1)} d="M${X(-A-1)} 247.5Q${X(0)} 249 ${X(A+1)} 247.2M${X(-A-.6)} 250.4Q${X(.4)} 251.6 ${X(A+1.4)} 250.2"/>`;
+ if(kind==='steel'){ // nagolennik z grzbietem i nity, trzewik z płyt (lamy) na zakładkę
+  det+=`<path ${L1('#fff',.6,1.6)} d="M${X(-.8)} ${top+2}V246"/><path ${L1('#000',.25,1.2)} d="M${X(.8)} ${top+2}V246"/>`;
+  det+=`<path ${o(STEEL_D)} d="M${X(-ht(247))} 246.6L${X(ht(247))} 246.6L${X(A+op.t+.3)} 251.2Q${X(0)} 252.6 ${X(-A-op.t-.3)} 251.2Z"/>`;
+  det+=[254.4,258.2,262].map((y,i)=>`<path ${L1(INK,.75,1.2)} d="M${X(-A-op.t-1)} ${fx(y+i*.3)}Q${X(1)} ${fx(y-2.2)} ${X(A+op.t+4+i*1.1)} ${fx(y+.6+i*.5)}"/><path ${L1('#fff',.5,1)} d="M${X(-A+.4)} ${fx(y+1.2+i*.3)}Q${X(1)} ${fx(y-.6)} ${X(A+2+i)} ${fx(y+1.6+i*.5)}"/>`).join('')
+   +[[ht(top+4)-1.4,top+4],[ht(top+18)-1.2,top+18],[-ht(top+4)+1.4,top+4],[-ht(top+18)+1.2,top+18]].map(([u,y])=>`<circle fill="${STEEL_D}" cx="${X(u)}" cy="${fx(y)}" r=".9"/>`).join('');}
+ if(B.cuff){ // wywinięty mankiet (jeździeckie, gońca)
+  const h=kind==='riding'?8:5.5;
+  det+=`<path ${o(B.cuff)} d="M${X(-ht(top)-1)} ${top}L${X(ht(top)+1)} ${top}L${X(ht(top+h)+.8)} ${top+h}Q${X(0)} ${top+h+1.4} ${X(-ht(top+h)-.8)} ${top+h}Z"/>`;
+  if(kind==='riding') det+=`<path ${L1('#000',.25,1.1)} d="M${X(-ht(top)*.3)} ${top+1}V${top+h}M${X(ht(top)*.4)} ${top+1}V${top+h}"/><path ${L1('#000',.3,1.1)} d="M${X(0)} ${top+h+2}V246"/>`;
+  if(kind==='gonca') det+=`<path ${L1(GOLD,1,1.4)} d="M${X(A+3)} ${GRD-1.2}Q${X(A+6)} ${GRD-.2} ${X(A+op.t+7.4+B.len-1)} ${GRD-.7}"/>`;}
+ let furD='', furT='';
+ if(B.fur){ // futro: kudłaty wywinięty brzeg z kępkami (na wierzchu)
+  const w0=ht(top)+2.2, y=top+1;let d=`M${X(-w0)} ${y+4}`;
+  for(let i=0;i<=8;i++){const u=-w0+2*w0*i/8;d+=`Q${X(u-w0/8)} ${fx(y-3.6+(i%2)*1.2)} ${X(u)} ${fx(y-1.4+(i%3)*.6)}`;}
+  d+=`L${X(w0)} ${y+4}`;for(let i=8;i>=0;i--){const u=-w0+2*w0*i/8;d+=`Q${X(u+w0/8)} ${fx(y+7.6-(i%2)*1.4)} ${X(u)} ${fx(y+5.4+(i%3)*.5)}`;}
+  furD=d+'Z';
+  furT=`<path ${L1(B.fur2,.9,1)} d="M${X(-w0*.6)} ${y+1}l${D(.6)} 2.4M${X(-w0*.15)} ${y}l${D(-.4)} 2.6M${X(w0*.3)} ${y+.6}l${D(.5)} 2.4M${X(w0*.75)} ${y+1.2}l${D(-.4)} 2.2"/>`;
+  det+=`<path ${L1('#000',.3,1)} d="M${X(-A-1)} 247.5Q${X(0)} 249 ${X(A+1)} 247.2"/>`;}
+ if(B.spur){ // ostroga: pasek przez podbicie, gwiazdka przy pięcie (po zewnętrznej stronie)
+  det+=`<path ${o(STEEL_D)} d="M${X(-A-1.6)} 251.6Q${X(0)} 254.4 ${X(A+2.2)} 251.4v1.8Q${X(0)} 256.2 ${X(-A-1.6)} 253.4Z"/>`;}
+ if(kind==='cizmy'){ // ciżma: długi szpic, szew wzdłuż, pasek przy kostce z guzem
+  det+=`<path ${L1('#fff',.18,1.1)} d="M${X(-.2)} ${top+2}Q${X(A+2)} 260 ${X(A+op.t+5.6+B.len*.8)} ${GRD-.3}"/><path ${o(B.strap)} d="M${X(-A-1.4)} 249.6Q${X(0)} 251.4 ${X(A+1.8)} 249.4v2.2Q${X(0)} 253.6 ${X(-A-1.4)} 251.8Z"/>`;}
+ s+=`<g clip-path="url(#${id})">${det}</g>`;
+ // na wierzchu, poza przycięciem: futro, ostroga, guz ciżmy, obrys buta jeszcze raz (szczegóły nie zjadają konturu)
+ s+=`<path fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" ${NS} d="${up}"/>`;
+ if(furD) s+=`<path fill="${B.fur}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round" ${NS} d="${furD}"/>`+furT;
+ if(B.spur) s+=`<path ${L1(INK,1,3)} d="M${X(A+op.t+.2)} 252.4l${D(2.6)} -.6"/><path ${L1(STEEL,1,1.4)} d="M${X(A+op.t+.2)} 252.4l${D(2.6)} -.6"/><circle fill="${STEEL}" stroke="${INK}" stroke-width="1.2" ${NS} cx="${X(A+op.t+3.6)}" cy="251.6" r="1.7"/>`;
+ if(B.btn) s+=`<circle fill="${B.btn}" stroke="${INK}" stroke-width="1" ${NS} cx="${X(A+1.2)}" cy="250.6" r="1.2"/>`;
  return s;}
 
 // ---------- tułów męski: kwadratowe barki (róg przy szyi zamierzony), gładki bok aż do bioder ----------
@@ -770,6 +881,7 @@ function figure(C,eq,vb){
  const lc=Math.max(10,(C.body.fem?w+4+HP*.8:w)*.48);
  if(!O||O==='pants'||O==='boots') for(const sx of [-1,1]){s+=`<g transform="translate(${sx*(P.legX||0)} 0)">`;
   const LG=V2?fem2Leg(C.body,cx,hy,sx,lw):maleLeg(cx,hy,sx,lw,lc), x=LG.lx, kx=LG.kx, ky=LG.ky, pc=PANTS[eq.pants];
+  if(O!=='pants'&&!nudeOK) s+=footUnder(eq.boots,x,sx,lw,LG,Lk.skin);  // bosa stopa pod nogawką i pod otwartym butem
   if(O!=='boots'&&!nudeOK) s+=`<path ${o(pc)} d="${LG.d}"/>`;
   // łaty i nakolanniki: jaśniejsze od nogawki, cienki obrys (nie wyglądają jak dziury)
   if(O!=='boots'&&eq.pants==='worn'&&sx<0) s+=`<path fill="#8a7658" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round" ${NS} d="M${fx(kx-4.6)} ${fx(ky-4)}l9 -.8l.6 8.6l-9 .8z"/><path ${ln('#e6dcc4',.55,.9)} stroke-dasharray="1.4 1.4" d="M${fx(kx-3.4)} ${fx(ky-2.6)}l6.6-.6l.4 6.2"/>`;
@@ -798,6 +910,7 @@ function figure(C,eq,vb){
   let h=`<ellipse fill="${INK}" opacity=".35" cx="${cx}" cy="${fx(nvY)}" rx="1" ry="1.5"/>`;
   for(const k of [-1,1]){
    h+=`<path ${L1} stroke-opacity=".3" stroke-width="1.3" d="M${fx(cx+k*hw*.8)} ${fx(hipY-4)}Q${fx(cx+k*hw*.42)} ${fx(hy-3)} ${fx(cx+k*(G.io+2.5))} ${fx(hy+2.5)}"/>`;
+   const fc=G.la!=null?G.la:G.lx-.6*Math.min(1,G.lx/14); h+=footLines(v=>fx(cx+k*(fc+lgx+v)),G.aw,.9);  // stopy: palce, kostki
    const kx=cx+k*(G.lx+lgx);
    h+=`<path ${L1} stroke-opacity=".25" stroke-width="1.2" d="M${fx(kx-G.kw*.45)} ${fx(G.Ky+1.5)}Q${fx(kx)} ${fx(G.Ky+3.5)} ${fx(kx+G.kw*.45)} ${fx(G.Ky+1.5)}"/>`;
   }
