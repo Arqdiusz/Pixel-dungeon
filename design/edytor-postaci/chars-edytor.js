@@ -230,12 +230,12 @@ function toes(A,g){const xi=-A-1.7, xo=A+4.6, W=xo-xi, bw=W*.31, n=4, w=(W*.94-b
  return {xi,xo,bw,w,tip};}
 function footPts(A,o={}){
  const t=o.t||0, g=GRD+(o.sole||0)+t*.3, L=o.len||0, xi=-A-1.7, xo=A+4.6;
- let front;
- switch(o.toe||'foot'){
-  case 'point': front=[[xo+t+L*.45,263.2+L*.08],[xo+1+t+L,g-1.4-L*.12],[A+2+t+L*.25,g-.3],[-A+.6,g],[xi-t*.8+.2,g-1.2]]; break;
-  case 'square': front=[[xo+.4+t,262.6],[xo+.6+t,g-.8],[A+2+t,g-.1],[-A,g],[xi-.2-t,g-.6]]; break;
-  case 'round': front=[[xo+t,262.8],[xo-1+t,g-1.9],[A-.4,g-.8],[-A+.8,g],[xi-t*.8+.2,g-1.3]]; break;
-  default: front=[[xo,262.4],[xo-.6,g-1.9],[A+.6,g-.9],[-A+.4,g],[xi+.1,g-1.4]];  // miękka, zaokrąglona stopa bez osobnych palców (jak kulka dłoni), skos palców zostaje
+ // przód stopy (od małego palca do palucha); buty biorą ten sam przód, poszerzony o grubość t, więc trzymają kształt stopy
+ const F=[[xo+t,262.4],[xo-.6+t,g-1.9],[A+.6+t*.3,g-.9],[-A+.4,g],[xi+.1-t*.8,g-1.4]];
+ let front=F;
+ switch(o.toe){
+  case 'point': front=[F[0],[xo+t+L*.6,g-1.1-L*.08],[A+.6+t*.3,g-.4],F[3],F[4]]; break;  // szpic idzie skosem palców, na zewnątrz i w dół
+  case 'square': front=[[xo+t+.3,262.2],[xo+t,g-1],[A+.6+t*.3,g-.4],[-A+.2,g],[xi-t*.9,g-.9]]; break;  // drewniak: tępy, płaski przód
  }
  return [...FOOT_OUT(A,t).slice(1),...front,...FOOT_IN(A,t).slice(0,-1)];
 }
@@ -685,9 +685,9 @@ const BOOT={
  riding:{c:'#7a4a2a',top:214,toe:'round',sole:'#2e1f12',cuff:'#b07a4c',spur:1},
  steel:{c:STEEL,top:224,toe:'point',len:1.2,t:1.5,sole:'#3a3a38',steel:1},
  gonca:{c:'#9a3b2f',top:231,toe:'point',len:2.4,sole:'#4a1f17',cuff:GOLD,lace:GOLD},
- cizmy:{c:'#43384f',top:249.5,toe:'point',len:7,t:1,dip:2.2,sole:'#221c24',strap:'#2c2433',btn:GOLD},
+ cizmy:{c:'#43384f',top:249.5,toe:'point',len:4.5,t:1,dip:2.2,sole:'#221c24',strap:'#2c2433',btn:GOLD},
  sandaly:{open:1,c:'#8a5f3a',sandal:1},
- drewniaki:{open:1,c:'#b48a55',top:255.5,toe:'square',t:2.3,dip:-1.6,sole:'#7a5a33',wood:1}};
+ drewniaki:{open:1,c:'#b48a55',top:255.5,toe:'square',t:1.8,dip:-1.6,sole:'#7a5a33',wood:1}};
 // bosa stopa jako osobny kształt (postać w ubraniu, sandały, drewniaki)
 function bareFoot(X,A,skin){const P=[[A,248],[A*.98,ANK],...footPts(A),[-A*.98,ANK],[-A,248]];
  return `<path ${o(skin)} d="M${X(-A)} 248L${X(A)} 248`+splC(P.slice(1,-1).map(q=>[+X(q[0]),q[1]]),[0,1],[0,-1])+`Z"/>`+footLines(X,A);}
@@ -743,7 +743,7 @@ function bootSvg(kind,x,sx,lw,LG){
   const h=kind==='riding'?8:5.5;
   det+=`<path ${o(B.cuff)} d="M${X(-ht(top)-1)} ${top}L${X(ht(top)+1)} ${top}L${X(ht(top+h)+.8)} ${top+h}Q${X(0)} ${top+h+1.4} ${X(-ht(top+h)-.8)} ${top+h}Z"/>`;
   if(kind==='riding') det+=`<path ${L1('#000',.25,1.1)} d="M${X(-ht(top)*.3)} ${top+1}V${top+h}M${X(ht(top)*.4)} ${top+1}V${top+h}"/><path ${L1('#000',.3,1.1)} d="M${X(0)} ${top+h+2}V246"/>`;
-  if(kind==='gonca') det+=`<path ${L1(GOLD,1,1.4)} d="M${X(A+3)} ${GRD-1.2}Q${X(A+6)} ${GRD-.2} ${X(A+op.t+7.4+B.len-1)} ${GRD-.7}"/>`;}
+  if(kind==='gonca') det+=`<path ${L1(GOLD,1,1.4)} d="M${X(A+3)} ${GRD-1.2}Q${X(A+4.4)} ${GRD-.6} ${X(A+4.2+op.t+B.len*.6)} ${GRD-1.1}"/>`;}
  let furD='', furT='';
  if(B.fur){ // futro: kudłaty wywinięty brzeg z kępkami (na wierzchu)
   const w0=ht(top)+2.2, y=top+1;let d=`M${X(-w0)} ${y+4}`;
@@ -755,7 +755,7 @@ function bootSvg(kind,x,sx,lw,LG){
  if(B.spur){ // ostroga: pasek przez podbicie, gwiazdka przy pięcie (po zewnętrznej stronie)
   det+=`<path ${o(STEEL_D)} d="M${X(-A-1.6)} 251.6Q${X(0)} 254.4 ${X(A+2.2)} 251.4v1.8Q${X(0)} 256.2 ${X(-A-1.6)} 253.4Z"/>`;}
  if(kind==='cizmy'){ // ciżma: długi szpic, szew wzdłuż, pasek przy kostce z guzem
-  det+=`<path ${L1('#fff',.18,1.1)} d="M${X(-.2)} ${top+2}Q${X(A+2)} 260 ${X(A+op.t+5.6+B.len*.8)} ${GRD-.3}"/><path ${o(B.strap)} d="M${X(-A-1.4)} 249.6Q${X(0)} 251.4 ${X(A+1.8)} 249.4v2.2Q${X(0)} 253.6 ${X(-A-1.4)} 251.8Z"/>`;}
+  det+=`<path ${L1('#fff',.18,1.1)} d="M${X(-.2)} ${top+2}Q${X(A+2)} 260 ${X(A+4.2+op.t+B.len*.6)} ${GRD-.9}"/><path ${o(B.strap)} d="M${X(-A-1.4)} 249.6Q${X(0)} 251.4 ${X(A+1.8)} 249.4v2.2Q${X(0)} 253.6 ${X(-A-1.4)} 251.8Z"/>`;}
  s+=`<g clip-path="url(#${id})">${det}</g>`;
  // na wierzchu, poza przycięciem: futro, ostroga, guz ciżmy, obrys buta jeszcze raz (szczegóły nie zjadają konturu)
  s+=`<path fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" ${NS} d="${up}"/>`;
