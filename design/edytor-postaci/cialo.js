@@ -229,15 +229,15 @@ function side(C,eq={}){
  // ---- od klatki w dół (przepisane 10.12): udo to słup pod brzuchem i pośladkiem, nie przedłużenie bioder ----
  // głębokość uda z boku ≈ szerokość uda z przodu; środek uda lekko w przód (pod brzuchem), pośladek i brzuch wystają poza udo
  const aw=D.aw, fl=D.fl, lyd=m.B.lyd??1, uP=m.B.udoP??1;
- const TD=Math.min(2*m.tW*.95*uP,(D.Fh+D.Bh)*.86), tc=(D.Fh-D.Bh)*.2+D.tum*.06, TF=tc+TD/2, TB=TD/2-tc;   // udo: przód i tył od osi
- const KD=Math.max(2*m.kn*1.02,TD*.5), kc=tc*.35+.6, KF=kc+KD/2, KB=KD/2-kc;                             // kolano
- const yCv=m.yK+(ANK-m.yK)*(m.B.lydY??.3), SB=Math.max(KB*1.14*lyd,aw*1.6), SF=Math.max(KF*.86,aw*1.15), yT=m.yC+6;
- const legB=[[-TB,yT],[-(lerp(TB,KB,.45)+.4),lerp(yT,m.yK,.5)],[-KB,m.yK],[-SB,yCv],[-lerp(SB,aw,.62),lerp(yCv,ANK,.55)],[-aw*1.02,ANK-5],[-aw,ANK-1],[-aw*1.05,257],[-aw*1.3,265],[-aw*.6,GRD]];
+ const TD=Math.min(2*m.tW*1.02*uP,(D.Fh+D.Bh)*.9), tc=(D.Fh-D.Bh)*.1+D.tum*.04, TF=tc+TD/2, TB=TD/2-tc;   // udo: przód i tył od osi
+ const KD=Math.max(2*m.kn*1.02,TD*.56), kc=tc*.35+.4, KF=kc+KD/2, KB=KD/2-kc;                             // kolano
+ const yCv=m.yK+(ANK-m.yK)*(m.B.lydY??.3), SB=Math.max(KB*1.04*lyd,aw*1.6), SF=Math.max(KF*.86,aw*1.15), yT=m.yC+6;
+ const legB=[[-TB,yT],[-lerp(TB,KB,.5),lerp(yT,m.yK,.5)],[-KB*1.02,m.yK],[-SB,yCv],[-lerp(SB,aw,.55),lerp(yCv,ANK,.55)],[-aw*1.02,ANK-5],[-aw,ANK-1],[-aw*1.05,257],[-aw*1.3,265],[-aw*.6,GRD]];
  const legF=[[aw+fl-.4,GRD],[aw+fl,265.5],[aw+fl*.55,261.5],[aw*1.1,255],[aw*.95,ANK],[aw*.97,ANK-5],[lerp(SF,aw,.5),lerp(yCv,ANK,.5)],[SF,yCv],[KF,m.yK],[lerp(KF,TF,.55)+.3,lerp(m.yK,yT,.5)],[TF,yT-2]];
  const X=p=>[CX+p[0],p[1]];
  const nearB=legB.map(X).map(rot(kr*.5)), nearF=legF.map(X).map(rot(kr*.5));
  // plecy: kark, zaokrąglona górna część pleców, wcięcie lędźwi, okrągły pośladek
- const BP=D.Bh+D.pos, back=[[-HW2*.3,headCY+HH*.5],[-NB*.95,headCY+HH*.98],[-NB*1.2,ct-3],[-lerp(NB*1.06,D.Bc,.6)-D.hunch*.3,ct+bh*.08],[-D.Bc,ct+bh*.27],[-lerp(D.Bw,D.Bc,.25),m.yW-2],[-lerp(D.Bw,BP,.62),lerp(m.yW,m.yH,.5)],[-BP,lerp(m.yW,m.yH,.95)],[-BP*.95,lerp(m.yH,m.yC,.5)],[-lerp(BP,TB,.5),m.yC+1.5]].map(X);  // pośladek okrągły, pod nim fałd i węższe udo
+ const BP=D.Bh+D.pos, LC=Math.min(2.2,Math.max(0,(D.Bc-D.Bw)*.25)+.6), back=[[-HW2*.3,headCY+HH*.5],[-NB*.95,headCY+HH*.98],[-NB*1.2,ct-3],[-lerp(NB*1.06,D.Bc,.6)-D.hunch*.3,ct+bh*.08],[-D.Bc,ct+bh*.27],[-(lerp(D.Bc,BP,.3)-LC),m.yW-2],[-(lerp(D.Bc,BP,.72)-LC*.4),lerp(m.yW,m.yH,.55)],[-BP,m.yH+1],[-BP*.95,lerp(m.yH,m.yC,.62)],[-lerp(BP,TB,.45),m.yC+2.5]].map(X);  // plecy jednym łagodnym łukiem do pośladka, lekkie wcięcie lędźwi (LC)  // pośladek okrągły, pod nim fałd i węższe udo
  const bel=Math.max(D.Fw*.96,D.Fh*.9)+D.tum, yBA=lerp(m.yW,m.yC,.5+Math.min(.14,D.tum*.012)), tuck=bel>TF+2;  // brzuch: najdalej w przód nisko, pod nim fałd do pachwiny
  const frontT=[...(tuck?[[TF-.4,m.yC-1],[lerp(TF,bel,.6),lerp(yBA,m.yC,.7)]]:[[lerp(TF,D.Fh*.9,.6),lerp(m.yH,m.yC,.5)]]),[bel,yBA],[lerp(D.Fw*.96,bel,.55),lerp(m.yW,yBA,.4)],[D.Fc*.97,Math.max(bBot-1,m.yW-bh*.14)],[D.Fc*(bustD?.86:1),chestY],[D.Fc*.8,ct+bh*.1],[NF*1.15,ct],[NF,lerp(headCY+HH*.86,ct,.4)],[HW2*.3,headCY+HH*.86]].map(X);
  const A1=[...back,...nearB], A2=[...nearF,...frontT];
