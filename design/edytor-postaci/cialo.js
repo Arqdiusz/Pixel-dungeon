@@ -87,7 +87,7 @@ function model(C){
 function arms(m,C){
  const P=C.pose||{}, aY=m.V2?Math.max(0,(m.arm-12.5)*.6):0;
  const SR=[CX-m.sh+(m.V2?Math.min(8,m.arm*.55):5)-(P.barkX||0),m.ct+13+aY+(P.barkY||0)], SL=[2*CX-SR[0],SR[1]];
- const ox=Math.max(m.hp+2,m.ch+3,m.wa+m.tum*.35+2)+m.fr*.9, hY=SR[1]+(m.hy+6-SR[1])*.7;
+ const ox=Math.max(m.hp+2,m.g+2*m.tW+1,m.ch+3,m.wa+m.tum*.35+2)+m.arm*.35+m.fr*.7, hY=SR[1]+(m.hy+6-SR[1])*.7;
  const rotA=(S,H,a,l)=>{const dx=H[0]-S[0],dy=H[1]-S[1],r=a*Math.PI/180,c=Math.cos(r),q=Math.sin(r),L=l??1;return [S[0]+(dx*c-dy*q)*L,S[1]+(dx*q+dy*c)*L]};
  const rH=rotA(SR,[CX-ox,hY],P.rA||0,P.rL), lH=rotA(SL,[CX+ox,hY-3],-(P.lA||0),P.lL);
  return {SR,SL,rH,lH,len:Math.hypot(rH[0]-SR[0],rH[1]-SR[1])};
@@ -340,8 +340,11 @@ function front(C,eq={}){
  const nY=lerp(m.yW,m.yH,.36);
  let d=`<path ${sl(.45)} d="M${CX-1} ${fx(nY)}q1 1.4 2 0"/>`;
  d+=`<path ${sl(.22)} d="M${fx(CX-NW*1.3)} ${fx(ct+3)}Q${fx(CX-sh*.4)} ${fx(ct+1.5)} ${fx(CX-sh*.62)} ${fx(ct+3.5)}M${fx(CX+NW*1.3)} ${fx(ct+3)}Q${fx(CX+sh*.4)} ${fx(ct+1.5)} ${fx(CX+sh*.62)} ${fx(ct+3.5)}"/>`;  // obojczyki
- const yF=lerp(m.yW,m.yC,clamp(m.Sk.brzY+.22+m.Sk.brzOp*.18,.4,.95)); if(tum>1.2) d+=`<path ${sl(Math.min(.45,.12+tum*.05))} d="M${fx(CX-hp*.62)} ${fx(yF-2)}Q${CX} ${fx(yF+3+tum*.5)} ${fx(CX+hp*.62)} ${fx(yF-2)}"/>`;  // fałd pod brzuchem
- d+=`<path ${sl(.25)} d="M${fx(CX-hp*.42)} ${fx(m.yH+(tum>1.2?3:0))}Q${fx(CX-g-3)} ${fx(m.yC-3)} ${fx(CX-g-.5)} ${fx(m.yC+2)}M${fx(CX+hp*.42)} ${fx(m.yH+(tum>1.2?3:0))}Q${fx(CX+g+3)} ${fx(m.yC-3)} ${fx(CX+g+.5)} ${fx(m.yC+2)}"/>`;  // pachwiny
+ const yF=lerp(m.yW,m.yC,clamp(.46+m.Sk.brzY*.32+m.Sk.brzOp*.2,.45,.9));
+ if(tum>1.2){const wb=Math.min(hp*.88,lerp(wa,hp,.65)*.82+tum*.3), dp=3+tum*.65+m.Sk.brzOp*3.5, op=Math.min(.68,.16+tum*.055);
+  if(tum>3) d+=`<path fill="#000" opacity=".07" d="M${fx(CX-wb)} ${fx(yF-2)}Q${CX} ${fx(yF+dp)} ${fx(CX+wb)} ${fx(yF-2)}Q${CX} ${fx(yF+dp+2.4)} ${fx(CX-wb)} ${fx(yF-2)}Z"/>`;
+  d+=`<path ${sl(op,tum>4.5?1.5:1.25)} d="M${fx(CX-wb)} ${fx(yF-2)}Q${CX} ${fx(yF+dp)} ${fx(CX+wb)} ${fx(yF-2)}"/>`;}  // fałd podbrzusza (P3–P12)
+ d+=`<path ${sl(.25)} d="M${fx(CX-hp*.42)} ${fx(m.yH+(tum>1.2?3.5:0))}Q${fx(CX-g-3)} ${fx(m.yC-2)} ${fx(CX-g-.5)} ${fx(m.yC+2.5)}M${fx(CX+hp*.42)} ${fx(m.yH+(tum>1.2?3.5:0))}Q${fx(CX+g+3)} ${fx(m.yC-2)} ${fx(CX+g+.5)} ${fx(m.yC+2.5)}"/>`;  // pachwiny
  d+=[-1,1].map(k=>`<path ${sl(.22)} d="M${fx(CX+k*(xK+legX-kn*.4))} ${fx(m.yK+1.5)}q${fx(k*kn*.4)} 1.6 ${fx(k*kn*.8)} 0"/>`).join('');  // kolana
  const mi=m.B.mies||0;
  if(mi>.02){const op=fx(.12+.4*mi), L=`fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="1.3" stroke-linecap="round" ${NS}`, ar=m.arm;
@@ -567,5 +570,60 @@ function side(C,eq={}){
  return wrap(m,fixPat(s,pId),(C.name||'Postać')+' z profilu',Pf.lewo);
 }
 
-window.Cialo={model,front,side,headSide,PROF,WZOR1};
+// wspólne przekroje sylwetki z przodu (w) i z boku (f, b, nogi) — wykorzystywane też przez stawy.js
+function ksztalt(m){
+ const {NW,ct,hs,headCY,sh,ch,wa,hp,tum,g,tW,xL,kn,cf,an,xK,xA,legX,bh,Pf,D}=m;
+ const yCv=m.yCf, SD=(sh-NW)*.36+2;
+ const Lr=fland(m), Rr=refF(), YM=[[130,ct],[208,m.yW],[290,m.yC],[322,m.yK],[334,yCv],[356,ANK]], ym=yr=>tab(YM,yr);
+ const r=(k)=>Rr[k]>.05?Lr[k]/Rr[k]:1, FO=[[156,r('A')],[208,r('W')],[236,r('B')],[262,r('H')],[296,r('T')],[322,r('K')],[334,r('C')],[356,r('N')]], FI=[[292,1],[322,r('iK')],[334,r('iC')],[356,r('iN')]];
+ const outer=FRO.map(([y,v])=>[v*SW*tab(FO,y)+(y>=262?legX:0),ym(y)]), inn=FRI.map(([y,v])=>[Math.max(.3,v*SW*tab(FI,y)+(y<300?Lr.iT-Rr.iT:0)+(y>=292?legX:0)),ym(y)]);
+ outer[outer.length-1]=[xA+an+legX,ANK]; inn[inn.length-1]=[xA-an+legX,ANK];
+ const ySh=Math.min(m.yA-3.5,ct-3+SD*1.55);
+ const sideF=[[NW*.98,headCY+12*hs],[NW,ct-3],[lerp(NW,sh,.5),ct-3+SD*.5],[lerp(NW,sh,.88),ct-3+SD],[sh,ySh],[ch,m.yA],...outer.filter(p=>p[1]>m.yA+4)];
+ const Sk=m.Sk, aw=D.aw, lyd=m.B.lyd??1, {TF,TB,KF,KB,BP}=D, yW=m.yW, yBel=m.yBel, yC=m.yC, yK=m.yK;
+ const YMs=[[130,ct],[208,yW],[288,yC],[323,yK],[333,yCv],[356,ANK]], yms=yr=>tab(YMs,yr);
+ const R=refD(), fac=(L,yr)=>tab(L,yr)*SW;
+ const LB=[[170,D.Bc/R.Bc],[210,D.Bw/R.Bw],[254,D.Bh/R.Bh],[292,TB/R.TB],[323,KB/R.KB*(1+.06*(lyd-1))],[356,aw/R.aw]];
+ const LF=[[170,D.Fc/R.Fc],[210,D.Fw/R.Fw],[254,D.Fh/R.Fh],[292,TF/R.TF],[323,KF/R.KF],[356,aw/R.aw]];
+ const pSh=(Sk.posY-.575)*80+Sk.posOp*6, bA=(Sk.brzY-.43)*80+Sk.brzOp*6;
+ const st=(y,ap,o)=>y>ap?ap+(y-ap)/(1+o*.6):y;
+ const bulB=y=>{const yy=st(y-pSh,254,Sk.posOp);return Math.max(0,tab(PRF,yy,1)-tab(PRB,yy))}, bulF=y=>{const yy=st(y-bA,242,Sk.brzOp);return Math.max(0,tab(PRF,yy,2)-tab(PRFB,yy))};
+ const kB=(BP-D.Bh)/(R.BP-R.Bh), kF=D.tum/R.tum;
+ const backAt=yr=>{const base=yr>=200&&yr<=290?tab(PRB,yr):tab(PRF,yr,1);return base*fac(LB,yr)+bulB(yr)*kB*SW*Math.sqrt(fac(LB,yr)/fac(LB,254))-(Sk.ledz-.35)*5*bump(yr,214,20)};
+ const frontAt=yr=>{const base=yr>=200&&yr<=290?tab(PRFB,yr):tab(PRF,yr,2);return base*fac(LF,yr)+bulF(yr)*kF*SW+Sk.pec*D.Fc*.24*(b=>b*b*(3-2*b))(Math.min(1,bump(yr,lerp(146,176,Sk.pecY),30)*1.6))};
+ const ROWS=PRF.map(r=>r[0]), NB=NW*1.1, NF=NW*1.0, HH=m.F.hh*hs;
+ const torsoB=ROWS.filter(y=>y<=286).map(y=>[-backAt(y),yms(y)]), legBr=ROWS.filter(y=>y>286).map(y=>[-backAt(y),yms(y)]);
+ const nb=[-NB*1.2,ct-3], nk0=[-NB*.95,headCY+HH*.98]; gladz([nk0,nb,...torsoB,...legBr],8);
+ {const up=[nk0,nb,...torsoB.filter(p=>p[1]<=yW)], n=up.length-1;
+  if(n>2){for(let k=0;k<40;k++){const Q=up.map(p=>p[0]);for(let i=1;i<n;i++)up[i][0]=(Q[i-1]+Q[i+1])/2;}
+   const y0=up[0][1], y1=up[n][1];for(let i=1;i<n;i++){const t=(up[i][1]-y0)/(y1-y0||1);up[i][0]-=(1.2+D.hunch*.45)*Math.sin(Math.PI*Math.min(1,t*1.15));}}}
+ gladz([nk0,nb,...torsoB,...legBr],6);
+ const torsoW=ROWS.filter(y=>y<=286).reverse().map(y=>[frontAt(y),yms(y)]).filter(p=>p[1]>ct+bh*.1);
+ const legFr=ROWS.filter(y=>y>286).reverse().map(y=>[frontAt(y),yms(y)]);
+ {const P0=[...torsoW,...legFr], y0=lerp(yW,yBel,.45), y1=lerp(yC,yK,.8), P=P0.filter(p=>p[1]>=y0-.01&&p[1]<=y1+.01).sort((a,b)=>a[1]-b[1]), H=[];
+  for(const q of P){while(H.length>1){const a=H[H.length-2],b=H[H.length-1];if((b[1]-a[1])*(q[0]-a[0])-(b[0]-a[0])*(q[1]-a[1])>=0)H.pop();else break;}H.push(q);}
+  if(H.length>1) for(const q of P){const x=ixy(H.map(h=>[h[0],h[1]]),q[1]);if(x>q[0])q[0]=x;}}
+ const profB=[...torsoB,...legBr].sort((a,b)=>a[1]-b[1]);
+ const profF=[...torsoW,[NF*1.15,ct]].sort((a,b)=>a[1]-b[1]);
+ const profLF=legFr.slice().sort((a,b)=>a[1]-b[1]);
+ return {sideF,outer,inn,profB,profF,profLF,w:y=>ixy(sideF,y),f:y=>ixy(profF,y),b:y=>-ixy(profB,y),legF:y=>ixy(profLF,y),legB:y=>-ixy(profB,y),outX:y=>ixy(outer,y),innX:y=>ixy(inn,y)};
+}
+
+// 12 wzorców kobiecej sylwetki (Propozycja 1 – Propozycja 12)
+const SYLWETKI_K=[
+ {n:'1. Bardzo szczupła',body:{ct:100,hy:178,wy:.45,sh:24.5,ch:23.5,wa:16.5,hp:26.5,tum:0,brzY:.48,brzOp:0,pos:.85,posY:.575,posOp:0,lw:11,udo:.84,udoP:.88,kol:.9,lyd:.9,kost:.88,lgap:1.2,arm:10,fr:8,nw:.88,nk:5.5,bsz:.25,btpl:'drobne',blift:0,klG:.9},profil:{biust:.85,bOpad:-.1,tulow:.92},dc:'none'},
+ {n:'2. Szczupła klepsydra',body:{ct:100,hy:178,wy:.44,sh:26.5,ch:25.5,wa:17.5,hp:30.5,tum:.8,brzY:.54,brzOp:.08,pos:1.05,posY:.575,posOp:.02,lw:12.4,udo:.94,udoP:.96,kol:.95,lyd:.96,kost:.92,lgap:.6,arm:11.5,fr:8.4,nw:.94,nk:5.2,bsz:.42,btpl:'lezki',blift:.3,klG:.95},profil:{biust:.95,bOpad:0,tulow:.96},dc:'none'},
+ {n:'3. Miękka, średnia',body:{ct:100,hy:177,wy:.44,sh:28,ch:28,wa:20.5,hp:33.5,tum:2.0,brzY:.52,brzOp:.18,pos:1.15,posY:.575,posOp:.05,lw:13.5,udo:1.0,udoP:1.02,kol:1.0,lyd:1.0,kost:.96,lgap:.2,arm:13,fr:8.8,nw:1.0,nk:5.0,bsz:.58,btpl:'kule',blift:.8,klG:1.0},profil:{biust:1.0,bOpad:.05,tulow:1.0},dc:'none'},
+ {n:'4. Pełniejsza z brzuszkiem',body:{ct:99,hy:176,wy:.44,sh:29.5,ch:30.5,wa:23,hp:35.5,tum:3.6,brzY:.5,brzOp:.28,pos:1.3,posY:.575,posOp:.1,lw:14.6,udo:1.06,udoP:1.08,kol:1.05,lyd:1.05,kost:1.0,lgap:0,arm:14.6,fr:9.2,nw:1.06,nk:4.6,bsz:.72,btpl:'lezki',blift:1.4,klG:1.05},profil:{biust:1.08,bOpad:.15,tulow:1.04},dc:'soft'},
+ {n:'5. Krągła, wysoki biust',body:{ct:99,hy:176,wy:.43,sh:30.5,ch:32,wa:25,hp:37,tum:4.8,brzY:.46,brzOp:.36,pos:1.5,posY:.565,posOp:.14,lw:15.4,udo:1.1,udoP:1.12,kol:1.08,lyd:1.08,kost:1.04,lgap:0,arm:15.8,fr:9.4,nw:1.1,nk:4.4,bsz:.82,btpl:'kule',blift:1.0,klG:1.08},profil:{biust:1.12,bOpad:.18,tulow:1.08},dc:'soft'},
+ {n:'6. Pełna gruszka',body:{ct:99,hy:175,wy:.45,sh:30,ch:31.5,wa:24.5,hp:39,tum:5.4,brzY:.56,brzOp:.52,pos:1.68,posY:.595,posOp:.24,lw:16.2,udo:1.16,udoP:1.18,kol:1.12,lyd:1.12,kost:1.08,lgap:0,arm:15.8,fr:9.5,nw:1.1,nk:4.4,bsz:.9,btpl:'smukle',blift:2.2,klG:1.08},profil:{biust:1.16,bOpad:.32,tulow:1.1},dc:'round'},
+ {n:'7. Puszysta, pełny brzuch',body:{ct:98,hy:175,wy:.44,sh:31.5,ch:33.5,wa:27,hp:38,tum:5.8,brzY:.52,brzOp:.44,pos:1.42,posY:.575,posOp:.18,lw:16.2,udo:1.14,udoP:1.16,kol:1.12,lyd:1.12,kost:1.08,lgap:0,arm:16.8,fr:9.8,nw:1.16,nk:4.2,bsz:.78,btpl:'rozchylone',blift:1.8,klG:1.1},profil:{biust:1.1,bOpad:.22,tulow:1.12},dc:'round'},
+ {n:'8. Szerokie biodra i uda',body:{ct:98,hy:174,wy:.45,sh:32.5,ch:35,wa:28.5,hp:42,tum:6.8,brzY:.55,brzOp:.6,pos:1.92,posY:.595,posOp:.28,lw:17.5,udo:1.22,udoP:1.25,kol:1.18,lyd:1.18,kost:1.14,lgap:0,arm:18,fr:10,nw:1.2,nk:4.0,bsz:.92,btpl:'lezki',blift:2.4,klG:1.14},profil:{biust:1.18,bOpad:.3,tulow:1.16},dc:'round'},
+ {n:'9. Duża, ciężki biust',body:{ct:98,hy:174,wy:.44,sh:33.5,ch:36,wa:30,hp:41.5,tum:7.4,brzY:.5,brzOp:.58,pos:1.78,posY:.585,posOp:.24,lw:17.8,udo:1.22,udoP:1.24,kol:1.18,lyd:1.18,kost:1.14,lgap:0,arm:18.6,fr:10.2,nw:1.24,nk:3.8,bsz:.98,btpl:'smukle',blift:2.6,klG:1.16},profil:{biust:1.24,bOpad:.36,tulow:1.18},dc:'heavy'},
+ {n:'10. Bardzo pełna',body:{ct:97,hy:173,wy:.45,sh:34,ch:36.5,wa:31.5,hp:43,tum:8.4,brzY:.52,brzOp:.68,pos:1.9,posY:.59,posOp:.28,lw:18.5,udo:1.26,udoP:1.28,kol:1.22,lyd:1.22,kost:1.18,lgap:0,arm:19.4,fr:10.4,nw:1.28,nk:3.6,bsz:.96,btpl:'rozchylone',blift:2.5,klG:1.18},profil:{biust:1.22,bOpad:.34,tulow:1.22},dc:'heavy'},
+ {n:'11. Tęga, masywna góra',body:{ct:97,hy:173,wy:.44,sh:35.5,ch:38.5,wa:33.5,hp:44.5,tum:9.4,brzY:.48,brzOp:.74,pos:2.0,posY:.585,posOp:.3,lw:19.4,udo:1.3,udoP:1.32,kol:1.24,lyd:1.25,kost:1.22,lgap:0,arm:20.8,fr:10.8,nw:1.34,nk:3.3,bsz:1.05,btpl:'kule',blift:2.2,klG:1.22},profil:{biust:1.26,bOpad:.3,tulow:1.26},dc:'heavy'},
+ {n:'12. Najpełniejsza',body:{ct:96,hy:172,wy:.45,sh:36.5,ch:39.5,wa:35,hp:46.5,tum:10.6,brzY:.54,brzOp:.85,pos:2.15,posY:.6,posOp:.36,lw:20.6,udo:1.34,udoP:1.38,kol:1.28,lyd:1.3,kost:1.26,lgap:0,arm:22.2,fr:11,nw:1.4,nk:3.0,bsz:1.1,btpl:'smukle',blift:2.8,klG:1.24},profil:{biust:1.3,bOpad:.4,tulow:1.3},dc:'heavy'}
+];
+
+window.Cialo={model,front,side,headSide,ksztalt,PBUST,SYLWETKI_K,PROF,WZOR1};
 })();

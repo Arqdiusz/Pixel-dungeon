@@ -38,7 +38,15 @@ const opt=a=>a.map(x=>Array.isArray(x)?x:[x,x]);
 const R=(p,l,min,max,st,def,iff)=>({t:'r',p,l,min,max,st,def,iff});
 const S=(p,l,opts,def,iff)=>({t:'s',p,l,o:opt(opts),def,iff});
 const Cc=(p,l,iff,def)=>({t:'c',p,l,iff,def});
-const B=(p,l,iff)=>({t:'b',p,l,iff});
+const B=(p,l,iff,def)=>({t:'b',p,l,iff,def});
+function applyWzorK(C,val){
+ const W=Cialo.SYLWETKI_K, x=Math.max(1,Math.min(W.length,val))-1, i=Math.floor(x), j=Math.min(W.length-1,i+1), t=x-i;
+ const A=W[i], B0=W[j], lerp=(a,b)=>a+(b-a)*t;
+ C.body.tusza=0;C.body._wzor=+val.toFixed(1);
+ for(const k of Object.keys(A.body)){const va=A.body[k],vb=B0.body[k];C.body[k]=typeof va==='number'?+lerp(va,vb).toFixed(3):(t<.5?va:vb);}
+ for(const k of Object.keys(A.profil)){C.profil[k]=+lerp(A.profil[k],B0.profil[k]).toFixed(3);}
+ C.face.doubleChin=t<.5?A.dc:B0.dc;
+}
 function TFC(part,pair,sub){const b=`C.face.tf.${part}${sub||''}`;return pair?[
   R(b+'.d','Rozstaw (od środka twarzy)',-8,8,.1,0),R(b+'.y','Przesunięcie w pionie (+ w dół)',-10,10,.1,0),R(b+'.s','Wielkość',.4,2,.01,1),
   R(b+'.sx','Szerokość',.4,2,.01,1),R(b+'.sy','Wysokość kształtu',.4,2,.01,1),R(b+'.r','Obrót wokół własnej osi (°)',-60,60,1,0),R(b+'.o','Obrót wokół środka twarzy (°)',-40,40,1,0)]
@@ -55,14 +63,16 @@ const LEFTS=[['none','nic'],['towel','ręcznik'],['bucket','cebrzyk'],['basket',
 const EXTRAS=[['freckles','piegi'],['nosefreckles','piegi na nosie'],['blush','rumieńce'],['dimples','dołeczki'],['mole','pieprzyk'],['cheekbones','kości policzkowe'],['kurze','kurze łapki'],['wrinkles','zmarszczki'],['cleft','dołek w brodzie'],['scar','blizna'],['doublechin','podwójny podbródek'],['unibrow','zrośnięte brwi']];
 
 const GROUPS=[
- {n:'Sylwetka',open:1,k:'cialo',c:[{t:'hint',h:'Ciało w trybie Bez ubrania rysuje się z jednego modelu: każdy suwak zmienia przód i profil naraz.'},R('C.body.tusza','Tusza całej sylwetki (− szczuplej, + grubiej)',-1,1,.01,0),R('C.body.h','Wzrost',.7,1.25,.01,1),R('C.body.hs','Wielkość głowy',.75,1.2,.01,.95),R('C.body.nk','Długość szyi',0,10,.1,5),R('C.body.nw','Szerokość szyi',.6,1.6,.01,1),
+ {n:'Sylwetka',open:1,k:'cialo',c:[{t:'hint',h:'Ciało w trybie Bez ubrania rysuje się z jednego modelu: każdy suwak zmienia przód i profil naraz.'},
+  {t:'sub',h:'Wzorce sylwetki kobiecej (1–12)',iff:FEM},{t:'wzorK',iff:FEM},R('C.body._wzor','Typ sylwetki (przejście 1 → 12)',1,12,.1,3,FEM),
+  {t:'sub',h:'Ogólne wymiary'},R('C.body.tusza','Tusza całej sylwetki (− szczuplej, + grubiej)',-1,1,.01,0),R('C.body.h','Wzrost',.7,1.25,.01,1),R('C.body.hs','Wielkość głowy',.75,1.2,.01,.95),R('C.body.nk','Długość szyi',0,10,.1,5),R('C.body.nw','Szerokość szyi',.6,1.6,.01,1),
   R('C.body.ct','Wysokość barków',84,108,.5,s=>s.C.body.v2?100:96),R('C.body.mies','Mięśnie (zarys)',0,1,.01,0),R('C.body.obrys','Grubość obrysu ciała (bez ubrania)',1,5,.1,s=>s.C.body.v2||s.C.body.fem?2.6:3.6)]},
- {n:'Tułów',open:1,k:'tulow',c:[{t:'sub',h:'Z przodu'},R('C.body.sh','Barki',18,42,.5,30,FEM),R('C.body.ch','Klatka piersiowa',16,42,.5,28,FEM),R('C.body.wa','Talia',11,34,.5,18,FEM),R('C.body.hp','Biodra',18,46,.5,32,FEM),R('C.body.wy','Wysokość talii',.36,.58,.005,.44,FEM),
+ {n:'Tułów',open:1,k:'tulow',c:[{t:'sub',h:'Z przodu'},R('C.body.sh','Barki',18,44,.5,30,FEM),R('C.body.ch','Klatka piersiowa',16,44,.5,28,FEM),R('C.body.wa','Talia',11,38,.5,18,FEM),R('C.body.hp','Biodra',18,50,.5,32,FEM),R('C.body.wy','Wysokość talii',.36,.58,.005,.44,FEM),
   R('C.body.sw','Barki',24,68,.5,46,MALE),R('C.body.w','Biodra i pas',12,40,.5,26,MALE),R('C.pose.barkX','Barki: rozstaw',-8,10,.1,0),R('C.pose.barkY','Barki: wysokość (+ w dół)',-8,10,.1,0),
   {t:'sub',h:'Z boku'},R('C.profil.tulow','Głębokość tułowia',.6,1.6,.01,1),R('C.body.klG','Głębokość klatki',.6,1.5,.01,1),R('C.body.pec','Klatka: wysunięcie (mięśnie piersiowe)',0,2.5,.01,1),R('C.body.pecY','Klatka: wysokość (0 wyżej, 1 niżej)',0,1,.01,.45),R('C.profil.plecy','Zaokrąglenie pleców (garb)',-1,3,.01,0),R('C.body.ledz','Wcięcie lędźwi',0,1.2,.01,.35)]},
- {n:'Brzuch',open:1,k:'brzuch',c:[R('C.body.tum','Wielkość brzucha',0,8,.1,0,FEM),R('C.body.belly','Wielkość brzucha',0,26,.5,6,MALE),R('C.body.brzY','Wysokość (+ niżej)',.15,.75,.01,.43),R('C.body.brzOp','Opadanie (fałd nad udami)',0,1,.01,0)]},
+ {n:'Brzuch',open:1,k:'brzuch',c:[R('C.body.tum','Wielkość brzucha',0,14,.1,0,FEM),R('C.body.belly','Wielkość brzucha',0,26,.5,6,MALE),R('C.body.brzY','Wysokość (+ niżej)',.15,.75,.01,.43),R('C.body.brzOp','Opadanie (fałd nad udami)',0,1,.01,0)]},
  {n:'Pośladki',open:1,k:'posladki',c:[R('C.body.pos','Wielkość',0,2.5,.01,1),R('C.body.posY','Wysokość (+ niżej)',.3,.8,.01,.575),R('C.body.posOp','Opadanie',0,1,.01,0)]},
- {n:'Ręce',k:'rece',c:[R('C.body.arm','Grubość rąk',8,32,.5,14),R('C.body.fr','Wielkość dłoni',5,16,.1,9),R('C.profil.reka','Ręka z boku: kąt (°, + do przodu)',-60,120,1,0)]},
+ {n:'Ręce',k:'rece',c:[R('C.body.arm','Grubość rąk',8,34,.5,14),R('C.body.fr','Wielkość dłoni',5,16,.1,9),R('C.profil.reka','Ręka z boku: kąt (°, + do przodu)',-60,120,1,0)]},
  {n:'Nogi',open:1,k:'nogi',c:[{t:'hint',h:'Nogi zmieniają przód i profil naraz (w trybie Bez ubrania).'},
   {t:'sub',h:'Krok'},R('C.body.hy','Wysokość kroku (+ niżej, krótsze nogi)',172,206,.5,s=>s.C.body.v2?186:196),R('C.body.lgap','Prześwit między udami',0,8,.1,0,FEM),R('C.pose.legX','Rozstaw nóg z przodu',-6,10,.1,0),R('C.profil.krok','Krok z boku (rozstaw, °)',0,50,1,0),R('C.profil.unies','Krok z boku: uniesienie nogi (zgięcie kolana)',0,1,.01,0),
   {t:'sub',h:'Uda'},R('C.body.lw','Grubość nóg (całe nogi)',8,26,.5,14),R('C.body.udo','Grubość ud z przodu',.3,1.6,.01,1,FEM),R('C.body.udoP','Grubość ud z boku',.5,1.6,.01,1),
@@ -76,7 +86,7 @@ const GROUPS=[
   S('C.face.age','Wiek',[['mlody','młody dorosły'],['dojrzaly','dojrzały dorosły'],['stary','staruszek']],s=>C39.ageDefault(s.C.face),MALE),
   R('C.look.siwy','Siwizna włosów',0,1,.01,s=>({stary:.75,dojrzaly:.12}[s.C.face.age??C39.ageDefault(s.C.face)]||0)),
   {t:'hint',h:'Wiek zmienia twarz sam: zmarszczki, worki pod oczami, siwiznę i postawę. Kształt oczu, nosa, ust i fryzura zostają.'}]},
- {n:'Biust',k:'biust',iff:FEM,c:[S('C.body.btpl','Kształt',[['kule','kule'],['zlaczone','złączone'],['lezki','łezki'],['drobne','drobne'],['rozchylone','rozchylone'],['boczne','boczne'],['smukle','smukłe'],['plytkie','płytkie'],['plaskie','płaskie']],'kule'),R('C.body.bsz','Wielkość',.05,1,.01,.5),
+ {n:'Biust',k:'biust',iff:FEM,c:[S('C.body.btpl','Kształt',[['kule','kule'],['zlaczone','złączone'],['lezki','łezki'],['drobne','drobne'],['rozchylone','rozchylone'],['boczne','boczne'],['smukle','smukłe'],['plytkie','płytkie'],['plaskie','płaskie']],'kule'),R('C.body.bsz','Wielkość',.05,1.2,.01,.5),
   R('C.body.bgap','Rozstaw na klatce (+ szerzej)',-6,12,.1,s=>(BUST3[s.C.body.btpl]||{}).gap??.6),R('C.body.btilt','Obrót każdej piersi (°, + na boki)',-45,45,1,s=>(BUST3[s.C.body.btpl]||{}).tilt||0),
   R('C.body.blift','Wysokość na klatce (+ w dół)',-10,10,.1,0),R('C.body.bdx','Przesunięcie w poziomie',-8,8,.1,0),R('C.body.bobr','Obrót pary wokół środka klatki (°)',-30,30,1,0),
   R('C.body.bsx','Szerokość kształtu',.5,1.6,.01,1),R('C.body.bsy','Wysokość kształtu',.5,1.6,.01,1),
@@ -85,7 +95,7 @@ const GROUPS=[
  {n:'Stawy: kukła',open:1,k:'stawy',c:[{t:'hint',h:'Widok „Kukła” pod podglądem. Kukła z tych samych wymiarów co ciało, stawy na zawiasach. Wybierz pozę bazową i odchylaj części suwakami. Prawa i lewa strona to strony postaci (prawa na obrazku po lewej).'},{t:'pozy'},
   {t:'sub',h:'Widok'},R('C.staw.widok','Obrót widoku wokół postaci (°, 90 = z boku)',-180,180,1,0),R('C.staw.widokP','Widok z góry (°)',-60,90,1,0),B('C.staw.lawa','Ława pod siedzącą postacią'),
   {t:'sub',h:'Całe ciało'},R('C.staw.cp','Pochylenie w przód (°, − w tył, ±90 leży)',-180,180,1,0),R('C.staw.cb','Przechył w bok (°, ±90 leży na boku)',-180,180,1,0),R('C.staw.co','Obrót wokół pionu (°)',-180,180,1,0),
-  {t:'sub',h:'Talia (tułów nad biodrami)'},R('C.staw.tp','Skłon w przód (°, − w tył)',-60,90,1,0),R('C.staw.tb','Przechył w bok (°)',-45,45,1,0),R('C.staw.to','Skręt (°)',-60,60,1,0),
+  {t:'sub',h:'Talia (tułów nad biodrami)'},R('C.staw.tp','Skłon w przód (°, − w tył)',-60,90,1,0),R('C.staw.tb','Przechył w bok (°)',-45,45,1,0),R('C.staw.to','Skręt (°)',-60,60,1,0),B('C.staw.zwis','Ręce zwisają przy skłonie (grawitacja)',null,true),
   {t:'sub',h:'Głowa'},R('C.staw.gp','Kiwnięcie w dół (°, − w górę)',-50,60,1,0),R('C.staw.gb','Przechył w bok (°)',-40,40,1,0),R('C.staw.go','Obrót w bok (°)',-80,80,1,0),
   {t:'sub',h:'Prawa ręka'},R('C.staw.rP.p','Bark: w przód (°, − w tył)',-60,180,1,0),R('C.staw.rP.b','Bark: w bok, od ciała (°)',-20,180,1,0),R('C.staw.rP.o','Bark: skręt ręki (°)',-90,90,1,0),R('C.staw.rP.l','Łokieć: zgięcie (°)',0,150,1,0),
   {t:'sub',h:'Lewa ręka'},R('C.staw.rL.p','Bark: w przód (°, − w tył)',-60,180,1,0),R('C.staw.rL.b','Bark: w bok, od ciała (°)',-20,180,1,0),R('C.staw.rL.o','Bark: skręt ręki (°)',-90,90,1,0),R('C.staw.rL.l','Łokieć: zgięcie (°)',0,150,1,0),
@@ -207,7 +217,7 @@ function ctlHTML(c,i){
  if(c.t==='r'){const val=v??DV(c,st),[mn,mx]=lim(c);return `<div class="row${poza(c,val)?' poza':''}" data-i="${i}"><label for="${id}">${esc(c.l)}</label><input type="range" id="${id}" min="${mn}" max="${mx}" step="${c.st}" value="${val}"><input type="number" class="num" aria-label="${esc(c.l)}, wartość" min="${mn}" max="${mx}" step="${c.st}" value="${fmt(val,c.st)}"><button type="button" class="rs" title="Domyślnie" aria-label="${esc(c.l)}: wartość domyślna">↺</button></div>`}
  if(c.t==='s'){const val=v??DV(c,st)??'';return `<div class="row sel" data-i="${i}"><label for="${id}">${esc(c.l)}</label><select id="${id}">${c.o.map(([a,b])=>`<option value="${esc(a)}"${String(val)===String(a)?' selected':''}>${esc(b)}</option>`).join('')}</select></div>`}
  if(c.t==='c'){const dv=DV(c,st),hex=toHex(v||dv||'#c8b88f');return `<div class="row col" data-i="${i}"><label for="${id}">${esc(c.l)}</label><input type="color" id="${id}" value="${hex}"><span class="hex">${hex}</span><button type="button" class="rs" title="Domyślnie" aria-label="${esc(c.l)}: wartość domyślna">↺</button></div>`}
- if(c.t==='b'){return `<div class="row chk" data-i="${i}"><label><input type="checkbox" id="${id}"${v?' checked':''}> ${esc(c.l)}</label></div>`}
+ if(c.t==='b'){const chk=v??c.def;return `<div class="row chk" data-i="${i}"><label><input type="checkbox" id="${id}"${chk?' checked':''}> ${esc(c.l)}</label></div>`}
  return '';
 }
 let CTL=[];
@@ -221,6 +231,7 @@ function buildControls(){
    if(c.t==='x')return `<div class="extras">${EXTRAS.map(([k,l])=>`<label><input type="checkbox" class="ex" value="${k}"${(st.C.face.extras||[]).includes(k)?' checked':''}> ${esc(l)}</label>`).join('')}</div>`;
    if(c.t==='keys'){const i=st.C.body.v2&&st.C.eq.keys?CTL.push(Cc('C.eq.keys','Kolor kluczy',null,toHex('--pg-zelazo')))-1:-1;return st.C.body.v2?`<div class="row chk"><label><input type="checkbox" class="keys"${st.C.eq.keys?' checked':''}> Pęk kluczy przy pasie</label></div>`+(i>=0?ctlHTML(CTL[i],i):''):''}
    if(c.t==='pozy'){const cur0=(st.C.staw||{}).poza;return `<div class="pozy" role="group" aria-label="Pozy bazowe">${Object.entries(Stawy.POZY).map(([k,v])=>`<button type="button" class="btn small poz" data-poza="${k}" aria-pressed="${cur0===k}">${esc(v.t)}</button>`).join('')}</div>`}
+   if(c.t==='wzorK'){const w=st.C.body._wzor;return `<div class="wzorK" role="group" aria-label="Wzorce sylwetki 1–12">${Cialo.SYLWETKI_K.map((o,idx)=>`<button type="button" class="btn small wz" data-wzor="${idx+1}" title="${esc(o.n)}" aria-pressed="${w===idx+1}">${idx+1}</button>`).join('')}</div>`}
    if(c.t==='hint')return `<p class="hint">${esc(c.h)}</p>`;
    if(c.t==='sub')return `<h4 class="podsek">${esc(c.h)}</h4>`;
    if(c.t==='mapcol')return `<div class="row chk"><button type="button" class="btn" id="mapZPortretu">Weź kolory i sylwetkę z portretu</button></div>`;
@@ -240,10 +251,11 @@ function onCtl(e){
  if(el.classList.contains('keys')){push();st.C.eq.keys=el.checked?(st.C.eq.keys||toHex('--pg-zelazo')):undefined;buildControls();draw();return}
  if(!row)return;const c=CTL[+row.dataset.i];
  if(c.t==='r'){if(el.value==='')return;let v=+el.value;if(isNaN(v))return;const [mn,mx]=lim(c);v=Math.min(mx,Math.max(mn,v));if(pend){commit(pend);pend=null;}set(st,c.p,v);row.classList.toggle('poza',poza(c,v));
+  if(c.p==='C.body._wzor'){applyWzorK(st.C,v);if(e.type==='change')buildControls();}
   if(el.type==='range')row.querySelector('.num').value=fmt(v,c.st);else{row.querySelector('input[type=range]').value=v;if(e.type==='change')el.value=fmt(v,c.st);}}
  else if(c.t==='s'){set(st,c.p,el.value===''&&!['C.face.jawShape','C.face.doubleChin'].includes(c.p)?null:el.value||undefined);if(c.p==='C.look.beard'&&!el.value)st.C.look.beard=null;if(c.p==='C.eq.armor'&&['mail','gambeson','plate','kukla'].includes(el.value))delete st.C.eq.col;buildControls()}
  else if(c.t==='c'){if(pend){commit(pend);pend=null;}set(st,c.p,el.value);row.querySelector('.hex').textContent=el.value}
- else if(c.t==='b'){set(st,c.p,el.checked||undefined);buildControls()}
+ else if(c.t==='b'){set(st,c.p,c.def===true?(el.checked?undefined:false):(el.checked||undefined));buildControls()}
  draw();
 }
 $('grupy').addEventListener('pointerdown',e=>{if(e.target.matches('input[type=range]'))pend=snap()});
@@ -268,6 +280,7 @@ $('grupy').addEventListener('click',e=>{
   if(k==='mapa')st.M=base.M;
   buildControls();draw()}
  if(b.classList.contains('poz')){push();st.C.staw=Stawy.poza(b.dataset.poza);if(TRYB!==2){ustawTryb(2);FILTR='stawy';try{localStorage.setItem(FK,FILTR)}catch(e){}}buildControls();draw()}
+ if(b.classList.contains('wz')){push();applyWzorK(st.C,+b.dataset.wzor);buildControls();draw()}
  if(b.id==='mapZPortretu'){push();st.M=mapFromC(st.C);buildControls();draw()}
 });
 // filtr trybu: pokazuje tylko suwaki wybranego trybu (podgląd bez zmian)
@@ -280,11 +293,11 @@ function grupaOK(k){const f=FILTR;if(!f)return true;
  if(f==='front')return [...G_CIALO,...G_TWARZ,'poza'].includes(k);if(f==='profil')return [...G_CIALO,'profil'].includes(k);return true}
 function wierszOK(c){if(!c||!c.p)return true;if(FILTR==='front')return !TYLKO_BOK.test(c.p);if(FILTR==='profil')return TYLKO_BOK.test(c.p);return true}
 function filtr(){const q=$('szukaj').value.trim().toLowerCase();for(const d of document.querySelectorAll('#grupy details')){let any=false;const gk=d.dataset.k,gOK=grupaOK(gk);
- for(const r of d.querySelectorAll('.row,.extras label,.sub,.pozy')){const c=r.dataset.i!=null?CTL[+r.dataset.i]:null;
+ for(const r of d.querySelectorAll('.row,.extras label,.sub,.pozy,.wzorK')){const c=r.dataset.i!=null?CTL[+r.dataset.i]:null;
   const ok=gOK&&(c?wierszOK(c):!(FILTR==='profil'&&gk!=='profil'));
-  const hit=ok&&(!q||r.textContent.toLowerCase().includes(q)||d.querySelector('summary').textContent.toLowerCase().includes(q));r.hidden=!hit;if(hit&&(c||r.matches('.extras label,.pozy')))any=true;else if(hit&&!r.matches('.sub'))any=any}
+  const hit=ok&&(!q||r.textContent.toLowerCase().includes(q)||d.querySelector('summary').textContent.toLowerCase().includes(q));r.hidden=!hit;if(hit&&(c||r.matches('.extras label,.pozy,.wzorK')))any=true;else if(hit&&!r.matches('.sub'))any=any}
  // nagłówki podsekcji i podpowiedzi bez widocznych suwaków pod nimi: ukryte
- for(const h of d.querySelectorAll('.podsek,.hint')){if(FILTR||q){let n=h.nextElementSibling,vis=false;while(n&&!n.matches('.podsek')){if(n.matches('.row,.extras,.pozy')&&!n.hidden&&(!n.matches('.extras')||[...n.querySelectorAll('label')].some(l=>!l.hidden))){vis=true;break}n=n.nextElementSibling}h.hidden=!vis}else h.hidden=false}
+ for(const h of d.querySelectorAll('.podsek,.hint')){if(FILTR||q){let n=h.nextElementSibling,vis=false;while(n&&!n.matches('.podsek')){if(n.matches('.row,.extras,.pozy,.wzorK')&&!n.hidden&&(!n.matches('.extras')||[...n.querySelectorAll('label')].some(l=>!l.hidden))){vis=true;break}n=n.nextElementSibling}h.hidden=!vis}else h.hidden=false}
  const sec=$('sekcja').value;d.hidden=!any||(!!sec&&d.dataset.k!==sec);if((q||sec||FILTR)&&!d.hidden)d.open=true}
  for(const b of document.querySelectorAll('#filtrTryb button'))b.setAttribute('aria-pressed',String(b.dataset.f===FILTR))}
 function ustawFiltr(f){FILTR=f;try{localStorage.setItem(FK,f)}catch(e){};$('sekcja').value='';filtr();const g=$('grupy');if(g.getBoundingClientRect().top<0)window.scrollBy({top:g.getBoundingClientRect().top-120,behavior:'instant'})}
@@ -315,7 +328,7 @@ function hsl(hex,dh,dl){let [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)
  return '#'+[h+1/3,h,h-1/3].map(t=>Math.round((s?f(t):l)*255).toString(16).padStart(2,'0')).join('')}
 function mutate(src,scope,str){
  const s=clone(src),gs=ZAKRES[scope];
- for(const c of ALLR){if(gs&&!gs.includes(c.g))continue;if(c.p.includes('tf.')&&c.p.match(/P\./))continue;if(c.p.startsWith('C.staw'))continue;if(c.iff&&!c.iff(s))continue;
+ for(const c of ALLR){if(gs&&!gs.includes(c.g))continue;if(c.p==='C.body._wzor'||c.p.includes('tf.')&&c.p.match(/P\./))continue;if(c.p.startsWith('C.staw'))continue;if(c.iff&&!c.iff(s))continue;
   if(Math.random()>.55)continue;const v=Math.min(c.max,Math.max(c.min,get(s,c.p)??DV(c,s)));let nv=v+(Math.random()*2-1)*str*(c.max-c.min)*.18;
   if(/\.(r|o)$/.test(c.p)||c.p.includes('pose.'))nv=v+(Math.random()*2-1)*str*(c.max-c.min)*.08;
   nv=Math.min(c.max,Math.max(c.min,Math.round(nv/c.st)*c.st));set(s,c.p,+nv.toFixed(3))}

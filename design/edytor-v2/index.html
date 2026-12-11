@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edytor postaci v2.1 — propozycje sylwetek, piersi i kukieł</title>
+<style>
+  :root {
+    --parch: #f5eedc;
+    --parch2: #ede2c6;
+    --line: #b9a47a;
+    --ink: #221c16;
+    --mut: #6b5842;
+    --wax: #7a2e25;
+    --onbg: #f5eedc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.45 'Segoe UI', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--parch);
+  }
+  header {
+    background: #3a2a1c;
+    color: var(--onbg);
+    padding: 14px 20px;
+    border-bottom: 3px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  header h1 {
+    margin: 0;
+    font: 700 22px Georgia, serif;
+  }
+  header p {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    color: #d8c8a8;
+  }
+  .pose-bar {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pose-bar span {
+    font-size: 13.5px;
+    color: #d8c8a8;
+    margin-right: 4px;
+  }
+  button {
+    font: 700 12.5px 'Segoe UI', system-ui, sans-serif;
+    padding: 6px 11px;
+    border: 2px solid #9c8660;
+    background: transparent;
+    color: var(--onbg);
+    cursor: pointer;
+  }
+  button[aria-pressed=true] {
+    background: var(--onbg);
+    color: #2c1e12;
+  }
+  .btn-light {
+    border-color: #8c7652;
+    color: var(--ink);
+    background: var(--parch);
+  }
+  .btn-light[aria-pressed=true] {
+    background: #3a2a1c;
+    color: var(--onbg);
+    border-color: #3a2a1c;
+  }
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px 18px 40px;
+    display: grid;
+    gap: 20px;
+  }
+  .card {
+    background: var(--parch2);
+    border: 2px solid var(--line);
+    padding: 14px 16px;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+  }
+  .card-head h2 {
+    margin: 0;
+    font: 700 20px Georgia, serif;
+  }
+  .card-head p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--mut);
+  }
+  .grid6 {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .panel {
+    background: var(--parch);
+    border: 2px solid var(--line);
+    display: flex;
+    flex-direction: column;
+  }
+  .panel .lbl {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--mut);
+    padding: 5px 8px 4px;
+    border-bottom: 1px solid #d7c7a3;
+    background: #efe5cc;
+  }
+  .panel .svgbox {
+    aspect-ratio: 200 / 302;
+    width: 100%;
+    padding: 4px;
+  }
+  .panel svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Sekcja propozycji piersi */
+  .bust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .bust-card {
+    background: var(--parch);
+    border: 2px solid var(--line);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bust-card h3 {
+    margin: 0;
+    font: 700 15.5px Georgia, serif;
+  }
+  .bust-card p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--mut);
+  }
+  .bust-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .bust-view {
+    border: 1px solid #d2c19b;
+    background: #faf5e8;
+    display: flex;
+    flex-direction: column;
+  }
+  .bust-view span {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--mut);
+    background: #efe5cc;
+    padding: 3px 7px;
+    border-bottom: 1px solid #d7c7a3;
+  }
+  .bust-view .b-svg {
+    aspect-ratio: 108 / 106;
+    width: 100%;
+  }
+  .bust-view svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .torso-toggle {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .torso-toggle span {
+    font-size: 13px;
+    color: var(--mut);
+    font-weight: 600;
+  }
+
+  @media (max-width: 1100px) {
+    .grid6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .grid6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bust-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Edytor postaci v2.1 — ujednolicony model ciała i kukły (od zera)</h1>
+    <p>Jeden wspólny silnik anatomiczny dla Postaci i Kukły: identyczne piersi, obłe krzywizny, włosy na kukle i poprawione pozy w ruchu.</p>
+  </div>
+  <div class="pose-bar" role="group" aria-label="Poza dla wszystkich kukieł">
+    <span>Poza kukły:</span>
+    <div id="poseBtns"></div>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="bustSection">
+    <div class="card-head">
+      <div>
+        <h2>Propozycje kształtów i rozmiarów piersi (6 wariantów · Front i Profil)</h2>
+        <p>Parametryczny model biustu (rozmiar, ciężar/opad, pełność góry kula↔łezka, rozstaw na boki) — ten sam na postaci i na kukle.</p>
+      </div>
+      <div class="torso-toggle" id="bustTorsoToggle">
+        <span>Tułów podglądu:</span>
+        <button type="button" class="btn-light" data-t="slim" aria-pressed="true">Szczuplejszy</button>
+        <button type="button" class="btn-light" data-t="curvy" aria-pressed="false">Pełniejszy / krągły</button>
+      </div>
+    </div>
+    <div class="bust-grid" id="bustBoard"></div>
+  </section>
+
+  <div id="board" style="display:grid;gap:18px"></div>
+</main>
+
+<script src="engine.js"></script>
+<script>
+{
+  const E = window.EdytorV2;
+  let activePose = '';
+  let bustTorso = 'slim';
+
+  const TORSO_BASES = {
+    slim:  { sex: 'f', height: 0.98, headScale: 0.97, shoulders: 26.5, chest: 25.5, waist: 18.5, hips: 30.5, waistPos: 0.44, belly: 0.14, bellyPos: 0.49, bellySag: 0.10, butt: 1.05, armThick: 5.4, neckW: 6.5, neckLen: 9.5 },
+    curvy: { sex: 'f', height: 0.99, headScale: 0.96, shoulders: 31.0, chest: 31.0, waist: 26.5, hips: 38.0, waistPos: 0.45, belly: 0.62, bellyPos: 0.48, bellySag: 0.46, butt: 1.40, armThick: 7.2, neckW: 7.8, neckLen: 8.0 }
+  };
+
+  const poseHtml = () => {
+    const list = [['', 'Domyślna dla postaci'], ...Object.entries(E.POSES).map(([k, v]) => [k, v.n])];
+    document.getElementById('poseBtns').innerHTML = list.map(([k, n]) =>
+      `<button type="button" data-p="${k}" aria-pressed="${activePose === k}">${n}</button>`
+    ).join('');
+  };
+
+  function renderBusts() {
+    const base = TORSO_BASES[bustTorso];
+    document.getElementById('bustBoard').innerHTML = E.BUST_PROPOSALS.map(b => `
+      <article class="bust-card">
+        <div>
+          <h3>${b.tytul}</h3>
+          <p>${b.opis}</p>
+        </div>
+        <div class="bust-pair">
+          <div class="bust-view"><span>Front</span><div class="b-svg">${E.renderBustCardSVG(base, b.p, false)}</div></div>
+          <div class="bust-view"><span>Profil</span><div class="b-svg">${E.renderBustCardSVG(base, b.p, true)}</div></div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderAll() {
+    const cards = E.PROPOZYCJE.map(item => {
+      const rig = E.buildBody(item.C);
+      const poseKey = activePose || item.defaultPose || 'stoi';
+      const poseName = (E.POSES[poseKey] || E.POSES.stoi).n;
+      return `
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>${item.tytul}</h2>
+              <p>${item.opis}</p>
+            </div>
+          </div>
+          <div class="grid6">
+            <div class="panel"><div class="lbl">Ubranie · Front</div><div class="svgbox">${E.renderFront(rig, true)}</div></div>
+            <div class="panel"><div class="lbl">Ubranie · Profil</div><div class="svgbox">${E.renderProfile(rig, true)}</div></div>
+            <div class="panel"><div class="lbl">Bez ubrania · Front</div><div class="svgbox">${E.renderFront(rig, false)}</div></div>
+            <div class="panel"><div class="lbl">Bez ubrania · Profil</div><div class="svgbox">${E.renderProfile(rig, false)}</div></div>
+            <div class="panel"><div class="lbl">Kukła (${poseName}) · Front</div><div class="svgbox">${E.renderMannequin(rig, poseKey, false)}</div></div>
+            <div class="panel"><div class="lbl">Kukła (${poseName}) · Profil</div><div class="svgbox">${E.renderMannequin(rig, poseKey, true)}</div></div>
+          </div>
+        </section>`;
+    }).join('');
+    document.getElementById('board').innerHTML = cards;
+  }
+
+  document.getElementById('poseBtns').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    activePose = b.dataset.p;
+    poseHtml();
+    renderAll();
+  });
+
+  document.getElementById('bustTorsoToggle').addEventListener('click', e => {
+    const b = e.target.closest('button[data-t]');
+    if (!b) return;
+    bustTorso = b.dataset.t;
+    for (const el of document.querySelectorAll('#bustTorsoToggle button[data-t]')) {
+      el.setAttribute('aria-pressed', String(el.dataset.t === bustTorso));
+    }
+    renderBusts();
+  });
+
+  poseHtml();
+  renderBusts();
+  renderAll();
+}
+</script>
+</body>
+</html>
