@@ -5,6 +5,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v56.2 — jeden moduł ustawień i zapisu (localStorage) ✅
+
+**Data:** 2026-12-11
+
+- Nowy `assets/js/core/ustawienia.js` (`Ustawienia.get/set/wszystkie`): motyw, układ, zoom i start „w oknie” razem pod kluczem `giermekUstawienia` (JSON z wersją), wartości sprawdzane, zła wartość = domyślna.
+- Migracja: dawne klucze `giermekMotyw`, `giermekUklad`, `giermek-zoom`, `giermek-windowed` są przy odczycie przenoszone do nowego klucza i usuwane, ustawienia graczy zostają.
+- Zapis gry bez zmian (`giermek-brunon-v29`, teraz `Ustawienia.KLUCZ_ZAPISU`). Test `tools/test-ustawienia.js`, tabela kluczy w `CODE-MAP.md`.
+
 ## v56.1 — Giermek z nowymi ustawieniami z edytora ✅
 
 **Data:** 2026-12-10
