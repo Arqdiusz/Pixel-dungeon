@@ -30,7 +30,7 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'BŁĄD ') + m); if (!c) proce
   const r0 = await rar();
   await btns[2].click(); await p.waitForTimeout(150);
   ok(await t.dark(), 'klik „Ciemny” → klasa na żywo'); ok(await pressed() === 'Ciemny', 'przycisk Ciemny zaznaczony');
-  ok(await p.evaluate(() => localStorage.getItem('giermekMotyw')) === 'ciemny', 'zapis w localStorage = ciemny');
+  ok(await p.evaluate(() => Ustawienia.get('motyw')) === 'ciemny', 'zapis Ustawienia.motyw = ciemny');
   const r1 = await rar(); ok(r0 !== r1, `Kolor() po zmianie motywu żywo (${r0} → ${r1})`);
   await p.evaluate(() => { closeDialog(); panel('gear'); }); await p.waitForTimeout(300);
   const stripe = await p.evaluate(() => getComputedStyle(document.querySelector('.fr40:not(.empty)')).getPropertyValue('--r').trim());

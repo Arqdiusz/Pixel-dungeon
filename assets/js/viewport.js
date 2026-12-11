@@ -1,16 +1,14 @@
 /* viewport.js — ramka gry (index.html). Wybiera układ i skaluje ramkę do ekranu.
- * Układ: Auto (z orientacji ekranu) / Pion / Poziom. Wybór w Opcjach gry zapisuje 'giermekUklad' w localStorage;
+ * Układ: Auto (z orientacji ekranu) / Pion / Poziom. Wybór w Opcjach gry zapisuje Ustawienia.uklad (core/ustawienia.js, ładowany przed tym plikiem);
  * do testów wymusza go też adres ?uklad=pion lub ?uklad=poziom (bez zapisu).
  * Pion: ramka 420 × (740–980, z proporcji ekranu), poziom: (840–960, z proporcji ekranu) × 420. Klasę html.poziom w grze ustawia ta ramka (stan gry zostaje przy obrocie). */
 (() => {
   'use strict';
-  const KEY = 'giermekUklad';
   const frame = document.getElementById('game'), stage = document.getElementById('stage');
   const q = new URLSearchParams(location.search).get('uklad');
   const pref = () => {
     if (q === 'pion' || q === 'poziom') return q;
-    try { const v = localStorage.getItem(KEY); if (v === 'pion' || v === 'poziom') return v; } catch (e) { /* bez zapisu */ }
-    return 'auto';
+    return Ustawienia.get('uklad');
   };
   const land = () => { const p = pref(); return p === 'poziom' || (p === 'auto' && innerWidth > innerHeight); };
 
@@ -40,7 +38,7 @@
   }
   addEventListener('resize', fit);
   addEventListener('orientationchange', fit);
-  addEventListener('storage', e => { if (e.key === KEY) { fit(); lock(); } });
+  addEventListener('storage', e => { if (Ustawienia.dotyczy(e, 'uklad')) { fit(); lock(); } });
   document.addEventListener('fullscreenchange', () => { fit(); lock(); });
   frame.addEventListener('load', apply);
   addEventListener('message', e => {

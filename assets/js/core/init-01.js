@@ -37,7 +37,7 @@ const ART = {
 };
 
 const $ = (id) => document.getElementById(id),
-  KEY = 'giermek-brunon-v29',
+  KEY = Ustawienia.KLUCZ_ZAPISU, // 'giermek-brunon-v29' (core/ustawienia.js)
   T = 32,
   W = 32,
   H = 24,

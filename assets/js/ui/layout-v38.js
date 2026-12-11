@@ -13,7 +13,7 @@
   // Wartość = ile pól mieści się w szerokości okna.
   const ZOOMS = [{ tiles: 12, name: 'Bliski' }, { tiles: 18, name: 'Średni' }, { tiles: 26, name: 'Daleki' }];
   let zoom = 1;
-  try { const v = localStorage.getItem('giermek-zoom'), z = v === null ? -1 : +v; if (z >= 0 && z < ZOOMS.length) zoom = z; } catch (e) {}
+  { const z = Ustawienia.get('zoom'); if (z >= 0 && z < ZOOMS.length) zoom = z; } // zapis: Ustawienia.zoom
 
   // Kamera zawsze śledzi bohatera i trzyma go na środku wolnego obszaru okna
   // (między rzędem wrogów u góry a kroniką). Karta przeciwnika to nakładka.
@@ -39,7 +39,7 @@
   };
   const cycleZoom = () => {
     zoom = (zoom + 1) % ZOOMS.length;
-    try { localStorage.setItem('giermek-zoom', zoom); } catch (e) {}
+    Ustawienia.set('zoom', zoom);
     zoomLabel(); hideTip(); draw();
   };
   zb.onclick = cycleZoom;

@@ -1,20 +1,19 @@
-/* motyw-v46.js — motyw jasny / ciemny. Tryb: auto (z systemu) | jasny | ciemny, zapis w localStorage ('giermekMotyw').
+/* motyw-v46.js — motyw jasny / ciemny. Tryb: auto (z systemu) | jasny | ciemny, zapis w Ustawienia.motyw (core/ustawienia.js).
  * Klasę html.ciemny ustawia też mały skrypt w <head> game.html (przed pierwszym rysowaniem, bez błysku).
  * Wartości kolorów ciemnego motywu: assets/css/theme.css (blok html.ciemny). Przełącznik w panelu „Opcje”. */
 (() => {
   'use strict';
-  const KEY = 'giermekMotyw';
   const MODES = [['auto', 'Auto'], ['jasny', 'Jasny'], ['ciemny', 'Ciemny']];
   const mq = matchMedia('(prefers-color-scheme: dark)');
-  const get = () => { try { const v = localStorage.getItem(KEY); return MODES.some(m => m[0] === v) ? v : 'auto'; } catch (e) { return 'auto'; } };
+  const get = () => Ustawienia.get('motyw');
   const isDark = m => m === 'ciemny' || (m === 'auto' && mq.matches);
   // Kolor('--nazwa') = aktualna wartość zmiennej z theme.css (dla canvasu i HTML budowanego w JS). Pamięć podręczna czyszczona przy zmianie motywu.
   let cache = {};
   const Kolor = n => cache[n] || (cache[n] = getComputedStyle(document.documentElement).getPropertyValue(n).trim());
   const apply = () => { const d = isDark(get()); if (document.documentElement.classList.contains('ciemny') !== d) cache = {}; document.documentElement.classList.toggle('ciemny', d); };
-  const set = m => { try { localStorage.setItem(KEY, m); } catch (e) { /* zapis zablokowany: motyw działa do końca sesji strony */ } apply(); };
+  const set = m => { Ustawienia.set('motyw', m); apply(); };
   if (mq.addEventListener) mq.addEventListener('change', apply);
-  addEventListener('storage', e => { if (e.key === KEY) apply(); });
+  addEventListener('storage', e => { if (Ustawienia.dotyczy(e, 'motyw')) apply(); });
   window.Motyw = { get, set, apply, ciemny: () => isDark(get()) };
   window.Kolor = Kolor;
   apply();

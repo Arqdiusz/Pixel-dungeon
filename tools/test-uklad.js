@@ -37,7 +37,7 @@ const U = 'http://127.0.0.1:8765/index.html';
   const btns = await F().$$('.uklad46 button'); ok(btns.length === 3, 'Opcje: 3 przyciski układu');
   await btns[1].click(); await p.waitForTimeout(500);
   i = await info(); ok(i.w === '420px' && !i.land, 'Pion wymuszony na ekranie poziomym ' + JSON.stringify(i));
-  ok(await p.evaluate(() => localStorage.getItem('giermekUklad')) === 'pion', 'zapis giermekUklad=pion');
+  ok(await p.evaluate(() => Ustawienia.get('uklad')) === 'pion', 'zapis Ustawienia.uklad=pion');
   await p.screenshot({ path: '.scratch/uklad/wymuszony-pion.png' });
   await p.reload(); await p.waitForTimeout(1200);
   i = await info(); ok(i.w === '420px' && !i.land, 'po przeładowaniu wybór zostaje');

@@ -1,13 +1,12 @@
 /* uklad-v46.js — wybór układu: Auto / Pion / Poziom, wiersz w panelu „Opcje” (pod wierszem Motyw).
- * Zapis w localStorage ('giermekUklad'), ramkę (index.html + viewport.js) informujemy wiadomością i zdarzeniem storage.
+ * Zapis w Ustawienia.uklad (core/ustawienia.js), ramkę (index.html + viewport.js) informujemy wiadomością i zdarzeniem storage.
  * Ma sens tylko wewnątrz ramki; przy otwarciu game.html bezpośrednio wiersz się nie pokazuje. */
 (() => {
   'use strict';
-  const KEY = 'giermekUklad';
   const MODES = [['auto', 'Auto'], ['pion', 'Pion'], ['poziom', 'Poziom']];
-  const get = () => { try { const v = localStorage.getItem(KEY); return MODES.some(m => m[0] === v) ? v : 'auto'; } catch (e) { return 'auto'; } };
+  const get = () => Ustawienia.get('uklad');
   const set = m => {
-    try { localStorage.setItem(KEY, m); } catch (e) { /* zapis zablokowany: układ zmieni się do odświeżenia */ }
+    Ustawienia.set('uklad', m);
     try { parent.postMessage({ type: 'giermek-uklad' }, location.origin); } catch (e) { /* brak ramki */ }
   };
   window.Uklad = { get, set };

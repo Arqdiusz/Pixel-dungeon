@@ -254,11 +254,7 @@
   const zoomBadge = () => {
     const z = $('zoom38');
     if (!z) return;
-    let i = 1;
-    try {
-      const v = localStorage.getItem('giermek-zoom');
-      if (v !== null) i = +v;
-    } catch (e) {}
+    const i = Ustawienia.get('zoom');
     let b = z.querySelector('.badge39');
     if (!b) {
       b = el('b', { class: 'badge39' });

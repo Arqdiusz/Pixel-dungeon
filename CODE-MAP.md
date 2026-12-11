@@ -219,9 +219,9 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 | Karta wroga v38 | `assets/js/combat/enemycard-v38.js` | `render` (rząd ikonek `#threatTabs` u góry `#view` w walce; karta w `#cardModal` (poza `#hud`) po podwójnym kliknięciu — `tapEnemy` / `tapHero`; `enemyCard()` buduje dane przeciwnika dla `Card38.build`; OBSERWACJA poza walką; `enemyStatus38(e)` → kolor kropki; dymki `.hasHelp`); stare `#enemyName/#enemyInfo…` ukryte w `#enemyLegacy`, bo rdzeń `render()` do nich pisze |
 | Efekty walki v38 | `assets/js/combat/combatfx-v38.js` | `record` (nazwa ciosu `f.label` z ostatniego wpisu kroniki), `draw` (nakładka w pikselach ekranu: nazwa ciosu, liczby obrażeń, kropki statusu, obrys zaznaczenia poza walką); `window.FX_TEXT38` wyłącza stare napisy w render-1.js |
 | Ikony v38 | `assets/js/ui/icons-v38.js` | podmienia zawartość `<symbol id="ic-…">` (ART z init-01.js) — nowy zestaw; nowe symbole `ride1`/`ride2` (jazda/galop) dla `#gallop36`; usuwa przycisk „Wycentruj” |
-| Pełny ekran v38 | `assets/js/ui/fullscreen-v38.js` | `#fsNote` na ekranie startowym (przełącznik „W oknie”, `localStorage` „giermek-windowed”), `updateTitleFullscreen` → odświeża notkę; pełny ekran w fazie capture kliknięcia Kontynuuj / Nowa gra |
+| Pełny ekran v38 | `assets/js/ui/fullscreen-v38.js` | `#fsNote` na ekranie startowym (przełącznik „W oknie”, `Ustawienia.wOknie`), `updateTitleFullscreen` → odświeża notkę; pełny ekran w fazie capture kliknięcia Kontynuuj / Nowa gra |
 | Panel DEV v38 | `assets/js/core/dev-v38.js` | `panel('dev')` + wpis w `panel('menu')`, klawisz `; generowanie wrogów, leczenie, przerwanie walki, czyszczenie mapy |
-| Układ v38 | `assets/js/ui/layout-v38.js` | `camera` (bohater na środku obszaru nad kroniką; karta wroga go nie przesuwa; zoom gracza `ZOOMS` 12/18/26 pól, `localStorage` „giermek-zoom”, przycisk `#zoom38`, klawisz Z), `hit` (przeliczenie dotyku na współrzędne okna `#view`), `positionLog` (wyłączone), ResizeObserver na `#view` |
+| Układ v38 | `assets/js/ui/layout-v38.js` | `camera` (bohater na środku obszaru nad kroniką; karta wroga go nie przesuwa; zoom gracza `ZOOMS` 12/18/26 pól, `Ustawienia.zoom`, przycisk `#zoom38`, klawisz Z), `hit` (przeliczenie dotyku na współrzędne okna `#view`), `positionLog` (wyłączone), ResizeObserver na `#view` |
 
 ## API survival-v37.js (globalne)
 
@@ -282,3 +282,13 @@ wersji w pamięci podręcznej. Przed każdym commitem z wdrożeniem uruchom `pyt
 
 ## Szyna hooków
 `assets/js/core/hooks.js`: `Hooks.wrap(nazwa, function (next, ...args) {...})` dla `render`, `panel`, `choices`, `upgradeState33`. Nie nadpisuj tych funkcji ręcznie.
+
+## Ustawienia i zapis (localStorage)
+`assets/js/core/ustawienia.js` (ładowany w `<head>` game.html i przed `viewport.js` w index.html): `Ustawienia.get(pole)`, `Ustawienia.set(pole, wartość)`, `Ustawienia.wszystkie()`, `Ustawienia.dotyczy(zdarzenieStorage, pole)`.
+
+| Klucz localStorage | Co | Kto czyta |
+|---|---|---|
+| `giermekUstawienia` | JSON `{v:1, motyw, uklad, zoom, wOknie}` | `motyw-v46.js` + skrypt w `<head>` game.html, `uklad-v46.js` + `viewport.js`, `layout-v38.js` + `ui-v39.js` (zoom), `fullscreen-v38.js` |
+| `giermek-brunon-v29` (`Ustawienia.KLUCZ_ZAPISU` → `KEY` w init-01.js) | zapis gry `{S, history, pending}` | `save`, `readSave` w core.js |
+
+Dawne klucze `giermekMotyw`, `giermekUklad`, `giermek-zoom`, `giermek-windowed` są przy każdym odczycie przenoszone do `giermekUstawienia` i usuwane (mapa `STARE` w module). Nowe ustawienie = pole w `DOMYSLNE` i `WAZNE`; nie dodawaj nowych osobnych kluczy. Test: `node tools/test-ustawienia.js`.

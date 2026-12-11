@@ -3,16 +3,15 @@
  * Ekran startowy: „Kontynuuj” i „Nowa gra” włączają pełny ekran (prośba musi paść
  * w kliknięciu, więc łapiemy je w fazie capture, zanim ruszy właściwa akcja).
  * Pod przyciskami mała informacja z przełącznikiem „W oknie” / „Pełny ekran”.
- * Wybór zapamiętany w przeglądarce. Przeglądarki bez pełnego ekranu (np. Safari
+ * Wybór zapamiętany w Ustawienia.wOknie (core/ustawienia.js). Przeglądarki bez pełnego ekranu (np. Safari
  * na iPhonie) nie widzą informacji wcale.
  * Przycisk pełnego ekranu w nagłówku gry działa jak dotąd.
  */
 (() => {
   'use strict';
-  const KEY = 'giermek-windowed';
   const can = !!((document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) && document.fullscreenEnabled !== false);
   let windowed = false;
-  try { windowed = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  windowed = Ustawienia.get('wOknie');
 
   const note = document.createElement('div');
   note.id = 'fsNote';
@@ -27,7 +26,7 @@
       : '<span>Gra otworzy się <b>na pełnym ekranie</b>.</span><button type="button">W oknie</button>';
     note.querySelector('button').onclick = () => {
       windowed = !windowed;
-      try { localStorage.setItem(KEY, windowed ? '1' : '0'); } catch (e) {}
+      Ustawienia.set('wOknie', windowed);
       paint();
     };
   }
