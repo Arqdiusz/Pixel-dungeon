@@ -2,207 +2,207 @@
 
 | Funkcja | Plik |
 |---|---|
-| `acceptQuest` | `assets/js/story.js` |
-| `action` | `assets/js/ui.js` |
-| `active` | `assets/js/core.js` |
-| `addBag` | `assets/js/story.js` |
-| `addTime` | `assets/js/core.js` |
-| `applyEnemyStrike` | `assets/js/combat.js` |
-| `applyFarewell` | `assets/js/story.js` |
-| `attack` | `assets/js/combat.js` |
-| `attackCost` | `assets/js/combat.js` |
-| `autoTarget` | `assets/js/story.js` |
-| `bar` | `assets/js/render-1.js` |
-| `begin` | `assets/js/core.js` |
-| `behind` | `assets/js/world-1.js` |
-| `blocked` | `assets/js/world-1.js` |
-| `bonusCell` | `assets/js/equipment.js` |
-| `book` | `assets/js/equipment.js` |
-| `btn` | `assets/js/ui.js` |
-| `camera` | `assets/js/render-1.js` |
-| `campEscape` | `assets/js/world-2.js` |
-| `campPanel` | `assets/js/ui.js` |
-| `campRiskAt` | `assets/js/world-1.js` |
-| `canAct` | `assets/js/core.js` |
-| `cap` | `assets/js/core.js` |
-| `chalice` | `assets/js/equipment.js` |
-| `chance` | `assets/js/combat.js` |
-| `characterPanel` | `assets/js/equipment.js` |
-| `charge` | `assets/js/combat.js` |
-| `chargeLanding` | `assets/js/combat.js` |
-| `chargeRange32` | `assets/js/combat.js` |
-| `choiceBonus` | `assets/js/story.js` |
-| `choices` | `assets/js/ui.js` |
-| `civilian` | `assets/js/world-1.js` |
-| `clamp` | `assets/js/core.js` |
-| `closeDialog` | `assets/js/ui.js` |
-| `commit` | `assets/js/core.js` |
-| `completeQuest` | `assets/js/story.js` |
-| `continueGame` | `assets/js/core.js` |
-| `damage` | `assets/js/combat.js` |
-| `defeat` | `assets/js/combat.js` |
-| `defend` | `assets/js/combat.js` |
-| `desc` | `assets/js/story.js` |
-| `detectEnemies` | `assets/js/world-1.js` |
-| `direction` | `assets/js/world-1.js` |
-| `discoverQuest` | `assets/js/story.js` |
-| `discoverRegion` | `assets/js/world-1.js` |
-| `dismountFree` | `assets/js/combat.js` |
-| `draw` | `assets/js/render-1.js` |
-| `drawLandscape` | `assets/js/render-2.js` |
-| `edesc` | `assets/js/story.js` |
-| `effects` | `assets/js/core.js` |
-| `emptyMap` | `assets/js/world-1.js` |
-| `enemy` | `assets/js/world-1.js` |
-| `enemyPhase` | `assets/js/combat.js` |
-| `enterCampBattle` | `assets/js/world-1.js` |
-| `enterWorld` | `assets/js/core.js` |
-| `entityVisual` | `assets/js/render-1.js` |
-| `eqAfter32` | `assets/js/equipment.js` |
-| `eqApply32` | `assets/js/equipment.js` |
-| `eqCapacity32` | `assets/js/equipment.js` |
-| `eqCompare32` | `assets/js/equipment.js` |
-| `eqCount32` | `assets/js/equipment.js` |
-| `eqLock32` | `assets/js/equipment.js` |
-| `eqModel32` | `assets/js/equipment.js` |
-| `eqNav32` | `assets/js/equipment.js` |
-| `eqNeed32` | `assets/js/equipment.js` |
-| `eqPart32` | `assets/js/equipment.js` |
-| `equip` | `assets/js/equipment.js` |
-| `equipment` | `assets/js/core.js` |
-| `exitCells33` | `assets/js/v33-world.js` |
-| `exitContains33` | `assets/js/v33-world.js` |
-| `expandRegion33` | `assets/js/v33-world.js` |
-| `fighting` | `assets/js/core.js` |
-| `finishCamp` | `assets/js/world-1.js` |
-| `finishScene` | `assets/js/story.js` |
-| `finishSecondRecovery` | `assets/js/world-1.js` |
-| `fog32` | `assets/js/world-2.js` |
-| `followHorse32` | `assets/js/world-2.js` |
-| `forceFullRecovery` | `assets/js/world-1.js` |
-| `freshState` | `assets/js/ui.js` |
-| `fullRecoveryAfterDefense` | `assets/js/world-1.js` |
-| `fullRestHours` | `assets/js/world-1.js` |
-| `gear` | `assets/js/equipment.js` |
-| `grantMilestone` | `assets/js/story.js` |
-| `hasQuestItem` | `assets/js/equipment.js` |
-| `hash` | `assets/js/core.js` |
-| `helpPanel` | `assets/js/ui.js` |
-| `helpTarget` | `assets/js/ui.js` |
-| `hideTip` | `assets/js/ui.js` |
-| `hit` | `assets/js/render-2.js` |
-| `horseDraw` | `assets/js/render-1.js` |
-| `horseExhaust32` | `assets/js/combat.js` |
-| `hourlyRates` | `assets/js/world-1.js` |
-| `initPatrols` | `assets/js/world-1.js` |
-| `inspect` | `assets/js/equipment.js` |
-| `known32` | `assets/js/world-2.js` |
-| `landscapeScene` | `assets/js/render-1.js` |
-| `line` | `assets/js/world-1.js` |
-| `little` | `assets/js/render-1.js` |
-| `loadSave` | `assets/js/core.js` |
-| `localMapPanel` | `assets/js/ui.js` |
-| `localPOIs` | `assets/js/ui.js` |
-| `log` | `assets/js/core.js` |
-| `loop` | `assets/js/render-2.js` |
-| `makeCampMap` | `assets/js/world-1.js` |
-| `makeMaps` | `assets/js/world-1.js` |
-| `mapPanel` | `assets/js/ui.js` |
-| `menuChoice` | `assets/js/ui.js` |
-| `miniBar` | `assets/js/render-1.js` |
-| `mounted` | `assets/js/core.js` |
-| `mountedCounter32` | `assets/js/combat.js` |
-| `move` | `assets/js/world-1.js` |
-| `moveBudget` | `assets/js/core.js` |
-| `nextScene` | `assets/js/story.js` |
-| `occupied` | `assets/js/world-1.js` |
-| `open` | `assets/js/ui.js` |
-| `outcomeDialog` | `assets/js/story.js` |
-| `panel` | `assets/js/ui.js` |
-| `para` | `assets/js/ui.js` |
-| `parryChance` | `assets/js/combat.js` |
-| `parryItems` | `assets/js/combat.js` |
-| `path` | `assets/js/world-1.js` |
-| `patrol` | `assets/js/world-1.js` |
-| `patrolRoute` | `assets/js/world-1.js` |
-| `pickup` | `assets/js/world-1.js` |
-| `pine` | `assets/js/render-1.js` |
-| `playTimeline` | `assets/js/combat.js` |
-| `poly` | `assets/js/render-1.js` |
-| `portrait` | `assets/js/render-1.js` |
-| `positionLog` | `assets/js/render-1.js` |
-| `potion` | `assets/js/equipment.js` |
-| `powerCost` | `assets/js/combat.js` |
-| `Zadania` (dziennik, sława, `renderQuestList`, `questMarker`, `regionTooltip`) | `assets/js/zadania-v49.js` |
-| `Rodzina50` (kroki 1–6 linii rodziny: Gniewosz, Bogna, Jagna, Marta, Mateusz 4a, księga, zbroja, grób, wyjście „Trakt”) | `assets/js/rodzina-v50.js` |
-| `priestDialog` | `assets/js/story.js` (opakowane w `mateusz-v48.js`: scena z tarczą, imiona po kielichu) |
-| `progress` | `assets/js/ui.js` |
-| `prologueFatal` | `assets/js/combat.js` |
-| `questMarker` | `assets/js/story.js` |
-| `questText` | `assets/js/story.js` |
-| `readSave` | `assets/js/core.js` |
-| `record` | `assets/js/core.js` |
-| `recoverHours` | `assets/js/world-1.js` |
-| `rect` | `assets/js/render-1.js` |
-| `refreshSaveSummary` | `assets/js/core.js` |
-| `regionTooltip` | `assets/js/story.js` |
-| `render` | `assets/js/render-1.js` |
-| `renderQuestList` | `assets/js/story.js` |
-| `requestNewGame` | `assets/js/core.js` |
-| `resolveThief` | `assets/js/story.js` |
-| `resolveTraveller` | `assets/js/story.js` |
-| `resourceText` | `assets/js/world-1.js` |
-| `restAtCamp` | `assets/js/world-1.js` |
-| `resumeScene` | `assets/js/story.js` |
-| `retreatPathOK` | `assets/js/combat.js` |
-| `returnFromCamp` | `assets/js/world-1.js` |
-| `reveal32` | `assets/js/world-2.js` |
-| `richLog` | `assets/js/ui.js` |
-| `rng` | `assets/js/core.js` |
-| `rollHit` | `assets/js/combat.js` |
-| `safeRecoveryAfterDefense` | `assets/js/world-1.js` |
-| `save` | `assets/js/core.js` |
-| `say` | `assets/js/story.js` |
-| `scheduleScroll` | `assets/js/ui.js` |
-| `scrollCue` | `assets/js/ui.js` |
-| `seenNow32` | `assets/js/world-2.js` |
-| `showTitle` | `assets/js/core.js` |
-| `slot` | `assets/js/equipment.js` |
-| `snapshot` | `assets/js/core.js` |
-| `spawnBandits` | `assets/js/world-1.js` |
-| `spawnWolves` | `assets/js/world-1.js` |
-| `spendPoint` | `assets/js/story.js` |
-| `start` | `assets/js/story.js` |
-| `startCombat` | `assets/js/combat.js` |
-| `stepEntity` | `assets/js/world-1.js` |
-| `stopHold` | `assets/js/ui.js` |
-| `sum` | `assets/js/core.js` |
-| `syncHorse` | `assets/js/world-1.js` |
-| `talk` | `assets/js/story.js` |
-| `terrainSight` | `assets/js/world-1.js` |
-| `tile` | `assets/js/equipment.js` |
-| `timePhase` | `assets/js/core.js` |
-| `timeText` | `assets/js/core.js` |
-| `titleCastle` | `assets/js/render-1.js` |
-| `toggleFullscreen` | `assets/js/ui.js` |
-| `toggleMount` | `assets/js/combat.js` |
-| `tooltip` | `assets/js/ui.js` |
-| `total` | `assets/js/core.js` |
-| `tree` | `assets/js/render-1.js` |
-| `tutorialLock` | `assets/js/core.js` |
-| `tutorialPrompt32` | `assets/js/combat.js` |
-| `undo` | `assets/js/core.js` |
-| `updateTitleFullscreen` | `assets/js/ui.js` |
-| `upgradeCamp` | `assets/js/world-2.js` |
-| `upgradeState33` | `assets/js/v33-world.js` |
-| `useExit` | `assets/js/world-1.js` |
-| `vector` | `assets/js/world-1.js` |
-| `viewRange` | `assets/js/core.js` |
-| `visible` | `assets/js/world-1.js` |
-| `wanderNPCs` | `assets/js/world-1.js` |
-| `weakArea` | `assets/js/combat.js` |
-| `worldMapPanel` | `assets/js/ui.js` |
-| `worldTick` | `assets/js/world-1.js` |
+| `acceptQuest` | `assets/js/story/story.js` |
+| `action` | `assets/js/ui/ui.js` |
+| `active` | `assets/js/core/core.js` |
+| `addBag` | `assets/js/story/story.js` |
+| `addTime` | `assets/js/core/core.js` |
+| `applyEnemyStrike` | `assets/js/combat/combat.js` |
+| `applyFarewell` | `assets/js/story/story.js` |
+| `attack` | `assets/js/combat/combat.js` |
+| `attackCost` | `assets/js/combat/combat.js` |
+| `autoTarget` | `assets/js/story/story.js` |
+| `bar` | `assets/js/ui/render-1.js` |
+| `begin` | `assets/js/core/core.js` |
+| `behind` | `assets/js/world/world-1.js` |
+| `blocked` | `assets/js/world/world-1.js` |
+| `bonusCell` | `assets/js/inventory/equipment.js` |
+| `book` | `assets/js/inventory/equipment.js` |
+| `btn` | `assets/js/ui/ui.js` |
+| `camera` | `assets/js/ui/render-1.js` |
+| `campEscape` | `assets/js/world/world-2.js` |
+| `campPanel` | `assets/js/ui/ui.js` |
+| `campRiskAt` | `assets/js/world/world-1.js` |
+| `canAct` | `assets/js/core/core.js` |
+| `cap` | `assets/js/core/core.js` |
+| `chalice` | `assets/js/inventory/equipment.js` |
+| `chance` | `assets/js/combat/combat.js` |
+| `characterPanel` | `assets/js/inventory/equipment.js` |
+| `charge` | `assets/js/combat/combat.js` |
+| `chargeLanding` | `assets/js/combat/combat.js` |
+| `chargeRange32` | `assets/js/combat/combat.js` |
+| `choiceBonus` | `assets/js/story/story.js` |
+| `choices` | `assets/js/ui/ui.js` |
+| `civilian` | `assets/js/world/world-1.js` |
+| `clamp` | `assets/js/core/core.js` |
+| `closeDialog` | `assets/js/ui/ui.js` |
+| `commit` | `assets/js/core/core.js` |
+| `completeQuest` | `assets/js/story/story.js` |
+| `continueGame` | `assets/js/core/core.js` |
+| `damage` | `assets/js/combat/combat.js` |
+| `defeat` | `assets/js/combat/combat.js` |
+| `defend` | `assets/js/combat/combat.js` |
+| `desc` | `assets/js/story/story.js` |
+| `detectEnemies` | `assets/js/world/world-1.js` |
+| `direction` | `assets/js/world/world-1.js` |
+| `discoverQuest` | `assets/js/story/story.js` |
+| `discoverRegion` | `assets/js/world/world-1.js` |
+| `dismountFree` | `assets/js/combat/combat.js` |
+| `draw` | `assets/js/ui/render-1.js` |
+| `drawLandscape` | `assets/js/ui/render-2.js` |
+| `edesc` | `assets/js/story/story.js` |
+| `effects` | `assets/js/core/core.js` |
+| `emptyMap` | `assets/js/world/world-1.js` |
+| `enemy` | `assets/js/world/world-1.js` |
+| `enemyPhase` | `assets/js/combat/combat.js` |
+| `enterCampBattle` | `assets/js/world/world-1.js` |
+| `enterWorld` | `assets/js/core/core.js` |
+| `entityVisual` | `assets/js/ui/render-1.js` |
+| `eqAfter32` | `assets/js/inventory/equipment.js` |
+| `eqApply32` | `assets/js/inventory/equipment.js` |
+| `eqCapacity32` | `assets/js/inventory/equipment.js` |
+| `eqCompare32` | `assets/js/inventory/equipment.js` |
+| `eqCount32` | `assets/js/inventory/equipment.js` |
+| `eqLock32` | `assets/js/inventory/equipment.js` |
+| `eqModel32` | `assets/js/inventory/equipment.js` |
+| `eqNav32` | `assets/js/inventory/equipment.js` |
+| `eqNeed32` | `assets/js/inventory/equipment.js` |
+| `eqPart32` | `assets/js/inventory/equipment.js` |
+| `equip` | `assets/js/inventory/equipment.js` |
+| `equipment` | `assets/js/core/core.js` |
+| `exitCells33` | `assets/js/world/v33-world.js` |
+| `exitContains33` | `assets/js/world/v33-world.js` |
+| `expandRegion33` | `assets/js/world/v33-world.js` |
+| `fighting` | `assets/js/core/core.js` |
+| `finishCamp` | `assets/js/world/world-1.js` |
+| `finishScene` | `assets/js/story/story.js` |
+| `finishSecondRecovery` | `assets/js/world/world-1.js` |
+| `fog32` | `assets/js/world/world-2.js` |
+| `followHorse32` | `assets/js/world/world-2.js` |
+| `forceFullRecovery` | `assets/js/world/world-1.js` |
+| `freshState` | `assets/js/ui/ui.js` |
+| `fullRecoveryAfterDefense` | `assets/js/world/world-1.js` |
+| `fullRestHours` | `assets/js/world/world-1.js` |
+| `gear` | `assets/js/inventory/equipment.js` |
+| `grantMilestone` | `assets/js/story/story.js` |
+| `hasQuestItem` | `assets/js/inventory/equipment.js` |
+| `hash` | `assets/js/core/core.js` |
+| `helpPanel` | `assets/js/ui/ui.js` |
+| `helpTarget` | `assets/js/ui/ui.js` |
+| `hideTip` | `assets/js/ui/ui.js` |
+| `hit` | `assets/js/ui/render-2.js` |
+| `horseDraw` | `assets/js/ui/render-1.js` |
+| `horseExhaust32` | `assets/js/combat/combat.js` |
+| `hourlyRates` | `assets/js/world/world-1.js` |
+| `initPatrols` | `assets/js/world/world-1.js` |
+| `inspect` | `assets/js/inventory/equipment.js` |
+| `known32` | `assets/js/world/world-2.js` |
+| `landscapeScene` | `assets/js/ui/render-1.js` |
+| `line` | `assets/js/world/world-1.js` |
+| `little` | `assets/js/ui/render-1.js` |
+| `loadSave` | `assets/js/core/core.js` |
+| `localMapPanel` | `assets/js/ui/ui.js` |
+| `localPOIs` | `assets/js/ui/ui.js` |
+| `log` | `assets/js/core/core.js` |
+| `loop` | `assets/js/ui/render-2.js` |
+| `makeCampMap` | `assets/js/world/world-1.js` |
+| `makeMaps` | `assets/js/world/world-1.js` |
+| `mapPanel` | `assets/js/ui/ui.js` |
+| `menuChoice` | `assets/js/ui/ui.js` |
+| `miniBar` | `assets/js/ui/render-1.js` |
+| `mounted` | `assets/js/core/core.js` |
+| `mountedCounter32` | `assets/js/combat/combat.js` |
+| `move` | `assets/js/world/world-1.js` |
+| `moveBudget` | `assets/js/core/core.js` |
+| `nextScene` | `assets/js/story/story.js` |
+| `occupied` | `assets/js/world/world-1.js` |
+| `open` | `assets/js/ui/ui.js` |
+| `outcomeDialog` | `assets/js/story/story.js` |
+| `panel` | `assets/js/ui/ui.js` |
+| `para` | `assets/js/ui/ui.js` |
+| `parryChance` | `assets/js/combat/combat.js` |
+| `parryItems` | `assets/js/combat/combat.js` |
+| `path` | `assets/js/world/world-1.js` |
+| `patrol` | `assets/js/world/world-1.js` |
+| `patrolRoute` | `assets/js/world/world-1.js` |
+| `pickup` | `assets/js/world/world-1.js` |
+| `pine` | `assets/js/ui/render-1.js` |
+| `playTimeline` | `assets/js/combat/combat.js` |
+| `poly` | `assets/js/ui/render-1.js` |
+| `portrait` | `assets/js/ui/render-1.js` |
+| `positionLog` | `assets/js/ui/render-1.js` |
+| `potion` | `assets/js/inventory/equipment.js` |
+| `powerCost` | `assets/js/combat/combat.js` |
+| `Zadania` (dziennik, sława, `renderQuestList`, `questMarker`, `regionTooltip`) | `assets/js/story/zadania-v49.js` |
+| `Rodzina50` (kroki 1–6 linii rodziny: Gniewosz, Bogna, Jagna, Marta, Mateusz 4a, księga, zbroja, grób, wyjście „Trakt”) | `assets/js/story/rodzina-v50.js` |
+| `priestDialog` | `assets/js/story/story.js` (opakowane w `mateusz-v48.js`: scena z tarczą, imiona po kielichu) |
+| `progress` | `assets/js/ui/ui.js` |
+| `prologueFatal` | `assets/js/combat/combat.js` |
+| `questMarker` | `assets/js/story/story.js` |
+| `questText` | `assets/js/story/story.js` |
+| `readSave` | `assets/js/core/core.js` |
+| `record` | `assets/js/core/core.js` |
+| `recoverHours` | `assets/js/world/world-1.js` |
+| `rect` | `assets/js/ui/render-1.js` |
+| `refreshSaveSummary` | `assets/js/core/core.js` |
+| `regionTooltip` | `assets/js/story/story.js` |
+| `render` | `assets/js/ui/render-1.js` |
+| `renderQuestList` | `assets/js/story/story.js` |
+| `requestNewGame` | `assets/js/core/core.js` |
+| `resolveThief` | `assets/js/story/story.js` |
+| `resolveTraveller` | `assets/js/story/story.js` |
+| `resourceText` | `assets/js/world/world-1.js` |
+| `restAtCamp` | `assets/js/world/world-1.js` |
+| `resumeScene` | `assets/js/story/story.js` |
+| `retreatPathOK` | `assets/js/combat/combat.js` |
+| `returnFromCamp` | `assets/js/world/world-1.js` |
+| `reveal32` | `assets/js/world/world-2.js` |
+| `richLog` | `assets/js/ui/ui.js` |
+| `rng` | `assets/js/core/core.js` |
+| `rollHit` | `assets/js/combat/combat.js` |
+| `safeRecoveryAfterDefense` | `assets/js/world/world-1.js` |
+| `save` | `assets/js/core/core.js` |
+| `say` | `assets/js/story/story.js` |
+| `scheduleScroll` | `assets/js/ui/ui.js` |
+| `scrollCue` | `assets/js/ui/ui.js` |
+| `seenNow32` | `assets/js/world/world-2.js` |
+| `showTitle` | `assets/js/core/core.js` |
+| `slot` | `assets/js/inventory/equipment.js` |
+| `snapshot` | `assets/js/core/core.js` |
+| `spawnBandits` | `assets/js/world/world-1.js` |
+| `spawnWolves` | `assets/js/world/world-1.js` |
+| `spendPoint` | `assets/js/story/story.js` |
+| `start` | `assets/js/story/story.js` |
+| `startCombat` | `assets/js/combat/combat.js` |
+| `stepEntity` | `assets/js/world/world-1.js` |
+| `stopHold` | `assets/js/ui/ui.js` |
+| `sum` | `assets/js/core/core.js` |
+| `syncHorse` | `assets/js/world/world-1.js` |
+| `talk` | `assets/js/story/story.js` |
+| `terrainSight` | `assets/js/world/world-1.js` |
+| `tile` | `assets/js/inventory/equipment.js` |
+| `timePhase` | `assets/js/core/core.js` |
+| `timeText` | `assets/js/core/core.js` |
+| `titleCastle` | `assets/js/ui/render-1.js` |
+| `toggleFullscreen` | `assets/js/ui/ui.js` |
+| `toggleMount` | `assets/js/combat/combat.js` |
+| `tooltip` | `assets/js/ui/ui.js` |
+| `total` | `assets/js/core/core.js` |
+| `tree` | `assets/js/ui/render-1.js` |
+| `tutorialLock` | `assets/js/core/core.js` |
+| `tutorialPrompt32` | `assets/js/combat/combat.js` |
+| `undo` | `assets/js/core/core.js` |
+| `updateTitleFullscreen` | `assets/js/ui/ui.js` |
+| `upgradeCamp` | `assets/js/world/world-2.js` |
+| `upgradeState33` | `assets/js/world/v33-world.js` |
+| `useExit` | `assets/js/world/world-1.js` |
+| `vector` | `assets/js/world/world-1.js` |
+| `viewRange` | `assets/js/core/core.js` |
+| `visible` | `assets/js/world/world-1.js` |
+| `wanderNPCs` | `assets/js/world/world-1.js` |
+| `weakArea` | `assets/js/combat/combat.js` |
+| `worldMapPanel` | `assets/js/ui/ui.js` |
+| `worldTick` | `assets/js/world/world-1.js` |
 
 Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie przenoś ich przed deklaracje bez testu.
 
@@ -210,18 +210,18 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 
 | Moduł | Plik | Nadpisuje |
 |---|---|---|
-| Podróż v36 | `assets/js/travel-v36.js` | `originalMove32`, `addTime`, `recoverHours`, `startCombat`, `enemyPhase`, `render`, `save`, `useExit`, `applyEnemyStrike`, `defend`, `forceFullRecovery`, `returnFromCamp`, `safeRecoveryAfterDefense` |
-| Survival v37 | `assets/js/survival-v37.js` | `defend`, `enemyPhase`, `applyEnemyStrike`, `addTime`, `recoverHours`, `render`, `save` |
-| Okno rozmowy v45 (kwestie jedna po drugiej, Dalej/Wstecz, lista odpowiedzi; przechwytuje `say`, `para`, `choices`, `progress`; `Dialog45`) | `assets/js/dialog-v45.js`, `assets/css/dialog-v45.css` |
-| UI v38 | `assets/js/ui-v38.js` | `log` (dedupe powtórzeń), `richLog` (licznik „xN"), `render` (chowanie przycisków wg trybu: walk/horse/combat) |
-| Turowy ruch v38 | `assets/js/turnbased-v38.js` | `move` (wywołuje `worldTick()` po udanym kroku gracza), `loop` (usunięte zegarowe wywołanie `worldTick()`) |
-| Karty v38 | `assets/js/cards-v38.js` | `Card38.build(o)` — wspólny HTML karty (`.gameCard`), `Card38.hero()` — dane karty bohatera, `characterPanel` (karta bohatera na górze okna postaci) |
-| Karta wroga v38 | `assets/js/enemycard-v38.js` | `render` (rząd ikonek `#threatTabs` u góry `#view` w walce; karta w `#cardModal` (poza `#hud`) po podwójnym kliknięciu — `tapEnemy` / `tapHero`; `enemyCard()` buduje dane przeciwnika dla `Card38.build`; OBSERWACJA poza walką; `enemyStatus38(e)` → kolor kropki; dymki `.hasHelp`); stare `#enemyName/#enemyInfo…` ukryte w `#enemyLegacy`, bo rdzeń `render()` do nich pisze |
-| Efekty walki v38 | `assets/js/combatfx-v38.js` | `record` (nazwa ciosu `f.label` z ostatniego wpisu kroniki), `draw` (nakładka w pikselach ekranu: nazwa ciosu, liczby obrażeń, kropki statusu, obrys zaznaczenia poza walką); `window.FX_TEXT38` wyłącza stare napisy w render-1.js |
-| Ikony v38 | `assets/js/icons-v38.js` | podmienia zawartość `<symbol id="ic-…">` (ART z init-01.js) — nowy zestaw; nowe symbole `ride1`/`ride2` (jazda/galop) dla `#gallop36`; usuwa przycisk „Wycentruj” |
-| Pełny ekran v38 | `assets/js/fullscreen-v38.js` | `#fsNote` na ekranie startowym (przełącznik „W oknie”, `localStorage` „giermek-windowed”), `updateTitleFullscreen` → odświeża notkę; pełny ekran w fazie capture kliknięcia Kontynuuj / Nowa gra |
-| Panel DEV v38 | `assets/js/dev-v38.js` | `panel('dev')` + wpis w `panel('menu')`, klawisz `; generowanie wrogów, leczenie, przerwanie walki, czyszczenie mapy |
-| Układ v38 | `assets/js/layout-v38.js` | `camera` (bohater na środku obszaru nad kroniką; karta wroga go nie przesuwa; zoom gracza `ZOOMS` 12/18/26 pól, `localStorage` „giermek-zoom”, przycisk `#zoom38`, klawisz Z), `hit` (przeliczenie dotyku na współrzędne okna `#view`), `positionLog` (wyłączone), ResizeObserver na `#view` |
+| Podróż v36 | `assets/js/world/travel-v36.js` | `originalMove32`, `addTime`, `recoverHours`, `startCombat`, `enemyPhase`, `render`, `save`, `useExit`, `applyEnemyStrike`, `defend`, `forceFullRecovery`, `returnFromCamp`, `safeRecoveryAfterDefense` |
+| Survival v37 | `assets/js/world/survival-v37.js` | `defend`, `enemyPhase`, `applyEnemyStrike`, `addTime`, `recoverHours`, `render`, `save` |
+| Okno rozmowy v45 (kwestie jedna po drugiej, Dalej/Wstecz, lista odpowiedzi; przechwytuje `say`, `para`, `choices`, `progress`; `Dialog45`) | `assets/js/story/dialog-v45.js`, `assets/css/dialog-v45.css` |
+| UI v38 | `assets/js/ui/ui-v38.js` | `log` (dedupe powtórzeń), `richLog` (licznik „xN"), `render` (chowanie przycisków wg trybu: walk/horse/combat) |
+| Turowy ruch v38 | `assets/js/combat/turnbased-v38.js` | `move` (wywołuje `worldTick()` po udanym kroku gracza), `loop` (usunięte zegarowe wywołanie `worldTick()`) |
+| Karty v38 | `assets/js/ui/cards-v38.js` | `Card38.build(o)` — wspólny HTML karty (`.gameCard`), `Card38.hero()` — dane karty bohatera, `characterPanel` (karta bohatera na górze okna postaci) |
+| Karta wroga v38 | `assets/js/combat/enemycard-v38.js` | `render` (rząd ikonek `#threatTabs` u góry `#view` w walce; karta w `#cardModal` (poza `#hud`) po podwójnym kliknięciu — `tapEnemy` / `tapHero`; `enemyCard()` buduje dane przeciwnika dla `Card38.build`; OBSERWACJA poza walką; `enemyStatus38(e)` → kolor kropki; dymki `.hasHelp`); stare `#enemyName/#enemyInfo…` ukryte w `#enemyLegacy`, bo rdzeń `render()` do nich pisze |
+| Efekty walki v38 | `assets/js/combat/combatfx-v38.js` | `record` (nazwa ciosu `f.label` z ostatniego wpisu kroniki), `draw` (nakładka w pikselach ekranu: nazwa ciosu, liczby obrażeń, kropki statusu, obrys zaznaczenia poza walką); `window.FX_TEXT38` wyłącza stare napisy w render-1.js |
+| Ikony v38 | `assets/js/ui/icons-v38.js` | podmienia zawartość `<symbol id="ic-…">` (ART z init-01.js) — nowy zestaw; nowe symbole `ride1`/`ride2` (jazda/galop) dla `#gallop36`; usuwa przycisk „Wycentruj” |
+| Pełny ekran v38 | `assets/js/ui/fullscreen-v38.js` | `#fsNote` na ekranie startowym (przełącznik „W oknie”, `localStorage` „giermek-windowed”), `updateTitleFullscreen` → odświeża notkę; pełny ekran w fazie capture kliknięcia Kontynuuj / Nowa gra |
+| Panel DEV v38 | `assets/js/core/dev-v38.js` | `panel('dev')` + wpis w `panel('menu')`, klawisz `; generowanie wrogów, leczenie, przerwanie walki, czyszczenie mapy |
+| Układ v38 | `assets/js/ui/layout-v38.js` | `camera` (bohater na środku obszaru nad kroniką; karta wroga go nie przesuwa; zoom gracza `ZOOMS` 12/18/26 pól, `localStorage` „giermek-zoom”, przycisk `#zoom38`, klawisz Z), `hit` (przeliczenie dotyku na współrzędne okna `#view`), `positionLog` (wyłączone), ResizeObserver na `#view` |
 
 ## API survival-v37.js (globalne)
 
@@ -254,7 +254,7 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
 
-## Zbieractwo i polowanie (v43) — `assets/js/forage-v43.js`
+## Zbieractwo i polowanie (v43) — `assets/js/world/forage-v43.js`
 
 | Co | Gdzie |
 |---|---|
