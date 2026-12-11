@@ -511,13 +511,17 @@ function deye(x,flip,P,F,Lk,eyeY){
  if(fem) s+=`<path ${ln(INK,.9,1.1)} d="M${fx(oX-sd*.6)} ${fx(oY-.5)}l${fx(sd*1.2)} -1.5M${fx(x+sd*1.6)} ${fx(eyeY-P.up+.15)}l${fx(sd*.7)} -1.5"/>`;
  return s;
 }
+function doubleChinMode(F){if(F.doubleChin==='none')return '';if(F.doubleChin)return F.doubleChin;return F.extras&&F.extras.includes('doublechin')?'round':'';}
 function face(F,Lk,eq){
- const {hw,hh}=F, eyeY=52, ex=7.5;
+ const {hw,hh}=F, eyeY=52, ex=7.5, dcm=doubleChinMode(F);
  let s=TF(F,'wlosy',hairBack(F,Lk,eq),100,52-F.hh,0);
  const er=4*F.ears;
  s+=TF(F,'uszy',`<ellipse ${o(Lk.skin)} cx="${100-hw-1.5}" cy="55" rx="${er}" ry="${er*1.5}"/>`,100-hw-1.5,55,-1)+TF(F,'uszy',`<ellipse ${o(Lk.skin)} cx="${100+hw+1.5}" cy="55" rx="${er}" ry="${er*1.5}"/>`,100+hw+1.5,55,1);
- if(F.extras.includes('doublechin')){const dc=`M${100-hw*.72} ${52+hh-4}Q${100-hw*.8} ${52+hh+7} 100 ${52+hh+7.5}Q${100+hw*.8} ${52+hh+7} ${100+hw*.72} ${52+hh-4}Z`;s+=`<path ${o(Lk.skin)} d="${dc}"/>`;if(Lk.beard==='stubble')s+=`<path fill="${Lk.hair}" fill-opacity=".33" d="${dc}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${dc}"/>`;}
+ if(dcm==='round'||dcm==='heavy'){const w=dcm==='heavy'?.68:.54, d=dcm==='heavy'?6.4:4.6, dc=`M${fx(100-hw*w)} ${fx(52+hh-3)}Q${fx(100-hw*(w+.04))} ${fx(52+hh+d)} 100 ${fx(52+hh+d+.4)}Q${fx(100+hw*(w+.04))} ${fx(52+hh+d)} ${fx(100+hw*w)} ${fx(52+hh-3)}Z`;
+  s+=`<path fill="${Lk.skin}" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round" ${NS} d="${dc}"/>`;if(Lk.beard==='stubble')s+=`<path fill="${Lk.hair}" fill-opacity=".33" d="${dc}"/><path fill="none" stroke="${INK}" stroke-width="1.7" ${NS} d="${dc}"/>`;}
  s+=`<path ${o(Lk.skin)} d="${headShape(F)}"/>`;
+ if(dcm==='soft'){const yC=52+hh+1.8;s+=`<path fill="#000" opacity=".09" d="M${fx(100-hw*.44)} ${fx(yC-1)}Q100 ${fx(yC+4.2)} ${fx(100+hw*.44)} ${fx(yC-1)}Q100 ${fx(yC+1.4)} ${fx(100-hw*.44)} ${fx(yC-1)}Z"/><path ${ln(INK,.48,1.3)} d="M${fx(100-hw*.36)} ${fx(yC+.4)}Q100 ${fx(yC+3.3)} ${fx(100+hw*.36)} ${fx(yC+.4)}"/>`;}
+ else if(dcm==='round'||dcm==='heavy'){const yC=52+hh+(dcm==='heavy'?2.2:1.4);s+=`<path fill="#000" opacity=".08" d="M${fx(100-hw*.4)} ${fx(52+hh-.6)}Q100 ${fx(52+hh+2.6)} ${fx(100+hw*.4)} ${fx(52+hh-.6)}Q100 ${fx(52+hh+1)} ${fx(100-hw*.4)} ${fx(52+hh-.6)}Z"/>`;if(dcm==='heavy')s+=`<path ${ln(INK,.36,1.2)} d="M${fx(100-hw*.34)} ${fx(yC)}Q100 ${fx(yC+2.4)} ${fx(100+hw*.34)} ${fx(yC)}"/>`;}
  if(F.extras.includes('nosefreckles')) {let q='';for(const [x,y] of [[96,58],[98,59.5],[102,59.5],[104,58],[93.5,60],[106.5,60]]) q+=`<circle fill="#b5714e" opacity=".55" cx="${x}" cy="${y}" r=".7"/>`;s+=TF(F,'nos',q,100,58,0)}
  if(F.extras.includes('freckles')) for(const sd of [-1,1]){let q='';for(const [x,y] of [[89,59],[91,61],[93,59],[107,59],[109,61],[111,59]].filter(p=>(p[0]-100)*sd>0)) q+=`<circle fill="#b5714e" opacity=".55" cx="${x}" cy="${y}" r=".8"/>`;s+=TF(F,'policzki',q,100+sd*(ex+2),eyeY+8,sd)}
  if(F.extras.includes('wrinkles')) s+=`<path ${ln(INK,.35,1.1)} d="M93 40q7-2 14 0M86 58q-1 3 1 6M114 58q1 3-1 6"/>`;
@@ -796,7 +800,7 @@ function prepC(C){
   if(B.v2){B.sh*=1+.16*t;B.ch*=1+.22*t;B.wa*=1+(t>0?.42:.26)*t;B.hp*=1+.22*t;B.tum=(B.tum||0)+g*4;B.udo=(B.udo??1)*(1+.28*t);B.bsz=Math.min(1,Math.max(.05,(B.bsz??.4)+.2*t));}
   else{B.sw*=1+.18*t;B.w*=1+.3*t;B.belly=Math.min(30,Math.max(0,(B.belly||0)*(1+t*.5)+g*8));}
   B.lw*=1+.32*t;B.arm*=1+.34*t;B.fr*=1+.1*t;B.nw=(B.nw||1)*(1+.24*t);B.nk=Math.max(0,(B.nk||0)-g*1.5);
-  F.hw+=1.4*t;if(t>.55&&!F.extras.includes('doublechin'))F.extras.push('doublechin');
+  F.hw+=1.4*t;if(t>.55&&F.doubleChin!=='none'&&!F.doubleChin&&!F.extras.includes('doublechin'))F.doubleChin=t>.85?'heavy':'round';
  }
  if(age){
   F._age=age;F.extras=F.extras.filter(e=>!AGE_MARKS.includes(e));F.tf={...(F.tf||{})};
@@ -1323,7 +1327,7 @@ function profile(C,eq){
   s+=gs2.map(([y,l])=>`<path fill="none" stroke="${INK}" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 2" ${NS} d="M42 ${fx(y)}H178"/><text x="40" y="${fx(y+1.7)}" text-anchor="end" font-size="6.5" fill="${INK}" opacity=".7" font-family="sans-serif">${l}</text>`).join('');}
  return s+'</g></svg>';
 }
-window.Chars39={_k:{INK,NS,fx,o,ln,splC,limb,hand,bustG,bust2,BUST2,nudeFoot,footLines,face,TF,helm,hairBack,profHead,prepC,LONGS,ANK,GRD,shade,chestW,BOOT,LEATHER,SLEEVE,PANTS,STEEL,STEEL_D,GOLD},profile,PROFIL_DEF,ageDefault,svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,BUST3,figure,weapon,shield,helm,bandit,beast,beastRoll};
+window.Chars39={_k:{INK,NS,fx,o,ln,splC,limb,hand,bustG,bust2,BUST2,nudeFoot,footLines,face,doubleChinMode,TF,helm,hairBack,profHead,prepC,LONGS,ANK,GRD,shade,chestW,BOOT,LEATHER,SLEEVE,PANTS,STEEL,STEEL_D,GOLD},profile,PROFIL_DEF,ageDefault,svgFor,itemSVG,potionSVG,miscSVG,speaker,heroLook,flush,HEROES,BUST3,figure,weapon,shield,helm,bandit,beast,beastRoll};
 
 console.log('[chars-v39] załadowany — postacie SVG.');
 })();
