@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
-"""Automatyczny test bezpieczeństwa gry (smoke test) przed refaktoryzacją."""
+"""Automatyczny test bezpieczeństwa gry (smoke test) przed refaktoryzacją.
+
+Sprawdza: start we wsi, ruch, panele, zapis i wczytanie, prolog, walkę turową
+(atak i zakończenie tury), rozmowę z NPC (kowal Gniewosz, wybór odpowiedzi),
+obóz (odpoczynek), ekwipunek (zdejmij/załóż), motyw jasny/ciemny z zapisem,
+układ poziomy i zero błędów w konsoli.
+Wymaga: pip install playwright (przeglądarka: /usr/bin/google-chrome albo Playwright).
+"""
 
 import functools
 import http.server
+import json
 import os
 import socketserver
 import sys
@@ -27,13 +35,52 @@ def start_server():
     return httpd, port
 
 
+def json_str(s):
+    return json.dumps(s, ensure_ascii=False)
+
+
+def skip_intro(page, frame):
+    """Przeklikuje rozmowy startowe i zamyka okno."""
+    for _ in range(10):
+        btn = frame.query_selector(
+            "dialog[open] .choices button, dialog[open] button.cv45next:not([disabled])"
+        )
+        if not btn:
+            break
+        btn.click()
+        page.wait_for_timeout(150)
+    frame.evaluate("try { closeDialog(); } catch (e) {}")
+    page.wait_for_timeout(300)
+
+
+def wait_idle(page, frame, limit_ms=5000):
+    """Czeka, aż skończą się animacje (busy) po akcji gracza."""
+    waited = 0
+    page.wait_for_timeout(100)
+    while frame.evaluate("busy") and waited < limit_ms:
+        page.wait_for_timeout(100)
+        waited += 100
+
+
+def click_text(frame, text):
+    """Klika widoczny przycisk w otwartym oknie, którego tekst zawiera `text`."""
+    return frame.evaluate(
+        """t => { const b = [...document.querySelectorAll('dialog[open] button')]
+            .find(b => b.offsetParent && !b.disabled && b.textContent.includes(t));
+          if (b) b.click(); return !!b; }""",
+        text,
+    )
+
+
 def run():
     httpd, port = start_server()
     url = f"http://127.0.0.1:{port}/index.html"
     failures = []
+    passed = []
 
     def check(cond, msg):
         if cond:
+            passed.append(msg)
             print(f"OK   {msg}")
         else:
             print(f"BŁĄD {msg}")
@@ -141,7 +188,194 @@ def run():
                 f"Start prologu ({prolog})",
             )
 
-            # 6. Zmiana motywu i układu
+            # Nowa gra we wsi do testów walki, rozmowy, obozu i ekwipunku.
+            frame2.evaluate("start(true)")
+            page.wait_for_timeout(400)
+            skip_intro(page, frame2)
+            f = frame2
+
+            # 6. Walka turowa: atak i zakończenie tury
+            setup = f.evaluate(
+                """(() => {
+                  const a = hero();
+                  const c = [[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy]) => ({x: a.x+dx, y: a.y+dy}))
+                    .find(p => !blocked(p.x, p.y) && !occupied(p.x, p.y));
+                  if (!c) return null;
+                  const e = enemy('test6', 0, c.x, c.y, true);
+                  e.hp = e.max = 999;  // walka nie może skończyć się po jednym ciosie
+                  map().enemies.push(e);
+                  startCombat([e.id], 'Test walki.');
+                  return { fighting: fighting(), round: S.combat.round };
+                })()"""
+            )
+            check(
+                setup is not None and setup["fighting"] and setup["round"] == 1,
+                f"Walka: start z przeciwnikiem obok ({setup})",
+            )
+            if setup:
+                wait_idle(page, f)
+                before = f.evaluate(
+                    "({ sta: hero().sta, ehp: map().enemies.find(e => e.id === 'test6').hp, "
+                    "round: S.combat.round, logs: S.messages.length })"
+                )
+                f.click("#controls button.a39.primary")  # główny atak (pieszo „Atak”, konno „Cios z siodła”)
+                wait_idle(page, f)
+                after = f.evaluate(
+                    """(() => { const e = map().enemies.find(e => e.id === 'test6');
+                      const txt = S.messages.slice(-12).map(m => typeof m === 'string' ? m : (m.text || m.t || JSON.stringify(m))).join(' | ');
+                      return { sta: hero().sta, ehp: e ? e.hp : null, round: S.combat.round,
+                               fighting: fighting(), hit: /Atak → .*(obrażeń|PUDŁO)/.test(txt), hp: hero().hp }; })()"""
+                )
+                check(
+                    after["hit"] and after["ehp"] is not None and after["ehp"] <= before["ehp"],
+                    f"Walka: zwykły atak trafia albo pudłuje (HP wroga {before['ehp']} → {after['ehp']})",
+                )
+                check(
+                    after["round"] == before["round"] + 1 and after["fighting"],
+                    f"Walka: po ataku tura przechodzi na wroga i wraca (runda {before['round']} → {after['round']})",
+                )
+                r0 = after["round"]
+                f.click("#controls button.a39[aria-label='Obrona']")  # „Kończy turę”
+                wait_idle(page, f)
+                after2 = f.evaluate("({ round: S.combat.round, guard: hero().guard, hp: hero().hp })")
+                check(
+                    after2["round"] == r0 + 1 and after2["hp"] > 0,
+                    f"Walka: „Obrona” kończy turę (runda {r0} → {after2['round']})",
+                )
+                f.evaluate(
+                    "map().enemies = map().enemies.filter(e => e.id !== 'test6'); "
+                    "S.combat.active = false; S.combat.ids = []; target = null; render();"
+                )
+                check(not f.evaluate("fighting()"), "Walka: zakończona po usunięciu przeciwnika")
+
+            # 7. Rozmowa z NPC we wsi: otwarcie i wybór opcji (kowal Gniewosz)
+            f.evaluate(
+                """(() => { const n = map().npcs.find(n => n.id === 'gniewosz');
+                  for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+                    const x = n.x+dx, y = n.y+dy;
+                    if (!blocked(x, y) && !occupied(x, y)) { hero().x = x; hero().y = y; render(); return; } } })()"""
+            )
+            f.click("#controls button.a39[aria-label='Rozmowa']")
+            page.wait_for_timeout(300)
+            talk0 = f.evaluate(
+                "({ open: $('dialog').open, title: $('dialogTitle').textContent, "
+                "opts: [...document.querySelectorAll('dialog[open] .choices button')].map(b => b.textContent.trim()), "
+                "krok: S.flags.rodz.krok, slawa: S.slawa.pkt })"
+            )
+            check(
+                talk0["open"] and "Gniewosz" in talk0["title"] and len(talk0["opts"]) >= 2,
+                f"Rozmowa: okno z kowalem i listą odpowiedzi ({talk0['opts']})",
+            )
+            first = f.query_selector("dialog[open] .choices button")
+            if first:
+                first.click()
+                page.wait_for_timeout(200)
+            steps = 0
+            for _ in range(20):
+                if not f.evaluate("$('dialog').open"):
+                    break
+                btn = f.query_selector(
+                    "dialog[open] .choices button, dialog[open] button.cv45next:not([disabled])"
+                )
+                if not btn:
+                    break
+                btn.click()
+                steps += 1
+                page.wait_for_timeout(150)
+            talk1 = f.evaluate(
+                "({ open: $('dialog').open, krok: S.flags.rodz.krok, slawa: S.slawa.pkt })"
+            )
+            check(
+                talk1["krok"] == talk0["krok"] + 1 and talk1["slawa"] == talk0["slawa"] + 1,
+                f"Rozmowa: wybór „Pokaż miecz Dobromira” ma skutek (krok {talk0['krok']} → {talk1['krok']}, "
+                f"sława {talk0['slawa']} → {talk1['slawa']})",
+            )
+            check(not talk1["open"], f"Rozmowa: kończy się i zamyka okno ({steps} kliknięć)")
+
+            # 8. Obóz: krótki odpoczynek (we wsi ryzyko 0%)
+            f.evaluate("hero().sta = 5; render();")
+            f.click("#controls button.a39[aria-label='Obóz']")
+            page.wait_for_timeout(250)
+            camp0 = f.evaluate("({ open: $('dialog').open, title: $('dialogTitle').textContent, "
+                               "min: S.minutes, sta: hero().sta })")
+            check(camp0["open"] and camp0["title"] == "Obóz", "Obóz: panel otwiera się przyciskiem „Obóz”")
+            rest = f.query_selector("#dialogBody .choices button")
+            rest_label = rest.text_content().strip() if rest else ""
+            if rest:
+                rest.click()
+            wait_idle(page, f)
+            camp1 = f.evaluate("({ min: S.minutes, sta: hero().sta, open: $('dialog').open })")
+            check(
+                "dwie godziny" in rest_label
+                and camp1["min"] == camp0["min"] + 120
+                and camp1["sta"] > camp0["sta"],
+                f"Obóz: odpoczynek 2 h (czas {camp0['min']} → {camp1['min']} min, STA {camp0['sta']} → {camp1['sta']})",
+            )
+            f.evaluate("try { closeDialog(); } catch (e) {}")
+
+            # 9. Ekwipunek: zdjęcie części rynsztunku do sakwy i ponowne założenie
+            #    (rynsztunek startowy jest losowy, więc bierzemy pierwszy zajęty slot)
+            slot = f.evaluate(
+                "['left', 'armor', 'pants', 'boots', 'helm'].find(k => S.p.eq[k])"
+            )
+            check(slot is not None, f"Ekwipunek: jest założona część rynsztunku ({slot})")
+            if slot:
+                item0 = f.evaluate(f"S.p.eq['{slot}'].name")
+                f.evaluate("panel('gear')")
+                page.wait_for_timeout(250)
+                f.click(f"#dialogBody [data-slot='{slot}']")
+                page.wait_for_timeout(200)
+                click_text(f, "Zdejmij")
+                page.wait_for_timeout(250)
+                eq1 = f.evaluate(
+                    f"({{ on: S.p.eq['{slot}'] ? S.p.eq['{slot}'].name : null, "
+                    f"inBag: S.p.bag.findIndex(i => i && i.name === {json_str(item0)}) }})"
+                )
+                check(
+                    eq1["on"] is None and eq1["inBag"] >= 0,
+                    f"Ekwipunek: „{item0}” zdjęty do sakwy (miejsce {eq1['inBag']})",
+                )
+                if eq1["inBag"] >= 0:
+                    f.evaluate("closeDialog(); panel('gear')")
+                    page.wait_for_timeout(250)
+                    f.click(f"#dialogBody [data-k='bag:{eq1['inBag']}']")
+                    page.wait_for_timeout(200)
+                    click_text(f, "Załóż")
+                    page.wait_for_timeout(250)
+                eq2 = f.evaluate(f"S.p.eq['{slot}'] ? S.p.eq['{slot}'].name : null")
+                check(eq2 == item0, f"Ekwipunek: „{item0}” założony z powrotem ({eq2})")
+                f.evaluate("try { closeDialog(); } catch (e) {}")
+
+            # 10. Motyw jasny/ciemny z panelu Opcje i zapis ustawienia
+            def theme_state(fr):
+                return fr.evaluate(
+                    "({ dark: document.documentElement.classList.contains('ciemny'), "
+                    "saved: JSON.parse(localStorage.getItem('giermekUstawienia') || '{}').motyw })"
+                )
+
+            for mode, dark in [("ciemny", True), ("jasny", False)]:
+                f.evaluate("panel('menu')")
+                page.wait_for_timeout(250)
+                f.click(f"#dialogBody .motyw46 button[data-m='{mode}']")
+                page.wait_for_timeout(200)
+                pressed = f.get_attribute(f"#dialogBody .motyw46 button[data-m='{mode}']", "aria-pressed")
+                ts = theme_state(f)
+                check(
+                    ts["dark"] == dark and ts["saved"] == mode and pressed == "true",
+                    f"Motyw: przełącznik „{mode}” działa i zapisuje się ({ts}, aria-pressed={pressed})",
+                )
+                f.evaluate("closeDialog()")
+            # Ciemny po przeładowaniu strony
+            f.evaluate("Motyw.set('ciemny'); commit();")
+            page.reload(wait_until="networkidle")
+            page.wait_for_timeout(800)
+            f = next((fr for fr in page.frames if "game.html" in fr.url), None)
+            ts = theme_state(f)
+            check(ts["dark"] and ts["saved"] == "ciemny", f"Motyw: ciemny zostaje po przeładowaniu ({ts})")
+            f.evaluate("Motyw.set('jasny')")
+            check(not theme_state(f)["dark"], "Motyw: powrót do jasnego")
+
+            # 11. Zmiana układu
             page.set_viewport_size({"width": 844, "height": 390})
             page.wait_for_timeout(400)
             is_land = page.evaluate(
@@ -158,6 +392,9 @@ def run():
     finally:
         httpd.shutdown()
 
+    total = len(passed) + len(failures)
+    pct = round(100 * len(passed) / total) if total else 0
+    print(f"Wynik: {len(passed)}/{total} ({pct}%)")
     return 1 if failures else 0
 
 
