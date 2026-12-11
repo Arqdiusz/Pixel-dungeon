@@ -82,6 +82,15 @@ const GROUPS=[
   R('C.body.bsx','Szerokość kształtu',.5,1.6,.01,1),R('C.body.bsy','Wysokość kształtu',.5,1.6,.01,1),
   R('C.body.basz','Asymetria wielkości (+ lewa większa)',-.4,.4,.01,0),R('C.body.bdy','Asymetria wysokości (+ prawa niżej)',-6,6,.1,0),
   {t:'sub',h:'Z boku'},R('C.profil.biust','Wysunięcie',0,2,.01,1),R('C.profil.bOpad','Opadanie',-.5,1.2,.01,0),R('C.profil.bSzczyt','Wysokość szczytu (+ niżej)',-.3,.3,.01,0),R('C.profil.bGora','Pełność góry',-1,.8,.01,0),R('C.profil.bDol','Pełność dołu',-.8,.6,.01,0)]},
+ {n:'Stawy: ruchoma kukła',open:1,k:'stawy',c:[{t:'hint',h:'Widok „Ruchoma” pod podglądem. Kukła z tych samych wymiarów co ciało, stawy na zawiasach. Wybierz pozę bazową i odchylaj części suwakami. Prawa i lewa strona to strony postaci (prawa na obrazku po lewej).'},{t:'pozy'},
+  {t:'sub',h:'Widok'},R('C.staw.widok','Obrót widoku wokół postaci (°, 90 = z boku)',-180,180,1,0),R('C.staw.widokP','Widok z góry (°)',-60,90,1,0),B('C.staw.lawa','Ława pod siedzącą postacią'),
+  {t:'sub',h:'Całe ciało'},R('C.staw.cp','Pochylenie w przód (°, − w tył, ±90 leży)',-180,180,1,0),R('C.staw.cb','Przechył w bok (°, ±90 leży na boku)',-180,180,1,0),R('C.staw.co','Obrót wokół pionu (°)',-180,180,1,0),
+  {t:'sub',h:'Talia (tułów nad biodrami)'},R('C.staw.tp','Skłon w przód (°, − w tył)',-60,90,1,0),R('C.staw.tb','Przechył w bok (°)',-45,45,1,0),R('C.staw.to','Skręt (°)',-60,60,1,0),
+  {t:'sub',h:'Głowa'},R('C.staw.gp','Kiwnięcie w dół (°, − w górę)',-50,60,1,0),R('C.staw.gb','Przechył w bok (°)',-40,40,1,0),R('C.staw.go','Obrót w bok (°)',-80,80,1,0),
+  {t:'sub',h:'Prawa ręka'},R('C.staw.rP.p','Bark: w przód (°, − w tył)',-60,180,1,0),R('C.staw.rP.b','Bark: w bok, od ciała (°)',-20,180,1,0),R('C.staw.rP.o','Bark: skręt ręki (°)',-90,90,1,0),R('C.staw.rP.l','Łokieć: zgięcie (°)',0,150,1,0),
+  {t:'sub',h:'Lewa ręka'},R('C.staw.rL.p','Bark: w przód (°, − w tył)',-60,180,1,0),R('C.staw.rL.b','Bark: w bok, od ciała (°)',-20,180,1,0),R('C.staw.rL.o','Bark: skręt ręki (°)',-90,90,1,0),R('C.staw.rL.l','Łokieć: zgięcie (°)',0,150,1,0),
+  {t:'sub',h:'Prawa noga'},R('C.staw.nP.p','Biodro: udo w przód (°, − w tył)',-45,140,1,0),R('C.staw.nP.b','Biodro: udo w bok (°)',-30,90,1,0),R('C.staw.nP.o','Biodro: skręt nogi (°)',-60,60,1,0),R('C.staw.nP.k','Kolano: zgięcie (°)',0,160,1,0),R('C.staw.nP.s','Stopa: palce w dół (°, − w górę)',-30,60,1,0),
+  {t:'sub',h:'Lewa noga'},R('C.staw.nL.p','Biodro: udo w przód (°, − w tył)',-45,140,1,0),R('C.staw.nL.b','Biodro: udo w bok (°)',-30,90,1,0),R('C.staw.nL.o','Biodro: skręt nogi (°)',-60,60,1,0),R('C.staw.nL.k','Kolano: zgięcie (°)',0,160,1,0),R('C.staw.nL.s','Stopa: palce w dół (°, − w górę)',-30,60,1,0)]},
  {n:'Poza: ręce i głowa',k:'poza',c:[R('C.pose.rA','Prawa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.rL','Prawa ręka: długość',.6,1.4,.01,1),R('C.pose.lA','Lewa ręka: kąt od ciała (°)',-40,130,1,0),R('C.pose.lL','Lewa ręka: długość',.6,1.4,.01,1),
   
   R('C.pose.gx','Głowa: przesunięcie w poziomie',-12,12,.1,0),R('C.pose.gy','Głowa: przesunięcie w pionie',-14,14,.1,0),R('C.pose.gr','Głowa: przechylenie (°)',-30,30,1,0),R('C.pose.gs','Głowa: wielkość',.7,1.4,.01,1)]},
@@ -133,7 +142,8 @@ function buildVariants(){
 // ---------- rysowanie ----------
 const sized=(svg,vb)=>{let s=svg.replace('<svg','<svg width="100%" height="100%" preserveAspectRatio="xMidYMid meet"');if(vb)s=s.replace(/viewBox="[^"]*"/,`viewBox="${vb}"`);return s};
 // kukła: widok bez ubrań (strój w ustawieniach zostaje, zmienia się tylko rysunek)
-const KK='edytor-postaci-kukla';let KUK=false;try{KUK=localStorage.getItem(KK)==='1'}catch(e){}
+const KK='edytor-postaci-kukla';let TRYB=0;try{TRYB=+(localStorage.getItem(KK)||0)||0}catch(e){}
+let KUK=TRYB>0;
 const eqView=C=>KUK?{...C.eq,armor:'kukla',pants:'kukla',boots:'kukla',helm:'none',weapon:'none',left:'none',apron:false,keys:undefined,rolled:false,col:undefined,skirt:undefined,_guides:true}:C.eq;
 const noHands=C=>({...eqView(C),weapon:'none',left:'none',_guides:false});
 const faceSvg=C=>{const svg=C39.figure(C,noHands(C),'portrait'),m=svg.match(/viewBox="([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+)"/);if(!m)return sized(svg);const [x,y,w]=[+m[1],+m[2],+m[3]];return sized(svg,`${(x+w*.16).toFixed(1)} ${(y+w*.04).toFixed(1)} ${(w*.68).toFixed(1)} ${(w*.68).toFixed(1)}`)};
@@ -149,8 +159,9 @@ let raf=0;function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(dr
 function draw0(){
  const C=st.C;
  // kukła i ubranie: wspólny model ciała (cialo.js); ubranie rysowane na ciele kukły
- $('pCal').innerHTML=sized(Cialo.front(C,eqView(C)));
- $('pProf').innerHTML=sized(Cialo.side(C,eqView(C)));
+ if(TRYB===2){$('pCal').innerHTML=sized(Stawy.rysuj(C,{label:'Ruchoma kukła'}));$('pProf').innerHTML=sized(Stawy.rysuj(C,{obrot:90,label:'Ruchoma kukła, widok obrócony o 90°'}));}
+ else{$('pCal').innerHTML=sized(Cialo.front(C,eqView(C)));
+ $('pProf').innerHTML=sized(Cialo.side(C,eqView(C)));}
  const nh={...noHands(C),_guides:false};
  $('pPor').innerHTML=sized(Cialo.front(C,nh));
  $('pTw').innerHTML=sized(Cialo.front(C,nh));
@@ -194,6 +205,7 @@ function buildControls(){
     if(on){x+=`<p class="sub">Lewe (na obrazku po lewej):</p>`;}return x}
    if(c.t==='x')return `<div class="extras">${EXTRAS.map(([k,l])=>`<label><input type="checkbox" class="ex" value="${k}"${(st.C.face.extras||[]).includes(k)?' checked':''}> ${esc(l)}</label>`).join('')}</div>`;
    if(c.t==='keys')return st.C.body.v2?`<div class="row chk"><label><input type="checkbox" class="keys"${st.C.eq.keys?' checked':''}> Pęk kluczy przy pasie</label></div>`+(st.C.eq.keys?ctlHTML(Cc('C.eq.keys','Kolor kluczy'),CTL.push(Cc('C.eq.keys','Kolor kluczy'))-1):''):'';
+   if(c.t==='pozy'){const cur0=(st.C.staw||{}).poza;return `<div class="pozy" role="group" aria-label="Pozy bazowe">${Object.entries(Stawy.POZY).map(([k,v])=>`<button type="button" class="btn small poz" data-poza="${k}" aria-pressed="${cur0===k}">${esc(v.t)}</button>`).join('')}</div>`}
    if(c.t==='hint')return `<p class="hint">${esc(c.h)}</p>`;
    if(c.t==='sub')return `<h4 class="podsek">${esc(c.h)}</h4>`;
    if(c.t==='mapcol')return `<div class="row"><button type="button" class="btn" id="mapZPortretu">Weź kolory i sylwetkę z portretu</button></div>`;
@@ -235,11 +247,29 @@ $('grupy').addEventListener('click',e=>{
   if(k==='stroj')st.C.eq.keys=base.C.eq.keys;
   if(k==='mapa')st.M=base.M;
   buildControls();draw()}
+ if(b.classList.contains('poz')){push();st.C.staw=Stawy.poza(b.dataset.poza);if(TRYB!==2){ustawTryb(2);FILTR='stawy';try{localStorage.setItem(FK,FILTR)}catch(e){}}buildControls();draw()}
  if(b.id==='mapZPortretu'){push();st.M=mapFromC(st.C);buildControls();draw()}
 });
-function filtr(){const q=$('szukaj').value.trim().toLowerCase();for(const d of document.querySelectorAll('#grupy details')){let any=false;
- for(const r of d.querySelectorAll('.row,.extras label,.sub')){const hit=!q||r.textContent.toLowerCase().includes(q)||d.querySelector('summary').textContent.toLowerCase().includes(q);r.hidden=!hit;any=any||hit}
- const sec=$('sekcja').value;d.hidden=!any||(!!sec&&d.dataset.k!==sec);if((q||sec)&&!d.hidden)d.open=true}}
+// filtr trybu: pokazuje tylko suwaki wybranego trybu (podgląd bez zmian)
+const TRYBY=[['','Wszystko'],['front','Front'],['profil','Profil'],['cialo','Kukła (ciało)'],['stawy','Ruchoma (stawy)'],['twarz','Twarz'],['stroj','Strój i mapa']];
+const G_CIALO=['cialo','tulow','brzuch','posladki','rece','nogi','biust'], G_TWARZ=['wiek','glowa','oczy','brwi','nos','usta','uszy','policzki','wlosy','zarost','nakrycie'];
+const TYLKO_BOK=/^C\.profil\.|^C\.body\.(klG|pec|pecY|ledz|brzY|brzOp|posY|posOp|udoP)$/;
+const FK='edytor-postaci-filtr';let FILTR='';try{FILTR=localStorage.getItem(FK)||''}catch(e){}
+function grupaOK(k){const f=FILTR;if(!f)return true;
+ if(f==='cialo')return G_CIALO.includes(k);if(f==='stawy')return k==='stawy';if(f==='twarz')return G_TWARZ.includes(k);if(f==='stroj')return ['stroj','przedmioty','mapa'].includes(k);
+ if(f==='front')return [...G_CIALO,...G_TWARZ,'poza'].includes(k);if(f==='profil')return [...G_CIALO,'profil'].includes(k);return true}
+function wierszOK(c){if(!c||!c.p)return true;if(FILTR==='front')return !TYLKO_BOK.test(c.p);if(FILTR==='profil')return TYLKO_BOK.test(c.p);return true}
+function filtr(){const q=$('szukaj').value.trim().toLowerCase();for(const d of document.querySelectorAll('#grupy details')){let any=false;const gk=d.dataset.k,gOK=grupaOK(gk);
+ for(const r of d.querySelectorAll('.row,.extras label,.sub,.pozy')){const c=r.dataset.i!=null?CTL[+r.dataset.i]:null;
+  const ok=gOK&&(c?wierszOK(c):!(FILTR==='profil'&&gk!=='profil'));
+  const hit=ok&&(!q||r.textContent.toLowerCase().includes(q)||d.querySelector('summary').textContent.toLowerCase().includes(q));r.hidden=!hit;if(hit&&(c||r.matches('.extras label,.pozy')))any=true;else if(hit&&!r.matches('.sub'))any=any}
+ // nagłówki podsekcji i podpowiedzi bez widocznych suwaków pod nimi: ukryte
+ for(const h of d.querySelectorAll('.podsek,.hint')){if(FILTR||q){let n=h.nextElementSibling,vis=false;while(n&&!n.matches('.podsek')){if(n.matches('.row,.extras,.pozy')&&!n.hidden&&(!n.matches('.extras')||[...n.querySelectorAll('label')].some(l=>!l.hidden))){vis=true;break}n=n.nextElementSibling}h.hidden=!vis}else h.hidden=false}
+ const sec=$('sekcja').value;d.hidden=!any||(!!sec&&d.dataset.k!==sec);if((q||sec||FILTR)&&!d.hidden)d.open=true}
+ for(const b of document.querySelectorAll('#filtrTryb button'))b.setAttribute('aria-pressed',String(b.dataset.f===FILTR))}
+function ustawFiltr(f){FILTR=f;try{localStorage.setItem(FK,f)}catch(e){};$('sekcja').value='';filtr();const g=$('grupy');if(g.getBoundingClientRect().top<0)window.scrollBy({top:g.getBoundingClientRect().top-120,behavior:'instant'})}
+$('filtrTryb').innerHTML=TRYBY.map(([f,t])=>`<button type="button" class="vb" data-f="${f}" aria-pressed="${f===FILTR}">${esc(t)}</button>`).join('');
+$('filtrTryb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ustawFiltr(b.dataset.f)});
 $('szukaj').addEventListener('input',filtr);
 // menu sekcji: lista grup z bieżącej postaci; wybór pokazuje tylko tę sekcję (z polem szukaj obok)
 function sekcje(){const sel=$('sekcja'),v=sel.value,ds=[...document.querySelectorAll('#grupy details')];
@@ -263,7 +293,7 @@ function hsl(hex,dh,dl){let [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)
  return '#'+[h+1/3,h,h-1/3].map(t=>Math.round((s?f(t):l)*255).toString(16).padStart(2,'0')).join('')}
 function mutate(src,scope,str){
  const s=clone(src),gs=ZAKRES[scope];
- for(const c of ALLR){if(gs&&!gs.includes(c.g))continue;if(c.p.includes('tf.')&&c.p.match(/P\./))continue;if(c.iff&&!c.iff(s))continue;
+ for(const c of ALLR){if(gs&&!gs.includes(c.g))continue;if(c.p.includes('tf.')&&c.p.match(/P\./))continue;if(c.p.startsWith('C.staw'))continue;if(c.iff&&!c.iff(s))continue;
   if(Math.random()>.55)continue;const v=Math.min(c.max,Math.max(c.min,get(s,c.p)??DV(c,s)));let nv=v+(Math.random()*2-1)*str*(c.max-c.min)*.18;
   if(/\.(r|o)$/.test(c.p)||c.p.includes('pose.'))nv=v+(Math.random()*2-1)*str*(c.max-c.min)*.08;
   nv=Math.min(c.max,Math.max(c.min,Math.round(nv/c.st)*c.st));set(s,c.p,+nv.toFixed(3))}
@@ -281,7 +311,7 @@ $('generuj').addEventListener('click',propozycje);
 $('props').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;push();st=props[+b.dataset.p];props=[];$('props').innerHTML='<p class="hint">Wzięte. Możesz wygenerować kolejne trzy od tej wersji.</p>';buildControls();draw()});
 
 // ---------- eksport, import ----------
-function exportText(){return JSON.stringify({postac:cur.id,wariant:cur.v,C:{body:st.C.body,face:st.C.face,look:st.C.look,eq:st.C.eq,pose:st.C.pose,profil:st.C.profil||{}},mapa:st.M})}
+function exportText(){return JSON.stringify({postac:cur.id,wariant:cur.v,C:{body:st.C.body,face:st.C.face,look:st.C.look,eq:st.C.eq,pose:st.C.pose,profil:st.C.profil||{},...(st.C.staw?{staw:st.C.staw}:{})},mapa:st.M})}
 $('kopiuj').addEventListener('click',async()=>{const t='Edytor postaci: '+exportText();try{await navigator.clipboard.writeText(t);flash('kopiuj','Skopiowane')}catch(e){$('eksport').select();flash('kopiuj','Zaznaczone, skopiuj ręcznie')}});
 $('wczytaj').addEventListener('click',()=>{const t=$('import').value.trim();const j=t.indexOf('{');try{const o=JSON.parse(t.slice(j));if(!o.C||!o.C.body)throw 0;push();if(o.postac&&CHARS.some(c=>c[0]===o.postac))cur={id:o.postac,v:o.wariant||''};st={C:o.C,M:o.mapa||mapFromC(o.C)};st.C.face.tf=st.C.face.tf||{};st.C.pose=st.C.pose||{};$('postac').value=cur.id;buildVariants();buildControls();draw();$('importMsg').textContent='Wczytane.'}catch(e){$('importMsg').textContent='To nie wygląda na ustawienia z edytora. Wklej cały skopiowany tekst.'}});
 function flash(id,t){const b=$(id),o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,2200)}
@@ -304,8 +334,10 @@ let start='bogna';try{start=localStorage.getItem(KEY+'ostatnia')||'bogna'}catch(
 if(!CHARS.some(c=>c[0]===start))start='bogna';
 load(start,null,false);hist=[];undoBtns();
 // ---------- przełącznik kukły ----------
-{const bs=[...document.querySelectorAll('#widok .vb')];const upd=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.k==='1')===KUK)));upd();
- bs.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.k==='1';if(v===KUK)return;KUK=v;try{localStorage.setItem(KK,KUK?'1':'0')}catch(e){};upd();draw();if(props.length)propozycje()}));}
+const wbs=[...document.querySelectorAll('#widok .vb')];
+function ustawTryb(v){TRYB=v;KUK=v>0;try{localStorage.setItem(KK,String(v))}catch(e){};wbs.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===TRYB)))}
+ustawTryb(TRYB);
+wbs.forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.k;if(v===TRYB)return;ustawTryb(v);ustawFiltr(['','cialo','stawy'][v]);draw();if(props.length)propozycje()}));
 window.EDYTOR={get st(){return st},load,mutate};
 }
 
