@@ -51,17 +51,25 @@ W folderze `design/edytor-v2/` znajdują się:
 
 > **WAŻNE:** Ostatnia paczka 11 poprawek szlifujących w `design/edytor-v2/engine.js` (poprawa `2. Kucanie · Front`, `5. Klęczenie · Front`, `3. Schylanie się · Front` bez bocznych skrzydełek, zaokrąglenie góry barku w profilu, łagodniejszy łuk pośladka i łydki, brak czapki/chusty w `Bez ubrania`, przycięcie pasa Stacha w profilu) **została właśnie zapisana w pliku `engine.js`, ale NIE została jeszcze zweryfikowana na żywo w przeglądarce po zapisie**, ponieważ użytkownik poprosił o zatrzymanie prac i przygotowanie projektu do wysyłki na GitHuba przed zmianą komputera.
 
-### Kolejne kroki na drugim komputerze:
-1. **Uruchom lokalny serwer HTTP** poza sandboxem (`BypassSandbox: true`, `IsDaemon: true`), żeby użytkownik i subagent przeglądarki widzieli stronę:
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File "design\edytor-v2\serve.ps1"
-   ```
-2. **Otwórz `http://127.0.0.1:8765/design/edytor-v2/` przez subagenta `browser`** i **osobiście obejrzyj zrzuty ekranu (`read_file` na PNG z `BROWSER_HOST_FACTS`)**:
-   - Sprawdź, czy jest `0` błędów w konsoli JS.
-   - Obejrzyj na własne oczy:
-     1. Sekcję **6 propozycji piersi** (na tułowiu szczuplejszym i pełniejszym) — szczególnie gładkość barku w profilu i osadzenie dużych piersi z przodu.
-     2. Karty **1 (Jagna — Klęczenie)** i **2 (Bogna — Kucanie)** — sprawdź nowy wygląd `5. Klęczenie · Front` i `2. Kucanie · Front` oraz brak chusty na `Bez ubrania`.
-     3. Karty **3 (Małgorzata — Schylanie się)** i **4 (Stach — Bieganie)** — sprawdź brak bocznych skrzydełek w `3. Schylanie się · Front`, nowy obły łuk pośladka Małgorzaty oraz czysty profil ubrania Stacha.
-     4. Przełącz pasek u góry na `1. Stawanie` i upewnij się, że `Bez ubrania` oraz `Kukła (1. Stawanie)` są wizualnie spójne 1:1.
-3. **Jeśli na zrzutach zauważysz jakikolwiek drobny artefakt kresek SVG** — od razu go dopieść w `design/edytor-v2/engine.js` i ponownie sprawdź zrzut.
-4. **Pokaż gotowy podgląd użytkownikowi do akceptacji**, a po jego zielonym świetle przejdź do **Etapu 2**: zbudowania pełnego interaktywnego studia suwaków (sprzężona edycja klatki piersiowej, piersi, brzucha, bioder, pośladków, ud, łydek, ramion, twarzy/podbródka, włosów, ubrań i stawów kukły + dodanie brakujących póz z karty 12 póz jak `Leżenie`, `Chodzenie`, `Skakanie` oraz eksportu danych postaci do gry).
+### Podział dalszych prac na 4 małe etapy (OSZCZĘDZANIE ZASOBÓW!)
+
+> **ZASADA DLA AGENTA:** Wykonuj **WYŁĄCZNIE jeden etap**, o który poprosi użytkownik, po czym **zatrzymaj się** i pokaż wynik do akceptacji. Nie rób kolejnych etapów naraz i nie zużywaj niepotrzebnie kontekstu! Po każdym zatwierdzonym etapie aktualizuj status w tym pliku (`HANDOFF.md`), żeby kolejny etap można było odpalić nawet w świeżym czacie (`/compact` lub nowa rozmowa).
+
+- **ETAP A — Weryfikacja i domknięcie podglądu propozycji v2.1 (TERAZ)**:
+  1. Uruchom lokalny serwer HTTP (`BypassSandbox: true`, `IsDaemon: true`):
+     `powershell -NoProfile -ExecutionPolicy Bypass -File "design\edytor-v2\serve.ps1"`
+     *(w środowisku zdalnym/Linux uruchom `python3 -m http.server 8765` z katalogu głównego repo)*.
+  2. Otwórz podgląd `/design/edytor-v2/` przez subagenta `browser` i obejrzyj zrzuty ekranu (`read_file` na PNG):
+     - sprawdź `0` błędów JS,
+     - oceń 6 propozycji piersi (tułów szczuplejszy i pełniejszy),
+     - oceń 4 postacie (`Jagna`, `Bogna`, `Małgorzata`, `Stach`) oraz nowe pozy kukieł (`5. Klęczenie`, `2. Kucanie`, `3. Schylanie się`, `8. Bieganie`, `1. Stawanie`).
+  3. Jeśli na zrzutach widać drobny artefakt kresek SVG — popraw go od razu w `engine.js`, odśwież i **ZATRZYMAJ SIĘ**, prosząc użytkownika o ocenę wyglądu.
+
+- **ETAP B — Interaktywne suwaki sylwetki, piersi, twarzy i włosów**:
+  - Zbudowanie wygodnego UI suwaków sprzężonych parametrów ciała (wzrost, barki, klatka, 4 parametry piersi, brzuch/opad, talia, biodra, pośladki, uda, kolana, łydki, ramiona, twarz + opcja podwójnego podbródka, fryzury/zarost, presety bazowe P1–P12). Stop na testy użytkownika.
+
+- **ETAP C — Ruchoma kukła: pełny zestaw póz animatora + suwaki stawów**:
+  - Dodanie pozostałych póz z karty 12 póz (`Leżenie`, `Chodzenie`, `Skakanie`, `Sięganie`, `Dźwiganie`, `Opieranie`) + suwaki ręcznego ustawiania kątów stawów kukły (tułów, głowa, barki, łokcie, biodra, kolana, kostki). Stop na testy użytkownika.
+
+- **ETAP D — Ubrania dopasowane do ciała + zapis/eksport do gry**:
+  - Warstwa ubrań automatycznie dopasowująca się do każdego kształtu sylwetki oraz zapis/wczytywanie presetów i eksport gotowych postaci do formatu gry.
