@@ -483,6 +483,11 @@ function draw() {
   else if (timePhase() === 'Wieczór') rect(c, 0, 0, VW(), VH(), '#794e271e');
 }
 
+function setHTML(el, html) {
+  if (el._html === html) return;
+  el._html = html;
+  el.innerHTML = html;
+}
 function bar(n, v, max, col) {
   return (
     '<div class="bar"><i style="width:' +
@@ -557,10 +562,12 @@ function render() {
           ? 'Pieszo'
           : 'Zablok.'
         : attackCost(i) + ' STA' + (powerCost(i) ? ' ·8 M' : '');
-    b.firstElementChild.innerHTML =
+    setHTML(
+      b.firstElementChild,
       '<use href="#ic-' +
-      (isLocked ? 'lock' : charging ? 'charge' : ['weapon', 'strong', 'special'][i]) +
-      '"/>';
+        (isLocked ? 'lock' : charging ? 'charge' : ['weapon', 'strong', 'special'][i]) +
+        '"/>',
+    );
     b.classList.toggle('tutorial', i === 2 && tutorialLock());
     b.classList.toggle('counter', i === 0 && !!a.counter);
     b.dataset.help = charging
@@ -608,8 +615,7 @@ function render() {
       ' STA\nCelność ' +
       chance(a, e) +
       '%';
-    $('enemyBar').innerHTML =
-      bar('Życie', e.hp, e.max, '#ae6554') + bar('Stamina', e.sta, e.maxSta, '#a58d4c');
+    setHTML($('enemyBar'), bar('Życie', e.hp, e.max, '#ae6554') + bar('Stamina', e.sta, e.maxSta, '#a58d4c'));
     $('enemyTactic').textContent = edesc(e);
     for (let t of es) {
       let b = document.createElement('button');
