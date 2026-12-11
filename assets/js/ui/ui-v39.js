@@ -12,7 +12,7 @@
  */
 (() => {
   'use strict';
-  const old = { render, camera, tooltip, draw };
+  const old = { camera, tooltip, draw };
   document.body.classList.add('v39');
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const el = (tag, attrs = {}, html = '') => {
@@ -827,8 +827,8 @@
   };
 
   /* ── Render ──────────────────────────────────────────────────────── */
-  render = function () {
-    old.render();
+  Hooks.wrap('render', function (next) {
+    next();
     if (!S || titleActive) return;
     const a = hero();
     $('name39').textContent = a.name || 'Giermek';
@@ -866,7 +866,7 @@
     renderAxis();
     eye.setAttribute('aria-pressed', eyeOld()?.getAttribute('aria-pressed') || 'false');
     zoomBadge();
-  };
+  });
 
   console.log('[ui-v39] załadowany — interfejs „Skóra i pergamin”.');
 })();

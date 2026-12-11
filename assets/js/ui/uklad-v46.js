@@ -25,12 +25,11 @@
     sync(); after.after(r);
   }
 
-  const old = { panel };
-  panel = function (type) {
-    old.panel(type);
+  Hooks.wrap('panel', function (next, type) {
+    next(type);
     if (type === 'menu' && !busy && window.parent !== window) {
       const body = $('dialogBody'), anchor = body.querySelector('.motyw46') || body.querySelector('.menuGrid');
       if (anchor && !body.querySelector('.uklad46')) row(anchor);
     }
-  };
+  });
 })();

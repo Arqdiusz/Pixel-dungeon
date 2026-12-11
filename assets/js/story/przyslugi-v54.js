@@ -108,9 +108,8 @@
     ]);
   }
   const blisko = id => { const m = map(), a = hero(), x = m && m.npcs && m.npcs.find(q => q.id === id); return !!x && Math.max(Math.abs(x.x - a.x), Math.abs(x.y - a.y)) <= 3; };
-  const _render = render;
-  render = function () {
-    const out = _render.apply(this, arguments);
+  Hooks.wrap('render', function (_render, ...__a) {
+    const out = _render.apply(this, __a);
     try {
       if (S && S.map === 'village' && map().v41 && S.flags && S.flags.rodz && !$('dialog').open && !fighting() && !busy) {
         const r = Z(), dd = dzien();
@@ -121,7 +120,7 @@
       }
     } catch (e) { console.warn('[przyslugi54]', e); }
     return out;
-  };
+  });
 
   /* ── Rozmowy ───────────────────────────────────────────────────── */
   const _talk = talk;
@@ -136,8 +135,7 @@
   };
 
   /* ── Migracja ──────────────────────────────────────────────────── */
-  const _up = upgradeState33;
-  upgradeState33 = function (st) { const out = _up(st); if (st && st.p && st.flags && st.flags.rodz) Z(st); return out; };
+  Hooks.wrap('upgradeState33', function (_up, st) { const out = _up(st); if (st && st.p && st.flags && st.flags.rodz) Z(st); return out; });
 
   window.Przyslugi54 = { Z, opcje, wstazka, pranie, kupiec, kupWstazke, zaczepka };
 })();

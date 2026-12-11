@@ -394,6 +394,5 @@ function upgradeState41(st){if(!st||!st.maps||!st.maps.village)return;const m=st
  if(st.map==='village')relocate(st.p);
  if(st.p&&st.p.horse&&st.p.horse.map==='village'&&V.block(m,st.p.horse.x,st.p.horse.y)){st.p.horse.x=4;st.p.horse.y=24}
  for(const [id,mm] of Object.entries(st.maps))for(const e of mm.exits||[])if(e.to==='village'){if(id==='mill'){e.tx=2;e.ty=23}else if(id==='forest'){e.tx=45;e.ty=23}else if(id==='meadow'){e.tx=23;e.ty=45}}}
-const _up=typeof upgradeState33==='function'?upgradeState33:null;
-window.upgradeState33=upgradeState33=function(st){if(_up)_up(st);upgradeState41(st)};
+Hooks.wrap('upgradeState33',function(next,st){next(st);upgradeState41(st)});
 })();

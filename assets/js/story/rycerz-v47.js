@@ -75,8 +75,7 @@
   };
 
   // Stary zapis: prolog za sobą, a rzeczy mistrza nigdy nie wydane.
-  const _up = upgradeState33;
-  upgradeState33 = function (st) {
+  Hooks.wrap('upgradeState33', function (_up, st) {
     const r = _up(st);
     if (st === S && st.flags && st.flags.rycerz47 === undefined && st.prologue && st.prologue.done && st.p) {
       const lost = giveMaster();
@@ -84,6 +83,6 @@
       if (lost.length) log('Nie zmieściło się i leży obok: ' + lost.join(', ') + '.', 'miss');
     } else if (st && st.flags && st.flags.rycerz47 === undefined && st.prologue && !st.prologue.done) st.flags.rycerz47 = 0;
     return r;
-  };
+  });
   window.Rycerz47 = { owned, giveMaster, MASTER };
 })();

@@ -76,9 +76,9 @@
     d.append(r);
   }
 
-  panel = function (type) {
+  Hooks.wrap('panel', function (next, type) {
     if (type !== 'dev') {
-      old.panel(type);
+      next(type);
       if (type === 'menu' && !busy) {
         const g = $('dialogBody').querySelector('.menuGrid');
         if (g && !g.querySelector('.devEntry')) menuChoice(g, 'menu', 'Panel DEV', () => panel('dev')).classList.add('devEntry');
@@ -104,7 +104,7 @@
     btn(r, 'Przerwij walkę', endCombat).disabled = !fighting();
     btn(r, 'Usuń wszystkich wrogów', clearEnemies);
     d.append(r);
-  };
+  });
 
   addEventListener('keydown', e => { if (e.key === '`' && !titleActive && S && !$('dialog').open) panel('dev'); });
   console.log('[dev-v38] załadowany — panel DEV (Menu gry lub klawisz `).');

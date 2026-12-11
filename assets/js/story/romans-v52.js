@@ -431,9 +431,8 @@
     log('Kąpiel w łaźni: gorąca woda i czysty ręcznik. Stamina pełna. −3 monety.', 'heal'); done();
   }
   function wstrzyknij(extra, who, n) {
-    const _ch = choices;
-    choices = function (d, opts) { choices = _ch; return _ch(d, [...extra, ...opts]); };
-    try { return _talk(n || who); } finally { if (choices !== _ch) choices = _ch; }
+    const off = Hooks.wrap('choices', function (next, d, opts) { off(); return next(d, [...extra, ...opts]); });
+    try { return _talk(n || who); } finally { off(); }
   }
 
   /* ── Przechwycenie rozmów ──────────────────────────────────────── */
@@ -452,9 +451,8 @@
   /* ── Zaczepki przy łaźni: Dorota po nocy, Jagna, gdy się dowie ─── */
   const blisko = id => { const m = map(), a = hero(), x = m && m.npcs && m.npcs.find(q => q.id === id); return !!x && Math.max(Math.abs(x.x - a.x), Math.abs(x.y - a.y)) <= 2; };
   let byl = '';
-  const _render = render;
-  render = function () {
-    const out = _render.apply(this, arguments);
+  Hooks.wrap('render', function (_render, ...__a) {
+    const out = _render.apply(this, __a);
     try {
       if (S && S.map === 'village' && map().v41 && S.flags && S.flags.rodz && !$('dialog').open && !fighting() && !busy) {
         const r = Z(), dd = dzien();
@@ -466,15 +464,14 @@
       }
     } catch (e) { console.warn('[romans52]', e); }
     return out;
-  };
+  });
 
   /* ── Migracja zapisów ──────────────────────────────────────────── */
-  const _up = upgradeState33;
-  upgradeState33 = function (st) {
+  Hooks.wrap('upgradeState33', function (_up, st) {
     const out = _up(st);
     if (st && st.p && st.flags && st.flags.rodz) Z(st);
     return out;
-  };
+  });
 
   window.Romans52 = { Z, POLA, PROG, rozmowa, r1, r2, r3, r4, r5, wieczor, r4Tydzien, zaproszenie, dorota, jagnaWie, obiadGotowy, jagnaZnaPrawde };
 })();

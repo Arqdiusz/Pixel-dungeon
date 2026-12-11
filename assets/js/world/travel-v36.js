@@ -19,7 +19,6 @@
     step: originalMove32,
     start: startCombat,
     phase: enemyPhase,
-    render,
     save,
     exit: useExit,
     time: addTime,
@@ -490,13 +489,13 @@
   info.id = 'horse36Status';
   info.style.cssText = 'font:10px/1.4 system-ui;color:#d6d7b6';
   $('top').append(info);
-  render = function () {
+  Hooks.wrap('render', function (next) {
     if (S) {
       state();
       if (fighting() || !mounted()) S.travel36.mode = 'walk';
       if (fighting()) budget();
     }
-    old.render();
+    next();
     if (!S || titleActive) return;
     const h = S.p.horse;
     g.disabled = !mounted() || fighting() || busy || h.power <= 0 || tutorialLock();
@@ -521,9 +520,8 @@
         attackCost(0) +
         ' STA i 4 energii Chabra. Koniec tury w siodle zużywa dodatkowo 1 energii.';
     }
-  };
-  const oldPanel = panel;
-  panel = function (type) {
+  });
+  Hooks.wrap('panel', function (oldPanel, type) {
     if (type !== 'horse') return oldPanel(type);
     if (busy || !S) return;
     state();
@@ -566,7 +564,7 @@
       closeDialog();
       toggleMount();
     });
-  };
+  });
   HELP.controls[1] =
     'WASD/strzałki: 1 pole. G: galop do 2 pól za minutę. H: przywołaj konia i wsiądź poza walką. R: zsiądź / dosiądź. 1: atak, 2: ciężki pieszo (szarża zablokowana), 3: specjalny pieszo. E: obrona/obóz. Z: cofnij. Konno: 2 ruchy + akcja, pieszo: 1 ruch + akcja. Nie musisz zużywać wszystkich ruchów.';
   HELP.mounted[1] =

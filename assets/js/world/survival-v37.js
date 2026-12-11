@@ -272,11 +272,10 @@
   // Dorzucamy do panelu statystyk jeśli panel('stats') istnieje
   // Robimy to przez zdarzenie render — bezpieczne rozszerzenie UI
 
-  const _sv37origRender = render;
-  render = function(){
+  Hooks.wrap('render', function (_sv37origRender) {
     _sv37origRender();
     _updateSurvivalHUD();
-  };
+  });
 
   function _updateSurvivalHUD(){
     // Szukamy elementu z ID survivalStatus; jeśli nie ma — tworzymy w #bars

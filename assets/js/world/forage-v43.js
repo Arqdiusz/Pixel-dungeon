@@ -300,8 +300,7 @@
       )
     );
   };
-  const _up = upgradeState33;
-  window.upgradeState33 = upgradeState33 = function (st) {
+  Hooks.wrap('upgradeState33', function (_up, st) {
     _up(st);
     if (
       st &&
@@ -311,7 +310,7 @@
         (st.hunt && st.hunt.spawnDay !== Math.floor(st.minutes / 1440)))
     )
       upgrade(st);
-  };
+  });
 
   // Co jest w zasięgu ręki: najpierw NPC (rozmowa ma pierwszeństwo), potem punkt obok bohatera.
   function npcNear() {
@@ -1064,9 +1063,8 @@
 @keyframes act43{to{box-shadow:inset 0 0 0 3px #b5851f}}
 @media (prefers-reduced-motion:reduce){#act39 .a39.act43{animation:none}}`;
   document.head.append(css);
-  const _render = render;
-  render = function () {
-    _render.apply(this, arguments);
+  Hooks.wrap('render', function (_render, ...__a) {
+    _render.apply(this, __a);
     if (!S || titleActive || !S.forage) return;
     const grid = $('act39');
     if (grid && !fighting()) {
@@ -1104,7 +1102,7 @@
         (hs().learned ? 'P' + hlvl() : '—') +
         (f.poison > S.minutes ? ' · ZATRUTY' : '');
     }
-  };
+  });
 
   /* ── Mini-gra polowania ────────────────────────────────────────── */
   const Hunt = (() => {

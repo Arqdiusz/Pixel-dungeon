@@ -812,8 +812,7 @@
   }
 
   /* ── panel(): nowe okna ───────────────────────────────────────── */
-  const _panel = panel;
-  panel = function (type, opt) {
+  Hooks.wrap('panel', function (_panel, type, opt) {
     if (busy) return;
     if (Card39.isOpen && Card39.isOpen()) Card39.close();
     if (type === 'bag') {
@@ -829,7 +828,7 @@
     if (type === 'horse') return horsePanel40();
     if (type === 'camp') return campPanel40();
     return _panel(type, opt);
-  };
+  });
   inspect = function (n) {
     if (busy || !S.p.bag[n]) return;
     gearPanel();
@@ -958,8 +957,7 @@
   );
   // Koniec walki na worku: pokaż łup.
   let wasFight = false;
-  const _render = render;
-  render = function (...args) {
+  Hooks.wrap('render', function (_render, ...args) {
     const r = _render.apply(this, args);
     if (S && !titleActive) {
       const f = fighting();
@@ -967,7 +965,7 @@
       wasFight = f;
     }
     return r;
-  };
+  });
 
   /* ── Stożek patrzenia bohatera (przy włączonych polach widzenia) ─── */
   // Ta sama zasada co u wrogów: zasięg wzroku, nic za plecami, teren zasłania.

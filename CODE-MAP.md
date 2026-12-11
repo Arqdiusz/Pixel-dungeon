@@ -279,3 +279,6 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 
 Pliki JS/CSS w `game.html` mają znacznik `?v=RRRRMMDDGGMM`, żeby przeglądarki graczy nie trzymały starej
 wersji w pamięci podręcznej. Przed każdym commitem z wdrożeniem uruchom `python3 tools/bump-version.py`.
+
+## Szyna hooków
+`assets/js/core/hooks.js`: `Hooks.wrap(nazwa, function (next, ...args) {...})` dla `render`, `panel`, `choices`, `upgradeState33`. Nie nadpisuj tych funkcji ręcznie.

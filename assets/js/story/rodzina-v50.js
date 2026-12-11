@@ -539,16 +539,15 @@
     para(d, 'Jagna odwraca głowę i długo patrzy na rzekę.');
     fin();
   }
-  const _render6 = render;
-  render = function () {
-    const r0 = _render6.apply(this, arguments);
+  Hooks.wrap('render', function (_render6, ...__a) {
+    const r0 = _render6.apply(this, __a);
     try {
       const teraz = grobBlisko();
       if (teraz && !blisko && S.flags.rodz && S.flags.rodz.krok >= 3 && !S.flags.rodz.grob && !$('dialog').open && !fighting() && !busy) { blisko = teraz; krok6(); }
       blisko = teraz;
     } catch (e) { console.warn('[rodzina50]', e); }
     return r0;
-  };
+  });
 
   /* ── Droga z wioski na trakt z kopcem (zachodni skraj wsi) ─────── */
   function droga(st) {
@@ -586,9 +585,8 @@
   // Nowe odpowiedzi na początku zwykłej rozmowy z NPC, którego okno buduje forage-v43.js (Marta, Bartosz).
   function wstrzyknij(extra, who, n) {
     if (!extra.length) return _talk(n);
-    const _ch = choices;
-    choices = function (d, opts) { choices = _ch; return _ch(d, [...extra, ...opts]); };
-    try { return _talk(who); } finally { if (choices !== _ch) choices = _ch; }
+    const off = Hooks.wrap('choices', function (next, d, opts) { off(); return next(d, [...extra, ...opts]); });
+    try { return _talk(who); } finally { off(); }
   }
 
   /* ── Dziennik ──────────────────────────────────────────────────── */
@@ -640,8 +638,7 @@
   };
 
   /* ── Migracja zapisów: stan rodz i brakujące punkty ziół ──────────── */
-  const _up = upgradeState33;
-  upgradeState33 = function (st) {
+  Hooks.wrap('upgradeState33', function (_up, st) {
     const r = _up(st);
     if (st && st.p && st.flags) {
       const z = R(st);
@@ -652,7 +649,7 @@
       }
     }
     return r;
-  };
+  });
 
   window.Rodzina50 = { R, zbierz, posadz, etap, czytaj, dalejTekst, GROB };
 })();

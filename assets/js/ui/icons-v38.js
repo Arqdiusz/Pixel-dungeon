@@ -76,9 +76,8 @@
   for (const b of document.querySelectorAll('#toolRow button')) if (b.innerHTML.includes('#ic-camera')) b.remove();
 
   // Galop: ikona pokazuje aktualny tryb jazdy.
-  const old = { render };
-  render = function () {
-    old.render();
+  Hooks.wrap('render', function (next) {
+    next();
     const g = $('gallop36');
     if (!g || !S || titleActive) return;
     const gallop = S.travel36?.mode === 'gallop';
@@ -86,7 +85,7 @@
     // travel-v36 przy każdym render() wpisuje tu tekst „GALOP” — ikonę trzeba wstawiać za każdym razem, gdy jej brak.
     if (g.dataset.icon !== want || !g.querySelector('use')) { g.innerHTML = icon(want); g.dataset.icon = want; }
     g.dataset.help = (gallop ? 'Galop — włączony' : 'Zwykła jazda') + ' [G]\n1 strzałka: spokojna jazda, 1 pole na minutę.\n2 strzałki: galop, do 2 pól na minutę — dwa razy więcej wysiłku, bez odnawiania STA.\nKliknij, aby przełączyć.';
-  };
+  });
 
   // Pad kierunków: strzałki jak przy koniu, liczba strzałek = tempo ruchu.
   const DIRS = { '0,-1': 'up', '-1,0': 'left', '1,0': 'right', '0,1': 'down' };
@@ -103,8 +102,7 @@
   padPace();
 
   // Przyciski ataku: sama ikona. Obrażenia i koszt są w dymku (przytrzymanie / najechanie).
-  const oldR2 = render;
-  render = function () {
+  Hooks.wrap('render', function (oldR2) {
     oldR2();
     if (!S || titleActive) return;
     padPace();
@@ -118,7 +116,7 @@
         b.dataset.help += '\nObrażenia ' + dmg.replace(' DMG', '') + (cost ? ' · koszt ' + cost.replace('·', '+').replace(/\s+/g, ' ') : '');
       }
     }
-  };
+  });
 
   console.log('[icons-v38] załadowany — nowy zestaw ikon wektorowych.');
 })();

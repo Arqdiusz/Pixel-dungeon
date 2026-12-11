@@ -137,8 +137,7 @@
     sec.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const why = pij(b.dataset.k); if (why) log(why, 'miss'); if ($('dialog').open) panel('gear'); });
     const bd = document.querySelector('.fr40[data-slot="belt"] .bd40'); if (bd) bd.textContent = lykow() + '/' + m;
   }
-  const _panel = panel;
-  panel = function (type) { const r = _panel.apply(this, arguments); try { if (S && S.p) pasEkwipunek(); } catch (e) { console.warn('[mikstury53]', e); } return r; };
+  Hooks.wrap('panel', function (_panel, ...__a) { const [type] = __a; const r = _panel.apply(this, __a); try { if (S && S.p) pasEkwipunek(); } catch (e) { console.warn('[mikstury53]', e); } return r; });
 
   function dymek() {
     const pop = document.getElementById('pot39'); if (!pop) return;
@@ -173,8 +172,7 @@
     if (stare.length) log('Pas ma teraz stałe flaszki życia i staminy. Mikstury z pasa przełożyłeś do sakwy.', 'info');
     save();
   }
-  const _render = render;
-  render = function () {
+  Hooks.wrap('render', function (_render, ...__a) {
     try {
       if (S && S.p && !asMaster()) {
         if (!S.p.pas53) migruj();
@@ -183,10 +181,10 @@
         if (!fighting() && (S.p.effects || []).some(e => e.boost53)) S.p.effects = S.p.effects.filter(e => !e.boost53);
       }
     } catch (e) { console.warn('[mikstury53]', e); }
-    const out = _render.apply(this, arguments);
+    const out = _render.apply(this, __a);
     try { if (S && S.p) przyciskPotow(); } catch (e) { console.warn('[mikstury53]', e); }
     return out;
-  };
+  });
 
   /* ── Marta: flaszki i wywary ───────────────────────────────────── */
   const MARTA = 'Marta, zielarka';
@@ -223,9 +221,9 @@
     const a = hero(), who = n && n.id ? n : map().npcs.find(x => Math.abs(x.x - a.x) + Math.abs(x.y - a.y) <= 1);
     if (!who || who.id !== 'c0' || Math.abs(who.x - a.x) + Math.abs(who.y - a.y) > 1) return _talk(n);
     typM = who.type;
-    const _ch = choices, extra = [{ text: 'Flaszki i wywary.', meta: 'Lepsze flaszki do pasa i wywary wzmacniające.', fn: sklep }];
-    choices = function (d, opts) { choices = _ch; return _ch(d, [...extra, ...opts]); };
-    try { return _talk(n || who); } finally { if (choices !== _ch) choices = _ch; }
+    const extra = [{ text: 'Flaszki i wywary.', meta: 'Lepsze flaszki do pasa i wywary wzmacniające.', fn: sklep }];
+    const off = Hooks.wrap('choices', function (next, d, opts) { off(); return next(d, [...extra, ...opts]); });
+    try { return _talk(n || who); } finally { off(); }
   };
 
   window.Mikstury53 = { P, pij, lykow, maxL, napelnij, sklep, kup, wzm, LYKI, GAIN, BOOST, TURY, CENA, NAZWA };

@@ -10,7 +10,6 @@
  */
 (() => {
   'use strict';
-  const old = { render };
   let cardId = null;    // id wroga, którego karta jest otwarta
   window.picked38 = null; // wróg zaznaczony poza walką (obrys rysuje combatfx-v38.js)
 
@@ -112,8 +111,8 @@
     return cv;
   }
 
-  render = function () {
-    old.render();
+  Hooks.wrap('render', function (next) {
+    next();
     if (!S || titleActive) return;
     const a = replay?.actor || hero(), enemies = replay?.enemies || map().enemies;
     const rail = $('threatTabs'), combat = fighting();
@@ -160,7 +159,7 @@
     }
     box.querySelector('.gcClose').onclick = () => { cardId = null; hideTip(); render(); };
     draw();
-  };
+  });
 
   // Tap obok karty (na przyciemnione tło) zamyka ją.
   $('cardModal').addEventListener('click', ev => { if (ev.target === $('cardModal')) { cardId = null; hideTip(); render(); } });

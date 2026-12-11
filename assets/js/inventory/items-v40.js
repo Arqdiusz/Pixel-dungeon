@@ -646,8 +646,7 @@
     for (const m of Object.values(st.maps || {})) for (const d of (m.drops || [])) if (d.item && d.item.kind === 'gear' && !d.item.v40) d.item = convert(d.item) || d.item;
     return st;
   }
-  const _up = upgradeState33;
-  upgradeState33 = function (st) { const r = _up(st); fixState(st); return r; };
+  Hooks.wrap('upgradeState33', function (_up, st) { const r = _up(st); fixState(st); return r; });
   const _fresh = freshState;
   freshState = function () {
     const r = _fresh();
@@ -655,8 +654,7 @@
     return r;
   };
   // Opowieść nadpisuje broń starym obiektem: popraw przy każdym rysowaniu.
-  const _render = render;
-  render = function (...a) { if (S && S.p) { fix(S.p); if (S.master) fix(S.master, true); } return _render.apply(this, a); };
+  Hooks.wrap('render', function (_render, ...a) { if (S && S.p) { fix(S.p); if (S.master) fix(S.master, true); } return _render.apply(this, a); });
 
   window.Items40 = {
     CAT, UNIQ, SETS, AFF, RAR5, RCOL, SLOTS40, SLOTNAME, KINDNAME, STAT, STAT_ORDER, FOOD, POTNAME, POTGAIN, JUKI_SLOTS, BAG_SLOTS, STACK, JUKI_STACK: STACK,

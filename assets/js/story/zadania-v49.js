@@ -101,11 +101,10 @@
   /* ── Migracja i synchronizacja przy każdym upgradeState33 ─────────── */
   const _fresh = freshState;
   freshState = function () { const r = _fresh(); init(S); S.flags.zadania49 = 1; return r; };
-  const _up = upgradeState33;
   // v53.2: wpisy kielicha w zwrocie do gracza („Cię”), jak w reszcie dziennika. Stare zapisy: podmiana tekstów w historii.
   const STARE = { 'Obiecałem księdzu, że odzyskam kielich od Brunona Żelaznego.': 'Obiecałeś księdzu, że odzyskasz kielich od Brunona Żelaznego.', 'Przy Brunonie znalazłem srebrny kielich.': 'Przy Brunonie znalazłeś srebrny kielich.', 'Oddałem kielich. Mateusz objaśnił mi księgę mistrza.': 'Oddałeś kielich. Mateusz objaśnił Ci księgę mistrza.' };
   function wpisyDoGracza(st) { const z = st && st.zadania && st.zadania.kielich; if (z && z.hist) for (const h of z.hist) if (STARE[h.t]) h.t = STARE[h.t]; }
-  upgradeState33 = function (st) { const r = _up(st); try { sync(st); wpisyDoGracza(st); } catch (e) { console.warn('[zadania49]', e); } return r; };
+  Hooks.wrap('upgradeState33', function (_up, st) { const r = _up(st); try { sync(st); wpisyDoGracza(st); } catch (e) { console.warn('[zadania49]', e); } return r; });
 
   // Odkrycie zadania w trakcie rozmowy (przed render) też trafia do historii.
   const _disc = discoverQuest;
@@ -181,8 +180,7 @@
   }
   renderQuestList = dziennik;
 
-  const _panel = panel;
-  panel = function (type, opt) {
+  Hooks.wrap('panel', function (_panel, type, opt) {
     if (type === 'quest') {
       if (busy || !S) return;
       const d = open('Dziennik zadań', 'quest'); if (!d) return;
@@ -202,7 +200,7 @@
       }
     }
     return r;
-  };
+  });
 
   window.Zadania = { DEF, PROGI, sync, dopisz, tekst, slawa, przydomek, sprzedazDobromira, tytul, lista, dziennik };
 })();

@@ -66,9 +66,8 @@
     body.prepend(gra, ekran);
   }
 
-  const old = { panel };
-  panel = function (type) {
-    old.panel(type);
+  Hooks.wrap('panel', function (next, type) {
+    next(type);
     if (type === 'menu' && !busy) rebuild();
-  };
+  });
 })();

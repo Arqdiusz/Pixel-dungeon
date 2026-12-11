@@ -34,10 +34,10 @@
     if (!mine(d)) return _para(d, t, cls);
     cv.items.push({ text: t, narr: true, fine: cls === 'fine' }); queue();
   };
-  choices = function (d, opts) {
+  Hooks.wrap('choices', function (_choices, d, opts) {
     if (!mine(d)) return _choices(d, opts);
     cv.final = { kind: 'choices', opts }; queue();
-  };
+  });
   progress = function (t, fn) {
     if (!cv) return _progress(t, fn);
     const b = document.getElementById('progressButton'); b.hidden = true; b.onclick = null;

@@ -419,9 +419,8 @@ $('world').addEventListener(
   true,
 );
 
-const originalRender32 = render;
 
-render = function () {
+Hooks.wrap('render', function (originalRender32) {
   originalRender32();
   if (!S || titleActive) return;
   for (let i = 0; i < 3; i++) {
@@ -448,7 +447,7 @@ render = function () {
       chargeRange32(map().enemies.find((e) => e.id === target)).join('–') +
       '. Przeciw włócznikom/olbrzymom szarża ma połowę obrażeń.';
   }
-};
+});
 
 localMapPanel = function (d) {
   reveal32();

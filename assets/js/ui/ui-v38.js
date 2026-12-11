@@ -27,7 +27,7 @@
 (() => {
   'use strict';
 
-  const old = { log, richLog, render };
+  const old = { log, richLog };
 
   /* ── 1) Deduplikacja kroniki ─────────────────────────────────────────── */
   log = function (text, kind = 'info') {
@@ -60,8 +60,8 @@
     return null;
   }
 
-  render = function () {
-    old.render();
+  Hooks.wrap('render', function (next) {
+    next();
     if (!S || titleActive) return;
 
     const combat = fighting();
@@ -80,7 +80,7 @@
 
     const whistle = $('whistle36');
     if (whistle) whistle.hidden = combat || horse;
-  };
+  });
 
   console.log('[ui-v38] załadowany — dedupe kroniki, pasek akcji zależny od trybu.');
 })();

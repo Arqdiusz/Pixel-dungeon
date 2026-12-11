@@ -1,6 +1,6 @@
 'use strict';
 
-const eqOld32 = { panel, inspect, equip, tile, portrait };
+const eqOld32 = { inspect, equip, tile, portrait };
 
 let eqPick32 = null,
   eqTab32 = 'gear',
@@ -63,12 +63,12 @@ tile = function (d, i, fn, empty = false, sl = null, label = null) {
   return b;
 };
 
-panel = function (type) {
-  if (!['bag', 'gear', 'character'].includes(type)) return eqOld32.panel(type);
+Hooks.wrap('panel', function (_p, type) {
+  if (!['bag', 'gear', 'character'].includes(type)) return _p(type);
   if (busy) return;
   eqTab32 = type;
   if (type === 'character') {
-    eqOld32.panel(type);
+    _p(type);
     let d = $('dialogBody'),
       nav = document.createElement('div');
     eqNav32(nav);
@@ -185,7 +185,7 @@ panel = function (type) {
   }
   eqCompare32(d);
   scheduleScroll();
-};
+});
 
 inspect = function (n) {
   if (busy || !S.p.bag[n]) return;

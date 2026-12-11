@@ -681,12 +681,11 @@
       st.flags.grob48 = 1;
     }
   }
-  const _up = upgradeState33;
-  window.upgradeState33 = upgradeState33 = function (st) {
+  Hooks.wrap('upgradeState33', function (_up, st) {
     const r = _up(st);
     if (st && (!st.flags || !st.flags.npc48 || !st.flags.grob48)) upgrade(st);
     return r;
-  };
+  });
 
   // Rysowanie: render-1.js pyta NPC48.draw przed little() i NPC48.obstacle przed zwykłymi przeszkodami.
   window.NPC48 = {
