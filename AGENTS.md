@@ -1,0 +1,37 @@
+# AGENTS.md — Ostatnia droga (Giermek)
+
+Jedyne źródło zasad i kontekstu projektu dla wszystkich agentów AI (Antigravity, Claude, Perplexity).
+
+## O grze
+Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to giermek Dobromira, na mapach kafelkowych walczy pieszo i konno, rozmawia z NPC, zbiera ekwipunek. Czysty HTML/CSS/JS bez bibliotek i bez budowania. Repo: github.com/Arqdiusz/Pixel-dungeon, gałąź main, strona: https://arqdiusz.github.io/Pixel-dungeon/
+
+## Struktura plików
+- `index.html`, `game.html`: ramka 420×(740–980) w pionie, (840–960)×420 w poziomie i właściwa gra (lista skryptów, kolejność ma znaczenie).
+- `assets/js/*.js`: klasyczne skrypty `defer`, bez import/export. Rdzeń: core, world-1/2, combat, story, equipment, ui, render-1/2, init-01..03. Warstwy wersji: v33-world, dialog-v45 (okno rozmowy), travel/survival/turnbased/ui/cards/eq/items-v3x..v40, chars-v39 (postacie SVG), village-v41 (wieś), rycerz-v47 (rzeczy po rycerzu), mateusz-v48 (scena z tarczą), zadania-v49 (dziennik i sława), rodzina-v50 (linia rodziny z łaźni), romans-v52 (romans z Jagną, obiad u Bogny), mikstury-v53 (pas z flaszkami), przyslugi-v54 (przysługi dla Jagny).
+- `assets/css/`: theme.css (wszystkie kolory jako zmienne + blok `html.ciemny`, ładowany pierwszy), motyw-v46.css, opcje-v47.css, game.css, ui-v39.css, ui-v40.css, dialog-v45.css, poziom.css, viewport.css, zadania-v49.css.
+- `design/`: zaakceptowane wzorce, `STYL.md` i `zrodla/` (pełne generatory postaci, twarzy, ekwipunku, karty wroga).
+- `tools/`: `bump-version.py`, `porownaj-style.js` (jasny motyw bez zmian), `kontrast.js`, `test-motyw.js`, `test-gra.py`.
+- `.scratch/` (gitignore): brudnopisy i skrypty zrzutów ekranu Playwright.
+
+## Mapa dokumentów (czytaj na żądanie)
+- `STATUS.md`: aktualny stan gry (`Status`) oraz lista otwartych tematów (`Do zrobienia`).
+- `CODE-MAP.md`: gdzie znajduje się dana funkcja w kodzie.
+- `design/KOLEJKA.md`: bieżąca kolejność prac (pierwszy nieodhaczony punkt = co brać teraz).
+- `design/STYL.md`: zasady rysowania i stylu graficznego.
+- `design/UKLAD.md`: szczegóły układu pion/poziom oraz ciemnego motywu.
+- `CHANGELOG.md`, `VERSION.txt`: historia wersji i numer bieżącej wersji.
+
+## Zasady
+- Każdy nowy lub zmieniony tekst po polsku (dialogi, narracja) przed zapisem przeczytaj drugi raz jako korektor: składnia, odmiana, interpunkcja, do czego odnoszą się zaimki, styl postaci. Popraw sam; użytkownika pytaj tylko przy wątpliwościach co do sensu.
+- Gdy użytkownik pisze „zrób następne z kolejki” albo „zrób krok N”, otwórz `design/KOLEJKA.md`, weź pierwszy nieodhaczony (albo wskazany) punkt i trzymaj się jego opisu. Na start powiedz, który to punkt i jaki model zaleca.
+- Przed rysowaniem przeczytaj `design/STYL.md`. Na koniec każdej sesji zaktualizuj *Status* i *Do zrobienia* w `STATUS.md`.
+- Odpowiadaj po polsku. Rób to, co wybrał użytkownik, nie szerzej.
+- Styl: płaskie prostokąty, `rect()`, funkcje z gry (`little`, `horseDraw`, `tree`). Kobiety z „Sylwetki kobiet", twarze dziewcząt z „Sympatia i łaziebne", reszta z „Osiłki pół-chibi".
+- Przed wdrożeniem: `python3 tools/bump-version.py`, wpis w `CHANGELOG.md` i `VERSION.txt`, commit na `main`, push.
+- Stopka commita: jeśli używane narzędzie wymaga atrybucji (np. Claude Code), dodaj odpowiednią stopkę (np. `Co-Authored-By:` / link sesji).
+- Nowy wygląd najpierw jako projekt do oceny w artefakcie, dopiero po akceptacji do gry.
+- Zapisy gracza są w localStorage. Zmiana map wymaga migracji stanu (patrz `upgradeState41`).
+- NPC nie wchodzą za budynki. Zwierzęta w tle nie zajmują pól.
+- Każdy nowy lub zmieniany ekran ma działać w pionie i w poziomie oraz w jasnym i ciemnym motywie. Kolory tylko ze zmiennych z `theme.css`, nie nowe `#rrggbb` (nowy kolor = nowa zmienna w `theme.css` z wartością jasną i ciemną; w JS `Kolor('--nazwa')`). Szczegóły i plan: `design/UKLAD.md`.
+- Nazwy: **okno gry** = kwadrat z planszą, po której chodzi bohater (`#view`). **Mapa** = okno otwierane ikoną kompasu, zakładki „Mapa lokalna" i „Świat i zadania" (mapa świata).
+- Testy: `python3 tools/test-gra.py` (29 sprawdzeń: start, ruch, panele, zapis, prolog, walka turowa, rozmowa z NPC, obóz, ekwipunek, motyw z zapisem, układ; wymaga `pip install playwright`), zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
