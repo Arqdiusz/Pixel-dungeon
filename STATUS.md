@@ -44,7 +44,7 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 - Zaakceptowane na telefonie: ciemny motyw (v46.3), układ automatyczny (v46.4), wyśrodkowanie kolumny (v46.6), ekrany poziome i zmiana układu (v46.7–v46.10).
 - Ekrany poziome dopracowane (v46.7–v46.10), zaakceptowane. Drobne poprawki ciemnego motywu wykreślone przez użytkownika.
 - Ikony potraw (pieczone mięso, suszone grzyby i owoce, zupy) jako projekt w artefakcie; teraz tymczasowe przyciemnione surowce.
-- Edytor postaci v2 (`design/edytor-v2/`, bez zmian w grze, podgląd: https://arqdiusz.github.io/Pixel-dungeon/design/edytor-v2/): wdrożono wspólny model piersi (7 kształtów, zgodność szerokości Front↔Profil), z-order ubrania z przodu oraz poprawki póz, łączeń stawów, pośladków i zarysu kończyn (Etap A.2, `design/edytor-v2/UWAGI.md`, `design/edytor-v2/HANDOFF.md`) — do oceny przed suwakami Etapu B.
+- Edytor postaci v2 (`design/edytor-v2/`, bez zmian w grze, podgląd: https://arqdiusz.github.io/Pixel-dungeon/design/edytor-v2/): Etap A.2 wdrożony (commity `3f1f6d1`, `11cec05`; wspólny model piersi, z-order ubrania, poprawki póz, łączeń stawów, pośladków i zarysu kończyn). Następny krok w osobnym wątku: **Etap B** (interaktywne suwaki sylwetki, 12 typów piersi, twarzy i włosów, presety P1–P12 + decyzja o wspólnych vs per-poza suwakach krzywizny pośladków/lędźwi; szczegóły w `design/edytor-v2/HANDOFF.md` i `design/edytor-v2/UWAGI.md`).
 
 **Do oceny przez użytkownika na telefonie**
 - Okno rozmowy v45 (wysokość kadru, długie listy odpowiedzi w sklepach NPC).

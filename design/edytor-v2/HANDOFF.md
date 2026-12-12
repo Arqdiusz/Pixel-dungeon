@@ -45,16 +45,31 @@
 
 ---
 
-## 3. Kolejne etapy (po akceptacji Etapu A.2 przez użytkownika)
+## 3. Kolejne etapy (do wykonania w kolejnych wątkach)
 
 > **ZASADA DLA AGENTA:** Wykonuj **WYŁĄCZNIE jeden etap**, o który poprosi użytkownik, zawsze **sprawdź wyrenderowany wygląd na zrzutach ekranu z przeglądarki (`view_file` na PNG)** przed wypchnięciem zmian na `main`, a potem **zatrzymaj się** na ocenę użytkownika.
 
-- **ETAP A.2 — Wdrożony, czeka na ocenę wizualną użytkownika na GitHub Pages.**
+- **ETAP A.2 — Zrobiony i wypchnięty na `main` (commity `3f1f6d1`, `11cec05`).**
+  - Drobne uwagi do ew. dopieszczenia przy okazji:
+    - **Otwarte pytanie użytkownika (czerwone zaznaczenia na zrzucie):** krzywizna pośladka/lędźwi w `Bez ubrania · Profil` jest dziś sterowana wspólnymi parametrami w `buildBody` (`butt`, `buttPos`, `buttSag`, `lumbar`), a w `6. Na czworaka · Profil` (oraz w kucaniu/siedzeniu) kształt rysuje osobna krzywa `buttArc` w `renderProfileUnified`. Przy projektowaniu suwaków w Etapie B trzeba ustalić z użytkownikiem: wspólne suwaki `Pośladek` / `Lędźwie` czy dodatkowo osobne korekty dla pozycji pochylonych / `Na czworaka`.
+    - Kosmetyka z ostatnich zrzutów (tylko jeśli użytkownik zgłosi): drobne ząbki/kreski przy barkach w niektórych pozach Front, pasek wypełnienia biodra w `Bieganie · Front` (poza #7, poza główną szóstką referencyjną).
 
-- **ETAP B — Interaktywne suwaki sylwetki, 12 typów piersi, twarzy i włosów**:
-  - UI suwaków sprzężonych parametrów ciała i piersi (wg `rodzaje_piersi.png` i `01-sylwetki-1-12-front-profil.jpg`), presety bazowe P1–P12. Stop na testy użytkownika.
+- **ETAP B — Interaktywne suwaki sylwetki, 12 typów piersi, twarzy i włosów (NASTĘPNY KROK):**
+  - Zaprojektować i wdrożyć panel suwaków w `design/edytor-v2/` (HTML/CSS/JS bez zmian w grze `assets/js/*`).
+  - Zakres Etapu B:
+    1. Wspólne suwaki proporcji ciała sprzężone `Front` ↔ `Profil` (wzrost, barki, klatka, talia, biodra, brzuch, pośladek + `buttPos`/`buttSag`/`lumbar`, uda, kolana, łydki, kostki, ramiona, szyja, głowa).
+    2. Sekcja `Biust` — 7 kształtów z `computeBreastSpec` + 12 presetów wg `referencje/rodzaje_piersi.png` (`Typ 1`–`Typ 12`) z zachowaniem domyślnego sprzężenia `Front` ↔ `Profil` oraz suwakami dopieszczającymi (rozmiar, opad, pełność góry, rozstaw, szerokość).
+    3. Presety sylwetek P1–P12 wg `referencje/01-sylwetki-1-12-front-profil.jpg` (oraz 4 postacie wzorcowe: Jagna, Bogna, Małgorzata, Stach).
+    4. Opcja **osobnych suwaków korekty krzywizn** dla póz ze zgiętym biodrem (`6. Na czworaka`, `2. Kucanie`, `5. Siedzenie`) vs wspólne parametry — według wyboru użytkownika na starcie wątku.
+    5. Podgląd na żywo (`Front` + `Profil`, przełącznik `Bez ubrania` / `Kukła` / `Ubranie` i przełącznik póz) + eksport/kopiowanie i wczytywanie JSON.
+  - Stop na testy użytkownika (sprawdzenie zrzutami ekranu + push na `main`).
 
-- **ETAP C — Ruchoma kukła: pełny zestaw póz animatora + suwaki stawów (+ opcjonalny model 3D)**:
-  - Pozostałe pozy + suwaki ręcznego ustawiania kątów stawów kukły (oraz ewentualna siatka 3D na przekrojach modelu). Stop na testy użytkownika.
+- **ETAP C — Ruchoma kukła: pełny zestaw póz animatora + suwaki stawów (+ opcjonalny model 3D):**
+  - Pozostałe pozy z kart `referencje/03-karta-animatora-12-poz-szczupla.jpg` i `referencje/04-karta-animatora-12-poz-kragla.jpg` oraz suwaki ręcznego ustawiania kątów stawów kukły (`POSES` / parametry kątowe).
+  - Opcjonalnie: siatka przekrojów 3D (*lofted ellipses*) na tym samym szkielecie i `computeBreastSpec`.
+  - Stop na testy użytkownika.
 
-- **ETAP D — Ubrania dopasowane do ciała (lepsze wkomponowanie biustu w materiał) + zapis/eksport do gry**.
+- **ETAP D — Ubrania dopasowane do ciała + zapis/eksport do gry:**
+  - Lepsze wkomponowanie biustu w tkaninę (delikatne fałdy / cieniowanie zamiast pełnego obrysu obu miseczek na materiale).
+  - Integracja zaakceptowanego silnika i JSON-ów postaci do gry (`assets/js/*`) dopiero po wyraźnej decyzji użytkownika.
+
