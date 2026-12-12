@@ -32,29 +32,24 @@
 
 ---
 
-## 2. Co zostało zrobione (stan na 12.12.2026, commity `04e8dee` i `271d2d3`)
+## 2. Co zostało zrobione (stan na 12.12.2026)
 - **Publiczny podgląd (GitHub Pages):** https://arqdiusz.github.io/Pixel-dungeon/design/edytor-v2/
   *(użytkownik ogląda postępy przez ten adres po wypchnięciu zmian w `design/edytor-v2/` na `main` — pliki gry `assets/js/*` pozostają nietknięte)*.
 - **Zrobione w `engine.js` i `index.html`:**
-  1. **Wspólny parametryczny model piersi (`computeBreastSpec` + `buildBreastSVG`)** — zastąpił dwa osobne generatory, dodał 7 kształtów wg *Breast Shape Dictionary* (`Athletic`, `Tear Drop`, `Round`, `Bell`, `East West / Side Set`, `Relaxed`, `Asymmetric`), tryb grawitacyjny (`gravity: true`) oraz parametry pod przyszłe suwaki Etapu B (`bust`, `bustDroop`, `bustWidth`, `bustTop`, `bustProj`, `bustSpread`, `bustBell`, `bustAsym`). *(Zaakceptowane z uwagą nr 2 w `UWAGI.md` o domyślnym poszerzeniu miseczki Front względem Profilu).*
-  2. **Z-order w `Ubranie · Front`** — piersi rysowane jako najwyższa warstwa tułowia nad rękawami, gorsetem, spódnicą, paskiem i fartuchem. *(Zaakceptowane na ten etap; delikatniejsze wkomponowanie w tkaninę odłożone na Etap D).*
-  3. **Pierwsza wersja dwuprzebiegowych łączeń (`outline`/`fill`), poprawy pętli brzucha w skłonie oraz póz `1..7` (w tym `6. Na czworaka`)** — po przeglądzie użytkownika spisano **5 konkretnych poprawek geometrycznych w [`design/edytor-v2/UWAGI.md`](UWAGI.md)**.
+  1. **Wspólny parametryczny model piersi (`computeBreastSpec` + `buildBreastSVG`)** — 7 kształtów wg *Breast Shape Dictionary*, tryb grawitacyjny (`gravity: true`), domyślne sprzężenie szerokości i dolnego zaokrąglenia miseczki `Front` z rozmiarem i projekcją z `Profilu` wg `rodzaje_piersi.png`.
+  2. **Z-order w `Ubranie · Front`** — piersi rysowane jako najwyższa warstwa tułowia nad rękawami, gorsetem, spódnicą, paskiem i fartuchem. *(Delikatniejsze wkomponowanie w tkaninę odłożone na Etap D).*
+  3. **Etap A.2 + poprawki łączeń i zarysu kończyn wg `pozycje.jpg` i `pozycje_-_grubsza_postac.png`:**
+     - styczne przejście pośladka i dołu miednicy w udo w profilu (`Kucanie`, `Siedzenie`, `Na czworaka`, `Bieganie`, `Pochylenie`) — brak prostokątnych schodków pod pośladkiem, brak cypelka `pelvisCap`, brak wcięcia w pachwinie w skłonie oraz naturalny tylny łuk pośladka zamiast „garbu” na krzyżu w `Na czworaka`,
+     - brak pętli samoprzecięcia z tyłu kolana w głębokim przysiadzie (`drawOrganicLegSide`, `bendCos < -0.35`) i zakotwiczone na konturze linie zgięcia `udo–łydka` oraz `udo–brzuch`,
+     - czytelny zarys kończyn z przodu przy płynnym wtopieniu barków (`openShoulder === 'front'` z `deltoidTop`), szeroki zaokrąglony łuk podbrzusza w `2. Kucanie · Front`, jednolity ciągły obrys siedzącej sylwetki i stóp w `5. Siedzenie · Front` (zero naklejonych owali na kolanach i kostkach), wypełnione połączenie podbrzusza z udami/kolanami w `6. Na czworaka · Front` oraz włosy zawsze za plecami/karkiem w `3. Pochylenie` i `6. Na czworaka`.
 
 ---
 
-## 3. Co trzeba zrobić TERAZ (w świeżej sesji)
+## 3. Kolejne etapy (po akceptacji Etapu A.2 przez użytkownika)
 
 > **ZASADA DLA AGENTA:** Wykonuj **WYŁĄCZNIE jeden etap**, o który poprosi użytkownik, zawsze **sprawdź wyrenderowany wygląd na zrzutach ekranu z przeglądarki (`view_file` na PNG)** przed wypchnięciem zmian na `main`, a potem **zatrzymaj się** na ocenę użytkownika.
 
-- **ETAP A.2 (TERAZ!) — Wdrożenie 5 poprawek z [`design/edytor-v2/UWAGI.md`](UWAGI.md)**:
-  1. Przeczytaj w całości `design/edytor-v2/UWAGI.md` i obejrzyj `referencje/pozycje.jpg`, `referencje/pozycje_-_grubsza_postac.png` oraz `referencje/rodzaje_piersi.png`.
-  2. Wdróż wszystkie **5 punktów z `UWAGI.md`**:
-     - **(1)** usunięcie cypelka `pelvisCap` pod pośladkiem / w pachwinie przy zgiętym biodrze,
-     - **(2)** domyślna zgodność szerokości/pełności piersi `Front` ↔ `Profil` (bez konieczności kręcenia suwakami),
-     - **(3)** przebudowa `2. Kucanie` (`Front` + `Profil`: ręce szeroko na kolana, złożona łydka pod udem, wewnętrzne linie zgięcia udo–łydka i udo–brzuch),
-     - **(4)** przebudowa `6. Na czworaka` (`Front` + `Profil`: włosy za barkami, kolana pośrodku, poziomy grzbiet, płaskie dłonie na ziemi),
-     - **(5)** dopracowanie `3. Pochylenie` (`Front` + `Profil`: włosy zawsze na plecach/karku, nigdy na piersiach).
-  3. Zweryfikuj wizualnie na zrzutach ekranu z przeglądarki (`0` błędów JS + porównanie kadrów z `pozycje.jpg` i `pozycje_-_grubsza_postac.png`), zaktualizuj `HANDOFF.md` / `UWAGI.md`, wypchnij na `main` i zatrzymaj się na ocenę.
+- **ETAP A.2 — Wdrożony, czeka na ocenę wizualną użytkownika na GitHub Pages.**
 
 - **ETAP B — Interaktywne suwaki sylwetki, 12 typów piersi, twarzy i włosów**:
   - UI suwaków sprzężonych parametrów ciała i piersi (wg `rodzaje_piersi.png` i `01-sylwetki-1-12-front-profil.jpg`), presety bazowe P1–P12. Stop na testy użytkownika.
