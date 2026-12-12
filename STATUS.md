@@ -44,6 +44,7 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 - Zaakceptowane na telefonie: ciemny motyw (v46.3), układ automatyczny (v46.4), wyśrodkowanie kolumny (v46.6), ekrany poziome i zmiana układu (v46.7–v46.10).
 - Ekrany poziome dopracowane (v46.7–v46.10), zaakceptowane. Drobne poprawki ciemnego motywu wykreślone przez użytkownika.
 - Ikony potraw (pieczone mięso, suszone grzyby i owoce, zupy) jako projekt w artefakcie; teraz tymczasowe przyciemnione surowce.
+- Edytor postaci v2 (`design/edytor-v2/`, bez zmian w grze, podgląd: https://arqdiusz.github.io/Pixel-dungeon/design/edytor-v2/): wdrożono wspólny model piersi (7 kształtów) i z-order ubrania z przodu; do poprawy przed suwakami 5 uwag geometrycznych póz i biustu w `design/edytor-v2/UWAGI.md` (kontekst etapów: `design/edytor-v2/HANDOFF.md`).
 
 **Do oceny przez użytkownika na telefonie**
 - Okno rozmowy v45 (wysokość kadru, długie listy odpowiedzi w sklepach NPC).
