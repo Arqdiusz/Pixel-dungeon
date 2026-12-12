@@ -23,6 +23,7 @@
 - Suwaki sylwetki sprzężone front↔profil (wzrost, barki, klatka, talia, biodra, brzuch, pośladek i jego pozycja/opad, lędźwie, uda, kolana, łydki, kostki, ramiona, szyja).
 - Piersi: 19 kształtów, 12 typów, suwaki (rozmiar, zwis, szerokość, pełność góry, projekcja, rozstaw, dzwon, asymetria, obrót lewej/prawej, hak `bustHook`, stożkowość `bustCone`, wysokość `bustY`), 8 stylów sutka. W profilu piersi zwisają grawitacyjnie, w pozach z podparciem (Pochylenie, Na czworaka) z przodu mają ten sam kontur co na stojąco.
 - Krzywizna pośladka w pozach ze zgiętym biodrem (Kucanie, Pochylenie, Na czworaka, Siedzenie): wspólne suwaki sylwetki plus osobne korekty `buttCorrect.<poza>` i `lumbarCorrect.<poza>` (−1…+1). Szczegóły niżej.
+- Podgląd w `suwaki.html`: przyciski „Postać” (Bez ubrania, Ubranie, niezależnie) i „Poza kukły” (do 3 póz naraz); każdy wybrany wariant to para Front + Profil. Bez żadnego zaznaczenia pokazuje się podpowiedź.
 - Zapis i odczyt ustawień jako JSON ("Kopiuj JSON", "Wczytaj JSON z pola", "Reset do Jagny").
 
 **Krzywizna pośladka: jak to działa (stan końcowy po PR #12).**
