@@ -88,6 +88,7 @@
   - **Front**: hak (`bustHook`) daje teraz widoczny S-kształt boków (dodatkowe punkty konturu), rozstaw (`bustSpread`) odchyla czubek i sutek na zewnątrz, grawitacja zwęża górę i poszerza dół.
   - **„Na czworaka” / „Pochylenie” z przodu** (tryb `gravity`) nie mają już osobnego, sztywnego kształtu łezki: rysują ten sam kontur co na stojąco (zwis +0,35, bez przechyłu), zwężony proporcjonalnie, gdy musi się zmieścić między rękami (`maxOuterHalfW`), więc piersi nie nachodzą na siebie. Doszedł sutek. Profil w tych pozach też dostał sutek i reaguje na dzwon, stożek i pełną górę.
   - Zrzuty przed/po: `/mnt/project-files/ksztalty-piersi/` (pliki projektu). Sprawdzone: 4 postacie × 19 kształtów + 12 typów × 3 style sutka × 3 widoki × 7 póz (6912 renderów, zero `NaN`, zero błędów JS).
+- **Podgląd niezależny (`suwaki.html`):** „Postać” (Bez ubrania / Ubranie, można oba naraz) i „Poza kukły” (7 póz, do 3 naraz) to osobne przełączniki. Każdy wybrany wariant to para Front + Profil. Maksymalnie 5 par naraz. Stary tryb „Bez ubrania + Kukła” został zastąpiony tym układem.
 - **ETAP C — Ruchoma kukła: pełny zestaw póz animatora + suwaki stawów (+ opcjonalny model 3D):**
   - Pozostałe pozy z kart `referencje/03-karta-animatora-12-poz-szczupla.jpg` i `referencje/04-karta-animatora-12-poz-kragla.jpg` oraz suwaki ręcznego ustawiania kątów stawów kukły (`POSES` / parametry kątowe).
   - Opcjonalnie: siatka przekrojów 3D (*lofted ellipses*) na tym samym szkielecie i `computeBreastSpec`.
