@@ -203,6 +203,7 @@
     const bustRotL = clamp(P.bustRotL ?? 0, -20, 20);   // ° obrót lewej piersi wokół własnej osi
     const bustRotR = clamp(P.bustRotR ?? 0, -20, 20);   // ° obrót prawej piersi wokół własnej osi
     const bustHook = clamp(P.bustHook ?? 0, 0, 1);      // 0..1 wcięcie/"hak" górnej krzywej tuż przy klatce przed wybrzuszeniem
+    const bustCone = clamp(P.bustCone ?? 0, 0, 1);      // 0..1 stożkowość: ostry czubek, dół w kształt V
     const bustNippleStyle = P.bustNippleStyle ?? 'dot';  // 'none'|'dot'|'areola'|'big'|'inverted'|'offset'
     const bustNippleSize = P.bustNippleSize ?? 1;        // 0.5..1.8
     const bustNippleOffsetX = P.bustNippleOffsetX ?? 3.2;
@@ -214,7 +215,7 @@
       sh, ch, wa, hp, bel, belSag, butt, buttCorrect, lumbarCorrect,
       gap, thighR0, kn, cf, an, footLen,
       armR, foreR, wristR, handW, shX, shY, handRestX, armLen,
-      bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustRotL, bustRotR, bustHook,
+      bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustRotL, bustRotR, bustHook, bustCone,
       bustNippleStyle, bustNippleSize, bustNippleOffsetX, bustBaseY, bustY: P.bustY ?? 0,
       torsoWidthAt, torsoFrontAt, torsoBackAt
     };
@@ -241,7 +242,10 @@
     const yBotOffset = yTopOffset + span;
     const foldFrac = clamp(0.84 - droop * 0.14, 0.62, 0.92);
     const yFoldOffset = yTopOffset + span * foldFrac;
-    const apexT = clamp(0.50 + droop * 0.22 - fullTop * 0.14 + bell * 0.08, 0.36, 0.80);
+    const cone = clamp(rig.bustCone || 0, 0, 1);
+    // Grawitacja: domyślnie każda pierś lekko opada (bazowe 0.25), zwis/dzwon ją pogłębiają, pełna góra ją zmniejsza.
+    const grav = clamp(0.25 + droop * 0.85 + bell * 0.20 - fullTop * 0.22 - cone * 0.15, 0, 1.15);
+    const apexT = clamp(0.47 + grav * 0.20 - fullTop * 0.06, 0.40, 0.78);
     const yApexOffset = lerp(yTopOffset, yBotOffset, apexT);
 
     // Wspólna projekcja (Profil) i szerokość/rozstaw (Front)
@@ -250,7 +254,7 @@
     const centerSep = rig.ch * (0.24 + spread * 0.36) + halfW * 0.18;
 
     return {
-      sz, droop, fullTop, bell, width, projMul, spread, rotDeg, hook,
+      sz, droop, fullTop, bell, width, projMul, spread, rotDeg, hook, cone, grav,
       yTopOffset, span, yBotOffset, yFoldOffset, apexT, yApexOffset,
       proj, halfW, centerSep
     };
@@ -326,54 +330,72 @@
         const dropLen = (11.5 + sp.sz * 15.0 + sp.droop * 9.0) * (0.92 + sp.projMul * 0.14);
         const radW = (4.6 + sp.sz * 5.8) * (0.85 + sp.width * 0.18);
         const fwdBias = 1.6 + sp.sz * 2.5;
+        // Ten sam kształt co na stojąco: dzwon/grawitacja = wąska nasada i ciężki dół, stożek = zwężony, ostry czubek
+        const topK = clamp(1 - sp.bell * 0.25 - sp.cone * 0.2 + sp.fullTop * 0.12, 0.55, 1.15);
+        const botK = clamp(1 + sp.bell * 0.12 + sp.grav * 0.06 - sp.cone * 0.38, 0.55, 1.25);
+        const tipY = oy + dropLen * (1 + sp.cone * 0.06);
         const pts = [
-          [ox - radW * 0.72, oy - 1.5],
-          [ox - radW * 0.88, oy + dropLen * 0.36],
-          [ox - radW * 0.76, oy + dropLen * 0.78],
-          [ox + fwdBias * 0.35, oy + dropLen],
-          [ox + radW * 0.92 + fwdBias * 0.5, oy + dropLen * 0.76],
-          [ox + radW * 0.88 + fwdBias * 0.4, oy + dropLen * 0.34],
-          [ox + radW * 0.68, oy - 2.0]
+          [ox - radW * 0.72 * topK, oy - 1.5],
+          [ox - radW * 0.88 * lerp(topK, botK, 0.4), oy + dropLen * 0.36],
+          [ox - radW * 0.76 * botK, oy + dropLen * 0.78],
+          [ox + fwdBias * 0.35, tipY],
+          [ox + (radW * 0.92 * botK) + fwdBias * 0.5, oy + dropLen * 0.76],
+          [ox + (radW * 0.88 * lerp(topK, botK, 0.4)) + fwdBias * 0.4, oy + dropLen * 0.34],
+          [ox + radW * 0.68 * topK, oy - 2.0]
         ];
         const stD = polyCurve(pts, false, 0.5);
         const flD = stD + `Q${f(ox)} ${f(oy - 5)} ${f(pts[0][0])} ${f(pts[0][1])}Z`;
-        return `<path fill="${fillCol}" d="${flD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${stD}"/>`;
+        const nP = [lerp(pts[3][0], pts[4][0], 0.38) - 0.6, lerp(pts[3][1], pts[4][1], 0.38) - 0.4];
+        const nip = drawNipple(nP[0], nP[1], rig, fillCol, 140, true);
+        return `<path fill="${fillCol}" d="${flD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${stD}"/>${nip}`;
       }
 
       const yTop = rig.yA + sp.yTopOffset;
       const yBot = rig.yA + sp.yBotOffset;
-      const yFold = rig.yA + sp.yFoldOffset;
       const yApex = rig.yA + sp.yApexOffset;
+      const G = sp.grav;
+      // Przy zwisie dolna część piersi opada PONIŻEJ fałdu podpiersiowego i podwija się do niego od spodu
+      const yFold = yBot - (yBot - yTop) * clamp(0.10 + G * 0.16, 0.08, 0.28);
 
       const wTop = rig.torsoFrontAt(yTop) - 0.8;
       const wMid = rig.torsoFrontAt(lerp(yTop, yFold, 0.55));
       const wFold = rig.torsoFrontAt(yFold) - 1.5;
-      const xApex = wMid + sp.proj;
+      const xApex = wMid + sp.proj * (1 - G * 0.10);
 
       const pts = [];
-      const N = 12;
-      for (let i = 0; i <= N; i++) {
-        const t = i / N;
-        if (t <= sp.apexT) {
-          const u = t / sp.apexT;
-          const y = lerp(yTop, yApex, u);
-          const topExp = lerp(1.55, 0.70, sp.fullTop) + sp.bell * 0.45;
-          const swellRaw = Math.pow(Math.sin(u * Math.PI * 0.5), topExp);
-          const dip = sp.hook * Math.pow(Math.sin(u * Math.PI), 1.3) * 0.58;
-          const swell = clamp(swellRaw - dip, 0, 1);
-          pts.push([lerp(wTop, xApex, swell), y]);
-        } else {
-          const u = (t - sp.apexT) / (1 - sp.apexT);
-          const ang = u * Math.PI * (0.86 + sp.droop * 0.08);
-          const x = lerp(wFold, xApex, Math.cos(ang * 0.80));
-          const y = yApex + Math.sin(ang) * (yBot - yApex) * (1 + sp.droop * 0.08);
-          pts.push([x, y]);
-        }
+      // 1) Górny stok: od nasady przy klatce do sutka. Pełna góra = wypukły łuk, grawitacja = długi, płaski/wklęsły stok.
+      const NU = 8;
+      for (let i = 0; i <= NU; i++) {
+        const u = i / NU;
+        const convex = Math.sin(u * Math.PI * 0.5);
+        let sw = lerp(u, convex, clamp(0.35 + sp.fullTop * 0.75 - sp.bell * 0.25, 0, 1));
+        sw = Math.pow(sw, 1 + G * 0.40 + sp.bell * 0.30);
+        sw = lerp(sw, u, sp.cone * 0.85);                       // stożek: prosty stok
+        sw -= sp.hook * Math.pow(Math.sin(u * Math.PI), 1.3) * 0.34;  // hak: wcięcie przy klatce
+        pts.push([lerp(wTop, xApex, clamp(sw, 0, 1)), lerp(yTop, yApex, u)]);
       }
+      // 2) Dolna część: ciężki, zaokrąglony spód. Najniższy punkt cofnięty pod sutek, potem podwinięcie do fałdu.
+      const xLow = lerp(wFold, xApex, clamp(0.46 + G * 0.06 - sp.cone * 0.16, 0.3, 0.62));
+      const rx1 = xApex - xLow, ry1 = Math.max(2, yBot - yApex);
+      const NL = 7;
+      for (let i = 1; i <= NL; i++) {
+        const th = (i / NL) * Math.PI * 0.5;
+        const cth = Math.pow(Math.cos(th), 0.75 + sp.cone * 1.4);   // <1 = pełny, ciężki spód   // stożek: ostrzejszy czubek
+        pts.push([xLow + rx1 * cth, yApex + ry1 * Math.sin(th)]);
+      }
+      const rx2 = Math.max(1, xLow - wFold), ry2 = Math.max(0.6, yBot - yFold);
+      for (let i = 1; i <= 4; i++) {
+        const th = Math.PI * 0.5 + (i / 4) * Math.PI * 0.5;
+        pts.push([xLow + rx2 * Math.cos(th), yFold + ry2 * Math.sin(th)]);
+      }
+      // Sutek: na dolnym łuku, skierowany do przodu i w dół proporcjonalnie do grawitacji
+      const nipTh = clamp(G * 0.42, 0, 0.6);
+      const nipP = [xLow + rx1 * Math.pow(Math.cos(nipTh), 0.75 + sp.cone * 1.4), yApex + ry1 * Math.sin(nipTh)];
+      const nipAng = 90 + nipTh * 57.3;
       // Obrót piersi wokół własnej osi (szczytu) — niezależny od pochylenia tułowia
       if (sp.rotDeg) {
         const rr = sp.rotDeg * rad, rc = Math.cos(rr), rs = Math.sin(rr);
-        for (const p of pts) {
+        for (const p of [...pts, nipP]) {
           const dx = p[0] - xApex, dy = p[1] - yApex;
           p[0] = xApex + dx * rc - dy * rs;
           p[1] = yApex + dx * rs + dy * rc;
@@ -391,8 +413,8 @@
         const backBot = [ox + c * (wFold - 4) - s * (yFold - rig.yA), oy + s * (wFold - 4) + c * (yFold - rig.yA)];
         const dSt = polyCurve(trPts, false, 0.5);
         const dFl = dSt + `L${f(backBot[0])} ${f(backBot[1])}L${f(backTop[0])} ${f(backTop[1])}Z`;
-        const nipTip = [ox + c * xApex - s * (yApex - rig.yA), oy + s * xApex + c * (yApex - rig.yA)];
-        const nip = drawNipple(nipTip[0], nipTip[1], rig, fillCol, chestAngDeg + 90, true);
+        const nipTip = [ox + c * nipP[0] - s * (nipP[1] - rig.yA), oy + s * nipP[0] + c * (nipP[1] - rig.yA)];
+        const nip = drawNipple(nipTip[0], nipTip[1], rig, fillCol, chestAngDeg + nipAng + sp.rotDeg, true);
         return `<path fill="${fillCol}" d="${dFl}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${dSt}"/>${nip}`;
       }
       let closeA = [wTop - 3, yFold], closeB = [wTop - 3, yTop];
@@ -403,7 +425,7 @@
       }
       const strokeD = polyCurve(pts, false, 0.5);
       const fillD = strokeD + `L${f(closeA[0])} ${f(closeA[1])}L${f(closeB[0])} ${f(closeB[1])}Z`;
-      const nip = drawNipple(xApex + 100, yApex, rig, fillCol, 90, true);
+      const nip = drawNipple(nipP[0] + 100, nipP[1], rig, fillCol, nipAng + sp.rotDeg, true);
       return `<path fill="${fillCol}" d="${fillD}" transform="translate(100 0)"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}" transform="translate(100 0)"/>${nip}`;
     }
 
@@ -413,66 +435,59 @@
     const yScale = opts.yScale ?? 1;
     const maxOuterHalfW = opts.maxOuterHalfW ?? null;
 
+    // Tryb grawitacyjny (Na czworaka / Pochylenie, widok z przodu): TEN SAM kształt co na stojąco
+    // (kontur, dzwon, stożek, hak, rozstaw, sutek), tylko dłuższy — pierś wisi w dół od linii klatki (yRef).
     if (opts.gravity) {
-      let gout = '';
-      for (const k of [-1, 1]) {
-        const sp = computeBreastSpec(rig, k);
-        const dropLen = (11.5 + sp.sz * 15.0 + sp.droop * 9.0) * yScale;
-        const radW = Math.min((4.6 + sp.sz * 5.6) * sp.width, maxOuterHalfW ? maxOuterHalfW * 0.42 : 99);
-        const minGap = Math.max(2.2, 2.0 + sp.spread * 7.0);
-        const rawBx = cx + k * Math.max(minGap + radW * 0.90, sp.centerSep * 0.78);
-        const bx = maxOuterHalfW ? clamp(rawBx, cx - maxOuterHalfW + radW, cx + maxOuterHalfW - radW) : rawBx;
-        const yTop = yRef + k * (rig.bustAsym || 0) * 2.2;
-        const pts = [
-          [bx + k * radW * 0.78, yTop],
-          [bx + k * radW * 0.96, yTop + dropLen * 0.42],
-          [bx + k * radW * 0.74, yTop + dropLen * 0.84],
-          [bx, yTop + dropLen],
-          [bx - k * radW * 0.70, yTop + dropLen * 0.82],
-          [bx - k * radW * 0.84, yTop + dropLen * 0.40],
-          [bx - k * radW * 0.62, yTop + 1.5]
-        ];
-        const stD = polyCurve(pts, false, 0.5);
-        const flD = stD + `Q${f(bx)} ${f(yTop - 4)} ${f(pts[0][0])} ${f(pts[0][1])}Z`;
-        gout += `<path fill="${fillCol}" d="${flD}"/><path fill="none" stroke="${INK}" stroke-width="1.85" ${NS} d="${stD}"/>`;
-      }
-      return gout;
+      rig = { ...rig, bustDroop: Math.min(1.05, (rig.bustDroop || 0) + 0.35) };
     }
 
     let out = '';
     for (const k of [-1, 1]) {
       const sp = computeBreastSpec(rig, k);
-      const yTop = yRef + sp.yTopOffset * yScale;
-      const yBot = yRef + sp.yBotOffset * yScale;
-      const yApex = yRef + sp.yApexOffset * yScale;
+      const yShift = opts.gravity ? -sp.yTopOffset * yScale + k * (rig.bustAsym || 0) * 2.2 : 0;
+      const yTop = yRef + sp.yTopOffset * yScale + yShift;
+      const yBot = yRef + sp.yBotOffset * yScale + yShift;
+      const yApex = yRef + sp.yApexOffset * yScale + yShift;
       const yMid = lerp(yTop, yBot, 0.50);
       const hSpan = yBot - yTop;
       // Szerokość miseczki z przodu sprzężona z rozmiarem ORAZ projekcją z profilu (wg rodzaje_piersi.png):
       // większa, mocniej wysunięta pierś jest z przodu szeroka i pełna u dołu, a nie wąską pionową „rurką”.
-      const rW = (4.2 + sp.sz * 6.0 + sp.proj * 0.32) * sp.width * (1 + sp.bell * 0.06);
+      let rW = (4.2 + sp.sz * 6.0 + sp.proj * 0.32) * sp.width * (1 + sp.bell * 0.06);
+      // Gdy pierś musi się zmieścić między rękami (widok z przodu w pozach z podparciem), zwężamy cały kształt
+      // proporcjonalnie zamiast ściskać punkty konturu — piersi nie nachodzą na siebie, kształt zostaje ten sam.
+      if (maxOuterHalfW) {
+        const inK = lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14) * (1 - sp.hook * 0.32);
+        const outer = 1.5 + sp.spread * 6.0 + rW * (inK + 1.0 + sp.spread * 0.48 + sp.bell * 0.2);
+        rW *= Math.min(1, (maxOuterHalfW * 0.97 - 1.5 - sp.spread * 6.0) / (outer - 1.5 - sp.spread * 6.0));
+      }
       const innerW = rW * lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14) * (1 - sp.hook * 0.32);
       // Wewnętrzna krawędź tuż przy mostku, zewnętrzna sięga ku krawędzi klatki
       const frontSep = (1.5 + sp.spread * 6.0 + innerW) / 0.80;
 
-      const spreadX = maxOuterHalfW ? Math.min(frontSep, Math.max(4, (maxOuterHalfW - rW * 0.85) / 0.80)) : frontSep;
-      const bx = cx + k * spreadX * 0.80;
-      const tilt = k * (sp.spread * 16 + sp.droop * 4) + sp.rotDeg;
+      const bx = cx + k * frontSep * 0.80;
+      const tilt = k * (sp.spread * 16 + (opts.gravity ? 0 : sp.droop * 4)) + sp.rotDeg;
 
       // Profil szerokości góra/środek/dół dla wyraźnego rozróżnienia kształtów (Bell, Round, Tear Drop, Relaxed, Athletic, East-West)
-      const topW = rW * lerp(0.74, 0.94, sp.fullTop) * (1 - sp.bell * 0.30) * (1 - sp.hook * 0.30);
-      const midW = rW * (0.94 + sp.spread * 0.08);
-      // Pełny, zaokrąglony dół miseczki (rośnie z rozmiarem)
-      const botW = rW * (0.86 + sp.sz * 0.08 + sp.bell * 0.20 + sp.droop * 0.06);
+      const G = sp.grav, cone = sp.cone;
+      const topW = rW * lerp(0.74, 0.94, sp.fullTop) * (1 - sp.bell * 0.30) * (1 - sp.hook * 0.30) * (1 - G * 0.16);
+      const midW = rW * (0.94 + sp.spread * 0.08) * (1 - cone * 0.08);
+      // Pełny, zaokrąglony dół miseczki (rośnie z rozmiarem i grawitacją); stożek = zwężony dół w kształt V
+      const botW = rW * (0.86 + sp.sz * 0.08 + sp.bell * 0.20 + G * 0.10) * (1 - cone * 0.42);
+      const yLowO = lerp(yApex, yBot, 0.58 - cone * 0.18);
+      const yLowI = lerp(yApex, yBot, 0.54 - cone * 0.18);
+      // Rozstaw (East-West): czubek i sutek odchylone na zewnątrz
+      const tipX = bx + k * sp.spread * rW * 0.48;
 
       const rawPts = [
         [bx + k * topW * 0.85, yTop + hSpan * 0.04],
-        [bx + k * midW * 1.02, lerp(yTop, yApex, 0.72)],
-        [bx + k * botW * 0.92, lerp(yApex, yBot, 0.58)],
-        [bx + k * (sp.spread * rW * 0.22), yBot],
-        [bx - k * botW * 0.76, lerp(yApex, yBot, 0.54)],
-        [bx - k * innerW, lerp(yTop, yApex, 0.65)]
+        ...(sp.hook > 0.05 ? [[bx + k * topW * (0.85 - sp.hook * 0.42), lerp(yTop, yApex, 0.36)]] : []),
+        [bx + k * midW * 1.02, lerp(yTop, yApex, 0.72 + sp.hook * 0.12)],
+        [bx + k * botW * 0.92, yLowO],
+        [tipX, yBot + cone * hSpan * 0.05],
+        [bx - k * botW * 0.76, yLowI],
+        ...(sp.hook > 0.05 ? [[bx - k * innerW * (1 - sp.hook * 0.35), lerp(yTop, yApex, 0.78)]] : []),
+        [bx - k * innerW, lerp(yTop, yApex, 0.65 - sp.hook * 0.25)]
       ];
-
       const pts = rawPts.map(([px, py]) => {
         const a = tilt * rad, dx = px - bx, dy = py - yMid;
         return [bx + dx * Math.cos(a) - dy * Math.sin(a), yMid + dx * Math.sin(a) + dy * Math.cos(a)];
@@ -489,10 +504,12 @@
       const stD = polyCurve(pts, false, 0.5);
       const flD = stD + `Q${f(bx)} ${f(yTop - hSpan * 0.12)} ${f(pts[0][0])} ${f(pts[0][1])}Z`;
       out += `<path fill="${fillCol}" d="${flD}"/><path fill="none" stroke="${INK}" stroke-width="1.85" ${NS} d="${stD}"/>`;
-      if (sp.fullTop > 0.65 && sp.sz > 0.40) {
-        out += `<path fill="none" stroke="${INK}" stroke-opacity="${f((sp.fullTop - 0.55) * 0.65)}" stroke-width="1.2" ${NS} d="M${f(pts[5][0])} ${f(pts[5][1] - hSpan * 0.14)}Q${f(bx)} ${f(yTop - hSpan * 0.08)} ${f(pts[0][0] - k * rW * 0.12)} ${f(pts[0][1])}"/>`;
+      if (!opts.gravity && sp.fullTop > 0.65 && sp.sz > 0.40) {
+        out += `<path fill="none" stroke="${INK}" stroke-opacity="${f((sp.fullTop - 0.55) * 0.65)}" stroke-width="1.2" ${NS} d="M${f(pts[pts.length - 1][0])} ${f(pts[pts.length - 1][1] - hSpan * 0.14)}Q${f(bx)} ${f(yTop - hSpan * 0.08)} ${f(pts[0][0] - k * rW * 0.12)} ${f(pts[0][1])}"/>`;
       }
-      const nipTip = rig.bustNippleStyle === 'offset' ? [bx + k * rig.bustNippleOffsetX, yApex] : [bx, yApex];
+      const nipY = lerp(yApex, yBot, cone * 0.55);
+      const nipX0 = lerp(bx, tipX, 0.75);
+      const nipTip = rig.bustNippleStyle === 'offset' ? [nipX0 + k * rig.bustNippleOffsetX, nipY] : [nipX0, nipY];
       out += drawNipple(nipTip[0], nipTip[1], rig, fillCol, tilt);
     }
     return out;
@@ -1908,18 +1925,18 @@
     { id: 'eastwest',   tytul: '5. East West / Side Set',         opis: 'Szeroki rozstaw z przerwą pośrodku, rozchylone na boki, mniejsza projekcja',   p: { bust: 0.58, bustDroop: 0.20, bustWidth: 1.04, bustTop: 0.40, bustProj: 0.84, bustSpread: 0.68, bustBell: 0,    bustAsym: 0 } },
     { id: 'relaxed',    tytul: '6. Relaxed (dłuższe / zwisające)', opis: 'Wydłużony pionowy zwis, nisko opuszczony szczyt i miękki fałd podpiersiowy', p: { bust: 0.84, bustDroop: 0.82, bustWidth: 0.92, bustTop: 0.14, bustProj: 0.96, bustSpread: 0.28, bustBell: 0.22, bustAsym: 0 } },
     { id: 'asymmetric', tytul: '7. Asymmetric (asymetryczne)',    opis: 'Jedna pierś wyraźnie większa i niżej osadzona od drugiej',                    p: { bust: 0.68, bustDroop: 0.30, bustWidth: 1.00, bustTop: 0.36, bustProj: 1.00, bustSpread: 0.22, bustBell: 0,    bustAsym: 0.38 } },
-    { id: 'conical',    tytul: '8. Conical (stożkowe)',           opis: 'Wąska nasada, ostro zwężające się ku szczytowi, duża projekcja',              p: { bust: 0.46, bustDroop: 0.10, bustWidth: 0.84, bustTop: 0.10, bustProj: 1.22, bustSpread: 0.16, bustBell: 0,    bustAsym: 0 } },
+    { id: 'conical',    tytul: '8. Conical (stożkowe)',           opis: 'Wąska nasada, ostro zwężające się ku szczytowi, duża projekcja',              p: { bust: 0.46, bustDroop: 0.10, bustWidth: 0.84, bustTop: 0.10, bustProj: 1.22, bustSpread: 0.16, bustBell: 0,    bustAsym: 0, bustCone: 0.55 } },
     { id: 'closeset',   tytul: '9. Close Set (wąsko rozstawione)', opis: 'Niemal stykające się przy mostku, bez przerwy pośrodku',                     p: { bust: 0.52, bustDroop: 0.18, bustWidth: 0.98, bustTop: 0.46, bustProj: 0.96, bustSpread: 0.02, bustBell: 0,    bustAsym: 0 } },
-    { id: 'slender',    tytul: '10. Slender (smukłe, wydłużone)', opis: 'Wąska podstawa, wydłużony, niezbyt pełny kształt o umiarkowanym zwisie',     p: { bust: 0.40, bustDroop: 0.46, bustWidth: 0.78, bustTop: 0.20, bustProj: 0.78, bustSpread: 0.18, bustBell: 0.10, bustAsym: 0 } },
+    { id: 'slender',    tytul: '10. Slender (smukłe, wydłużone)', opis: 'Wąska podstawa, wydłużony, niezbyt pełny kształt o umiarkowanym zwisie',     p: { bust: 0.40, bustDroop: 0.46, bustWidth: 0.78, bustTop: 0.20, bustProj: 0.78, bustSpread: 0.18, bustBell: 0.10, bustAsym: 0, bustCone: 0.25 } },
     { id: 'fulltop',    tytul: '11. Full on Top (pełne u góry)',  opis: 'Jednakowa pełność nad i pod sutkiem, prawie bez opadania',                    p: { bust: 0.62, bustDroop: 0.02, bustWidth: 1.00, bustTop: 1.00, bustProj: 0.92, bustSpread: 0.14, bustBell: 0,    bustAsym: 0 } },
     { id: 'upturned',   tytul: '12. Upturned (zadarte)',          opis: 'Szczyt skierowany lekko ku górze, brak opadania, zwarta podstawa',            p: { bust: 0.44, bustDroop: -0.08, bustWidth: 0.96, bustTop: 0.62, bustProj: 1.02, bustSpread: 0.20, bustBell: 0,    bustAsym: 0 } },
     { id: 'petite',     tytul: '13. Petite (drobne)',             opis: 'Bardzo małe, delikatna projekcja, wysoko osadzone',                           p: { bust: 0.16, bustDroop: 0.04, bustWidth: 1.00, bustTop: 0.40, bustProj: 0.62, bustSpread: 0.22, bustBell: 0,    bustAsym: 0 } },
     { id: 'voluptuous', tytul: '14. Voluptuous (obfite)',         opis: 'Bardzo duże i pełne, wyraźny zwis i projekcja',                               p: { bust: 1.10, bustDroop: 0.42, bustWidth: 1.02, bustTop: 0.40, bustProj: 1.18, bustSpread: 0.26, bustBell: 0.18, bustAsym: 0 } },
-    { id: 'pointed',    tytul: '15. Pointed (spiczaste)',         opis: 'Wąska, wyraźnie zaostrzona ku szczytowi, duża projekcja',                    p: { bust: 0.56, bustDroop: 0.14, bustWidth: 0.80, bustTop: 0.20, bustProj: 1.30, bustSpread: 0.14, bustBell: 0,    bustAsym: 0 } },
+    { id: 'pointed',    tytul: '15. Pointed (spiczaste)',         opis: 'Wąska, wyraźnie zaostrzona ku szczytowi, duża projekcja',                    p: { bust: 0.56, bustDroop: 0.14, bustWidth: 0.80, bustTop: 0.20, bustProj: 1.30, bustSpread: 0.14, bustBell: 0,    bustAsym: 0, bustCone: 0.7 } },
     { id: 'rotated',    tytul: '16. Rotated (asymetryczny obrót)', opis: 'Obie piersi przekręcone wokół własnej osi w przeciwne strony',               p: { bust: 0.56, bustDroop: 0.26, bustWidth: 1.00, bustTop: 0.40, bustProj: 1.00, bustSpread: 0.22, bustBell: 0,    bustAsym: 0, bustRotL: -14, bustRotR: 10 } },
     { id: 'hooked',     tytul: '17. Hooked (zaczepione / hak)',   opis: 'Wąska, wcięta przy klatce górna krzywa, która nagle wybrzusza się dopiero tuż przed sutkiem', p: { bust: 0.58, bustDroop: 0.14, bustWidth: 0.86, bustTop: 0.20, bustProj: 1.08, bustSpread: 0.10, bustBell: 0, bustAsym: 0, bustHook: 0.9 } },
     { id: 'pendulous',  tytul: '18. Pendulous (bardzo opadające / wiszące)', opis: 'Szerokie, nisko zwisające, sutek daleko w dole wewnętrznej krzywej',  p: { bust: 0.80, bustDroop: 1.0,  bustWidth: 1.12, bustTop: 0.10, bustProj: 0.68, bustSpread: 0.42, bustBell: 0.32, bustAsym: 0 } },
-    { id: 'bullet',     tytul: '19. Bullet (stożek ostry / prosty)', opis: 'Wąska podstawa, niemal prosty stok ku szczytowi, bardzo duża projekcja', p: { bust: 0.42, bustDroop: -0.05, bustWidth: 0.66, bustTop: 0.0, bustProj: 1.45, bustSpread: 0.04, bustBell: 0, bustAsym: 0 } }
+    { id: 'bullet',     tytul: '19. Bullet (stożek ostry / prosty)', opis: 'Wąska podstawa, niemal prosty stok ku szczytowi, bardzo duża projekcja', p: { bust: 0.42, bustDroop: -0.05, bustWidth: 0.66, bustTop: 0.0, bustProj: 1.45, bustSpread: 0.04, bustBell: 0, bustAsym: 0, bustCone: 0.9 } }
   ];
 
   // ---------- 9b. 12 presetów biustu „Typ 1"–„Typ 12" wg referencje/rodzaje_piersi.png ----------
