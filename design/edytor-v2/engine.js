@@ -200,6 +200,8 @@
     const bustSpread = P.bustSpread ?? 0.22;           // 0..0.75   rozstaw na boki (East-West)
     const bustBell = P.bustBell ?? 0;                  // 0..1      kształt dzwonu (węższe u góry, cięższy dół)
     const bustAsym = P.bustAsym ?? 0;                  // -0.5..0.5 asymetria lewa/prawa
+    const bustRotL = clamp(P.bustRotL ?? 0, -20, 20);   // ° obrót lewej piersi wokół własnej osi
+    const bustRotR = clamp(P.bustRotR ?? 0, -20, 20);   // ° obrót prawej piersi wokół własnej osi
     const bustBaseY = yA + 4;
 
     return {
@@ -208,7 +210,7 @@
       sh, ch, wa, hp, bel, belSag, butt, buttCorrect, lumbarCorrect,
       gap, thighR0, kn, cf, an, footLen,
       armR, foreR, wristR, handW, shX, shY, handRestX, armLen,
-      bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustBaseY,
+      bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustRotL, bustRotR, bustBaseY,
       torsoWidthAt, torsoFrontAt, torsoBackAt
     };
   }
@@ -225,6 +227,7 @@
     const width = rig.bustWidth || 1.0;
     const projMul = rig.bustProj || 1.0;
     const spread = rig.bustSpread || 0;
+    const rotDeg = sideK < 0 ? (rig.bustRotL || 0) : (rig.bustRotR || 0);
 
     // Wspólna wysokość kotwicy pod obojczykiem (względem rig.yA, gdzie yS + 6 === yA - 6)
     const yTopOffset = -6.0 + droop * 2.2 - fullTop * 1.4 + asym * 1.8;
@@ -241,7 +244,7 @@
     const centerSep = rig.ch * (0.24 + spread * 0.36) + halfW * 0.18;
 
     return {
-      sz, droop, fullTop, bell, width, projMul, spread,
+      sz, droop, fullTop, bell, width, projMul, spread, rotDeg,
       yTopOffset, span, yBotOffset, yFoldOffset, apexT, yApexOffset,
       proj, halfW, centerSep
     };
@@ -305,6 +308,15 @@
           pts.push([x, y]);
         }
       }
+      // Obrót piersi wokół własnej osi (szczytu) — niezależny od pochylenia tułowia
+      if (sp.rotDeg) {
+        const rr = sp.rotDeg * rad, rc = Math.cos(rr), rs = Math.sin(rr);
+        for (const p of pts) {
+          const dx = p[0] - xApex, dy = p[1] - yApex;
+          p[0] = xApex + dx * rc - dy * rs;
+          p[1] = yApex + dx * rs + dy * rc;
+        }
+      }
 
       if (chestOrigin) {
         const ox = chestOrigin[0], oy = chestOrigin[1];
@@ -319,8 +331,14 @@
         const dFl = dSt + `L${f(backBot[0])} ${f(backBot[1])}L${f(backTop[0])} ${f(backTop[1])}Z`;
         return `<path fill="${fillCol}" d="${dFl}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${dSt}"/>`;
       }
+      let closeA = [wTop - 3, yFold], closeB = [wTop - 3, yTop];
+      if (sp.rotDeg) {
+        const rr = sp.rotDeg * rad, rc = Math.cos(rr), rs = Math.sin(rr);
+        const rot = ([x, y]) => { const dx = x - xApex, dy = y - yApex; return [xApex + dx * rc - dy * rs, yApex + dx * rs + dy * rc]; };
+        closeA = rot(closeA); closeB = rot(closeB);
+      }
       const strokeD = polyCurve(pts, false, 0.5);
-      const fillD = strokeD + `L${f(wTop - 3)} ${f(yFold)}L${f(wTop - 3)} ${f(yTop)}Z`;
+      const fillD = strokeD + `L${f(closeA[0])} ${f(closeA[1])}L${f(closeB[0])} ${f(closeB[1])}Z`;
       return `<path fill="${fillCol}" d="${fillD}" transform="translate(100 0)"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}" transform="translate(100 0)"/>`;
     }
 
@@ -373,7 +391,7 @@
 
       const spreadX = maxOuterHalfW ? Math.min(frontSep, Math.max(4, (maxOuterHalfW - rW * 0.85) / 0.80)) : frontSep;
       const bx = cx + k * spreadX * 0.80;
-      const tilt = k * (sp.spread * 16 + sp.droop * 4);
+      const tilt = k * (sp.spread * 16 + sp.droop * 4) + sp.rotDeg;
 
       // Profil szerokości góra/środek/dół dla wyraźnego rozróżnienia kształtów (Bell, Round, Tear Drop, Relaxed, Athletic, East-West)
       const topW = rW * lerp(0.74, 0.94, sp.fullTop) * (1 - sp.bell * 0.30);
@@ -1798,7 +1816,16 @@
     { id: 'bell',       tytul: '4. Bell (dzwon)',                 opis: 'Wyraźnie węższe u góry/nasady, cięższy i szerszy dół',                       p: { bust: 0.80, bustDroop: 0.52, bustWidth: 0.94, bustTop: 0.12, bustProj: 1.04, bustSpread: 0.22, bustBell: 0.82, bustAsym: 0 } },
     { id: 'eastwest',   tytul: '5. East West / Side Set',         opis: 'Szeroki rozstaw z przerwą pośrodku, rozchylone na boki, mniejsza projekcja',   p: { bust: 0.58, bustDroop: 0.20, bustWidth: 1.04, bustTop: 0.40, bustProj: 0.84, bustSpread: 0.68, bustBell: 0,    bustAsym: 0 } },
     { id: 'relaxed',    tytul: '6. Relaxed (dłuższe / zwisające)', opis: 'Wydłużony pionowy zwis, nisko opuszczony szczyt i miękki fałd podpiersiowy', p: { bust: 0.84, bustDroop: 0.82, bustWidth: 0.92, bustTop: 0.14, bustProj: 0.96, bustSpread: 0.28, bustBell: 0.22, bustAsym: 0 } },
-    { id: 'asymmetric', tytul: '7. Asymmetric (asymetryczne)',    opis: 'Jedna pierś wyraźnie większa i niżej osadzona od drugiej',                    p: { bust: 0.68, bustDroop: 0.30, bustWidth: 1.00, bustTop: 0.36, bustProj: 1.00, bustSpread: 0.22, bustBell: 0,    bustAsym: 0.38 } }
+    { id: 'asymmetric', tytul: '7. Asymmetric (asymetryczne)',    opis: 'Jedna pierś wyraźnie większa i niżej osadzona od drugiej',                    p: { bust: 0.68, bustDroop: 0.30, bustWidth: 1.00, bustTop: 0.36, bustProj: 1.00, bustSpread: 0.22, bustBell: 0,    bustAsym: 0.38 } },
+    { id: 'conical',    tytul: '8. Conical (stożkowe)',           opis: 'Wąska nasada, ostro zwężające się ku szczytowi, duża projekcja',              p: { bust: 0.46, bustDroop: 0.10, bustWidth: 0.84, bustTop: 0.10, bustProj: 1.22, bustSpread: 0.16, bustBell: 0,    bustAsym: 0 } },
+    { id: 'closeset',   tytul: '9. Close Set (wąsko rozstawione)', opis: 'Niemal stykające się przy mostku, bez przerwy pośrodku',                     p: { bust: 0.52, bustDroop: 0.18, bustWidth: 0.98, bustTop: 0.46, bustProj: 0.96, bustSpread: 0.02, bustBell: 0,    bustAsym: 0 } },
+    { id: 'slender',    tytul: '10. Slender (smukłe, wydłużone)', opis: 'Wąska podstawa, wydłużony, niezbyt pełny kształt o umiarkowanym zwisie',     p: { bust: 0.40, bustDroop: 0.46, bustWidth: 0.78, bustTop: 0.20, bustProj: 0.78, bustSpread: 0.18, bustBell: 0.10, bustAsym: 0 } },
+    { id: 'fulltop',    tytul: '11. Full on Top (pełne u góry)',  opis: 'Jednakowa pełność nad i pod sutkiem, prawie bez opadania',                    p: { bust: 0.62, bustDroop: 0.02, bustWidth: 1.00, bustTop: 1.00, bustProj: 0.92, bustSpread: 0.14, bustBell: 0,    bustAsym: 0 } },
+    { id: 'upturned',   tytul: '12. Upturned (zadarte)',          opis: 'Szczyt skierowany lekko ku górze, brak opadania, zwarta podstawa',            p: { bust: 0.44, bustDroop: -0.08, bustWidth: 0.96, bustTop: 0.62, bustProj: 1.02, bustSpread: 0.20, bustBell: 0,    bustAsym: 0 } },
+    { id: 'petite',     tytul: '13. Petite (drobne)',             opis: 'Bardzo małe, delikatna projekcja, wysoko osadzone',                           p: { bust: 0.16, bustDroop: 0.04, bustWidth: 1.00, bustTop: 0.40, bustProj: 0.62, bustSpread: 0.22, bustBell: 0,    bustAsym: 0 } },
+    { id: 'voluptuous', tytul: '14. Voluptuous (obfite)',         opis: 'Bardzo duże i pełne, wyraźny zwis i projekcja',                               p: { bust: 1.10, bustDroop: 0.42, bustWidth: 1.02, bustTop: 0.40, bustProj: 1.18, bustSpread: 0.26, bustBell: 0.18, bustAsym: 0 } },
+    { id: 'pointed',    tytul: '15. Pointed (spiczaste)',         opis: 'Wąska, wyraźnie zaostrzona ku szczytowi, duża projekcja',                    p: { bust: 0.56, bustDroop: 0.14, bustWidth: 0.80, bustTop: 0.20, bustProj: 1.30, bustSpread: 0.14, bustBell: 0,    bustAsym: 0 } },
+    { id: 'rotated',    tytul: '16. Rotated (asymetryczny obrót)', opis: 'Obie piersi przekręcone wokół własnej osi w przeciwne strony',               p: { bust: 0.56, bustDroop: 0.26, bustWidth: 1.00, bustTop: 0.40, bustProj: 1.00, bustSpread: 0.22, bustBell: 0,    bustAsym: 0, bustRotL: -14, bustRotR: 10 } }
   ];
 
   // ---------- 9b. 12 presetów biustu „Typ 1"–„Typ 12" wg referencje/rodzaje_piersi.png ----------
