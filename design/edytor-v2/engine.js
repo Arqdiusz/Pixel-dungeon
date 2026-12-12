@@ -90,6 +90,15 @@
     const belSag = P.bellySag ?? 0;                  // 0..1
     const butt = P.butt ?? (fem ? 1.0 : 0.65);       // 0.3..1.8
 
+    // Krzywizna pośladka/lędźwi w pozach ze zgiętym biodrem: wspólne suwaki (butt/buttPos/buttSag/lumbar)
+    // powyżej + osobne korekty dopieszczające tylko dla tych 4 póz (domyślnie 0 = brak zmiany)
+    const BENT_HIP_POSES = ['kucanie', 'schylanie', 'czworaka', 'lawa'];
+    const buttCorrect = {}, lumbarCorrect = {};
+    for (const k of BENT_HIP_POSES) {
+      buttCorrect[k] = clamp((P.buttCorrect && P.buttCorrect[k]) || 0, -1, 1);
+      lumbarCorrect[k] = clamp((P.lumbarCorrect && P.lumbarCorrect[k]) || 0, -1, 1);
+    }
+
     // Nogi sprzężone z biodrami (płynne zwężanie bez kanciastych "bryczesów")
     const gap = (fem ? (P.thighGap ?? 0.6) : 1.4) * 0.5;
     const thighR0 = Math.max(8, (hp - gap) * 0.5 * (P.thigh ?? 1));
@@ -196,7 +205,7 @@
     return {
       C, P, fem, sc, hs, grd, torsoTop, yS, yA, yW, yBel, yH, yButt, yC, yK, yAnk, bh,
       neckLen, headH, headW, headCY, nw,
-      sh, ch, wa, hp, bel, belSag, butt,
+      sh, ch, wa, hp, bel, belSag, butt, buttCorrect, lumbarCorrect,
       gap, thighR0, kn, cf, an, footLen,
       armR, foreR, wristR, handW, shX, shY, handRestX, armLen,
       bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustBaseY,
@@ -1057,10 +1066,11 @@
       // Pełny, obły pośladek opadający długim łukiem C od lędźwi płynnie w tył uda (bez garbu na krzyżu i bez ostrego progu pod pośladkiem!)
       const bButt = rig.torsoBackAt(rig.yButt);
       const rHam = rig.thighR0 * 0.88;
-      const rearProj = lerp(rHam, bButt, 0.56);
+      const bc4f = rig.buttCorrect.czworaka, lc4f = rig.lumbarCorrect.czworaka;
+      const rearProj = lerp(rHam, bButt, 0.56) * (1 + bc4f * 0.55);
       const topSacrum = backEnv[4];
       const buttArc = [
-        [lerp(topSacrum[0], hipJoint[0] - rearProj * 0.52, 0.50), topSacrum[1] - 0.6],
+        [lerp(topSacrum[0], hipJoint[0] - rearProj * 0.52, 0.50) + lc4f * 6, topSacrum[1] - 0.6],
         [hipJoint[0] - rearProj * 0.94, hipJoint[1] - rHam * 0.58],
         [hipJoint[0] - rearProj * 1.00, hipJoint[1] + 1.5],
         [hipJoint[0] + lt1x * 9 - ln1x * lerp(rearProj, rHam, 0.55), hipJoint[1] + lt1y * 9 - ln1y * lerp(rearProj, rHam, 0.55)],
@@ -1072,22 +1082,26 @@
       // Siedzenie, Kucanie, Bieganie (udo uniesione w przód): pełny, okrągły dół pośladka przechodzący stycznie w spód uda!
       const backApex = backEnv[2];
       const rHam = rig.thighR0 * 0.88;
-      const yUnder = hipJoint[1] + rHam * 0.96;
+      const bentKey = (poseKey === 'kucanie' || poseKey === 'lawa') ? poseKey : null;
+      const bcBent = bentKey ? rig.buttCorrect[bentKey] : 0, lcBent = bentKey ? rig.lumbarCorrect[bentKey] : 0;
+      const yUnder = (hipJoint[1] + rHam * 0.96) * (1 + bcBent * 0.4);
       const buttArc = (L0.tA > 95)
         ? [
-            [lerp(backApex[0], hipJoint[0], 0.14), lerp(backApex[1], yUnder, 0.62)],
+            [lerp(backApex[0], hipJoint[0], 0.14) + lcBent * 6, lerp(backApex[1], yUnder, 0.62)],
             [lerp(backApex[0], hipJoint[0], 0.56), yUnder],
             [hipJoint[0] + 15.5, yUnder - 2.0]
           ]
         : [
-            [lerp(backApex[0], hipJoint[0], 0.14), lerp(backApex[1], yUnder, 0.62)],
+            [lerp(backApex[0], hipJoint[0], 0.14) + lcBent * 6, lerp(backApex[1], yUnder, 0.62)],
             [lerp(backApex[0], hipJoint[0], 0.52), yUnder],
             [hipJoint[0] + 2.2, yUnder - 0.8]
           ];
       torsoPts = [...backEnv.slice(2).reverse(), ...buttArc, ...frontEnv.slice(1)];
     } else {
       // Pochylenie / Klęczenie (udo pionowo w dół): gładkie domknięcie wewnątrz nasady uda
-      const innerHip = [hipJoint[0] + lt1x * 3.5, hipJoint[1] + lt1y * 3.5];
+      const bcSch = poseKey === 'schylanie' ? rig.buttCorrect.schylanie : 0;
+      const lcSch = poseKey === 'schylanie' ? rig.lumbarCorrect.schylanie : 0;
+      const innerHip = [hipJoint[0] + lt1x * 3.5 * (1 + bcSch * 0.8) + lcSch * 4, hipJoint[1] + lt1y * 3.5 * (1 + bcSch * 0.8)];
       torsoPts = [...backEnv.slice().reverse(), innerHip, ...frontEnv];
     }
     const torsoD = polyCurve(torsoPts, true, 0.48);
@@ -1787,6 +1801,65 @@
     { id: 'asymmetric', tytul: '7. Asymmetric (asymetryczne)',    opis: 'Jedna pierś wyraźnie większa i niżej osadzona od drugiej',                    p: { bust: 0.68, bustDroop: 0.30, bustWidth: 1.00, bustTop: 0.36, bustProj: 1.00, bustSpread: 0.22, bustBell: 0,    bustAsym: 0.38 } }
   ];
 
+  // ---------- 9b. 12 presetów biustu „Typ 1"–„Typ 12" wg referencje/rodzaje_piersi.png ----------
+  // Progresja od małego, zwartego (Typ 1) do bardzo dużego i opadającego (Typ 12); domyślne
+  // sprzężenie Front<->Profil dziedziczone z computeBreastSpec — suwaki w panelu służą do dopieszczenia.
+  const BUST_TYPES = Array.from({ length: 12 }, (_, i) => {
+    const t = i / 11;
+    const n = i + 1;
+    return {
+      id: 'typ' + n,
+      tytul: 'Typ ' + n,
+      p: {
+        bust: +lerp(0.22, 1.22, t).toFixed(2),
+        bustDroop: +lerp(0.05, 0.78, Math.pow(t, 1.15)).toFixed(2),
+        bustWidth: +lerp(1.05, 1.08, t).toFixed(2),
+        bustTop: +lerp(0.55, 0.20, t).toFixed(2),
+        bustProj: +lerp(0.70, 1.18, t).toFixed(2),
+        bustSpread: +lerp(0.18, 0.34, t).toFixed(2),
+        bustBell: +lerp(0, 0.46, Math.max(0, t - 0.28) / 0.72).toFixed(2),
+        bustAsym: 0
+      }
+    };
+  });
+
+  // ---------- 9c. 12 presetów sylwetki „P1"–„P12" wg referencje/01-sylwetki-1-12-front-profil.jpg ----------
+  // Progresja proporcji kobiecej sylwetki od szczupłej (P1) po bardzo pełną/tęgą (P12).
+  const SILHOUETTE_PRESETS = Array.from({ length: 12 }, (_, i) => {
+    const t = i / 11;
+    const n = i + 1;
+    const r2 = v => +v.toFixed(2);
+    return {
+      id: 'p' + n,
+      tytul: 'P' + n,
+      p: {
+        shoulders: r2(lerp(23, 38.5, t)),
+        chest: r2(lerp(21, 37.5, t)),
+        waist: r2(lerp(15, 35, t)),
+        hips: r2(lerp(26, 44.5, t)),
+        waistPos: r2(lerp(0.43, 0.46, t)),
+        belly: r2(lerp(0.02, 1.02, t)),
+        bellyPos: r2(lerp(0.47, 0.49, t)),
+        bellySag: r2(lerp(0.02, 0.78, t)),
+        butt: r2(lerp(0.85, 1.60, t)),
+        buttPos: r2(lerp(0.64, 0.72, t)),
+        buttSag: r2(lerp(0, 0.5, t)),
+        lumbar: r2(lerp(0.2, 0.6, t)),
+        thigh: r2(lerp(0.85, 1.32, t)),
+        knee: r2(lerp(0.85, 1.32, t)),
+        calf: r2(lerp(0.85, 1.32, t)),
+        ankle: r2(lerp(0.85, 1.28, t)),
+        armThick: r2(lerp(4.6, 8.2, t)),
+        neckW: r2(lerp(6.0, 8.3, t)),
+        neckLen: r2(lerp(10.0, 7.4, t)),
+        bust: r2(lerp(0.30, 1.18, t)),
+        bustDroop: r2(lerp(0.08, 0.72, t)),
+        bustTop: r2(lerp(0.50, 0.22, t)),
+        bustSpread: r2(lerp(0.18, 0.32, t))
+      }
+    };
+  });
+
   // ---------- 10. 4 Wstępne Propozycje Postaci ----------
   const PROPOZYCJE = [
     {
@@ -1851,6 +1924,9 @@
     renderBustCardSVG,
     POSES,
     BUST_PROPOSALS,
-    PROPOZYCJE
+    BUST_TYPES,
+    SILHOUETTE_PRESETS,
+    PROPOZYCJE,
+    BENT_HIP_POSES: ['kucanie', 'schylanie', 'czworaka', 'lawa']
   };
 })();

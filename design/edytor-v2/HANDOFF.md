@@ -42,6 +42,14 @@
      - styczne przejście pośladka i dołu miednicy w udo w profilu (`Kucanie`, `Siedzenie`, `Na czworaka`, `Bieganie`, `Pochylenie`) — brak prostokątnych schodków pod pośladkiem, brak cypelka `pelvisCap`, brak wcięcia w pachwinie w skłonie oraz naturalny tylny łuk pośladka zamiast „garbu” na krzyżu w `Na czworaka`,
      - brak pętli samoprzecięcia z tyłu kolana w głębokim przysiadzie (`drawOrganicLegSide`, `bendCos < -0.35`) i zakotwiczone na konturze linie zgięcia `udo–łydka` oraz `udo–brzuch`,
      - czytelny zarys kończyn z przodu przy płynnym wtopieniu barków (`openShoulder === 'front'` z `deltoidTop`), szeroki zaokrąglony łuk podbrzusza w `2. Kucanie · Front`, jednolity ciągły obrys siedzącej sylwetki i stóp w `5. Siedzenie · Front` (zero naklejonych owali na kolanach i kostkach), wypełnione połączenie podbrzusza z udami/kolanami w `6. Na czworaka · Front` oraz włosy zawsze za plecami/karkiem w `3. Pochylenie` i `6. Na czworaka`.
+  4. **ETAP B — panel suwaków (nowa strona `design/edytor-v2/suwaki.html`, link „Etap B: panel suwaków →” w nagłówku `index.html`):**
+     - Suwaki sylwetki sprzężone `Front` ↔ `Profil` (wzrost, skala głowy, barki, klatka, talia + pozycja, biodra, brzuch + pozycja/opad, pośladek + pozycja/opad, lędźwie, uda, kolana, łydki, kostki, ramiona, szyja szerokość/długość) — jeden wspólny `buildBody(C)`, żadnych osobnych parametrów dla Frontu i Profilu.
+     - Sekcja **Biust**: przyciski 7 kształtów (`BUST_PROPOSALS`) + 12 nowych presetów **Typ 1–12** (`BUST_TYPES` w `engine.js`, progresja od małego/zwartego po duży/opadający wg `rodzaje_piersi.png`) + 8 suwaków dopieszczających (rozmiar, zwis, szerokość, pełność góry, projekcja, rozstaw, kształt dzwonu, asymetria).
+     - **12 presetów sylwetki P1–P12** (`SILHOUETTE_PRESETS` w `engine.js`, progresja szczupła → bardzo pełna wg `01-sylwetki-1-12-front-profil.jpg`) + przyciski 4 postaci wzorcowych (Jagna, Bogna, Małgorzata, Stach z `PROPOZYCJE`).
+     - **Krzywizna pośladków/lędźwi — decyzja użytkownika: wariant A (wspólne + osobne korekty).** Wspólne suwaki (`butt`, `buttPos`, `buttSag`, `lumbar`) działają we wszystkich pozach przez `buildBody`/`torsoBackAt`. Dodatkowo nowe pola `body.buttCorrect`/`body.lumbarCorrect` (obiekt, klucze `kucanie`/`schylanie`/`czworaka`/`lawa`, zakres -1..1, domyślnie 0) dopieszczają krzywą tylko w tych 4 pozach ze zgiętym biodrem — wpięte w `renderProfileUnified` (gałęzie `isAllFours`, `L0.tA>=35` dla `kucanie`/`lawa`, gałąź `schylanie`/`kleczy`). Lista stałych pozy: `EdytorV2.BENT_HIP_POSES`.
+     - **Podgląd na żywo**: Front + Profil obok siebie, przełącznik widoku `Bez ubrania` / `Kukła` / `Ubranie` i przełącznik 7 póz (poza działa tylko w widoku `Kukła` — `Bez ubrania`/`Ubranie` zawsze w pozie stojącej, zgodnie z istniejącym `renderFront`/`renderProfile`).
+     - **JSON**: „Kopiuj JSON” (schowek + pole tekstowe), „Wczytaj JSON z pola” (parsuje i stosuje), „Reset do Jagny”.
+     - Zweryfikowane Playwrightem (zrzuty ekranu + `page.on('console'/'pageerror')`) na wszystkich 4 postaciach wzorcowych, 12 presetach P1–P12, 12 presetach Typ 1–12, wszystkich 3 widokach i 7 pozach, oraz ekstremach suwaków korekt (±1) na wszystkich 4 pozach ze zgiętym biodrem — **zero błędów JS**.
 
 ---
 
@@ -50,19 +58,11 @@
 > **ZASADA DLA AGENTA:** Wykonuj **WYŁĄCZNIE jeden etap**, o który poprosi użytkownik, zawsze **sprawdź wyrenderowany wygląd na zrzutach ekranu z przeglądarki (`view_file` na PNG)** przed wypchnięciem zmian na `main`, a potem **zatrzymaj się** na ocenę użytkownika.
 
 - **ETAP A.2 — Zrobiony i wypchnięty na `main` (commity `3f1f6d1`, `11cec05`).**
-  - Drobne uwagi do ew. dopieszczenia przy okazji:
-    - **Otwarte pytanie użytkownika (czerwone zaznaczenia na zrzucie):** krzywizna pośladka/lędźwi w `Bez ubrania · Profil` jest dziś sterowana wspólnymi parametrami w `buildBody` (`butt`, `buttPos`, `buttSag`, `lumbar`), a w `6. Na czworaka · Profil` (oraz w kucaniu/siedzeniu) kształt rysuje osobna krzywa `buttArc` w `renderProfileUnified`. Przy projektowaniu suwaków w Etapie B trzeba ustalić z użytkownikiem: wspólne suwaki `Pośladek` / `Lędźwie` czy dodatkowo osobne korekty dla pozycji pochylonych / `Na czworaka`.
-    - Kosmetyka z ostatnich zrzutów (tylko jeśli użytkownik zgłosi): drobne ząbki/kreski przy barkach w niektórych pozach Front, pasek wypełnienia biodra w `Bieganie · Front` (poza #7, poza główną szóstką referencyjną).
+  - Kosmetyka z ostatnich zrzutów (tylko jeśli użytkownik zgłosi): drobne ząbki/kreski przy barkach w niektórych pozach Front, pasek wypełnienia biodra w `Bieganie · Front` (poza #7, poza główną szóstką referencyjną).
 
-- **ETAP B — Interaktywne suwaki sylwetki, 12 typów piersi, twarzy i włosów (NASTĘPNY KROK):**
-  - Zaprojektować i wdrożyć panel suwaków w `design/edytor-v2/` (HTML/CSS/JS bez zmian w grze `assets/js/*`).
-  - Zakres Etapu B:
-    1. Wspólne suwaki proporcji ciała sprzężone `Front` ↔ `Profil` (wzrost, barki, klatka, talia, biodra, brzuch, pośladek + `buttPos`/`buttSag`/`lumbar`, uda, kolana, łydki, kostki, ramiona, szyja, głowa).
-    2. Sekcja `Biust` — 7 kształtów z `computeBreastSpec` + 12 presetów wg `referencje/rodzaje_piersi.png` (`Typ 1`–`Typ 12`) z zachowaniem domyślnego sprzężenia `Front` ↔ `Profil` oraz suwakami dopieszczającymi (rozmiar, opad, pełność góry, rozstaw, szerokość).
-    3. Presety sylwetek P1–P12 wg `referencje/01-sylwetki-1-12-front-profil.jpg` (oraz 4 postacie wzorcowe: Jagna, Bogna, Małgorzata, Stach).
-    4. Opcja **osobnych suwaków korekty krzywizn** dla póz ze zgiętym biodrem (`6. Na czworaka`, `2. Kucanie`, `5. Siedzenie`) vs wspólne parametry — według wyboru użytkownika na starcie wątku.
-    5. Podgląd na żywo (`Front` + `Profil`, przełącznik `Bez ubrania` / `Kukła` / `Ubranie` i przełącznik póz) + eksport/kopiowanie i wczytywanie JSON.
-  - Stop na testy użytkownika (sprawdzenie zrzutami ekranu + push na `main`).
+- **ETAP B — Interaktywne suwaki sylwetki, 12 typów piersi i presety P1–P12 — Zrobiony i wdrożony (`design/edytor-v2/suwaki.html` + rozszerzenia `engine.js`: `buttCorrect`/`lumbarCorrect`, `BUST_TYPES`, `SILHOUETTE_PRESETS`, `BENT_HIP_POSES`).** Patrz pełny opis w sekcji 2 powyżej. Decyzja użytkownika o krzywiźnie pośladków/lędźwi: **wariant A — wspólne suwaki + osobne korekty** dla póz ze zgiętym biodrem.
+  - Zakres **nie objęty** Etapem B (świadomie odłożony): suwaki twarzy i włosów — te zostają w Etapie C/D razem z pełną ruchomą kukłą, bo wymagają osobnej decyzji co do zakresu (edytor twarzy już istnieje w `design/edytor-postaci/`, do ew. przeniesienia tych elementów na wspólny silnik w kolejnym wątku).
+  - Drobne uwagi do ew. dopieszczenia przy okazji (zgłosić jeśli użytkownik zauważy): korekty `buttCorrect`/`lumbarCorrect` są obecnie dość subtelne wizualnie przy skrajnych wartościach ±1 — jeśli użytkownik chce mocniejszy efekt, zwiększyć mnożniki w `renderProfileUnified` (linie z komentarzem `bc4f`/`bcBent`/`bcSch`).
 
 - **ETAP C — Ruchoma kukła: pełny zestaw póz animatora + suwaki stawów (+ opcjonalny model 3D):**
   - Pozostałe pozy z kart `referencje/03-karta-animatora-12-poz-szczupla.jpg` i `referencje/04-karta-animatora-12-poz-kragla.jpg` oraz suwaki ręcznego ustawiania kątów stawów kukły (`POSES` / parametry kątowe).
