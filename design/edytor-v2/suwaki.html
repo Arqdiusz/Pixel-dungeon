@@ -436,7 +436,7 @@
 
   // ---------- Widok / Poza ----------
   const modeBtnsEl = document.getElementById('modeBtns');
-  const MODES = [['nude', 'Bez ubrania'], ['kukla', 'Kukła'], ['dressed', 'Ubranie'], ['both', 'Ubranie + Kukła']];
+  const MODES = [['nude', 'Bez ubrania'], ['kukla', 'Kukła'], ['dressed', 'Ubranie'], ['both', 'Bez ubrania + Kukła']];
   function drawModeBtns() {
     modeBtnsEl.innerHTML = MODES.map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${mode === k}">${n}</button>`).join('');
   }
@@ -470,9 +470,9 @@
       prof = E.renderProfile(rig, false);
       fLbl = 'Bez ubrania · Front'; pLbl = 'Bez ubrania · Profil';
     } else if (mode === 'both') {
-      front = E.renderFront(rig, true);
-      prof = E.renderProfile(rig, true);
-      fLbl = 'Ubranie · Front'; pLbl = 'Ubranie · Profil';
+      front = E.renderFront(rig, false);
+      prof = E.renderProfile(rig, false);
+      fLbl = 'Bez ubrania · Front'; pLbl = 'Bez ubrania · Profil';
       const pn2 = (E.POSES[poseKey] || E.POSES.stoi).n;
       document.getElementById('frontBox2').innerHTML = E.renderMannequin(rig, poseKey, false);
       document.getElementById('profBox2').innerHTML = E.renderMannequin(rig, poseKey, true);
