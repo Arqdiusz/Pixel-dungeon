@@ -1,8 +1,9 @@
 # Lista uwag do poprawy — Edytor Postaci v2 (`design/edytor-v2/`)
 
-> **Stan na 12.12.2026 (po commitach `04e8dee` i `271d2d3`)**
+> **Stan na 12.12.2026 (Etap A.2 wdrożony)**
 > Podgląd publiczny (GitHub Pages): https://arqdiusz.github.io/Pixel-dungeon/design/edytor-v2/
 > Główny kod: `design/edytor-v2/engine.js` (nie modyfikować `assets/js/*` ani `design/edytor-postaci/`!).
+> **Wszystkie 5 poprawek poniżej zostało wdrożonych w `engine.js` i zweryfikowanych na zrzutach ekranu z przeglądarki (`0` błędów JS).**
 
 ## Główne arkusze referencyjne (OBOWIĄZKOWO obejrzeć przez `view_file` przed kodowaniem!)
 - `design/edytor-v2/referencje/pozycje.jpg` — **główna referencja póz** (sylwetka szczupła, Front + Profil: `1. Stanie prosto`, `2. Kucanie`, `3. Pochylenie`, `4. Kucanie`, `5. Siedzenie`, `6. Na czworaka`).

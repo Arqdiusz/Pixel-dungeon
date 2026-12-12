@@ -355,24 +355,29 @@
       const yApex = yRef + sp.yApexOffset * yScale;
       const yMid = lerp(yTop, yBot, 0.50);
       const hSpan = yBot - yTop;
-      const rW = sp.halfW;
+      // Szerokość miseczki z przodu sprzężona z rozmiarem ORAZ projekcją z profilu (wg rodzaje_piersi.png):
+      // większa, mocniej wysunięta pierś jest z przodu szeroka i pełna u dołu, a nie wąską pionową „rurką”.
+      const rW = (4.2 + sp.sz * 6.0 + sp.proj * 0.32) * sp.width * (1 + sp.bell * 0.06);
+      const innerW = rW * lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14);
+      // Wewnętrzna krawędź tuż przy mostku, zewnętrzna sięga ku krawędzi klatki
+      const frontSep = (1.5 + sp.spread * 6.0 + innerW) / 0.80;
 
-      const spreadX = maxOuterHalfW ? Math.min(sp.centerSep, Math.max(4, (maxOuterHalfW - rW * 0.85) / 0.80)) : sp.centerSep;
+      const spreadX = maxOuterHalfW ? Math.min(frontSep, Math.max(4, (maxOuterHalfW - rW * 0.85) / 0.80)) : frontSep;
       const bx = cx + k * spreadX * 0.80;
       const tilt = k * (sp.spread * 16 + sp.droop * 4);
 
       // Profil szerokości góra/środek/dół dla wyraźnego rozróżnienia kształtów (Bell, Round, Tear Drop, Relaxed, Athletic, East-West)
       const topW = rW * lerp(0.74, 0.94, sp.fullTop) * (1 - sp.bell * 0.30);
       const midW = rW * (0.94 + sp.spread * 0.08);
-      const botW = rW * (0.76 + sp.bell * 0.24 + sp.droop * 0.06);
-      const innerW = rW * lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14);
+      // Pełny, zaokrąglony dół miseczki (rośnie z rozmiarem)
+      const botW = rW * (0.86 + sp.sz * 0.08 + sp.bell * 0.20 + sp.droop * 0.06);
 
       const rawPts = [
         [bx + k * topW * 0.85, yTop + hSpan * 0.04],
         [bx + k * midW * 1.02, lerp(yTop, yApex, 0.72)],
-        [bx + k * botW * 0.88, lerp(yApex, yBot, 0.52)],
+        [bx + k * botW * 0.92, lerp(yApex, yBot, 0.58)],
         [bx + k * (sp.spread * rW * 0.22), yBot],
-        [bx - k * botW * 0.68, lerp(yApex, yBot, 0.48)],
+        [bx - k * botW * 0.76, lerp(yApex, yBot, 0.54)],
         [bx - k * innerW, lerp(yTop, yApex, 0.65)]
       ];
 
@@ -464,7 +469,7 @@
   }
 
   // Rysuje całą rękę (bark -> ramię -> łokieć -> zwężane przedramię -> nadgarstek -> dłoń) jedną gładką ścieżką!
-  function drawOrganicArm(sh, elb, wr, rig, col, openShoulder = true, pass = 'both') {
+  function drawOrganicArm(sh, elb, wr, rig, col, openShoulder = true, pass = 'both', flatHand = null) {
     const u1x = elb[0] - sh[0], u1y = elb[1] - sh[1], L1 = Math.hypot(u1x, u1y) || 1;
     const t1x = u1x / L1, t1y = u1y / L1, n1x = t1y, n1y = -t1x;
     const u2x = wr[0] - elb[0], u2y = wr[1] - elb[1], L2 = Math.hypot(u2x, u2y) || 1;
@@ -485,13 +490,44 @@
       sideA.push([px + n2x * r, py + n2y * r]);
       sideB.push([px - n2x * r, py - n2y * r]);
     }
-    // Dłoń wyprofilowana na końcu nadgarstka (z lekkim kciukiem i zwężonymi palcami — nie kółko!)
+    // Dłoń wyprofilowana na końcu nadgarstka (albo płasko oparta na ziemi w pozycji Na czworaka)
     const hw = rig.handW, hl = hw * 2.05;
-    const hThumb = [wr[0] + t2x * hl * 0.42 + n2x * hw * 0.98, wr[1] + t2y * hl * 0.42 + n2y * hw * 0.98];
-    const hTip = [wr[0] + t2x * hl + n2x * hw * 0.12, wr[1] + t2y * hl + n2y * hw * 0.12];
-    const hBack = [wr[0] + t2x * hl * 0.55 - n2x * hw * 0.82, wr[1] + t2y * hl * 0.55 - n2y * hw * 0.82];
+    let handPts;
+    if (flatHand === 'forward') {
+      // Profil: dłoń oparta płasko poziomo na ziemi, palce skierowane w przód (+X)
+      const gY = wr[1] + rig.wristR * 0.95;
+      handPts = [
+        [wr[0] + rig.wristR * 0.9 + hl * 0.45, gY - 3.6],
+        [wr[0] + rig.wristR * 0.9 + hl * 1.35, gY - 2.2],
+        [wr[0] + rig.wristR * 0.9 + hl * 1.42, gY + 0.4],
+        [wr[0] + rig.wristR * 0.2, gY + 0.6],
+        [wr[0] - rig.wristR * 1.05, gY - 0.6]
+      ];
+    } else if (flatHand === 'outL' || flatHand === 'outR') {
+      // Front: dłoń oparta płasko na ziemi z palcami rozłożonymi lekko na zewnątrz
+      const k = flatHand === 'outR' ? 1 : -1;
+      const gY = wr[1] + rig.wristR * 0.9;
+      handPts = k > 0
+        ? [
+            [wr[0] + rig.wristR * 0.8 + hl * 0.55, gY - 2.6],
+            [wr[0] + rig.wristR * 0.8 + hl * 1.25, gY - 0.4],
+            [wr[0] + rig.wristR * 0.8 + hl * 0.95, gY + 1.4],
+            [wr[0] - rig.wristR * 0.8, gY + 1.0]
+          ]
+        : [
+            [wr[0] + rig.wristR * 0.8, gY + 1.0],
+            [wr[0] - rig.wristR * 0.8 - hl * 0.95, gY + 1.4],
+            [wr[0] - rig.wristR * 0.8 - hl * 1.25, gY - 0.4],
+            [wr[0] - rig.wristR * 0.8 - hl * 0.55, gY - 2.6]
+          ];
+    } else {
+      const hThumb = [wr[0] + t2x * hl * 0.42 + n2x * hw * 0.98, wr[1] + t2y * hl * 0.42 + n2y * hw * 0.98];
+      const hTip = [wr[0] + t2x * hl + n2x * hw * 0.12, wr[1] + t2y * hl + n2y * hw * 0.12];
+      const hBack = [wr[0] + t2x * hl * 0.55 - n2x * hw * 0.82, wr[1] + t2y * hl * 0.55 - n2y * hw * 0.82];
+      handPts = [hThumb, hTip, hBack];
+    }
 
-    const contour = [...sideA, hThumb, hTip, hBack, ...sideB.slice().reverse()];
+    const contour = [...sideA, ...handPts, ...sideB.slice().reverse()];
     const cap = [sh[0] - t1x * rig.armR * 0.85, sh[1] - t1y * rig.armR * 0.85];
     const closedD = polyCurve([cap, ...contour], true, 0.45);
     if (pass === 'outline') return `<path fill="none" stroke="${INK}" stroke-width="4" ${NS} d="${closedD}"/>`;
@@ -502,7 +538,7 @@
     // Zaokrąglony łuk mięśnia naramiennego u góry barku z otwartym, miękkim przejściem pod pachą (brak uciętych patyków!)
     const capTop = [sh[0] - t1x * rig.armR * 0.90 - n1x * rig.armR * 0.08, sh[1] - t1y * rig.armR * 0.90 - n1y * rig.armR * 0.08];
     const capFront = [sh[0] - t1x * rig.armR * 0.42 + n1x * rig.armR * 0.78, sh[1] - t1y * rig.armR * 0.42 + n1y * rig.armR * 0.78];
-    const strokePts = [...sideA.slice(1), hThumb, hTip, hBack, ...sideB.slice().reverse(), capTop, capFront];
+    const strokePts = [...sideA.slice(1), ...handPts, ...sideB.slice().reverse(), capTop, capFront];
     const strokeD = polyCurve(strokePts, false, 0.45);
     const fillD = strokeD + `L${f(sideA[1][0])} ${f(sideA[1][1])}Z`;
     return `<path fill="${col}" d="${fillD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}"/>`;
@@ -679,11 +715,11 @@
   // Dzięki temu 0° = ręka zwisa naturalnie w dół pod wpływem grawitacji (np. w Schylaniu się ręce wiszą PIONOWO W DÓŁ!).
   const POSES = {
     stoi:      { n: '1. Stanie prosto', tp: 0,  gp: 0,  armW: [3, 3],    armB: [0, 0],   el: [6, 6],   hip: [0, 0],     hipB: [0, 0],   kn: [0, 0],     ank: [0, 0] },
-    kucanie:   { n: '2. Kucanie',       tp: 24, gp: -16,armW: [26, 26],  armB: [-6, 6],  el: [18, 18], hip: [118, 118], hipB: [22, 22], kn: [138, 138], ank: [-20, -20] },
+    kucanie:   { n: '2. Kucanie',       tp: 24, gp: -16,armW: [32, 32],  armB: [-6, 6],  el: [12, 12], hip: [108, 108], hipB: [22, 22], kn: [148, 148], ank: [-40, -40] },
     schylanie: { n: '3. Pochylenie',    tp: 82, gp: -54,armW: [2, 2],    armB: [-2, 2],  el: [4, 4],   hip: [-4, -4],   hipB: [0, 0],   kn: [4, 4],     ank: [-4, -4] },
     kleczy:    { n: '4. Klęczenie',     tp: 3,  gp: 0,  armW: [10, 10],  armB: [2, -2],  el: [18, 18], hip: [2, 2],     hipB: [2, 2],   kn: [95, 95],   ank: [65, 65] },
     lawa:      { n: '5. Siedzenie',     tp: 2,  gp: 0,  armW: [24, 24],  armB: [2, -2],  el: [48, 48], hip: [88, 88],   hipB: [2, 2],   kn: [88, 88],   ank: [0, 0], bench: true },
-    czworaka:  { n: '6. Na czworaka',   tp: 86, gp: -62,armW: [4, 4],    armB: [0, 0],   el: [4, 4],   hip: [8, 8],     hipB: [0, 0],   kn: [92, 92],   ank: [70, 70] },
+    czworaka:  { n: '6. Na czworaka',   tp: 88, gp: -68,armW: [2, 2],    armB: [0, 0],   el: [2, 2],   hip: [-10, -10], hipB: [0, 0],   kn: [80, 80],   ank: [75, 75] },
     bieg:      { n: '7. Bieganie',      tp: 16, gp: -8, armW: [46, -34], armB: [5, -5],  el: [88, 82], hip: [54, -30],  hipB: [0, 0],   kn: [78, 92],   ank: [-10, 24] }
   };
 
@@ -879,21 +915,27 @@
     const dressed = mode === 'dressed', isKukla = mode === 'kukla';
     const CX = 100, skin = rig.C.look.skin || '#e6b894', farSkin = shadeHex(skin, 0.86), eq = rig.C.eq || {};
 
-    // Gęsty łańcuch kręgosłupa od miednicy (yC) po podstawę szyi (torsoTop) — 18 punktów!
+    // Gęsty łańcuch kręgosłupa od miednicy (yC) po podstawę szyi (torsoTop) — 16 punktów!
     const Nsp = 16;
     const spine = [];
-    let px = CX, py = rig.yC, curA = 0;
-    spine.push({ x: px, y: py, srcY: rig.yC, ang: 0 });
+    const isAllFours = poseKey === 'czworaka';
+    let px = CX, py = rig.yC, curA = isAllFours ? 78 : 0;
+    spine.push({ x: px, y: py, srcY: rig.yC, ang: curA });
     for (let i = 1; i <= Nsp; i++) {
       const t = i / Nsp;
       const srcY = lerp(rig.yC, rig.torsoTop, t);
       const prevY = lerp(rig.yC, rig.torsoTop, (i - 1) / Nsp);
       const dLen = prevY - srcY;
-      // Rozkład zgięcia kręgosłupa: płynnie od miednicy przez lędźwie po klatkę (bez przeregulowania!)
-      const w = (P0.tp >= 45)
-        ? ((t < 0.72) ? (1.18 / Nsp) : (0.50 / Nsp))
-        : ((t < 0.78) ? (1.28 / Nsp) : (0.15 / Nsp));
-      curA = Math.min(P0.tp, curA + P0.tp * w);
+      if (isAllFours) {
+        // Na czworaka: poziomy grzbiet (barki na zbliżonej wysokości do bioder, lekkie wygięcie lędźwi)
+        curA = lerp(80, 92, sstep(0, 1, t)) - 4 * Math.sin(t * Math.PI);
+      } else {
+        // Rozkład zgięcia kręgosłupa: płynnie od miednicy przez lędźwie po klatkę (bez przeregulowania!)
+        const w = (P0.tp >= 45)
+          ? ((t < 0.72) ? (1.18 / Nsp) : (0.50 / Nsp))
+          : ((t < 0.78) ? (1.28 / Nsp) : (0.15 / Nsp));
+        curA = Math.min(P0.tp, curA + P0.tp * w);
+      }
       px += Math.sin(curA * rad) * dLen;
       py -= Math.cos(curA * rad) * dLen;
       spine.push({ x: px, y: py, srcY, ang: curA });
@@ -911,7 +953,7 @@
       const nx = Math.cos(s0.ang * rad), ny = Math.sin(s0.ang * rad);
       const t = i / Nsp;
       // W głębokim skłonie delikatnie łagodzimy promień przy samym zawiasie bioder, aby brzuch nie zawijał się w pętlę
-      const bendTaper = (P0.tp >= 45) ? lerp(0.55, 0.92, sstep(0.0, 0.45, t)) : 1.0;
+      const bendTaper = (P0.tp >= 45) ? lerp(0.55, 0.94, sstep(0.0, 0.45, t)) : 1.0;
       const fR = rig.torsoFrontAt(s0.srcY) * bendTaper;
       const bR = rig.torsoBackAt(s0.srcY);
       frontEnv.push([s0.x + nx * fR, s0.y + ny * fR]);
@@ -943,10 +985,6 @@
     frontEnv.push(neckHeadF);
     backEnv.push(neckHeadB);
 
-    const pelvisCap = [CX + 1, rig.yC + 8];
-    const torsoPts = [...backEnv.slice().reverse(), pelvisCap, ...frontEnv];
-    const torsoD = polyCurve(torsoPts, true, 0.48);
-
     // Klatka na wysokości yA (do dokładnego osadzenia tych samych piersi w Bez ubrania i Kukle!)
     const idxA = Math.round(((rig.yC - rig.yA) / (rig.yC - rig.torsoTop)) * Nsp);
     const chNode = spine[clamp(idxA, 0, Nsp)];
@@ -964,7 +1002,29 @@
       const ank = [kn[0] + Math.sin(kA * rad) * L2, kn[1] + Math.cos(kA * rad) * L2];
       return { hip: hipJoint, kn, ank, fDir, tA };
     };
+    const L0 = calcLeg(0), L1 = calcLeg(1);
+
+    // Poprawka 1: dół miednicy zamknięty wzdłuż kąta uda L0.tA (zawsze schowany w udzie, zero cypelka!)
+    const pelvisCap = [
+      hipJoint[0] + Math.sin(L0.tA * rad) * 4.5,
+      hipJoint[1] + Math.cos(L0.tA * rad) * 4.5
+    ];
+    // W Na czworaka zaokrąglamy tylny łuk pośladka w przejściu do pionowego uda (bez schodka)
+    const allFoursButt = isAllFours
+      ? [[CX - rig.torsoBackAt(rig.yButt) * 0.68, rig.yC - rig.thighR0 * 0.45], [CX - rig.thighR0 * 0.96, rig.yC + 4]]
+      : [];
+    const torsoPts = [...backEnv.slice().reverse(), ...allFoursButt, pelvisCap, ...frontEnv];
+    const torsoD = polyCurve(torsoPts, true, 0.48);
+
     const calcArm = idx => {
+      if (isAllFours) {
+        // Na czworaka: ramię pionowo od barku do poziomu ziemi pod kolanem, dłoń płasko w przód
+        const groundY = L0.kn[1] + rig.kn * 0.92;
+        const wrY = groundY - rig.wristR * 0.95;
+        const wr = [shJoint[0] + 2.5, wrY];
+        const elb = [lerp(shJoint[0], wr[0], 0.5) - 1.5, lerp(shJoint[1], wr[1], 0.5)];
+        return { sh: shJoint, elb, wr };
+      }
       // Kąt ramienia armW jest względem PIONU W DÓŁ (0° = wisi pionowo w dół jak w Schylaniu się!)
       const uA = P0.armW[idx], eA = uA + P0.el[idx];
       const L1 = rig.armLen * 0.47, L2 = rig.armLen * 0.42;
@@ -973,7 +1033,7 @@
       return { sh: shJoint, elb, wr };
     };
 
-    const L0 = calcLeg(0), L1 = calcLeg(1), A0 = calcArm(0), A1 = calcArm(1);
+    const A0 = calcArm(0), A1 = calcArm(1);
     const sameLegs = Math.abs(P0.hip[0] - P0.hip[1]) < 2 && Math.abs(P0.kn[0] - P0.kn[1]) < 2;
     const sameArms = Math.abs(P0.armW[0] - P0.armW[1]) < 2 && Math.abs(P0.el[0] - P0.el[1]) < 2;
 
@@ -996,10 +1056,14 @@
     }
 
     s += `<g transform="translate(${f(dx)} ${f(dy)})">`;
-    if (!sameArms) s += drawOrganicArm(A1.sh, A1.elb, A1.wr, rig, farSkin, true);
+    if (!sameArms) s += drawOrganicArm(A1.sh, A1.elb, A1.wr, rig, farSkin, true, 'both', isAllFours ? 'forward' : null);
     if (!sameLegs) s += drawOrganicLegSide(L1.hip, L1.kn, L1.ank, L1.fDir, rig, farSkin, false);
 
-    s += `<g transform="translate(${f(headCenter[0])} ${f(headCenter[1])}) rotate(${f(headA)})">${H.back}</g>`;
+    // Poprawka 5: przy pochylonej głowie tylne włosy leżą wzdłuż karku na plecach zamiast wchodzić w szyję/klatkę
+    const hairBackA = (P0.tp >= 45 && (rig.C.look.style === 'long' || rig.C.look.style === 'wavy' || rig.C.look.style === 'braid'))
+      ? Math.max(headA, isAllFours ? 50 : 44)
+      : headA;
+    s += `<g transform="translate(${f(headCenter[0])} ${f(headCenter[1])}) rotate(${f(hairBackA)})">${H.back}</g>`;
 
     // Dwuprzebiegowy ciągły obrys (zero szwów na biodrze, kroczu, kolanie i barku!)
     if (!dressed) {
@@ -1008,15 +1072,34 @@
       s += `<path fill="${skin}" d="${torsoD}"/>`;
       s += drawOrganicLegSide(L0.hip, L0.kn, L0.ank, L0.fDir, rig, skin, true, 'fill');
       s += drawOrganicLegSide(L0.hip, L0.kn, L0.ank, L0.fDir, rig, skin, true, 'crease');
+      // Poprawka 3 (Kucanie Profil): czytelne wewnętrzne linie zgięcia udo–łydka oraz udo–brzuch
+      if (poseKey === 'kucanie') {
+        const u1x = L0.kn[0] - L0.hip[0], u1y = L0.kn[1] - L0.hip[1], len1 = Math.hypot(u1x, u1y) || 1;
+        const tx = u1x / len1, ty = u1y / len1, nx = ty, ny = -tx;
+        // Linia udo–łydka (od tyłu kolana w głąb pod udo ku pośladkowi)
+        const c1x = L0.kn[0] - tx * rig.kn * 0.45 - nx * rig.kn * 0.35;
+        const c1y = L0.kn[1] - ty * rig.kn * 0.45 - ny * rig.kn * 0.35;
+        const c2x = lerp(L0.hip[0], L0.kn[0], 0.25) - nx * rig.thighR0 * 0.42;
+        const c2y = lerp(L0.hip[1], L0.kn[1], 0.25) - ny * rig.thighR0 * 0.42;
+        s += `<path fill="none" stroke="${INK}" stroke-opacity=".72" stroke-width="1.75" ${NS} d="M${f(c1x)} ${f(c1y)}Q${f((c1x + c2x) * 0.5)} ${f((c1y + c2y) * 0.5 + 2)} ${f(c2x)} ${f(c2y)}"/>`;
+        // Linia udo–brzuch (fałd pachwiny/podbrzusza nad zgiętym udem)
+        const g1x = lerp(L0.hip[0], L0.kn[0], 0.62) + nx * rig.thighR0 * 0.72;
+        const g1y = lerp(L0.hip[1], L0.kn[1], 0.62) + ny * rig.thighR0 * 0.72;
+        const g2x = L0.hip[0] + nx * rig.thighR0 * 0.52 - 2;
+        const g2y = L0.hip[1] + ny * rig.thighR0 * 0.52 - 2;
+        s += `<path fill="none" stroke="${INK}" stroke-opacity=".68" stroke-width="1.65" ${NS} d="M${f(g1x)} ${f(g1y)}Q${f((g1x + g2x) * 0.5)} ${f((g1y + g2y) * 0.5 - 2)} ${f(g2x)} ${f(g2y)}"/>`;
+      }
       // Delikatny fałd pod pośladkiem (jak na wzorcach animatora / pozycje.jpg)
-      if (Math.abs(L0.tA) < 18) {
+      if (Math.abs(L0.tA) < 18 && !isAllFours) {
         const bx = CX - rig.torsoBackAt(rig.yC + 2);
         s += `<path fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="1.4" ${NS} d="M${f(bx + 0.8)} ${f(rig.yC + 3)}q5 2.2 9 .5"/>`;
       }
       // Piersi: w głębokim skłonie (Pochylenie / Na czworaka) zwisają PIONOWO W DÓŁ zgodnie z grawitacją!
       if (P0.tp >= 45) {
-        const chF = rig.torsoFrontAt(chNode.srcY) * lerp(0.55, 0.92, sstep(0.0, 0.45, (rig.yC - chNode.srcY) / (rig.yC - rig.torsoTop)));
-        const brOrigin = [chNode.x + Math.cos(chNode.ang * rad) * chF * 0.88, chNode.y + Math.sin(chNode.ang * rad) * chF * 0.88];
+        const chF = rig.torsoFrontAt(chNode.srcY) * lerp(0.55, 0.94, sstep(0.0, 0.45, (rig.yC - chNode.srcY) / (rig.yC - rig.torsoTop)));
+        // W Na czworaka przesuwamy pierś lekko w tył za pionowe ramię, aby była czysto widoczna (wg pozycje.jpg #6)
+        const backShift = isAllFours ? -rig.armR * 1.15 : 0;
+        const brOrigin = [chNode.x + Math.cos(chNode.ang * rad) * chF * 0.88 + backShift, chNode.y + Math.sin(chNode.ang * rad) * chF * 0.88];
         s += buildBreastSVG(rig, 'profile', skin, { gravity: true, chestOrigin: brOrigin });
       } else {
         s += buildBreastSVG(rig, 'profile', skin, { chestAngDeg: chNode.ang, chestOrigin: [chNode.x, chNode.y] });
@@ -1070,7 +1153,7 @@
 
     s += `<g transform="translate(${f(headCenter[0])} ${f(headCenter[1])}) rotate(${f(headA)})">${H.face}</g>`;
     const armCol = dressed ? (eq.rolled ? skin : (eq.col || '#8a3b2e')) : skin;
-    s += drawOrganicArm(A0.sh, A0.elb, A0.wr, rig, armCol, true);
+    s += drawOrganicArm(A0.sh, A0.elb, A0.wr, rig, armCol, true, 'both', isAllFours ? 'forward' : null);
     if (dressed && eq.rolled) {
       const mx = lerp(A0.sh[0], A0.elb[0], 0.85), my = lerp(A0.sh[1], A0.elb[1], 0.85);
       s += `<path fill="${eq.col || '#8a3b2e'}" stroke="${INK}" stroke-width="1.9" ${NS} d="M${f(A0.sh[0] - rig.armR)} ${f(A0.sh[1])}L${f(mx - rig.foreR)} ${f(my)}L${f(mx + rig.foreR)} ${f(my)}L${f(A0.sh[0] + rig.armR)} ${f(A0.sh[1])}Z"/>`;
@@ -1085,23 +1168,36 @@
     const P0 = POSES[poseKey] || POSES.stoi;
     const CX = 100, skin = rig.C.look.skin || '#e6b894', farSkin = shadeHex(skin, 0.86);
 
-    // 0) Na czworaka z przodu (6. Na czworaka wg pozycje.jpg)
+    // 0) Na czworaka z przodu (6. Na czworaka wg pozycje.jpg i pozycje_-_grubsza_postac.png)
     if (poseKey === 'czworaka') {
-      const { xK } = buildStandingLegsFrontPoints(rig);
-      const yKnee = rig.grd - rig.kn * 0.65;
-      const yBack = rig.grd - rig.armLen * 0.78 - 10;
+      const yKnee = rig.grd - rig.kn * 0.85;
+      const yBack = rig.grd - rig.armLen * 0.72 - 8;
       const yChest = yBack + 12;
-      const outerW = Math.max(rig.sh * 0.94, rig.hp * 0.86);
-      const kneeSpread = Math.max(xK, rig.hp * 0.56);
+      const outerW = Math.max(rig.sh * 0.94, rig.hp * 0.84);
+      // Kolana/uda blisko siebie pośrodku między rękami (z pionową linią styku pośrodku)
+      const kneeSpread = rig.kn * 0.94 + 1.0;
       const H = drawHead(rig, false, { dressed: false, pitchDeg: 18 });
+      const headY = yBack - 6;
 
       let s = `<ellipse fill="#000" opacity=".17" cx="100" cy="${rig.grd + 2}" rx="${f(outerW + 18)}" ry="5.5"/>`;
-      // Kolana i golenie w tle
+      // Poprawka 4: tylne włosy ZAWSZE za barkami/grzbietem (nigdy nie zasłaniają klatki i piersi!)
+      s += `<g transform="translate(100 ${f(headY)})">${H.back}</g>`;
+
+      // Kolana i uda pośrodku między rękami (dwa obłe kolana stykające się pośrodku)
       for (const k of [-1, 1]) {
         const kx = CX + k * kneeSpread;
-        s += `<ellipse fill="${farSkin}" stroke="${INK}" stroke-width="2" cx="${f(kx)}" cy="${f(yKnee)}" rx="${f(rig.kn * 1.12)}" ry="${f(rig.kn * 1.25)}"/>`;
+        const thighD = polyCurve([
+          [kx - k * rig.kn * 0.85, yKnee - rig.kn * 1.4],
+          [kx + k * rig.kn * 0.95, yKnee - rig.kn * 1.2],
+          [kx + k * rig.kn * 1.02, yKnee + rig.kn * 0.2],
+          [kx + k * rig.kn * 0.55, rig.grd - 1],
+          [kx - k * rig.kn * 0.65, rig.grd - 1],
+          [kx - k * rig.kn * 0.92, yKnee + rig.kn * 0.1]
+        ], true, 0.45);
+        s += `<path fill="${farSkin}" stroke="${INK}" stroke-width="2" ${NS} d="${thighD}"/>`;
       }
-      // Poziomy grzbiet / barki + zwisające ręce (dwuprzebiegowo bez szwów!)
+      // Poziomy grzbiet / barki + zwisający brzuch (u pełniejszych postaci) + pionowe ręce (dwuprzebiegowo bez szwów!)
+      const bellyHang = rig.bel > 0.18 ? (4 + rig.bel * 14) : 0;
       const backPts = [
         [CX - outerW * 0.88, yChest + 14],
         [CX - outerW, yChest - 2],
@@ -1110,35 +1206,36 @@
         [CX + outerW * 0.78, yBack + 2],
         [CX + outerW, yChest - 2],
         [CX + outerW * 0.88, yChest + 14],
-        [CX, yChest + 22]
+        [CX + outerW * 0.52, yChest + 22 + bellyHang * 0.5],
+        [CX, yChest + 24 + bellyHang],
+        [CX - outerW * 0.52, yChest + 22 + bellyHang * 0.5]
       ];
       const backD = polyCurve(backPts, true, 0.46);
       const armSegs = [-1, 1].map(k => {
-        const sx = CX + k * (outerW - rig.armR * 0.85), sy = yChest - 1;
-        const ex = sx + k * 0.8, ey = lerp(sy, rig.grd - 6, 0.52);
-        const wx = sx + k * 1.5, wy = rig.grd - 7;
-        return { sx, sy, ex, ey, wx, wy };
+        const sx = CX + k * (outerW - rig.armR * 0.82), sy = yChest - 1;
+        const ex = sx + k * 0.8, ey = lerp(sy, rig.grd - 4, 0.52);
+        const wx = sx + k * 1.4, wy = rig.grd - rig.wristR * 0.95;
+        return { k, sx, sy, ex, ey, wx, wy };
       });
       // Pass 1: obrys
       s += `<path fill="none" stroke="${INK}" stroke-width="4" ${NS} d="${backD}"/>`;
-      for (const A of armSegs) s += drawOrganicArm([A.sx, A.sy], [A.ex, A.ey], [A.wx, A.wy], rig, skin, false, 'outline');
+      for (const A of armSegs) s += drawOrganicArm([A.sx, A.sy], [A.ex, A.ey], [A.wx, A.wy], rig, skin, false, 'outline', A.k < 0 ? 'outL' : 'outR');
       // Pass 2: wypełnienie
       s += `<path fill="${skin}" d="${backD}"/>`;
-      for (const A of armSegs) s += drawOrganicArm([A.sx, A.sy], [A.ex, A.ey], [A.wx, A.wy], rig, skin, false, 'fill');
+      for (const A of armSegs) s += drawOrganicArm([A.sx, A.sy], [A.ex, A.ey], [A.wx, A.wy], rig, skin, false, 'fill', A.k < 0 ? 'outL' : 'outR');
 
       // Piersi zwisające pionowo w dół między rękami!
       const armInnerLimit = Math.max(10, outerW - rig.armR * 1.55);
       if (rig.fem && rig.bust > 0.05) {
-        s += buildBreastSVG(rig, 'front', skin, { gravity: true, cx: CX, yRef: yChest + 11, yScale: 0.92, maxOuterHalfW: armInnerLimit });
+        s += buildBreastSVG(rig, 'front', skin, { gravity: true, cx: CX, yRef: yChest + 10, yScale: 0.90, maxOuterHalfW: armInnerLimit });
       }
-      // Głowa podniesiona, patrzy w przód
-      const headY = yBack - 6;
-      s += `<g transform="translate(100 ${f(headY)})">${H.back}${H.face}</g>`;
+      // Twarz na wierzchu (podniesiona, patrzy w przód)
+      s += `<g transform="translate(100 ${f(headY)})">${H.face}</g>`;
       return `<svg viewBox="0 -10 200 302" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100 ${rig.grd}) scale(${f(rig.sc)}) translate(-100 ${-rig.grd})">${s}</g></svg>`;
     }
 
-    // 1) Głęboki skłon (3. Pochylenie wg pozycje.jpg):
-    // Proste nogi w tle, obła kopuła grzbietu/barków, piersi zwisające PIONOWO W DÓŁ pod brodą (z przerwą pośrodku), długie ręce pionowo w dół!
+    // 1) Głęboki skłon (3. Pochylenie wg pozycje.jpg i pozycje_-_grubsza_postac.png):
+    // Proste nogi w tle, obła kopuła grzbietu/barków, włosy ZAWSZE za plecami, piersi zwisające PIONOWO W DÓŁ pod brodą!
     if (P0.tp >= 65) {
       const { outLeg, inLeg, xA } = buildStandingLegsFrontPoints(rig);
       const Lleg = outLeg.map(([x, y]) => [CX - x, y]);
@@ -1152,6 +1249,7 @@
       const topBackY = rig.yH - 28;
       const hipW = rig.torsoWidthAt(rig.yH);
       const outerW = Math.max(hipW * 0.98, rig.sh * 0.96);
+      const bellyHang = rig.bel > 0.18 ? (3 + rig.bel * 11) : 0;
       const backArchPts = [
         [CX - hipW, rig.yH + 2],
         [CX - outerW, lerp(topBackY, rig.yH, 0.52)],
@@ -1162,9 +1260,9 @@
         [CX + outerW * 0.86, topBackY + 7],
         [CX + outerW, lerp(topBackY, rig.yH, 0.52)],
         [CX + hipW, rig.yH + 2],
-        [CX + hipW * 0.55, rig.yC + 4],
-        [CX, rig.yC + 6],
-        [CX - hipW * 0.55, rig.yC + 4]
+        [CX + hipW * 0.55, rig.yC + 4 + bellyHang * 0.4],
+        [CX, rig.yC + 6 + bellyHang],
+        [CX - hipW * 0.55, rig.yC + 4 + bellyHang * 0.4]
       ];
       const backD = polyCurve(backArchPts, true, 0.48);
 
@@ -1175,8 +1273,13 @@
         return { sx, sy, ex, ey, wx, wy };
       });
 
+      const H = drawHead(rig, false, { dressed: false, pitchDeg: 22 });
+      const headY = topBackY - 2;
+
       let s = `<ellipse fill="#000" opacity=".17" cx="100" cy="${rig.grd + 2}" rx="${f(Math.max(32, xA + rig.an + 14))}" ry="5.5"/>`;
       s += `<path fill="${skin}" stroke="${INK}" stroke-width="2" ${NS} d="${legsD}"/>`;
+      // Poprawka 5: tylne włosy POD obrysem barków/grzbietu (włosy spływają po plecach, nigdy na klatkę i piersi!)
+      s += `<g transform="translate(100 ${f(headY)})">${H.back}</g>`;
       // Dwuprzebiegowe połączenie grzbietu i wiszących rąk (zero szwów na barkach!)
       s += `<path fill="none" stroke="${INK}" stroke-width="4" ${NS} d="${backD}"/>`;
       for (const A of armSegs) s += drawOrganicArm([A.sx, A.sy], [A.ex, A.ey], [A.wx, A.wy], rig, skin, false, 'outline');
@@ -1186,12 +1289,10 @@
       // Zwisające pionowo w dół piersi WYRAŹNIE PONIŻEJ brody, dwa wory z przerwą pośrodku (wg pozycje.jpg #3)!
       const armInnerLimit = Math.max(10, outerW - rig.armR * 1.50);
       if (rig.fem && rig.bust > 0.05) {
-        s += buildBreastSVG(rig, 'front', skin, { gravity: true, cx: CX, yRef: topBackY + 28, yScale: 0.94, maxOuterHalfW: armInnerLimit });
+        s += buildBreastSVG(rig, 'front', skin, { gravity: true, cx: CX, yRef: topBackY + 26, yScale: 0.94, maxOuterHalfW: armInnerLimit });
       }
-      // Głowa uniesiona lekko nad barkami (nie zasłania piersi!)
-      const H = drawHead(rig, false, { dressed: false, pitchDeg: 22 });
-      const headY = topBackY - 2;
-      s += `<g transform="translate(100 ${f(headY)})">${H.back}${H.face}</g>`;
+      // Twarz na wierzchu (uniesiona lekko nad barkami, nie zasłania piersi!)
+      s += `<g transform="translate(100 ${f(headY)})">${H.face}</g>`;
       return `<svg viewBox="0 -10 200 302" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100 ${rig.grd}) scale(${f(rig.sc)}) translate(-100 ${-rig.grd})">${s}</g></svg>`;
     }
 
@@ -1240,89 +1341,95 @@
       return `<svg viewBox="0 -10 200 302" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100 ${rig.grd}) scale(${f(rig.sc)}) translate(-100 ${-rig.grd})">${s}</g></svg>`;
     }
 
-    // 3) Kucanie z przodu (2. Kucanie Front) — kolana szeroko na boki, łydki schodzą pionowo do rozstawionych stóp (ZERO skrzyżowanych nóg!), ramiona oparte przed kolanami
+    // 3) Kucanie z przodu (2. Kucanie Front wg pozycje.jpg i pozycje_-_grubsza_postac.png):
+    // Ręce szeroko na boki na zewnątrz kolan (odsłaniają piersi i okrągły brzuch z pępkiem), zwężona goleń ku kostce i linia zgięcia udo–łydka!
     if (poseKey === 'kucanie') {
       const cosT = 0.86;
       const mapY = y => rig.yC - (rig.yC - y) * cosT;
       const headY = mapY(rig.headCY);
-      const footY = rig.yC + 28;
+      const footY = rig.yC + 30;
       const dy = rig.grd - footY;
 
       const tOut = [[rig.nw * 0.94, headY + rig.headH * 0.60]];
       for (let y = rig.torsoTop - 2; y <= rig.yH; y += 5) tOut.push([rig.torsoWidthAt(y), mapY(y)]);
       const Ltor = tOut.map(([x, y]) => [CX - x, y]);
       const Rtor = tOut.slice().reverse().map(([x, y]) => [CX + x, y]);
-      const groinW = Math.max(6, rig.wa * 0.36);
-      const torsoD = polyCurve([...Ltor, [CX - rig.hp * 0.75, rig.yC + 4], [CX - groinW, rig.yC + 9], [CX, rig.yC + 10], [CX + groinW, rig.yC + 9], [CX + rig.hp * 0.75, rig.yC + 4], ...Rtor], true, 0.45);
+      const groinW = Math.max(6, rig.wa * 0.38);
+      const torsoD = polyCurve([...Ltor, [CX - rig.hp * 0.72, rig.yC + 4], [CX - groinW, rig.yC + 10], [CX, rig.yC + 11.5], [CX + groinW, rig.yC + 10], [CX + rig.hp * 0.72, rig.yC + 4], ...Rtor], true, 0.45);
 
       const H = drawHead(rig, false, { dressed: false });
-      const xFoot = Math.max(12, rig.hp * 0.56);
-      const xKnee = Math.max(rig.hp + rig.thighR0 * 0.62, rig.sh + rig.thighR0 * 0.45);
-      const yKnee = rig.yC - 11;
+      const xFoot = Math.max(13, rig.hp * 0.54);
+      const xKnee = Math.max(rig.hp + rig.thighR0 * 0.72, rig.sh + rig.thighR0 * 0.60);
+      const yKnee = rig.yC - 8;
 
-      let s = `<ellipse fill="#000" opacity=".18" cx="100" cy="${rig.grd + 2}" rx="${f(xKnee + 12)}" ry="5.5"/>`;
+      let s = `<ellipse fill="#000" opacity=".18" cx="100" cy="${rig.grd + 2}" rx="${f(xKnee + 14)}" ry="5.5"/>`;
       s += `<g transform="translate(0 ${f(dy)})">`;
       s += `<g transform="translate(100 ${f(headY)})">${H.back}</g>`;
 
       const legParts = [-1, 1].map(k => {
-        const hx = CX + k * (rig.hp * 0.68), hy = rig.yC + 7;
+        const hx = CX + k * (rig.hp * 0.62), hy = rig.yC + 7;
         const kx = CX + k * xKnee, ky = yKnee;
-        const ax = CX + k * xFoot, ay = footY - 5.5;
+        const ax = CX + k * xFoot, ay = footY - 6.0;
         const thighD = polyCurve([
-          [CX + k * (groinW * 0.7), rig.yC + 2],
-          [lerp(CX, kx, 0.55), lerp(rig.yC + 1, ky - rig.kn * 0.85, 0.55)],
+          [CX + k * (groinW * 0.65), rig.yC + 2],
+          [lerp(CX, kx, 0.56), lerp(rig.yC - 2, ky - rig.kn * 0.92, 0.58)],
           [kx, ky - rig.kn * 0.95],
           [kx + k * rig.kn * 0.85, ky + 1],
-          [kx + k * rig.kn * 0.45, ky + rig.kn * 1.15],
-          [hx + k * rig.thighR0 * 0.35, hy + 4],
-          [CX + k * (groinW * 0.8), rig.yC + 8]
+          [kx + k * rig.kn * 0.35, ky + rig.kn * 1.05],
+          [hx + k * rig.thighR0 * 0.32, hy + 4],
+          [CX + k * (groinW * 0.75), rig.yC + 9]
         ], true, 0.46);
+        // Wyraźnie zwężana goleń od kolana w dół i do środka ku wąskiej kostce
         const shinD = polyCurve([
-          [kx - k * rig.kn * 0.72, ky + 2],
-          [kx + k * rig.kn * 0.68, ky + 1],
-          [kx + k * (rig.cf * 0.82), lerp(ky, ay, 0.42)],
-          [ax + k * rig.an * 0.95, ay],
-          [ax - k * rig.an * 0.95, ay],
-          [lerp(kx - k * rig.kn * 0.72, ax - k * rig.an * 0.95, 0.48), lerp(ky + 2, ay, 0.48)]
+          [kx - k * rig.kn * 0.55, ky + rig.kn * 0.45],
+          [kx + k * rig.kn * 0.58, ky + rig.kn * 0.35],
+          [lerp(kx + k * rig.kn * 0.42, ax + k * rig.an * 0.85, 0.45), lerp(ky + rig.kn * 0.45, ay, 0.48)],
+          [ax + k * rig.an * 0.82, ay],
+          [ax - k * rig.an * 0.82, ay],
+          [lerp(kx - k * rig.kn * 0.55, ax - k * rig.an * 0.85, 0.48), lerp(ky + rig.kn * 0.55, ay, 0.52)]
         ], true, 0.45);
-        return { k, thighD, shinD, ax, fx: ax + k * 2, fy: footY - 3, kx, ky };
+        // Wewnętrzna linia zgięcia oddzielająca spód uda od schowanej pod nim łydki
+        const creaseD = `M${f(kx + k * rig.kn * 0.32)} ${f(ky + rig.kn * 0.72)}Q${f(lerp(kx, hx, 0.48))} ${f(lerp(ky + rig.kn * 0.95, hy + 3, 0.5))} ${f(hx + k * rig.thighR0 * 0.22)} ${f(hy + 2)}`;
+        return { k, thighD, shinD, creaseD, ax, fx: ax + k * 2.5, fy: footY - 3, kx, ky };
       });
 
+      // Ręce szeroko na boki na zewnątrz kolan (odsłaniają w całości piersi i brzuch!)
       const armSegs = [-1, 1].map(k => {
         const sx = CX + k * rig.shX, sy = mapY(rig.shY);
-        const ex = CX + k * (xFoot + 3.5), ey = yKnee + 2;
-        const wx = CX + k * (xFoot - 3.0), wy = footY - 12;
+        const ex = CX + k * (xKnee + rig.armR * 0.15), ey = lerp(sy, yKnee, 0.56);
+        const wx = CX + k * (xKnee + rig.kn * 0.65), wy = yKnee + rig.kn * 0.45;
         return { sx, sy, ex, ey, wx, wy };
       });
 
-      // Pass 1: wspólny obrys zewnętrzny (zero szwów na biodrach, kolanach, kostkach i barkach!)
+      // Pass 1: wspólny obrys zewnętrzny (tułów + ręce na zewnątrz + nogi + stopy)
+      for (const A of armSegs) s += drawOrganicArm([A.sx, A.sy], [A.ex, A.ey], [A.wx, A.wy], rig, skin, false, 'outline');
       s += `<path fill="none" stroke="${INK}" stroke-width="4" ${NS} d="${torsoD}"/>`;
       for (const L of legParts) {
-        s += `<path fill="none" stroke="${INK}" stroke-width="4" ${NS} d="${L.thighD}"/>`;
         s += `<path fill="none" stroke="${INK}" stroke-width="4" ${NS} d="${L.shinD}"/>`;
-        s += `<ellipse fill="none" stroke="${INK}" stroke-width="4" cx="${f(L.fx)}" cy="${f(L.fy)}" rx="${f(rig.an * 1.42)}" ry="${f(rig.an * 0.78)}"/>`;
+        s += `<ellipse fill="none" stroke="${INK}" stroke-width="4" cx="${f(L.fx)}" cy="${f(L.fy)}" rx="${f(rig.an * 1.38)}" ry="${f(rig.an * 0.74)}"/>`;
+        s += `<path fill="none" stroke="${INK}" stroke-width="4" ${NS} d="${L.thighD}"/>`;
       }
       // Pass 2: czyste wypełnienie
-      s += `<path fill="${skin}" d="${torsoD}"/>`;
+      for (const A of armSegs) s += drawOrganicArm([A.sx, A.sy], [A.ex, A.ey], [A.wx, A.wy], rig, skin, false, 'fill');
       for (const L of legParts) {
         s += `<path fill="${skin}" d="${L.shinD}"/>`;
-        s += `<ellipse fill="${skin}" cx="${f(L.fx)}" cy="${f(L.fy)}" rx="${f(rig.an * 1.42)}" ry="${f(rig.an * 0.78)}"/>`;
-        s += `<path fill="${skin}" d="${L.thighD}"/>`;
+        s += `<ellipse fill="${skin}" cx="${f(L.fx)}" cy="${f(L.fy)}" rx="${f(rig.an * 1.38)}" ry="${f(rig.an * 0.74)}"/>`;
       }
-      // Subtelne fałdy zgięcia kolan/pachwin
+      s += `<path fill="${skin}" d="${torsoD}"/>`;
       for (const L of legParts) {
-        s += `<path fill="none" stroke="${INK}" stroke-opacity="0.38" stroke-width="1.35" ${NS} d="M${f(L.kx - L.k * rig.kn * 0.45)} ${f(L.ky + rig.kn * 0.3)}q${f(L.k * rig.kn * 0.35)} 2 ${f(L.k * rig.kn * 0.7)} -1"/>`;
+        s += `<path fill="${skin}" d="${L.thighD}"/>`;
+        // Czytelna linia zgięcia oddzielająca spód uda od schowanej pod nim łydki
+        s += `<path fill="none" stroke="${INK}" stroke-opacity="0.72" stroke-width="1.65" ${NS} d="${L.creaseD}"/>`;
       }
+      // Pępek i okrągły łuk brzucha
+      s += `<path fill="none" stroke="${INK}" stroke-opacity=".45" stroke-width="1.25" ${NS} d="M${CX - 1} ${f(mapY(lerp(rig.yW, rig.yBel, 0.65)))}q1 1.4 2 0"/>`;
       if (rig.bel > 0.16) {
-        const bw = Math.min(rig.hp * 0.76, rig.wa * 0.65 + rig.bel * 10);
-        const by = rig.yC - 3;
-        s += `<path fill="none" stroke="${INK}" stroke-opacity=".42" stroke-width="1.35" ${NS} d="M${f(CX - bw)} ${f(by - 2)}Q${CX} ${f(by + 4 + rig.bel * 8)} ${f(CX + bw)} ${f(by - 2)}"/>`;
+        const bw = Math.min(rig.hp * 0.78, rig.wa * 0.68 + rig.bel * 10);
+        const by = rig.yC - 2;
+        s += `<path fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="1.45" ${NS} d="M${f(CX - bw)} ${f(by - 2)}Q${CX} ${f(by + 5 + rig.bel * 9)} ${f(CX + bw)} ${f(by - 2)}"/>`;
       }
       if (rig.fem && rig.bust > 0.05) s += buildBreastSVG(rig, 'front', skin, { cx: CX, yRef: mapY(rig.yA), yScale: cosT });
 
-      // Ramiona opuszczone z przodu po wewnętrznej stronie kolan (jak na karcie 2. Kucanie!)
-      for (const A of armSegs) s += drawOrganicArm([A.sx, A.sy], [A.ex, A.ey], [A.wx, A.wy], rig, skin, false, 'outline');
-      for (const A of armSegs) s += drawOrganicArm([A.sx, A.sy], [A.ex, A.ey], [A.wx, A.wy], rig, skin, false, 'fill');
       s += `<g transform="translate(100 ${f(headY)})">${H.face}</g>`;
       s += `</g>`;
       return `<svg viewBox="0 -10 200 302" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100 ${rig.grd}) scale(${f(rig.sc)}) translate(-100 ${-rig.grd})">${s}</g></svg>`;
