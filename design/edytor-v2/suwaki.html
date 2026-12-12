@@ -256,7 +256,8 @@
     ['bustBell', 'Kształt dzwonu', 0, 1, 0.01],
     ['bustAsym', 'Asymetria', -0.5, 0.5, 0.01],
     ['bustRotL', 'Obrót lewej piersi (°)', -20, 20, 1],
-    ['bustRotR', 'Obrót prawej piersi (°)', -20, 20, 1]
+    ['bustRotR', 'Obrót prawej piersi (°)', -20, 20, 1],
+    ['bustHook', 'Wcięcie / hak górnej krzywej', 0, 1, 0.01]
   ];
 
   const NIPPLE_SLIDERS = [
@@ -390,6 +391,7 @@
     // (np. „Rotated") nie został przypadkiem po zmianie na inny kształt.
     C.body.bustRotL = 0;
     C.body.bustRotR = 0;
+    C.body.bustHook = 0;
     Object.assign(C.body, preset.p);
     refreshAll();
   }

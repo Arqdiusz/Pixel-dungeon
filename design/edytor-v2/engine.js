@@ -202,6 +202,7 @@
     const bustAsym = P.bustAsym ?? 0;                  // -0.5..0.5 asymetria lewa/prawa
     const bustRotL = clamp(P.bustRotL ?? 0, -20, 20);   // ° obrót lewej piersi wokół własnej osi
     const bustRotR = clamp(P.bustRotR ?? 0, -20, 20);   // ° obrót prawej piersi wokół własnej osi
+    const bustHook = clamp(P.bustHook ?? 0, 0, 1);      // 0..1 wcięcie/"hak" górnej krzywej tuż przy klatce przed wybrzuszeniem
     const bustNippleStyle = P.bustNippleStyle ?? 'dot';  // 'none'|'dot'|'areola'|'big'|'inverted'|'offset'
     const bustNippleSize = P.bustNippleSize ?? 1;        // 0.5..1.8
     const bustNippleOffsetX = P.bustNippleOffsetX ?? 3.2;
@@ -213,7 +214,7 @@
       sh, ch, wa, hp, bel, belSag, butt, buttCorrect, lumbarCorrect,
       gap, thighR0, kn, cf, an, footLen,
       armR, foreR, wristR, handW, shX, shY, handRestX, armLen,
-      bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustRotL, bustRotR,
+      bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustRotL, bustRotR, bustHook,
       bustNippleStyle, bustNippleSize, bustNippleOffsetX, bustBaseY,
       torsoWidthAt, torsoFrontAt, torsoBackAt
     };
@@ -232,6 +233,7 @@
     const projMul = rig.bustProj || 1.0;
     const spread = rig.bustSpread || 0;
     const rotDeg = sideK < 0 ? (rig.bustRotL || 0) : (rig.bustRotR || 0);
+    const hook = rig.bustHook || 0;
 
     // Wspólna wysokość kotwicy pod obojczykiem (względem rig.yA, gdzie yS + 6 === yA - 6)
     const yTopOffset = -6.0 + droop * 2.2 - fullTop * 1.4 + asym * 1.8;
@@ -248,14 +250,14 @@
     const centerSep = rig.ch * (0.24 + spread * 0.36) + halfW * 0.18;
 
     return {
-      sz, droop, fullTop, bell, width, projMul, spread, rotDeg,
+      sz, droop, fullTop, bell, width, projMul, spread, rotDeg, hook,
       yTopOffset, span, yBotOffset, yFoldOffset, apexT, yApexOffset,
       proj, halfW, centerSep
     };
   }
 
   // Styl sutka/otoczki — osobny, prosty element dorysowany na szczycie piersi (Front i Profil)
-  function drawNipple(cxp, cyp, rig, skinFill, sideAng = 0) {
+  function drawNipple(cxp, cyp, rig, skinFill, sideAng = 0, isProfile = false) {
     const style = rig.bustNippleStyle || 'none';
     if (style === 'none') return '';
     const sz = clamp(rig.bustNippleSize ?? 1, 0.5, 1.8);
@@ -264,6 +266,10 @@
     const off = (dx, dy) => [cxp + dx * c - dy * s, cyp + dx * s + dy * c];
     if (style === 'dot') {
       return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(1.3 * sz)}" fill="${INK}" opacity="0.72"/>`;
+    }
+    if (style === 'ring') {
+      const rA = 2.6 * sz;
+      return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(rA)}" fill="none" stroke="${INK}" stroke-width="1.3" opacity="0.85"/><circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(1.1 * sz)}" fill="${INK}" opacity="0.8"/>`;
     }
     if (style === 'areola' || style === 'big') {
       const rA = (style === 'big' ? 4.4 : 3.1) * sz;
@@ -275,7 +281,19 @@
       return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(rA)}" fill="${areolaFill}" stroke="${INK}" stroke-width="1" opacity="0.9"/><path fill="none" stroke="${INK}" stroke-width="1" opacity="0.6" d="M${f(p1[0])} ${f(p1[1])}Q${f(cxp)} ${f(cyp + rA * 0.5)} ${f(p2[0])} ${f(p2[1])}"/>`;
     }
     if (style === 'offset') {
-      return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(2.6 * sz)}" fill="${areolaFill}" stroke="${INK}" stroke-width="1" opacity="0.9"/><circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(1.1 * sz)}" fill="${INK}" opacity="0.7"/>`;
+      return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(1.3 * sz)}" fill="${INK}" opacity="0.75"/>`;
+    }
+    if (style === 'wedge') {
+      const rA = 3.8 * sz;
+      if (isProfile) {
+        // Duża, ostra, klinowa otoczka obejmująca czubek piersi (jak na arkuszu referencyjnym — profil)
+        const a0 = -58 * rad, a1 = 58 * rad;
+        const q0 = off(Math.cos(a0) * rA, Math.sin(a0) * rA);
+        const q1 = off(Math.cos(a1) * rA, Math.sin(a1) * rA);
+        return `<path fill="${INK}" opacity="0.82" d="M${f(cxp)} ${f(cyp)}L${f(q0[0])} ${f(q0[1])}A${f(rA)} ${f(rA)} 0 0 1 ${f(q1[0])} ${f(q1[1])}Z"/>`;
+      }
+      const p1 = [cxp, cyp - rA], p2 = [cxp + rA * 1.15, cyp], p3 = [cxp, cyp + rA], p4 = [cxp - rA * 0.45, cyp];
+      return `<path fill="${INK}" opacity="0.8" d="M${f(p1[0])} ${f(p1[1])}Q${f(p2[0])} ${f(p2[1])} ${f(p3[0])} ${f(p3[1])}Q${f(p4[0])} ${f(p4[1])} ${f(p1[0])} ${f(p1[1])}Z"/>`;
     }
     return '';
   }
@@ -328,7 +346,9 @@
           const u = t / sp.apexT;
           const y = lerp(yTop, yApex, u);
           const topExp = lerp(1.55, 0.70, sp.fullTop) + sp.bell * 0.45;
-          const swell = Math.pow(Math.sin(u * Math.PI * 0.5), topExp);
+          const swellRaw = Math.pow(Math.sin(u * Math.PI * 0.5), topExp);
+          const dip = sp.hook * Math.pow(Math.sin(u * Math.PI), 1.3) * 0.58;
+          const swell = clamp(swellRaw - dip, 0, 1);
           pts.push([lerp(wTop, xApex, swell), y]);
         } else {
           const u = (t - sp.apexT) / (1 - sp.apexT);
@@ -360,7 +380,7 @@
         const dSt = polyCurve(trPts, false, 0.5);
         const dFl = dSt + `L${f(backBot[0])} ${f(backBot[1])}L${f(backTop[0])} ${f(backTop[1])}Z`;
         const nipTip = [ox + c * xApex - s * (yApex - rig.yA), oy + s * xApex + c * (yApex - rig.yA)];
-        const nip = drawNipple(nipTip[0], nipTip[1], rig, fillCol, chestAngDeg + 90);
+        const nip = drawNipple(nipTip[0], nipTip[1], rig, fillCol, chestAngDeg + 90, true);
         return `<path fill="${fillCol}" d="${dFl}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${dSt}"/>${nip}`;
       }
       let closeA = [wTop - 3, yFold], closeB = [wTop - 3, yTop];
@@ -371,7 +391,7 @@
       }
       const strokeD = polyCurve(pts, false, 0.5);
       const fillD = strokeD + `L${f(closeA[0])} ${f(closeA[1])}L${f(closeB[0])} ${f(closeB[1])}Z`;
-      const nip = drawNipple(xApex + 100, yApex, rig, fillCol, 90);
+      const nip = drawNipple(xApex + 100, yApex, rig, fillCol, 90, true);
       return `<path fill="${fillCol}" d="${fillD}" transform="translate(100 0)"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}" transform="translate(100 0)"/>${nip}`;
     }
 
@@ -418,7 +438,7 @@
       // Szerokość miseczki z przodu sprzężona z rozmiarem ORAZ projekcją z profilu (wg rodzaje_piersi.png):
       // większa, mocniej wysunięta pierś jest z przodu szeroka i pełna u dołu, a nie wąską pionową „rurką”.
       const rW = (4.2 + sp.sz * 6.0 + sp.proj * 0.32) * sp.width * (1 + sp.bell * 0.06);
-      const innerW = rW * lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14);
+      const innerW = rW * lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14) * (1 - sp.hook * 0.32);
       // Wewnętrzna krawędź tuż przy mostku, zewnętrzna sięga ku krawędzi klatki
       const frontSep = (1.5 + sp.spread * 6.0 + innerW) / 0.80;
 
@@ -427,7 +447,7 @@
       const tilt = k * (sp.spread * 16 + sp.droop * 4) + sp.rotDeg;
 
       // Profil szerokości góra/środek/dół dla wyraźnego rozróżnienia kształtów (Bell, Round, Tear Drop, Relaxed, Athletic, East-West)
-      const topW = rW * lerp(0.74, 0.94, sp.fullTop) * (1 - sp.bell * 0.30);
+      const topW = rW * lerp(0.74, 0.94, sp.fullTop) * (1 - sp.bell * 0.30) * (1 - sp.hook * 0.30);
       const midW = rW * (0.94 + sp.spread * 0.08);
       // Pełny, zaokrąglony dół miseczki (rośnie z rozmiarem)
       const botW = rW * (0.86 + sp.sz * 0.08 + sp.bell * 0.20 + sp.droop * 0.06);
@@ -1884,7 +1904,10 @@
     { id: 'petite',     tytul: '13. Petite (drobne)',             opis: 'Bardzo małe, delikatna projekcja, wysoko osadzone',                           p: { bust: 0.16, bustDroop: 0.04, bustWidth: 1.00, bustTop: 0.40, bustProj: 0.62, bustSpread: 0.22, bustBell: 0,    bustAsym: 0 } },
     { id: 'voluptuous', tytul: '14. Voluptuous (obfite)',         opis: 'Bardzo duże i pełne, wyraźny zwis i projekcja',                               p: { bust: 1.10, bustDroop: 0.42, bustWidth: 1.02, bustTop: 0.40, bustProj: 1.18, bustSpread: 0.26, bustBell: 0.18, bustAsym: 0 } },
     { id: 'pointed',    tytul: '15. Pointed (spiczaste)',         opis: 'Wąska, wyraźnie zaostrzona ku szczytowi, duża projekcja',                    p: { bust: 0.56, bustDroop: 0.14, bustWidth: 0.80, bustTop: 0.20, bustProj: 1.30, bustSpread: 0.14, bustBell: 0,    bustAsym: 0 } },
-    { id: 'rotated',    tytul: '16. Rotated (asymetryczny obrót)', opis: 'Obie piersi przekręcone wokół własnej osi w przeciwne strony',               p: { bust: 0.56, bustDroop: 0.26, bustWidth: 1.00, bustTop: 0.40, bustProj: 1.00, bustSpread: 0.22, bustBell: 0,    bustAsym: 0, bustRotL: -14, bustRotR: 10 } }
+    { id: 'rotated',    tytul: '16. Rotated (asymetryczny obrót)', opis: 'Obie piersi przekręcone wokół własnej osi w przeciwne strony',               p: { bust: 0.56, bustDroop: 0.26, bustWidth: 1.00, bustTop: 0.40, bustProj: 1.00, bustSpread: 0.22, bustBell: 0,    bustAsym: 0, bustRotL: -14, bustRotR: 10 } },
+    { id: 'hooked',     tytul: '17. Hooked (zaczepione / hak)',   opis: 'Wąska, wcięta przy klatce górna krzywa, która nagle wybrzusza się dopiero tuż przed sutkiem', p: { bust: 0.58, bustDroop: 0.14, bustWidth: 0.86, bustTop: 0.20, bustProj: 1.08, bustSpread: 0.10, bustBell: 0, bustAsym: 0, bustHook: 0.9 } },
+    { id: 'pendulous',  tytul: '18. Pendulous (bardzo opadające / wiszące)', opis: 'Szerokie, nisko zwisające, sutek daleko w dole wewnętrznej krzywej',  p: { bust: 0.80, bustDroop: 1.0,  bustWidth: 1.12, bustTop: 0.10, bustProj: 0.68, bustSpread: 0.42, bustBell: 0.32, bustAsym: 0 } },
+    { id: 'bullet',     tytul: '19. Bullet (stożek ostry / prosty)', opis: 'Wąska podstawa, niemal prosty stok ku szczytowi, bardzo duża projekcja', p: { bust: 0.42, bustDroop: -0.05, bustWidth: 0.66, bustTop: 0.0, bustProj: 1.45, bustSpread: 0.04, bustBell: 0, bustAsym: 0 } }
   ];
 
   // ---------- 9b. 12 presetów biustu „Typ 1"–„Typ 12" wg referencje/rodzaje_piersi.png ----------
@@ -2017,10 +2040,12 @@
     NIPPLE_STYLES: [
       ['none',     'Brak'],
       ['dot',      'Mała kropka'],
-      ['areola',   'Otoczka (pierścień)'],
+      ['ring',     'Pierścień (kółko z kropką)'],
+      ['areola',   'Wypełniona otoczka'],
       ['big',      'Duża otoczka'],
       ['inverted', 'Wklęsły'],
-      ['offset',   'Przesunięty na bok']
+      ['offset',   'Przesunięty na bok (kropka)'],
+      ['wedge',    'Klin (duża, ostra otoczka)']
     ]
   };
 })();
