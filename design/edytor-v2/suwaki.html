@@ -114,6 +114,8 @@
   }
   .toggle-bar button[aria-pressed=true] { background: #3a2a1c; color: var(--onbg); border-color: #3a2a1c; }
 
+  .preview-col { position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 110px); overflow: auto; }
+  @media (max-width: 1050px) { .preview-col { position: static; max-height: none; overflow: visible; } }
   .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .panel { background: var(--parch); border: 2px solid var(--line); display: flex; flex-direction: column; }
   .panel .lbl { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--mut); padding: 5px 8px 4px; border-bottom: 1px solid #d7c7a3; background: #efe5cc; }
@@ -175,6 +177,9 @@
       <p id="bustShapeOpis" style="margin:0 0 10px;font-size:12px;color:var(--mut)"></p>
       <div class="presets" id="bustTypePresets"></div>
       <div id="bustSliders"></div>
+      <label for="nippleStyleSelect" style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:10px 0 4px">Styl sutka / otoczki:</label>
+      <select id="nippleStyleSelect" style="width:100%;font:13px 'Segoe UI',system-ui,sans-serif;padding:6px;margin-bottom:6px;border:2px solid #8c7652;background:var(--parch)"></select>
+      <div id="nippleSliders"></div>
     </section>
 
     <section class="card">
@@ -195,7 +200,7 @@
     </section>
   </div>
 
-  <div>
+  <div class="preview-col">
     <section class="card">
       <div class="toggle-bar" role="group" aria-label="Widok">
         <span class="lbl2">Widok:</span>
@@ -254,6 +259,11 @@
     ['bustRotR', 'Obrót prawej piersi (°)', -20, 20, 1]
   ];
 
+  const NIPPLE_SLIDERS = [
+    ['bustNippleSize', 'Rozmiar', 0.5, 1.8, 0.05],
+    ['bustNippleOffsetX', 'Przesunięcie na bok (tylko „Przesunięty”)', 0.5, 5, 0.1]
+  ];
+
   const BENT_POSE_LABELS = { kucanie: 'Kucanie', schylanie: 'Pochylenie', czworaka: 'Na czworaka', lawa: 'Siedzenie' };
 
   // ---------- Stan ----------
@@ -268,6 +278,9 @@
       C.body.buttCorrect[k] = C.body.buttCorrect[k] ?? 0;
       C.body.lumbarCorrect[k] = C.body.lumbarCorrect[k] ?? 0;
     }
+    C.body.bustNippleStyle = C.body.bustNippleStyle ?? 'dot';
+    C.body.bustNippleSize = C.body.bustNippleSize ?? 1;
+    C.body.bustNippleOffsetX = C.body.bustNippleOffsetX ?? 3.2;
   }
 
   function getPath(obj, path) {
@@ -322,10 +335,21 @@
 
   const bodySlidersEl = document.getElementById('bodySliders');
   const bustSlidersEl = document.getElementById('bustSliders');
+  const nippleSlidersEl = document.getElementById('nippleSliders');
   buildSliderRows(bodySlidersEl, BODY_SLIDERS, '');
   buildSliderRows(bustSlidersEl, BUST_SLIDERS, '');
+  buildSliderRows(nippleSlidersEl, NIPPLE_SLIDERS, '');
   wireSliderRows(bodySlidersEl);
   wireSliderRows(bustSlidersEl);
+  wireSliderRows(nippleSlidersEl);
+
+  const nippleStyleSelectEl = document.getElementById('nippleStyleSelect');
+  nippleStyleSelectEl.innerHTML = E.NIPPLE_STYLES.map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+  nippleStyleSelectEl.addEventListener('change', () => {
+    C.body.bustNippleStyle = nippleStyleSelectEl.value;
+    renderPreview();
+    syncJsonBox();
+  });
 
   const corrSlidersEl = document.getElementById('corrSliders');
   corrSlidersEl.innerHTML = E.BENT_HIP_POSES.map(pk => `
@@ -481,9 +505,12 @@
 
   // ---------- Odświeżenie całości (po zmianie presetu / wczytaniu JSON) ----------
   function refreshAll() {
+    ensureCorrectShape();
     syncSliderRows(bodySlidersEl);
     syncSliderRows(bustSlidersEl);
     syncSliderRows(corrSlidersEl);
+    syncSliderRows(nippleSlidersEl);
+    nippleStyleSelectEl.value = C.body.bustNippleStyle;
     drawModeBtns();
     drawPoseBtns();
     renderPreview();

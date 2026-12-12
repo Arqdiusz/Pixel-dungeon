@@ -202,6 +202,9 @@
     const bustAsym = P.bustAsym ?? 0;                  // -0.5..0.5 asymetria lewa/prawa
     const bustRotL = clamp(P.bustRotL ?? 0, -20, 20);   // ° obrót lewej piersi wokół własnej osi
     const bustRotR = clamp(P.bustRotR ?? 0, -20, 20);   // ° obrót prawej piersi wokół własnej osi
+    const bustNippleStyle = P.bustNippleStyle ?? 'dot';  // 'none'|'dot'|'areola'|'big'|'inverted'|'offset'
+    const bustNippleSize = P.bustNippleSize ?? 1;        // 0.5..1.8
+    const bustNippleOffsetX = P.bustNippleOffsetX ?? 3.2;
     const bustBaseY = yA + 4;
 
     return {
@@ -210,7 +213,8 @@
       sh, ch, wa, hp, bel, belSag, butt, buttCorrect, lumbarCorrect,
       gap, thighR0, kn, cf, an, footLen,
       armR, foreR, wristR, handW, shX, shY, handRestX, armLen,
-      bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustRotL, bustRotR, bustBaseY,
+      bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustRotL, bustRotR,
+      bustNippleStyle, bustNippleSize, bustNippleOffsetX, bustBaseY,
       torsoWidthAt, torsoFrontAt, torsoBackAt
     };
   }
@@ -248,6 +252,32 @@
       yTopOffset, span, yBotOffset, yFoldOffset, apexT, yApexOffset,
       proj, halfW, centerSep
     };
+  }
+
+  // Styl sutka/otoczki — osobny, prosty element dorysowany na szczycie piersi (Front i Profil)
+  function drawNipple(cxp, cyp, rig, skinFill, sideAng = 0) {
+    const style = rig.bustNippleStyle || 'none';
+    if (style === 'none') return '';
+    const sz = clamp(rig.bustNippleSize ?? 1, 0.5, 1.8);
+    const areolaFill = shadeHex(skinFill, 0.88);
+    const r = sideAng * rad, c = Math.cos(r), s = Math.sin(r);
+    const off = (dx, dy) => [cxp + dx * c - dy * s, cyp + dx * s + dy * c];
+    if (style === 'dot') {
+      return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(1.3 * sz)}" fill="${INK}" opacity="0.72"/>`;
+    }
+    if (style === 'areola' || style === 'big') {
+      const rA = (style === 'big' ? 4.4 : 3.1) * sz;
+      return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(rA)}" fill="${areolaFill}" stroke="${INK}" stroke-width="1" opacity="0.9"/><circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(1.2 * sz)}" fill="${INK}" opacity="0.7"/>`;
+    }
+    if (style === 'inverted') {
+      const rA = 3.1 * sz;
+      const p1 = off(-rA * 0.55, 0), p2 = off(rA * 0.55, 0);
+      return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(rA)}" fill="${areolaFill}" stroke="${INK}" stroke-width="1" opacity="0.9"/><path fill="none" stroke="${INK}" stroke-width="1" opacity="0.6" d="M${f(p1[0])} ${f(p1[1])}Q${f(cxp)} ${f(cyp + rA * 0.5)} ${f(p2[0])} ${f(p2[1])}"/>`;
+    }
+    if (style === 'offset') {
+      return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(2.6 * sz)}" fill="${areolaFill}" stroke="${INK}" stroke-width="1" opacity="0.9"/><circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(1.1 * sz)}" fill="${INK}" opacity="0.7"/>`;
+    }
+    return '';
   }
 
   function buildBreastSVG(rig, view, fillCol, opts = {}) {
@@ -329,7 +359,9 @@
         const backBot = [ox + c * (wFold - 4) - s * (yFold - rig.yA), oy + s * (wFold - 4) + c * (yFold - rig.yA)];
         const dSt = polyCurve(trPts, false, 0.5);
         const dFl = dSt + `L${f(backBot[0])} ${f(backBot[1])}L${f(backTop[0])} ${f(backTop[1])}Z`;
-        return `<path fill="${fillCol}" d="${dFl}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${dSt}"/>`;
+        const nipTip = [ox + c * xApex - s * (yApex - rig.yA), oy + s * xApex + c * (yApex - rig.yA)];
+        const nip = drawNipple(nipTip[0], nipTip[1], rig, fillCol, chestAngDeg + 90);
+        return `<path fill="${fillCol}" d="${dFl}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${dSt}"/>${nip}`;
       }
       let closeA = [wTop - 3, yFold], closeB = [wTop - 3, yTop];
       if (sp.rotDeg) {
@@ -339,7 +371,8 @@
       }
       const strokeD = polyCurve(pts, false, 0.5);
       const fillD = strokeD + `L${f(closeA[0])} ${f(closeA[1])}L${f(closeB[0])} ${f(closeB[1])}Z`;
-      return `<path fill="${fillCol}" d="${fillD}" transform="translate(100 0)"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}" transform="translate(100 0)"/>`;
+      const nip = drawNipple(xApex + 100, yApex, rig, fillCol, 90);
+      return `<path fill="${fillCol}" d="${fillD}" transform="translate(100 0)"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}" transform="translate(100 0)"/>${nip}`;
     }
 
     // Widok Front — dokładnie te same kotwice yTop, yApex, yBot co w Profilu!
@@ -427,6 +460,8 @@
       if (sp.fullTop > 0.65 && sp.sz > 0.40) {
         out += `<path fill="none" stroke="${INK}" stroke-opacity="${f((sp.fullTop - 0.55) * 0.65)}" stroke-width="1.2" ${NS} d="M${f(pts[5][0])} ${f(pts[5][1] - hSpan * 0.14)}Q${f(bx)} ${f(yTop - hSpan * 0.08)} ${f(pts[0][0] - k * rW * 0.12)} ${f(pts[0][1])}"/>`;
       }
+      const nipTip = rig.bustNippleStyle === 'offset' ? [bx + k * rig.bustNippleOffsetX, yApex] : [bx, yApex];
+      out += drawNipple(nipTip[0], nipTip[1], rig, fillCol, tilt);
     }
     return out;
   }
@@ -1085,10 +1120,10 @@
       const bButt = rig.torsoBackAt(rig.yButt);
       const rHam = rig.thighR0 * 0.88;
       const bc4f = rig.buttCorrect.czworaka, lc4f = rig.lumbarCorrect.czworaka;
-      const rearProj = lerp(rHam, bButt, 0.56) * (1 + bc4f * 0.55);
+      const rearProj = lerp(rHam, bButt, 0.56) * (1 + bc4f * 1.0);
       const topSacrum = backEnv[4];
       const buttArc = [
-        [lerp(topSacrum[0], hipJoint[0] - rearProj * 0.52, 0.50) + lc4f * 6, topSacrum[1] - 0.6],
+        [lerp(topSacrum[0], hipJoint[0] - rearProj * 0.52, 0.50) + lc4f * 10, topSacrum[1] - 0.6],
         [hipJoint[0] - rearProj * 0.94, hipJoint[1] - rHam * 0.58],
         [hipJoint[0] - rearProj * 1.00, hipJoint[1] + 1.5],
         [hipJoint[0] + lt1x * 9 - ln1x * lerp(rearProj, rHam, 0.55), hipJoint[1] + lt1y * 9 - ln1y * lerp(rearProj, rHam, 0.55)],
@@ -1102,15 +1137,15 @@
       const rHam = rig.thighR0 * 0.88;
       const bentKey = (poseKey === 'kucanie' || poseKey === 'lawa') ? poseKey : null;
       const bcBent = bentKey ? rig.buttCorrect[bentKey] : 0, lcBent = bentKey ? rig.lumbarCorrect[bentKey] : 0;
-      const yUnder = (hipJoint[1] + rHam * 0.96) * (1 + bcBent * 0.4);
+      const yUnder = (hipJoint[1] + rHam * 0.96) * (1 + bcBent * 0.75);
       const buttArc = (L0.tA > 95)
         ? [
-            [lerp(backApex[0], hipJoint[0], 0.14) + lcBent * 6, lerp(backApex[1], yUnder, 0.62)],
+            [lerp(backApex[0], hipJoint[0], 0.14) + lcBent * 10, lerp(backApex[1], yUnder, 0.62)],
             [lerp(backApex[0], hipJoint[0], 0.56), yUnder],
             [hipJoint[0] + 15.5, yUnder - 2.0]
           ]
         : [
-            [lerp(backApex[0], hipJoint[0], 0.14) + lcBent * 6, lerp(backApex[1], yUnder, 0.62)],
+            [lerp(backApex[0], hipJoint[0], 0.14) + lcBent * 10, lerp(backApex[1], yUnder, 0.62)],
             [lerp(backApex[0], hipJoint[0], 0.52), yUnder],
             [hipJoint[0] + 2.2, yUnder - 0.8]
           ];
@@ -1119,7 +1154,7 @@
       // Pochylenie / Klęczenie (udo pionowo w dół): gładkie domknięcie wewnątrz nasady uda
       const bcSch = poseKey === 'schylanie' ? rig.buttCorrect.schylanie : 0;
       const lcSch = poseKey === 'schylanie' ? rig.lumbarCorrect.schylanie : 0;
-      const innerHip = [hipJoint[0] + lt1x * 3.5 * (1 + bcSch * 0.8) + lcSch * 4, hipJoint[1] + lt1y * 3.5 * (1 + bcSch * 0.8)];
+      const innerHip = [hipJoint[0] + lt1x * 3.5 * (1 + bcSch * 1.4) + lcSch * 7, hipJoint[1] + lt1y * 3.5 * (1 + bcSch * 1.4)];
       torsoPts = [...backEnv.slice().reverse(), innerHip, ...frontEnv];
     }
     const torsoD = polyCurve(torsoPts, true, 0.48);
@@ -1954,6 +1989,14 @@
     BUST_TYPES,
     SILHOUETTE_PRESETS,
     PROPOZYCJE,
-    BENT_HIP_POSES: ['kucanie', 'schylanie', 'czworaka', 'lawa']
+    BENT_HIP_POSES: ['kucanie', 'schylanie', 'czworaka', 'lawa'],
+    NIPPLE_STYLES: [
+      ['none',     'Brak'],
+      ['dot',      'Mała kropka'],
+      ['areola',   'Otoczka (pierścień)'],
+      ['big',      'Duża otoczka'],
+      ['inverted', 'Wklęsły'],
+      ['offset',   'Przesunięty na bok']
+    ]
   };
 })();
