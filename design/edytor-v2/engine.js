@@ -161,7 +161,8 @@
     }
 
     // Analityczny tył tułowia w profilu bAt(y) — okrągłe łopatki, wcięcie lędźwi i bardzo obły pośladek!
-    function torsoBackAt(y) {
+    // buttK: mnożnik samej kopuły pośladka (1 = bez zmian); używany przez korekty pozowe (Pochylenie)
+    function torsoBackAt(y, buttK = 1) {
       if (y <= torsoTop - 2) return nw * 0.98;
       let base;
       if (y < yA) base = lerp(nw * 1.0, bChest0, sstep(torsoTop - 2, yA, y));
@@ -175,7 +176,7 @@
       const buttUp = Math.max(26, buttCenter - (yW - 7));
       const buttDn = Math.max(20, (yC + 12) - buttCenter);
       const buttAmp = 4.2 + butt * 7.2 + bel * 1.4;
-      const buttDome = buttAmp * dome(y, buttCenter, buttUp, buttDn, 0.78);
+      const buttDome = buttAmp * buttK * dome(y, buttCenter, buttUp, buttDn, 0.78);
       return base + scapDome + buttDome;
     }
 
@@ -1111,13 +1112,20 @@
     // Obwiednia przodu i tyłu tułowia + szyi (gęste punkty = idealnie gładki obrys bez szpiców i bez pętli na brzuchu!)
     const frontEnv = [], backEnv = [];
     const bWaistRef = rig.torsoBackAt(rig.yW);
+    // Korekta pośladka (-1..1) działa wykładniczo: 0 = bez zmiany, a cały zakres suwaka daje płynną, monotoniczną zmianę.
+    // gUp = mnożnik przy +1, gDn = dzielnik przy -1 (np. 2 i 3: +1 → ×2, -1 → ×1/3).
+    const corrK = (c, gUp, gDn = gUp) => Math.pow(c >= 0 ? gUp : gDn, c);
+    // Pochylenie / Kucanie / Siedzenie: korekta skaluje samą kopułę pośladka w obwiedni pleców (backEnv).
+    const BUTT_GAIN = { schylanie: [1.5, 2.6], kucanie: [2.1, 3.0], lawa: [1.9, 2.2] };
+    const bg = BUTT_GAIN[poseKey];
+    const poseButtK = bg ? corrK(rig.buttCorrect[poseKey], bg[0], bg[1]) : 1;
     for (let i = 0; i < spine.length; i++) {
       const s0 = spine[i];
       const nx = Math.cos(s0.ang * rad), ny = Math.sin(s0.ang * rad);
       const t = i / Nsp;
       const bendTaper = (P0.tp >= 45) ? lerp(0.88, 0.97, sstep(0.0, 0.40, t)) : 1.0;
       const fR = rig.torsoFrontAt(s0.srcY) * bendTaper;
-      const rawBack = rig.torsoBackAt(s0.srcY);
+      const rawBack = rig.torsoBackAt(s0.srcY, poseButtK);
       // W Na czworaka pośladek buduje się ZA biodrem (-X), a nie jako pionowy „garb” na krzyżu (-Y)!
       const bR = (isAllFours && s0.srcY > rig.yW) ? (bWaistRef + (rawBack - bWaistRef) * 0.22) : rawBack;
       frontEnv.push([s0.x + nx * fR, s0.y + ny * fR]);
@@ -1161,7 +1169,7 @@
     const shJoint = [shNode.x - Math.cos(shNode.ang * rad) * rig.armR * 0.46, shNode.y - Math.sin(shNode.ang * rad) * rig.armR * 0.46];
 
     // Styczne przejście pośladka i dołu miednicy w udo dla każdej pozy (zero prostokątnych schodków i zero cypelków!)
-    let torsoPts;
+    let torsoPts, hasButtTail = false;
     if (poseKey === 'stoi') {
       torsoPts = [...backEnv.slice().reverse(), [CX + 1, rig.yC + 8], ...frontEnv];
     } else if (isAllFours) {
@@ -1171,7 +1179,7 @@
       //  lędźwie/talia           → głębokość ugięcia grzbietu przed kopułą,
       //  pozycja pośladka        → gdzie leży szczyt kopuły wzdłuż grzbietu,
       //  opad pośladka           → obniżenie szczytu i tylnej krawędzi.
-      // Korekty (buttCorrect/lumbarCorrect, -1..1) skalują wynik liniowo: cały zakres suwaka daje płynną zmianę.
+      // Korekta pośladka skaluje kopułę wykładniczo (corrK), korekta lędźwi liniowo: cały zakres suwaków daje płynną zmianę.
       const P4 = rig.P;
       const rHam = rig.thighR0 * 0.88;
       const bButt = rig.torsoBackAt(rig.yButt);
@@ -1182,8 +1190,9 @@
       const sag4 = clamp(P4.buttSag || 0, 0, 1);
       const pos01 = clamp(((P4.buttPos ?? 0.68) - 0.5) / 0.35, 0, 1);
       const lum4 = clamp(P4.lumbar ?? 0.35, 0, 1);
-      const rearProj = lerp(rHam, bButt, 0.56) * (1 + 0.22 * butt01 + 0.08 * hips01 + bc4f * 0.35);
-      const rise = Math.max(0, (0.4 + 9.5 * butt01 + 3.2 * hips01 + 1.6 * bel01) * (1 + bc4f * 0.9));
+      const rearProj = lerp(rHam, bButt, 0.56) * (1 + 0.22 * butt01 + 0.08 * hips01) * corrK(bc4f, 1.3);
+      // nawet mały pośladek zostaje obłą kopułą (bazowe 4), korekta mnoży wysokość kopuły ×1,9 (+1) / ×0,5 (-1)
+      const rise = (4 + 8 * butt01 + 3.2 * hips01 + 1.6 * bel01) * corrK(bc4f, 1.9, 2.0);
       const dip = Math.max(0, lum4 * 8 + lc4f * 6 - 1);
       // Ugięcie lędźwi: gładki dołek wbudowany w sam grzbiet (bez doklejonych punktów = zero załamań)
       for (let i = 2; i < backEnv.length - 4; i++) backEnv[i][1] += dip * Math.exp(-Math.pow((i - 8) / 2.4, 2));
@@ -1225,7 +1234,10 @@
       const rHam = rig.thighR0 * 0.88;
       const bentKey = (poseKey === 'kucanie' || poseKey === 'lawa') ? poseKey : null;
       const bcBent = bentKey ? rig.buttCorrect[bentKey] : 0, lcBent = bentKey ? rig.lumbarCorrect[bentKey] : 0;
-      const yUnder = (hipJoint[1] + rHam * 0.96) * (1 + bcBent * 0.75);
+      // Dół pośladka: przy większej kopule (korekta > 0) opada niżej, przy mniejszej podnosi się — przesunięcie
+      // addytywne, proporcjonalne do zmiany samej kopuły (wcześniej mnożono całą współrzędną Y, co przy -1 wywracało kształt).
+      const domeAmp = rig.torsoBackAt(rig.yButt, 1) - rig.torsoBackAt(rig.yButt, 0);
+      const yUnder = hipJoint[1] + rHam * 0.96 + domeAmp * (poseButtK - 1) * 0.42;
       const buttArc = (L0.tA > 95)
         ? [
             [lerp(backApex[0], hipJoint[0], 0.14) + lcBent * 10, lerp(backApex[1], yUnder, 0.62)],
@@ -1237,13 +1249,52 @@
             [lerp(backApex[0], hipJoint[0], 0.52), yUnder],
             [hipJoint[0] + 2.2, yUnder - 0.8]
           ];
-      torsoPts = [...backEnv.slice(2).reverse(), ...buttArc, ...frontEnv.slice(1)];
+      if (poseKey === 'kucanie') {
+        // Kucanie: łuk zaczyna się od samego dołu kopuły (backEnv[0]) i schodzi pionowo, bez wciągania punktu
+        // ku biodru, więc pełny pośladek (korekta > 0) zostaje okrągły, bez „noska” na tylnej krawędzi.
+        const b0 = backEnv[0];
+        const arcK = [
+          [b0[0] + (hipJoint[0] - b0[0]) * 0.03 + lcBent * 10, lerp(b0[1], yUnder, 0.55)],
+          [lerp(b0[0], hipJoint[0], 0.22), yUnder - 0.6],
+          [lerp(b0[0], hipJoint[0], 0.56), yUnder],
+          [hipJoint[0] + 15.5, yUnder - 2.0]
+        ];
+        torsoPts = [...backEnv.slice().reverse(), ...arcK, ...frontEnv.slice(1)];
+      } else {
+        torsoPts = [...backEnv.slice(2).reverse(), ...buttArc, ...frontEnv.slice(1)];
+      }
     } else {
       // Pochylenie / Klęczenie (udo pionowo w dół): gładkie domknięcie wewnątrz nasady uda
-      const bcSch = poseKey === 'schylanie' ? rig.buttCorrect.schylanie : 0;
+      // korekta pośladka w Pochyleniu skaluje samą kopułę w backEnv (poseButtK powyżej)
       const lcSch = poseKey === 'schylanie' ? rig.lumbarCorrect.schylanie : 0;
-      const innerHip = [hipJoint[0] + lt1x * 3.5 * (1 + bcSch * 1.4) + lcSch * 7, hipJoint[1] + lt1y * 3.5 * (1 + bcSch * 1.4)];
-      torsoPts = [...backEnv.slice().reverse(), innerHip, ...frontEnv];
+      const innerHip = [hipJoint[0] + lt1x * 3.5 + lcSch * 7, hipJoint[1] + lt1y * 3.5];
+      // Dół pośladka schodzi ćwiartką elipsy na tylną krawędź uda (ta sama krzywa co w drawOrganicLegSide),
+      // więc pełny pośladek płynie w tył uda bez poziomej „półki” pod kopułą.
+      const thighBackAt = sT => {
+        const hamR = rig.thighR0 * (0.88 - 0.34 * sT) + rig.thighR0 * 0.10 * Math.sin(sT * Math.PI);
+        return [lerp(hipJoint[0], L0.kn[0], sT) - ln1x * hamR, lerp(hipJoint[1], L0.kn[1], sT) - ln1y * hamR];
+      };
+      const B0 = backEnv[0], T0 = thighBackAt(0);
+      const excess = Math.max(0, (B0[0] - T0[0]) * -ln1x + (B0[1] - T0[1]) * -ln1y);
+      const tail = [];
+      if (excess > 0.5 && poseKey === 'schylanie') {
+        const sEnd = clamp(0.16 + excess * 0.017, 0.16, 0.7);
+        const T = thighBackAt(sEnd);
+        // kubiczna Béziera: wychodzi z B0 wzdłuż pleców, wchodzi w T wzdłuż uda
+        const B1 = backEnv[1], bl = Math.hypot(B0[0] - B1[0], B0[1] - B1[1]) || 1;
+        // dolna połowa kopuły jak ćwiartka elipsy: schodzi wzdłuż pleców, potem skośnie (od tyłu) w fałd pod pośladkiem
+        const gapY = Math.max(4, (T[0] - B0[0]) * lt1x + (T[1] - B0[1]) * lt1y);
+        const C1 = [B0[0] + (B0[0] - B1[0]) / bl * gapY * 0.75, B0[1] + (B0[1] - B1[1]) / bl * gapY * 0.75];
+        const C2 = [T[0] - ln1x * excess * 0.5 - lt1x * gapY * 0.12, T[1] - ln1y * excess * 0.5 - lt1y * gapY * 0.12];
+        for (const u of [0.25, 0.5, 0.75]) {
+          const v = 1 - u;
+          tail.push([v * v * v * B0[0] + 3 * v * v * u * C1[0] + 3 * v * u * u * C2[0] + u * u * u * T[0],
+                     v * v * v * B0[1] + 3 * v * v * u * C1[1] + 3 * v * u * u * C2[1] + u * u * u * T[1]]);
+        }
+        tail.push(T, thighBackAt(sEnd + 0.08));
+        hasButtTail = true;
+      }
+      torsoPts = [...backEnv.slice().reverse(), ...tail, innerHip, ...frontEnv];
     }
     const torsoD = polyCurve(torsoPts, true, 0.48);
 
@@ -1341,8 +1392,8 @@
         s += `<path fill="none" stroke="${INK}" stroke-opacity="${f(clamp(0.32 + rig.bel * 0.38, 0.38, 0.72))}" stroke-width="1.5" ${NS} d="M${f(gf[0])} ${f(gf[1])}q-3.0 -3.2 -5.2 -4.8"/>`;
       }
       // Delikatny fałd pod pośladkiem przy wyprostowanym biodrze
-      if (Math.abs(L0.tA) < 18 && !isAllFours) {
-        const bx = CX - rig.torsoBackAt(rig.yC + 2);
+      if (Math.abs(L0.tA) < 18 && !isAllFours && !hasButtTail) {
+        const bx = CX - rig.torsoBackAt(rig.yC + 2, poseButtK);
         s += `<path fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="1.4" ${NS} d="M${f(bx + 0.8)} ${f(rig.yC + 3)}q5 2.2 9 .5"/>`;
       }
       // Piersi: w głębokim skłonie (Pochylenie / Na czworaka) zwisają PIONOWO W DÓŁ zgodnie z grawitacją!
