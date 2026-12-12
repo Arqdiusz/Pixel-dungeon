@@ -1,5 +1,6 @@
 # Lista uwag do poprawy — Edytor Postaci v2 (`design/edytor-v2/`)
 
+> **ARCHIWUM: lista poprawek Etapu A.2, wszystkie wdrożone. Aktualny stan i plan: `HANDOFF.md`, sekcja 0.**
 > **Stan na 12.12.2026 (Etap A.2 wdrożony)**
 > Podgląd publiczny (GitHub Pages): https://arqdiusz.github.io/Pixel-dungeon/design/edytor-v2/
 > Główny kod: `design/edytor-v2/engine.js` (nie modyfikować `assets/js/*` ani `design/edytor-postaci/`!).

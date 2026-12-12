@@ -1,7 +1,44 @@
 # HANDOFF — Edytor Postaci v2 (`design/edytor-v2/`)
 
+> **Nowa osoba lub agent: zacznij od sekcji 0 („START TUTAJ”) poniżej. Reszta pliku to szczegółowy dziennik etapów.**
+
 > **Notatka przekazania kontekstu dla agenta AI (Antigravity / Claude).**
 > Przed dalszymi pracami **przeczytaj ten plik oraz [`design/edytor-v2/UWAGI.md`](UWAGI.md) w całości**, a także obejrzyj arkusze referencyjne w `design/edytor-v2/referencje/` za pomocą `view_file`!
+
+---
+
+## 0. START TUTAJ: stan na 12.12.2026 (po PR #12), skrót dla nowej osoby lub agenta
+
+**Co to jest.** Edytor postaci do gry „Ostatnia droga (Giermek)": jeden wspólny model ciała rysowany jako płasko-wektorowe SVG (front i profil), w widokach „Bez ubrania", „Kukła" (siedem póz) i „Ubranie". Czysty HTML/JS, bez bibliotek i bez budowania. **Do gry jeszcze nie przeniesiony** (Etap D, wymaga wyraźnej decyzji Arka). Nie ruszać `assets/js/*` ani `design/edytor-postaci/` (stary edytor, archiwum).
+
+**Pliki.**
+- `engine.js`: cały silnik. `buildBody` (model ciała z suwaków), `computeBreastSpec` i `buildBreastSVG` (piersi), `renderFrontStanding` (front na stojąco), `renderProfileUnified` (profil w każdej pozie, tu są krzywe pośladka), `renderMannequinFront` (front kukły w pozach), `POSES`, `BUST_PROPOSALS` (19 kształtów), `BUST_TYPES` (Typ 1–12), `SILHOUETTE_PRESETS` (P1–P12), `PROPOZYCJE` (Jagna, Bogna, Małgorzata, Stach). Wszystko wystawione jako `window.EdytorV2`.
+- `suwaki.html`: panel suwaków z podglądem na żywo (Etap B) i kopiowaniem/wczytywaniem JSON. **To główna strona robocza.**
+- `index.html`: galeria Etapu A (propozycje piersi i pozy).
+- `referencje/`: arkusze wzorcowe, obowiązkowe do obejrzenia przed rysowaniem (`pozycje.jpg`, `pozycje_-_grubsza_postac.png`, `rodzaje_piersi.png` i pomocnicze).
+- `UWAGI.md`: archiwalna lista poprawek Etapu A.2 (wszystkie wdrożone, zostawiona dla historii).
+- Podgląd publiczny: https://arqdiusz.github.io/Pixel-dungeon/design/edytor-v2/suwaki.html. Lokalnie: `python3 -m http.server 8765` w katalogu repo, potem `/design/edytor-v2/suwaki.html` (na Windowsie jest też `serve.ps1`).
+
+**Co działa (wszystko zaakceptowane przez Arka, PR #1–#12 na `main`).**
+- Suwaki sylwetki sprzężone front↔profil (wzrost, barki, klatka, talia, biodra, brzuch, pośladek i jego pozycja/opad, lędźwie, uda, kolana, łydki, kostki, ramiona, szyja).
+- Piersi: 19 kształtów, 12 typów, suwaki (rozmiar, zwis, szerokość, pełność góry, projekcja, rozstaw, dzwon, asymetria, obrót lewej/prawej, hak `bustHook`, stożkowość `bustCone`, wysokość `bustY`), 8 stylów sutka. W profilu piersi zwisają grawitacyjnie, w pozach z podparciem (Pochylenie, Na czworaka) z przodu mają ten sam kontur co na stojąco.
+- Krzywizna pośladka w pozach ze zgiętym biodrem (Kucanie, Pochylenie, Na czworaka, Siedzenie): wspólne suwaki sylwetki plus osobne korekty `buttCorrect.<poza>` i `lumbarCorrect.<poza>` (−1…+1). Szczegóły niżej.
+- Zapis i odczyt ustawień jako JSON ("Kopiuj JSON", "Wczytaj JSON z pola", "Reset do Jagny").
+
+**Krzywizna pośladka: jak to działa (stan końcowy po PR #12).**
+- `torsoBackAt(y, buttK)` w `buildBody` liczy tył tułowia; `buttK` mnoży samą kopułę pośladka. Korekta pozowa wchodzi tam jako `poseButtK = corrK(buttCorrect[poza], gUp, gDn)`, gdzie `corrK` działa wykładniczo: +1 → ×`gUp`, −1 → ×1/`gDn`, 0 → bez zmiany. Mnożniki w `BUTT_GAIN`: Pochylenie 1,5 / 2,6, Kucanie 2,1 / 3,0, Siedzenie 1,9 / 2,2.
+- Na czworaka ma osobną gałąź (`isAllFours`): łuk grzbiet → kopuła → tył uda liczony z `butt`, `hips`, `belly`, `lumbar`, `buttPos`, `buttSag`; korekta mnoży wysokość kopuły ×1,9 (+1) / ×0,5 (−1) i wysięg ×1,3 / ×0,77. Korekta lędźwi `lumbarCorrect` działa liniowo.
+- Kucanie: dół pośladka przesuwa się addytywnie (`yUnder`), łuk zaczyna się od `backEnv[0]`. Pochylenie: dół kopuły schodzi krzywą Béziera w tył uda (zmienna `tail`), bez poziomej „półki".
+- **Przypadki testowe Arka** (JSON-y i zrzuty z zieloną linią pożądanego kształtu) leżą w plikach projektu w `edytor-v2/przypadki/`, porównania przed/po w `przypadki/wynik/`. Wzorzec pracy: wczytać JSON w `suwaki.html`, widok „Kukła", przełączyć pozę, porównać obrys z zieloną linią.
+
+**Jak weryfikować zmiany.** Playwright (`chromium.launch()`, strona `suwaki.html`), zero błędów w `pageerror`/konsoli, obejrzeć zrzuty dla czterech postaci wzorcowych we wszystkich pozach i porównać z `referencje/`. Przy zmianach w pozach dobrze jest też przeliczyć siatkę wartości suwaków i sprawdzić, że w SVG nie ma `NaN`.
+
+**Co dalej.**
+- **Etap C:** pozostałe pozy z kart animatora (`referencje/03-…` i `04-…`) oraz suwaki ręcznego ustawiania stawów kukły; opcjonalnie siatka przekrojów 3D. Jeszcze nie rozpoczęty. Zatrzymać się na ocenę Arka.
+- **Etap D:** ubrania dopasowane do ciała (biust w tkaninie) i przeniesienie silnika oraz JSON-ów postaci do gry, dopiero po wyraźnej decyzji Arka.
+- Suwaki twarzy i włosów odłożone (edytor twarzy jest w archiwalnym `design/edytor-postaci/`).
+
+**Zasady pracy z Arkiem.** Jeden etap na raz, po nim stop na ocenę; zmiany idą PR-em na `main` (GitHub Pages pokazuje wynik po scaleniu); odpowiedzi i opisy po polsku; wszystko, co nowe i widoczne, najpierw jako zrzut lub podgląd do oceny.
 
 ---
 
@@ -63,7 +100,7 @@
 - **ETAP B — Interaktywne suwaki sylwetki, 12 typów piersi i presety P1–P12 — Zrobiony i wdrożony (`design/edytor-v2/suwaki.html` + rozszerzenia `engine.js`: `buttCorrect`/`lumbarCorrect`, `BUST_TYPES`, `SILHOUETTE_PRESETS`, `BENT_HIP_POSES`).** Patrz pełny opis w sekcji 2 powyżej. Decyzja użytkownika o krzywiźnie pośladków/lędźwi: **wariant A — wspólne suwaki + osobne korekty** dla póz ze zgiętym biodrem.
   - Zakres **nie objęty** Etapem B (świadomie odłożony): suwaki twarzy i włosów — te zostają w Etapie C/D razem z pełną ruchomą kukłą, bo wymagają osobnej decyzji co do zakresu (edytor twarzy już istnieje w `design/edytor-postaci/`, do ew. przeniesienia tych elementów na wspólny silnik w kolejnym wątku).
   - **Poprawki po pierwszej turze oceny użytkownika (12.12, wdrożone):**
-    - Korekty `buttCorrect`/`lumbarCorrect` były za słabe wizualnie — mnożniki w `renderProfileUnified` (`bc4f`/`bcBent`/`bcSch` i odpowiadające `lc…`) zwiększone ok. dwukrotnie, efekt teraz wyraźnie widoczny na zrzutach (np. `Na czworaka` przy suwaku na maksimum).
+    - Korekty `buttCorrect`/`lumbarCorrect` były za słabe wizualnie — mnożniki w `renderProfileUnified` zwiększone ok. dwukrotnie (historyczne: od PR #12 mnożniki korekty pośladka to `BUTT_GAIN` i `corrK`, patrz sekcja 0), efekt teraz wyraźnie widoczny na zrzutach (np. `Na czworaka` przy suwaku na maksimum).
     - Panel podglądu (`Front`+`Profil`) w `suwaki.html` jest teraz **przyklejony (`position: sticky`)** do prawej kolumny — widoczny cały czas przy przewijaniu długiej listy suwaków po lewej (wyłączone na wąskich ekranach, gdzie układ i tak jest jednokolumnowy).
     - **Sutek/otoczka — nowy, osobny element**, którego wcześniej w ogóle nie było w silniku (stąd użytkownik nie widział różnic z arkusza referencyjnego kształtów piersi, który głównie różnicuje właśnie sutek/otoczkę, nie ogólną sylwetkę). Dodano `drawNipple()` w `engine.js`, parametry `body.bustNippleStyle` (`none`/`dot`/`areola`/`big`/`inverted`/`offset`, domyślnie `dot`), `body.bustNippleSize` (0.5–1.8) i `body.bustNippleOffsetX` (tylko dla `offset`), rysowane w `buildBreastSVG` dla Frontu i Profilu (obracane razem z `bustRotL`/`bustRotR`). Lista stylów: `EdytorV2.NIPPLE_STYLES`. Wybór z listy + 2 suwaki w sekcji „Biust" w `suwaki.html`.
   - Lista kształtów biustu rozbudowana z 7 do **16** (`BUST_PROPOSALS`, dodane: Conical, Close Set, Slender, Full on Top, Upturned, Petite, Voluptuous, Pointed, Rotated), prezentowana jako lista wyboru (`<select>`) zamiast przycisków — galeria Etapu A (`index.html`) pokazuje automatycznie wszystkie 16 kart.
@@ -80,7 +117,7 @@
     - **3 nowe pozycje na liście kształtów** (`BUST_PROPOSALS`, teraz **19**): **17. Hooked** (`bustHook: 0.9` — wycinek 1: wąska, zaczepiona krzywa), **18. Pendulous** (bardzo opadające/wiszące, szerokie, nisko zwisające — wycinek 2), **19. Bullet** (wąski, ostry stożek o dużej projekcji i niemal prostym stoku — wycinek 3).
     - Zweryfikowane Playwrightem: przybliżone zrzuty klatki piersiowej porównane bezpośrednio z 3 wycinkami referencyjnymi — kontur zgodny; pełny przegląd regresji (4 postacie × 3 nowe kształty × 7 póz + wybór wszystkich stylów sutka) — **zero błędów JS**.
 
-- **POPRAWKA łuku lędźwie–biodra–pośladki (poza „Na czworaka”) — zrobiona w osobnym wątku, zaakceptowana przez Arka (PR #5 scalony).** W `renderProfileUnified` (gałąź `isAllFours`) łuk grzbietu → kopuła pośladka → udo jest liczony z suwaków sylwetki: `butt`/`hips`/`belly` (wysokość kopuły ponad grzbietem i wysięg do tyłu), `lumbar` (gładkie ugięcie grzbietu wbudowane w `backEnv`), `buttPos` (położenie szczytu kopuły), `buttSag` (obniżenie szczytu i tylnej krawędzi). Korekty `buttCorrect.czworaka`/`lumbarCorrect.czworaka` (−1…+1, krok 0,01) skalują wynik liniowo. Odpowiedź jest płynna na całym zakresie suwaków (sprawdzone zrzutami przy 3–4 wartościach każdego suwaka i w ekstremach, zero błędów JS). Pozostałe pozy ze zgiętym biodrem (Kucanie, Pochylenie, Siedzenie) już reagowały płynnie na wspólne suwaki — bez zmian.
+- **POPRAWKA łuku lędźwie–biodra–pośladki (poza „Na czworaka”) — zrobiona w osobnym wątku, zaakceptowana przez Arka (PR #5 scalony).** W `renderProfileUnified` (gałąź `isAllFours`) łuk grzbietu → kopuła pośladka → udo jest liczony z suwaków sylwetki: `butt`/`hips`/`belly` (wysokość kopuły ponad grzbietem i wysięg do tyłu), `lumbar` (gładkie ugięcie grzbietu wbudowane w `backEnv`), `buttPos` (położenie szczytu kopuły), `buttSag` (obniżenie szczytu i tylnej krawędzi). Korekty `buttCorrect.czworaka`/`lumbarCorrect.czworaka` (−1…+1, krok 0,01): w PR #5 skalowały wynik liniowo, od PR #12 korekta pośladka działa wykładniczo (patrz sekcja 0). Odpowiedź jest płynna na całym zakresie suwaków (sprawdzone zrzutami przy 3–4 wartościach każdego suwaka i w ekstremach, zero błędów JS). Pozostałe pozy ze zgiętym biodrem (Kucanie, Pochylenie, Siedzenie) już reagowały płynnie na wspólne suwaki — bez zmian.
 - **Dodatki w `suwaki.html` (po ocenie Arka):** korekty krzywizny w jednej kolumnie (suwaki są szerokie i widoczne), suwak `bustY` „Wysokość na klatce” (−8…+10; przesuwa biust wzdłuż klatki we wszystkich widokach i pozach, wrapper `buildBreastSVG` → `buildBreastSVGRaw`), tryb podglądu „Bez ubrania + Kukła” (4 panele naraz: Bez ubrania Front/Profil + Kukła wybranej pozy Front/Profil), suwaki Pozycja/Opad pośladka i Lędźwie pokazują domyślne wartości silnika zamiast 0.
 - **Kształty i zwis piersi (12.12, osobny wątek, PR do oceny Arka):**
   - **Profil na stojąco przepisany pod grawitację** (`buildBreastSVGRaw`, gałąź profilu): górny stok od nasady to długa, płaska lub lekko wklęsła linia (pełna góra `bustTop` daje wypukły łuk), cała masa w zaokrąglonym spodzie, który opada poniżej fałdu podpiersiowego i podwija się do niego od spodu. Sutek siedzi na dolnym łuku i patrzy w przód i w dół. Ilość opadu to `sp.grav` z `computeBreastSpec` (bazowe 0,25 + zwis + dzwon − pełna góra − stożek); ta sama wartość obniża sutek z przodu (`apexT`).

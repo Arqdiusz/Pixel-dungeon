@@ -19,6 +19,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - `design/KOLEJKA.md`: bieżąca kolejność prac (pierwszy nieodhaczony punkt = co brać teraz).
 - `design/STYL.md`: zasady rysowania i stylu graficznego.
 - `design/UKLAD.md`: szczegóły układu pion/poziom oraz ciemnego motywu.
+- `design/edytor-v2/HANDOFF.md` (sekcja 0 „START TUTAJ”): Edytor Postaci v2 (`design/edytor-v2/`, narzędzie poza grą, nie dotykać `assets/js/*`), jego pliki, stan i plan etapów.
 - `CHANGELOG.md`, `VERSION.txt`: historia wersji i numer bieżącej wersji.
 
 ## Zasady
