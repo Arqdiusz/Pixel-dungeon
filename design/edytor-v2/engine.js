@@ -1190,19 +1190,34 @@
       const A7 = backEnv[8], D5 = backEnv[7];
       const peakX = hipJoint[0] + lerp(21, 4, pos01) - sag4 * 3;
       const peakY = backEnv[8][1] - dip - rise + sag4 * 3.5;
-      const rearX = hipJoint[0] - rearProj * 0.98;
+      const rearX = hipJoint[0] - rearProj * 1.12;
       const rearY = lerp(peakY, hipJoint[1] + 3, 0.58 + 0.22 * sag4);
+      const thighBackAt = sT => {
+        const hamR = rig.thighR0 * (0.88 - 0.34 * sT) + rig.thighR0 * 0.10 * Math.sin(sT * Math.PI);
+        return [lerp(hipJoint[0], L0.kn[0], sT) - ln1x * hamR, lerp(hipJoint[1], L0.kn[1], sT) - ln1y * hamR];
+      };
       const buttArc = [
         [lerp(D5[0], peakX, 0.34), lerp(D5[1], peakY, sstep(0, 1, 0.34))],
         [lerp(D5[0], peakX, 0.68), lerp(D5[1], peakY, sstep(0, 1, 0.68))],
         [peakX, peakY],
-        [lerp(peakX, rearX, 0.58), lerp(peakY, rearY, 0.34)],
+        // ćwiartka elipsy (szczyt → tył): okrągły, bez kantów
+        [lerp(peakX, rearX, 0.5), lerp(peakY, rearY, 0.134)],
+        [lerp(peakX, rearX, 0.866), lerp(peakY, rearY, 0.5)],
         [rearX, rearY],
-        [hipJoint[0] - rearProj * 0.84, lerp(rearY, hipJoint[1] + rHam * 0.55, 0.78)],
-        [hipJoint[0] + lt1x * 9 - ln1x * lerp(rearProj, rHam, 0.55), hipJoint[1] + lt1y * 9 - ln1y * lerp(rearProj, rHam, 0.55)],
-        [hipJoint[0] + lt1x * 17 - ln1x * rHam * 0.92, hipJoint[1] + lt1y * 17 - ln1y * rHam * 0.92],
+        // zejście w tył uda: punkty leżą DOKŁADNIE na tylnej krawędzi uda (jak w drawOrganicLegSide), więc obrys pośladka płynie w nogę bez kantu
+        [lerp(rearX, thighBackAt(0.12)[0], 0.12), lerp(rearY, thighBackAt(0.12)[1], 0.32)],
+        [lerp(rearX, thighBackAt(0.12)[0], 0.45), lerp(rearY, thighBackAt(0.12)[1], 0.7)],
+        thighBackAt(0.2),
+        thighBackAt(0.45),
+        thighBackAt(0.71),
         [hipJoint[0] + lt1x * 8, hipJoint[1] + lt1y * 8]
       ];
+      // Dodatkowe wygładzenie łuku (2 przejścia): okrągły, niekanciasty kształt jak na szkicu
+      for (let pass = 0; pass < 2; pass++) {
+        for (let i = 1; i < buttArc.length - 2; i++) {
+          buttArc[i] = [(buttArc[i - 1][0] + buttArc[i][0] * 2 + buttArc[i + 1][0]) * 0.25, (buttArc[i - 1][1] + buttArc[i][1] * 2 + buttArc[i + 1][1]) * 0.25];
+        }
+      }
       torsoPts = [...backEnv.slice(7).reverse(), ...buttArc, ...frontEnv];
     } else if (L0.tA >= 35) {
       // Siedzenie, Kucanie, Bieganie (udo uniesione w przód): pełny, okrągły dół pośladka przechodzący stycznie w spód uda!
