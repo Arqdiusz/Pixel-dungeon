@@ -184,7 +184,7 @@
 
     <section class="card">
       <h2>Krzywizna pośladków / lędźwi</h2>
-      <p style="margin:0 0 8px;font-size:12.5px;color:var(--mut)">Wspólne suwaki (Pośladek, Pozycja, Opad, Lędźwie) są w sekcji „Sylwetka" powyżej i działają we wszystkich pozach. Poniżej osobne korekty dopieszczające tylko dla póz ze zgiętym biodrem.</p>
+      <p style="margin:0 0 8px;font-size:12.5px;color:var(--mut)">Kształt łuku lędźwie → biodra → pośladki wynika z suwaków w sekcji „Sylwetka" powyżej (Pośladek, Pozycja, Opad, Lędźwie, Biodra, Brzuch) i płynnie reaguje na całym ich zakresie we wszystkich pozach. Poniżej ręczna korekta (−1…+1, krok 0,01) dopieszczająca łuk tylko w pozach ze zgiętym biodrem: „Pośladek" = wysokość i wysięg kopuły, „Lędźwie" = ugięcie grzbietu przed kopułą (0 = bez zmiany).</p>
       <div class="corr-cols" id="corrSliders"></div>
     </section>
 
@@ -355,8 +355,8 @@
   corrSlidersEl.innerHTML = E.BENT_HIP_POSES.map(pk => `
     <div>
       <h3>${BENT_POSE_LABELS[pk]}</h3>
-      <div class="row" data-path="buttCorrect.${pk}"><label>Pośladek</label><input type="range" min="-1" max="1" step="0.05"><output></output></div>
-      <div class="row" data-path="lumbarCorrect.${pk}"><label>Lędźwie</label><input type="range" min="-1" max="1" step="0.05"><output></output></div>
+      <div class="row" data-path="buttCorrect.${pk}"><label>Pośladek</label><input type="range" min="-1" max="1" step="0.01"><output></output></div>
+      <div class="row" data-path="lumbarCorrect.${pk}"><label>Lędźwie</label><input type="range" min="-1" max="1" step="0.01"><output></output></div>
     </div>
   `).join('');
   wireSliderRows(corrSlidersEl);

@@ -1117,20 +1117,44 @@
       torsoPts = [...backEnv.slice().reverse(), [CX + 1, rig.yC + 8], ...frontEnv];
     } else if (isAllFours) {
       // Pełny, obły pośladek opadający długim łukiem C od lędźwi płynnie w tył uda (bez garbu na krzyżu i bez ostrego progu pod pośladkiem!)
-      const bButt = rig.torsoBackAt(rig.yButt);
+      // Łuk lędźwie → pośladek → udo liczony Z USTAWIEŃ SYLWETKI (a nie z samej korekty pozowej):
+      //  pośladek/biodra/brzuch  → wysokość kopuły ponad linią grzbietu i wysięg do tyłu,
+      //  lędźwie/talia           → głębokość ugięcia grzbietu przed kopułą,
+      //  pozycja pośladka        → gdzie leży szczyt kopuły wzdłuż grzbietu,
+      //  opad pośladka           → obniżenie szczytu i tylnej krawędzi.
+      // Korekty (buttCorrect/lumbarCorrect, -1..1) skalują wynik liniowo: cały zakres suwaka daje płynną zmianę.
+      const P4 = rig.P;
       const rHam = rig.thighR0 * 0.88;
+      const bButt = rig.torsoBackAt(rig.yButt);
       const bc4f = rig.buttCorrect.czworaka, lc4f = rig.lumbarCorrect.czworaka;
-      const rearProj = lerp(rHam, bButt, 0.56) * (1 + bc4f * 1.0);
-      const topSacrum = backEnv[4];
+      const butt01 = clamp(((P4.butt ?? 1) - 0.5) / 1.3, 0, 1);
+      const hips01 = clamp((rig.hp - 24) / 22, 0, 1);
+      const bel01 = clamp(rig.bel / 1.1, 0, 1);
+      const sag4 = clamp(P4.buttSag || 0, 0, 1);
+      const pos01 = clamp(((P4.buttPos ?? 0.68) - 0.5) / 0.35, 0, 1);
+      const lum4 = clamp(P4.lumbar ?? 0.35, 0, 1);
+      const rearProj = lerp(rHam, bButt, 0.56) * (1 + 0.22 * butt01 + 0.08 * hips01 + bc4f * 0.35);
+      const rise = Math.max(0, (0.4 + 9.5 * butt01 + 3.2 * hips01 + 1.6 * bel01) * (1 + bc4f * 0.9));
+      const dip = Math.max(0, lum4 * 8 + lc4f * 6 - 1);
+      // Ugięcie lędźwi: gładki dołek wbudowany w sam grzbiet (bez doklejonych punktów = zero załamań)
+      for (let i = 2; i < backEnv.length - 4; i++) backEnv[i][1] += dip * Math.exp(-Math.pow((i - 8) / 2.4, 2));
+      const A7 = backEnv[8], D5 = backEnv[7];
+      const peakX = hipJoint[0] + lerp(21, 4, pos01) - sag4 * 3;
+      const peakY = backEnv[8][1] - dip - rise + sag4 * 3.5;
+      const rearX = hipJoint[0] - rearProj * 0.98;
+      const rearY = lerp(peakY, hipJoint[1] + 3, 0.58 + 0.22 * sag4);
       const buttArc = [
-        [lerp(topSacrum[0], hipJoint[0] - rearProj * 0.52, 0.50) + lc4f * 10, topSacrum[1] - 0.6],
-        [hipJoint[0] - rearProj * 0.94, hipJoint[1] - rHam * 0.58],
-        [hipJoint[0] - rearProj * 1.00, hipJoint[1] + 1.5],
+        [lerp(D5[0], peakX, 0.34), lerp(D5[1], peakY, sstep(0, 1, 0.34))],
+        [lerp(D5[0], peakX, 0.68), lerp(D5[1], peakY, sstep(0, 1, 0.68))],
+        [peakX, peakY],
+        [lerp(peakX, rearX, 0.58), lerp(peakY, rearY, 0.34)],
+        [rearX, rearY],
+        [hipJoint[0] - rearProj * 0.84, lerp(rearY, hipJoint[1] + rHam * 0.55, 0.78)],
         [hipJoint[0] + lt1x * 9 - ln1x * lerp(rearProj, rHam, 0.55), hipJoint[1] + lt1y * 9 - ln1y * lerp(rearProj, rHam, 0.55)],
         [hipJoint[0] + lt1x * 17 - ln1x * rHam * 0.92, hipJoint[1] + lt1y * 17 - ln1y * rHam * 0.92],
         [hipJoint[0] + lt1x * 8, hipJoint[1] + lt1y * 8]
       ];
-      torsoPts = [...backEnv.slice(4).reverse(), ...buttArc, ...frontEnv];
+      torsoPts = [...backEnv.slice(7).reverse(), ...buttArc, ...frontEnv];
     } else if (L0.tA >= 35) {
       // Siedzenie, Kucanie, Bieganie (udo uniesione w przód): pełny, okrągły dół pośladka przechodzący stycznie w spód uda!
       const backApex = backEnv[2];
