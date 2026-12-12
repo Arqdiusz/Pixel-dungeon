@@ -117,6 +117,11 @@
   .preview-col { position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 110px); overflow: auto; }
   @media (max-width: 1050px) { .preview-col { position: static; max-height: none; overflow: visible; } }
   .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #grids.both { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+  #grid2 { display: none; }
+  #grids.both .preview-grid { display: contents; }
+  #grids.both .panel .lbl { font-size: 10px; }
+  @media (max-width: 1250px) { #grids.both { grid-template-columns: 1fr 1fr; } }
   .panel { background: var(--parch); border: 2px solid var(--line); display: flex; flex-direction: column; }
   .panel .lbl { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--mut); padding: 5px 8px 4px; border-bottom: 1px solid #d7c7a3; background: #efe5cc; }
   .panel .svgbox { aspect-ratio: 200/302; width: 100%; padding: 4px; }
@@ -142,7 +147,7 @@
   .jbtns button.primary { background: var(--wax); color: #fff; border-color: #5c211a; }
   #jsonMsg { font-size: 12.5px; color: var(--mut); min-height: 1.2em; }
 
-  .corr-cols { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .corr-cols { display: grid; grid-template-columns: 1fr; gap: 10px; }
   @media (max-width: 1250px) and (min-width: 1051px) { .corr-cols { grid-template-columns: 1fr; } }
   .corr-cols h3 { margin: 0 0 4px; font-size: 12.5px; color: var(--ink); }
 </style>
@@ -208,9 +213,15 @@
         <span class="lbl2" style="margin-left:14px">Poza (Kukła):</span>
         <div id="poseBtns"></div>
       </div>
+      <div id="grids">
       <div class="preview-grid">
         <div class="panel"><div class="lbl" id="frontLbl">Front</div><div class="svgbox" id="frontBox"></div></div>
         <div class="panel"><div class="lbl" id="profLbl">Profil</div><div class="svgbox" id="profBox"></div></div>
+      </div>
+      <div class="preview-grid" id="grid2">
+        <div class="panel"><div class="lbl" id="frontLbl2">Front</div><div class="svgbox" id="frontBox2"></div></div>
+        <div class="panel"><div class="lbl" id="profLbl2">Profil</div><div class="svgbox" id="profBox2"></div></div>
+      </div>
       </div>
     </section>
   </div>
@@ -248,6 +259,7 @@
 
   const BUST_SLIDERS = [
     ['bust', 'Rozmiar', 0, 1.3, 0.01],
+    ['bustY', 'Wysokość na klatce (− wyżej, + niżej)', -8, 10, 0.1],
     ['bustDroop', 'Długość / zwis', -0.1, 1.05, 0.01],
     ['bustWidth', 'Szerokość', 0.65, 1.4, 0.01],
     ['bustTop', 'Pełność góry', 0, 1, 0.01],
@@ -279,6 +291,10 @@
       C.body.buttCorrect[k] = C.body.buttCorrect[k] ?? 0;
       C.body.lumbarCorrect[k] = C.body.lumbarCorrect[k] ?? 0;
     }
+    C.body.buttPos = C.body.buttPos ?? 0.68;
+    C.body.buttSag = C.body.buttSag ?? 0;
+    C.body.lumbar = C.body.lumbar ?? 0.35;
+    C.body.bustY = C.body.bustY ?? 0;
     C.body.bustNippleStyle = C.body.bustNippleStyle ?? 'dot';
     C.body.bustNippleSize = C.body.bustNippleSize ?? 1;
     C.body.bustNippleOffsetX = C.body.bustNippleOffsetX ?? 3.2;
@@ -420,7 +436,7 @@
 
   // ---------- Widok / Poza ----------
   const modeBtnsEl = document.getElementById('modeBtns');
-  const MODES = [['nude', 'Bez ubrania'], ['kukla', 'Kukła'], ['dressed', 'Ubranie']];
+  const MODES = [['nude', 'Bez ubrania'], ['kukla', 'Kukła'], ['dressed', 'Ubranie'], ['both', 'Ubranie + Kukła']];
   function drawModeBtns() {
     modeBtnsEl.innerHTML = MODES.map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${mode === k}">${n}</button>`).join('');
   }
@@ -453,6 +469,15 @@
       front = E.renderFront(rig, false);
       prof = E.renderProfile(rig, false);
       fLbl = 'Bez ubrania · Front'; pLbl = 'Bez ubrania · Profil';
+    } else if (mode === 'both') {
+      front = E.renderFront(rig, true);
+      prof = E.renderProfile(rig, true);
+      fLbl = 'Ubranie · Front'; pLbl = 'Ubranie · Profil';
+      const pn2 = (E.POSES[poseKey] || E.POSES.stoi).n;
+      document.getElementById('frontBox2').innerHTML = E.renderMannequin(rig, poseKey, false);
+      document.getElementById('profBox2').innerHTML = E.renderMannequin(rig, poseKey, true);
+      document.getElementById('frontLbl2').textContent = `Kukła (${pn2}) · Front`;
+      document.getElementById('profLbl2').textContent = `Kukła (${pn2}) · Profil`;
     } else if (mode === 'dressed') {
       front = E.renderFront(rig, true);
       prof = E.renderProfile(rig, true);
@@ -463,6 +488,7 @@
       prof = E.renderMannequin(rig, poseKey, true);
       fLbl = `Kukła (${pn}) · Front`; pLbl = `Kukła (${pn}) · Profil`;
     }
+    document.getElementById('grids').classList.toggle('both', mode === 'both');
     document.getElementById('frontBox').innerHTML = front;
     document.getElementById('profBox').innerHTML = prof;
     document.getElementById('frontLbl').textContent = fLbl;

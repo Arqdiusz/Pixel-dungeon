@@ -215,7 +215,7 @@
       gap, thighR0, kn, cf, an, footLen,
       armR, foreR, wristR, handW, shX, shY, handRestX, armLen,
       bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustRotL, bustRotR, bustHook,
-      bustNippleStyle, bustNippleSize, bustNippleOffsetX, bustBaseY,
+      bustNippleStyle, bustNippleSize, bustNippleOffsetX, bustBaseY, bustY: P.bustY ?? 0,
       torsoWidthAt, torsoFrontAt, torsoBackAt
     };
   }
@@ -298,7 +298,19 @@
     return '';
   }
 
+  // Wysokość piersi (bustY): przesunięcie całego biustu wzdłuż klatki (+ niżej, − wyżej), wspólne dla wszystkich widoków i póz
   function buildBreastSVG(rig, view, fillCol, opts = {}) {
+    const s = buildBreastSVGRaw(rig, view, fillCol, opts);
+    const by = rig.bustY || 0;
+    if (!by || !s) return s;
+    let dx = 0, dy = by * (opts.yScale ?? 1);
+    if (view === 'profile' && (opts.chestAngDeg != null || opts.axisAng != null)) {
+      const a = (opts.axisAng ?? opts.chestAngDeg) * Math.PI / 180;
+      dx = -Math.sin(a) * by; dy = Math.cos(a) * by;
+    }
+    return `<g transform="translate(${dx.toFixed(2)} ${dy.toFixed(2)})">${s}</g>`;
+  }
+  function buildBreastSVGRaw(rig, view, fillCol, opts = {}) {
     if (!rig.fem || rig.bust <= 0.03) return '';
 
     if (view === 'profile') {
@@ -1306,7 +1318,7 @@
         const chF = rig.torsoFrontAt(chNode.srcY) * lerp(0.88, 0.97, sstep(0.0, 0.40, (rig.yC - chNode.srcY) / (rig.yC - rig.torsoTop)));
         const backShift = isAllFours ? -rig.armR * 1.15 : 0;
         const brOrigin = [chNode.x + Math.cos(chNode.ang * rad) * chF * 0.88 + backShift, chNode.y + Math.sin(chNode.ang * rad) * chF * 0.88];
-        s += buildBreastSVG(rig, 'profile', skin, { gravity: true, chestOrigin: brOrigin });
+        s += buildBreastSVG(rig, 'profile', skin, { gravity: true, chestOrigin: brOrigin, axisAng: chNode.ang });
       } else {
         s += buildBreastSVG(rig, 'profile', skin, { chestAngDeg: chNode.ang, chestOrigin: [chNode.x, chNode.y] });
       }
