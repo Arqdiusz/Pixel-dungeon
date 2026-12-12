@@ -1182,8 +1182,8 @@
       const sag4 = clamp(P4.buttSag || 0, 0, 1);
       const pos01 = clamp(((P4.buttPos ?? 0.68) - 0.5) / 0.35, 0, 1);
       const lum4 = clamp(P4.lumbar ?? 0.35, 0, 1);
-      const rearProj = lerp(rHam, bButt, 0.56) * (1 + 0.22 * butt01 + 0.08 * hips01 + bc4f * 0.35);
-      const rise = Math.max(0, (0.4 + 9.5 * butt01 + 3.2 * hips01 + 1.6 * bel01) * (1 + bc4f * 0.9));
+      const rearProj = lerp(rHam, bButt, 0.56) * (1 + 0.55 * butt01 + 0.08 * hips01 + bc4f * 0.35);
+      const rise = Math.max(0, (0.4 + 15 * butt01 + 3.2 * hips01 + 1.6 * bel01) * (1 + bc4f * 0.9));
       const dip = Math.max(0, lum4 * 8 + lc4f * 6 - 1);
       // Ugięcie lędźwi: gładki dołek wbudowany w sam grzbiet (bez doklejonych punktów = zero załamań)
       for (let i = 2; i < backEnv.length - 4; i++) backEnv[i][1] += dip * Math.exp(-Math.pow((i - 8) / 2.4, 2));
