@@ -61,8 +61,8 @@
 ---
 
 ## Odłożone na kolejne etapy (zgodnie z decyzją użytkownika)
-- **Suwaki sylwetki i 12 typów piersi (Etap B — następny krok):** pełna regulacja suwakami wg `referencje/rodzaje_piersi.png` oraz `referencje/01-sylwetki-1-12-front-profil.jpg`, presety P1–P12, podgląd na żywo i eksport JSON.
-  - **Otwarte pytanie od użytkownika do rozstrzygnięcia w Etapie B:** czy krzywizna pośladków/lędźwi w staniu (`Bez ubrania · Profil`, dziś `buildBody`: `butt`, `buttPos`, `buttSag`, `lumbar`) oraz w pozycji `6. Na czworaka · Profil` (dziś osobny `buttArc` w `renderProfileUnified`) ma być regulowana **wspólnymi** suwakami, czy dodatkowo **oddzielnymi korektami** dla pozycji pochylonych / `Na czworaka`.
+- **Suwaki sylwetki i 12 typów piersi — Etap B zrobiony:** `design/edytor-v2/suwaki.html` (pełna regulacja suwakami wg `referencje/rodzaje_piersi.png` oraz `referencje/01-sylwetki-1-12-front-profil.jpg`, presety P1–P12, Typ 1–12, podgląd na żywo i eksport JSON).
+  - **Pytanie od użytkownika rozstrzygnięte w Etapie B (wariant A):** krzywizna pośladków/lędźwi jest regulowana **wspólnymi** suwakami (`butt`, `buttPos`, `buttSag`, `lumbar` w `buildBody`, działają we wszystkich pozach) **oraz dodatkowo oddzielnymi korektami** `buttCorrect`/`lumbarCorrect` dla 4 póz ze zgiętym biodrem (`Kucanie`, `Pochylenie`, `Na czworaka`, `Siedzenie`), wpiętymi w `renderProfileUnified`.
 - **Lepsze wkomponowanie biustu w materiał ubrania (Etap D):** delikatne fałdy / cieniowanie materiału wokół piersi zamiast pełnego obrysu obu miseczek na tkaninie.
 - **Opcjonalny model 3D kukły (po ustabilizowaniu 2D, Etap C):** wygenerowanie siatki przekrojów 3D (*lofted ellipses*) na tym samym szkielecie `POSES` i `computeBreastSpec`.
 
