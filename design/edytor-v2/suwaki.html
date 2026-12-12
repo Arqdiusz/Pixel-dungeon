@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edytor postaci v2 — panel suwaków (Etap B)</title>
+<style>
+  :root {
+    --parch: #f5eedc;
+    --parch2: #ede2c6;
+    --line: #b9a47a;
+    --ink: #221c16;
+    --mut: #6b5842;
+    --wax: #7a2e25;
+    --onbg: #f5eedc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.4 'Segoe UI', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--parch);
+  }
+  header {
+    background: #3a2a1c;
+    color: var(--onbg);
+    padding: 12px 18px;
+    border-bottom: 3px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  header h1 { margin: 0; font: 700 19px Georgia, serif; }
+  header p { margin: 1px 0 0; font-size: 12.5px; color: #d8c8a8; }
+  header a { color: #ecd9ae; font-weight: 700; text-decoration: none; margin-left: auto; font-size: 13px; border: 2px solid #9c8660; padding: 5px 10px; }
+  header a:hover { background: #4c3824; }
+
+  main {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 16px 16px 50px;
+    display: grid;
+    grid-template-columns: minmax(300px, 420px) 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1050px) {
+    main { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--parch2);
+    border: 2px solid var(--line);
+    padding: 12px 14px;
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font: 700 16px Georgia, serif;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+  }
+  .card + .card { margin-top: 14px; }
+
+  details.group { background: var(--parch); border: 1px solid #d2c19b; margin-bottom: 8px; }
+  details.group > summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 7px 9px;
+    background: #efe5cc;
+    list-style: none;
+  }
+  details.group > summary::-webkit-details-marker { display: none; }
+  details.group > summary::before { content: '▸ '; }
+  details.group[open] > summary::before { content: '▾ '; }
+  .group-body { padding: 8px 10px 4px; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 112px 1fr 44px;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+  }
+  .row label { color: var(--mut); }
+  .row input[type=range] { width: 100%; }
+  .row output { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+
+  .presets { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .presets button {
+    font: 700 11.5px 'Segoe UI', system-ui, sans-serif;
+    padding: 5px 8px;
+    border: 2px solid #8c7652;
+    background: var(--parch);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .presets button:hover { background: #e6d8b8; }
+  .presets button.active { background: #3a2a1c; color: var(--onbg); border-color: #3a2a1c; }
+
+  .toggle-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .toggle-bar span.lbl2 { font-size: 12.5px; font-weight: 700; color: var(--mut); margin-right: 2px; }
+  .toggle-bar button {
+    font: 700 12px 'Segoe UI', system-ui, sans-serif;
+    padding: 6px 10px;
+    border: 2px solid #8c7652;
+    background: var(--parch);
+    cursor: pointer;
+  }
+  .toggle-bar button[aria-pressed=true] { background: #3a2a1c; color: var(--onbg); border-color: #3a2a1c; }
+
+  .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .panel { background: var(--parch); border: 2px solid var(--line); display: flex; flex-direction: column; }
+  .panel .lbl { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--mut); padding: 5px 8px 4px; border-bottom: 1px solid #d7c7a3; background: #efe5cc; }
+  .panel .svgbox { aspect-ratio: 200/302; width: 100%; padding: 4px; }
+  .panel svg { width: 100%; height: 100%; display: block; }
+
+  textarea#jsonBox {
+    width: 100%;
+    min-height: 160px;
+    font: 12px/1.4 ui-monospace, Consolas, monospace;
+    border: 1px solid #c3b088;
+    background: #fffdf6;
+    padding: 8px;
+    resize: vertical;
+  }
+  .jbtns { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+  .jbtns button {
+    font: 700 12.5px 'Segoe UI', system-ui, sans-serif;
+    padding: 7px 12px;
+    border: 2px solid #8c7652;
+    background: var(--parch);
+    cursor: pointer;
+  }
+  .jbtns button.primary { background: var(--wax); color: #fff; border-color: #5c211a; }
+  #jsonMsg { font-size: 12.5px; color: var(--mut); min-height: 1.2em; }
+
+  .corr-cols { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  @media (max-width: 1250px) and (min-width: 1051px) { .corr-cols { grid-template-columns: 1fr; } }
+  .corr-cols h3 { margin: 0 0 4px; font-size: 12.5px; color: var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Edytor postaci v2 — panel suwaków (Etap B)</h1>
+    <p>Interaktywne suwaki sylwetki i biustu, presety P1–P12 / Typ 1–12, korekty krzywizn, podgląd na żywo + JSON.</p>
+  </div>
+  <a href="index.html">← Galeria Etap A</a>
+</header>
+
+<main>
+  <div>
+    <section class="card">
+      <h2>Postacie wzorcowe</h2>
+      <div class="presets" id="charPresets"></div>
+      <h2>Presety sylwetki (P1–P12)</h2>
+      <div class="presets" id="silPresets"></div>
+    </section>
+
+    <section class="card">
+      <h2>Suwaki sylwetki (Front ↔ Profil sprzężone)</h2>
+      <div id="bodySliders"></div>
+    </section>
+
+    <section class="card">
+      <h2>Biust</h2>
+      <div class="presets" id="bustShapePresets"></div>
+      <div class="presets" id="bustTypePresets"></div>
+      <div id="bustSliders"></div>
+    </section>
+
+    <section class="card">
+      <h2>Krzywizna pośladków / lędźwi</h2>
+      <p style="margin:0 0 8px;font-size:12.5px;color:var(--mut)">Wspólne suwaki (Pośladek, Pozycja, Opad, Lędźwie) są w sekcji „Sylwetka" powyżej i działają we wszystkich pozach. Poniżej osobne korekty dopieszczające tylko dla póz ze zgiętym biodrem.</p>
+      <div class="corr-cols" id="corrSliders"></div>
+    </section>
+
+    <section class="card">
+      <h2>Ustawienia JSON</h2>
+      <div class="jbtns">
+        <button type="button" class="primary" id="btnCopy">Kopiuj JSON</button>
+        <button type="button" id="btnLoad">Wczytaj JSON z pola</button>
+        <button type="button" id="btnReset">Reset do Jagny</button>
+      </div>
+      <textarea id="jsonBox" spellcheck="false"></textarea>
+      <div id="jsonMsg"></div>
+    </section>
+  </div>
+
+  <div>
+    <section class="card">
+      <div class="toggle-bar" role="group" aria-label="Widok">
+        <span class="lbl2">Widok:</span>
+        <div id="modeBtns"></div>
+        <span class="lbl2" style="margin-left:14px">Poza (Kukła):</span>
+        <div id="poseBtns"></div>
+      </div>
+      <div class="preview-grid">
+        <div class="panel"><div class="lbl" id="frontLbl">Front</div><div class="svgbox" id="frontBox"></div></div>
+        <div class="panel"><div class="lbl" id="profLbl">Profil</div><div class="svgbox" id="profBox"></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="engine.js"></script>
+<script>
+(() => {
+  const E = window.EdytorV2;
+
+  // ---------- Definicje suwaków ----------
+  const BODY_SLIDERS = [
+    ['height', 'Wzrost', 0.85, 1.15, 0.01],
+    ['headScale', 'Skala głowy', 0.85, 1.08, 0.01],
+    ['shoulders', 'Barki', 20, 40, 0.5],
+    ['chest', 'Klatka', 18, 38, 0.5],
+    ['waist', 'Talia', 14, 36, 0.5],
+    ['waistPos', 'Pozycja talii', 0.35, 0.55, 0.01],
+    ['hips', 'Biodra', 24, 46, 0.5],
+    ['belly', 'Brzuch', 0, 1.1, 0.02],
+    ['bellyPos', 'Pozycja brzucha', 0.35, 0.60, 0.01],
+    ['bellySag', 'Opad brzucha', 0, 1, 0.02],
+    ['butt', 'Pośladek', 0.5, 1.8, 0.02],
+    ['buttPos', 'Pozycja pośladka', 0.5, 0.85, 0.01],
+    ['buttSag', 'Opad pośladka', 0, 1, 0.02],
+    ['lumbar', 'Lędźwie', 0, 1, 0.02],
+    ['thigh', 'Uda', 0.8, 1.35, 0.01],
+    ['knee', 'Kolana', 0.8, 1.35, 0.01],
+    ['calf', 'Łydki', 0.8, 1.35, 0.01],
+    ['ankle', 'Kostki', 0.8, 1.3, 0.01],
+    ['armThick', 'Ramiona (grubość)', 4, 10, 0.1],
+    ['neckW', 'Szyja (szerokość)', 5, 10, 0.1],
+    ['neckLen', 'Szyja (długość)', 6, 12, 0.1]
+  ];
+
+  const BUST_SLIDERS = [
+    ['bust', 'Rozmiar', 0, 1.3, 0.01],
+    ['bustDroop', 'Długość / zwis', -0.1, 1.05, 0.01],
+    ['bustWidth', 'Szerokość', 0.65, 1.4, 0.01],
+    ['bustTop', 'Pełność góry', 0, 1, 0.01],
+    ['bustProj', 'Projekcja', 0.55, 1.45, 0.01],
+    ['bustSpread', 'Rozstaw', 0, 0.75, 0.01],
+    ['bustBell', 'Kształt dzwonu', 0, 1, 0.01],
+    ['bustAsym', 'Asymetria', -0.5, 0.5, 0.01]
+  ];
+
+  const BENT_POSE_LABELS = { kucanie: 'Kucanie', schylanie: 'Pochylenie', czworaka: 'Na czworaka', lawa: 'Siedzenie' };
+
+  // ---------- Stan ----------
+  let C = structuredClone(E.PROPOZYCJE[0].C);
+  let mode = 'nude'; // 'nude' | 'kukla' | 'dressed'
+  let poseKey = C.body.sex === 'f' ? 'stoi' : 'stoi';
+
+  function ensureCorrectShape() {
+    C.body.buttCorrect = C.body.buttCorrect || {};
+    C.body.lumbarCorrect = C.body.lumbarCorrect || {};
+    for (const k of E.BENT_HIP_POSES) {
+      C.body.buttCorrect[k] = C.body.buttCorrect[k] ?? 0;
+      C.body.lumbarCorrect[k] = C.body.lumbarCorrect[k] ?? 0;
+    }
+  }
+
+  function getPath(obj, path) {
+    return path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+  }
+  function setPath(obj, path, val) {
+    const parts = path.split('.');
+    let o = obj;
+    for (let i = 0; i < parts.length - 1; i++) {
+      o[parts[i]] = o[parts[i]] || {};
+      o = o[parts[i]];
+    }
+    o[parts[parts.length - 1]] = val;
+  }
+
+  // ---------- Budowa paneli suwaków ----------
+  function buildSliderRows(container, defs, basePath) {
+    container.innerHTML = defs.map(([key, label, min, max, step]) => {
+      const path = basePath ? basePath + '.' + key : key;
+      return `<div class="row" data-path="${path}">
+        <label>${label}</label>
+        <input type="range" min="${min}" max="${max}" step="${step}">
+        <output></output>
+      </div>`;
+    }).join('');
+  }
+
+  function syncSliderRows(container) {
+    container.querySelectorAll('.row').forEach(row => {
+      const path = row.dataset.path;
+      const val = getPath(C.body, path);
+      const input = row.querySelector('input');
+      const out = row.querySelector('output');
+      input.value = val ?? 0;
+      out.textContent = (+(val ?? 0)).toFixed(2).replace(/\.?0+$/, m => m.length > 1 ? '' : m);
+      out.textContent = (+(val ?? 0)).toFixed(2);
+    });
+  }
+
+  function wireSliderRows(container) {
+    container.addEventListener('input', e => {
+      const row = e.target.closest('.row');
+      if (!row) return;
+      const path = row.dataset.path;
+      const v = parseFloat(e.target.value);
+      setPath(C.body, path, v);
+      row.querySelector('output').textContent = v.toFixed(2);
+      renderPreview();
+      syncJsonBox();
+    });
+  }
+
+  const bodySlidersEl = document.getElementById('bodySliders');
+  const bustSlidersEl = document.getElementById('bustSliders');
+  buildSliderRows(bodySlidersEl, BODY_SLIDERS, '');
+  buildSliderRows(bustSlidersEl, BUST_SLIDERS, '');
+  wireSliderRows(bodySlidersEl);
+  wireSliderRows(bustSlidersEl);
+
+  const corrSlidersEl = document.getElementById('corrSliders');
+  corrSlidersEl.innerHTML = E.BENT_HIP_POSES.map(pk => `
+    <div>
+      <h3>${BENT_POSE_LABELS[pk]}</h3>
+      <div class="row" data-path="buttCorrect.${pk}"><label>Pośladek</label><input type="range" min="-1" max="1" step="0.05"><output></output></div>
+      <div class="row" data-path="lumbarCorrect.${pk}"><label>Lędźwie</label><input type="range" min="-1" max="1" step="0.05"><output></output></div>
+    </div>
+  `).join('');
+  wireSliderRows(corrSlidersEl);
+
+  // ---------- Presety ----------
+  const charPresetsEl = document.getElementById('charPresets');
+  charPresetsEl.innerHTML = E.PROPOZYCJE.map(p => `<button type="button" data-id="${p.id}">${p.C.name}</button>`).join('');
+  charPresetsEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]');
+    if (!b) return;
+    const item = E.PROPOZYCJE.find(p => p.id === b.dataset.id);
+    C = structuredClone(item.C);
+    poseKey = item.defaultPose || 'stoi';
+    ensureCorrectShape();
+    refreshAll();
+  });
+
+  const silPresetsEl = document.getElementById('silPresets');
+  silPresetsEl.innerHTML = E.SILHOUETTE_PRESETS.map(p => `<button type="button" data-id="${p.id}">${p.tytul}</button>`).join('');
+  silPresetsEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]');
+    if (!b) return;
+    const preset = E.SILHOUETTE_PRESETS.find(p => p.id === b.dataset.id);
+    Object.assign(C.body, preset.p);
+    ensureCorrectShape();
+    refreshAll();
+  });
+
+  const bustShapePresetsEl = document.getElementById('bustShapePresets');
+  bustShapePresetsEl.innerHTML = E.BUST_PROPOSALS.map(p => `<button type="button" data-id="${p.id}">${p.tytul}</button>`).join('');
+  bustShapePresetsEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]');
+    if (!b) return;
+    const preset = E.BUST_PROPOSALS.find(p => p.id === b.dataset.id);
+    Object.assign(C.body, preset.p);
+    refreshAll();
+  });
+
+  const bustTypePresetsEl = document.getElementById('bustTypePresets');
+  bustTypePresetsEl.innerHTML = E.BUST_TYPES.map(p => `<button type="button" data-id="${p.id}">${p.tytul}</button>`).join('');
+  bustTypePresetsEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]');
+    if (!b) return;
+    const preset = E.BUST_TYPES.find(p => p.id === b.dataset.id);
+    Object.assign(C.body, preset.p);
+    refreshAll();
+  });
+
+  // ---------- Widok / Poza ----------
+  const modeBtnsEl = document.getElementById('modeBtns');
+  const MODES = [['nude', 'Bez ubrania'], ['kukla', 'Kukła'], ['dressed', 'Ubranie']];
+  function drawModeBtns() {
+    modeBtnsEl.innerHTML = MODES.map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${mode === k}">${n}</button>`).join('');
+  }
+  modeBtnsEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]');
+    if (!b) return;
+    mode = b.dataset.m;
+    drawModeBtns();
+    renderPreview();
+  });
+
+  const poseBtnsEl = document.getElementById('poseBtns');
+  function drawPoseBtns() {
+    const list = Object.entries(E.POSES);
+    poseBtnsEl.innerHTML = list.map(([k, v]) => `<button type="button" data-p="${k}" aria-pressed="${poseKey === k}">${v.n}</button>`).join('');
+  }
+  poseBtnsEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]');
+    if (!b) return;
+    poseKey = b.dataset.p;
+    drawPoseBtns();
+    renderPreview();
+  });
+
+  // ---------- Podgląd ----------
+  function renderPreview() {
+    const rig = E.buildBody(C);
+    let front, prof, fLbl, pLbl;
+    if (mode === 'nude') {
+      front = E.renderFront(rig, false);
+      prof = E.renderProfile(rig, false);
+      fLbl = 'Bez ubrania · Front'; pLbl = 'Bez ubrania · Profil';
+    } else if (mode === 'dressed') {
+      front = E.renderFront(rig, true);
+      prof = E.renderProfile(rig, true);
+      fLbl = 'Ubranie · Front'; pLbl = 'Ubranie · Profil';
+    } else {
+      const pn = (E.POSES[poseKey] || E.POSES.stoi).n;
+      front = E.renderMannequin(rig, poseKey, false);
+      prof = E.renderMannequin(rig, poseKey, true);
+      fLbl = `Kukła (${pn}) · Front`; pLbl = `Kukła (${pn}) · Profil`;
+    }
+    document.getElementById('frontBox').innerHTML = front;
+    document.getElementById('profBox').innerHTML = prof;
+    document.getElementById('frontLbl').textContent = fLbl;
+    document.getElementById('profLbl').textContent = pLbl;
+  }
+
+  // ---------- JSON ----------
+  const jsonBox = document.getElementById('jsonBox');
+  const jsonMsg = document.getElementById('jsonMsg');
+  function syncJsonBox() {
+    jsonBox.value = JSON.stringify(C, null, 2);
+  }
+  document.getElementById('btnCopy').addEventListener('click', async () => {
+    syncJsonBox();
+    try {
+      await navigator.clipboard.writeText(jsonBox.value);
+      jsonMsg.textContent = 'Skopiowano do schowka.';
+    } catch {
+      jsonMsg.textContent = 'Nie udało się skopiować automatycznie — zaznacz i skopiuj ręcznie z pola poniżej.';
+    }
+  });
+  document.getElementById('btnLoad').addEventListener('click', () => {
+    try {
+      const parsed = JSON.parse(jsonBox.value);
+      if (!parsed || !parsed.body) throw new Error('Brak pola "body"');
+      C = parsed;
+      ensureCorrectShape();
+      jsonMsg.textContent = 'Wczytano ustawienia z pola JSON.';
+      refreshAll();
+    } catch (err) {
+      jsonMsg.textContent = 'Błąd wczytywania JSON: ' + err.message;
+    }
+  });
+  document.getElementById('btnReset').addEventListener('click', () => {
+    C = structuredClone(E.PROPOZYCJE[0].C);
+    poseKey = E.PROPOZYCJE[0].defaultPose || 'stoi';
+    mode = 'nude';
+    ensureCorrectShape();
+    jsonMsg.textContent = 'Przywrócono domyślne ustawienia (Jagna).';
+    refreshAll();
+  });
+
+  // ---------- Odświeżenie całości (po zmianie presetu / wczytaniu JSON) ----------
+  function refreshAll() {
+    syncSliderRows(bodySlidersEl);
+    syncSliderRows(bustSlidersEl);
+    syncSliderRows(corrSlidersEl);
+    drawModeBtns();
+    drawPoseBtns();
+    renderPreview();
+    syncJsonBox();
+  }
+
+  ensureCorrectShape();
+  refreshAll();
+})();
+</script>
+</body>
+</html>
