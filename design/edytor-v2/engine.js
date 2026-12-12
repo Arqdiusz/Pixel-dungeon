@@ -171,10 +171,11 @@
 
       const scapDome = (bChest0 * 0.14) * dome(y, yA + 2, 16, 20, 1.0);
       // Pośladek: szeroki, łagodny pół-owal o dużym promieniu (pełna obłość jak na wzorcach P2–P11!)
-      const buttCenter = yButt + (P.buttSag || 0) * 5;
+      const buttCenter = Math.min(yButt + (P.buttSag || 0) * 5, yC - 6);
       const buttUp = Math.max(26, buttCenter - (yW - 7));
       const buttDn = Math.max(20, (yC + 12) - buttCenter);
-      const buttAmp = 4.2 + butt * 7.2 + bel * 1.4;
+      const b01 = clamp((butt - 0.5) / 1.3, 0, 1);
+      const buttAmp = 4.2 + butt * 7.2 + bel * 1.4 + 6 * b01 * b01 * b01;
       const buttDome = buttAmp * dome(y, buttCenter, buttUp, buttDn, 0.78);
       return base + scapDome + buttDome;
     }
@@ -1163,7 +1164,17 @@
     // Styczne przejście pośladka i dołu miednicy w udo dla każdej pozy (zero prostokątnych schodków i zero cypelków!)
     let torsoPts;
     if (poseKey === 'stoi') {
-      torsoPts = [...backEnv.slice().reverse(), [CX + 1, rig.yC + 8], ...frontEnv];
+      // Dół pośladka w staniu: obrys zawija się pod pośladek (fałd) i płynnie wchodzi w tylną krawędź uda — bez „półki” pod pośladkiem
+      const tail = [];
+      const yStart = rig.yC + 3, yEnd = rig.yC + 38, hipY = rig.yC - 2;
+      for (let k = 0; k <= 8; k++) {
+        const y = lerp(yStart, yEnd, k / 8);
+        const sT = clamp((y - hipY) / ((rig.yK - hipY) || 1), 0, 1);
+        const ham = rig.thighR0 * (0.88 - 0.34 * sT) + rig.thighR0 * 0.10 * Math.sin(sT * Math.PI) - 1;
+        const w = sstep(yStart - 1, yEnd, y);
+        tail.push([CX - lerp(rig.torsoBackAt(y), ham, w), y]);
+      }
+      torsoPts = [...backEnv.slice().reverse(), ...tail, [CX + 1, yEnd], ...frontEnv];
     } else if (isAllFours) {
       // Pełny, obły pośladek opadający długim łukiem C od lędźwi płynnie w tył uda (bez garbu na krzyżu i bez ostrego progu pod pośladkiem!)
       // Łuk lędźwie → pośladek → udo liczony Z USTAWIEŃ SYLWETKI (a nie z samej korekty pozowej):
@@ -1182,16 +1193,16 @@
       const sag4 = clamp(P4.buttSag || 0, 0, 1);
       const pos01 = clamp(((P4.buttPos ?? 0.68) - 0.5) / 0.35, 0, 1);
       const lum4 = clamp(P4.lumbar ?? 0.35, 0, 1);
-      const rearProj = lerp(rHam, bButt, 0.56) * (1 + 0.55 * butt01 + 0.08 * hips01 + bc4f * 0.35);
-      const rise = Math.max(0, (0.4 + 15 * butt01 + 3.2 * hips01 + 1.6 * bel01) * (1 + bc4f * 0.9));
+      const rearProj = lerp(rHam, bButt, 0.56) * (1 + 0.2 * butt01 + 0.58 * butt01 ** 3 + 0.08 * hips01 + bc4f * 0.35);
+      const rise = Math.max(0, (2.5 + 17.5 * butt01 * butt01 + 1.6 * hips01 + 0.8 * bel01) * (1 + bc4f * 0.9));
       const dip = Math.max(0, lum4 * 8 + lc4f * 6 - 1);
       // Ugięcie lędźwi: gładki dołek wbudowany w sam grzbiet (bez doklejonych punktów = zero załamań)
       for (let i = 2; i < backEnv.length - 4; i++) backEnv[i][1] += dip * Math.exp(-Math.pow((i - 8) / 2.4, 2));
       const A7 = backEnv[8], D5 = backEnv[7];
-      const peakX = hipJoint[0] + lerp(21, 4, pos01) - sag4 * 3;
-      const peakY = backEnv[8][1] - dip - rise + sag4 * 3.5;
+      const peakX = hipJoint[0] + 8 - 12 * pos01 - 12 * butt01 - sag4 * 2;
+      const peakY = backEnv[8][1] - dip - rise + sag4 * 2;
       const rearX = hipJoint[0] - rearProj * 1.12;
-      const rearY = lerp(peakY, hipJoint[1] + 3, 0.58 + 0.22 * sag4);
+      const rearY = lerp(peakY, hipJoint[1] + 3, 0.42 + 0.08 * sag4);
       const thighBackAt = sT => {
         const hamR = rig.thighR0 * (0.88 - 0.34 * sT) + rig.thighR0 * 0.10 * Math.sin(sT * Math.PI);
         return [lerp(hipJoint[0], L0.kn[0], sT) - ln1x * hamR, lerp(hipJoint[1], L0.kn[1], sT) - ln1y * hamR];
@@ -1204,9 +1215,11 @@
         [lerp(peakX, rearX, 0.5), lerp(peakY, rearY, 0.134)],
         [lerp(peakX, rearX, 0.866), lerp(peakY, rearY, 0.5)],
         [rearX, rearY],
-        // zejście w tył uda: punkty leżą DOKŁADNIE na tylnej krawędzi uda (jak w drawOrganicLegSide), więc obrys pośladka płynie w nogę bez kantu
-        [lerp(rearX, thighBackAt(0.12)[0], 0.12), lerp(rearY, thighBackAt(0.12)[1], 0.32)],
-        [lerp(rearX, thighBackAt(0.12)[0], 0.45), lerp(rearY, thighBackAt(0.12)[1], 0.7)],
+        // dolna ćwiartka elipsy: zawinięcie pod pośladek i zejście w tylną krawędź uda (punkty leżą dokładnie na niej, więc obrys płynie w nogę bez kantu)
+        [lerp(rearX, thighBackAt(0.04)[0], 0.134), lerp(rearY, thighBackAt(0.04)[1], 0.5)],
+        [lerp(rearX, thighBackAt(0.04)[0], 0.5), lerp(rearY, thighBackAt(0.04)[1], 0.866)],
+        thighBackAt(0.04),
+        thighBackAt(0.12),
         thighBackAt(0.2),
         thighBackAt(0.45),
         thighBackAt(0.71),
