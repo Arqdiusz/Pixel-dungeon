@@ -170,7 +170,9 @@
 
     <section class="card">
       <h2>Biust</h2>
-      <div class="presets" id="bustShapePresets"></div>
+      <label for="bustShapeSelect" style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:4px">Kształt (lista do wyboru, dalej dopieszczany suwakami):</label>
+      <select id="bustShapeSelect" style="width:100%;font:13px 'Segoe UI',system-ui,sans-serif;padding:6px;margin-bottom:6px;border:2px solid #8c7652;background:var(--parch)"></select>
+      <p id="bustShapeOpis" style="margin:0 0 10px;font-size:12px;color:var(--mut)"></p>
       <div class="presets" id="bustTypePresets"></div>
       <div id="bustSliders"></div>
     </section>
@@ -247,7 +249,9 @@
     ['bustProj', 'Projekcja', 0.55, 1.45, 0.01],
     ['bustSpread', 'Rozstaw', 0, 0.75, 0.01],
     ['bustBell', 'Kształt dzwonu', 0, 1, 0.01],
-    ['bustAsym', 'Asymetria', -0.5, 0.5, 0.01]
+    ['bustAsym', 'Asymetria', -0.5, 0.5, 0.01],
+    ['bustRotL', 'Obrót lewej piersi (°)', -20, 20, 1],
+    ['bustRotR', 'Obrót prawej piersi (°)', -20, 20, 1]
   ];
 
   const BENT_POSE_LABELS = { kucanie: 'Kucanie', schylanie: 'Pochylenie', czworaka: 'Na czworaka', lawa: 'Siedzenie' };
@@ -357,14 +361,24 @@
     refreshAll();
   });
 
-  const bustShapePresetsEl = document.getElementById('bustShapePresets');
-  bustShapePresetsEl.innerHTML = E.BUST_PROPOSALS.map(p => `<button type="button" data-id="${p.id}">${p.tytul}</button>`).join('');
-  bustShapePresetsEl.addEventListener('click', e => {
-    const b = e.target.closest('button[data-id]');
-    if (!b) return;
-    const preset = E.BUST_PROPOSALS.find(p => p.id === b.dataset.id);
+  function applyBustPreset(preset) {
+    // Zerujemy obrót osi i asymetrię przed zastosowaniem presetu, żeby poprzedni wybór z listy
+    // (np. „Rotated") nie został przypadkiem po zmianie na inny kształt.
+    C.body.bustRotL = 0;
+    C.body.bustRotR = 0;
     Object.assign(C.body, preset.p);
     refreshAll();
+  }
+
+  const bustShapeSelectEl = document.getElementById('bustShapeSelect');
+  const bustShapeOpisEl = document.getElementById('bustShapeOpis');
+  bustShapeSelectEl.innerHTML = '<option value="">— wybierz kształt —</option>' +
+    E.BUST_PROPOSALS.map(p => `<option value="${p.id}">${p.tytul}</option>`).join('');
+  bustShapeSelectEl.addEventListener('change', () => {
+    const preset = E.BUST_PROPOSALS.find(p => p.id === bustShapeSelectEl.value);
+    if (!preset) { bustShapeOpisEl.textContent = ''; return; }
+    bustShapeOpisEl.textContent = preset.opis || '';
+    applyBustPreset(preset);
   });
 
   const bustTypePresetsEl = document.getElementById('bustTypePresets');
@@ -373,8 +387,9 @@
     const b = e.target.closest('button[data-id]');
     if (!b) return;
     const preset = E.BUST_TYPES.find(p => p.id === b.dataset.id);
-    Object.assign(C.body, preset.p);
-    refreshAll();
+    bustShapeSelectEl.value = '';
+    bustShapeOpisEl.textContent = '';
+    applyBustPreset(preset);
   });
 
   // ---------- Widok / Poza ----------
