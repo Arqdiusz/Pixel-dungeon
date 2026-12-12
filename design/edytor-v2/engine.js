@@ -255,7 +255,7 @@
   }
 
   // Styl sutka/otoczki — osobny, prosty element dorysowany na szczycie piersi (Front i Profil)
-  function drawNipple(cxp, cyp, rig, skinFill, sideAng = 0) {
+  function drawNipple(cxp, cyp, rig, skinFill, sideAng = 0, isProfile = false) {
     const style = rig.bustNippleStyle || 'none';
     if (style === 'none') return '';
     const sz = clamp(rig.bustNippleSize ?? 1, 0.5, 1.8);
@@ -264,6 +264,10 @@
     const off = (dx, dy) => [cxp + dx * c - dy * s, cyp + dx * s + dy * c];
     if (style === 'dot') {
       return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(1.3 * sz)}" fill="${INK}" opacity="0.72"/>`;
+    }
+    if (style === 'ring') {
+      const rA = 2.6 * sz;
+      return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(rA)}" fill="none" stroke="${INK}" stroke-width="1.3" opacity="0.85"/><circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(1.1 * sz)}" fill="${INK}" opacity="0.8"/>`;
     }
     if (style === 'areola' || style === 'big') {
       const rA = (style === 'big' ? 4.4 : 3.1) * sz;
@@ -275,7 +279,19 @@
       return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(rA)}" fill="${areolaFill}" stroke="${INK}" stroke-width="1" opacity="0.9"/><path fill="none" stroke="${INK}" stroke-width="1" opacity="0.6" d="M${f(p1[0])} ${f(p1[1])}Q${f(cxp)} ${f(cyp + rA * 0.5)} ${f(p2[0])} ${f(p2[1])}"/>`;
     }
     if (style === 'offset') {
-      return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(2.6 * sz)}" fill="${areolaFill}" stroke="${INK}" stroke-width="1" opacity="0.9"/><circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(1.1 * sz)}" fill="${INK}" opacity="0.7"/>`;
+      return `<circle cx="${f(cxp)}" cy="${f(cyp)}" r="${f(1.3 * sz)}" fill="${INK}" opacity="0.75"/>`;
+    }
+    if (style === 'wedge') {
+      const rA = 3.8 * sz;
+      if (isProfile) {
+        // Duża, ostra, klinowa otoczka obejmująca czubek piersi (jak na arkuszu referencyjnym — profil)
+        const a0 = -58 * rad, a1 = 58 * rad;
+        const q0 = off(Math.cos(a0) * rA, Math.sin(a0) * rA);
+        const q1 = off(Math.cos(a1) * rA, Math.sin(a1) * rA);
+        return `<path fill="${INK}" opacity="0.82" d="M${f(cxp)} ${f(cyp)}L${f(q0[0])} ${f(q0[1])}A${f(rA)} ${f(rA)} 0 0 1 ${f(q1[0])} ${f(q1[1])}Z"/>`;
+      }
+      const p1 = [cxp, cyp - rA], p2 = [cxp + rA * 1.15, cyp], p3 = [cxp, cyp + rA], p4 = [cxp - rA * 0.45, cyp];
+      return `<path fill="${INK}" opacity="0.8" d="M${f(p1[0])} ${f(p1[1])}Q${f(p2[0])} ${f(p2[1])} ${f(p3[0])} ${f(p3[1])}Q${f(p4[0])} ${f(p4[1])} ${f(p1[0])} ${f(p1[1])}Z"/>`;
     }
     return '';
   }
@@ -360,7 +376,7 @@
         const dSt = polyCurve(trPts, false, 0.5);
         const dFl = dSt + `L${f(backBot[0])} ${f(backBot[1])}L${f(backTop[0])} ${f(backTop[1])}Z`;
         const nipTip = [ox + c * xApex - s * (yApex - rig.yA), oy + s * xApex + c * (yApex - rig.yA)];
-        const nip = drawNipple(nipTip[0], nipTip[1], rig, fillCol, chestAngDeg + 90);
+        const nip = drawNipple(nipTip[0], nipTip[1], rig, fillCol, chestAngDeg + 90, true);
         return `<path fill="${fillCol}" d="${dFl}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${dSt}"/>${nip}`;
       }
       let closeA = [wTop - 3, yFold], closeB = [wTop - 3, yTop];
@@ -371,7 +387,7 @@
       }
       const strokeD = polyCurve(pts, false, 0.5);
       const fillD = strokeD + `L${f(closeA[0])} ${f(closeA[1])}L${f(closeB[0])} ${f(closeB[1])}Z`;
-      const nip = drawNipple(xApex + 100, yApex, rig, fillCol, 90);
+      const nip = drawNipple(xApex + 100, yApex, rig, fillCol, 90, true);
       return `<path fill="${fillCol}" d="${fillD}" transform="translate(100 0)"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}" transform="translate(100 0)"/>${nip}`;
     }
 
@@ -1993,10 +2009,12 @@
     NIPPLE_STYLES: [
       ['none',     'Brak'],
       ['dot',      'Mała kropka'],
-      ['areola',   'Otoczka (pierścień)'],
+      ['ring',     'Pierścień (kółko z kropką)'],
+      ['areola',   'Wypełniona otoczka'],
       ['big',      'Duża otoczka'],
       ['inverted', 'Wklęsły'],
-      ['offset',   'Przesunięty na bok']
+      ['offset',   'Przesunięty na bok (kropka)'],
+      ['wedge',    'Klin (duża, ostra otoczka)']
     ]
   };
 })();
