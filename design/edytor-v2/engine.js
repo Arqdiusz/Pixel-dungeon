@@ -1112,8 +1112,7 @@
     // Obwiednia przodu i tyłu tułowia + szyi (gęste punkty = idealnie gładki obrys bez szpiców i bez pętli na brzuchu!)
     const frontEnv = [], backEnv = [];
     const bWaistRef = rig.torsoBackAt(rig.yW);
-    // Korekta pośladka (-1..1) działa wykładniczo: gain^c, więc +1 i -1 są symetryczne (x1,9 / x0,53),
-    // 0 = bez zmiany, a cały zakres suwaka daje płynną, monotoniczną zmianę.
+    // Korekta pośladka (-1..1) działa wykładniczo: 0 = bez zmiany, a cały zakres suwaka daje płynną, monotoniczną zmianę.
     // gUp = mnożnik przy +1, gDn = dzielnik przy -1 (np. 2 i 3: +1 → ×2, -1 → ×1/3).
     const corrK = (c, gUp, gDn = gUp) => Math.pow(c >= 0 ? gUp : gDn, c);
     // Pochylenie / Kucanie / Siedzenie: korekta skaluje samą kopułę pośladka w obwiedni pleców (backEnv).
@@ -1180,7 +1179,7 @@
       //  lędźwie/talia           → głębokość ugięcia grzbietu przed kopułą,
       //  pozycja pośladka        → gdzie leży szczyt kopuły wzdłuż grzbietu,
       //  opad pośladka           → obniżenie szczytu i tylnej krawędzi.
-      // Korekty (buttCorrect/lumbarCorrect, -1..1) skalują wynik liniowo: cały zakres suwaka daje płynną zmianę.
+      // Korekta pośladka skaluje kopułę wykładniczo (corrK), korekta lędźwi liniowo: cały zakres suwaków daje płynną zmianę.
       const P4 = rig.P;
       const rHam = rig.thighR0 * 0.88;
       const bButt = rig.torsoBackAt(rig.yButt);
