@@ -181,12 +181,17 @@
     const handRestX = maxTorsoW + armR * 0.75 + 2.5;
     const armLen = (yC + 14) - shY;
 
-    // Parametryczny system piersi (wspólny 1:1 dla Bez ubrania, Ubrania i Kukły!)
-    const bust = fem ? (P.bust ?? 0.48) : 0;           // 0..1.25 rozmiar
-    const bustDroop = P.bustDroop ?? 0.22;             // -0.1..1.0 opadanie / ciężar
-    const bustFullTop = P.bustTop ?? 0.45;             // 0..1 pełność góry (0 = łezka/naturalne, 1 = wysoko pełne/okrągłe)
-    const bustSpread = P.bustSpread ?? 0.22;           // 0..0.7 rozstaw na boki
-    const bustBaseY = yA + 4;                          // wyraźnie POD obojczykiem (mostek najpierw schodzi gładko!)
+    // Wspólny parametryczny system piersi (1:1 dla Front, Profil, Bez ubrania, Ubrania i Kukły)
+    // Przygotowane pod przyszłe suwaki Etapu B: rozmiar, długość/zwis, szerokość, pełność/kształt, projekcja, rozstaw (+ asymetria)
+    const bust = fem ? (P.bust ?? 0.48) : 0;           // 0..1.25   rozmiar
+    const bustDroop = P.bustDroop ?? 0.22;             // -0.1..1.0 długość / zwis
+    const bustWidth = P.bustWidth ?? 1.0;              // 0.65..1.4 szerokość podstawy
+    const bustFullTop = P.bustTop ?? 0.45;             // 0..1      pełność góry / kształt (0 = łezka/dzwon, 1 = pełna kula)
+    const bustProj = P.bustProj ?? 1.0;                // 0.55..1.45 projekcja (odstawanie)
+    const bustSpread = P.bustSpread ?? 0.22;           // 0..0.75   rozstaw na boki (East-West)
+    const bustBell = P.bustBell ?? 0;                  // 0..1      kształt dzwonu (węższe u góry, cięższy dół)
+    const bustAsym = P.bustAsym ?? 0;                  // -0.5..0.5 asymetria lewa/prawa
+    const bustBaseY = yA + 4;
 
     return {
       C, P, fem, sc, hs, grd, torsoTop, yS, yA, yW, yBel, yH, yButt, yC, yK, yAnk, bh,
@@ -194,100 +199,142 @@
       sh, ch, wa, hp, bel, belSag, butt,
       gap, thighR0, kn, cf, an, footLen,
       armR, foreR, wristR, handW, shX, shY, handRestX, armLen,
-      bust, bustDroop, bustFullTop, bustSpread, bustBaseY,
+      bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustBaseY,
       torsoWidthAt, torsoFrontAt, torsoBackAt
     };
   }
 
-  // ---------- 2. Wspólny generator geometrii piersi (Front & Profil) ----------
-  // Zwraca dokładne ścieżki SVG w lokalnym układzie klatki piersiowej (yA, oś = 0)
-  function buildBreastProfileSVG(rig, fillCol, chestAngDeg = 0, chestOrigin = null) {
-    if (!rig.fem || rig.bust <= 0.03) return '';
-    const sz = rig.bust;
-    // Punkt startowy wyraźnie pod obojczykiem (yS+6), nie przy szyi!
-    const yTop = rig.yS + 6;
-    const span = 13 + sz * 15 + rig.bustDroop * 7;
-    const yBot = yTop + span;
-    const yFold = yTop + span * (0.82 - rig.bustDroop * 0.06); // gdzie pierś chowa się w ścianę klatki
-    const apexT = clamp(0.54 + rig.bustDroop * 0.20 - rig.bustFullTop * 0.12, 0.38, 0.78);
-    const yApex = lerp(yTop, yBot, apexT);
+  // ---------- 2. Wspólny parametryczny model piersi (Front & Profil) ----------
+  // Jedno źródło prawdy: ten sam rozmiar, wysokość kotwicy (yTopOffset), zwis (yBotOffset),
+  // wysokość szczytu (yApexOffset), szerokość i projekcja zarówno dla widoku Front, jak i Profil.
+  function computeBreastSpec(rig, sideK = 1) {
+    const asym = sideK * (rig.bustAsym || 0);
+    const sz = clamp(rig.bust * (1 + asym * 0.36), 0.08, 1.35);
+    const droop = clamp(rig.bustDroop + asym * 0.22, -0.1, 1.05);
+    const fullTop = rig.bustTop ?? rig.bustFullTop;
+    const bell = rig.bustBell || 0;
+    const width = rig.bustWidth || 1.0;
+    const projMul = rig.bustProj || 1.0;
+    const spread = rig.bustSpread || 0;
 
-    const wTop = rig.torsoFrontAt(yTop) - 0.8;
-    const wMid = rig.torsoFrontAt(lerp(yTop, yFold, 0.55));
-    const wFold = rig.torsoFrontAt(yFold) - 1.5;
-    const proj = (3.5 + sz * 11.5) * (1 - rig.bustSpread * 0.12);
+    // Wspólna wysokość kotwicy pod obojczykiem (względem rig.yA, gdzie yS + 6 === yA - 6)
+    const yTopOffset = -6.0 + droop * 2.2 - fullTop * 1.4 + asym * 1.8;
+    const span = (13.0 + sz * 15.0 + droop * 9.5) * (1 + bell * 0.08);
+    const yBotOffset = yTopOffset + span;
+    const foldFrac = clamp(0.84 - droop * 0.14, 0.62, 0.92);
+    const yFoldOffset = yTopOffset + span * foldFrac;
+    const apexT = clamp(0.50 + droop * 0.22 - fullTop * 0.14 + bell * 0.08, 0.36, 0.80);
+    const yApexOffset = lerp(yTopOffset, yBotOffset, apexT);
 
-    // Gładkie próbkowanie profilu piersi (od mostka -> góra -> okrągły szczyt -> miękki dół -> fałd podpiersiowy)
-    const pts = [];
-    const N = 12;
-    for (let i = 0; i <= N; i++) {
-      const t = i / N;
-      if (t <= apexT) {
-        const u = t / apexT;
-        const y = lerp(yTop, yApex, u);
-        // Krzywizna góry zależna od bustFullTop (0 = wklęsło-prosty stok łezki, 1 = wypukła kula)
-        const swell = Math.pow(Math.sin(u * Math.PI * 0.5), lerp(1.45, 0.72, rig.bustFullTop));
-        const x = lerp(wTop, wMid + proj, swell);
-        pts.push([x, y]);
-      } else {
-        const u = (t - apexT) / (1 - apexT);
-        // Dolny łuk zawija miękko do fałdu podpiersiowego (z lekkim nawisem przy dużym bustDroop)
-        const ang = u * Math.PI * 0.88;
-        const x = lerp(wFold, wMid + proj, Math.cos(ang * 0.82));
-        const y = yApex + Math.sin(ang) * (yBot - yApex) * (1 + rig.bustDroop * 0.08);
-        pts.push([x, y]);
-      }
-    }
-    const strokeD = polyCurve(pts, false, 0.5);
-    const fillD = strokeD + `L${f(wTop - 3)} ${f(yFold)}L${f(wTop - 3)} ${f(yTop)}Z`;
+    // Wspólna projekcja (Profil) i szerokość/rozstaw (Front)
+    const proj = (3.4 + sz * 11.4) * projMul * (1 - spread * 0.16);
+    const halfW = (5.4 + sz * 7.2) * width * (1 + bell * 0.06);
+    const centerSep = rig.ch * (0.24 + spread * 0.36) + halfW * 0.18;
 
-    if (chestOrigin) {
-      // Transformacja z układu stojącej klatki (100, yA) do obróconej klatki kukły
-      const ox = chestOrigin[0], oy = chestOrigin[1];
-      const trPts = pts.map(([x, y]) => {
-        const dy = y - rig.yA;
-        const r = chestAngDeg * rad, c = Math.cos(r), s = Math.sin(r);
-        // W profilu kukły oś kręgosłupa odchyla się o chestAngDeg od pionu (+X przód, +Y dół):
-        // wzdłuż kręgosłupa w dół: (-sin, +cos), w przód od kręgosłupa: (+cos, +sin)
-        return [ox + c * x - s * dy, oy + s * x + c * dy];
-      });
-      const backTop = [ox + Math.cos(chestAngDeg * rad) * (wTop - 4) - Math.sin(chestAngDeg * rad) * (yTop - rig.yA),
-                       oy + Math.sin(chestAngDeg * rad) * (wTop - 4) + Math.cos(chestAngDeg * rad) * (yTop - rig.yA)];
-      const backBot = [ox + Math.cos(chestAngDeg * rad) * (wFold - 4) - Math.sin(chestAngDeg * rad) * (yFold - rig.yA),
-                       oy + Math.sin(chestAngDeg * rad) * (wFold - 4) + Math.cos(chestAngDeg * rad) * (yFold - rig.yA)];
-      const dSt = polyCurve(trPts, false, 0.5);
-      const dFl = dSt + `L${f(backBot[0])} ${f(backBot[1])}L${f(backTop[0])} ${f(backTop[1])}Z`;
-      return `<path fill="${fillCol}" d="${dFl}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${dSt}"/>`;
-    }
-    return `<path fill="${fillCol}" d="${fillD.replace(/([-\d.]+) ([-\d.]+)/g, (_, x, y) => `${x} ${y}`)}" transform="translate(100 0)"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}" transform="translate(100 0)"/>`;
+    return {
+      sz, droop, fullTop, bell, width, projMul, spread,
+      yTopOffset, span, yBotOffset, yFoldOffset, apexT, yApexOffset,
+      proj, halfW, centerSep
+    };
   }
 
-  function buildBreastFrontSVG(rig, fillCol, cx = 100, yRef = null, yScale = 1, maxOuterHalfW = null) {
+  function buildBreastSVG(rig, view, fillCol, opts = {}) {
     if (!rig.fem || rig.bust <= 0.03) return '';
-    const sz = rig.bust;
-    const r = 5.6 + sz * 7.6;
-    const y0 = (yRef ?? rig.yA) + (7 + rig.bustDroop * 6.5) * yScale;
-    const rawSpread = rig.ch * (0.26 + rig.bustSpread * 0.32) + r * 0.20;
-    const spread = maxOuterHalfW ? Math.min(rawSpread, Math.max(4, (maxOuterHalfW - r * 0.85) / 0.78)) : rawSpread;
-    const tilt = rig.bustSpread * 15 + rig.bustDroop * 6;
+
+    if (view === 'profile') {
+      const chestAngDeg = opts.chestAngDeg ?? 0;
+      const chestOrigin = opts.chestOrigin ?? null;
+      // W profilu pokazujemy dominującą (większą) pierś przy asymetrii
+      const domK = (rig.bustAsym || 0) < 0 ? -1 : 1;
+      const sp = computeBreastSpec(rig, domK);
+
+      const yTop = rig.yA + sp.yTopOffset;
+      const yBot = rig.yA + sp.yBotOffset;
+      const yFold = rig.yA + sp.yFoldOffset;
+      const yApex = rig.yA + sp.yApexOffset;
+
+      const wTop = rig.torsoFrontAt(yTop) - 0.8;
+      const wMid = rig.torsoFrontAt(lerp(yTop, yFold, 0.55));
+      const wFold = rig.torsoFrontAt(yFold) - 1.5;
+      const xApex = wMid + sp.proj;
+
+      const pts = [];
+      const N = 12;
+      for (let i = 0; i <= N; i++) {
+        const t = i / N;
+        if (t <= sp.apexT) {
+          const u = t / sp.apexT;
+          const y = lerp(yTop, yApex, u);
+          const topExp = lerp(1.55, 0.70, sp.fullTop) + sp.bell * 0.45;
+          const swell = Math.pow(Math.sin(u * Math.PI * 0.5), topExp);
+          pts.push([lerp(wTop, xApex, swell), y]);
+        } else {
+          const u = (t - sp.apexT) / (1 - sp.apexT);
+          const ang = u * Math.PI * (0.86 + sp.droop * 0.08);
+          const x = lerp(wFold, xApex, Math.cos(ang * 0.80));
+          const y = yApex + Math.sin(ang) * (yBot - yApex) * (1 + sp.droop * 0.08);
+          pts.push([x, y]);
+        }
+      }
+
+      if (chestOrigin) {
+        const ox = chestOrigin[0], oy = chestOrigin[1];
+        const r = chestAngDeg * rad, c = Math.cos(r), s = Math.sin(r);
+        const trPts = pts.map(([x, y]) => {
+          const dy = y - rig.yA;
+          return [ox + c * x - s * dy, oy + s * x + c * dy];
+        });
+        const backTop = [ox + c * (wTop - 4) - s * (yTop - rig.yA), oy + s * (wTop - 4) + c * (yTop - rig.yA)];
+        const backBot = [ox + c * (wFold - 4) - s * (yFold - rig.yA), oy + s * (wFold - 4) + c * (yFold - rig.yA)];
+        const dSt = polyCurve(trPts, false, 0.5);
+        const dFl = dSt + `L${f(backBot[0])} ${f(backBot[1])}L${f(backTop[0])} ${f(backTop[1])}Z`;
+        return `<path fill="${fillCol}" d="${dFl}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${dSt}"/>`;
+      }
+      const strokeD = polyCurve(pts, false, 0.5);
+      const fillD = strokeD + `L${f(wTop - 3)} ${f(yFold)}L${f(wTop - 3)} ${f(yTop)}Z`;
+      return `<path fill="${fillCol}" d="${fillD}" transform="translate(100 0)"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}" transform="translate(100 0)"/>`;
+    }
+
+    // Widok Front — dokładnie te same kotwice yTop, yApex, yBot co w Profilu!
+    const cx = opts.cx ?? 100;
+    const yRef = opts.yRef ?? rig.yA;
+    const yScale = opts.yScale ?? 1;
+    const maxOuterHalfW = opts.maxOuterHalfW ?? null;
+
     let out = '';
     for (const k of [-1, 1]) {
-      const bx = cx + k * spread * 0.78;
-      const dr = 0.88 + rig.bustDroop * 0.32;
-      const topFull = rig.bustFullTop;
-      // Obrys od zewnętrznej pachy przez obły dół do mostka (góra otwarta, wtapia się gładko w klatkę!)
-      const pts = [
-        [bx + k * r * 0.80, y0 - r * (0.42 + topFull * 0.16)],
-        [bx + k * r * (0.96 + rig.bustSpread * 0.10), y0 + r * 0.12 * dr],
-        [bx + k * r * 0.72, y0 + r * 0.72 * dr],
-        [bx + k * r * 0.08, y0 + r * 0.92 * dr],
-        [bx - k * r * 0.56, y0 + r * 0.64 * dr],
-        [bx - k * r * 0.74, y0 + r * 0.18 * dr]
-      ].map(([px, py]) => {
-        const a = k * tilt * rad, dx = px - bx, dy = py - y0;
-        return [bx + dx * Math.cos(a) - dy * Math.sin(a), y0 + dx * Math.sin(a) + dy * Math.cos(a)];
+      const sp = computeBreastSpec(rig, k);
+      const yTop = yRef + sp.yTopOffset * yScale;
+      const yBot = yRef + sp.yBotOffset * yScale;
+      const yApex = yRef + sp.yApexOffset * yScale;
+      const yMid = lerp(yTop, yBot, 0.50);
+      const hSpan = yBot - yTop;
+      const rW = sp.halfW;
+
+      const spreadX = maxOuterHalfW ? Math.min(sp.centerSep, Math.max(4, (maxOuterHalfW - rW * 0.85) / 0.80)) : sp.centerSep;
+      const bx = cx + k * spreadX * 0.80;
+      const tilt = k * (sp.spread * 16 + sp.droop * 4);
+
+      // Profil szerokości góra/środek/dół dla wyraźnego rozróżnienia kształtów (Bell, Round, Tear Drop, Relaxed, Athletic, East-West)
+      const topW = rW * lerp(0.74, 0.94, sp.fullTop) * (1 - sp.bell * 0.30);
+      const midW = rW * (0.94 + sp.spread * 0.08);
+      const botW = rW * (0.76 + sp.bell * 0.24 + sp.droop * 0.06);
+      const innerW = rW * lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14);
+
+      const rawPts = [
+        [bx + k * topW * 0.85, yTop + hSpan * 0.04],
+        [bx + k * midW * 1.02, lerp(yTop, yApex, 0.72)],
+        [bx + k * botW * 0.88, lerp(yApex, yBot, 0.52)],
+        [bx + k * (sp.spread * rW * 0.22), yBot],
+        [bx - k * botW * 0.68, lerp(yApex, yBot, 0.48)],
+        [bx - k * innerW, lerp(yTop, yApex, 0.65)]
+      ];
+
+      const pts = rawPts.map(([px, py]) => {
+        const a = tilt * rad, dx = px - bx, dy = py - yMid;
+        return [bx + dx * Math.cos(a) - dy * Math.sin(a), yMid + dx * Math.sin(a) + dy * Math.cos(a)];
       });
-      // Pilnuj, by górne zakotwiczenie pod pachą nigdy nie wystawało poza obrys klatki
+
       const maxTopW = maxOuterHalfW ?? (rig.torsoWidthAt(clamp(pts[0][1], rig.yS, rig.yH)) - 0.9);
       if (Math.abs(pts[0][0] - cx) > maxTopW) pts[0][0] = cx + k * maxTopW;
       if (maxOuterHalfW) {
@@ -295,11 +342,12 @@
           if (Math.abs(p[0] - cx) > maxOuterHalfW) p[0] = cx + k * maxOuterHalfW;
         }
       }
+
       const stD = polyCurve(pts, false, 0.5);
-      const flD = stD + `Q${f(bx)} ${f(y0 - r * 0.65)} ${f(pts[0][0])} ${f(pts[0][1])}Z`;
+      const flD = stD + `Q${f(bx)} ${f(yTop - hSpan * 0.12)} ${f(pts[0][0])} ${f(pts[0][1])}Z`;
       out += `<path fill="${fillCol}" d="${flD}"/><path fill="none" stroke="${INK}" stroke-width="1.85" ${NS} d="${stD}"/>`;
-      if (topFull > 0.65 && sz > 0.45) {
-        out += `<path fill="none" stroke="${INK}" stroke-opacity="${f((topFull - 0.55) * 0.65)}" stroke-width="1.2" ${NS} d="M${f(pts[5][0])} ${f(pts[5][1] - r * 0.22)}Q${f(bx)} ${f(y0 - r * (0.55 + topFull * 0.2))} ${f(pts[0][0] - k * r * 0.12)} ${f(pts[0][1])}"/>`;
+      if (sp.fullTop > 0.65 && sp.sz > 0.40) {
+        out += `<path fill="none" stroke="${INK}" stroke-opacity="${f((sp.fullTop - 0.55) * 0.65)}" stroke-width="1.2" ${NS} d="M${f(pts[5][0])} ${f(pts[5][1] - hSpan * 0.14)}Q${f(bx)} ${f(yTop - hSpan * 0.08)} ${f(pts[0][0] - k * rW * 0.12)} ${f(pts[0][1])}"/>`;
       }
     }
     return out;
@@ -689,7 +737,7 @@
       }
       s += `<path ${sl(0.25)} d="M${f(CX - hp * 0.42)} ${f(yH + 1)}Q${f(CX - rig.gap - 3)} ${f(yC - 1.5)} ${f(CX - rig.gap - 0.5)} ${f(yC + 2.5)}M${f(CX + hp * 0.42)} ${f(yH + 1)}Q${f(CX + rig.gap + 3)} ${f(yC - 1.5)} ${f(CX + rig.gap + 0.5)} ${f(yC + 2.5)}"/>`;
       s += [-1, 1].map(k => `<path ${sl(0.22)} d="M${f(CX + k * (xK - kn * 0.36))} ${f(yK + 2)}q${f(k * kn * 0.36)} 1.5 ${f(k * kn * 0.72)} 0"/>`).join('');
-      s += buildBreastFrontSVG(rig, skin);
+      s += buildBreastSVG(rig, 'front', skin);
     } else {
       const col = eq.col || '#8a3b2e';
       s += `<defs><clipPath id="${id}b"><path d="${bodyD}"/></clipPath></defs>`;
@@ -707,6 +755,12 @@
         cl += `<path fill="#4b3423" stroke="${INK}" stroke-width="1.5" ${NS} d="M0 ${f(grd - 14)}H200V${grd + 4}H0Z"/>`;
         s += `<g clip-path="url(#${id}b)">${cl}</g>`;
 
+        if (eq.rolled) {
+          for (const A of [AL, AR]) {
+            s += `<path fill="${col}" stroke="${INK}" stroke-width="2" ${NS} d="M${f(A.sx - rig.armR)} ${f(A.sy)}L${f(A.ex - rig.foreR)} ${f(A.ey)}L${f(A.ex + rig.foreR)} ${f(A.ey)}L${f(A.sx + rig.armR)} ${f(A.sy)}Z"/>`;
+          }
+        }
+
         // Spódnica ZAWSZE szersza niż biodra i uda na każdej wysokości (brak wystających bioder po bokach!)
         const skCol = eq.skirt || col;
         const w0 = rig.torsoWidthAt(yW) + 1.6;
@@ -723,13 +777,14 @@
         ];
         s += `<path fill="${skCol}" stroke="${INK}" stroke-width="2" ${NS} d="${polyCurve(skPts, true, 0.42)}"/>`;
         s += `<path fill="none" stroke="#000" stroke-opacity=".16" stroke-width="1.3" ${NS} d="M${f(CX - w1 * 0.42)} ${f(yC + 4)}L${f(CX - w1 * 0.56)} ${f(yHem)}M${CX} ${f(yC + 6)}V${f(yHem + 2)}M${f(CX + w1 * 0.42)} ${f(yC + 4)}L${f(CX + w1 * 0.56)} ${f(yHem)}"/>`;
-        s += buildBreastFrontSVG(rig, col);
         const sashC = eq.sash || '#2a1d14';
         s += `<path fill="${sashC}" stroke="${INK}" stroke-width="1.5" ${NS} d="M${f(CX - w0)} ${f(yW - 2.5)}H${f(CX + w0)}V${f(yW + 3.5)}H${f(CX - w0)}Z"/>`;
         if (eq.apron) {
           const apC = eq.apronCol || '#efe7d2', apW0 = w0 * 0.84, apW1 = w1 * 0.68, yApB = yHem - 11;
           s += `<path fill="${apC}" stroke="${INK}" stroke-width="1.5" ${NS} d="M${f(CX - apW0)} ${f(yW + 3.5)}L${f(CX - apW1)} ${f(yApB)}Q${CX} ${f(yApB + 4)} ${f(CX + apW1)} ${f(yApB)}L${f(CX + apW0)} ${f(yW + 3.5)}Z"/>`;
         }
+        // Najwyższa warstwa tułowia: piersi/dekolt nad rękawami, gorsetem i paskiem
+        s += buildBreastSVG(rig, 'front', col);
       } else {
         const pantsC = eq.pantsCol || '#6c5a46', yHem = lerp(yC, yK, 0.32);
         cl += `<path fill="${pantsC}" d="M0 ${f(yW)}H200V${grd + 4}H0Z"/>`;
@@ -738,10 +793,10 @@
         if (eq.apron) cl += `<path fill="${eq.apronCol || '#b9ab84'}" stroke="${INK}" stroke-width="1.4" ${NS} d="M${f(CX - rig.torsoWidthAt(yW) * 0.72)} ${f(yW)}H${f(CX + rig.torsoWidthAt(yW) * 0.72)}V${f(yK - 6)}H${f(CX - rig.torsoWidthAt(yW) * 0.72)}Z"/>`;
         cl += `<path fill="#4a3626" stroke="${INK}" stroke-width="1.4" ${NS} d="M0 ${f(yW - 2.5)}H200V${f(yW + 3.5)}H0Z"/>`;
         s += `<g clip-path="url(#${id}b)">${cl}</g>`;
-      }
-      if (eq.rolled) {
-        for (const A of [AL, AR]) {
-          s += `<path fill="${col}" stroke="${INK}" stroke-width="2" ${NS} d="M${f(A.sx - rig.armR)} ${f(A.sy)}L${f(A.ex - rig.foreR)} ${f(A.ey)}L${f(A.ex + rig.foreR)} ${f(A.ey)}L${f(A.sx + rig.armR)} ${f(A.sy)}Z"/>`;
+        if (eq.rolled) {
+          for (const A of [AL, AR]) {
+            s += `<path fill="${col}" stroke="${INK}" stroke-width="2" ${NS} d="M${f(A.sx - rig.armR)} ${f(A.sy)}L${f(A.ex - rig.foreR)} ${f(A.ey)}L${f(A.ex + rig.foreR)} ${f(A.ey)}L${f(A.sx + rig.armR)} ${f(A.sy)}Z"/>`;
+          }
         }
       }
     }
@@ -871,7 +926,7 @@
         s += `<path fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="1.5" ${NS} d="M${f(bx + 0.5)} ${f(rig.yC + 3)}q5 2.2 9 .5"/>`;
       }
       // Dokładnie TE SAME piersi w Bez ubrania i w Kukle!
-      s += buildBreastProfileSVG(rig, skin, chNode.ang, [chNode.x, chNode.y]);
+      s += buildBreastSVG(rig, 'profile', skin, { chestAngDeg: chNode.ang, chestOrigin: [chNode.x, chNode.y] });
     } else {
       // Wersja w ubraniu (stojąca z profilu)
       const col = eq.col || '#8a3b2e';
@@ -899,7 +954,7 @@
           [CX + fW, rig.yW]
         ];
         s += `<path fill="${skCol}" stroke="${INK}" stroke-width="2" ${NS} d="${polyCurve(skPts, true, 0.42)}"/>`;
-        s += buildBreastProfileSVG(rig, col, 0, [CX, rig.yA]);
+        s += buildBreastSVG(rig, 'profile', col, { chestAngDeg: 0, chestOrigin: [CX, rig.yA] });
         s += `<path fill="${eq.sash || '#2a1d14'}" stroke="${INK}" stroke-width="1.4" ${NS} d="M${f(CX - bW)} ${f(rig.yW - 2.5)}H${f(CX + fW)}V${f(rig.yW + 3.5)}H${f(CX - bW)}Z"/>`;
         if (eq.apron) {
           const apC = eq.apronCol || '#efe7d2', yApB = yHem - 11;
@@ -974,7 +1029,7 @@
       // Zwisający biust pod klatką — zamknięty wewnątrz szerokości między wiszącymi rękami!
       const armInnerLimit = Math.max(8, outerW - rig.armR * 1.45);
       if (rig.fem && rig.bust > 0.05) {
-        s += buildBreastFrontSVG(rig, skin, CX, topBackY + 15, 0.88, armInnerLimit);
+        s += buildBreastSVG(rig, 'front', skin, { cx: CX, yRef: topBackY + 15, yScale: 0.88, maxOuterHalfW: armInnerLimit });
       }
       // Długie ręce zwisające PIONOWO W DÓŁ z zewnętrznych barków wzdłuż ud aż do łydek!
       for (const k of [-1, 1]) {
@@ -1026,7 +1081,7 @@
         s += `<path ${sl(Math.min(0.6, 0.2 + rig.bel * 0.4), 1.35)} d="M${f(CX - bw)} ${f(by - 2)}Q${CX} ${f(by + bd)} ${f(CX + bw)} ${f(by - 2)}"/>`;
       }
       s += `<path ${sl(0.28)} d="M${f(CX - rig.hp * 0.42)} ${f(rig.yH + 1)}Q${f(CX - rig.gap - 3)} ${f(rig.yC - 1.5)} ${f(CX - rig.gap - 0.5)} ${f(rig.yC + 2.5)}M${f(CX + rig.hp * 0.42)} ${f(rig.yH + 1)}Q${f(CX + rig.gap + 3)} ${f(rig.yC - 1.5)} ${f(CX + rig.gap + 0.5)} ${f(rig.yC + 2.5)}"/>`;
-      if (rig.fem && rig.bust > 0.05) s += buildBreastFrontSVG(rig, skin);
+      if (rig.fem && rig.bust > 0.05) s += buildBreastSVG(rig, 'front', skin);
       s += `<g transform="translate(100 ${f(rig.headCY)})">${H.face}</g>`;
       s += `</g>`;
       return `<svg viewBox="0 -10 200 302" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100 ${rig.grd}) scale(${f(rig.sc)}) translate(-100 ${-rig.grd})">${s}</g></svg>`;
@@ -1063,7 +1118,7 @@
         const by = rig.yC - 3;
         s += `<path fill="none" stroke="${INK}" stroke-opacity=".42" stroke-width="1.35" ${NS} d="M${f(CX - bw)} ${f(by - 2)}Q${CX} ${f(by + 4 + rig.bel * 8)} ${f(CX + bw)} ${f(by - 2)}"/>`;
       }
-      if (rig.fem && rig.bust > 0.05) s += buildBreastFrontSVG(rig, skin, CX, mapY(rig.yA), cosT);
+      if (rig.fem && rig.bust > 0.05) s += buildBreastSVG(rig, 'front', skin, { cx: CX, yRef: mapY(rig.yA), yScale: cosT });
 
       // Szeroko rozchylone uda, kolana, pionowe golenie i stopy na ziemi (po obu stronach symetrycznie!)
       for (const k of [-1, 1]) {
@@ -1226,7 +1281,7 @@
 
     s += `<path fill="${skin}" stroke="${INK}" stroke-width="2" ${NS} d="${torsoD}"/>`;
     if (rig.fem && rig.bust > 0.05) {
-      s += buildBreastFrontSVG(rig, skin, CX, mapY(rig.yA), cosT);
+      s += buildBreastSVG(rig, 'front', skin, { cx: CX, yRef: mapY(rig.yA), yScale: cosT });
     }
 
     // Uda zgięte mocno w przód (Kucanie, Siedzenie, Bieganie) rysują się PRZED brzuchem!
@@ -1254,14 +1309,15 @@
     return full.replace('viewBox="0 -10 200 302"', 'viewBox="46 76 108 106"');
   }
 
-  // ---------- 9. 6 Propozycji różnych kształtów i rozmiarów piersi ----------
+  // ---------- 9. 7 Propozycji kształtów piersi (wg Breast Shape Dictionary) ----------
   const BUST_PROPOSALS = [
-    { id: 'b1', tytul: '1. Drobne / dziewczęce', opis: 'Niewielkie, wysoko osadzone, subtelny kontur', p: { bust: 0.22, bustDroop: 0.04, bustTop: 0.45, bustSpread: 0.16 } },
-    { id: 'b2', tytul: '2. Jędrne / okrągłe (kule)', opis: 'Wyraźnie pełna góra, zaokrąglony wysoki profil', p: { bust: 0.56, bustDroop: 0.10, bustTop: 0.88, bustSpread: 0.18 } },
-    { id: 'b3', tytul: '3. Naturalne łezki', opis: 'Łagodny stok od mostka i pełny, miękki dół (wzór P2–P3)', p: { bust: 0.58, bustDroop: 0.24, bustTop: 0.25, bustSpread: 0.22 } },
-    { id: 'b4', tytul: '4. Pełne, szerzej rozstawione', opis: 'Większy rozmiar, naturalne rozchylenie na boki (wzór P4–P5)', p: { bust: 0.80, bustDroop: 0.30, bustTop: 0.48, bustSpread: 0.46 } },
-    { id: 'b5', tytul: '5. Duże, ciężkie (miękki opad)', opis: 'Wyraźny ciężar i fałd podpiersiowy nad brzuchem (wzór P6–P8)', p: { bust: 0.96, bustDroop: 0.56, bustTop: 0.28, bustSpread: 0.34 } },
-    { id: 'b6', tytul: '6. Bardzo obfite, nisko osadzone', opis: 'Szeroka podstawa i głęboki opad na górę brzucha (wzór P10–P12)', p: { bust: 1.15, bustDroop: 0.78, bustTop: 0.22, bustSpread: 0.48 } }
+    { id: 'athletic',   tytul: '1. Athletic (sportowe)',          opis: 'Niewielkie, szeroka podstawa, zwarte i wysoko osadzone, mała projekcja',       p: { bust: 0.30, bustDroop: 0.04, bustWidth: 1.12, bustTop: 0.42, bustProj: 0.76, bustSpread: 0.24, bustBell: 0,    bustAsym: 0 } },
+    { id: 'teardrop',   tytul: '2. Tear Drop (łezki)',            opis: 'Łagodny, mniej pełny stok u góry i miękki, zaokrąglony dół',                 p: { bust: 0.58, bustDroop: 0.22, bustWidth: 0.96, bustTop: 0.18, bustProj: 1.00, bustSpread: 0.20, bustBell: 0,    bustAsym: 0 } },
+    { id: 'round',      tytul: '3. Round (okrągłe / kule)',       opis: 'Jednolicie pełne u góry i na dole, wyraźna projekcja i wysoki profil',        p: { bust: 0.64, bustDroop: 0.06, bustWidth: 1.02, bustTop: 0.94, bustProj: 1.14, bustSpread: 0.16, bustBell: 0,    bustAsym: 0 } },
+    { id: 'bell',       tytul: '4. Bell (dzwon)',                 opis: 'Wyraźnie węższe u góry/nasady, cięższy i szerszy dół',                       p: { bust: 0.80, bustDroop: 0.52, bustWidth: 0.94, bustTop: 0.12, bustProj: 1.04, bustSpread: 0.22, bustBell: 0.82, bustAsym: 0 } },
+    { id: 'eastwest',   tytul: '5. East West / Side Set',         opis: 'Szeroki rozstaw z przerwą pośrodku, rozchylone na boki, mniejsza projekcja',   p: { bust: 0.58, bustDroop: 0.20, bustWidth: 1.04, bustTop: 0.40, bustProj: 0.84, bustSpread: 0.68, bustBell: 0,    bustAsym: 0 } },
+    { id: 'relaxed',    tytul: '6. Relaxed (dłuższe / zwisające)', opis: 'Wydłużony pionowy zwis, nisko opuszczony szczyt i miękki fałd podpiersiowy', p: { bust: 0.84, bustDroop: 0.82, bustWidth: 0.92, bustTop: 0.14, bustProj: 0.96, bustSpread: 0.28, bustBell: 0.22, bustAsym: 0 } },
+    { id: 'asymmetric', tytul: '7. Asymmetric (asymetryczne)',    opis: 'Jedna pierś wyraźnie większa i niżej osadzona od drugiej',                    p: { bust: 0.68, bustDroop: 0.30, bustWidth: 1.00, bustTop: 0.36, bustProj: 1.00, bustSpread: 0.22, bustBell: 0,    bustAsym: 0.38 } }
   ];
 
   // ---------- 10. 4 Wstępne Propozycje Postaci ----------
