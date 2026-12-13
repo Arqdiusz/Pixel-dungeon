@@ -153,6 +153,11 @@
 </div>
 <aside class="side" id="side">
   <div class="btns"><button type="button" onclick="resetSliders()">Reset do postaci</button></div>
+  <details><summary>JSON (z/do suwaków)</summary>
+    <div class="btns"><button type="button" onclick="copyJson()">Kopiuj JSON</button><button type="button" onclick="loadJson()">Wczytaj JSON</button></div>
+    <textarea id="jsonBox" spellcheck="false" style="width:100%;height:110px;font:11px monospace"></textarea>
+    <div id="jsonMsg" style="font-size:12px;color:var(--mut)"></div>
+  </details>
   <details open><summary>Ciało</summary><div id="bodySliders"></div></details>
   <details><summary>Biust</summary><div id="bustSliders"></div></details>
   <details><summary>Stawy (° względem pozy)</summary>
@@ -226,9 +231,18 @@
 
     // Obiekt C: kopia postaci z PROPOZYCJE, zmieniana suwakami
     let C = null;
+    const LS_KEY = 'edytorV2.C';
+    function lsChar() {
+      try { const j = JSON.parse(localStorage.getItem(LS_KEY)); return j && j.body ? j : null; } catch (_) { return null; }
+    }
+    if (lsChar()) {
+      selChar.insertAdjacentHTML('afterbegin', '<option value="ls">Z edytora suwaków</option>');
+      if (/[?&]z=suwaki/.test(location.search)) selChar.value = 'ls';
+    }
     function loadChar() {
+      const fromLs = selChar.value === 'ls' ? lsChar() : null;
       const idx = Number(selChar.value) || 0;
-      C = structuredClone((E.PROPOZYCJE[idx] || E.PROPOZYCJE[0]).C);
+      C = fromLs || structuredClone((E.PROPOZYCJE[idx] || E.PROPOZYCJE[0]).C);
       C.body = C.body || {};
       C.body.buttPos = C.body.buttPos ?? 0.68;
       C.body.buttSag = C.body.buttSag ?? 0;
@@ -297,6 +311,22 @@
       rebuild();
     });
     window.resetJoints = function () { delete C.body.poseJoints; syncJoints(); rebuild(); };
+
+    const jsonBox = document.getElementById('jsonBox');
+    const jsonMsg = document.getElementById('jsonMsg');
+    window.copyJson = async function () {
+      jsonBox.value = JSON.stringify(C, null, 2);
+      try { await navigator.clipboard.writeText(jsonBox.value); jsonMsg.textContent = 'Skopiowano do schowka.'; }
+      catch (_) { jsonMsg.textContent = 'Zaznacz i skopiuj ręcznie z pola.'; }
+    };
+    window.loadJson = function () {
+      try {
+        const p = JSON.parse(jsonBox.value);
+        if (!p || !p.body) throw new Error('Brak pola "body"');
+        C = p; syncSliders(); syncJoints(); rebuild();
+        jsonMsg.textContent = 'Wczytano.';
+      } catch (err) { jsonMsg.textContent = 'Błąd JSON: ' + err.message; }
+    };
 
     window.onCharChange = function () { loadChar(); rebuild(); };
     window.resetSliders = function () { loadChar(); rebuild(); };
