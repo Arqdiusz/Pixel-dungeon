@@ -144,6 +144,7 @@
   <label><input type="checkbox" id="chk-ground" checked onchange="updateOpts()"> Podłoga</label>
   <label><input type="checkbox" id="chk-ortho" onchange="updateOpts()"> Orto</label>
   <label><input type="checkbox" id="chk-wire" onchange="updateOpts()"> Wireframe</label>
+  <label>Jakość siatki <select id="sel-q" onchange="K3D_setQ(this.value)"><option value="1">×1</option><option value="2">×2</option><option value="3">×3</option></select></label>
 </div>
 
 <div class="main-area">
@@ -348,6 +349,7 @@
       defaultStroke: '#221c16'
     };
 
+    window.K3D_setQ = function (v) { K.meshQuality = +v; rebuild(); };
     window.rebuild = function () {
       lastError = '';
       meshes = [];
