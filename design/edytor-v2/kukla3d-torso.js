@@ -714,11 +714,11 @@
       // extT: 0 = w kroczu i wyżej, 1 = na fałdzie pośladkowym (najniższy pierścień)
       const e = num(extT, 0);
       const frontK = 1 - 0.78 * (1 - 0.6 * pitchK) * sstep(0, 0.7, e);        // przód chowa się między udami
-      const sideK2 = 1 - 0.22 * e * e;                     // boki lekko schodzą do środka
+      const sideK2 = (1 - 0.22 * e * e) * (1 - 0.3 * pitchK * sstep(0.3, 1, e));   // boki schodzą do środka (przy pochyleniu bardziej: pośladek zwęża się ku udom)
       // Koniec bryły zaokrąglony jak półkula (bez płaskiego denka): od e = 0.55 promienie maleją po ćwiartce koła.
-      const endU = clamp((e - 0.55) / 0.45, 0, 1);
-      // Przy pochylonym tułowiu koniec bryły siedzi w udzie, więc nie trzeba go domykać.
-      const roundK = lerp(Math.max(0.22, Math.sqrt(1 - endU * endU)), 1, 0.85 * pitchK);
+      const endU = clamp((e - lerp(0.55, 0.3, pitchK)) / lerp(0.45, 0.7, pitchK), 0, 1);
+      // Przy pochylonym tułowiu koniec bryły też domykamy (prawie jak w staniu), żeby nie sterczał z tyłu uda jak płaski klocek.
+      const roundK = lerp(Math.max(0.22, Math.sqrt(1 - endU * endU)), 1, 0);
       const lowK = roundK;
       const cleftK = 0.16 + 0.20 * sstep(0, 1, e);         // rowek między pośladkami pogłębia się w dół
 
@@ -768,7 +768,7 @@
           const thighBack = num(rig.thighR0, 12) * 0.95;
           const bent = extT < 0.4
             ? lerp(atC, peak, Math.sin(Math.PI * 0.5 * extT / 0.4))
-            : lerp(peak, thighBack, sstep(0.4, 1, extT));
+            : thighBack + (peak - thighBack) * Math.sqrt(Math.max(0, 1 - Math.pow((extT - 0.4) / 0.6, 2)));   // ćwiartka koła: obły łuk w tył uda, bez pionowej ścianki
           rzB = lerp(rzB, bent, pitchK);
         }
       }
