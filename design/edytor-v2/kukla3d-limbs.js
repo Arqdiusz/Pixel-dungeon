@@ -203,6 +203,8 @@
       closeStart: true,
       closeEnd: true
     };
+    const Qm = typeof K3D.getMeshQuality === 'function' ? K3D.getMeshQuality() : 1;
+    if (Qm > 1 && typeof K3D.refineRings === 'function') rings = K3D.refineRings(rings, Qm);
     const raw = typeof K3D.loftRings === 'function'
       ? (K3D.loftRings.length === 3 ? K3D.loftRings(rings, true, true) : K3D.loftRings(rings, opts))
       : loftRingsLocal(rings);
