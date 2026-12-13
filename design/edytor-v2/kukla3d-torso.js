@@ -94,6 +94,7 @@
     const E2 = window.EdytorV2 || {};
     const P0 = resolvePoseSafe(E2, rig, poseKey);
     const isAllFours = poseKey === 'czworaka';
+    const isLying = Boolean(P0.lying);
 
     const grd = num(rig.grd, 278);
     const torsoTop = num(rig.torsoTop, 94);
@@ -121,7 +122,7 @@
     const hipR = P0.hip ? num(P0.hip[1], 0) : 0;
     const hipAvg = 0.5 * (hipL + hipR);
     const hipFlexDeg = Math.abs(tp) + Math.max(0, hipAvg);
-    const flexK = clamp((hipFlexDeg - 15) / 75, 0, 1);
+    const flexK = isLying ? 0 : clamp((hipFlexDeg - 15) / 75, 0, 1);
 
     const corr = getCorrFactors(E2, rig);
     const poseButtK = clamp((1 + 0.16 * flexK) * (1 + (corr.buttCorr - 1) * (0.4 + 0.6 * flexK)), 0.4, 2.2);
@@ -130,7 +131,7 @@
     const N_SPINE = 17;
     const spanY = Math.max(1, yC - torsoTop);
     const spine = [];
-    const ang0 = Math.abs(tp) < 1
+    const ang0 = (Math.abs(tp) < 1 || isLying)
       ? tp
       : isAllFours
         ? tp * 0.88
@@ -142,7 +143,7 @@
       const t = i / (N_SPINE - 1);
       const srcY = lerp(yC, torsoTop, t);
       const bellT = Math.sin(Math.PI * t);
-      const angDeg = Math.abs(tp) < 1
+      const angDeg = (Math.abs(tp) < 1 || isLying)
         ? tp
         : lerp(ang0, tp, sstep(0, 0.65, t)) - (corr.lumbarCorr - 1) * 5 * flexK * bellT * (1 - t);
       const fr = frameFromAng(angDeg);
@@ -229,7 +230,7 @@
       return {
         hip: { pos: hipPos, sideK: sideK },
         knee: { pos: kneePos, sideK: sideK },
-        ankle: { pos: anklePos, footDirDeg: kDeg + ankDeg, sideK: sideK }
+        ankle: { pos: anklePos, footDirDeg: isLying ? -82 : kDeg + ankDeg, sideK: sideK }
       };
     }
 
@@ -252,7 +253,7 @@
       const eDeg = uDeg + elDeg;
 
       // P.7: w staniu / lekkim ruchu ręce nie mogą przechodzić przez szersze biodra
-      if (!isAllFours && Math.abs(uDeg) < 28 && Math.abs(tp) < 22) {
+      if (!isAllFours && !isLying && Math.abs(uDeg) < 28 && Math.abs(tp) < 22) {
         const clearance = (wHip + armR * 1.15 + 2.5) - shX;
         if (clearance > 0) {
           const minAbd = (Math.asin(clamp(clearance / Math.max(20, armLen * 0.72), 0, 0.45)) * 180) / Math.PI;
@@ -314,7 +315,19 @@
     const minContactY = isAllFours
       ? Math.min(kneeFloorY, armLData.wrist.pos[1] - 3.5, armRData.wrist.pos[1] - 3.5)
       : minFootBottom;
-    const groundShiftY = -minContactY + airLift;
+    // Leżenie na plecach: podłogi dotyka tył tułowia (lub pośladek), nie stopy.
+    let lyingContactY = minContactY;
+    if (isLying) {
+      lyingContactY = Infinity;
+      const yB = num(rig.yButt, yH);
+      for (let i = 0; i < spine.length; i++) {
+        const back = typeof rig.torsoBackAt === 'function' ? num(rig.torsoBackAt(spine[i].srcY, poseButtK), 12) : 12;
+        lyingContactY = Math.min(lyingContactY, spine[i].pos[1] - back * 0.97);
+      }
+      const buttBackL = typeof rig.torsoBackAt === 'function' ? num(rig.torsoBackAt(yB, poseButtK), 14) : 14;
+      lyingContactY = Math.min(lyingContactY, spine[0].pos[1] - buttBackL * 0.97);
+    }
+    const groundShiftY = -(isLying ? lyingContactY : minContactY) + airLift;
 
     function shiftY(pt) {
       pt[1] += groundShiftY;
@@ -460,6 +473,7 @@
       poseKey: poseKey,
       P0: P0,
       isAllFours: isAllFours,
+      isLying: isLying,
       skin: skin,
       farSkin: farSkin,
       poseButtK: poseButtK,

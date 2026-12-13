@@ -371,6 +371,11 @@
           const hy = Array.isArray(hc) ? hc[1] : (hc.pos ? hc.pos[1] : 210);
           const topY = hy + (rig.headH || 24) * 0.6;
           if (Number.isFinite(topY)) cam.target = [0, Math.max(40, topY * 0.48), 0];
+          if (skel.isLying && skel.anchors.ankleL) {
+            // Leżenie: środek kadru między głową a stopami, nisko nad podłogą
+            const zMid = 0.5 * (hc.pos[2] + skel.anchors.ankleL.pos[2]);
+            cam.target = [0, 28, zMid];
+          }
         }
       } catch (err) {
         lastError = String(err && err.message ? err.message : err);
