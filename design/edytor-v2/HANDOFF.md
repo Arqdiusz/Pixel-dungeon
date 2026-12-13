@@ -42,7 +42,7 @@
   - **`czworaka`**: kolana i dłonie leżą na jednej płaszczyźnie podłogi `y = 0`, łokcie ugięte do tyłu.
 
 **Znane braki kukły 3D (kolejność prac dla kolejnego agenta).**
-- ~~Pośladki jak „dwa przypięte arbuzy"~~ — **P.3+P.4**: elipsoidy `gluteL`/`gluteR` usunięte; pośladek to część loftu tułowia: 4 pierścienie pod kroczem (`EXT_T`, do `yC + 12 + buttSag·5`) idą tyłem dokładnie po `torsoBackAt` (suwaki `butt`/`buttPos`/`buttSag`), przód chowa się między udami, rowek między pośladkami to `inkEdges` (nowa opcja bryły w `kukla3d-core.js`: pary wierzchołków dorysowane tuszem). **Do zrobienia w P.6:** w `czworaka` i `kucanie` pośladek jest teraz mniejszy niż przy elipsoidach (brak osobnej kopuły jak w 2D).
+- ~~Pośladki jak „dwa przypięte arbuzy"~~ — **P.3+P.4**: elipsoidy `gluteL`/`gluteR` usunięte; pośladek to część loftu tułowia: 4 pierścienie pod kroczem (`EXT_T`, do `yC + 12 + buttSag·5`) idą tyłem dokładnie po `torsoBackAt` (suwaki `butt`/`buttPos`/`buttSag`), przód chowa się między udami, rowek między pośladkami to `inkEdges` (nowa opcja bryły w `kukla3d-core.js`: pary wierzchołków dorysowane tuszem). **P.6**: przy pochylonym tułowiu (`pitchK` = pochylenie `tp` 30–75° × zgięcie biodra; Pochylenie, Na czworaka) kopuła schodzi z krzyża (zostaje 40%) do pierścieni pod kroczem, a ich oś biegnie krzywą Béziera od krocza (w tył) do osi ud, więc pośladek tworzy łuk C w tył uda jak w 2D; korekty `buttCorrect` działają przez `poseButtK`. Kucanie bez zmian względem P.4 (tułów prawie pionowy).
 - ~~Brak ciemnego obrysu sylwetki `#221c16`~~ — **zrobione w P.2**: `renderMeshes` rysuje krawędzie graniczne (przód/tył ścianki albo otwarty brzeg) tuszem `#221c16`, opcje `outline` (domyślnie włączony bez siatki), `outlineColor`, `outlineWidth` (1,6); mesh bez obrysu przy `stroke: null` lub `outline: false`.
 - **Piersi 3D** mają prosty loft 7 pierścieni — do lepszego odwzorowania krzywej grawitacyjnej 2D (`bustSag`, `bustTop`, `bustCone`, `bustHook`, `bustBell`, `bustSpread`, `bustRotL/R`, style sutka).
 - **Brak połączenia suwaków 2D ↔ kukła 3D** — `kukla3d.html` czyta na razie tylko 4 gotowe postacie z `PROPOZYCJE`, nie ma własnego panelu suwaków ani wczytywania JSON z `suwaki.html`.
@@ -57,7 +57,7 @@
 | ~~**P.3**~~ ✓ | Wyrzucić elipsoidy `gluteL`/`gluteR` z `kukla3d-torso.js`, przygotować płynny loft tyłu miednicy | **Flash** |
 | ~~**P.4**~~ ✓ | Pośladki w profilu stojącym pod `torsoBackAt` i `butt` (bez wystającej piłki u Jagny i Bogny) | **Pro** |
 | **P.5** | Płynne łączenie pośladek → udo (`kukla3d-limbs.js` + `kukla3d-torso.js`) | **Pro** |
-| **P.6** | Pośladek w `czworaka` / `kucanie` / `schylanie` (z `buttCorrect`/`lumbarCorrect`) | **Pro** |
+| ~~**P.6**~~ ✓ | Pośladek w `czworaka` / `kucanie` / `schylanie` (z `buttCorrect`/`lumbarCorrect`) | **Pro** |
 | **P.9** | Piersi 3D w `kukla3d-bust.js`: krzywa profilu grawitacyjnego z 2D | **Pro** |
 | **P.10** | Piersi 3D: przód, rozstaw, `bustRotL/R` i style sutka z `NIPPLE_STYLES` | **Flash** |
 | **P.11** | Zwijalny panel suwaków ciała/biustu w `kukla3d.html` | **Flash** |

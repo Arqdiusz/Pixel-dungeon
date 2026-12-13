@@ -623,8 +623,12 @@
     // Pod kroczem (y2d > yC) dokładamy pierścienie, które ciągną tył tułowia
     // dokładnie po torsoBackAt (kopuła pośladka z suwaków butt/buttPos/buttSag)
     // aż do fałdu pośladkowego, a przód chowają między udami.
-    const extDrop = Math.max(8, 12 + num(rig.buttSag, 0) * 5);
-    const EXT_T = [1.0, 0.82, 0.6, 0.36];   // od najniższego (fałd) w górę, ułamek extDrop
+    // P.6: w pozach ze zgiętym biodrem pośladek jest dłuższy (rozciąga się nad udem).
+    // Kopuła na krzyżu przechodzi za biodro tylko przy mocno pochylonym tułowiu
+    // (Pochylenie, Na czworaka); w Kucaniu tułów stoi prawie pionowo i pośladek zostaje z tyłu.
+    const pitchK = sstep(30, 75, Math.abs(num(skel.P0 && skel.P0.tp, 0))) * flexK;
+    const extDrop = Math.max(8, 12 + num(rig.buttSag, 0) * 5) * (1 + 1.1 * pitchK);
+    const EXT_T = [1.0, 0.93, 0.84, 0.74, 0.63, 0.52, 0.41, 0.3, 0.19, 0.09];   // od najniższego (fałd) w górę, ułamek extDrop
     const SEG = 24;
     const rings = [];
 
@@ -639,16 +643,20 @@
       const rzBeff = Math.max(2, rzB + flexK * lumbarZone * (1.5 - 2.8 * (corr.lumbarCorr - 1)));
       // extT: 0 = w kroczu i wyżej, 1 = na fałdzie pośladkowym (najniższy pierścień)
       const e = num(extT, 0);
-      const frontK = 1 - 0.78 * sstep(0, 0.7, e);        // przód chowa się między udami
+      const frontK = 1 - 0.78 * (1 - 0.6 * pitchK) * sstep(0, 0.7, e);        // przód chowa się między udami
       const sideK2 = 1 - 0.22 * e * e;                     // boki lekko schodzą do środka
-      const lowK = 1 - 0.5 * Math.pow(e, 3.2);            // dół kopuły podwija się do fałdu
+      // Koniec bryły zaokrąglony jak półkula (bez płaskiego denka): od e = 0.55 promienie maleją po ćwiartce koła.
+      const endU = clamp((e - 0.55) / 0.45, 0, 1);
+      // Przy pochylonym tułowiu koniec bryły siedzi w udzie, więc nie trzeba go domykać.
+      const roundK = lerp(Math.max(0.22, Math.sqrt(1 - endU * endU)), 1, 0.85 * pitchK);
+      const lowK = roundK;
       const cleftK = 0.16 + 0.20 * sstep(0, 1, e);         // rowek między pośladkami pogłębia się w dół
 
       for (let j = 0; j < SEG; j++) {
         const theta = (j / SEG) * Math.PI * 2;
         const c = Math.cos(theta);
         const s = Math.sin(theta);
-        const lx = rx * sideK2 * c;
+        const lx = rx * sideK2 * lerp(1, roundK, 0.75) * c;
         let lz;
         if (s >= 0) {
           lz = rzF * frontK * s;
@@ -669,23 +677,84 @@
       return ring;
     }
 
-    function sectionAt(y) {
+    const backAt = function (y) {
+      return typeof rig.torsoBackAt === 'function' ? num(rig.torsoBackAt(y, poseButtK), 9) : 9;
+    };
+    // P.6: przy zgiętym biodrze kopuła pośladka nie rośnie na krzyżu (garb),
+    // tylko przechodzi do pierścieni pod kroczem, które patrzą w tył, za biodro
+    // (jak w 2D: w Na czworaka tylko 22% kopuły zostaje na linii grzbietu).
+    const bWaistRef = backAt(yW);
+    const buttPeakY = yButt + num(rig.buttSag, 0) * 5;
+    const buttPeak = backAt(buttPeakY);
+    function sectionAt(y, extT) {
+      let rzB = backAt(y);
+      if (pitchK > 0) {
+        if (extT === undefined) {
+          const keep = 1 - 0.6 * pitchK * sstep(yW, lerp(yW, yC, 0.6), y);
+          rzB = bWaistRef + (rzB - bWaistRef) * keep;
+        } else {
+          const atC = bWaistRef + (backAt(yC) - bWaistRef) * (1 - 0.6 * pitchK);
+          const peak = Math.max(buttPeak, rzB) * 1.05;
+          const thighBack = num(rig.thighR0, 12) * 0.95;
+          const bent = extT < 0.4
+            ? lerp(atC, peak, Math.sin(Math.PI * 0.5 * extT / 0.4))
+            : lerp(peak, thighBack, sstep(0.4, 1, extT));
+          rzB = lerp(rzB, bent, pitchK);
+        }
+      }
       return {
         rx: Math.max(2.5, typeof rig.torsoWidthAt === 'function' ? num(rig.torsoWidthAt(y), 12) : 12),
         rzF: Math.max(2.5, typeof rig.torsoFrontAt === 'function' ? num(rig.torsoFrontAt(y), 9) : 9),
-        rzB: Math.max(2.5, typeof rig.torsoBackAt === 'function' ? num(rig.torsoBackAt(y, poseButtK), 9) : 9)
+        rzB: Math.max(2.5, rzB)
       };
     }
 
-    // Pierścienie pod kroczem: oś przedłużona z węzła yC wzdłuż -up kręgosłupa.
+    // Pierścienie pod kroczem: oś wychodzi z węzła yC wzdłuż -up kręgosłupa
+    // i (P.6) skręca w płaszczyźnie YZ ku kierunkowi ud. Przy zgiętym biodrze
+    // (Kucanie, Pochylenie, Na czworaka) tył pierścieni rozkłada się wachlarzem
+    // w obłą kopułę za biodrem, która schodzi łukiem w tył uda, jak w 2D.
     const crotchNode = skel.spineAt(yC);
-    for (let k = 0; k < EXT_T.length; k++) {
-      const t = EXT_T[k];
-      const y = yC + extDrop * t;
-      const sec = sectionAt(y);
-      const pos = vSub(crotchNode.pos, vScale(crotchNode.up, extDrop * t));
-      rings.push(ringFromFrame(pos, crotchNode.right, crotchNode.fwd, sec.rx, sec.rzF, sec.rzB, y, t));
+    const an = skel.anchors || {};
+    // Tor osi: w staniu prosto wzdłuż -up; przy pochylonym tułowiu krzywa Béziera
+    // od krocza (styczna -up, czyli w tył) do osi ud, więc kopuła za biodrem
+    // schodzi długim łukiem C w tył uda zamiast kończyć się „ryjkiem”.
+    const negUp = vScale(crotchNode.up, -1);
+    let thighDir = negUp;
+    let thighStart = crotchNode.pos;
+    if (an.hipL && an.hipR && an.kneeL && an.kneeR) {
+      const hipMid = vScale(vAdd(an.hipL.pos, an.hipR.pos), 0.5);
+      const kneeMid = vScale(vAdd(an.kneeL.pos, an.kneeR.pos), 0.5);
+      const td = vSub(kneeMid, hipMid);
+      const tl = Math.hypot(td[0], td[1], td[2]);
+      if (tl > 1e-3) thighDir = vScale(td, 1 / tl);
+      thighStart = hipMid;
     }
+    const P0b = crotchNode.pos;
+    const P1b = vAdd(P0b, vScale(negUp, extDrop * 0.4));
+    const P2b = vAdd([0, thighStart[1], thighStart[2]], vScale([0, thighDir[1], thighDir[2]], extDrop * 0.95));
+    function pathAt(t) {
+      const straight = vAdd(P0b, vScale(negUp, extDrop * t));
+      const u = 1 - t;
+      const bez = vAdd(vAdd(vScale(P0b, u * u), vScale(P1b, 2 * u * t)), vScale(P2b, t * t));
+      return [straight[0], lerp(straight[1], bez[1], pitchK), lerp(straight[2], bez[2], pitchK)];
+    }
+    const extUp = EXT_T.slice().reverse();      // od krocza w dół
+    const extRings = [];
+    for (let k = 0; k < extUp.length; k++) {
+      const t = extUp[k];
+      const pos = pathAt(t);
+      const pa = pathAt(Math.max(0, t - 0.04));
+      const pb = pathAt(Math.min(1, t + 0.04));
+      let dir = vSub(pb, pa);
+      const dl = Math.hypot(dir[1], dir[2]) || 1;
+      dir = [0, dir[1] / dl, dir[2] / dl];
+      const up = [0, -dir[1], -dir[2]];
+      const fwd = [0, -up[2], up[1]];        // right × up, right = +X
+      const y = yC + extDrop * t / (1 + 1.1 * pitchK);
+      const sec = sectionAt(y, t);
+      extRings.push(ringFromFrame(pos, crotchNode.right, fwd, sec.rx, sec.rzF, sec.rzB, y, t));
+    }
+    for (let k = extRings.length - 1; k >= 0; k--) rings.push(extRings[k]);
 
     // Rowek między pośladkami: pionowa linia tuszu na środku tyłu (theta = 270°)
     // od fałdu pośladkowego do kości krzyżowej. Pierścienie loftu leżą w verts po kolei.
