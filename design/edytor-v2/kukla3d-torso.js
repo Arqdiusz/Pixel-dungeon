@@ -871,7 +871,10 @@
     rings.push(ringFromFrame(neckTopPos, hc.right, hc.fwd, rxTop, rzFTop, rzBTop, null, 0));
 
     const loftFn = typeof K3D.loftRings === 'function' ? K3D.loftRings : defaultLoftRings;
-    let lofted = loftFn(rings, {
+    const Q = typeof K3D.getMeshQuality === 'function' ? K3D.getMeshQuality() : 1;
+    const loftRingsIn = Q > 1 ? K3D.refineRings(rings, Q) : rings;
+    const SEGQ = SEG * Q;
+    let lofted = loftFn(loftRingsIn, {
       capStart: true,
       capEnd: true,
       part: 'torso',
@@ -879,13 +882,15 @@
       stroke: stroke
     });
     if (!lofted || !Array.isArray(lofted.verts) || !Array.isArray(lofted.faces) || lofted.verts.length === 0) {
-      lofted = defaultLoftRings(rings, { capStart: true, capEnd: true });
+      lofted = defaultLoftRings(loftRingsIn, { capStart: true, capEnd: true });
     }
 
     const inkEdges = [];
     for (let k = 0; k + 1 < cleftRings.length; k++) {
       if (cleftRings[k + 1] !== cleftRings[k] + 1) break;
-      inkEdges.push([cleftRings[k] * SEG + cleftJ, cleftRings[k + 1] * SEG + cleftJ]);
+      for (let r = cleftRings[k] * Q; r < cleftRings[k + 1] * Q; r++) {
+        inkEdges.push([r * SEGQ + cleftJ * Q, (r + 1) * SEGQ + cleftJ * Q]);
+      }
     }
 
     const meshes = [{

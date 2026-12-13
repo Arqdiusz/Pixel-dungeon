@@ -218,6 +218,52 @@
     return mesh;
   }
 
+  // Jakość siatki: mnożnik gęstości (1 = bez zmian, 2, 3). Ustawiany z kukla3d.html.
+  // refineRings(rings, q): Catmull-Rom wzdłuż brył i po obwodzie. Pierścień i -> i*q, wierzchołek j -> j*q
+  // (stare indeksy zostają dokładnie na swoich miejscach).
+  function meshQuality() {
+    const q = Math.round(Number(K3D.meshQuality));
+    return q >= 2 ? Math.min(q, 4) : 1;
+  }
+  function cr(p0, p1, p2, p3, t) {
+    const t2 = t * t, t3 = t2 * t;
+    return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+  }
+  function refineRings(rings, q) {
+    if (!(q >= 2)) return rings;
+    const n = rings.length;
+    const circ = rings.map(function (r) {
+      const m = r.length;
+      if (m < 3) return r;
+      const out = [];
+      for (let j = 0; j < m; j++) {
+        const a = r[(j + m - 1) % m], b = r[j], c = r[(j + 1) % m], d = r[(j + 2) % m];
+        for (let k = 0; k < q; k++) {
+          const t = k / q;
+          out.push([cr(a[0], b[0], c[0], d[0], t), cr(a[1], b[1], c[1], d[1], t), cr(a[2], b[2], c[2], d[2], t)]);
+        }
+      }
+      return out;
+    });
+    const res = [];
+    for (let i = 0; i < n - 1; i++) {
+      const A = circ[Math.max(0, i - 1)], B = circ[i], C = circ[i + 1], D = circ[Math.min(n - 1, i + 2)];
+      for (let k = 0; k < q; k++) {
+        const t = k / q;
+        if (k === 0) { res.push(B); continue; }
+        if (A.length !== B.length || C.length !== B.length || D.length !== B.length) {
+          res.push(B.map(function (v, j) { const w = C[j] || v; return [v[0] + (w[0] - v[0]) * t, v[1] + (w[1] - v[1]) * t, v[2] + (w[2] - v[2]) * t]; }));
+          continue;
+        }
+        res.push(B.map(function (_, j) {
+          return [cr(A[j][0], B[j][0], C[j][0], D[j][0], t), cr(A[j][1], B[j][1], C[j][1], D[j][1], t), cr(A[j][2], B[j][2], C[j][2], D[j][2], t)];
+        }));
+      }
+    }
+    res.push(circ[n - 1]);
+    return res;
+  }
+
   // Buduje bryłę loftowaną z kolejnych pierścieni punktów [[x, y, z], ...].
   // Pierścień może mieć >= 3 punkty lub być 1-punktowym biegunem ([[x, y, z]] albo [x, y, z]).
   function loftRings(rings, opts) {
@@ -955,6 +1001,9 @@
   K3D.math = math;
   K3D.shadeHex = shadeHex;
   K3D.loftRings = loftRings;
+  K3D.meshQuality = 1;
+  K3D.getMeshQuality = meshQuality;
+  K3D.refineRings = refineRings;
   K3D.makeTestCube = makeTestCube;
   K3D.makeEllipsoid = makeEllipsoid;
   K3D.createCamera = createCamera;
