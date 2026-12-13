@@ -365,6 +365,7 @@
         for (const arr of parts) {
           if (Array.isArray(arr)) meshes.push(...arr);
         }
+        if (skel && skel.isLying && typeof K.pressToFloor === 'function') K.pressToFloor(meshes, 3.5);
         // Wycentruj kamerę w okolicach środka ciężkości kukły
         if (skel && skel.anchors && skel.anchors.headCenter) {
           const hc = skel.anchors.headCenter;
