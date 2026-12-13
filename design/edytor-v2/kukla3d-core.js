@@ -627,7 +627,9 @@
   // Krawędzie graniczne sylwetki (P.2): krawędź między ścianką widoczną a odwróconą
   // albo otwarty brzeg widocznej ścianki. Wierzchołki łączone po położeniu,
   // więc szwy i zdublowane bieguny brył nie dają fałszywych kresek.
-  function collectSilhouetteEdges(verts, faces, faceFacing, faceItem, projVerts) {
+  // inkEdges (opcjonalnie): [[i, j], ...] pary indeksów wierzchołków, które bryła każe
+  // dorysować tuszem, gdy widać przylegającą ściankę (np. rowek między pośladkami).
+  function collectSilhouetteEdges(verts, faces, faceFacing, faceItem, projVerts, inkEdges) {
     const posKey = new Array(verts.length);
     for (let vi = 0; vi < verts.length; vi++) {
       const v = verts[vi];
@@ -649,7 +651,7 @@
         const key = ka < kb ? ka + '|' + kb : kb + '|' + ka;
         let e = edges.get(key);
         if (!e) {
-          e = { a, b, front: -1, count: 0, backs: 0 };
+          e = { a, b, front: -1, count: 0, backs: 0, ink: false };
           edges.set(key, e);
         }
         e.count++;
@@ -660,11 +662,23 @@
         }
       }
     }
+    if (Array.isArray(inkEdges)) {
+      for (let k = 0; k < inkEdges.length; k++) {
+        const pr = inkEdges[k];
+        if (!pr || pr.length < 2) continue;
+        const ka = posKey[pr[0]];
+        const kb = posKey[pr[1]];
+        if (ka === undefined || kb === undefined) continue;
+        const e = edges.get(ka < kb ? ka + '|' + kb : kb + '|' + ka);
+        if (e) e.ink = true;
+      }
+    }
     edges.forEach((e) => {
       if (e.front < 0) return;
       const isBorder = e.count === 1;
       const isTurn = e.count === 2 && e.backs === 1;
-      if (!isBorder && !isTurn) return;
+      const isInk = e.ink === true;
+      if (!isBorder && !isTurn && !isInk) return;
       const item = faceItem[e.front];
       const pa = projVerts[e.a];
       const pb = projVerts[e.b];
@@ -856,7 +870,7 @@
       }
 
       if (faceFacing) {
-        collectSilhouetteEdges(verts, faces, faceFacing, faceItem, projVerts);
+        collectSilhouetteEdges(verts, faces, faceFacing, faceItem, projVerts, mesh.inkEdges);
       }
     }
 
