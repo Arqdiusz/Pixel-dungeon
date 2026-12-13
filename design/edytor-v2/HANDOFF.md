@@ -65,6 +65,12 @@
 | ~~**P.12**~~ ✓ | Podpięcie `JOINT_OFFSETS_SPEC` + „Reset stawów” w `kukla3d.html` | **Flash Lite** |
 | ~~**P.13**~~ ✓ | Mostek `suwaki.html` ↔ `kukla3d.html` (przycisk „Otwórz w 3D”, `localStorage`, JSON) | **Flash Lite** |
 | ~~**P.14**~~ ✓ | Zbiorczy przegląd Playwright (Jagna + Bogna × `stoi`/`czworaka` × 4 kąty, zero `NaN`) + aktualizacja `HANDOFF.md` | **Flash** |
+| **P.15** | Piersi w pozach, krok 1: zrzuty diagnostyczne Jagna × `stoi`/`schylanie`/`czworaka`/`kucanie`/`lawa`, lista błędów (bez zmian kodu) | **Flash** |
+| **P.16** | Piersi w pozach, krok 2: wektor „w dół” ze świata rzutowany na układ klatki (`kukla3d-bust.js`), zwis idzie za grawitacją przy pochyleniu i `czworaka` | **Pro** |
+| **P.17** | Nowa poza „Leżenie na plecach” (`POSES` + szkielet w `kukla3d-torso.js`, dopiero gdy P.9/P.10 i prace nad torsem są scalone) | **Pro** |
+| **P.18** | Piersi w pozach, krok 3: leżenie na plecach — rozlanie na boki, spłaszczenie projekcji, sutek w bok-do góry | **Pro** |
+| **P.19** | Piersi w pozach, krok 4: poza „Leżenie na boku” (jedna pierś przyciśnięta, druga opada) | **Flash** |
+| **P.20** | Piersi w pozach, krok 5: przegląd zrzutów wszystkich póz, korekta suwaków `bustCone`/`bustDroop` w pozach, wpis w dzienniku | **Flash** |
 
 *(Etap D — przeniesienie do gry i ubrania dopasowane do biustu — dopiero po wyraźnej decyzji Arka.)*
 
