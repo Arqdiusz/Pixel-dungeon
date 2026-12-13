@@ -7,6 +7,11 @@
     return typeof v === 'number' && Number.isFinite(v) ? v : def;
   }
 
+  function sstep(e0, e1, x) {
+    var t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0 || 1)));
+    return t * t * (3 - 2 * t);
+  }
+
   function clamp(v, lo, hi) {
     return Math.max(lo, Math.min(hi, v));
   }
@@ -510,6 +515,15 @@
           ],
           [0, -0.995, -0.10]
         );
+        // Poprawka: przy opuszczonej głowie (czworaka, pochylenie) włosy nie zwisają pionowo przed klatką
+        // i nie zasłaniają piersi, tylko opadają skosem do tyłu, na kark i plecy.
+        var hangK = sstep(35, 75, Math.max(headAng, tp));
+        if (hangK > 0) {
+          backDir = norm3(
+            [backDir[0], lerp(backDir[1], -0.45, hangK), lerp(backDir[2], -0.89, hangK)],
+            backDir
+          );
+        }
         var drapeOrigin = toWorld(hc, 0, -headH * 0.12, -headD * 0.54);
         var drapeLen =
           style === 'braid' ? neckLen + headH * 1.8 : neckLen + headH * 1.55;
