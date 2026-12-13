@@ -43,7 +43,7 @@
 
 **Znane braki kukły 3D (kolejność prac dla kolejnego agenta).**
 - **Pośladki wyglądają jak „dwa przypięte arbuzy"** (`gluteL`/`gluteR` jako osobne elipsoidy w `kukla3d-torso.js`) — nie zgrywają się płynnie z udami.
-- **Brak ciemnego obrysu sylwetki `#221c16`** (po wyłączeniu siatki widać samo cieniowanie płaskie bez konturu tuszem).
+- ~~Brak ciemnego obrysu sylwetki `#221c16`~~ — **zrobione w P.2**: `renderMeshes` rysuje krawędzie graniczne (przód/tył ścianki albo otwarty brzeg) tuszem `#221c16`, opcje `outline` (domyślnie włączony bez siatki), `outlineColor`, `outlineWidth` (1,6); mesh bez obrysu przy `stroke: null` lub `outline: false`.
 - **Piersi 3D** mają prosty loft 7 pierścieni — do lepszego odwzorowania krzywej grawitacyjnej 2D (`bustSag`, `bustTop`, `bustCone`, `bustHook`, `bustBell`, `bustSpread`, `bustRotL/R`, style sutka).
 - **Brak połączenia suwaków 2D ↔ kukła 3D** — `kukla3d.html` czyta na razie tylko 4 gotowe postacie z `PROPOZYCJE`, nie ma własnego panelu suwaków ani wczytywania JSON z `suwaki.html`.
 - Drobiazg z C.3: **8. Chodzenie (`chod`) · Front** używa prostego fallbacku (płaski dół miednicy i poziome kreski na kolanach).
@@ -53,7 +53,7 @@
 
 | Krok | Zakres | Model |
 |---|---|---|
-| **P.2** | Obrys sylwetki `#221c16` w `kukla3d-core.js` (tylko krawędzie graniczne przód/tył) | **Pro** |
+| ~~**P.2**~~ ✓ | Obrys sylwetki `#221c16` w `kukla3d-core.js` (tylko krawędzie graniczne przód/tył) | **Pro** |
 | **P.3** | Wyrzucić elipsoidy `gluteL`/`gluteR` z `kukla3d-torso.js`, przygotować płynny loft tyłu miednicy | **Flash** |
 | **P.4** | Pośladki w profilu stojącym pod `torsoBackAt` i `butt` (bez wystającej piłki u Jagny i Bogny) | **Pro** |
 | **P.5** | Płynne łączenie pośladek → udo (`kukla3d-limbs.js` + `kukla3d-torso.js`) | **Pro** |
