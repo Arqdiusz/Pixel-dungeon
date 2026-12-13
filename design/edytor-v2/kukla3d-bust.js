@@ -237,7 +237,7 @@
     // kształt obracamy sztywno wokół nasady (górny punkt na klatce) o kąt między h a światem w dół (g),
     // pomnożony przez GRAV_K. Na stojąco h = g, więc obrót = 0; przy pochyleniu / na czworaka zwis skręca ku
     // podłodze razem z objętością i projekcją (nic się nie zapada).
-    const GRAV_K = 0.75;
+    const GRAV_K = 1.0;
     const base0 = skeleton.spineAt(yTop + bustY);
     const hDir = [-base0.up[0], -base0.up[1], -base0.up[2]];
     const cosA = Math.max(-1, Math.min(1, -hDir[1]));
@@ -277,12 +277,26 @@
         node.pos[2] + node.right[2] * lx + node.fwd[2] * z
       ];
       if (!canRot) return p;
-      const pivot = [
-        base0.pos[0] + base0.right[0] * lx + base0.fwd[0] * z * 0,
-        base0.pos[1] + base0.right[1] * lx,
-        base0.pos[2] + base0.right[2] * lx
+      // Nasada zostaje na powierzchni klatki; obracamy tylko część wystającą przed klatkę (z - zS),
+      // więc pierś wyrasta z klatki i zwisa ku podłodze, a nie wisi na górnym punkcie jak bombka.
+      const zS = (typeof rig.torsoFrontAt === 'function' ? finiteOr(rig.torsoFrontAt(y2d), 10) : 10) - 1.5;
+      const prot = Math.max(0, z - zS);
+      const zb = z - prot;
+      const q = [
+        node.pos[0] + node.right[0] * lx + node.fwd[0] * zb,
+        node.pos[1] + node.right[1] * lx + node.fwd[1] * zb,
+        node.pos[2] + node.right[2] * lx + node.fwd[2] * zb
       ];
-      return rotAround(pivot, p);
+      // Kierunek wystawania: od normalnej klatki (fwd) ku światowemu „w dół”, tym mocniej, im bardziej tułów jest pochylony.
+      const kG = clamp((1 - cosA) * GRAV_K, 0, 1);
+      let dx = node.fwd[0] * (1 - kG);
+      let dy = node.fwd[1] * (1 - kG) - kG;
+      let dz = node.fwd[2] * (1 - kG);
+      const dl = Math.hypot(dx, dy, dz) || 1;
+      // Dolne przekroje dodatkowo opadają (ciężar), tym mocniej, im dalej od nasady; nasada (prot = 0) zostaje na klatce.
+      const drop = kG * 0.7 * Math.max(0, y2d - yTop) * Math.min(1, prot / 5);
+      const pp = prot * (1 + 0.6 * kG);
+      return [q[0] + dx / dl * pp, q[1] + dy / dl * pp - drop, q[2] + dz / dl * pp];
     }
 
     const NS = 14;
