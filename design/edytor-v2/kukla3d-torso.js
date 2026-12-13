@@ -760,10 +760,10 @@
       let rzB = backAt(y);
       if (pitchK > 0) {
         if (extT === undefined) {
-          const keep = 1 - 0.6 * pitchK * sstep(yW, lerp(yW, yC, 0.6), y);
+          const keep = 1 - 0.3 * pitchK * sstep(yW, lerp(yW, yC, 0.6), y);
           rzB = bWaistRef + (rzB - bWaistRef) * keep;
         } else {
-          const atC = bWaistRef + (backAt(yC) - bWaistRef) * (1 - 0.6 * pitchK);
+          const atC = bWaistRef + (backAt(yC) - bWaistRef) * (1 - 0.3 * pitchK);
           const peak = Math.max(buttPeak, rzB) * 1.05;
           const thighBack = num(rig.thighR0, 12) * 0.95;
           const bent = extT < 0.4
