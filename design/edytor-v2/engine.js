@@ -363,6 +363,77 @@
     return { pts, nipP, nipAng, yTop, yBot, yApex, yFold, wTop, wMid, wFold, xApex, xLow };
   }
 
+  // Obrys jednej piersi z przodu (k = -1 lewa, +1 prawa): punkty konturu po przechyle i ograniczeniach,
+  // bez domknięcia u góry (to robi łuk Q przez [bx, yTop - hSpan * 0.12]). Wspólne dla 2D i kukły 3D.
+  // Przy opts.gravity rig musi już mieć podniesiony zwis (jak w buildBreastSVGRaw).
+  function breastFrontCurve(rig, k, opts = {}) {
+    const cx = opts.cx ?? 100;
+    const yRef = opts.yRef ?? rig.yA;
+    const yScale = opts.yScale ?? 1;
+    const maxOuterHalfW = opts.maxOuterHalfW ?? null;
+    const sp = computeBreastSpec(rig, k);
+    const yShift = opts.gravity ? -sp.yTopOffset * yScale + k * (rig.bustAsym || 0) * 2.2 : 0;
+    const yTop = yRef + sp.yTopOffset * yScale + yShift;
+    const yBot = yRef + sp.yBotOffset * yScale + yShift;
+    const yApex = yRef + sp.yApexOffset * yScale + yShift;
+    const yMid = lerp(yTop, yBot, 0.50);
+    const hSpan = yBot - yTop;
+    // Szerokość miseczki z przodu sprzężona z rozmiarem ORAZ projekcją z profilu (wg rodzaje_piersi.png):
+    // większa, mocniej wysunięta pierś jest z przodu szeroka i pełna u dołu, a nie wąską pionową „rurką”.
+    let rW = (4.2 + sp.sz * 6.0 + sp.proj * 0.32) * sp.width * (1 + sp.bell * 0.06);
+    // Gdy pierś musi się zmieścić między rękami (widok z przodu w pozach z podparciem), zwężamy cały kształt
+    // proporcjonalnie zamiast ściskać punkty konturu — piersi nie nachodzą na siebie, kształt zostaje ten sam.
+    if (maxOuterHalfW) {
+      const inK = lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14) * (1 - sp.hook * 0.32);
+      const outer = 1.5 + sp.spread * 6.0 + rW * (inK + 1.0 + sp.spread * 0.48 + sp.bell * 0.2);
+      rW *= Math.min(1, (maxOuterHalfW * 0.97 - 1.5 - sp.spread * 6.0) / (outer - 1.5 - sp.spread * 6.0));
+    }
+    const innerW = rW * lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14) * (1 - sp.hook * 0.32);
+    // Wewnętrzna krawędź tuż przy mostku, zewnętrzna sięga ku krawędzi klatki
+    const frontSep = (1.5 + sp.spread * 6.0 + innerW) / 0.80;
+
+    const bx = cx + k * frontSep * 0.80;
+    const tilt = k * (sp.spread * 16 + (opts.gravity ? 0 : sp.droop * 4)) + sp.rotDeg;
+
+    // Profil szerokości góra/środek/dół dla wyraźnego rozróżnienia kształtów (Bell, Round, Tear Drop, Relaxed, Athletic, East-West)
+    const G = sp.grav, cone = sp.cone;
+    const topW = rW * lerp(0.74, 0.94, sp.fullTop) * (1 - sp.bell * 0.30) * (1 - sp.hook * 0.30) * (1 - G * 0.16);
+    const midW = rW * (0.94 + sp.spread * 0.08) * (1 - cone * 0.08);
+    // Pełny, zaokrąglony dół miseczki (rośnie z rozmiarem i grawitacją); stożek = zwężony dół w kształt V
+    const botW = rW * (0.86 + sp.sz * 0.08 + sp.bell * 0.20 + G * 0.10) * (1 - cone * 0.42);
+    const yLowO = lerp(yApex, yBot, 0.58 - cone * 0.18);
+    const yLowI = lerp(yApex, yBot, 0.54 - cone * 0.18);
+    // Rozstaw (East-West): czubek i sutek odchylone na zewnątrz
+    const tipX = bx + k * sp.spread * rW * 0.48;
+
+    const rawPts = [
+      [bx + k * topW * 0.85, yTop + hSpan * 0.04],
+      ...(sp.hook > 0.05 ? [[bx + k * topW * (0.85 - sp.hook * 0.42), lerp(yTop, yApex, 0.36)]] : []),
+      [bx + k * midW * 1.02, lerp(yTop, yApex, 0.72 + sp.hook * 0.12)],
+      [bx + k * botW * 0.92, yLowO],
+      [tipX, yBot + cone * hSpan * 0.05],
+      [bx - k * botW * 0.76, yLowI],
+      ...(sp.hook > 0.05 ? [[bx - k * innerW * (1 - sp.hook * 0.35), lerp(yTop, yApex, 0.78)]] : []),
+      [bx - k * innerW, lerp(yTop, yApex, 0.65 - sp.hook * 0.25)]
+    ];
+    const pts = rawPts.map(([px, py]) => {
+      const a = tilt * rad, dx = px - bx, dy = py - yMid;
+      return [bx + dx * Math.cos(a) - dy * Math.sin(a), yMid + dx * Math.sin(a) + dy * Math.cos(a)];
+    });
+
+    const maxTopW = maxOuterHalfW ?? (rig.torsoWidthAt(clamp(pts[0][1], rig.yS, rig.yH)) - 0.9);
+    if (Math.abs(pts[0][0] - cx) > maxTopW) pts[0][0] = cx + k * maxTopW;
+    if (maxOuterHalfW) {
+      for (const p of pts) {
+        if (Math.abs(p[0] - cx) > maxOuterHalfW) p[0] = cx + k * maxOuterHalfW;
+      }
+    }
+    const nipY = lerp(yApex, yBot, cone * 0.55);
+    const nipX0 = lerp(bx, tipX, 0.75);
+    const nipTip = rig.bustNippleStyle === 'offset' ? [nipX0 + k * rig.bustNippleOffsetX, nipY] : [nipX0, nipY];
+    return { sp, pts, bx, yTop, yApex, yBot, yMid, hSpan, rW, tipX, tilt, nipTip };
+  }
+
   // Wysokość piersi (bustY): przesunięcie całego biustu wzdłuż klatki (+ niżej, − wyżej), wspólne dla wszystkich widoków i póz
   function buildBreastSVG(rig, view, fillCol, opts = {}) {
     const s = buildBreastSVGRaw(rig, view, fillCol, opts);
@@ -454,63 +525,7 @@
 
     let out = '';
     for (const k of [-1, 1]) {
-      const sp = computeBreastSpec(rig, k);
-      const yShift = opts.gravity ? -sp.yTopOffset * yScale + k * (rig.bustAsym || 0) * 2.2 : 0;
-      const yTop = yRef + sp.yTopOffset * yScale + yShift;
-      const yBot = yRef + sp.yBotOffset * yScale + yShift;
-      const yApex = yRef + sp.yApexOffset * yScale + yShift;
-      const yMid = lerp(yTop, yBot, 0.50);
-      const hSpan = yBot - yTop;
-      // Szerokość miseczki z przodu sprzężona z rozmiarem ORAZ projekcją z profilu (wg rodzaje_piersi.png):
-      // większa, mocniej wysunięta pierś jest z przodu szeroka i pełna u dołu, a nie wąską pionową „rurką”.
-      let rW = (4.2 + sp.sz * 6.0 + sp.proj * 0.32) * sp.width * (1 + sp.bell * 0.06);
-      // Gdy pierś musi się zmieścić między rękami (widok z przodu w pozach z podparciem), zwężamy cały kształt
-      // proporcjonalnie zamiast ściskać punkty konturu — piersi nie nachodzą na siebie, kształt zostaje ten sam.
-      if (maxOuterHalfW) {
-        const inK = lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14) * (1 - sp.hook * 0.32);
-        const outer = 1.5 + sp.spread * 6.0 + rW * (inK + 1.0 + sp.spread * 0.48 + sp.bell * 0.2);
-        rW *= Math.min(1, (maxOuterHalfW * 0.97 - 1.5 - sp.spread * 6.0) / (outer - 1.5 - sp.spread * 6.0));
-      }
-      const innerW = rW * lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14) * (1 - sp.hook * 0.32);
-      // Wewnętrzna krawędź tuż przy mostku, zewnętrzna sięga ku krawędzi klatki
-      const frontSep = (1.5 + sp.spread * 6.0 + innerW) / 0.80;
-
-      const bx = cx + k * frontSep * 0.80;
-      const tilt = k * (sp.spread * 16 + (opts.gravity ? 0 : sp.droop * 4)) + sp.rotDeg;
-
-      // Profil szerokości góra/środek/dół dla wyraźnego rozróżnienia kształtów (Bell, Round, Tear Drop, Relaxed, Athletic, East-West)
-      const G = sp.grav, cone = sp.cone;
-      const topW = rW * lerp(0.74, 0.94, sp.fullTop) * (1 - sp.bell * 0.30) * (1 - sp.hook * 0.30) * (1 - G * 0.16);
-      const midW = rW * (0.94 + sp.spread * 0.08) * (1 - cone * 0.08);
-      // Pełny, zaokrąglony dół miseczki (rośnie z rozmiarem i grawitacją); stożek = zwężony dół w kształt V
-      const botW = rW * (0.86 + sp.sz * 0.08 + sp.bell * 0.20 + G * 0.10) * (1 - cone * 0.42);
-      const yLowO = lerp(yApex, yBot, 0.58 - cone * 0.18);
-      const yLowI = lerp(yApex, yBot, 0.54 - cone * 0.18);
-      // Rozstaw (East-West): czubek i sutek odchylone na zewnątrz
-      const tipX = bx + k * sp.spread * rW * 0.48;
-
-      const rawPts = [
-        [bx + k * topW * 0.85, yTop + hSpan * 0.04],
-        ...(sp.hook > 0.05 ? [[bx + k * topW * (0.85 - sp.hook * 0.42), lerp(yTop, yApex, 0.36)]] : []),
-        [bx + k * midW * 1.02, lerp(yTop, yApex, 0.72 + sp.hook * 0.12)],
-        [bx + k * botW * 0.92, yLowO],
-        [tipX, yBot + cone * hSpan * 0.05],
-        [bx - k * botW * 0.76, yLowI],
-        ...(sp.hook > 0.05 ? [[bx - k * innerW * (1 - sp.hook * 0.35), lerp(yTop, yApex, 0.78)]] : []),
-        [bx - k * innerW, lerp(yTop, yApex, 0.65 - sp.hook * 0.25)]
-      ];
-      const pts = rawPts.map(([px, py]) => {
-        const a = tilt * rad, dx = px - bx, dy = py - yMid;
-        return [bx + dx * Math.cos(a) - dy * Math.sin(a), yMid + dx * Math.sin(a) + dy * Math.cos(a)];
-      });
-
-      const maxTopW = maxOuterHalfW ?? (rig.torsoWidthAt(clamp(pts[0][1], rig.yS, rig.yH)) - 0.9);
-      if (Math.abs(pts[0][0] - cx) > maxTopW) pts[0][0] = cx + k * maxTopW;
-      if (maxOuterHalfW) {
-        for (const p of pts) {
-          if (Math.abs(p[0] - cx) > maxOuterHalfW) p[0] = cx + k * maxOuterHalfW;
-        }
-      }
+      const { sp, pts, bx, yTop, hSpan, rW, tilt, nipTip } = breastFrontCurve(rig, k, { cx, yRef, yScale, maxOuterHalfW, gravity: opts.gravity });
 
       const stD = polyCurve(pts, false, 0.5);
       const flD = stD + `Q${f(bx)} ${f(yTop - hSpan * 0.12)} ${f(pts[0][0])} ${f(pts[0][1])}Z`;
@@ -518,9 +533,6 @@
       if (!opts.gravity && sp.fullTop > 0.65 && sp.sz > 0.40) {
         out += `<path fill="none" stroke="${INK}" stroke-opacity="${f((sp.fullTop - 0.55) * 0.65)}" stroke-width="1.2" ${NS} d="M${f(pts[pts.length - 1][0])} ${f(pts[pts.length - 1][1] - hSpan * 0.14)}Q${f(bx)} ${f(yTop - hSpan * 0.08)} ${f(pts[0][0] - k * rW * 0.12)} ${f(pts[0][1])}"/>`;
       }
-      const nipY = lerp(yApex, yBot, cone * 0.55);
-      const nipX0 = lerp(bx, tipX, 0.75);
-      const nipTip = rig.bustNippleStyle === 'offset' ? [nipX0 + k * rig.bustNippleOffsetX, nipY] : [nipX0, nipY];
       out += drawNipple(nipTip[0], nipTip[1], rig, fillCol, tilt);
     }
     return out;
@@ -2336,6 +2348,7 @@
     buildBody,
     computeBreastSpec,
     breastProfileCurve,
+    breastFrontCurve,
     corrK,
     BUTT_GAIN,
     lerp,
