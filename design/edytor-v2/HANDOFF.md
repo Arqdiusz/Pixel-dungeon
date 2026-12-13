@@ -7,7 +7,7 @@
 
 ---
 
-## 0. START TUTAJ: stan na 13.12.2026 (po C.1–C.5 + Kukła 3D, commit `3e86d40`), skrót dla nowej osoby lub agenta
+## 0. START TUTAJ: stan na 13.12.2026 (kukła 3D po krokach P.2–P.14, PR #15–#22), skrót dla nowej osoby lub agenta
 
 **Co to jest.** Edytor postaci do gry „Ostatnia droga (Giermek)": jeden wspólny model ciała rysowany jako płasko-wektorowe SVG (front i profil), w widokach „Bez ubrania", „Kukła" (10 póz) i „Ubranie", oraz nowy **prototyp kukły 3D** w czystym HTML/JS (bez bibliotek). Czysty HTML/JS, bez budowania. **Do gry jeszcze nie przeniesiony** (Etap D, wymaga wyraźnej decyzji Arka). Nie ruszać `assets/js/*` ani `design/edytor-postaci/` (stary edytor, archiwum).
 
@@ -45,7 +45,8 @@
 - ~~Pośladki jak „dwa przypięte arbuzy"~~ — **P.3+P.4**: elipsoidy `gluteL`/`gluteR` usunięte; pośladek to część loftu tułowia: 4 pierścienie pod kroczem (`EXT_T`, do `yC + 12 + buttSag·5`) idą tyłem dokładnie po `torsoBackAt` (suwaki `butt`/`buttPos`/`buttSag`), przód chowa się między udami, rowek między pośladkami to `inkEdges` (nowa opcja bryły w `kukla3d-core.js`: pary wierzchołków dorysowane tuszem). **P.6**: przy pochylonym tułowiu (`pitchK` = pochylenie `tp` 30–75° × zgięcie biodra; Pochylenie, Na czworaka) kopuła schodzi z krzyża (zostaje 40%) do pierścieni pod kroczem, a ich oś biegnie krzywą Béziera od krocza (w tył) do osi ud, więc pośladek tworzy łuk C w tył uda jak w 2D; korekty `buttCorrect` działają przez `poseButtK`. Kucanie bez zmian względem P.4 (tułów prawie pionowy).
 - ~~Brak ciemnego obrysu sylwetki `#221c16`~~ — **zrobione w P.2**: `renderMeshes` rysuje krawędzie graniczne (przód/tył ścianki albo otwarty brzeg) tuszem `#221c16`, opcje `outline` (domyślnie włączony bez siatki), `outlineColor`, `outlineWidth` (1,6); mesh bez obrysu przy `stroke: null` lub `outline: false`.
 - **Piersi 3D — P.9 zrobione**: na stojąco (i w pozach bez trybu grawitacji) `buildProfileBreast` w `kukla3d-bust.js` buduje pierś z tej samej krzywej profilu co 2D (`EdytorV2.breastProfileCurve`, wydzielona z `buildBreastSVGRaw` bez zmiany wyniku 2D): poziome przekroje, przód na krzywej, tył na klatce lub na podwinięciu do fałdu; szerokość z 2D (`rW`, góra/środek/dół). Pochylenie i Na czworaka nadal starą łezką. **P.10**: szerokość i środek każdego przekroju z obrysu 2D z przodu (`EdytorV2.breastFrontCurve`, wydzielona z `buildBreastSVGRaw`, wynik 2D bez zmian): hak, dół w V, przechył, rozstaw czubka, obrót `bustRotL/R`; sutek w bok wg `nipTip` (też styl `offset`), na powierzchni przekroju. Nasada piersi bez tuszu (`noInkVerts`, nowa opcja bryły w `kukla3d-core.js`).
-- **Brak połączenia suwaków 2D ↔ kukła 3D** — `kukla3d.html` czyta na razie tylko 4 gotowe postacie z `PROPOZYCJE`, nie ma własnego panelu suwaków ani wczytywania JSON z `suwaki.html`.
+- ~~Brak połączenia suwaków 2D ↔ kukła 3D~~ — **P.11–P.13** (osobny wątek, PR #18, #20, #21): panel suwaków ciała i biustu, suwaki stawów z „Reset stawów” i mostek „Otwórz w 3D” (`localStorage`, JSON) między `suwaki.html` a `kukla3d.html`.
+- **Przegląd P.14 (13.12)**: 4 postacie × 10 póz: 812 brył, 88 716 ścianek, zero `NaN`, zero wyjątków, zero błędów w konsoli; arkusze 4 kątów na postać w plikach projektu `kukla3d/p14/`. Uwagi do dalszych kroków: piersi w Pochyleniu i Na czworaka to jeszcze stara łezka (plan P.15–P.20, osobny wątek); bryły są dość kanciaste (przełącznik gęstości siatki do zrobienia); `skok` wygląda raczej jak przysiad z podwiniętymi nogami niż skok w powietrzu.
 - Drobiazg z C.3: **8. Chodzenie (`chod`) · Front** używa prostego fallbacku (płaski dół miednicy i poziome kreski na kolanach).
 
 **Plan dalszych małych kroków dla kukły 3D (P.2–P.14) i zalecane modele.**
@@ -56,14 +57,14 @@
 | ~~**P.2**~~ ✓ | Obrys sylwetki `#221c16` w `kukla3d-core.js` (tylko krawędzie graniczne przód/tył) | **Pro** |
 | ~~**P.3**~~ ✓ | Wyrzucić elipsoidy `gluteL`/`gluteR` z `kukla3d-torso.js`, przygotować płynny loft tyłu miednicy | **Flash** |
 | ~~**P.4**~~ ✓ | Pośladki w profilu stojącym pod `torsoBackAt` i `butt` (bez wystającej piłki u Jagny i Bogny) | **Pro** |
-| **P.5** | Płynne łączenie pośladek → udo (`kukla3d-limbs.js` + `kukla3d-torso.js`) | **Pro** |
+| ~~**P.5**~~ ✓ (w P.4/P.6) | Płynne łączenie pośladek → udo (`kukla3d-limbs.js` + `kukla3d-torso.js`) | **Pro** |
 | ~~**P.6**~~ ✓ | Pośladek w `czworaka` / `kucanie` / `schylanie` (z `buttCorrect`/`lumbarCorrect`) | **Pro** |
 | ~~**P.9**~~ ✓ | Piersi 3D w `kukla3d-bust.js`: krzywa profilu grawitacyjnego z 2D | **Pro** |
 | ~~**P.10**~~ ✓ | Piersi 3D: przód, rozstaw, `bustRotL/R` i style sutka z `NIPPLE_STYLES` | **Flash** |
 | ~~**P.11**~~ ✓ | Zwijalny panel suwaków ciała/biustu w `kukla3d.html` | **Flash** |
 | ~~**P.12**~~ ✓ | Podpięcie `JOINT_OFFSETS_SPEC` + „Reset stawów” w `kukla3d.html` | **Flash Lite** |
 | ~~**P.13**~~ ✓ | Mostek `suwaki.html` ↔ `kukla3d.html` (przycisk „Otwórz w 3D”, `localStorage`, JSON) | **Flash Lite** |
-| **P.14** | Zbiorczy przegląd Playwright (Jagna + Bogna × `stoi`/`czworaka` × 4 kąty, zero `NaN`) + aktualizacja `HANDOFF.md` | **Flash** |
+| ~~**P.14**~~ ✓ | Zbiorczy przegląd Playwright (Jagna + Bogna × `stoi`/`czworaka` × 4 kąty, zero `NaN`) + aktualizacja `HANDOFF.md` | **Flash** |
 
 *(Etap D — przeniesienie do gry i ubrania dopasowane do biustu — dopiero po wyraźnej decyzji Arka.)*
 
