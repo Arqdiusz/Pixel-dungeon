@@ -1,0 +1,307 @@
+(function () {
+  'use strict';
+
+  const K3D = (window.Kukla3D = window.Kukla3D || {});
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function finiteOr(v, fallback) {
+    return Number.isFinite(v) ? v : fallback;
+  }
+
+  function normalize3(x, y, z, fallback) {
+    const len = Math.hypot(x, y, z);
+    if (!Number.isFinite(len) || len < 1e-6) return fallback || [0, 0, 1];
+    return [x / len, y / len, z / len];
+  }
+
+  function cross3(a, b) {
+    return [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0]
+    ];
+  }
+
+  function shadeHexFallback(hex, amt) {
+    const E = window.EdytorV2;
+    if (E && typeof E.shadeHex === 'function') return E.shadeHex(hex, amt);
+    if (typeof hex !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(hex)) return '#b87a5e';
+    const f = clamp(1 + amt, 0, 2);
+    const r = clamp(Math.round(parseInt(hex.slice(1, 3), 16) * f), 0, 255);
+    const g = clamp(Math.round(parseInt(hex.slice(3, 5), 16) * f), 0, 255);
+    const b = clamp(Math.round(parseInt(hex.slice(5, 7), 16) * f), 0, 255);
+    return '#' + [r, g, b].map(function (n) {
+      return n.toString(16).padStart(2, '0');
+    }).join('');
+  }
+
+  function getBreastSpec(rig, sideK) {
+    const E = window.EdytorV2;
+    if (E && typeof E.computeBreastSpec === 'function') {
+      const s = E.computeBreastSpec(rig, sideK);
+      if (s && Number.isFinite(s.proj) && Number.isFinite(s.halfW)) return s;
+    }
+
+    const asym = sideK * finiteOr(rig.bustAsym, 0);
+    const sz = clamp(finiteOr(rig.bust, 0) * (1 + asym * 0.36), 0.08, 1.35);
+    const droop = clamp(finiteOr(rig.bustDroop, 0.2) + asym * 0.22, -0.1, 1.05);
+    const fullTop = finiteOr(rig.bustTop, finiteOr(rig.bustFullTop, 0.3));
+    const bell = finiteOr(rig.bustBell, 0);
+    const width = finiteOr(rig.bustWidth, 1.0);
+    const projMul = finiteOr(rig.bustProj, 1.0);
+    const spread = finiteOr(rig.bustSpread, 0.22);
+    const rotDeg = sideK < 0 ? finiteOr(rig.bustRotL, 0) : finiteOr(rig.bustRotR, 0);
+    const hook = clamp(finiteOr(rig.bustHook, 0), 0, 1);
+    const cone = clamp(finiteOr(rig.bustCone, 0), 0, 1);
+
+    const yTopOffset = -6.0 + droop * 2.2 - fullTop * 1.4 + asym * 1.8;
+    const span = (13.0 + sz * 15.0 + droop * 9.5) * (1 + bell * 0.08);
+    const yBotOffset = yTopOffset + span;
+    const foldFrac = clamp(0.84 - droop * 0.14, 0.62, 0.92);
+    const yFoldOffset = yTopOffset + span * foldFrac;
+    const grav = clamp(0.25 + droop * 0.85 + bell * 0.20 - fullTop * 0.22 - cone * 0.15, 0, 1.15);
+    const apexT = clamp(0.47 + grav * 0.20 - fullTop * 0.06, 0.40, 0.78);
+    const yApexOffset = lerp(yTopOffset, yBotOffset, apexT);
+
+    const proj = (3.4 + sz * 11.4) * projMul * (1 - spread * 0.16);
+    const halfW = (5.4 + sz * 7.2) * width * (1 + bell * 0.06);
+    const ch = finiteOr(rig.ch, 20);
+    const centerSep = ch * (0.24 + spread * 0.36) + halfW * 0.18;
+
+    return {
+      sz, droop, fullTop, bell, width, projMul, spread, rotDeg, hook, cone, grav,
+      yTopOffset, span, yBotOffset, yFoldOffset, apexT, yApexOffset,
+      proj, halfW, centerSep
+    };
+  }
+
+  function buildSingleBreast(rig, skeleton, anchor, sideK, skinColor) {
+    const meshes = [];
+    const spec = getBreastSpec(rig, sideK);
+
+    let sep = Math.max(1.5, finiteOr(spec.centerSep, 7));
+    let hw = Math.max(2.0, finiteOr(spec.halfW, 6));
+    const proj = Math.max(1.5, finiteOr(spec.proj, 5));
+    const span = Math.max(4.0, finiteOr(spec.span, 14));
+    const halfH = span * 0.5;
+    const isGravity = Boolean(anchor.isGravity || (skeleton.P0 && skeleton.P0.tp >= 45));
+
+    if (isGravity && Number.isFinite(anchor.maxOuterHalfW) && anchor.maxOuterHalfW > 2) {
+      const maxW = anchor.maxOuterHalfW;
+      if (sep + hw > maxW) {
+        const ratio = maxW / (sep + hw);
+        sep *= lerp(1, ratio, 0.72);
+        hw = Math.min(hw, Math.max(2.2, maxW - sep));
+      }
+    }
+
+    const hasChestOrigin = Array.isArray(anchor.chestOrigin) && anchor.chestOrigin.length === 3;
+    const alreadyOffsetX = hasChestOrigin && Math.abs(anchor.pos[0] - anchor.chestOrigin[0]) > 0.5;
+    const baseLx = alreadyOffsetX ? 0 : sideK * sep;
+
+    const right = anchor.right || [1, 0, 0];
+    const up = anchor.up || [0, 1, 0];
+    const fwd = anchor.fwd || [0, 0, 1];
+
+    let baseLz = -1.5;
+    if (hasChestOrigin) {
+      const dx = anchor.pos[0] - anchor.chestOrigin[0];
+      const dy = anchor.pos[1] - anchor.chestOrigin[1];
+      const dz = anchor.pos[2] - anchor.chestOrigin[2];
+      const dFwd = dx * fwd[0] + dy * fwd[1] + dz * fwd[2];
+      if (dFwd <= -0.5) baseLz = 0;
+    }
+
+    const lyTop = -finiteOr(spec.yTopOffset, -5);
+    const lyBot = -finiteOr(spec.yBotOffset, 10);
+    const lyBaseCenter = 0.5 * (lyTop + lyBot);
+    const lyApexTarget = -finiteOr(spec.yApexOffset, 3);
+
+    const rotRad = (finiteOr(spec.rotDeg, 0) * Math.PI) / 180;
+    const rollRad = sideK * finiteOr(spec.spread, 0) * 0.25 + rotRad * 0.85;
+    const cosR = Math.cos(rollRad);
+    const sinR = Math.sin(rollRad);
+
+    const totalFwd = proj + (baseLz < 0 ? 1.5 : 0);
+    const lateralSplay = sideK * finiteOr(spec.spread, 0) * 0.25 * proj + rotRad * 0.28 * proj;
+
+    // Wektor grawitacji (światowe -Y) w bazie lokalnej kotwicy
+    const gLx = -right[1];
+    const gLy = -up[1];
+    const gLz = -fwd[1];
+    const gravWeight = 0.45 + 0.35 * clamp(finiteOr(spec.grav, 0.25), 0, 1);
+    const gravDir = normalize3(
+      lerp(0, gLx, gravWeight),
+      lerp(0, gLy, gravWeight),
+      lerp(1, gLz, gravWeight),
+      [0, 0, 1]
+    );
+    const hangLen = totalFwd * (1.06 + clamp(finiteOr(spec.grav, 0.25), 0, 1.15) * 0.26);
+
+    function centerAt(t) {
+      const phi = t * Math.PI * 0.5;
+      const zProg = lerp(Math.sin(phi), t, clamp(spec.cone, 0, 1) * 0.75);
+      if (isGravity) {
+        return [
+          baseLx + lateralSplay * 0.45 * Math.pow(t, 1.15) + gravDir[0] * hangLen * zProg,
+          lyBaseCenter * 0.75 + gravDir[1] * hangLen * zProg,
+          baseLz + gravDir[2] * hangLen * zProg
+        ];
+      }
+      return [
+        baseLx + lateralSplay * Math.pow(t, 1.15),
+        lyBaseCenter + (lyApexTarget - lyBaseCenter) * Math.pow(t, 1.25) - spec.hook * proj * 0.16 * t * t,
+        baseLz + totalFwd * zProg
+      ];
+    }
+
+    const tVals = [0.0, 0.18, 0.36, 0.54, 0.72, 0.88, 0.97];
+    const segs = 12;
+    const rings = [];
+
+    for (let i = 0; i < tVals.length; i++) {
+      const t = tVals[i];
+      const c = centerAt(t);
+      const phi = t * Math.PI * 0.5;
+      const roundR = Math.pow(Math.max(0, Math.cos(phi)), 0.88);
+      const coneR = Math.pow(Math.max(0, 1 - t), 0.92);
+      const baseRad = lerp(roundR, coneR, clamp(spec.cone, 0, 1) * 0.85);
+      const upperEnv = Math.sin(t * Math.PI);
+      const hookScoop = spec.hook * 0.36 * Math.sin(Math.min(1, t * 1.35) * Math.PI) * (1 - t);
+
+      const ring = [];
+      for (let j = 0; j < segs; j++) {
+        const theta = (j / segs) * Math.PI * 2;
+        const u = Math.cos(theta);
+        const v = Math.sin(theta);
+
+        let vScale;
+        if (v > 0) {
+          vScale = Math.max(0.35, 1 + spec.fullTop * 0.16 * upperEnv - spec.grav * 0.16 * t - hookScoop);
+        } else {
+          vScale = Math.max(0.45, 1 + (spec.bell * 0.20 + spec.grav * 0.14) * Math.sin(t * Math.PI * 0.85));
+        }
+        const uScale = 1 + spec.bell * 0.18 * Math.max(0, -v) * (1 - 0.5 * t);
+
+        const rx = hw * baseRad * uScale * u;
+        const ry = halfH * baseRad * vScale * v;
+        const dx = rx * cosR - ry * sinR;
+        const dy = rx * sinR + ry * cosR;
+
+        ring.push(skeleton.localToWorld(anchor, c[0] + dx, c[1] + dy, c[2]));
+      }
+      rings.push(ring);
+    }
+
+    const cBase = centerAt(0);
+    const cTip = centerAt(1.0);
+    rings.push(skeleton.localToWorld(anchor, cTip[0], cTip[1], cTip[2]));
+
+    meshes.push(K3D.loftRings(rings, {
+      part: sideK < 0 ? 'bustL' : 'bustR',
+      color: skinColor,
+      stroke: '#221c16',
+      capStart: true
+    }));
+
+    const nippleStyle = (rig.C && rig.C.body && rig.C.body.bustNippleStyle !== undefined)
+      ? rig.C.body.bustNippleStyle
+      : (rig.bustNippleStyle || 'dot');
+
+    if (nippleStyle && nippleStyle !== 'none') {
+      const nipSize = clamp(finiteOr(rig.bustNippleSize, 1), 0.5, 1.8);
+      const nipR = (nippleStyle === 'areola' ? 2.0 : nippleStyle === 'big' ? 1.75 : 1.1)
+        * nipSize * clamp(0.7 + spec.sz * 0.35, 0.7, 1.35);
+      const nipH = nippleStyle === 'areola'
+        ? 0.25
+        : nippleStyle === 'inverted'
+          ? 0.08
+          : (nippleStyle === 'big' ? 0.8 : 0.5) * nipSize;
+
+      const tipDir = normalize3(
+        cTip[0] - cBase[0],
+        cTip[1] - cBase[1],
+        cTip[2] - cBase[2],
+        [0, 0, 1]
+      );
+      let tRight = cross3([0, 1, 0], tipDir);
+      if (Math.hypot(tRight[0], tRight[1], tRight[2]) < 1e-4) {
+        tRight = [1, 0, 0];
+      } else {
+        tRight = normalize3(tRight[0], tRight[1], tRight[2], [1, 0, 0]);
+      }
+      const crUp = cross3(tipDir, tRight);
+      const tUp = normalize3(crUp[0], crUp[1], crUp[2], [0, 1, 0]);
+
+      const offX = nippleStyle === 'offset'
+        ? sideK * finiteOr(rig.bustNippleOffsetX, 3.2) * 0.45
+        : 0;
+      const nipCenter = [
+        cTip[0] + tRight[0] * offX - tipDir[0] * 0.12,
+        cTip[1] + tRight[1] * offX - tipDir[1] * 0.12,
+        cTip[2] + tRight[2] * offX - tipDir[2] * 0.12
+      ];
+
+      const nipSegs = 10;
+      const nipRing = [];
+      for (let j = 0; j < nipSegs; j++) {
+        const th = (j / nipSegs) * Math.PI * 2;
+        const cu = Math.cos(th);
+        const sv = Math.sin(th);
+        const px = nipCenter[0] + (tRight[0] * cu + tUp[0] * sv) * nipR;
+        const py = nipCenter[1] + (tRight[1] * cu + tUp[1] * sv) * nipR;
+        const pz = nipCenter[2] + (tRight[2] * cu + tUp[2] * sv) * nipR;
+        nipRing.push(skeleton.localToWorld(anchor, px, py, pz));
+      }
+      const nipApex = skeleton.localToWorld(
+        anchor,
+        nipCenter[0] + tipDir[0] * (nipH + 0.12),
+        nipCenter[1] + tipDir[1] * (nipH + 0.12),
+        nipCenter[2] + tipDir[2] * (nipH + 0.12)
+      );
+
+      const nipTone = nippleStyle === 'inverted' ? -0.30 : (nippleStyle === 'areola' ? -0.22 : -0.25);
+      meshes.push(K3D.loftRings([nipRing, nipApex], {
+        part: sideK < 0 ? 'nippleL' : 'nippleR',
+        color: shadeHexFallback(skinColor, nipTone),
+        stroke: null,
+        flat: true,
+        zBias: 2,
+        capStart: true
+      }));
+    }
+
+    return meshes;
+  }
+
+  function buildBustMeshes(rig, skeleton) {
+    if (!rig || !rig.fem || finiteOr(rig.bust, 0) <= 0.05) return [];
+    if (!skeleton || !skeleton.anchors || typeof skeleton.localToWorld !== 'function') return [];
+    if (typeof K3D.loftRings !== 'function') return [];
+
+    const skinColor = (rig.C && rig.C.look && rig.C.look.skin) || '#e6b894';
+    const out = [];
+
+    if (skeleton.anchors.bustBaseL) {
+      Array.prototype.push.apply(out, buildSingleBreast(rig, skeleton, skeleton.anchors.bustBaseL, -1, skinColor));
+    }
+    if (skeleton.anchors.bustBaseR) {
+      Array.prototype.push.apply(out, buildSingleBreast(rig, skeleton, skeleton.anchors.bustBaseR, 1, skinColor));
+    }
+
+    return out;
+  }
+
+  K3D.buildBustMeshes = buildBustMeshes;
+  K3D.buildBust = function buildBust(rig, poseKey, skel) {
+    const s = skel || (typeof K3D.buildSkeleton === 'function' ? K3D.buildSkeleton(rig, poseKey) : null);
+    return buildBustMeshes(rig, s);
+  };
+})();

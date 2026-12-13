@@ -151,6 +151,11 @@
   .corr-cols { display: grid; grid-template-columns: 1fr; gap: 10px; }
   @media (max-width: 1250px) and (min-width: 1051px) { .corr-cols { grid-template-columns: 1fr; } }
   .corr-cols h3 { margin: 0 0 4px; font-size: 12.5px; color: var(--ink); }
+
+  .row.joint-row { grid-template-columns: minmax(125px, 165px) 1fr 48px; }
+  @media (max-width: 420px) {
+    .row.joint-row { grid-template-columns: 118px 1fr 44px; }
+  }
 </style>
 </head>
 <body>
@@ -192,6 +197,20 @@
       <h2>Krzywizna pośladków / lędźwi</h2>
       <p style="margin:0 0 8px;font-size:12.5px;color:var(--mut)">Kształt łuku lędźwie → biodra → pośladki wynika z suwaków w sekcji „Sylwetka" powyżej (Pośladek, Pozycja, Opad, Lędźwie, Biodra, Brzuch) i płynnie reaguje na całym ich zakresie we wszystkich pozach. Poniżej ręczna korekta (−1…+1, krok 0,01) dopieszczająca łuk tylko w pozach ze zgiętym biodrem: „Pośladek" = wysokość i wysięg kopuły, „Lędźwie" = ugięcie grzbietu przed kopułą (0 = bez zmiany).</p>
       <div class="corr-cols" id="corrSliders"></div>
+    </section>
+
+    <section class="card">
+      <h2>Stawy kukły (ręczne poprawki °)</h2>
+      <p style="margin:0 0 8px;font-size:12.5px;color:var(--mut)">Przesunięcia kątów w stopniach względem bieżącej pozy bazowej (0° = brak zmiany). Włącz wybraną pozę kukły w podglądzie obok, żeby zobaczyć efekt na żywo.</p>
+      <details class="group" id="jointsGroup" open>
+        <summary>16 suwaków stawów (delta °)</summary>
+        <div class="group-body">
+          <div class="jbtns" style="margin:0 0 8px">
+            <button type="button" id="btnResetJoints">Reset stawów</button>
+          </div>
+          <div id="jointSliders"></div>
+        </div>
+      </details>
     </section>
 
     <section class="card">
@@ -292,6 +311,25 @@
     C.body.bustNippleStyle = C.body.bustNippleStyle ?? 'dot';
     C.body.bustNippleSize = C.body.bustNippleSize ?? 1;
     C.body.bustNippleOffsetX = C.body.bustNippleOffsetX ?? 3.2;
+
+    if (C.body.poseJoints && typeof C.body.poseJoints === 'object' && !Array.isArray(C.body.poseJoints)) {
+      const cleaned = {};
+      for (const sp of E.JOINT_OFFSETS_SPEC) {
+        if (sp.idx === null) {
+          const v = C.body.poseJoints[sp.key];
+          if (Number.isFinite(v) && v !== 0) cleaned[sp.key] = v;
+        } else if (Array.isArray(C.body.poseJoints[sp.key])) {
+          const arr = C.body.poseJoints[sp.key];
+          const v0 = Number.isFinite(arr[0]) ? arr[0] : 0;
+          const v1 = Number.isFinite(arr[1]) ? arr[1] : 0;
+          if (v0 !== 0 || v1 !== 0) cleaned[sp.key] = [v0, v1];
+        }
+      }
+      if (Object.keys(cleaned).length) C.body.poseJoints = cleaned;
+      else delete C.body.poseJoints;
+    } else {
+      delete C.body.poseJoints;
+    }
   }
 
   function getPath(obj, path) {
@@ -371,6 +409,79 @@
     </div>
   `).join('');
   wireSliderRows(corrSlidersEl);
+
+  // ---------- Suwaki stawów kukły (delta ° z JOINT_OFFSETS_SPEC) ----------
+  function getPoseJoint(key, idx) {
+    const pj = C.body && C.body.poseJoints;
+    if (!pj) return 0;
+    if (idx === null) return Number.isFinite(pj[key]) ? pj[key] : 0;
+    return Array.isArray(pj[key]) && Number.isFinite(pj[key][idx]) ? pj[key][idx] : 0;
+  }
+
+  function setPoseJoint(key, idx, val) {
+    const v = Number.isFinite(val) ? val : 0;
+    const pj = (C.body.poseJoints && typeof C.body.poseJoints === 'object' && !Array.isArray(C.body.poseJoints))
+      ? { ...C.body.poseJoints }
+      : {};
+    if (idx === null) {
+      if (v === 0) delete pj[key];
+      else pj[key] = v;
+    } else {
+      const cur = Array.isArray(pj[key]) ? [...pj[key]] : [0, 0];
+      cur[0] = Number.isFinite(cur[0]) ? cur[0] : 0;
+      cur[1] = Number.isFinite(cur[1]) ? cur[1] : 0;
+      cur[idx] = v;
+      if (cur[0] === 0 && cur[1] === 0) delete pj[key];
+      else pj[key] = cur;
+    }
+    if (Object.keys(pj).length) C.body.poseJoints = pj;
+    else delete C.body.poseJoints;
+  }
+
+  function formatJointDeg(val) {
+    const raw = Number(val) || 0;
+    const n = Number.isInteger(raw) ? (raw || 0) : (+raw.toFixed(1) || 0);
+    return (n > 0 ? '+' : '') + n + '°';
+  }
+
+  const jointSlidersEl = document.getElementById('jointSliders');
+  jointSlidersEl.innerHTML = E.JOINT_OFFSETS_SPEC.map(sp => {
+    const idxAttr = sp.idx === null ? '' : String(sp.idx);
+    return `<div class="row joint-row" data-jkey="${sp.key}" data-jidx="${idxAttr}">
+      <label>${sp.label}</label>
+      <input type="range" min="${sp.min}" max="${sp.max}" step="${sp.step}">
+      <output></output>
+    </div>`;
+  }).join('');
+
+  function syncJointSliders() {
+    jointSlidersEl.querySelectorAll('.row').forEach(row => {
+      const key = row.dataset.jkey;
+      const idx = row.dataset.jidx === '' ? null : Number(row.dataset.jidx);
+      const val = getPoseJoint(key, idx);
+      row.querySelector('input').value = val;
+      row.querySelector('output').textContent = formatJointDeg(val);
+    });
+  }
+
+  jointSlidersEl.addEventListener('input', e => {
+    const row = e.target.closest('.row');
+    if (!row) return;
+    const key = row.dataset.jkey;
+    const idx = row.dataset.jidx === '' ? null : Number(row.dataset.jidx);
+    const v = parseFloat(e.target.value);
+    setPoseJoint(key, idx, v);
+    row.querySelector('output').textContent = formatJointDeg(v);
+    renderPreview();
+    syncJsonBox();
+  });
+
+  document.getElementById('btnResetJoints').addEventListener('click', () => {
+    delete C.body.poseJoints;
+    syncJointSliders();
+    renderPreview();
+    syncJsonBox();
+  });
 
   // ---------- Presety ----------
   const charPresetsEl = document.getElementById('charPresets');
@@ -534,6 +645,7 @@
     syncSliderRows(bustSlidersEl);
     syncSliderRows(corrSlidersEl);
     syncSliderRows(nippleSlidersEl);
+    syncJointSliders();
     nippleStyleSelectEl.value = C.body.bustNippleStyle;
     drawFigBtns();
     drawPoseBtns();

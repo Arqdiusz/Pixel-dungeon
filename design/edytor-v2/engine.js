@@ -99,6 +99,9 @@
       lumbarCorrect[k] = clamp((P.lumbarCorrect && P.lumbarCorrect[k]) || 0, -1, 1);
     }
 
+    // Opcjonalne nadpisania kątów stawów kukły (delta względem pozy bazowej; puste/undefined = brak zmiany)
+    const poseJoints = normalizePoseJoints(P.poseJoints);
+
     // Nogi sprzężone z biodrami (płynne zwężanie bez kanciastych "bryczesów")
     const gap = (fem ? (P.thighGap ?? 0.6) : 1.4) * 0.5;
     const thighR0 = Math.max(8, (hp - gap) * 0.5 * (P.thigh ?? 1));
@@ -213,7 +216,7 @@
     return {
       C, P, fem, sc, hs, grd, torsoTop, yS, yA, yW, yBel, yH, yButt, yC, yK, yAnk, bh,
       neckLen, headH, headW, headCY, nw,
-      sh, ch, wa, hp, bel, belSag, butt, buttCorrect, lumbarCorrect,
+      sh, ch, wa, hp, bel, belSag, butt, buttCorrect, lumbarCorrect, poseJoints,
       gap, thighR0, kn, cf, an, footLen,
       armR, foreR, wristR, handW, shX, shY, handRestX, armLen,
       bust, bustDroop, bustWidth, bustFullTop, bustProj, bustSpread, bustBell, bustAsym, bustRotL, bustRotR, bustHook, bustCone,
@@ -550,10 +553,10 @@
       if (i >= 2) calfBack.push([px - n2x * (calfBase + calfBelly), py - n2y * (calfBase + calfBelly)]);
     }
 
-    // Przy głębokim złożeniu nogi w kucki (bendCos < -0.35) łydka przylega od spodu do uda:
+    // Przy głębokim złożeniu nogi w kucki (bendCos < -0.58) łydka przylega od spodu do uda:
     // ucinamy wewnętrzną pętlę samoprzecięcia w kolanie i wyprowadzamy z miejsca styku linię zgięcia udo–łydka!
     let backPts, crease = '';
-    if (bendCos < -0.35) {
+    if (bendCos < -0.58) {
       const visCalf = calfBack.slice(-3); // dolny odcinek łydki/Achillesa wychodzący spod uda
       const jPt = visCalf[0];
       const innerButtJoin = [
@@ -657,10 +660,14 @@
             [wr[0] - rig.wristR * 0.8 - hl * 0.55, gY - 2.6]
           ];
     } else {
-      const hThumb = [wr[0] + t2x * hl * 0.42 + n2x * hw * 0.98, wr[1] + t2y * hl * 0.42 + n2y * hw * 0.98];
-      const hTip = [wr[0] + t2x * hl + n2x * hw * 0.12, wr[1] + t2y * hl + n2y * hw * 0.12];
-      const hBack = [wr[0] + t2x * hl * 0.55 - n2x * hw * 0.82, wr[1] + t2y * hl * 0.55 - n2y * hw * 0.82];
-      handPts = [hThumb, hTip, hBack];
+      const ts = (openShoulder === 'front' && t1y < -0.25) ? (sh[0] >= 100 ? 1 : -1) : 1;
+      const flipThumb = ts === 1 && t2x < -0.5;
+      const wP = flipThumb ? hw * 0.82 : hw * 0.98, lP = flipThumb ? hl * 0.55 : hl * 0.42;
+      const wM = flipThumb ? hw * 0.98 : hw * 0.82, lM = flipThumb ? hl * 0.42 : hl * 0.55;
+      const hThumb = [wr[0] + t2x * lP + n2x * wP * ts, wr[1] + t2y * lP + n2y * wP * ts];
+      const hTip = [wr[0] + t2x * hl + n2x * hw * 0.12 * ts, wr[1] + t2y * hl + n2y * hw * 0.12 * ts];
+      const hBack = [wr[0] + t2x * lM - n2x * wM * ts, wr[1] + t2y * lM - n2y * wM * ts];
+      handPts = ts > 0 ? [hThumb, hTip, hBack] : [hBack, hTip, hThumb];
     }
 
     const contour = [...sideA, ...handPts, ...sideB.slice().reverse()];
@@ -674,8 +681,16 @@
     if (openShoulder === 'front') {
       // Widok z przodu: deltoidTop trafia dokładnie w obrys barku tułowia (yS), dzięki czemu nie ma żadnego uskoku
       // ani przerwy w konturze barku, a cała ręka i dłoń mają wyraźny zarys!
+      if (t1y < -0.25) {
+        const stPts = [...sideA, ...handPts, ...sideB.slice().reverse()];
+        const stD = polyCurve(stPts, false, 0.45);
+        const flD = `${stD}Z`;
+        return `<path fill="${col}" d="${flD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${stD}"/>`;
+      }
       const isRight = sh[0] >= 100;
-      const sideAIsOuter = isRight ? (sideA[1][0] >= sideB[1][0]) : (sideA[1][0] <= sideB[1][0]);
+      const sideAIsOuter = (Math.abs(t1x) > Math.abs(t1y))
+        ? (sideA[1][1] <= sideB[1][1])
+        : (isRight ? (sideA[1][0] >= sideB[1][0]) : (sideA[1][0] <= sideB[1][0]));
       const k = isRight ? 1 : -1;
       const deltoidTop = [sh[0] + k * rig.armR * 0.66, sh[1] - rig.armR * 0.66];
       const stPts = sideAIsOuter
@@ -686,6 +701,13 @@
       return `<path fill="${col}" d="${flD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${stD}"/>`;
     }
     // Widok z profilu: zaokrąglony łuk mięśnia naramiennego u góry barku z otwartym przejściem pod pachą
+    if (t1y < -0.25) {
+      const capBot = [sh[0] - t1x * rig.armR * 0.76 - n1x * rig.armR * 0.14, sh[1] - t1y * rig.armR * 0.76 - n1y * rig.armR * 0.14];
+      const strokePts = [capBot, ...sideA.slice(1), ...handPts, ...sideB.slice(1).reverse()];
+      const strokeD = polyCurve(strokePts, false, 0.45);
+      const fillD = `${strokeD}Z`;
+      return `<path fill="${col}" d="${fillD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}"/>`;
+    }
     const capTop = [sh[0] - t1x * rig.armR * 0.90 - n1x * rig.armR * 0.08, sh[1] - t1y * rig.armR * 0.90 - n1y * rig.armR * 0.08];
     const capFront = [sh[0] - t1x * rig.armR * 0.42 + n1x * rig.armR * 0.78, sh[1] - t1y * rig.armR * 0.42 + n1y * rig.armR * 0.78];
     const strokePts = [...sideA.slice(1), ...handPts, ...sideB.slice().reverse(), capTop, capFront];
@@ -870,8 +892,90 @@
     kleczy:    { n: '4. Klęczenie',     tp: 3,  gp: 0,  armW: [10, 10],  armB: [2, -2],  el: [18, 18], hip: [2, 2],     hipB: [2, 2],   kn: [95, 95],   ank: [65, 65] },
     lawa:      { n: '5. Siedzenie',     tp: 2,  gp: 0,  armW: [24, 24],  armB: [2, -2],  el: [48, 48], hip: [88, 88],   hipB: [2, 2],   kn: [88, 88],   ank: [0, 0], bench: true },
     czworaka:  { n: '6. Na czworaka',   tp: 88, gp: -68,armW: [2, 2],    armB: [0, 0],   el: [2, 2],   hip: [6, 6],    hipB: [0, 0],   kn: [94, 94],   ank: [78, 78] },
-    bieg:      { n: '7. Bieganie',      tp: 16, gp: -8, armW: [46, -34], armB: [5, -5],  el: [88, 82], hip: [54, -30],  hipB: [0, 0],   kn: [78, 92],   ank: [-10, 24] }
+    bieg:      { n: '7. Bieganie',      tp: 16, gp: -8, armW: [46, -34], armB: [5, -5],  el: [88, 82], hip: [54, -30],  hipB: [0, 0],   kn: [78, 92],   ank: [-10, 24] },
+    chod:      { n: '8. Chodzenie',     tp: 4,  gp: -2, armW: [22, -20], armB: [3, -3],  el: [18, 12], hip: [26, -22],  hipB: [0, 0],   kn: [14, 24],   ank: [-4, 12] },
+    skok:      { n: '9. Skakanie',      tp: -5, gp: 3,  armW: [-148, -160], armB: [40, 40], el: [-14, -10], hip: [18, 12], hipB: [10, 10], kn: [104, 114], ank: [38, 44], airLift: 28 },
+    sieganie:  { n: '10. Gestykulacja / sięganie', tp: 5, gp: -3, armW: [80, 20], armB: [48, 12], el: [16, 26], hip: [2, -2], hipB: [3, 3], kn: [4, 6], ank: [-2, 2] }
   };
+
+  // Obsługiwane nadpisania kątów stawów kukły (body.poseJoints).
+  // Semantyka DELTA: wartości to przesunięcia w stopniach względem bieżącej pozy bazowej z POSES
+  // (0 lub brak klucza = brak zmiany dla dowolnej pozy, np. armW[0] = +15 dodaje +15° do lewego ramienia).
+  const POSE_SCALAR_KEYS = ['tp', 'gp'];
+  const POSE_PAIR_KEYS = ['armW', 'armB', 'el', 'hip', 'hipB', 'kn', 'ank'];
+
+  const JOINT_OFFSETS_SPEC = [
+    { key: 'tp',   idx: null, label: 'Tułów — pochylenie (°)',       min: -90,  max: 90,  step: 1 },
+    { key: 'gp',   idx: null, label: 'Głowa — pochylenie (°)',       min: -75,  max: 75,  step: 1 },
+    { key: 'armW', idx: 0,    label: 'Ramię lewe — przód/tył (°)',   min: -180, max: 180, step: 1 },
+    { key: 'armW', idx: 1,    label: 'Ramię prawe — przód/tył (°)',  min: -180, max: 180, step: 1 },
+    { key: 'armB', idx: 0,    label: 'Ramię lewe — na bok (°)',      min: -90,  max: 90,  step: 1 },
+    { key: 'armB', idx: 1,    label: 'Ramię prawe — na bok (°)',     min: -90,  max: 90,  step: 1 },
+    { key: 'el',   idx: 0,    label: 'Łokieć lewy — zgięcie (°)',    min: -140, max: 140, step: 1 },
+    { key: 'el',   idx: 1,    label: 'Łokieć prawy — zgięcie (°)',   min: -140, max: 140, step: 1 },
+    { key: 'hip',  idx: 0,    label: 'Biodro lewe — przód/tył (°)',  min: -120, max: 120, step: 1 },
+    { key: 'hip',  idx: 1,    label: 'Biodro prawe — przód/tył (°)', min: -120, max: 120, step: 1 },
+    { key: 'hipB', idx: 0,    label: 'Biodro lewe — na bok (°)',     min: -60,  max: 60,  step: 1 },
+    { key: 'hipB', idx: 1,    label: 'Biodro prawe — na bok (°)',    min: -60,  max: 60,  step: 1 },
+    { key: 'kn',   idx: 0,    label: 'Kolano lewe — zgięcie (°)',    min: -150, max: 150, step: 1 },
+    { key: 'kn',   idx: 1,    label: 'Kolano prawe — zgięcie (°)',   min: -150, max: 150, step: 1 },
+    { key: 'ank',  idx: 0,    label: 'Kostka lewa — zgięcie (°)',    min: -90,  max: 90,  step: 1 },
+    { key: 'ank',  idx: 1,    label: 'Kostka prawa — zgięcie (°)',   min: -90,  max: 90,  step: 1 }
+  ];
+
+  function normalizePoseJoints(raw) {
+    const src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    const out = {};
+    for (const k of POSE_SCALAR_KEYS) {
+      if (Number.isFinite(src[k])) out[k] = src[k];
+    }
+    for (const k of POSE_PAIR_KEYS) {
+      if (Array.isArray(src[k])) {
+        out[k] = [
+          Number.isFinite(src[k][0]) ? src[k][0] : 0,
+          Number.isFinite(src[k][1]) ? src[k][1] : 0
+        ];
+      }
+    }
+    return out;
+  }
+
+  function hasPoseJointOffsets(rig) {
+    const pj = rig && rig.poseJoints;
+    if (!pj || typeof pj !== 'object' || Array.isArray(pj)) return false;
+    for (const k of POSE_SCALAR_KEYS) {
+      if (Number.isFinite(pj[k]) && pj[k] !== 0) return true;
+    }
+    for (const k of POSE_PAIR_KEYS) {
+      const pair = pj[k];
+      if (Array.isArray(pair)) {
+        if ((Number.isFinite(pair[0]) && pair[0] !== 0) || (Number.isFinite(pair[1]) && pair[1] !== 0)) return true;
+      }
+    }
+    return false;
+  }
+
+  // Czysta funkcja zwracająca nową kopię pozy bazowej z nałożonymi delta-przesunięciami z rig.poseJoints.
+  function resolvePose(rig, poseKey) {
+    const base = POSES[poseKey] || POSES.stoi;
+    const pj = (rig && rig.poseJoints && typeof rig.poseJoints === 'object' && !Array.isArray(rig.poseJoints)) ? rig.poseJoints : null;
+    const out = {
+      n: base.n,
+      tp: base.tp + (pj && Number.isFinite(pj.tp) ? pj.tp : 0),
+      gp: base.gp + (pj && Number.isFinite(pj.gp) ? pj.gp : 0)
+    };
+    if (base.bench !== undefined) out.bench = base.bench;
+    if (base.airLift !== undefined) out.airLift = base.airLift;
+    for (const k of POSE_PAIR_KEYS) {
+      const bPair = base[k] || [0, 0];
+      const dPair = pj && Array.isArray(pj[k]) ? pj[k] : null;
+      out[k] = [
+        bPair[0] + (dPair && Number.isFinite(dPair[0]) ? dPair[0] : 0),
+        bPair[1] + (dPair && Number.isFinite(dPair[1]) ? dPair[1] : 0)
+      ];
+    }
+    return out;
+  }
 
   // ---------- 6. Jednolity renderer: Stojący (Ubranie / Bez ubrania) i Kukła w dowolnej pozie! ----------
   let uid = 0;
@@ -1058,11 +1162,23 @@
   }
 
   // ---------- 7. Wspólny renderer PROFILU (obsługuje Ubranie, Bez ubrania ORAZ Kukłę w każdej pozie!) ----------
+  // Korekta pośladka (-1..1) działa wykładniczo: 0 = bez zmiany, a cały zakres suwaka daje płynną, monotoniczną zmianę.
+  // gUp = mnożnik przy +1, gDn = dzielnik przy -1 (np. 2 i 3: +1 → ×2, -1 → ×1/3).
+  const corrK = (c, gUp, gDn = gUp) => Math.pow(c >= 0 ? gUp : gDn, c);
+  // Pochylenie / Kucanie / Siedzenie: korekta skaluje samą kopułę pośladka w obwiedni pleców (backEnv).
+  const BUTT_GAIN = { schylanie: [1.5, 2.6], kucanie: [2.1, 3.0], lawa: [1.9, 2.2] };
+
   // Gdy poseKey === 'stoi' i !dressed -> Bez ubrania i Kukła (1. Stawanie) mają IDENTYCZNY obrys co do piksela!
   function renderProfileUnified(rig, mode, poseKey = 'stoi') {
     const id = 'v2pu' + (++uid);
-    const P0 = POSES[poseKey] || POSES.stoi;
     const dressed = mode === 'dressed', isKukla = mode === 'kukla';
+    const basePose = POSES[poseKey] || POSES.stoi;
+    const P0 = isKukla ? resolvePose(rig, poseKey) : basePose;
+    const hasLegOffsets = isKukla && (
+      P0.hip[0] !== basePose.hip[0] || P0.hip[1] !== basePose.hip[1] ||
+      P0.kn[0] !== basePose.kn[0] || P0.kn[1] !== basePose.kn[1] ||
+      P0.ank[0] !== basePose.ank[0] || P0.ank[1] !== basePose.ank[1]
+    );
     const CX = 100, skin = rig.C.look.skin || '#e6b894', farSkin = shadeHex(skin, 0.86), eq = rig.C.eq || {};
 
     // Gęsty łańcuch kręgosłupa od miednicy (yC) po podstawę szyi (torsoTop) — 16 punktów!
@@ -1084,7 +1200,7 @@
         const w = (P0.tp >= 45)
           ? ((t < 0.72) ? (1.18 / Nsp) : (0.50 / Nsp))
           : ((t < 0.78) ? (1.28 / Nsp) : (0.15 / Nsp));
-        curA = Math.min(P0.tp, curA + P0.tp * w);
+        curA = P0.tp >= 0 ? Math.min(P0.tp, curA + P0.tp * w) : Math.max(P0.tp, curA + P0.tp * w);
       }
       px += Math.sin(curA * rad) * dLen;
       py -= Math.cos(curA * rad) * dLen;
@@ -1112,11 +1228,6 @@
     // Obwiednia przodu i tyłu tułowia + szyi (gęste punkty = idealnie gładki obrys bez szpiców i bez pętli na brzuchu!)
     const frontEnv = [], backEnv = [];
     const bWaistRef = rig.torsoBackAt(rig.yW);
-    // Korekta pośladka (-1..1) działa wykładniczo: 0 = bez zmiany, a cały zakres suwaka daje płynną, monotoniczną zmianę.
-    // gUp = mnożnik przy +1, gDn = dzielnik przy -1 (np. 2 i 3: +1 → ×2, -1 → ×1/3).
-    const corrK = (c, gUp, gDn = gUp) => Math.pow(c >= 0 ? gUp : gDn, c);
-    // Pochylenie / Kucanie / Siedzenie: korekta skaluje samą kopułę pośladka w obwiedni pleców (backEnv).
-    const BUTT_GAIN = { schylanie: [1.5, 2.6], kucanie: [2.1, 3.0], lawa: [1.9, 2.2] };
     const bg = BUTT_GAIN[poseKey];
     const poseButtK = bg ? corrK(rig.buttCorrect[poseKey], bg[0], bg[1]) : 1;
     for (let i = 0; i < spine.length; i++) {
@@ -1170,7 +1281,7 @@
 
     // Styczne przejście pośladka i dołu miednicy w udo dla każdej pozy (zero prostokątnych schodków i zero cypelków!)
     let torsoPts, hasButtTail = false;
-    if (poseKey === 'stoi') {
+    if (poseKey === 'stoi' && L0.tA < 35) {
       torsoPts = [...backEnv.slice().reverse(), [CX + 1, rig.yC + 8], ...frontEnv];
     } else if (isAllFours) {
       // Pełny, obły pośladek opadający długim łukiem C od lędźwi płynnie w tył uda (bez garbu na krzyżu i bez ostrego progu pod pośladkiem!)
@@ -1277,7 +1388,7 @@
       const B0 = backEnv[0], T0 = thighBackAt(0);
       const excess = Math.max(0, (B0[0] - T0[0]) * -ln1x + (B0[1] - T0[1]) * -ln1y);
       const tail = [];
-      if (excess > 0.5 && poseKey === 'schylanie') {
+      if (excess > 0.5 && (poseKey === 'schylanie' || poseKey === 'skok')) {
         const sEnd = clamp(0.16 + excess * 0.017, 0.16, 0.7);
         const T = thighBackAt(sEnd);
         // kubiczna Béziera: wychodzi z B0 wzdłuż pleców, wchodzi w T wzdłuż uda
@@ -1327,8 +1438,8 @@
     const maxY = Math.max(footLowY(L0), footLowY(L1));
     const xs = [...torsoPts.map(p => p[0]), L0.kn[0], L0.ank[0], L1.kn[0], L1.ank[0], headCenter[0]];
     const minX = Math.min(...xs) - 12, maxX = Math.max(...xs) + 14;
-    const dy = (poseKey === 'stoi') ? 0 : (rig.grd - maxY);
-    const dx = (poseKey === 'stoi') ? 0 : (CX - (minX + maxX) / 2);
+    const dy = (poseKey === 'stoi' && !hasLegOffsets) ? 0 : (rig.grd - maxY - (P0.airLift || 0));
+    const dx = (poseKey === 'stoi' && !hasLegOffsets) ? 0 : (CX - (minX + maxX) / 2);
 
     const H = drawHead(rig, true, { dressed });
     let s = `<ellipse fill="#000" opacity=".17" cx="100" cy="${rig.grd + 2}" rx="${f(Math.max(28, (maxX - minX) * 0.45))}" ry="5.5"/>`;
@@ -1465,8 +1576,9 @@
 
   // ---------- 8. Kukła z PRZODU (prawdziwy rzut 3D->2D bez deformacji "naleśnika"!) ----------
   function renderMannequinFront(rig, poseKey) {
-    if (!poseKey || poseKey === 'stoi') return renderFrontStanding(rig, 'kukla');
-    const P0 = POSES[poseKey] || POSES.stoi;
+    const hasOffsets = hasPoseJointOffsets(rig);
+    if ((!poseKey || poseKey === 'stoi') && !hasOffsets) return renderFrontStanding(rig, 'kukla');
+    const P0 = resolvePose(rig, poseKey);
     const CX = 100, skin = rig.C.look.skin || '#e6b894', farSkin = shadeHex(skin, 0.86);
 
     // 0) Na czworaka z przodu (6. Na czworaka wg pozycje.jpg i pozycje_-_grubsza_postac.png)
@@ -1857,13 +1969,14 @@
     const Rtor = tOut.slice().reverse().map(([x, y]) => [CX + x, y]);
     const groinW = Math.max(4.5, rig.wa * 0.28);
     const hipSideW = rig.torsoWidthAt(rig.yH);
+    const pelvisSideW = P0.airLift ? rig.torsoWidthAt(rig.yC - 1) * 0.92 : hipSideW * 0.88;
     const pelvisPts = [
       ...Ltor,
-      [CX - hipSideW * 0.88, rig.yC - 1],
+      [CX - pelvisSideW, rig.yC - 1],
       [CX - groinW, rig.yC + 4],
       [CX, rig.yC + 4.5],
       [CX + groinW, rig.yC + 4],
-      [CX + hipSideW * 0.88, rig.yC - 1],
+      [CX + pelvisSideW, rig.yC - 1],
       ...Rtor
     ];
     const torsoD = polyCurve(pelvisPts, true, 0.45);
@@ -1900,7 +2013,9 @@
         ptsB.push([i === 0 ? clampHipX(rx) : rx, py - ny * r]);
       }
       const knCap = [kx + (u1x / d1) * rig.kn * 0.92, ky + (u1y / d1) * rig.kn * 0.92];
-      const thStrokePts = [...ptsT.slice(1), knCap, ...ptsB.slice(0, -1)];
+      const thStrokePts = P0.airLift
+        ? (k > 0 ? [...ptsT.slice(1), knCap, ...ptsB] : [...ptsT, knCap, ...ptsB.slice(0, -1)])
+        : [...ptsT.slice(1), knCap, ...ptsB.slice(0, -1)];
       const thStrokeD = polyCurve(thStrokePts, false, 0.45);
       const thFillD = polyCurve([...ptsT, knCap, ...ptsB], true, 0.45);
       const thighSvg = `<path fill="${skin}" d="${thFillD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${thStrokeD}"/>`;
@@ -1908,7 +2023,23 @@
       // Łydka i stopa połączone w jeden ciągły obrys bez czarnej obrączki na kostce
       const d2 = Math.hypot(ax - kx, ay - ky);
       let calfSvg = '', lowY = ky + rig.kn;
-      if (!calfBehind || d2 > 10) {
+      if (calfBehind && d2 < 12) {
+        // Kolano mocno zgięte do tyłu (jak w skoku): pod kolanem widać fragment podwiniętej łydki i czubek stopy
+        const colC = farSkin;
+        const fx = kx - k * rig.kn * 0.30;
+        const fTop = ky + rig.kn * 0.25;
+        const fBot = ky + rig.kn * 0.92 + 6.8;
+        const footW = Math.max(3.5, rig.an * 0.92);
+        const tuckedPts = [
+          [fx - footW * 0.95, fTop],
+          [fx + footW * 0.95, fTop],
+          [fx + footW * 0.80 - k * 0.5, lerp(fTop, fBot, 0.58)],
+          [fx - k * 1.1, fBot],
+          [fx - footW * 0.80 - k * 0.5, lerp(fTop, fBot, 0.58)]
+        ];
+        calfSvg += `<path fill="${colC}" stroke="${INK}" stroke-width="2" ${NS} d="${polyCurve(tuckedPts, true, 0.45)}"/>`;
+        lowY = Math.max(lowY, fBot);
+      } else if (!calfBehind || d2 > 10) {
         const colC = calfBehind ? farSkin : skin;
         if (d2 >= 8) {
           const u2x = (ax - kx) / d2, u2y = (ay - ky) / d2, n2x = -u2y, n2y = u2x;
@@ -1926,23 +2057,97 @@
           calfSvg += `<path fill="${colC}" stroke="${INK}" stroke-width="2" ${NS} d="${polyCurve([...cL, ...footPts, ...cR], true, 0.45)}"/>`;
         }
       }
-      return { calfBehind, thighSvg, calfSvg, lowY, thighInFront: hipA > 35 };
+      return { calfBehind, thighSvg, calfSvg, lowY, thighInFront: hipA > 35 || !!P0.airLift };
     };
 
     const LL = buildFrontLeg(-1), LR = buildFrontLeg(1);
     const maxY = Math.max(LL.lowY, LR.lowY, rig.yC + 8);
-    const dy = rig.grd - maxY;
+    const dy = (rig.grd - maxY) - (P0.airLift || 0);
 
-    const buildFrontArm = k => {
+    const calcFrontArmPts = k => {
       const idx = k < 0 ? 0 : 1;
       const sx = CX + k * rig.shX, sy = mapY(rig.shY);
       const uA = P0.armW[idx], eA = uA + P0.el[idx], bA = P0.armB[idx];
+      if (Math.abs(uA) > 110 || Math.abs(bA) > 18) {
+        const L1 = rig.armLen * 0.47, L2 = rig.armLen * 0.42;
+        const b1 = bA, b2 = bA * 0.72;
+        const ex = sx + k * Math.sin(b1 * rad) * L1;
+        const ey = sy + Math.cos(uA * rad) * Math.cos(b1 * rad * 0.5) * L1;
+        const wx = ex + k * Math.sin(b2 * rad) * L2;
+        const wy = ey + Math.cos(eA * rad) * Math.cos(b2 * rad * 0.5) * L2;
+        return { k, bA, sh: [sx, sy], elb: [ex, ey], wr: [wx, wy] };
+      }
       const L1 = rig.armLen * 0.47 * Math.max(0.38, Math.cos(uA * rad * 0.72));
       const L2 = rig.armLen * 0.42 * Math.max(0.38, Math.cos(eA * rad * 0.72));
-      const ex = sx + k * (Math.sin(bA * rad) * 20 + 2.5), ey = sy + L1;
-      const wx = ex + k * (Math.sin(bA * rad) * 14 + 1.5), wy = ey + L2;
-      return drawOrganicArm([sx, sy], [ex, ey], [wx, wy], rig, skin, 'front');
+      const hipClear = bA > 6 ? Math.max(0, rig.handRestX - rig.shX) * 0.38 : 0;
+      const ex = sx + k * (Math.sin(bA * rad) * 20 + 2.5 + hipClear * 0.55), ey = sy + L1;
+      const wx = ex + k * (Math.sin(bA * rad) * 14 + 1.5 + hipClear * 0.45), wy = ey + L2;
+      return { k, bA, sh: [sx, sy], elb: [ex, ey], wr: [wx, wy] };
     };
+    const buildFrontArm = k => {
+      const A = calcFrontArmPts(k);
+      return drawOrganicArm(A.sh, A.elb, A.wr, rig, skin, 'front');
+    };
+
+    const nearStanding = !P0.airLift && Math.max(
+      Math.abs(P0.hip[0]), Math.abs(P0.hip[1]),
+      Math.abs(P0.kn[0]), Math.abs(P0.kn[1])
+    ) < 15;
+    if (nearStanding && Math.abs(P0.tp) < 20) {
+      const upperSt = [[rig.nw * 0.94, mapY(rig.headCY + rig.headH * 0.62)]];
+      for (let y = rig.torsoTop - 2; y < rig.yH; y += 4.5) upperSt.push([rig.torsoWidthAt(y), mapY(y)]);
+      const { outLeg, inLeg, xK, xA } = buildStandingLegsFrontPoints(rig);
+      const Lside = [...upperSt, ...outLeg].map(([x, y]) => [CX - x, y]);
+      const Rside = [...upperSt, ...outLeg].slice().reverse().map(([x, y]) => [CX + x, y]);
+      const Lin = inLeg.map(([x, y]) => [CX - x, y]);
+      const Rin = inLeg.slice().reverse().map(([x, y]) => [CX + x, y]);
+      const footL = [[CX - xA - rig.an * 1.38, rig.grd - 2.2], [CX - xA - rig.an * 0.2, rig.grd], [CX - xA + rig.an * 1.12, rig.grd - 1.8]];
+      const footR = [[CX + xA - rig.an * 1.12, rig.grd - 1.8], [CX + xA + rig.an * 0.2, rig.grd], [CX + xA + rig.an * 1.38, rig.grd - 2.2]];
+      const bodyStD = polyCurve([...Lside, ...footL, ...Lin, [CX, rig.yC], ...Rin, ...footR, ...Rside], true, 0.45);
+
+      const AL = calcFrontArmPts(-1), AR = calcFrontArmPts(1);
+      const H = drawHead(rig, false, { dressed: false });
+      const sl = (op, w = 1.2) => `fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="${w}" ${NS}`;
+      let s = `<ellipse fill="#000" opacity=".17" cx="100" cy="${rig.grd + 2}" rx="${f(Math.max(32, xA + rig.an + 14))}" ry="5.5"/>`;
+      s += `<g transform="translate(100 ${f(headY)})">${H.back}</g>`;
+
+      for (const A of [AL, AR]) {
+        if (A.bA >= -2) s += drawOrganicArm(A.sh, A.elb, A.wr, rig, skin, false, 'outline');
+      }
+      s += `<path fill="none" stroke="${INK}" stroke-width="4" ${NS} d="${bodyStD}"/>`;
+      for (const A of [AL, AR]) {
+        if (A.bA >= -2) s += drawOrganicArm(A.sh, A.elb, A.wr, rig, skin, false, 'fill');
+      }
+      s += `<path fill="${skin}" d="${bodyStD}"/>`;
+
+      const pitY = mapY(rig.yA + 4);
+      for (const A of [AL, AR]) {
+        if (A.bA >= 25) {
+          s += `<path ${sl(0.45, 1.4)} d="M${f(CX + A.k * rig.ch * 0.88)} ${f(pitY + 4)}q${f(A.k * 1.5)} -5 ${f(A.k * 2.5)} -9"/>`;
+        } else if (A.bA >= -2) {
+          s += `<path ${sl(0.45, 1.4)} d="M${f(CX + A.k * rig.ch * 0.88)} ${f(pitY)}q${f(A.k * 1)} 7 ${f(A.k * 0.8)} 14"/>`;
+        }
+      }
+      s += `<path ${sl(0.24)} d="M${f(CX - rig.nw * 1.15)} ${f(mapY(rig.torsoTop + 4))}Q${f(CX - rig.sh * 0.42)} ${f(mapY(rig.torsoTop + 6.5))} ${f(CX - rig.sh * 0.62)} ${f(mapY(rig.yS + 1))}M${f(CX + rig.nw * 1.15)} ${f(mapY(rig.torsoTop + 4))}Q${f(CX + rig.sh * 0.42)} ${f(mapY(rig.torsoTop + 6.5))} ${f(CX + rig.sh * 0.62)} ${f(mapY(rig.yS + 1))}"/>`;
+      s += `<path ${sl(0.42)} d="M${CX - 1} ${f(mapY(lerp(rig.yW, rig.yBel, 0.68)))}q1 1.4 2 0"/>`;
+      if (rig.bel > 0.16) {
+        const bw = Math.min(rig.hp * 0.85, lerp(rig.wa, rig.hp, 0.58) * 0.72 + rig.bel * 11);
+        const by = lerp(rig.yBel, rig.yC, clamp(0.44 + rig.belSag * 0.25, 0.4, 0.85));
+        const bd = 3.5 + rig.bel * 11 + rig.belSag * 4;
+        if (rig.bel > 0.35) s += `<path fill="#000" opacity=".06" d="M${f(CX - bw)} ${f(by - 2)}Q${CX} ${f(by + bd)} ${f(CX + bw)} ${f(by - 2)}Q${CX} ${f(by + bd + 2.4)} ${f(CX - bw)} ${f(by - 2)}Z"/>`;
+        s += `<path ${sl(Math.min(0.62, 0.2 + rig.bel * 0.4), 1.35)} d="M${f(CX - bw)} ${f(by - 2)}Q${CX} ${f(by + bd)} ${f(CX + bw)} ${f(by - 2)}"/>`;
+      }
+      s += `<path ${sl(0.25)} d="M${f(CX - rig.hp * 0.42)} ${f(rig.yH + 1)}Q${f(CX - rig.gap - 3)} ${f(rig.yC - 1.5)} ${f(CX - rig.gap - 0.5)} ${f(rig.yC + 2.5)}M${f(CX + rig.hp * 0.42)} ${f(rig.yH + 1)}Q${f(CX + rig.gap + 3)} ${f(rig.yC - 1.5)} ${f(CX + rig.gap + 0.5)} ${f(rig.yC + 2.5)}"/>`;
+      s += [-1, 1].map(k => `<path ${sl(0.22)} d="M${f(CX + k * (xK - rig.kn * 0.36))} ${f(rig.yK + 2)}q${f(k * rig.kn * 0.36)} 1.5 ${f(k * rig.kn * 0.72)} 0"/>`).join('');
+      if (rig.fem && rig.bust > 0.05) {
+        s += buildBreastSVG(rig, 'front', skin, { cx: CX, yRef: mapY(rig.yA), yScale: cosT });
+      }
+      for (const A of [AL, AR]) {
+        if (A.bA < -2) s += drawOrganicArm(A.sh, A.elb, A.wr, rig, skin, 'front');
+      }
+      s += `<g transform="translate(100 ${f(headY)})">${H.face}</g>`;
+      return `<svg viewBox="0 -10 200 302" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100 ${rig.grd}) scale(${f(rig.sc)}) translate(-100 ${-rig.grd})">${s}</g></svg>`;
+    }
 
     const H = drawHead(rig, false, { dressed: false });
     let s = `<ellipse fill="#000" opacity=".17" cx="100" cy="${rig.grd + 2}" rx="42" ry="5.5"/>`;
@@ -2122,11 +2327,21 @@
 
   window.EdytorV2 = {
     buildBody,
+    computeBreastSpec,
+    corrK,
+    BUTT_GAIN,
+    lerp,
+    clamp,
+    sstep,
+    dome,
+    shadeHex,
     renderFront: (rig, dressed) => renderFrontStanding(rig, dressed ? 'dressed' : 'nude'),
     renderProfile: (rig, dressed) => renderProfileUnified(rig, dressed ? 'dressed' : 'nude', 'stoi'),
     renderMannequin: (rig, poseKey, sideView) => sideView ? renderProfileUnified(rig, 'kukla', poseKey) : renderMannequinFront(rig, poseKey),
     renderBustCardSVG,
+    resolvePose,
     POSES,
+    JOINT_OFFSETS_SPEC,
     BUST_PROPOSALS,
     BUST_TYPES,
     SILHOUETTE_PRESETS,
