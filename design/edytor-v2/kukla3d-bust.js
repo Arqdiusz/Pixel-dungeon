@@ -245,7 +245,12 @@
     let axis = [hDir[1] * 0 - hDir[2] * -1, hDir[2] * 0 - hDir[0] * 0, hDir[0] * -1 - hDir[1] * 0]; // h × g, g=(0,-1,0)
     const axLen = Math.hypot(axis[0], axis[1], axis[2]);
     if (axLen > 1e-6) axis = [axis[0] / axLen, axis[1] / axLen, axis[2] / axLen];
-    const canRot = axLen > 1e-6 && ang > 1e-4;
+    // P.18: leżenie na plecach. Grawitacja ciągnie w głąb klatki, więc nie obracamy piersi na plecy.
+    // Zamiast tego zostają na klatce, spłaszczone (projekcja ×0,55) i rozlane na boki (szerzej, lekko na zewnątrz).
+    const lying = Boolean(skeleton.isLying);
+    const LY_FLAT = 0.55;
+    const LY_WIDE = 1.16;
+    const canRot = !lying && axLen > 1e-6 && ang > 1e-4;
     function rotAround(pivot, p) {
       const v = [p[0] - pivot[0], p[1] - pivot[1], p[2] - pivot[2]];
       const c = Math.cos(ang);
@@ -260,6 +265,12 @@
     }
     function toWorldAt(y2d, lx, z) {
       const node = skeleton.spineAt(y2d + bustY);
+      if (lying) {
+        const zS = (typeof rig.torsoFrontAt === 'function' ? finiteOr(rig.torsoFrontAt(y2d), 10) : 10) - 1.5;
+        const zz = z > zS ? zS + (z - zS) * LY_FLAT : z;
+        lx = lx * LY_WIDE + sideK * Math.max(0, z - zS) * 0.35;
+        z = zz;
+      }
       const p = [
         node.pos[0] + node.right[0] * lx + node.fwd[0] * z,
         node.pos[1] + node.right[1] * lx + node.fwd[1] * z,
@@ -316,7 +327,9 @@
     // głębokość na powierzchni przekroju w tym miejscu.
     const a = ((finiteOr(cur.nipAng, 90) - 90 + finiteOr(spec.rotDeg, 0)) * Math.PI) / 180;
     const node = skeleton.spineAt(cur.nipP[1] + bustY);
+    const lyTilt = lying ? 0.45 : 0;   // leżenie: sutek patrzy w górę i trochę w bok
     const dir = [
+      sideK * lyTilt +
       node.fwd[0] * Math.cos(a) - node.up[0] * Math.sin(a),
       node.fwd[1] * Math.cos(a) - node.up[1] * Math.sin(a),
       node.fwd[2] * Math.cos(a) - node.up[2] * Math.sin(a)
