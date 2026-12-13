@@ -306,6 +306,63 @@
     return '';
   }
 
+  // Krzywa piersi z profilu na stojąco (bez obrotu tułowia): punkty [x od osi kręgosłupa w przód, y2d],
+  // od nasady na klatce przez sutek do fałdu podpiersiowego. Wspólna dla 2D (buildBreastSVGRaw) i kukły 3D (kukla3d-bust.js).
+  function breastProfileCurve(rig, sp) {
+    const yTop = rig.yA + sp.yTopOffset;
+    const yBot = rig.yA + sp.yBotOffset;
+    const yApex = rig.yA + sp.yApexOffset;
+    const G = sp.grav;
+    // Przy zwisie dolna część piersi opada PONIŻEJ fałdu podpiersiowego i podwija się do niego od spodu
+    const yFold = yBot - (yBot - yTop) * clamp(0.10 + G * 0.16, 0.08, 0.28);
+
+    const wTop = rig.torsoFrontAt(yTop) - 0.8;
+    const wMid = rig.torsoFrontAt(lerp(yTop, yFold, 0.55));
+    const wFold = rig.torsoFrontAt(yFold) - 1.5;
+    const xApex = wMid + sp.proj * (1 - G * 0.10);
+
+    const pts = [];
+    // 1) Górny stok: od nasady przy klatce do sutka. Pełna góra = wypukły łuk, grawitacja = długi, płaski/wklęsły stok.
+    const NU = 8;
+    for (let i = 0; i <= NU; i++) {
+      const u = i / NU;
+      const convex = Math.sin(u * Math.PI * 0.5);
+      let sw = lerp(u, convex, clamp(0.35 + sp.fullTop * 0.75 - sp.bell * 0.25, 0, 1));
+      sw = Math.pow(sw, 1 + G * 0.40 + sp.bell * 0.30);
+      sw = lerp(sw, u, sp.cone * 0.85);                       // stożek: prosty stok
+      sw -= sp.hook * Math.pow(Math.sin(u * Math.PI), 1.3) * 0.34;  // hak: wcięcie przy klatce
+      pts.push([lerp(wTop, xApex, clamp(sw, 0, 1)), lerp(yTop, yApex, u)]);
+    }
+    // 2) Dolna część: ciężki, zaokrąglony spód. Najniższy punkt cofnięty pod sutek, potem podwinięcie do fałdu.
+    const xLow = lerp(wFold, xApex, clamp(0.46 + G * 0.06 - sp.cone * 0.16, 0.3, 0.62));
+    const rx1 = xApex - xLow, ry1 = Math.max(2, yBot - yApex);
+    const NL = 7;
+    for (let i = 1; i <= NL; i++) {
+      const th = (i / NL) * Math.PI * 0.5;
+      const cth = Math.pow(Math.cos(th), 0.75 + sp.cone * 1.4);   // <1 = pełny, ciężki spód   // stożek: ostrzejszy czubek
+      pts.push([xLow + rx1 * cth, yApex + ry1 * Math.sin(th)]);
+    }
+    const rx2 = Math.max(1, xLow - wFold), ry2 = Math.max(0.6, yBot - yFold);
+    for (let i = 1; i <= 4; i++) {
+      const th = Math.PI * 0.5 + (i / 4) * Math.PI * 0.5;
+      pts.push([xLow + rx2 * Math.cos(th), yFold + ry2 * Math.sin(th)]);
+    }
+    // Sutek: na dolnym łuku, skierowany do przodu i w dół proporcjonalnie do grawitacji
+    const nipTh = clamp(G * 0.42, 0, 0.6);
+    const nipP = [xLow + rx1 * Math.pow(Math.cos(nipTh), 0.75 + sp.cone * 1.4), yApex + ry1 * Math.sin(nipTh)];
+    const nipAng = 90 + nipTh * 57.3;
+    // Obrót piersi wokół własnej osi (szczytu) — niezależny od pochylenia tułowia
+    if (sp.rotDeg) {
+      const rr = sp.rotDeg * rad, rc = Math.cos(rr), rs = Math.sin(rr);
+      for (const p of [...pts, nipP]) {
+        const dx = p[0] - xApex, dy = p[1] - yApex;
+        p[0] = xApex + dx * rc - dy * rs;
+        p[1] = yApex + dx * rs + dy * rc;
+      }
+    }
+    return { pts, nipP, nipAng, yTop, yBot, yApex, yFold, wTop, wMid, wFold, xApex, xLow };
+  }
+
   // Wysokość piersi (bustY): przesunięcie całego biustu wzdłuż klatki (+ niżej, − wyżej), wspólne dla wszystkich widoków i póz
   function buildBreastSVG(rig, view, fillCol, opts = {}) {
     const s = buildBreastSVGRaw(rig, view, fillCol, opts);
@@ -354,57 +411,7 @@
         return `<path fill="${fillCol}" d="${flD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${stD}"/>${nip}`;
       }
 
-      const yTop = rig.yA + sp.yTopOffset;
-      const yBot = rig.yA + sp.yBotOffset;
-      const yApex = rig.yA + sp.yApexOffset;
-      const G = sp.grav;
-      // Przy zwisie dolna część piersi opada PONIŻEJ fałdu podpiersiowego i podwija się do niego od spodu
-      const yFold = yBot - (yBot - yTop) * clamp(0.10 + G * 0.16, 0.08, 0.28);
-
-      const wTop = rig.torsoFrontAt(yTop) - 0.8;
-      const wMid = rig.torsoFrontAt(lerp(yTop, yFold, 0.55));
-      const wFold = rig.torsoFrontAt(yFold) - 1.5;
-      const xApex = wMid + sp.proj * (1 - G * 0.10);
-
-      const pts = [];
-      // 1) Górny stok: od nasady przy klatce do sutka. Pełna góra = wypukły łuk, grawitacja = długi, płaski/wklęsły stok.
-      const NU = 8;
-      for (let i = 0; i <= NU; i++) {
-        const u = i / NU;
-        const convex = Math.sin(u * Math.PI * 0.5);
-        let sw = lerp(u, convex, clamp(0.35 + sp.fullTop * 0.75 - sp.bell * 0.25, 0, 1));
-        sw = Math.pow(sw, 1 + G * 0.40 + sp.bell * 0.30);
-        sw = lerp(sw, u, sp.cone * 0.85);                       // stożek: prosty stok
-        sw -= sp.hook * Math.pow(Math.sin(u * Math.PI), 1.3) * 0.34;  // hak: wcięcie przy klatce
-        pts.push([lerp(wTop, xApex, clamp(sw, 0, 1)), lerp(yTop, yApex, u)]);
-      }
-      // 2) Dolna część: ciężki, zaokrąglony spód. Najniższy punkt cofnięty pod sutek, potem podwinięcie do fałdu.
-      const xLow = lerp(wFold, xApex, clamp(0.46 + G * 0.06 - sp.cone * 0.16, 0.3, 0.62));
-      const rx1 = xApex - xLow, ry1 = Math.max(2, yBot - yApex);
-      const NL = 7;
-      for (let i = 1; i <= NL; i++) {
-        const th = (i / NL) * Math.PI * 0.5;
-        const cth = Math.pow(Math.cos(th), 0.75 + sp.cone * 1.4);   // <1 = pełny, ciężki spód   // stożek: ostrzejszy czubek
-        pts.push([xLow + rx1 * cth, yApex + ry1 * Math.sin(th)]);
-      }
-      const rx2 = Math.max(1, xLow - wFold), ry2 = Math.max(0.6, yBot - yFold);
-      for (let i = 1; i <= 4; i++) {
-        const th = Math.PI * 0.5 + (i / 4) * Math.PI * 0.5;
-        pts.push([xLow + rx2 * Math.cos(th), yFold + ry2 * Math.sin(th)]);
-      }
-      // Sutek: na dolnym łuku, skierowany do przodu i w dół proporcjonalnie do grawitacji
-      const nipTh = clamp(G * 0.42, 0, 0.6);
-      const nipP = [xLow + rx1 * Math.pow(Math.cos(nipTh), 0.75 + sp.cone * 1.4), yApex + ry1 * Math.sin(nipTh)];
-      const nipAng = 90 + nipTh * 57.3;
-      // Obrót piersi wokół własnej osi (szczytu) — niezależny od pochylenia tułowia
-      if (sp.rotDeg) {
-        const rr = sp.rotDeg * rad, rc = Math.cos(rr), rs = Math.sin(rr);
-        for (const p of [...pts, nipP]) {
-          const dx = p[0] - xApex, dy = p[1] - yApex;
-          p[0] = xApex + dx * rc - dy * rs;
-          p[1] = yApex + dx * rs + dy * rc;
-        }
-      }
+      const { pts, nipP, nipAng, yTop, yFold, wTop, wFold, xApex, yApex } = breastProfileCurve(rig, sp);
 
       if (chestOrigin) {
         const ox = chestOrigin[0], oy = chestOrigin[1];
@@ -2328,6 +2335,7 @@
   window.EdytorV2 = {
     buildBody,
     computeBreastSpec,
+    breastProfileCurve,
     corrK,
     BUTT_GAIN,
     lerp,

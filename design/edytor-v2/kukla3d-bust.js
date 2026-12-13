@@ -82,7 +82,187 @@
     };
   }
 
+  // Sutek/otoczka jako mała łata na czubku piersi. cBase→cTip wyznacza kierunek sutka,
+  // toWorld przelicza współrzędne (lokalne kotwicy albo już światowe) na świat.
+  function addNipple(meshes, rig, spec, sideK, skinColor, toWorld, cBase, cTip) {
+    const nippleStyle = (rig.C && rig.C.body && rig.C.body.bustNippleStyle !== undefined)
+      ? rig.C.body.bustNippleStyle
+      : (rig.bustNippleStyle || 'dot');
+
+    if (nippleStyle && nippleStyle !== 'none') {
+      const nipSize = clamp(finiteOr(rig.bustNippleSize, 1), 0.5, 1.8);
+      const nipR = (nippleStyle === 'areola' ? 2.0 : nippleStyle === 'big' ? 1.75 : 1.1)
+        * nipSize * clamp(0.7 + spec.sz * 0.35, 0.7, 1.35);
+      const nipH = nippleStyle === 'areola'
+        ? 0.25
+        : nippleStyle === 'inverted'
+          ? 0.08
+          : (nippleStyle === 'big' ? 0.8 : 0.5) * nipSize;
+
+      const tipDir = normalize3(
+        cTip[0] - cBase[0],
+        cTip[1] - cBase[1],
+        cTip[2] - cBase[2],
+        [0, 0, 1]
+      );
+      let tRight = cross3([0, 1, 0], tipDir);
+      if (Math.hypot(tRight[0], tRight[1], tRight[2]) < 1e-4) {
+        tRight = [1, 0, 0];
+      } else {
+        tRight = normalize3(tRight[0], tRight[1], tRight[2], [1, 0, 0]);
+      }
+      const crUp = cross3(tipDir, tRight);
+      const tUp = normalize3(crUp[0], crUp[1], crUp[2], [0, 1, 0]);
+
+      const offX = nippleStyle === 'offset'
+        ? sideK * finiteOr(rig.bustNippleOffsetX, 3.2) * 0.45
+        : 0;
+      const nipCenter = [
+        cTip[0] + tRight[0] * offX - tipDir[0] * 0.12,
+        cTip[1] + tRight[1] * offX - tipDir[1] * 0.12,
+        cTip[2] + tRight[2] * offX - tipDir[2] * 0.12
+      ];
+
+      const nipSegs = 10;
+      const nipRing = [];
+      for (let j = 0; j < nipSegs; j++) {
+        const th = (j / nipSegs) * Math.PI * 2;
+        const cu = Math.cos(th);
+        const sv = Math.sin(th);
+        const px = nipCenter[0] + (tRight[0] * cu + tUp[0] * sv) * nipR;
+        const py = nipCenter[1] + (tRight[1] * cu + tUp[1] * sv) * nipR;
+        const pz = nipCenter[2] + (tRight[2] * cu + tUp[2] * sv) * nipR;
+        nipRing.push(toWorld(px, py, pz));
+      }
+      const nipApex = toWorld(
+        nipCenter[0] + tipDir[0] * (nipH + 0.12),
+        nipCenter[1] + tipDir[1] * (nipH + 0.12),
+        nipCenter[2] + tipDir[2] * (nipH + 0.12)
+      );
+
+      const nipTone = nippleStyle === 'inverted' ? -0.30 : (nippleStyle === 'areola' ? -0.22 : -0.25);
+      meshes.push(K3D.loftRings([nipRing, nipApex], {
+        part: sideK < 0 ? 'nippleL' : 'nippleR',
+        color: shadeHexFallback(skinColor, nipTone),
+        stroke: null,
+        flat: true,
+        zBias: 2,
+        capStart: true
+      }));
+    }
+
+  }
+
+  // P.9: pierś na stojąco budowana z tej samej krzywej profilu co w 2D (EdytorV2.breastProfileCurve):
+  // poziome przekroje od nasady (yTop) do dołu (yBot); przód każdego przekroju leży dokładnie na krzywej
+  // profilu, tył na klatce (albo na podwinięciu do fałdu podpiersiowego). Szerokość z przodu wg 2D (rW,
+  // góra/środek/dół). Rozstaw, obrót z przodu i style sutka dopracuje P.10.
+  function buildProfileBreast(rig, skeleton, sideK, skinColor) {
+    const E = window.EdytorV2;
+    const spec = E.computeBreastSpec(rig, sideK);
+    const cur = E.breastProfileCurve(rig, spec);
+    const pts = cur.pts;
+    const yTop = cur.yTop;
+    const yBot = cur.yBot;
+    if (!(yBot > yTop + 1) || !Array.isArray(pts) || pts.length < 3) return null;
+    const bustY = finiteOr(rig.bustY, 0);
+
+    // Szerokość z przodu (jak w buildBreastSVGRaw, widok Front)
+    const G = spec.grav;
+    const rW = (4.2 + spec.sz * 6.0 + spec.proj * 0.32) * spec.width * (1 + spec.bell * 0.06);
+    const innerW = rW * lerp(0.68, 0.82, spec.fullTop) * (1 - spec.bell * 0.14) * (1 - spec.hook * 0.32);
+    const topW = rW * lerp(0.74, 0.94, spec.fullTop) * (1 - spec.bell * 0.30) * (1 - spec.hook * 0.30) * (1 - G * 0.16);
+    const midW = rW * (0.94 + spec.spread * 0.08) * (1 - spec.cone * 0.08);
+    const botW = rW * (0.86 + spec.sz * 0.08 + spec.bell * 0.20 + G * 0.10) * (1 - spec.cone * 0.42);
+    const cx = sideK * (1.5 + spec.spread * 6.0 + innerW);
+    const uApex = clamp((cur.yApex - yTop) / (yBot - yTop), 0.2, 0.85);
+    function widthAt(u) {
+      let w;
+      if (u < uApex) w = lerp(topW * 0.85, midW, Math.sin(Math.PI * 0.5 * u / uApex));
+      else w = lerp(midW, botW, (u - uApex) / (1 - uApex));
+      // zaokrąglone końce: u góry pierś wtapia się w klatkę, u dołu domyka się łukiem
+      const endTop = Math.pow(Math.sin(Math.PI * 0.5 * Math.min(1, u / 0.18)), 0.6);
+      const endBot = Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, (u - 0.72) / 0.28), 2)));
+      return Math.max(0.3, w * endTop * endBot);
+    }
+
+    // Przecięcia krzywej profilu z poziomem y: przód = największe x, tył = najmniejsze (gdy są 2+)
+    function depthAt(y) {
+      const xs = [];
+      for (let i = 0; i + 1 < pts.length; i++) {
+        const a = pts[i];
+        const b = pts[i + 1];
+        if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1]) {
+          xs.push(lerp(a[0], b[0], (y - a[1]) / (b[1] - a[1])));
+        }
+      }
+      const chest = (typeof rig.torsoFrontAt === 'function' ? finiteOr(rig.torsoFrontAt(y), 10) : 10) - 1.5;
+      if (xs.length === 0) return null;
+      const zF = Math.max.apply(null, xs);
+      const zB = xs.length >= 2 && y > cur.yFold ? Math.min.apply(null, xs) : chest;
+      return { zF: Math.max(zF, zB + 0.4), zB: Math.min(zB, zF - 0.4) };
+    }
+
+    function toWorldAt(y2d, lx, z) {
+      const node = skeleton.spineAt(y2d + bustY);
+      return [
+        node.pos[0] + node.right[0] * lx + node.fwd[0] * z,
+        node.pos[1] + node.right[1] * lx + node.fwd[1] * z,
+        node.pos[2] + node.right[2] * lx + node.fwd[2] * z
+      ];
+    }
+
+    const NS = 14;
+    const SEG = 16;
+    const rings = [];
+    for (let i = 0; i <= NS; i++) {
+      const u = lerp(0.02, 0.985, i / NS);
+      const y = lerp(yTop, yBot, u);
+      const d = depthAt(y);
+      if (!d) continue;
+      const w = widthAt(u);
+      const ring = [];
+      for (let j = 0; j < SEG; j++) {
+        const th = (j / SEG) * Math.PI * 2;
+        const c = Math.cos(th);
+        const sn = Math.sin(th);
+        const z = sn >= 0 ? d.zB + (d.zF - d.zB) * sn : d.zB + 1.5 * sn;
+        ring.push(toWorldAt(y, cx + w * c, z));
+      }
+      rings.push(ring);
+    }
+    if (rings.length < 3) return null;
+
+    const meshes = [K3D.loftRings(rings, {
+      part: sideK < 0 ? 'bustL' : 'bustR',
+      color: skinColor,
+      stroke: '#221c16',
+      capStart: true,
+      capEnd: true
+    })];
+
+    // Sutek: punkt nipP z profilu, skierowany w przód i w dół (kąt nipAng jak w 2D)
+    const a = ((finiteOr(cur.nipAng, 90) - 90 + finiteOr(spec.rotDeg, 0)) * Math.PI) / 180;
+    const node = skeleton.spineAt(cur.nipP[1] + bustY);
+    const dir = [
+      node.fwd[0] * Math.cos(a) - node.up[0] * Math.sin(a),
+      node.fwd[1] * Math.cos(a) - node.up[1] * Math.sin(a),
+      node.fwd[2] * Math.cos(a) - node.up[2] * Math.sin(a)
+    ];
+    const cTip = toWorldAt(cur.nipP[1], cx, cur.nipP[0]);
+    const cBase = [cTip[0] - dir[0] * 5, cTip[1] - dir[1] * 5, cTip[2] - dir[2] * 5];
+    addNipple(meshes, rig, spec, sideK, skinColor, function (x, y, z) { return [x, y, z]; }, cBase, cTip);
+    return meshes;
+  }
+
   function buildSingleBreast(rig, skeleton, anchor, sideK, skinColor) {
+    const E0 = window.EdytorV2;
+    const gravityPose = Boolean(anchor.isGravity || (skeleton.P0 && skeleton.P0.tp >= 45));
+    if (!gravityPose && E0 && typeof E0.breastProfileCurve === 'function' && typeof skeleton.spineAt === 'function') {
+      const built = buildProfileBreast(rig, skeleton, sideK, skinColor);
+      if (built) return built;
+    }
+
     const meshes = [];
     const spec = getBreastSpec(rig, sideK);
 
@@ -211,72 +391,9 @@
       capStart: true
     }));
 
-    const nippleStyle = (rig.C && rig.C.body && rig.C.body.bustNippleStyle !== undefined)
-      ? rig.C.body.bustNippleStyle
-      : (rig.bustNippleStyle || 'dot');
-
-    if (nippleStyle && nippleStyle !== 'none') {
-      const nipSize = clamp(finiteOr(rig.bustNippleSize, 1), 0.5, 1.8);
-      const nipR = (nippleStyle === 'areola' ? 2.0 : nippleStyle === 'big' ? 1.75 : 1.1)
-        * nipSize * clamp(0.7 + spec.sz * 0.35, 0.7, 1.35);
-      const nipH = nippleStyle === 'areola'
-        ? 0.25
-        : nippleStyle === 'inverted'
-          ? 0.08
-          : (nippleStyle === 'big' ? 0.8 : 0.5) * nipSize;
-
-      const tipDir = normalize3(
-        cTip[0] - cBase[0],
-        cTip[1] - cBase[1],
-        cTip[2] - cBase[2],
-        [0, 0, 1]
-      );
-      let tRight = cross3([0, 1, 0], tipDir);
-      if (Math.hypot(tRight[0], tRight[1], tRight[2]) < 1e-4) {
-        tRight = [1, 0, 0];
-      } else {
-        tRight = normalize3(tRight[0], tRight[1], tRight[2], [1, 0, 0]);
-      }
-      const crUp = cross3(tipDir, tRight);
-      const tUp = normalize3(crUp[0], crUp[1], crUp[2], [0, 1, 0]);
-
-      const offX = nippleStyle === 'offset'
-        ? sideK * finiteOr(rig.bustNippleOffsetX, 3.2) * 0.45
-        : 0;
-      const nipCenter = [
-        cTip[0] + tRight[0] * offX - tipDir[0] * 0.12,
-        cTip[1] + tRight[1] * offX - tipDir[1] * 0.12,
-        cTip[2] + tRight[2] * offX - tipDir[2] * 0.12
-      ];
-
-      const nipSegs = 10;
-      const nipRing = [];
-      for (let j = 0; j < nipSegs; j++) {
-        const th = (j / nipSegs) * Math.PI * 2;
-        const cu = Math.cos(th);
-        const sv = Math.sin(th);
-        const px = nipCenter[0] + (tRight[0] * cu + tUp[0] * sv) * nipR;
-        const py = nipCenter[1] + (tRight[1] * cu + tUp[1] * sv) * nipR;
-        const pz = nipCenter[2] + (tRight[2] * cu + tUp[2] * sv) * nipR;
-        nipRing.push(skeleton.localToWorld(anchor, px, py, pz));
-      }
-      const nipApex = skeleton.localToWorld(
-        anchor,
-        nipCenter[0] + tipDir[0] * (nipH + 0.12),
-        nipCenter[1] + tipDir[1] * (nipH + 0.12),
-        nipCenter[2] + tipDir[2] * (nipH + 0.12)
-      );
-
-      const nipTone = nippleStyle === 'inverted' ? -0.30 : (nippleStyle === 'areola' ? -0.22 : -0.25);
-      meshes.push(K3D.loftRings([nipRing, nipApex], {
-        part: sideK < 0 ? 'nippleL' : 'nippleR',
-        color: shadeHexFallback(skinColor, nipTone),
-        stroke: null,
-        flat: true,
-        zBias: 2,
-        capStart: true
-      }));
-    }
+    addNipple(meshes, rig, spec, sideK, skinColor, function (x, y, z) {
+      return skeleton.localToWorld(anchor, x, y, z);
+    }, cBase, cTip);
 
     return meshes;
   }
