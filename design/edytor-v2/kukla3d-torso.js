@@ -619,10 +619,16 @@
     }
     if (yList[yList.length - 1] > torsoTop + 0.5) yList.push(torsoTop);
 
-    const SEG = 20;
+    // P.3/P.4: pośladek jest częścią loftu miednicy (zamiast osobnych elipsoid).
+    // Pod kroczem (y2d > yC) dokładamy pierścienie, które ciągną tył tułowia
+    // dokładnie po torsoBackAt (kopuła pośladka z suwaków butt/buttPos/buttSag)
+    // aż do fałdu pośladkowego, a przód chowają między udami.
+    const extDrop = Math.max(8, 12 + num(rig.buttSag, 0) * 5);
+    const EXT_T = [1.0, 0.82, 0.6, 0.36];   // od najniższego (fałd) w górę, ułamek extDrop
+    const SEG = 24;
     const rings = [];
 
-    function ringFromFrame(center, right, fwd, rx, rzF, rzB, y2d, isCrotch) {
+    function ringFromFrame(center, right, fwd, rx, rzF, rzB, y2d, extT) {
       const ring = [];
       const buttZone = y2d !== null
         ? Math.exp(-Math.pow((y2d - yButt) / Math.max(6, (yC - yH) * 0.55), 2))
@@ -631,22 +637,28 @@
         ? Math.exp(-Math.pow((y2d - lerp(yW, yH, 0.42)) / Math.max(6, (yH - yW) * 0.5), 2))
         : 0;
       const rzBeff = Math.max(2, rzB + flexK * lumbarZone * (1.5 - 2.8 * (corr.lumbarCorr - 1)));
-      const crotchScale = isCrotch ? 0.58 : 1;
+      // extT: 0 = w kroczu i wyżej, 1 = na fałdzie pośladkowym (najniższy pierścień)
+      const e = num(extT, 0);
+      const frontK = 1 - 0.78 * sstep(0, 0.7, e);        // przód chowa się między udami
+      const sideK2 = 1 - 0.22 * e * e;                     // boki lekko schodzą do środka
+      const lowK = 1 - 0.5 * Math.pow(e, 3.2);            // dół kopuły podwija się do fałdu
+      const cleftK = 0.16 + 0.20 * sstep(0, 1, e);         // rowek między pośladkami pogłębia się w dół
 
       for (let j = 0; j < SEG; j++) {
         const theta = (j / SEG) * Math.PI * 2;
         const c = Math.cos(theta);
         const s = Math.sin(theta);
-        const lx = rx * crotchScale * c;
+        const lx = rx * sideK2 * c;
         let lz;
         if (s >= 0) {
-          lz = rzF * crotchScale * s;
+          lz = rzF * frontK * s;
         } else {
-          const gluteShape = 1 + buttZone * (-s) * (
+          const bz = Math.max(buttZone, sstep(0, 0.3, e));
+          const gluteShape = 1 + bz * (-s) * (
             0.14 * Math.sin(Math.PI * Math.min(1, Math.abs(c) * 1.4)) -
-            0.10 * Math.pow(1 - Math.abs(c), 3)
+            cleftK * Math.pow(1 - Math.abs(c), 3)
           );
-          lz = rzBeff * crotchScale * s * gluteShape;
+          lz = rzBeff * lowK * s * gluteShape;
         }
         ring.push([
           center[0] + right[0] * lx + fwd[0] * lz,
@@ -657,13 +669,36 @@
       return ring;
     }
 
+    function sectionAt(y) {
+      return {
+        rx: Math.max(2.5, typeof rig.torsoWidthAt === 'function' ? num(rig.torsoWidthAt(y), 12) : 12),
+        rzF: Math.max(2.5, typeof rig.torsoFrontAt === 'function' ? num(rig.torsoFrontAt(y), 9) : 9),
+        rzB: Math.max(2.5, typeof rig.torsoBackAt === 'function' ? num(rig.torsoBackAt(y, poseButtK), 9) : 9)
+      };
+    }
+
+    // Pierścienie pod kroczem: oś przedłużona z węzła yC wzdłuż -up kręgosłupa.
+    const crotchNode = skel.spineAt(yC);
+    for (let k = 0; k < EXT_T.length; k++) {
+      const t = EXT_T[k];
+      const y = yC + extDrop * t;
+      const sec = sectionAt(y);
+      const pos = vSub(crotchNode.pos, vScale(crotchNode.up, extDrop * t));
+      rings.push(ringFromFrame(pos, crotchNode.right, crotchNode.fwd, sec.rx, sec.rzF, sec.rzB, y, t));
+    }
+
+    // Rowek między pośladkami: pionowa linia tuszu na środku tyłu (theta = 270°)
+    // od fałdu pośladkowego do kości krzyżowej. Pierścienie loftu leżą w verts po kolei.
+    const cleftJ = Math.round(SEG * 0.75);
+    const cleftTopY = lerp(num(rig.yH, yH), yW, 0.25);
+    const cleftRings = [];
+    for (let k = 0; k < EXT_T.length; k++) cleftRings.push(k);
     for (let i = 0; i < yList.length; i++) {
       const y = yList[i];
+      if (y >= cleftTopY) cleftRings.push(EXT_T.length + i);
       const node = skel.spineAt(y);
-      const rx = Math.max(2.5, typeof rig.torsoWidthAt === 'function' ? num(rig.torsoWidthAt(y), 12) : 12);
-      const rzF = Math.max(2.5, typeof rig.torsoFrontAt === 'function' ? num(rig.torsoFrontAt(y), 9) : 9);
-      const rzB = Math.max(2.5, typeof rig.torsoBackAt === 'function' ? num(rig.torsoBackAt(y, poseButtK), 9) : 9);
-      rings.push(ringFromFrame(node.pos, node.right, node.fwd, rx, rzF, rzB, y, i === 0));
+      const sec = sectionAt(y);
+      rings.push(ringFromFrame(node.pos, node.right, node.fwd, sec.rx, sec.rzF, sec.rzB, y, 0));
     }
 
     // Neck rings up to headCenter.pos - headCenter.up * (headH * 0.55)
@@ -692,9 +727,9 @@
       lerp(rzFBase, rzFTop, 0.55),
       lerp(rzBBase, rzBTop, 0.55),
       null,
-      false
+      0
     ));
-    rings.push(ringFromFrame(neckTopPos, hc.right, hc.fwd, rxTop, rzFTop, rzBTop, null, false));
+    rings.push(ringFromFrame(neckTopPos, hc.right, hc.fwd, rxTop, rzFTop, rzBTop, null, 0));
 
     const loftFn = typeof K3D.loftRings === 'function' ? K3D.loftRings : defaultLoftRings;
     let lofted = loftFn(rings, {
@@ -708,8 +743,15 @@
       lofted = defaultLoftRings(rings, { capStart: true, capEnd: true });
     }
 
+    const inkEdges = [];
+    for (let k = 0; k + 1 < cleftRings.length; k++) {
+      if (cleftRings[k + 1] !== cleftRings[k] + 1) break;
+      inkEdges.push([cleftRings[k] * SEG + cleftJ, cleftRings[k + 1] * SEG + cleftJ]);
+    }
+
     const meshes = [{
       part: 'torso',
+      inkEdges: inkEdges,
       color: skin,
       stroke: stroke,
       verts: lofted.verts,
@@ -719,70 +761,6 @@
       zBias: 0,
       opacity: 1
     }];
-
-    // Obłe pośladki 3D (gluteL / gluteR) — gładko łączą dół pleców/miednicy z tyłem ud
-    // (eliminują prostokątny schodek na końcu tułowia w czworakach, staniu, kucaniu i pochyleniu)
-    if (typeof K3D.makeEllipsoid === 'function') {
-      const wHipG = Math.max(10, typeof rig.torsoWidthAt === 'function' ? num(rig.torsoWidthAt(yH), 16) : 16);
-      const buttBackG = Math.max(6, typeof rig.torsoBackAt === 'function' ? num(rig.torsoBackAt(yButt, poseButtK), 12) : 12);
-      const buttVal = num(rig.butt, num(rig.C && rig.C.body && rig.C.body.butt, 0.5));
-      const buttSag = num(rig.buttSag, 0);
-      const thighRG = num(rig.thighR0, 11);
-      const buttNode = skel.spineAt(lerp(yButt, yC, 0.35));
-      const pelNode = skel.anchors.pelvis;
-      const rxG = Math.max(7, wHipG * 0.54);
-      const ryG = Math.max(10, (yC - yH) * 0.90 + thighRG * 0.65);
-      const rzG = Math.max(7, buttBackG * 0.62 + buttVal * 4.5);
-      const cxOff = Math.max(4, wHipG * 0.36);
-      const sagOff = buttSag * 5;
-      // Łagodne cofnięcie kopuły w tył (-fwd) oraz w dół (-up) w głąb nasady ud
-      for (const sideK of [-1, 1]) {
-        const gLocal = K3D.makeEllipsoid(0, 0, 0, rxG, ryG, rzG, 14, 10, {
-          part: sideK < 0 ? 'gluteL' : 'gluteR',
-          color: skin,
-          stroke: stroke
-        });
-        const baseNode = skel.isAllFours ? pelNode : buttNode;
-        const cPos = [
-          baseNode.pos[0] + baseNode.right[0] * (sideK * cxOff) - baseNode.up[0] * (ryG * 0.16 + sagOff) - baseNode.fwd[0] * (rzG * 0.52),
-          baseNode.pos[1] + baseNode.right[1] * (sideK * cxOff) - baseNode.up[1] * (ryG * 0.16 + sagOff) - baseNode.fwd[1] * (rzG * 0.52),
-          baseNode.pos[2] + baseNode.right[2] * (sideK * cxOff) - baseNode.up[2] * (ryG * 0.16 + sagOff) - baseNode.fwd[2] * (rzG * 0.52)
-        ];
-        // W czworakach lekko obróć oś elipsoidy w stronę uda, żeby łuk schodził gładko jak czerwona linia Arka
-        const tilt = skel.isAllFours ? 0.55 : 0;
-        const axU = [
-          lerp(baseNode.up[0], 0, tilt),
-          lerp(baseNode.up[1], 1, tilt),
-          lerp(baseNode.up[2], 0, tilt)
-        ];
-        const ul = Math.hypot(axU[0], axU[1], axU[2]) || 1;
-        axU[0] /= ul; axU[1] /= ul; axU[2] /= ul;
-        const axR = baseNode.right;
-        const axF = [
-          axR[1] * axU[2] - axR[2] * axU[1],
-          axR[2] * axU[0] - axR[0] * axU[2],
-          axR[0] * axU[1] - axR[1] * axU[0]
-        ];
-        const vertsW = gLocal.verts.map(function (v) {
-          return [
-            cPos[0] + axR[0] * v[0] + axU[0] * v[1] + axF[0] * v[2],
-            cPos[1] + axR[1] * v[0] + axU[1] * v[1] + axF[1] * v[2],
-            cPos[2] + axR[2] * v[0] + axU[2] * v[1] + axF[2] * v[2]
-          ];
-        });
-        meshes.push({
-          part: sideK < 0 ? 'gluteL' : 'gluteR',
-          color: skin,
-          stroke: stroke,
-          verts: vertsW,
-          faces: gLocal.faces,
-          flat: false,
-          doubleSided: false,
-          zBias: 0,
-          opacity: 1
-        });
-      }
-    }
 
     if (skel.bench) {
       const b = skel.bench;
