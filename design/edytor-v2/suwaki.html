@@ -218,6 +218,7 @@
       <div class="jbtns">
         <button type="button" class="primary" id="btnCopy">Kopiuj JSON</button>
         <button type="button" id="btnLoad">Wczytaj JSON z pola</button>
+        <button type="button" id="btnTo3D">Otwórz w 3D →</button>
         <button type="button" id="btnReset">Reset do Jagny</button>
       </div>
       <textarea id="jsonBox" spellcheck="false"></textarea>
@@ -627,6 +628,14 @@
       refreshAll();
     } catch (err) {
       jsonMsg.textContent = 'Błąd wczytywania JSON: ' + err.message;
+    }
+  });
+  document.getElementById('btnTo3D').addEventListener('click', () => {
+    try {
+      localStorage.setItem('edytorV2.C', JSON.stringify(C));
+      location.href = 'kukla3d.html?z=suwaki';
+    } catch (err) {
+      jsonMsg.textContent = 'Nie udało się zapisać do pamięci przeglądarki: ' + err.message + ' — użyj Kopiuj JSON i wklej w kukle 3D.';
     }
   });
   document.getElementById('btnReset').addEventListener('click', () => {
