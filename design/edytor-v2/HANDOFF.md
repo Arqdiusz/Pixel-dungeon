@@ -61,7 +61,7 @@
 | ~~**P.9**~~ ✓ | Piersi 3D w `kukla3d-bust.js`: krzywa profilu grawitacyjnego z 2D | **Pro** |
 | **P.10** | Piersi 3D: przód, rozstaw, `bustRotL/R` i style sutka z `NIPPLE_STYLES` | **Flash** |
 | ~~**P.11**~~ ✓ | Zwijalny panel suwaków ciała/biustu w `kukla3d.html` | **Flash** |
-| **P.12** | Podpięcie `JOINT_OFFSETS_SPEC` + „Reset stawów” w `kukla3d.html` | **Flash Lite** |
+| ~~**P.12**~~ ✓ | Podpięcie `JOINT_OFFSETS_SPEC` + „Reset stawów” w `kukla3d.html` | **Flash Lite** |
 | **P.13** | Mostek `suwaki.html` ↔ `kukla3d.html` (przycisk „Otwórz w 3D”, `localStorage`, JSON) | **Flash Lite** |
 | **P.14** | Zbiorczy przegląd Playwright (Jagna + Bogna × `stoi`/`czworaka` × 4 kąty, zero `NaN`) + aktualizacja `HANDOFF.md` | **Flash** |
 
