@@ -153,10 +153,34 @@
 
   }
 
+  // Domknięta krzywa obrysu z przodu: Catmull-Rom przez punkty 2D + łuk Q przez punkt kontrolny u góry.
+  function sampleFrontLoop(pts, ctrl) {
+    if (!Array.isArray(pts) || pts.length < 3) return null;
+    const out = [];
+    const n = pts.length;
+    const P = function (i) { return pts[Math.max(0, Math.min(n - 1, i))]; };
+    for (let i = 0; i < n - 1; i++) {
+      const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+      for (let k = 0; k < 8; k++) {
+        const t = k / 8, t2 = t * t, t3 = t2 * t;
+        out.push([0, 1].map(function (d) {
+          return 0.5 * ((2 * p1[d]) + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3);
+        }));
+      }
+    }
+    const last = pts[n - 1];
+    const first = pts[0];
+    for (let k = 0; k < 8; k++) {
+      const t = k / 8, u = 1 - t;
+      out.push([u * u * last[0] + 2 * u * t * ctrl[0] + t * t * first[0], u * u * last[1] + 2 * u * t * ctrl[1] + t * t * first[1]]);
+    }
+    return out;
+  }
+
   // P.9: pierś na stojąco budowana z tej samej krzywej profilu co w 2D (EdytorV2.breastProfileCurve):
   // poziome przekroje od nasady (yTop) do dołu (yBot); przód każdego przekroju leży dokładnie na krzywej
-  // profilu, tył na klatce (albo na podwinięciu do fałdu podpiersiowego). Szerokość z przodu wg 2D (rW,
-  // góra/środek/dół). Rozstaw, obrót z przodu i style sutka dopracuje P.10.
+  // profilu, tył na klatce (albo na podwinięciu do fałdu podpiersiowego). Szerokość i środek z obrysu 2D
+  // z przodu (P.10: breastFrontCurve).
   function buildProfileBreast(rig, skeleton, sideK, skinColor) {
     const E = window.EdytorV2;
     const spec = E.computeBreastSpec(rig, sideK);
@@ -167,23 +191,29 @@
     if (!(yBot > yTop + 1) || !Array.isArray(pts) || pts.length < 3) return null;
     const bustY = finiteOr(rig.bustY, 0);
 
-    // Szerokość z przodu (jak w buildBreastSVGRaw, widok Front)
-    const G = spec.grav;
-    const rW = (4.2 + spec.sz * 6.0 + spec.proj * 0.32) * spec.width * (1 + spec.bell * 0.06);
-    const innerW = rW * lerp(0.68, 0.82, spec.fullTop) * (1 - spec.bell * 0.14) * (1 - spec.hook * 0.32);
-    const topW = rW * lerp(0.74, 0.94, spec.fullTop) * (1 - spec.bell * 0.30) * (1 - spec.hook * 0.30) * (1 - G * 0.16);
-    const midW = rW * (0.94 + spec.spread * 0.08) * (1 - spec.cone * 0.08);
-    const botW = rW * (0.86 + spec.sz * 0.08 + spec.bell * 0.20 + G * 0.10) * (1 - spec.cone * 0.42);
-    const cx = sideK * (1.5 + spec.spread * 6.0 + innerW);
-    const uApex = clamp((cur.yApex - yTop) / (yBot - yTop), 0.2, 0.85);
-    function widthAt(u) {
-      let w;
-      if (u < uApex) w = lerp(topW * 0.85, midW, Math.sin(Math.PI * 0.5 * u / uApex));
-      else w = lerp(midW, botW, (u - uApex) / (1 - uApex));
-      // zaokrąglone końce: u góry pierś wtapia się w klatkę, u dołu domyka się łukiem
-      const endTop = Math.pow(Math.sin(Math.PI * 0.5 * Math.min(1, u / 0.18)), 0.6);
-      const endBot = Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, (u - 0.72) / 0.28), 2)));
-      return Math.max(0.3, w * endTop * endBot);
+    // P.10: obrys z przodu z tej samej funkcji co 2D (EdytorV2.breastFrontCurve): hak, dół w V, przechył,
+    // rozstaw czubka, obrót bustRotL/R. Krzywa domknięta u góry łukiem jak w 2D, próbkowana gęsto.
+    const fr = typeof E.breastFrontCurve === 'function'
+      ? E.breastFrontCurve(rig, sideK, { cx: 0, yRef: rig.yA, yScale: 1 })
+      : null;
+    const loop = fr ? sampleFrontLoop(fr.pts, [fr.bx, fr.yTop - fr.hSpan * 0.12]) : null;
+    const fallbackC = fr ? fr.bx : sideK * (1.5 + spec.spread * 6.0 + spec.halfW * 0.7);
+    const fallbackW = Math.max(2, finiteOr(spec.halfW, 6) * 0.9);
+    function frontAt(y) {
+      if (!loop) return { c: fallbackC, w: fallbackW };
+      let lo = Infinity;
+      let hi = -Infinity;
+      for (let i = 0; i < loop.length; i++) {
+        const a = loop[i];
+        const b = loop[(i + 1) % loop.length];
+        if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1]) {
+          const x = lerp(a[0], b[0], (y - a[1]) / (b[1] - a[1]));
+          if (x < lo) lo = x;
+          if (x > hi) hi = x;
+        }
+      }
+      if (!(hi > lo)) return null;
+      return { c: 0.5 * (lo + hi), w: 0.5 * (hi - lo) };
     }
 
     // Przecięcia krzywej profilu z poziomem y: przód = największe x, tył = najmniejsze (gdy są 2+)
@@ -219,8 +249,10 @@
       const u = lerp(0.02, 0.985, i / NS);
       const y = lerp(yTop, yBot, u);
       const d = depthAt(y);
-      if (!d) continue;
-      const w = widthAt(u);
+      const fw = frontAt(y);
+      if (!d || !fw) continue;
+      const w = Math.max(0.3, fw.w);
+      const cx = fw.c;
       const ring = [];
       for (let j = 0; j < SEG; j++) {
         const th = (j / SEG) * Math.PI * 2;
@@ -233,15 +265,23 @@
     }
     if (rings.length < 3) return null;
 
-    const meshes = [K3D.loftRings(rings, {
+    const breastMesh = K3D.loftRings(rings, {
       part: sideK < 0 ? 'bustL' : 'bustR',
       color: skinColor,
       stroke: '#221c16',
       capStart: true,
       capEnd: true
-    })];
+    });
+    // Nasada (dwa górne pierścienie i środek górnej czapki) wtapia się w klatkę jak w 2D: bez kreski tuszu.
+    const noInk = [];
+    for (let k = 0; k < SEG * 2 && k < breastMesh.verts.length; k++) noInk.push(k);
+    const nRingVerts = rings.length * SEG;
+    if (breastMesh.verts.length > nRingVerts) noInk.push(nRingVerts); // środek czapki startowej
+    breastMesh.noInkVerts = noInk;
+    const meshes = [breastMesh];
 
-    // Sutek: punkt nipP z profilu, skierowany w przód i w dół (kąt nipAng jak w 2D)
+    // Sutek: wysokość i kierunek z profilu (nipP, nipAng), położenie w bok z przodu (nipTip z 2D),
+    // głębokość na powierzchni przekroju w tym miejscu.
     const a = ((finiteOr(cur.nipAng, 90) - 90 + finiteOr(spec.rotDeg, 0)) * Math.PI) / 180;
     const node = skeleton.spineAt(cur.nipP[1] + bustY);
     const dir = [
@@ -249,7 +289,13 @@
       node.fwd[1] * Math.cos(a) - node.up[1] * Math.sin(a),
       node.fwd[2] * Math.cos(a) - node.up[2] * Math.sin(a)
     ];
-    const cTip = toWorldAt(cur.nipP[1], cx, cur.nipP[0]);
+    const nipY = cur.nipP[1];
+    const nfw = frontAt(nipY) || { c: fallbackC, w: fallbackW };
+    const nd = depthAt(nipY) || { zF: cur.nipP[0], zB: cur.nipP[0] - 4 };
+    const nipX = fr && fr.nipTip ? fr.nipTip[0] : nfw.c;
+    const rel = clamp((nipX - nfw.c) / Math.max(0.5, nfw.w), -0.95, 0.95);
+    const nipZ = nd.zB + (Math.min(cur.nipP[0], nd.zF) - nd.zB) * Math.sqrt(1 - rel * rel);
+    const cTip = toWorldAt(nipY, nipX, nipZ);
     const cBase = [cTip[0] - dir[0] * 5, cTip[1] - dir[1] * 5, cTip[2] - dir[2] * 5];
     addNipple(meshes, rig, spec, sideK, skinColor, function (x, y, z) { return [x, y, z]; }, cBase, cTip);
     return meshes;

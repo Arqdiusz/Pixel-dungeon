@@ -629,7 +629,9 @@
   // więc szwy i zdublowane bieguny brył nie dają fałszywych kresek.
   // inkEdges (opcjonalnie): [[i, j], ...] pary indeksów wierzchołków, które bryła każe
   // dorysować tuszem, gdy widać przylegającą ściankę (np. rowek między pośladkami).
-  function collectSilhouetteEdges(verts, faces, faceFacing, faceItem, projVerts, inkEdges) {
+  // noInkVerts (opcjonalnie): indeksy wierzchołków, między którymi nie rysujemy obrysu
+  // (np. nasada piersi wtopiona w klatkę).
+  function collectSilhouetteEdges(verts, faces, faceFacing, faceItem, projVerts, inkEdges, noInkVerts) {
     const posKey = new Array(verts.length);
     for (let vi = 0; vi < verts.length; vi++) {
       const v = verts[vi];
@@ -673,8 +675,17 @@
         if (e) e.ink = true;
       }
     }
+    let noInk = null;
+    if (Array.isArray(noInkVerts) && noInkVerts.length) {
+      noInk = new Set();
+      for (let k = 0; k < noInkVerts.length; k++) {
+        const key = posKey[noInkVerts[k]];
+        if (key !== undefined) noInk.add(key);
+      }
+    }
     edges.forEach((e) => {
       if (e.front < 0) return;
+      if (noInk && noInk.has(posKey[e.a]) && noInk.has(posKey[e.b])) return;
       const isBorder = e.count === 1;
       const isTurn = e.count === 2 && e.backs === 1;
       const isInk = e.ink === true;
@@ -870,7 +881,7 @@
       }
 
       if (faceFacing) {
-        collectSilhouetteEdges(verts, faces, faceFacing, faceItem, projVerts, mesh.inkEdges);
+        collectSilhouetteEdges(verts, faces, faceFacing, faceItem, projVerts, mesh.inkEdges, mesh.noInkVerts);
       }
     }
 
