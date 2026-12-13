@@ -65,8 +65,10 @@
 | ~~**P.12**~~ ✓ | Podpięcie `JOINT_OFFSETS_SPEC` + „Reset stawów” w `kukla3d.html` | **Flash Lite** |
 | ~~**P.13**~~ ✓ | Mostek `suwaki.html` ↔ `kukla3d.html` (przycisk „Otwórz w 3D”, `localStorage`, JSON) | **Flash Lite** |
 | ~~**P.14**~~ ✓ | Zbiorczy przegląd Playwright (Jagna + Bogna × `stoi`/`czworaka` × 4 kąty, zero `NaN`) + aktualizacja `HANDOFF.md` | **Flash** |
-| **P.15** | Piersi w pozach, krok 1: zrzuty diagnostyczne Jagna × `stoi`/`schylanie`/`czworaka`/`kucanie`/`lawa`, lista błędów (bez zmian kodu) | **Flash** |
-| **P.16** | Piersi w pozach, krok 2: wektor „w dół” ze świata rzutowany na układ klatki (`kukla3d-bust.js`), zwis idzie za grawitacją przy pochyleniu i `czworaka` | **Pro** |
+| ~~**P.15**~~ ✓ | Piersi w pozach, krok 1: zrzuty diagnostyczne Jagna × `stoi`/`schylanie`/`czworaka`/`kucanie`/`lawa`, lista błędów (bez zmian kodu) | **Flash** |
+> **Wnioski z P.15 (diagnoza piersi w pozach, zrzuty w `kukla3d-p15/`):** na stojąco pierś wystaje do przodu poprawnie. W `schylanie` i `czworaka` jest za mała, płaska i przylega do klatki zamiast zwisać ku podłodze (zwis nadal liczony wzdłuż osi tułowia, a nie świata; `isGravity` zależy tylko od `tp >= 45`). W `kucanie`, `lawa` i `kleczy` piersi wyglądają jak na stojąco (poprawnie, tułów prawie pionowy). Brak pozy leżącej. Włosy zasłaniają bok klatki przy czworakach, co utrudnia ocenę. Dla P.16: wektor „w dół” ze świata w lokalny układ klatki, zwis i projekcja z niego, bez zmniejszania objętości.
+| ~~**P.16**~~ ✓ | Piersi w pozach, krok 2: wektor „w dół” ze świata rzutowany na układ klatki (`kukla3d-bust.js`), zwis idzie za grawitacją przy pochyleniu i `czworaka` | **Pro** |
+> **P.16 zrobione:** `buildProfileBreast` (kształt z krzywej 2D) działa teraz w każdej pozie (stary kształt „grawitacyjny” już nieużywany). Cała pierś jest obracana sztywno wokół nasady o kąt między osią zwisu tułowia a światowym „w dół”, razy `GRAV_K` = 0,75 (na stojąco obrót 0). Na czworaka pierś zwisa ku podłodze z pełną objętością. Znane: w widoku 3/4 przy czworakach i pochyleniu włosy (płaska zasłona) zasłaniają piersi, do osobnej poprawki włosów; do rozważenia `GRAV_K` = 1 po ocenie Arka.
 | **P.17** | Nowa poza „Leżenie na plecach” (`POSES` + szkielet w `kukla3d-torso.js`, dopiero gdy P.9/P.10 i prace nad torsem są scalone) | **Pro** |
 | **P.18** | Piersi w pozach, krok 3: leżenie na plecach — rozlanie na boki, spłaszczenie projekcji, sutek w bok-do góry | **Pro** |
 | **P.19** | Piersi w pozach, krok 4: poza „Leżenie na boku” (jedna pierś przyciśnięta, druga opada) | **Flash** |

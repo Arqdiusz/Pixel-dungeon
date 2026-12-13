@@ -233,13 +233,45 @@
       return { zF: Math.max(zF, zB + 0.4), zB: Math.min(zB, zF - 0.4) };
     }
 
+    // P.16: grawitacja. Pierś zbudowana w układzie klatki zwisa wzdłuż osi tułowia w dół (h = -up). Cały
+    // kształt obracamy sztywno wokół nasady (górny punkt na klatce) o kąt między h a światem w dół (g),
+    // pomnożony przez GRAV_K. Na stojąco h = g, więc obrót = 0; przy pochyleniu / na czworaka zwis skręca ku
+    // podłodze razem z objętością i projekcją (nic się nie zapada).
+    const GRAV_K = 0.75;
+    const base0 = skeleton.spineAt(yTop + bustY);
+    const hDir = [-base0.up[0], -base0.up[1], -base0.up[2]];
+    const cosA = Math.max(-1, Math.min(1, -hDir[1]));
+    const ang = Math.acos(cosA) * GRAV_K;
+    let axis = [hDir[1] * 0 - hDir[2] * -1, hDir[2] * 0 - hDir[0] * 0, hDir[0] * -1 - hDir[1] * 0]; // h × g, g=(0,-1,0)
+    const axLen = Math.hypot(axis[0], axis[1], axis[2]);
+    if (axLen > 1e-6) axis = [axis[0] / axLen, axis[1] / axLen, axis[2] / axLen];
+    const canRot = axLen > 1e-6 && ang > 1e-4;
+    function rotAround(pivot, p) {
+      const v = [p[0] - pivot[0], p[1] - pivot[1], p[2] - pivot[2]];
+      const c = Math.cos(ang);
+      const sn = Math.sin(ang);
+      const dot = axis[0] * v[0] + axis[1] * v[1] + axis[2] * v[2];
+      const cr = [axis[1] * v[2] - axis[2] * v[1], axis[2] * v[0] - axis[0] * v[2], axis[0] * v[1] - axis[1] * v[0]];
+      return [
+        pivot[0] + v[0] * c + cr[0] * sn + axis[0] * dot * (1 - c),
+        pivot[1] + v[1] * c + cr[1] * sn + axis[1] * dot * (1 - c),
+        pivot[2] + v[2] * c + cr[2] * sn + axis[2] * dot * (1 - c)
+      ];
+    }
     function toWorldAt(y2d, lx, z) {
       const node = skeleton.spineAt(y2d + bustY);
-      return [
+      const p = [
         node.pos[0] + node.right[0] * lx + node.fwd[0] * z,
         node.pos[1] + node.right[1] * lx + node.fwd[1] * z,
         node.pos[2] + node.right[2] * lx + node.fwd[2] * z
       ];
+      if (!canRot) return p;
+      const pivot = [
+        base0.pos[0] + base0.right[0] * lx + base0.fwd[0] * z * 0,
+        base0.pos[1] + base0.right[1] * lx,
+        base0.pos[2] + base0.right[2] * lx
+      ];
+      return rotAround(pivot, p);
     }
 
     const NS = 14;
@@ -304,7 +336,7 @@
   function buildSingleBreast(rig, skeleton, anchor, sideK, skinColor) {
     const E0 = window.EdytorV2;
     const gravityPose = Boolean(anchor.isGravity || (skeleton.P0 && skeleton.P0.tp >= 45));
-    if (!gravityPose && E0 && typeof E0.breastProfileCurve === 'function' && typeof skeleton.spineAt === 'function') {
+    if (E0 && typeof E0.breastProfileCurve === 'function' && typeof skeleton.spineAt === 'function') {
       const built = buildProfileBreast(rig, skeleton, sideK, skinColor);
       if (built) return built;
     }
