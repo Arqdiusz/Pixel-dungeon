@@ -72,10 +72,11 @@
 > **P.17 zrobione:** nowa poza `lezy_plecy` („11. Leżenie na plecach (3D)”, flagi `lying` i `tylko3d` w `POSES`; w 2D ukryta w `suwaki.html` i `index.html`). Szkielet: `tp = -90`, głowa w stronę −Z, twarz w górę, nogi i ręce wzdłuż +Z, stopy palcami w górę. `kukla3d-torso.js`: `isLying`, `flexK = 0` (pośladek jak na stojąco), podłoże liczone z tyłu tułowia, nie ze stóp. Kamera w `kukla3d.html` celuje w środek ciała. Piersi na razie bez zmian (P.18).
 > **P.18 zrobione:** w `kukla3d-bust.js` przy `skeleton.isLying` (bez `roll`) piersi nie są obracane grawitacją (poprzednio uciekały na plecy), tylko zostają na klatce: projekcja ×0,55, szerokość ×1,16 i lekkie rozlanie na zewnątrz; sutek patrzy w górę i trochę w bok. Stałe `LY_FLAT`, `LY_WIDE`.
 > **P.19 zrobione:** poza `lezy_bok` („12. Leżenie na boku (3D)”, `roll: 90`). Szkielet leżenia na plecach obracany po zbudowaniu wokół osi ciała (`kukla3d-torso.js`: `rollDeg`, obrót kotwic i `spineAt`, podłoga liczona od boku tułowia i głowy); stopy dostają `footFwdVec` (`kukla3d-limbs.js`). Nogi zgięte (górna bardziej), ręce przed klatką. Piersi korzystają z grawitacji z P.16. Do dopracowania w P.20: przyciśnięcie dolnej piersi do podłogi.
+> **P.20 zrobione:** w pozach leżących ciało przyciska się do podłogi (`K3D.pressToFloor` w `kukla3d-torso.js`, wywołanie w `kukla3d.html`): dół kukły (plecy, pośladki, bok, głowa, dolna pierś) zapada się o 3,5 i zostaje płasko na `y = 0`. Przegląd: 4 postacie × 12 póz, zero `NaN`. Otwarte: włosy w widoku 3/4 zasłaniają piersi przy czworakach i pochyleniu (osobna poprawka, czeka na decyzję Arka).
 | ~~**P.17**~~ ✓ | Nowa poza „Leżenie na plecach” (`POSES` + szkielet w `kukla3d-torso.js`, dopiero gdy P.9/P.10 i prace nad torsem są scalone) | **Pro** |
 | ~~**P.18**~~ ✓ | Piersi w pozach, krok 3: leżenie na plecach — rozlanie na boki, spłaszczenie projekcji, sutek w bok-do góry | **Pro** |
 | ~~**P.19**~~ ✓ | Piersi w pozach, krok 4: poza „Leżenie na boku” (jedna pierś przyciśnięta, druga opada) | **Flash** |
-| **P.20** | Piersi w pozach, krok 5: przegląd zrzutów wszystkich póz, korekta suwaków `bustCone`/`bustDroop` w pozach, wpis w dzienniku | **Flash** |
+| ~~**P.20**~~ ✓ | Piersi w pozach, krok 5: przegląd zrzutów wszystkich póz, korekta suwaków `bustCone`/`bustDroop` w pozach, wpis w dzienniku | **Flash** |
 
 *(Etap D — przeniesienie do gry i ubrania dopasowane do biustu — dopiero po wyraźnej decyzji Arka.)*
 

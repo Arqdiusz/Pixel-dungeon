@@ -923,6 +923,20 @@
 
   K3D.buildSkeleton = buildSkeleton;
   K3D.buildTorsoMeshes = buildTorsoMeshes;
+  // P.20: leżenie. Ciało nie jest sztywne: dół kukły (plecy, pośladki, bok, głowa, dolna pierś) zapada się o `depth`
+  // i zostaje spłaszczony na podłodze (y = 0), więc przy kontakcie robi się płaska, szersza plama.
+  K3D.pressToFloor = function (meshes, depth) {
+    const d = num(depth, 3.5);
+    for (const m of meshes || []) {
+      if (!m || !Array.isArray(m.verts)) continue;
+      for (const v of m.verts) {
+        if (v[1] < d) v[1] = v[1] - d < 0 ? 0 : v[1] - d;
+        else v[1] -= d;
+      }
+    }
+    return meshes;
+  };
+
   K3D.buildTorso = function (rig, poseKey, skel) {
     const s = skel || (poseKey && poseKey.spine ? poseKey : buildSkeleton(rig, poseKey));
     return buildTorsoMeshes(rig, s);
