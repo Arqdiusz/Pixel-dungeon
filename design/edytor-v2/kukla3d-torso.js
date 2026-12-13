@@ -446,11 +446,11 @@
         lx = num(a[0], 0);
         ly = num(a[1], 0);
         lz = num(a[2], 0);
-        if (typeof b === 'number') anchor = spineAtRaw(b);
+        if (typeof b === 'number') anchor = spineAtOut(b);
         else if (typeof b === 'string') anchor = anchors[b] || pelvis;
         else anchor = b || pelvis;
       } else {
-        if (typeof a === 'number') anchor = spineAtRaw(a);
+        if (typeof a === 'number') anchor = spineAtOut(a);
         else if (typeof a === 'string') anchor = anchors[a] || pelvis;
         else anchor = a || pelvis;
         lx = num(b, 0);
@@ -468,10 +468,66 @@
       ];
     }
 
+    // P.19: leżenie na boku = leżenie na plecach obrócone wokół osi ciała (Z) o P0.roll stopni.
+    // Obracamy gotowy szkielet (punkty i ramki kotwic), potem przesuwamy tak, by bok ciała i głowa dotykały podłogi.
+    let spineAtOut = spineAtRaw;
+    let sideShift = 0;
+    const rollDeg = num(P0.roll, 0);
+    if (isLying && rollDeg !== 0) {
+      const ra = (rollDeg * Math.PI) / 180;
+      const rc = Math.cos(ra);
+      const rs = Math.sin(ra);
+      const pivY = spine[0].pos[1];
+      const rotV = function (v) { return [v[0] * rc - v[1] * rs, v[0] * rs + v[1] * rc, v[2]]; };
+      const rotP = function (p) { const r = rotV([p[0], p[1] - pivY, p[2]]); return [r[0], r[1] + pivY, r[2]]; };
+      const rotFrame = function (o) {
+        if (o.pos) o.pos = rotP(o.pos);
+        if (o.chestOrigin) o.chestOrigin = rotP(o.chestOrigin);
+        for (const k of ['up', 'fwd', 'right', 'dir']) if (o[k]) o[k] = rotV(o[k]);
+        return o;
+      };
+      for (let i = 0; i < spine.length; i++) rotFrame(spine[i]);
+      const seen = new Set();
+      for (const k of Object.keys(anchors)) {
+        const an = anchors[k];
+        if (seen.has(an)) continue;
+        seen.add(an);
+        rotFrame(an);
+        if (an.footDirDeg !== undefined) {
+          const fd = (an.footDirDeg * Math.PI) / 180;
+          an.footFwdVec = rotV([0, -Math.sin(fd), Math.cos(fd)]);
+        }
+      }
+      // Dół: bok tułowia, biodra i bok głowy.
+      let minY = Infinity;
+      for (let i = 0; i < spine.length; i++) {
+        const hw = typeof rig.torsoWidthAt === 'function' ? num(rig.torsoWidthAt(spine[i].srcY), 14) : 14;
+        minY = Math.min(minY, spine[i].pos[1] - Math.abs(spine[i].right[1]) * hw * 0.95);
+      }
+      minY = Math.min(minY, anchors.headCenter.pos[1] - headH * 0.5);
+      sideShift = -minY + airLift;
+      const shiftP = function (o) {
+        if (o.pos) o.pos[1] += sideShift;
+        if (o.chestOrigin) o.chestOrigin[1] += sideShift;
+      };
+      for (let i = 0; i < spine.length; i++) shiftP(spine[i]);
+      seen.forEach(shiftP);
+      spineAtOut = function (arg) {
+        const o = spineAtRaw(arg);
+        o.pos = rotP(o.pos);
+        o.pos[1] += sideShift;
+        o.up = rotV(o.up);
+        o.fwd = rotV(o.fwd);
+        o.right = rotV(o.right);
+        return o;
+      };
+    }
+
     return {
       rig: rig,
       poseKey: poseKey,
       P0: P0,
+      rollDeg: rollDeg,
       isAllFours: isAllFours,
       isLying: isLying,
       skin: skin,
@@ -481,11 +537,11 @@
       corr: corr,
       spine: spine,
       anchors: anchors,
-      groundShiftY: groundShiftY,
+      groundShiftY: groundShiftY + sideShift,
       airLift: airLift,
       bench: bench,
       localToWorld: localToWorld,
-      spineAt: spineAtRaw
+      spineAt: spineAtOut
     };
   }
 
