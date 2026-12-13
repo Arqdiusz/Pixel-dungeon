@@ -322,7 +322,11 @@
     }
     if (rings.length < 3) return null;
 
-    const breastMesh = K3D.loftRings(rings, {
+    const Qm = typeof K3D.getMeshQuality === 'function' ? K3D.getMeshQuality() : 1;
+    const SEGQ = SEG * Qm;
+    const nRings0 = rings.length;
+    const ringsIn = Qm > 1 ? K3D.refineRings(rings, Qm) : rings;
+    const breastMesh = K3D.loftRings(ringsIn, {
       part: sideK < 0 ? 'bustL' : 'bustR',
       color: skinColor,
       stroke: '#221c16',
@@ -331,8 +335,8 @@
     });
     // Nasada (dwa górne pierścienie i środek górnej czapki) wtapia się w klatkę jak w 2D: bez kreski tuszu.
     const noInk = [];
-    for (let k = 0; k < SEG * 2 && k < breastMesh.verts.length; k++) noInk.push(k);
-    const nRingVerts = rings.length * SEG;
+    for (let k = 0; k < SEGQ * (Qm + 1) && k < breastMesh.verts.length; k++) noInk.push(k);
+    const nRingVerts = ringsIn.length * SEGQ;
     if (breastMesh.verts.length > nRingVerts) noInk.push(nRingVerts); // środek czapki startowej
     breastMesh.noInkVerts = noInk;
     const meshes = [breastMesh];

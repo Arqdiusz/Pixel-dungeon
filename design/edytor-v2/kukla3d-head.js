@@ -84,8 +84,10 @@
 
   function buildEllipsoidMesh(anchor, cx, cy, cz, rx, ry, rz, opts) {
     var o = opts || {};
-    var uSegs = Math.max(6, Math.round(num(o.uSegs, 12)));
-    var vSegs = Math.max(3, Math.round(num(o.vSegs, 8)));
+    var Qm = typeof K3D.getMeshQuality === 'function' ? K3D.getMeshQuality() : 1;
+    if (num(o.uSegs, 12) < 12) Qm = 1;   // drobne rysy twarzy zostają bez zmian
+    var uSegs = Math.max(6, Math.round(num(o.uSegs, 12))) * Qm;
+    var vSegs = Math.max(3, Math.round(num(o.vSegs, 8))) * Qm;
     var deform = typeof o.deform === 'function' ? o.deform : null;
     var verts = [];
     var faces = [];
@@ -155,7 +157,7 @@
 
   function buildLoftMesh(rings, uSegs, opts) {
     var o = opts || {};
-    var segs = Math.max(6, Math.round(num(uSegs, 12)));
+    var segs = Math.max(6, Math.round(num(uSegs, 12))) * (typeof K3D.getMeshQuality === 'function' ? K3D.getMeshQuality() : 1);
     var verts = [];
     var faces = [];
 
