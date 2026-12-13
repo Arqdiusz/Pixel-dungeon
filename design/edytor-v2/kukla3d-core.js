@@ -624,6 +624,56 @@
     ctx.restore();
   }
 
+  // Krawędzie graniczne sylwetki (P.2): krawędź między ścianką widoczną a odwróconą
+  // albo otwarty brzeg widocznej ścianki. Wierzchołki łączone po położeniu,
+  // więc szwy i zdublowane bieguny brył nie dają fałszywych kresek.
+  function collectSilhouetteEdges(verts, faces, faceFacing, faceItem, projVerts) {
+    const posKey = new Array(verts.length);
+    for (let vi = 0; vi < verts.length; vi++) {
+      const v = verts[vi];
+      posKey[vi] = v
+        ? Math.round(v[0] * 64) + ',' + Math.round(v[1] * 64) + ',' + Math.round(v[2] * 64)
+        : 'x' + vi;
+    }
+    const edges = new Map();
+    for (let fi = 0; fi < faces.length; fi++) {
+      if (faceFacing[fi] < 0) continue;
+      const face = faces[fi];
+      const n = face.length;
+      for (let k = 0; k < n; k++) {
+        const a = face[k];
+        const b = face[(k + 1) % n];
+        const ka = posKey[a];
+        const kb = posKey[b];
+        if (ka === kb) continue;
+        const key = ka < kb ? ka + '|' + kb : kb + '|' + ka;
+        let e = edges.get(key);
+        if (!e) {
+          e = { a, b, front: -1, count: 0, backs: 0 };
+          edges.set(key, e);
+        }
+        e.count++;
+        if (faceFacing[fi] === 1) {
+          if (e.front < 0) e.front = fi;
+        } else {
+          e.backs++;
+        }
+      }
+    }
+    edges.forEach((e) => {
+      if (e.front < 0) return;
+      const isBorder = e.count === 1;
+      const isTurn = e.count === 2 && e.backs === 1;
+      if (!isBorder && !isTurn) return;
+      const item = faceItem[e.front];
+      const pa = projVerts[e.a];
+      const pb = projVerts[e.b];
+      if (!item || !pa || !pb) return;
+      if (!item.outline) item.outline = [];
+      item.outline.push(pa.sx, pa.sy, pb.sx, pb.sy);
+    });
+  }
+
   // Główny renderer meshy 3D do kontekstu <canvas> 2D.
   function renderMeshes(ctx, meshes, cam, opts) {
     if (!ctx) return { drawnFaces: 0, culledFaces: 0, skippedFaces: 0 };
@@ -653,6 +703,10 @@
     const lightDir = vec3.norm(o.lightDir || [-0.35, 0.62, 0.70]);
     const wireframe = Boolean(o.wireframe || o.showGrid);
     const wireframeOnly = Boolean(o.wireframeOnly);
+    // Obrys sylwetki tuszem (P.2): domyślnie włączony, gdy nie rysujemy siatki.
+    const outlineOn = o.outline !== false && !wireframe && !wireframeOnly;
+    const outlineColor = o.outlineColor || DEFAULT_INK;
+    const outlineWidth = Number.isFinite(o.outlineWidth) ? o.outlineWidth : 1.6;
     const dist = Math.max(50, camWithScale.dist || 520);
     const list = Array.isArray(meshes) ? meshes : [];
 
@@ -676,6 +730,11 @@
       const baseColor = mesh.color || '#e6b894';
       const doubleSided = Boolean(mesh.doubleSided);
       const faces = mesh.faces;
+      // Obrys: mesh bez obrysu, gdy stroke === null (np. sutki) albo outline === false.
+      const meshOutline = outlineOn && mesh.outline !== false && mesh.stroke !== null;
+      // Dla każdej ścianki: 1 = przodem do kamery, 0 = tyłem, -1 = zdegenerowana/pominięta.
+      const faceFacing = meshOutline ? new Int8Array(faces.length).fill(-1) : null;
+      const faceItem = meshOutline ? new Array(faces.length) : null;
 
       for (let fi = 0; fi < faces.length; fi++) {
         const face = faces[fi];
@@ -755,6 +814,8 @@
           facing = (vnx * tx + vny * ty + vnz * tz) / tLen;
         }
 
+        if (faceFacing) faceFacing[fi] = (doubleSided || facing > -1e-4) ? 1 : 0;
+
         if (!doubleSided && facing <= -1e-4) {
           culledFaces++;
           continue;
@@ -781,14 +842,21 @@
 
         const fill = computeShadedColor(baseColor, shadeNormal, lightDir, mesh, o);
 
-        drawList.push({
+        const item = {
           pts,
           depth,
           order: drawList.length,
           fill,
           mesh,
-          opacity
-        });
+          opacity,
+          outline: null
+        };
+        drawList.push(item);
+        if (faceItem) faceItem[fi] = item;
+      }
+
+      if (faceFacing) {
+        collectSilhouetteEdges(verts, faces, faceFacing, faceItem, projVerts);
       }
     }
 
@@ -829,6 +897,18 @@
         // Domyka subpikselowe szpary antyaliasingowe między sąsiednimi ściankami (bez siatki!)
         ctx.strokeStyle = item.fill;
         ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+
+      if (item.outline) {
+        const seg = item.outline;
+        ctx.beginPath();
+        for (let k = 0; k < seg.length; k += 4) {
+          ctx.moveTo(seg[k], seg[k + 1]);
+          ctx.lineTo(seg[k + 2], seg[k + 3]);
+        }
+        ctx.strokeStyle = outlineColor;
+        ctx.lineWidth = outlineWidth;
         ctx.stroke();
       }
     }
