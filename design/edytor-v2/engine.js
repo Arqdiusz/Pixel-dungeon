@@ -915,6 +915,7 @@
     chod:      { n: '8. Chodzenie',     tp: 4,  gp: -2, armW: [22, -20], armB: [3, -3],  el: [18, 12], hip: [26, -22],  hipB: [0, 0],   kn: [14, 24],   ank: [-4, 12] },
     skok:      { n: '9. Skakanie',      tp: -5, gp: 3,  armW: [-148, -160], armB: [40, 40], el: [-14, -10], hip: [18, 12], hipB: [10, 10], kn: [104, 114], ank: [38, 44], airLift: 28 },
     lezy_plecy:{ n: '11. Leżenie na plecach (3D)', tylko3d: true, lying: true, tp: -90, gp: 0, armW: [84, 84], armB: [14, 14], el: [4, 4], hip: [90, 90], hipB: [6, 6], kn: [4, 4], ank: [0, 0] },
+    lezy_bok:  { n: '12. Leżenie na boku (3D)', tylko3d: true, lying: true, roll: 90, tp: -90, gp: 0, armW: [100, 100], armB: [6, 6], el: [100, 100], hip: [112, 120], hipB: [4, 4], kn: [48, 58], ank: [0, 0] },
     sieganie:  { n: '10. Gestykulacja / sięganie', tp: 5, gp: -3, armW: [80, 20], armB: [48, 12], el: [16, 26], hip: [2, -2], hipB: [3, 3], kn: [4, 6], ank: [-2, 2] }
   };
 
@@ -986,6 +987,7 @@
     };
     if (base.bench !== undefined) out.bench = base.bench;
     if (base.lying !== undefined) out.lying = base.lying;
+    if (base.roll !== undefined) out.roll = base.roll;
     if (base.airLift !== undefined) out.airLift = base.airLift;
     for (const k of POSE_PAIR_KEYS) {
       const bPair = base[k] || [0, 0];

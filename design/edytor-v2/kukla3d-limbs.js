@@ -280,7 +280,9 @@
     const perpFwd = vNorm(vCross(shinDir, latR), [0, 0, 1]);
 
     let footFwd;
-    if (ankleAnchor && Number.isFinite(ankleAnchor.footDirDeg)) {
+    if (ankleAnchor && Array.isArray(ankleAnchor.footFwdVec)) {
+      footFwd = vNorm(ankleAnchor.footFwdVec, perpFwd);
+    } else if (ankleAnchor && Number.isFinite(ankleAnchor.footDirDeg)) {
       const fd = ankleAnchor.footDirDeg * DEG;
       footFwd = vNorm([0, -Math.sin(fd), Math.cos(fd)], perpFwd);
     } else {
