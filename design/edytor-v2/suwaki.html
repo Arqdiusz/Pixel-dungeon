@@ -558,7 +558,7 @@
   const poseBtnsEl = document.getElementById('poseBtns');
   function drawPoseBtns() {
     const full = poses.length >= MAX_POSES;
-    poseBtnsEl.innerHTML = Object.entries(E.POSES).map(([k, v]) => {
+    poseBtnsEl.innerHTML = Object.entries(E.POSES).filter(([k, v]) => !v.tylko3d).map(([k, v]) => {
       const on = poses.includes(k);
       return `<button type="button" data-p="${k}" aria-pressed="${on}"${!on && full ? ' disabled' : ''}>${v.n}</button>`;
     }).join('');

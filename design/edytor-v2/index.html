@@ -258,7 +258,7 @@
   };
 
   const poseHtml = () => {
-    const list = [['', 'Domyślna dla postaci'], ...Object.entries(E.POSES).map(([k, v]) => [k, v.n])];
+    const list = [['', 'Domyślna dla postaci'], ...Object.entries(E.POSES).filter(([k, v]) => !v.tylko3d).map(([k, v]) => [k, v.n])];
     document.getElementById('poseBtns').innerHTML = list.map(([k, n]) =>
       `<button type="button" data-p="${k}" aria-pressed="${activePose === k}">${n}</button>`
     ).join('');
