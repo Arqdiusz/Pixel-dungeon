@@ -1098,10 +1098,10 @@
       const cs = cheekSpec;
       const wHipC = typeof rig.torsoWidthAt === 'function' ? num(rig.torsoWidthAt(yH), 16) : 16;
       const rxC = Math.max(wHipC * 0.56, cs.thighR * 1.05);
-      const ryC = cs.bC * 0.78;
-      const rzC = cs.bPk * 0.50;
-      const cy = cs.H[1] + cs.bC * 0.18;
-      const cz = cs.H[2] - cs.bPk * 0.50;
+      const ryC = cs.bC * 1.05;
+      const rzC = cs.bPk * 0.56;
+      const cy = cs.H[1] - cs.bC * 0.08;
+      const cz = cs.H[2] - cs.bPk * 0.46;
       const segU = 20 * Q, segV = 12 * Q;
       for (const sideK of [-1, 1]) {
         const cx = sideK * rxC * 0.80;
@@ -1117,8 +1117,11 @@
             const th = (iu / segU) * Math.PI * 2;
             const lx = Math.cos(th), lz = -Math.sin(th);   // lz > 0: w przód (pod krzyż), lz < 0: w tył
             // Spód półkuli lekko spłaszczony i podwinięty ku udu (fałd), tył najbardziej wypukły.
-            const ry = sp < 0 ? ryC * (0.85 + 0.15 * (1 + lz) * 0.5) : ryC;
-            const pt = [cx + rxC * cp * lx, cy + ry * sp, cz + rzC * cp * lz * (lz > 0 ? 1.25 : 1)];
+            // Kształt brzoskwini: najszersza i najgłębsza poniżej środka, góra wąska i płytka (wtapia się w krzyż).
+            const up = Math.max(0, sp);
+            const wK = 1 - 0.28 * up * up;
+            const dK = lz > 0 ? 1.25 : 1 - 0.45 * up * up;
+            const pt = [cx + rxC * cp * lx * wK, cy + ryC * sp, cz + rzC * cp * lz * dK];
             ring.push(pt);
             // bez kreski: góra i przód (tam, gdzie półkula wchodzi w krzyż i miednicę)
             if (sp > -0.15 && (lz > -0.35 || sp > 0.55)) noInk.push(vi);
