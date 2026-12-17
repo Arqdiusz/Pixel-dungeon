@@ -13,7 +13,7 @@ Wzorce: karta „specyfikacja pozycji na czworaka” od Arka (rząd III: proste 
 ## Poprawki po kolei
 
 1. ✓ **Na czworaka: grzbiet i pośladek z jednej krzywej.** Linia od karku przez łagodny dołek w krzyżu do pośladka i tyłu uda jest jedną gładką krzywą, a pośladek przechodzi w udo zamiast być doczepioną kulą. Plik: `kukla3d-torso.js` (`buildTorsoMeshes`, `dorsal`).
-2. ✓ (pierwsze podejście) **Na czworaka od tyłu: dwie półkule pośladka.** Od tyłu pośladek ma być szeroki na biodrach i okrągły, z udami wychodzącymi spod niego, a nie odwróconym sercem zwężonym do kolan. Plik: `kukla3d-torso.js` (`ringFromFrame`, szerokość pierścieni pod kroczem). Zrobione: półkule szersze i okrąglejsze, głębszy rowek, fałd tuszem pod każdym pośladkiem.
+2. ✓ **Na czworaka od tyłu: dwie półkule pośladka.** Od tyłu pośladek ma być szeroki na biodrach i okrągły, z udami wychodzącymi spod niego, a nie odwróconym sercem zwężonym do kolan. Plik: `kukla3d-torso.js` (`ringFromFrame`, szerokość pierścieni pod kroczem). Zrobione: pośladek to dwie osobne półkule (siatki `butt`), każda nad swoim udem; ich obrys daje rowek i fałd przejścia w udo, góra wtapia się w krzyż.
 3. **Na czworaka: brzuch i pachwina.** Brzuch zwisa łagodnie między klatką a udem i kończy się fałdem w pachwinie, a nie przechodzi prosto w przód uda. Plik: `kukla3d-torso.js` (`sectionAt`, przód pierścieni).
 4. **Pochylenie: ta sama krzywa grzbietu co na czworaka (D3).** Grzbiet i pośladek w Pochyleniu budowane jak w poprawce 1, nogi proste. Plik: `kukla3d-torso.js` (`buildTorsoMeshes`).
 5. **Kucanie: ułożenie i plecy.** Kolana szeroko na boki, pośladek nisko nad piętami, plecy jednym łagodnym łukiem. Plik: `kukla3d-torso.js` (`resolvePoseSafe`, kręgosłup w `buildSkeleton`, pośladek pod kroczem).

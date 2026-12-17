@@ -923,6 +923,7 @@
     // szczyt pośladka nad biodrem, tył pośladka, aż do tyłu uda. Tył każdego pierścienia
     // (rzB) sięga dokładnie do tej krzywej, więc grzbiet i pośladek są jedną bryłą, bez garbu i bez „piłki”.
     let dorsal = null;
+    let cheekSpec = null;
     if (AF > 0 && an.hipL && an.hipR) {
       const thighR = num(rig.thighR0, 12);
       const thighLen = Math.max(18, num(rig.yK, 214) - yC + 2);
@@ -951,10 +952,10 @@
       }
       pts.push(
         Bt,
-        [0, H[1] + bC * 0.62, H[2] - bPk * 0.86],
-        [0, H[1] + bC * 0.10, H[2] - bPk * 1.02],                       // najdalej w tył
-        vAdd(vAdd(H, vScale(dz, thighLen * 0.20)), vScale(bz, -(lerp(thighR, bPk, 0.62)))),   // spód pośladka
-        vAdd(vAdd(H, vScale(dz, thighLen * 0.32)), vScale(bz, -thighR * 0.86)),   // fałd pod pośladkiem
+        [0, H[1] + bC * 0.55, H[2] - bPk * 0.62],
+        [0, H[1] + bC * 0.05, H[2] - bPk * 0.70],                       // rdzeń miednicy (półkule pośladka są osobno)
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.22)), vScale(bz, -thighR * 0.95)),
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.32)), vScale(bz, -thighR * 0.90)),
         vAdd(vAdd(H, vScale(dz, thighLen * 0.48)), vScale(bz, -thighR * 0.98)),   // tył uda
         vAdd(vAdd(H, vScale(dz, thighLen * 0.75)), vScale(bz, -thighR * 0.90))
       );
@@ -969,6 +970,7 @@
         }
       }
       dorsal.push(pts[pts.length - 1]);
+      cheekSpec = { H: H, bC: bC, bPk: bPk, thighR: thighR, Bt: Bt };
     }
     // Odległość od środka pierścienia do krzywej grzbietu wzdłuż -fwd (tył pierścienia); null = brak przecięcia.
     function dorsalDist(c, fwd) {
@@ -1070,19 +1072,10 @@
     }
 
     const inkEdges = [];
-    for (let k = 0; k + 1 < cleftRings.length; k++) {
+    for (let k = 0; !cheekSpec && k + 1 < cleftRings.length; k++) {
       if (cleftRings[k + 1] !== cleftRings[k] + 1) break;
       for (let r = cleftRings[k] * Q; r < cleftRings[k + 1] * Q; r++) {
         inkEdges.push([r * SEGQ + cleftJ * Q, (r + 1) * SEGQ + cleftJ * Q]);
-      }
-    }
-
-    // Na czworaka: fałd pod każdym pośladkiem (przejście w tył uda), kreska tuszu na dolnym pierścieniu pośladka.
-    if (AF > 0) {
-      const foldRing = 4 * Q;   // EXT_T[4] = 0.63: dolny brzeg półkuli, widoczny nad udem
-      for (const [j0, j1] of [[0.53, 0.71], [0.79, 0.97]]) {
-        const a0 = Math.round(j0 * SEGQ), a1 = Math.round(j1 * SEGQ);
-        for (let j = a0; j < a1; j++) inkEdges.push([foldRing * SEGQ + j, foldRing * SEGQ + j + 1]);
       }
     }
 
@@ -1098,6 +1091,59 @@
       zBias: 0,
       opacity: 1
     }];
+
+    // Na czworaka: pośladek to dwie półkule, każda nad swoim udem. Ich obrys tworzy rowek między nimi
+    // i fałd w miejscu przejścia w udo; góra półkul wtapia się w krzyż bez kreski (noInkVerts).
+    if (cheekSpec) {
+      const cs = cheekSpec;
+      const wHipC = typeof rig.torsoWidthAt === 'function' ? num(rig.torsoWidthAt(yH), 16) : 16;
+      const rxC = Math.max(wHipC * 0.56, cs.thighR * 1.05);
+      const ryC = cs.bC * 0.78;
+      const rzC = cs.bPk * 0.50;
+      const cy = cs.H[1] + cs.bC * 0.18;
+      const cz = cs.H[2] - cs.bPk * 0.50;
+      const segU = 20 * Q, segV = 12 * Q;
+      for (const sideK of [-1, 1]) {
+        const cx = sideK * rxC * 0.80;
+        const rs = [];
+        const noInk = [];
+        let vi = 0;
+        rs.push([[cx, cy - ryC, cz]]); vi += 1;
+        for (let iv = 1; iv < segV; iv++) {
+          const phi = -Math.PI * 0.5 + (iv / segV) * Math.PI;
+          const sp = Math.sin(phi), cp = Math.cos(phi);
+          const ring = [];
+          for (let iu = 0; iu < segU; iu++) {
+            const th = (iu / segU) * Math.PI * 2;
+            const lx = Math.cos(th), lz = -Math.sin(th);   // lz > 0: w przód (pod krzyż), lz < 0: w tył
+            // Spód półkuli lekko spłaszczony i podwinięty ku udu (fałd), tył najbardziej wypukły.
+            const ry = sp < 0 ? ryC * (0.85 + 0.15 * (1 + lz) * 0.5) : ryC;
+            const pt = [cx + rxC * cp * lx, cy + ry * sp, cz + rzC * cp * lz * (lz > 0 ? 1.25 : 1)];
+            ring.push(pt);
+            // bez kreski: góra i przód (tam, gdzie półkula wchodzi w krzyż i miednicę)
+            if (sp > -0.15 && (lz > -0.35 || sp > 0.55)) noInk.push(vi);
+            vi++;
+          }
+          rs.push(ring);
+        }
+        rs.push([[cx, cy + ryC, cz]]); noInk.push(vi);
+        const m = loftFn(rs, { capStart: false, capEnd: false, part: 'butt', color: skin, stroke: stroke });
+        if (m && Array.isArray(m.verts) && m.verts.length) {
+          meshes.push({
+            part: 'butt',
+            color: skin,
+            stroke: stroke,
+            verts: m.verts,
+            faces: m.faces,
+            noInkVerts: noInk,
+            flat: false,
+            doubleSided: false,
+            zBias: 0,
+            opacity: 1
+          });
+        }
+      }
+    }
 
     if (skel.bench) {
       const b = skel.bench;
