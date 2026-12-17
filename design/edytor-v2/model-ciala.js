@@ -1,4 +1,4 @@
-// model-ciala.js — model liczbowy ciała (etapy M1–M2 z MODEL-CIALA.md).
+// model-ciala.js — model liczbowy ciała (etapy M1, M2 i M4a z MODEL-CIALA.md).
 // Same liczby, bez rysowania. Suwaki ustawiają funkcje sylwetki w engine.js
 // (torsoWidthAt/FrontAt/BackAt), model z nich wychodzi, a od M2 rysunki 2D tułowia
 // (przód, profil, pozy) czytają obrys z modelu (rig.bodyWidthAt/FrontAt/BackAt).
@@ -15,6 +15,11 @@
 // większe n to pełniejszy, „kanciasty” bok, mniejsze n to bardziej spłaszczony.
 // Na promieniach 0°, 90° i 180° krzywa trafia dokładnie w f, s i b, więc obrys
 // z przodu (s) i z boku (f, b) jest taki sam jak z torsoWidthAt/FrontAt/BackAt.
+//
+// M4a: piersi są częścią klatki. M.piersi(k) = { podstawa, objetosc }: podstawa to owal na powierzchni
+// klatki z modelu (górny brzeg, fałd, szerokość z przodu, punkty brzegu leżące na skórze), objętość to liczby
+// z suwaków (computeBreastSpec) z wysokością szczytu nad klatką. Krzywe piersi 2D (breastProfileCurve,
+// breastFrontCurve) biorą podstawę stąd (M.podstawaPiersi), więc wygląd jest ten sam co przed M4a.
 (function () {
   'use strict';
 
@@ -27,6 +32,7 @@
   const NECK_DY = 2;                   // stacja szyi: torsoTop − 2 (powyżej obrys stały)
   const THIGH_DY = [3.5, 7, 10.5, 14]; // stacje pod kroczem (góra ud z pośladkiem), w px od yC; poniżej obrys stały
   const SQ2 = Math.SQRT2;
+  const BASE_SIDE = 0.9;               // M4a: nasada piersi sięga najdalej do 0,9 szerokości klatki
 
   // Promień skośny (45°) elipsy o półosiach a (bok) i c (przód lub tył).
   function ellipseDiag(a, c) {
@@ -128,6 +134,10 @@
   // Model ciała w pozie stojącej, z obecnego rig (EdytorV2.buildBody).
   // Poza promieniami stacja niesie r.b0: tył bez kopuły pośladka (torsoBackAt(y, 0)),
   // bo pozy 2D skalują samą kopułę (buttK); M.backAt(y, k) = b0 + k·(b − b0), jak w engine.js.
+  function engineApi() {
+    return (typeof window !== 'undefined' && window.EdytorV2) || {};
+  }
+
   function modelCiala(rig) {
     const stations = [];
     const yC = rig.yC;
@@ -176,6 +186,58 @@
       ring,
       radiusAt,
       updateExponents
+    };
+
+    // Głębokość skóry z przodu (z ≥ 0) w punkcie (x, y) przekroju: superelipsa stacji (wykładnik z najbliższych
+    // stacji, liniowo), na osi ciała równa M.frontAt(y). Poza obrysem (|x| ≥ szerokość) zwraca 0.
+    M.frontZAt = (x, y) => {
+      const sw = M.widthAt(y), fz = M.frontAt(y);
+      if (Math.abs(x) >= sw) return 0;
+      let i = 0;
+      while (i < stations.length - 2 && stations[i + 1].y < y) i++;
+      const a = stations[i], b = stations[i + 1];
+      const t = Math.max(0, Math.min(1, (y - a.y) / ((b.y - a.y) || 1)));
+      const n = a.n.f + (b.n.f - a.n.f) * t;
+      return fz * Math.pow(1 - Math.pow(Math.abs(x) / sw, n), 1 / n);
+    };
+
+    // Piersi (M4a). Podstawa liczona na powierzchni klatki z modelu; sp to liczby z suwaków (computeBreastSpec),
+    // także dla rig ze zmienionym zwisem (pozy z grawitacją), bo powierzchnia klatki od zwisu nie zależy.
+    const E = engineApi();
+    M.podstawaPiersi = (sp) => E.breastBaseOn(rig, sp, M.frontAt);
+    // k = -1 lewa, +1 prawa; P = suwaki (domyślnie rig). Pozycje bez bustY (rysunek przesuwa całość o bustY).
+    M.piersi = (k = 1, P = rig) => {
+      const sp = E.computeBreastSpec(P, k);
+      const B = M.podstawaPiersi(sp);
+      const cy = (B.yTop + B.yFold) / 2, ry = (B.yFold - B.yTop) / 2;
+      // Nasada nie wychodzi za bok klatki (BASE_SIDE szerokości przekroju). Duża pierś z przodu jest szersza
+      // niż nasada (B.xOut): ta różnica to objętość wylewająca się na bok, nie podstawa.
+      const xOutBase = Math.min(B.xOut, BASE_SIDE * M.widthAt(cy));
+      const cx = k * (B.xIn + xOutBase) / 2, rx = (xOutBase - B.xIn) / 2;
+      // Brzeg podstawy: owal (x od mostka do boku, y od górnego brzegu do fałdu) przyklejony do skóry klatki.
+      const krawedz = (seg = 16) => {
+        const out = [];
+        for (let j = 0; j < seg; j++) {
+          const a = (j / seg) * Math.PI * 2;
+          const y = cy + ry * Math.sin(a);
+          const lim = BASE_SIDE * M.widthAt(y);
+          const x = Math.max(-lim, Math.min(lim, cx + rx * Math.cos(a)));
+          out.push([x, y, M.frontZAt(x, y)]);
+        }
+        return out;
+      };
+      return {
+        k,
+        podstawa: {
+          yTop: B.yTop, yFold: B.yFold, yBot: B.yBot, yApex: B.yApex,
+          srodek: [cx, cy, M.frontZAt(cx, cy)], rx, ry,
+          xIn: k * B.xIn, xOut: k * xOutBase, xPrzod: k * B.xOut, zTop: B.zTop, zMid: B.zMid, zFold: B.zFold,
+          krawedz
+        },
+        // h: szczyt nad klatką (profil); reszta to dotychczasowe liczby kształtu (projekcja, zwis, stożek, hak…).
+        objetosc: Object.assign({ h: B.h }, sp),
+        bustY: P.bustY || 0
+      };
     };
 
     // Stawy liczone z kształtu (poza stojąca). Bark z rig (shX, shY), biodro z szerokości
