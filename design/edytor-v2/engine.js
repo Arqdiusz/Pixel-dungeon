@@ -2593,6 +2593,7 @@
     computeBreastSpec,
     breastBaseOn,
     breastBase,
+    buildStandingLegsFrontPoints,
     breastProfileCurve,
     breastFrontCurve,
     corrK,

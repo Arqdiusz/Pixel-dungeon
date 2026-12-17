@@ -507,7 +507,7 @@
     return { kosci, lista, ustaw, spoczynek: ustaw(zero), POSES };
   }
 
-  const api = { modelCiala, MODEL_CIALA: { POSES, POSE_KEYS, N_TORSO, NECK_DY, TORSO_SEG, THIGH_DY, BUTT_KEYS, ellipseDiag, exponentFor, ring, radiusAt, lobeBackZ } };
+  const api = { modelCiala, MODEL_CIALA: { POSES, POSE_KEYS, N_TORSO, NECK_DY, TORSO_SEG, THIGH_DY, BUTT_KEYS, ellipseDiag, exponentFor, ring, radiusAt, lobeBackZ, makeLobe, sstep } };
   if (typeof window !== 'undefined') {
     window.EdytorV2 = Object.assign(window.EdytorV2 || {}, api);
   }
