@@ -420,7 +420,7 @@ function resumeScene() {
               'Koszt: ' +
               fullRestHours() +
               ' godz. Ryzyko jednego słabszego napadu: ' +
-              campRiskAt(S.campSession.map) / 2 +
+              Math.round(campRisk(S.campSession.map, S.minutes, fullRestHours(), S.p.camp.level) * 5) / 10 +
               '%.',
             fn: fullRecoveryAfterDefense,
           },
