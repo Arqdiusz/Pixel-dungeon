@@ -169,3 +169,67 @@ Każdy krok to osobny wątek i osobny PR ze zrzutem przed/po. „Arkusz” mówi
 Proponowana kolejność: **K0 → K1 → K2 → K3 → K4 → K5 → K6 → K7 → K10 → K11 → K12**, a obok, gdy jest wolny wątek: **K9** (po K1) i **K8** (po K5).
 
 Zasady kontrolne dla każdego kroku: `node --check` na zmienionych plikach; przegląd 4 postacie × 12 póz bez `NaN`; zrzut przed/po z arkusza porównawczego (K0) dla kątów podanych w kroku; pozy, których krok nie dotyczy, mają wyglądać tak samo jak przed nim.
+
+## Podział na małe wątki (wersja oszczędna)
+
+Na prośbę Arka kroki K0–K12 są rozbite na możliwie małe wątki. Każdy wątek ma czytać tylko swój fragment tego dokumentu, jedną funkcję w kodzie i jeden mały obrazek wzorca.
+
+### Co jest już przygotowane w plikach projektu
+- `kukla3d-cialo/wzorce/<krok>.png`: dla każdego wątku tylko potrzebne kadry z arkuszy (2–6 kadrów z podpisem: sylwetka, rząd, kąt). Wątek **nie** otwiera pełnych arkuszy 2720×1530 ani ZIP-a.
+- `kukla3d-cialo/narzedzie/_arkusz.html` i `shot.js`: prototyp renderu kukły w zadanych pozach i kątach (do K0 i do zrzutów przed/po). Wątek kopiuje `_arkusz.html` do `design/edytor-v2/` tylko na czas zrzutów i go nie commituje, dopóki K0 nie wejdzie do repo.
+- `kukla3d-cialo/*-vs-*.png`: pełne porównania, tylko do wglądu Arka; wątki ich nie potrzebują.
+
+### Zasady oszczędzania dla każdego wątku
+1. Przeczytaj z tego pliku tylko sekcję swojego kroku. Kodu nie czytaj w całości: `grep -n` nazwę funkcji i czytaj tylko jej zakres (zwykle 30–120 linii).
+2. Obejrzyj tylko swój obrazek z `wzorce/` i zrób najwyżej 2 zrzuty: przed i po, z kątami podanymi w tabeli (jedna postać lub dwie, nie cztery).
+3. Sprawdzenie pozostałych póz: zamiast zrzutów skrypt w `node` liczący `NaN` i liczbę ścianek dla 4 postaci × 12 póz. Zrzut innych póz tylko, gdy liczby się zmieniły.
+4. Jeden wątek = jeden PR = jedna funkcja. Nie poprawiać „przy okazji” rzeczy z innych kroków.
+
+### Warunek startu
+PR 37 i 38 zmieniają `buildSkeleton` (`makeLeg`, `soleBottomY`), `buildTorsoMeshes` (rowek) i `buildLegMesh`. Wątki, które dotykają `kukla3d-torso.js` albo `kukla3d-limbs.js`, startują **dopiero po scaleniu PR 37 i 38** (i najlepiej PR 39, żeby ten dokument był na `main`). PR 36 jest zastąpiony tym dokumentem i można go zamknąć. Przed scaleniem można puścić tylko K0.
+
+### Wątki
+
+| Wątek | Zakres (plik → funkcja) | Wzorzec (`wzorce/`) | Zrzut przed/po | Model AI |
+|---|---|---|---|---|
+| K0 | nowy `porownanie-360.html` (na bazie prototypu) | żaden | 1 siatka, Jagna | Sonnet |
+| K1a Czworaka: kąty | torso → `resolvePoseSafe` (tylko `czworaka`), `makeArm` | `K1a-czworaka-poza` | Jagna 0°, 90° | Sonnet |
+| K1b Kucanie: kąty | torso → `resolvePoseSafe` (tylko `kucanie`), `makeArm` | `K1b-kucanie-poza` | Jagna 0°, 90°, 180° | Sonnet |
+| K2a Dołek w krzyżu | torso → `buildSkeleton`, pętla `spine` (czworaka, schylanie) | `K2a-krzyz-czworaka` | Jagna 90°, 135° | Opus |
+| K2b Plecy w kucaniu | torso → `buildSkeleton`, pętla `spine` (kucanie) | `K2b-plecy-kucanie` | Bogna 90° | Opus |
+| K3a Grzbiet bez garbu | torso → `sectionAt` (gałąź bez `extT`: `keep`, `bWaistRef`) | `K3a-grzbiet` | Bogna, Jagna 90° | Opus |
+| K3b Talia | torso → `sectionAt` (`rx` przy pochyleniu) | `K3b-talia` | Jagna 45°, 135° | Opus |
+| K3c Brzuch i pachwina | torso → `sectionAt` (`rzF`), `ringFromFrame` (`frontK`) | `K3c-brzuch-pachwina` | Bogna 90°, 45° | Opus |
+| K4a Długość pośladka | torso → `extDrop`, `pathAt` | `K4a-dlugosc-posladka` | Jagna, Bogna 90° | Opus |
+| K4b Dwie półkule | torso → `ringFromFrame` (`gluteShape`, `sideK2`, `roundK`) | `K4b-dwie-polkule` | Jagna 180°, 225° | Opus |
+| K5a Biodro–udo na stojąco | limbs → `buildLegMesh`, pierwsze 2 stacje uda | `K5a-biodro-udo-stoi` | Bogna 0°, 180° | Opus |
+| K5b Fałd pod pośladkiem | torso → najniższe pierścienie `extRings` | `K5b-fald-posladek` | Jagna 180° stoi, 90° czworaka | Opus |
+| K6 Kucanie: pośladek | torso → `extDrop`/`pathAt` przy `pitchK` ≈ 0, `poseButtK` | `K6-kucanie-posladek` | Jagna, Bogna 90°, 180° | Opus |
+| K7 Rowek | torso → `cleftTopY`, `inkEdges` | `K7-rowek` | Jagna 180° (3 pozy) | Sonnet |
+| K8a Kolano bez schodka | limbs → `buildLegMesh` (stacje kolana) | `K8-nogi` | Małgorzata 0°, 90° | Opus |
+| K8b Łydka i kostka | limbs → `buildLegMesh` (stacje łydki) | `K8-nogi` | Małgorzata 90° | Sonnet |
+| K9a Piersi na czworaka | bust → `gravityPose`, `gravWeight`, `gravDir` | `K9-piersi-czworaka` | Bogna 0°, 45° | Opus |
+| K9b Piersi w Pochyleniu | bust → to samo, poza `schylanie` | `K9-piersi-czworaka` | Jagna, Bogna 90° | Sonnet |
+| K10a Siedzenie | torso → `poseButtK`/`extDrop` dla `lawa` | `K10-siedzenie-kleczenie` | Bogna 90° | Opus |
+| K10b Klęczenie | torso → to samo dla `kleczy` | `K10-siedzenie-kleczenie` | Bogna 90° | Opus |
+| K11 Hamulec grubych | torso → `buildSkeleton` (`poseButtK`, `buttCorr`) | `K11-grube` | Małgorzata 90°, 180° | Opus |
+| K12a Bark | torso → górne pierścienie (`yS`, `torsoTop`); limbs → pierwsze stacje `buildArmMesh` | `K12-barki-rece` | Bogna 0°, 180° | Opus |
+| K12b Grubość ręki | limbs → `buildArmMesh` (`armR`, `foreR`, `wristR`) | `K12-barki-rece` | Małgorzata 0°, 90° | Sonnet |
+
+### Trzy tory, które mogą iść równolegle
+
+Wątki w jednym torze idą **po kolei** (ten sam plik, często ta sama funkcja; następny startuje po scaleniu poprzedniego). Tory między sobą nie kolidują.
+
+- **Tor N (nowy plik):** K0. Może iść od razu, nawet przed scaleniem PR 37 i 38.
+- **Tor T (`kukla3d-torso.js`):** K1a → K1b → K2a → K2b → K3a → K3b → K3c → K4a → K4b → K5b → K6 → K7 → K10a → K10b → K11 → K12a.
+- **Tor L (`kukla3d-limbs.js`):** K5a → K8a → K8b → K12b. K5a może ruszyć razem z K1a (tylko stanie, inna funkcja). K12b dopiero po K12a (styk barku).
+- **Tor B (`kukla3d-bust.js`):** K9a → K9b, po scaleniu K1a (K9b po K1a i K2a, bo kąt tułowia w Pochyleniu zmienia zwis).
+
+Uwaga: K12a dotyka dwóch plików, więc idzie, gdy tor L jest wolny (po K8b).
+
+### Gotowa kolejność puszczania
+1. Teraz: **K0**.
+2. Po scaleniu PR 37, 38, 39: **K1a** (tor T) i **K5a** (tor L) równolegle.
+3. Po K1a: **K1b** (T) i **K9a** (B).
+4. Dalej tor T po jednym wątku naraz według listy; tor L: K8a, K8b, gdy K5a jest scalony; tor B: K9b po K2a.
+5. Na końcu: K11 → K12a → K12b.
