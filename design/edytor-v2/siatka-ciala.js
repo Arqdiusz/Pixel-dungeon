@@ -115,12 +115,14 @@
           if (q[1] <= 0) continue;
           const dx = (q[0] - p.cx) / p.rx, dy = (y - p.yMid) / (y < p.yMid ? p.up : p.dn);
           const d = Math.hypot(dx, dy);
-          if (d < 1) q[1] += p.h * Math.pow(0.5 + 0.5 * Math.cos(Math.PI * d), 1.2);
+          if (d < 1) { const dz = p.h * Math.pow(0.5 + 0.5 * Math.cos(Math.PI * d), 1.2); q[1] += dz; q[2] = (q[2] || 0) + dz; }
         }
       }
       return { y, pts };
     });
-    dodaj('tulow', SEG_TULOW, tulow);
+    const ctul = dodaj('tulow', SEG_TULOW, tulow);
+    // wysokość wypukłości piersi w każdym wierzchołku tułowia (P4: opad piersi w pozie)
+    ctul.piersiH = Float32Array.from(tulow.flatMap((w) => w.pts.map((q) => q[2] || 0)));
 
     // ---------- nogi: rury od krocza do kostki; obrys z przodu z buildStandingLegsFrontPoints, z boku z drawOrganicLegSide ----------
     const { outLeg, inLeg } = E.buildStandingLegsFrontPoints(rig);
@@ -151,11 +153,13 @@
       dodaj('noga' + (k < 0 ? 'L' : 'P'), SEG_KONCZ, w);
     }
 
+    const osRamion = {};   // oś ręki siatki w staniu (bark, łokieć, nadgarstek); P4 zgina rękę wokół niej
     // ---------- ręce: rury wzdłuż barku–łokcia–nadgarstka z rysunku z przodu (armSide), promień jak w drawOrganicArm ----------
     for (const k of [-1, 1]) {
       const sx = k * rig.shX, sy = rig.shY, wx = k * rig.handRestX, wy = sy + rig.armLen * 0.86;
       const ex = lerp(sx, wx, 0.48) + k * 1.2, ey = lerp(sy, wy, 0.49);
       const z0 = -rig.armR * 0.46;
+      osRamion[k < 0 ? 'L' : 'P'] = { bark: { x: sx, y: sy, z: z0 }, lokiec: { x: ex, y: ey, z: z0 }, nadgarstek: { x: wx, y: wy, z: z0 } };
       const ysR = [];
       for (const [a, b] of [[sy, ey], [ey, wy]]) {
         const n = Math.ceil((b - a) / KROK_NOGI);
@@ -207,7 +211,7 @@
       return { min: mn, max: mx };
     }
 
-    const S = { czesci, F, obrys, opcje: opt, glebokoscNogi: (y) => glebokoscNogi(rig, y, dome) };
+    const S = { czesci, F, obrys, opcje: opt, osRamion, glebokoscNogi: (y) => glebokoscNogi(rig, y, dome) };
     skin(S, rig, M, sstep);
     return S;
   }
@@ -272,6 +276,7 @@
     }
     S.waga = waga;
     S.kosci = KOSCI.map((k) => k[0]);
+    S.obrot = (p, q, r, t) => obrot(norm(p, q), norm(r, t));   // obrót z kierunku p→q na kierunek r→t
 
     // Obrót najkrótszą drogą z kierunku u do kierunku v (macierz 3×3 wierszami).
     const norm = (p, q) => { const d = [q.x - p.x, q.y - p.y, q.z - p.z], l = Math.hypot(...d) || 1; return d.map((t) => t / l); };
@@ -290,9 +295,14 @@
         z * x * k - y * si, z * y * k + x * si, co + z * z * k];
     }
 
-    S.skoruj = (poza) => {
+    // Przekształcenia kości w pozie (zmien: opcjonalna poprawka stawów): v' = R·(v − A) + B (R wierszami). P4 (poza-z-siatki.js) miesza je kwaternionami.
+    S.kosciPozy = (poza, zmien) => {
       const P = SK.ustaw(poza);
-      const T = KOSCI.map(([, a, b]) => ({ R: obrot(norm(R0[a], R0[b]), norm(P[a], P[b])), A: R0[a], B: P[a] }));
+      if (zmien) zmien(P);                 // poprawki położeń stawów (np. dłonie na kolanach) przed liczeniem kości
+      return { P, T: KOSCI.map(([, a, b]) => ({ R: obrot(norm(R0[a], R0[b]), norm(P[a], P[b])), A: R0[a], B: P[a] })) };
+    };
+    S.skoruj = (poza) => {
+      const T = S.kosciPozy(poza).T;
       const out = {};
       for (const c of S.czesci) {
         const w = S.waga[c.nazwa], v = new Float64Array(c.n * 3);
