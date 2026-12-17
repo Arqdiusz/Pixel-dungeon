@@ -722,18 +722,45 @@
   function campPanel40() {
     const d = open('Obóz', 'camp');
     if (!d) return;
-    const rest = el(
-      'section',
-      'sec40 camp40',
-      `<header><h3>Odpoczynek</h3><span>zestaw P${S.p.camp.level}</span></header>`,
-    );
-    d.append(rest);
-    campPanel(rest);
     const M = window.Meals44,
       m = M.ms(),
       near = I.horseNear();
     const hungry = S.survival && S.survival.hunger === 'hungry',
       r = M.last();
+    // Nagłówek (E5a): miejsce, godzina i pora, zestaw, ryzyko napadu na godzinę.
+    // campRisk(mapa, minuta, godziny, poziom) przychodzi z E1; do tego czasu campRiskAt().
+    const lvl = S.p.camp.level,
+      hh = String(Math.floor(S.minutes / 60) % 24).padStart(2, '0') + ':' + String(S.minutes % 60).padStart(2, '0');
+    const risk =
+      typeof campRisk === 'function' ? campRisk(S.map, S.minutes, 1, lvl) : campRiskAt();
+    const pct = (+risk).toFixed(risk % 1 ? 1 : 0).replace('.', ',');
+    d.append(
+      el(
+        'div',
+        'campHead40',
+        `<p><b>${esc(map().name)}</b> · ${esc(timePhase())} ${hh} · zestaw P${lvl}</p><p>Ryzyko napadu na godzinę: <b class="${risk ? '' : 'good40'}">${pct}%</b></p>`,
+      ),
+    );
+    // Stan: cztery paski, bonus i sytość, głód.
+    const h = S.p.horse;
+    const bar = (lab, v, max, col) =>
+      !(max > 0) ? '' : `<div class="c39Bar"><b>${lab}</b><span><i style="width:${Math.round((Math.max(0, v) / max) * 100)}%;background:var(${col})"></i></span><em>${Math.round(Math.max(0, v))}/${max}</em></div>`;
+    const left = Math.max(0, Math.ceil((m.fed + 1440 - S.minutes) / 60));
+    const stan = el(
+      'section',
+      'sec40 campStan40',
+      `<header><h3>Stan</h3></header><div class="c39Bars campBars40">${bar('Życie', S.p.hp, total('hp', S.p), '--hp')}${bar('STA', S.p.sta, total('sta', S.p), '--sta')}${bar('Moc', S.p.power, total('power', S.p), '--blue')}${bar('Chaber', h.power, h.maxPower, '--horse')}</div>
+<p class="hint40">${esc(M.hud())}</p>
+<p class="hint40"><b>Głód:</b> ${hungry ? '<b class="bad40">głodny</b>, życie się nie goi. Zjedz coś przed snem.' : 'najedzony, głód za ' + left + ' godz.'}</p>`,
+    );
+    d.append(stan);
+    const rest = el(
+      'section',
+      'sec40 camp40',
+      '<header><h3>Odpoczynek</h3></header>',
+    );
+    d.append(rest);
+    campPanel(rest);
     const cnt = (k) => I.countFood(k);
     const sec = el(
       'section',
@@ -742,6 +769,7 @@
 <div class="stats40 four"><div><b>${cnt('meat')}</b><small>mięso</small></div><div><b>${cnt('veggie')}</b><small>warzywa</small></div><div><b>${cnt('mushroom')}</b><small>grzyby</small></div><div><b>${cnt('fruit')}</b><small>owoce</small></div></div>
 <p class="hint40">${r ? '<b>Bonus:</b> ' + esc(r.name) + ', ' + esc(r.txt) + ', jeszcze ' + M.hoursLeft() + ' godz.' : 'Brak bonusu z posiłku.'}${m.sat >= 3 ? ' <b class="bad40">Sytość ' + m.sat + '</b>: ' + esc(M.satTxt(m.sat)) + '.' : ''} Bonus działa tylko z ostatniego posiłku: z obozu 24 godziny, na drogę 12. Każdy posiłek to +1 sytości, schodzi o 1 co 12 godzin. Od sytości 3 przejedzenie.${near ? '' : ' Juki są przy Chabrze: liczą się tylko składniki z sakwy.'}</p>`,
     );
+    sec.dataset.kol = 'p';
     d.append(sec);
     // Na drogę: zjedz z sakwy lub juk
     const ready = ['roast', 'dshroom', 'ration', 'fruit', 'veggie'].filter((k) => cnt(k) > 0);
@@ -777,6 +805,7 @@
       'sec40',
       `<header><h3>Gotuj</h3><span>z sakwy${near ? ' i juk' : ''}</span></header>`,
     );
+    ck.dataset.kol = 'p';
     d.append(ck);
     for (const camp of [1, 0]) {
       ck.insertAdjacentHTML(
