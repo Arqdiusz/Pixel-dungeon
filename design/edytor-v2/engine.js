@@ -213,7 +213,7 @@
     const bustNippleOffsetX = P.bustNippleOffsetX ?? 3.2;
     const bustBaseY = yA + 4;
 
-    return {
+    const rig = {
       C, P, fem, sc, hs, grd, torsoTop, yS, yA, yW, yBel, yH, yButt, yC, yK, yAnk, bh,
       neckLen, headH, headW, headCY, nw,
       sh, ch, wa, hp, bel, belSag, butt, buttCorrect, lumbarCorrect, poseJoints,
@@ -223,6 +223,22 @@
       bustNippleStyle, bustNippleSize, bustNippleOffsetX, bustBaseY, bustY: P.bustY ?? 0,
       torsoWidthAt, torsoFrontAt, torsoBackAt
     };
+
+    // M2 (MODEL-CIALA.md): rysunki 2D tułowia (przód, profil, pozy) czytają obrys z modelu ciała
+    // (model-ciala.js), który powstaje z funkcji wyżej. Bez wczytanego model-ciala.js czytają funkcje.
+    let model;
+    const bodyModel = () => {
+      if (model === undefined) {
+        const mc = typeof window !== 'undefined' && window.EdytorV2 && window.EdytorV2.modelCiala;
+        model = mc ? mc(rig) : null;
+      }
+      return model;
+    };
+    rig.bodyModel = bodyModel;
+    rig.bodyWidthAt = (y) => { const M = bodyModel(); return M ? M.widthAt(y) : torsoWidthAt(y); };
+    rig.bodyFrontAt = (y) => { const M = bodyModel(); return M ? M.frontAt(y) : torsoFrontAt(y); };
+    rig.bodyBackAt = (y, buttK = 1) => { const M = bodyModel(); return M ? M.backAt(y, buttK) : torsoBackAt(y, buttK); };
+    return rig;
   }
 
   // ---------- 2. Wspólny parametryczny model piersi (Front & Profil) ----------
@@ -1017,7 +1033,7 @@
       let x;
       if (y < yK) {
         const u = (y - yH) / (yK - yH);
-        const hipW = rig.torsoWidthAt(yH);
+        const hipW = rig.bodyWidthAt(yH);
         const kneeOut = xK + kn;
         x = lerp(hipW, kneeOut, sstep(0, 1, u)) + thighR0 * 0.10 * Math.sin(u * Math.PI);
       } else {
@@ -1056,7 +1072,7 @@
     // Górny obrys szyi -> barku -> talii -> bioder (gęsto próbkowany co ~4px!)
     const upperOut = [[nw * 0.94, headCY + headH * 0.62]];
     for (let y = torsoTop - 2; y < yH; y += 4.5) {
-      upperOut.push([rig.torsoWidthAt(y), y]);
+      upperOut.push([rig.bodyWidthAt(y), y]);
     }
     const { outLeg, inLeg, xK, xA } = buildStandingLegsFrontPoints(rig);
 
@@ -1128,7 +1144,7 @@
         cl += `<path fill="#f2ead6" d="M0 ${f(nT)}H${f(CX - nw)}Q${CX} ${f(nD)} ${f(CX + nw)} ${f(nT)}H200V${f(yS + 5)}Q${CX} ${f(yS + 14)} 0 ${f(yS + 5)}Z"/>`;
         cl += `<path fill="none" stroke="${INK}" stroke-width="1.3" ${NS} d="M${f(CX - sh * 0.9)} ${f(yS + 5)}Q${CX} ${f(yS + 14)} ${f(CX + sh * 0.9)} ${f(yS + 5)}"/>`;
         if (eq.bodice) {
-          const wB = rig.torsoWidthAt(yW) + 2;
+          const wB = rig.bodyWidthAt(yW) + 2;
           cl += `<path fill="${eq.bodice}" stroke="${INK}" stroke-width="1.3" ${NS} d="M${f(CX - rig.ch * 0.95)} ${f(yA + 5)}L${f(CX - wB)} ${f(yW + 3)}H${f(CX + wB)}L${f(CX + rig.ch * 0.95)} ${f(yA + 5)}Z"/>`;
         }
         cl += `<path fill="#4b3423" stroke="${INK}" stroke-width="1.5" ${NS} d="M0 ${f(grd - 14)}H200V${grd + 4}H0Z"/>`;
@@ -1142,8 +1158,8 @@
 
         // Spódnica ZAWSZE szersza niż biodra i uda na każdej wysokości (brak wystających bioder po bokach!)
         const skCol = eq.skirt || col;
-        const w0 = rig.torsoWidthAt(yW) + 1.6;
-        const wMid = Math.max(rig.torsoWidthAt(yH), rig.torsoWidthAt(yC)) + 4.5;
+        const w0 = rig.bodyWidthAt(yW) + 1.6;
+        const wMid = Math.max(rig.bodyWidthAt(yH), rig.bodyWidthAt(yC)) + 4.5;
         const w1 = wMid + 7.5;
         const skPts = [
           [CX - w0, yW],
@@ -1169,7 +1185,7 @@
         cl += `<path fill="${pantsC}" d="M0 ${f(yW)}H200V${grd + 4}H0Z"/>`;
         cl += `<path fill="#4b3423" stroke="${INK}" stroke-width="1.5" ${NS} d="M0 ${f(grd - 28)}H200V${grd + 4}H0Z"/>`;
         cl += `<path fill="${col}" stroke="${INK}" stroke-width="1.6" ${NS} d="M0 ${f(torsoTop - 1)}H${f(CX - nw)}Q${CX} ${f(torsoTop + 10)} ${f(CX + nw)} ${f(torsoTop - 1)}H200V${f(yHem)}H0Z"/>`;
-        if (eq.apron) cl += `<path fill="${eq.apronCol || '#b9ab84'}" stroke="${INK}" stroke-width="1.4" ${NS} d="M${f(CX - rig.torsoWidthAt(yW) * 0.72)} ${f(yW)}H${f(CX + rig.torsoWidthAt(yW) * 0.72)}V${f(yK - 6)}H${f(CX - rig.torsoWidthAt(yW) * 0.72)}Z"/>`;
+        if (eq.apron) cl += `<path fill="${eq.apronCol || '#b9ab84'}" stroke="${INK}" stroke-width="1.4" ${NS} d="M${f(CX - rig.bodyWidthAt(yW) * 0.72)} ${f(yW)}H${f(CX + rig.bodyWidthAt(yW) * 0.72)}V${f(yK - 6)}H${f(CX - rig.bodyWidthAt(yW) * 0.72)}Z"/>`;
         cl += `<path fill="#4a3626" stroke="${INK}" stroke-width="1.4" ${NS} d="M0 ${f(yW - 2.5)}H200V${f(yW + 3.5)}H0Z"/>`;
         s += `<g clip-path="url(#${id}b)">${cl}</g>`;
         if (eq.rolled) {
@@ -1250,7 +1266,7 @@
 
     // Obwiednia przodu i tyłu tułowia + szyi (gęste punkty = idealnie gładki obrys bez szpiców i bez pętli na brzuchu!)
     const frontEnv = [], backEnv = [];
-    const bWaistRef = rig.torsoBackAt(rig.yW);
+    const bWaistRef = rig.bodyBackAt(rig.yW);
     const bg = BUTT_GAIN[poseKey];
     const poseButtK = bg ? corrK(rig.buttCorrect[poseKey], bg[0], bg[1]) : 1;
     for (let i = 0; i < spine.length; i++) {
@@ -1258,8 +1274,8 @@
       const nx = Math.cos(s0.ang * rad), ny = Math.sin(s0.ang * rad);
       const t = i / Nsp;
       const bendTaper = (P0.tp >= 45) ? lerp(0.88, 0.97, sstep(0.0, 0.40, t)) : 1.0;
-      const fR = rig.torsoFrontAt(s0.srcY) * bendTaper;
-      const rawBack = rig.torsoBackAt(s0.srcY, poseButtK);
+      const fR = rig.bodyFrontAt(s0.srcY) * bendTaper;
+      const rawBack = rig.bodyBackAt(s0.srcY, poseButtK);
       // W Na czworaka pośladek buduje się ZA biodrem (-X), a nie jako pionowy „garb” na krzyżu (-Y)!
       const bR = (isAllFours && s0.srcY > rig.yW) ? (bWaistRef + (rawBack - bWaistRef) * 0.22) : rawBack;
       frontEnv.push([s0.x + nx * fR, s0.y + ny * fR]);
@@ -1316,7 +1332,7 @@
       // Korekta pośladka skaluje kopułę wykładniczo (corrK), korekta lędźwi liniowo: cały zakres suwaków daje płynną zmianę.
       const P4 = rig.P;
       const rHam = rig.thighR0 * 0.88;
-      const bButt = rig.torsoBackAt(rig.yButt);
+      const bButt = rig.bodyBackAt(rig.yButt);
       const bc4f = rig.buttCorrect.czworaka, lc4f = rig.lumbarCorrect.czworaka;
       const butt01 = clamp(((P4.butt ?? 1) - 0.5) / 1.3, 0, 1);
       const hips01 = clamp((rig.hp - 24) / 22, 0, 1);
@@ -1370,7 +1386,7 @@
       const bcBent = bentKey ? rig.buttCorrect[bentKey] : 0, lcBent = bentKey ? rig.lumbarCorrect[bentKey] : 0;
       // Dół pośladka: przy większej kopule (korekta > 0) opada niżej, przy mniejszej podnosi się — przesunięcie
       // addytywne, proporcjonalne do zmiany samej kopuły (wcześniej mnożono całą współrzędną Y, co przy -1 wywracało kształt).
-      const domeAmp = rig.torsoBackAt(rig.yButt, 1) - rig.torsoBackAt(rig.yButt, 0);
+      const domeAmp = rig.bodyBackAt(rig.yButt, 1) - rig.bodyBackAt(rig.yButt, 0);
       const yUnder = hipJoint[1] + rHam * 0.96 + domeAmp * (poseButtK - 1) * 0.42;
       const buttArc = (L0.tA > 95)
         ? [
@@ -1468,7 +1484,7 @@
     let s = `<ellipse fill="#000" opacity=".17" cx="100" cy="${rig.grd + 2}" rx="${f(Math.max(28, (maxX - minX) * 0.45))}" ry="5.5"/>`;
     if (P0.bench) {
       const by = hipJoint[1] + dy + rig.thighR0 * 0.88;
-      s += `<rect fill="#8a6a44" stroke="${INK}" stroke-width="1.8" x="${f(CX + dx - rig.torsoBackAt(rig.yButt) - 6)}" y="${f(by)}" width="56" height="6"/><rect fill="#8a6a44" stroke="${INK}" stroke-width="1.8" x="${f(CX + dx - rig.torsoBackAt(rig.yButt) - 2)}" y="${f(by + 6)}" width="6" height="${f(rig.grd - by - 6)}"/><rect fill="#8a6a44" stroke="${INK}" stroke-width="1.8" x="${f(CX + dx - rig.torsoBackAt(rig.yButt) + 40)}" y="${f(by + 6)}" width="6" height="${f(rig.grd - by - 6)}"/>`;
+      s += `<rect fill="#8a6a44" stroke="${INK}" stroke-width="1.8" x="${f(CX + dx - rig.bodyBackAt(rig.yButt) - 6)}" y="${f(by)}" width="56" height="6"/><rect fill="#8a6a44" stroke="${INK}" stroke-width="1.8" x="${f(CX + dx - rig.bodyBackAt(rig.yButt) - 2)}" y="${f(by + 6)}" width="6" height="${f(rig.grd - by - 6)}"/><rect fill="#8a6a44" stroke="${INK}" stroke-width="1.8" x="${f(CX + dx - rig.bodyBackAt(rig.yButt) + 40)}" y="${f(by + 6)}" width="6" height="${f(rig.grd - by - 6)}"/>`;
     }
 
     s += `<g transform="translate(${f(dx)} ${f(dy)})">`;
@@ -1527,12 +1543,12 @@
       }
       // Delikatny fałd pod pośladkiem przy wyprostowanym biodrze
       if (Math.abs(L0.tA) < 18 && !isAllFours && !hasButtTail) {
-        const bx = CX - rig.torsoBackAt(rig.yC + 2, poseButtK);
+        const bx = CX - rig.bodyBackAt(rig.yC + 2, poseButtK);
         s += `<path fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="1.4" ${NS} d="M${f(bx + 0.8)} ${f(rig.yC + 3)}q5 2.2 9 .5"/>`;
       }
       // Piersi: w głębokim skłonie (Pochylenie / Na czworaka) zwisają PIONOWO W DÓŁ zgodnie z grawitacją!
       if (P0.tp >= 45) {
-        const chF = rig.torsoFrontAt(chNode.srcY) * lerp(0.88, 0.97, sstep(0.0, 0.40, (rig.yC - chNode.srcY) / (rig.yC - rig.torsoTop)));
+        const chF = rig.bodyFrontAt(chNode.srcY) * lerp(0.88, 0.97, sstep(0.0, 0.40, (rig.yC - chNode.srcY) / (rig.yC - rig.torsoTop)));
         const backShift = isAllFours ? -rig.armR * 1.15 : 0;
         const brOrigin = [chNode.x + Math.cos(chNode.ang * rad) * chF * 0.88 + backShift, chNode.y + Math.sin(chNode.ang * rad) * chF * 0.88];
         s += buildBreastSVG(rig, 'profile', skin, { gravity: true, chestOrigin: brOrigin, axisAng: chNode.ang });
@@ -1554,8 +1570,8 @@
         s += `<path fill="#4b3423" stroke="${INK}" stroke-width="1.6" ${NS} d="M${f(CX - rig.an * 1.2)} ${f(rig.grd - 9)}H${f(CX + rig.footLen * 0.92)}L${f(CX + rig.footLen * 0.95)} ${f(rig.grd)}H${f(CX - rig.an * 1.2)}Z"/>`;
 
         const skCol = eq.skirt || col;
-        const bW = rig.torsoBackAt(rig.yW) + 1.5, fW = rig.torsoFrontAt(rig.yW) + 1.5;
-        const bH = rig.torsoBackAt(rig.yButt) + 5.5, fH = Math.max(rig.torsoFrontAt(rig.yBel), rig.torsoFrontAt(rig.yH)) + 7.5;
+        const bW = rig.bodyBackAt(rig.yW) + 1.5, fW = rig.bodyFrontAt(rig.yW) + 1.5;
+        const bH = rig.bodyBackAt(rig.yButt) + 5.5, fH = Math.max(rig.bodyFrontAt(rig.yBel), rig.bodyFrontAt(rig.yH)) + 7.5;
         const skPts = [
           [CX - bW, rig.yW],
           [CX - bH, lerp(rig.yW, yHem, 0.42)],
@@ -1685,7 +1701,7 @@
       const Rin = inLeg.slice().reverse().map(([x, y]) => [CX + x, y]);
       const footL = [[CX - xA - rig.an * 1.35, rig.grd - 2], [CX - xA, rig.grd], [CX - xA + rig.an * 1.1, rig.grd - 1.8]];
       const footR = [[CX + xA - rig.an * 1.1, rig.grd - 1.8], [CX + xA, rig.grd], [CX + xA + rig.an * 1.35, rig.grd - 2]];
-      const hipW = rig.torsoWidthAt(rig.yH);
+      const hipW = rig.bodyWidthAt(rig.yH);
       const hipWF = hipW * 0.80;
       const topCap = [[CX + hipWF * 0.55, rig.yH - 6], [CX, rig.yH - 8], [CX - hipWF * 0.55, rig.yH - 6]];
       const legsD = polyCurve([...Lleg, ...footL, ...Lin, [CX, rig.yC], ...Rin, ...footR, ...Rleg, ...topCap], true, 0.45);
@@ -1745,7 +1761,7 @@
       const dy = rig.grd - (rig.yK + rig.kn * 0.55);
       const { outLeg, xK } = buildStandingLegsFrontPoints(rig);
       const upperOut = [[rig.nw * 0.94, rig.headCY + rig.headH * 0.62]];
-      for (let y = rig.torsoTop - 2; y < rig.yH; y += 4.5) upperOut.push([rig.torsoWidthAt(y), y]);
+      for (let y = rig.torsoTop - 2; y < rig.yH; y += 4.5) upperOut.push([rig.bodyWidthAt(y), y]);
       const thighOut = outLeg.filter(([, y]) => y <= rig.yK + 1);
       const Lside = [...upperOut, ...thighOut].map(([x, y]) => [CX - x, y]);
       const Rside = [...upperOut, ...thighOut].slice().reverse().map(([x, y]) => [CX + x, y]);
@@ -1792,7 +1808,7 @@
       const dy = rig.grd - footY;
 
       const tOut = [[rig.nw * 0.94, headY + rig.headH * 0.60]];
-      for (let y = rig.torsoTop - 2; y <= rig.yH; y += 5) tOut.push([rig.torsoWidthAt(y), mapY(y)]);
+      for (let y = rig.torsoTop - 2; y <= rig.yH; y += 5) tOut.push([rig.bodyWidthAt(y), mapY(y)]);
       const Ltor = tOut.map(([x, y]) => [CX - x, y]);
       const Rtor = tOut.slice().reverse().map(([x, y]) => [CX + x, y]);
 
@@ -1898,18 +1914,18 @@
 
       const xKS = Math.max(rig.gap + rig.kn + 1.0, (rig.gap + rig.thighR0) * 0.64);
       const xAS = Math.max(rig.gap + rig.an + 1.1, xKS * 0.88);
-      const hipW = rig.torsoWidthAt(rig.yH);
+      const hipW = rig.bodyWidthAt(rig.yH);
       const seatHipW = Math.max(hipW * 0.96, xKS + rig.kn + 2.4);
 
       // Górna część tułowia aż do talii
       const sidePts = [[rig.nw * 0.94, headY + rig.headH * 0.62]];
       for (let y = rig.torsoTop - 2; y <= rig.yW + 2; y += 4.5) {
-        sidePts.push([rig.torsoWidthAt(y), y + dyS]);
+        sidePts.push([rig.bodyWidthAt(y), y + dyS]);
       }
       // Naturalny, obły łuk siedzących bioder (szczyt szerokości wyżej na biodrze, miękkie zwężenie ku kolanu — zero trapezowych rogów!)
       const yWaistS = rig.yW + dyS;
       sidePts.push(
-        [lerp(rig.torsoWidthAt(rig.yW), seatHipW, 0.65), lerp(yWaistS, ySeat, 0.36)],
+        [lerp(rig.bodyWidthAt(rig.yW), seatHipW, 0.65), lerp(yWaistS, ySeat, 0.36)],
         [seatHipW, lerp(yWaistS, ySeat, 0.64)],
         [lerp(seatHipW, xKS + rig.kn, 0.45), ySeat - 2.5],
         [xKS + rig.kn * 1.02, ySeat + 1.5]
@@ -1986,13 +2002,13 @@
 
     const tOut = [[rig.nw * 0.94, headY + rig.headH * 0.60]];
     for (let y = rig.torsoTop - 2; y <= rig.yH; y += 5) {
-      tOut.push([rig.torsoWidthAt(y), mapY(y)]);
+      tOut.push([rig.bodyWidthAt(y), mapY(y)]);
     }
     const Ltor = tOut.map(([x, y]) => [CX - x, y]);
     const Rtor = tOut.slice().reverse().map(([x, y]) => [CX + x, y]);
     const groinW = Math.max(4.5, rig.wa * 0.28);
-    const hipSideW = rig.torsoWidthAt(rig.yH);
-    const pelvisSideW = P0.airLift ? rig.torsoWidthAt(rig.yC - 1) * 0.92 : hipSideW * 0.88;
+    const hipSideW = rig.bodyWidthAt(rig.yH);
+    const pelvisSideW = P0.airLift ? rig.bodyWidthAt(rig.yC - 1) * 0.92 : hipSideW * 0.88;
     const pelvisPts = [
       ...Ltor,
       [CX - pelvisSideW, rig.yC - 1],
@@ -2118,7 +2134,7 @@
     ) < 15;
     if (nearStanding && Math.abs(P0.tp) < 20) {
       const upperSt = [[rig.nw * 0.94, mapY(rig.headCY + rig.headH * 0.62)]];
-      for (let y = rig.torsoTop - 2; y < rig.yH; y += 4.5) upperSt.push([rig.torsoWidthAt(y), mapY(y)]);
+      for (let y = rig.torsoTop - 2; y < rig.yH; y += 4.5) upperSt.push([rig.bodyWidthAt(y), mapY(y)]);
       const { outLeg, inLeg, xK, xA } = buildStandingLegsFrontPoints(rig);
       const Lside = [...upperSt, ...outLeg].map(([x, y]) => [CX - x, y]);
       const Rside = [...upperSt, ...outLeg].slice().reverse().map(([x, y]) => [CX + x, y]);

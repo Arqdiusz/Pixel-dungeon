@@ -1,6 +1,8 @@
-// model-ciala.js — model liczbowy ciała (etap M1 z MODEL-CIALA.md).
-// Same liczby, bez rysowania. Nic tu nie zmienia wyglądu 2D ani 3D: rysunki 2D
-// (przód, profil, pozy) zostają źródłem, a ten model z nich wychodzi.
+// model-ciala.js — model liczbowy ciała (etapy M1–M2 z MODEL-CIALA.md).
+// Same liczby, bez rysowania. Suwaki ustawiają funkcje sylwetki w engine.js
+// (torsoWidthAt/FrontAt/BackAt), model z nich wychodzi, a od M2 rysunki 2D tułowia
+// (przód, profil, pozy) czytają obrys z modelu (rig.bodyWidthAt/FrontAt/BackAt).
+// Przy dzisiejszych suwakach obrys z modelu = obrys z funkcji (test: tools/test-model-ciala.js).
 //
 // Układ: x w prawo (pół-szerokość), y jak w rysunku 2D (w dół, ten sam co rig.yS, rig.yC...),
 // z do przodu (+) od osi kręgosłupa, tył to z ujemne.
@@ -16,12 +18,14 @@
 (function () {
   'use strict';
 
-  // Stacje od szyi (torsoTop) do krocza (yC): stała liczba 18, zaczepione o punkty ciała
-  // (torsoTop, barki yS, pacha yA, talia yW, krocze yC), między nimi równo. Te same indeksy
+  // Stacja zerowa na torsoTop − 2 (nad nią obrys jest stały, to szyja), potem
+  // stacje od szyi (torsoTop) do krocza (yC): stała liczba 19, zaczepione o punkty ciała
+  // (torsoTop, barki yS, pacha yA, talia yW, biodra yH, krocze yC), między nimi równo. Te same indeksy
   // znaczą u każdej postaci to samo miejsce, a załamania obrysu (bark, pacha) trafiają w stację.
-  const TORSO_SEG = [['torsoTop', 'yS', 3], ['yS', 'yA', 3], ['yA', 'yW', 5], ['yW', 'yC', 6]];
+  const TORSO_SEG = [['torsoTop', 'yS', 3], ['yS', 'yA', 3], ['yA', 'yW', 5], ['yW', 'yH', 4], ['yH', 'yC', 3]];
   const N_TORSO = 1 + TORSO_SEG.reduce((a, q) => a + q[2], 0);
-  const THIGH_DY = [3.5, 7, 10.5, 14]; // stacje pod kroczem (góra ud z pośladkiem), w px od yC
+  const NECK_DY = 2;                   // stacja szyi: torsoTop − 2 (powyżej obrys stały)
+  const THIGH_DY = [3.5, 7, 10.5, 14]; // stacje pod kroczem (góra ud z pośladkiem), w px od yC; poniżej obrys stały
   const SQ2 = Math.SQRT2;
 
   // Promień skośny (45°) elipsy o półosiach a (bok) i c (przód lub tył).
@@ -105,7 +109,9 @@
     const p0 = S[Math.max(0, i - 1)], p3 = S[Math.min(last, i + 2)];
     const h = p2.y - p1.y;
     const t = (y - p1.y) / h;
-    const v1 = p1.r[key], v2 = p2.r[key];
+    // W kilku miejscach obrys 2D ma skok dokładnie na stacji (szyja, pacha), więc odcinek bierze
+    // wartość tuż pod stacją p1 (vp) i tuż nad stacją p2 (vm), a nie samą wartość stacji (r).
+    const v1 = p1.vp ? p1.vp[key] : p1.r[key], v2 = p2.vm ? p2.vm[key] : p2.r[key];
     const m1 = (p1.d ? p1.d[key][1] : (p0 === p1 ? (v2 - v1) / h : (v2 - p0.r[key]) / (p2.y - p0.y))) * h;
     const m2 = (p2.d ? p2.d[key][0] : (p3 === p2 ? (v2 - v1) / h : (p3.r[key] - v1) / (p3.y - p1.y))) * h;
     const t2 = t * t, t3 = t2 * t;
@@ -120,12 +126,19 @@
   }
 
   // Model ciała w pozie stojącej, z obecnego rig (EdytorV2.buildBody).
+  // Poza promieniami stacja niesie r.b0: tył bez kopuły pośladka (torsoBackAt(y, 0)),
+  // bo pozy 2D skalują samą kopułę (buttK); M.backAt(y, k) = b0 + k·(b − b0), jak w engine.js.
   function modelCiala(rig) {
     const stations = [];
     const yC = rig.yC;
+    const back0 = (y) => rig.torsoBackAt(y, 0);
     const ys = [rig.torsoTop];
     for (const [a, b, n] of TORSO_SEG) {
       for (let i = 1; i <= n; i++) ys.push(rig[a] + (rig[b] - rig[a]) * (i / n));
+    }
+    {
+      const y = rig.torsoTop - NECK_DY;
+      stations.push(makeStation(y, rig.torsoWidthAt(y), rig.torsoFrontAt(y), rig.torsoBackAt(y), { part: 'szyja' }));
     }
     for (const y of ys) {
       stations.push(makeStation(y, rig.torsoWidthAt(y), rig.torsoFrontAt(y), rig.torsoBackAt(y), { part: 'tulow' }));
@@ -136,8 +149,17 @@
       stations.push(makeStation(y, rig.torsoWidthAt(y), rig.torsoFrontAt(y), rig.torsoBackAt(y), { part: 'uda', split: true }));
     }
 
+    const fns = { s: rig.torsoWidthAt, f: rig.torsoFrontAt, b: (y) => rig.torsoBackAt(y), b0: back0 };
     for (const st of stations) {
-      st.d = { s: slopes(rig.torsoWidthAt, st.y), f: slopes(rig.torsoFrontAt, st.y), b: slopes((y) => rig.torsoBackAt(y), st.y) };
+      st.r.b0 = back0(st.y);
+      st.d = {};
+      st.vm = {};
+      st.vp = {};
+      for (const k in fns) {
+        st.d[k] = slopes(fns[k], st.y);
+        st.vm[k] = fns[k](st.y - 1e-7);
+        st.vp[k] = fns[k](st.y + 1e-7);
+      }
     }
 
     const M = {
@@ -145,7 +167,12 @@
       // obrys z przodu i z boku liczony z modelu (do porównania z rysunkami 2D)
       widthAt: (y) => profileAt(stations, 's', y),
       frontAt: (y) => profileAt(stations, 'f', y),
-      backAt: (y) => profileAt(stations, 'b', y),
+      backAt: (y, buttK = 1) => {
+        const b = profileAt(stations, 'b', y);
+        if (buttK === 1) return b;
+        const b0 = profileAt(stations, 'b0', y);
+        return b0 + buttK * (b - b0);
+      },
       ring,
       radiusAt,
       updateExponents
@@ -165,7 +192,7 @@
     return M;
   }
 
-  const api = { modelCiala, MODEL_CIALA: { N_TORSO, TORSO_SEG, THIGH_DY, ellipseDiag, exponentFor, ring, radiusAt } };
+  const api = { modelCiala, MODEL_CIALA: { N_TORSO, NECK_DY, TORSO_SEG, THIGH_DY, ellipseDiag, exponentFor, ring, radiusAt } };
   if (typeof window !== 'undefined') {
     window.EdytorV2 = Object.assign(window.EdytorV2 || {}, api);
   }
