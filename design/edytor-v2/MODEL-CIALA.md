@@ -126,16 +126,16 @@ Każdy etap to osobny wątek i PR ze zrzutem przed/po, do oceny Arka. Nie ruszam
 | M3 | Pośladki jako dwa płaty w `M` + 8 nowych suwaków + widok z tyłu. Stare zapisy JSON bez zmian wyglądu. | `model-ciala.js`, `suwaki.html` | M2 |
 | M4a | Piersi jako podstawa na klatce + objętość w `M`; obrys piersi w 2D z `M`, bez zmiany wyglądu. Stare suwaki i kształty działają. | `model-ciala.js`, `engine.js` (tylko odczyt piersi z `M`) | M2 |
 | M4b | 8 nowych suwaków piersi i 9 typów (sekcja 4.3), widoczne z przodu i z profilu. | `model-ciala.js`, `engine.js`, `suwaki.html` | M4a |
-| M5 | Stawy i wagi w `M`, pokazane w widoku „Konstrukcja”. | `model-ciala.js`, `suwaki.html` | M3, M4 |
+| M5 | Stawy i wagi w `M`, pokazane w widoku „Konstrukcja”. | `model-ciala.js`, `suwaki.html` | M3, M4b |
 
-M3 i M4a/M4b są niezależne, mogą iść równolegle.
+M3 oraz para M4a → M4b nie zależą od siebie, mogą iść równolegle.
 
 **Część 3D (po akceptacji 2D):**
 
 | Etap | Zakres | Pliki | Zależy od |
 |---|---|---|---|
 | T1 | Tułów w staniu ze stacji `M` (pierścienie z 8 promieni), stare pozy jeszcze po staremu. | `kukla3d-torso.js` | M1 |
-| T2 | Pośladki i piersi w skórze tułowia (stojąca), bez osobnych siatek. | `kukla3d-torso.js`, `kukla3d-bust.js` | M3, M4, T1 |
+| T2 | Pośladki i piersi w skórze tułowia (stojąca), bez osobnych siatek. | `kukla3d-torso.js`, `kukla3d-bust.js` | M3, M4b, T1 |
 | T3 | Zginanie wagami w pozach; usunięcie `pathAt`, `dorsal`, `cheekSpec`. | `kukla3d-torso.js` | M5, T2 |
 | T4 | Poprawki pozy: grawitacja piersi, pośladek przy siedzeniu i klęczeniu. | `kukla3d-torso.js` | T3 |
 | T5 | Udo jako przedłużenie stacji miednicy (bez `hipFit`). | `kukla3d-limbs.js` | T3 |
