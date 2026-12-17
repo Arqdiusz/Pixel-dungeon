@@ -57,6 +57,12 @@
   }
 
   // ---------- 1. Analityczny model anatomiczny postaci ----------
+  // Kopuła pośladka w 2D: wykładnik góry (większy = łagodniejsze wejście z krzyża), wykładnik dołu
+  // i koniec dołu w px pod kroczem.
+  const BUTT_TOP_Q = 1.4;
+  const BUTT_DN_P = 1.3;
+  const BUTT_DN_END = 3.5; // = odstęp stacji uda w model-ciala.js (THIGH_DY), koniec kopuły trafia w stację
+
   function buildBody(C) {
     const P = C.body || {};
     const fem = P.sex !== 'm';
@@ -174,13 +180,41 @@
       else base = lerp(bPelvis0, thighR0 * 0.85, sstep(yC, yC + 14, y));
 
       const scapDome = (bChest0 * 0.14) * dome(y, yA + 2, 16, 20, 1.0);
-      // Pośladek: szeroki, łagodny pół-owal o dużym promieniu (pełna obłość jak na wzorcach P2–P11!)
-      const buttCenter = yButt + (P.buttSag || 0) * 5;
-      const buttUp = Math.max(26, buttCenter - (yW - 7));
-      const buttDn = Math.max(20, (yC + 12) - buttCenter);
-      const buttAmp = 4.2 + butt * 7.2 + bel * 1.4;
-      const buttDome = buttAmp * buttK * dome(y, buttCenter, buttUp, buttDn, 0.78);
+      // Pośladek: szeroki, łagodny pół-owal o dużym promieniu. Tej kopuły używa kukła 3D (do etapu T2);
+      // rysunki 2D biorą tył z profileBackAt (kopuła buttDomeAt niżej).
+      const buttDome = buttDomeP.amp * buttK * dome(y, buttDomeP.center, buttDomeP.up, buttDomeP.dn, 0.78);
       return base + scapDome + buttDome;
+    }
+
+    // Kopuła pośladka w rysunkach 2D (wysunięcie tyłu ponad plecy bez pośladka), z suwakami
+    // buttProj, buttTop, buttFold. Obie połowy to krzywa (1 − u²)^q, wypukła na całej długości:
+    // tył idzie od krzyża jednym łukiem przez szczyt do uda, bez wklęsłych ogonów (dawny „balon”).
+    // Dół kończy się przy kroczu (rysunek tułowia w profilu kończy się na yC, niżej rysuje się udo),
+    // więc pod pośladkiem nie zostaje półka.
+    const buttCenter = yButt + (P.buttSag || 0) * 5;
+    const buttDomeP = {
+      center: buttCenter,
+      up: Math.max(26, buttCenter - (yW - 7)),
+      dn: Math.max(20, (yC + 12) - buttCenter),
+      // dół kończy się na pierwszej stacji uda z modelu ciała (co 3,5 px pod kroczem), co najmniej 6 px pod szczytem
+      dn2: (yC + BUTT_DN_END * Math.max(1, Math.ceil((buttCenter + 6 - yC) / BUTT_DN_END))) - buttCenter,
+      amp: 4.2 + butt * 7.2 + bel * 1.4
+    };
+    function buttDomeAt(y, o) {
+      const D = buttDomeP;
+      const top = (o && o.buttTop) || 0, fold = (o && o.buttFold) || 0;
+      const proj = o && Number.isFinite(o.buttProj) ? o.buttProj : 1;
+      let v;
+      if (y < D.center) {
+        const u = (D.center - y) / (D.up * (1 + 0.12 * top));
+        if (u >= 1) return 0;
+        v = Math.pow(1 - u * u, BUTT_TOP_Q - 0.25 * top);
+      } else {
+        const u = (y - D.center) / D.dn2;
+        if (u >= 1) return 0;
+        v = Math.pow(1 - u * u, BUTT_DN_P - 0.3 * fold);
+      }
+      return D.amp * proj * v;
     }
 
     // Ręce
@@ -223,6 +257,11 @@
       bustNippleStyle, bustNippleSize, bustNippleOffsetX, bustBaseY, bustY: P.bustY ?? 0,
       torsoWidthAt, torsoFrontAt, torsoBackAt
     };
+    // M3: kopuła pośladka dla modelu ciała (dwa płaty, suwaki buttProj, buttTop, buttFold).
+    rig.buttDome = buttDomeP;
+    rig.buttDomeAt = buttDomeAt;
+    // Tył w profilu dla rysunków 2D: plecy bez pośladka + kopuła 2D (o = suwaki pośladka z modelu).
+    rig.profileBackAt = (y, buttK = 1, o) => torsoBackAt(y, 0) + buttK * buttDomeAt(y, o);
 
     // M2 (MODEL-CIALA.md): rysunki 2D tułowia (przód, profil, pozy) czytają obrys z modelu ciała
     // (model-ciala.js), który powstaje z funkcji wyżej. Bez wczytanego model-ciala.js czytają funkcje.
@@ -237,7 +276,7 @@
     rig.bodyModel = bodyModel;
     rig.bodyWidthAt = (y) => { const M = bodyModel(); return M ? M.widthAt(y) : torsoWidthAt(y); };
     rig.bodyFrontAt = (y) => { const M = bodyModel(); return M ? M.frontAt(y) : torsoFrontAt(y); };
-    rig.bodyBackAt = (y, buttK = 1) => { const M = bodyModel(); return M ? M.backAt(y, buttK) : torsoBackAt(y, buttK); };
+    rig.bodyBackAt = (y, buttK = 1) => { const M = bodyModel(); return M ? M.backAt(y, buttK) : rig.profileBackAt(y, buttK); };
     return rig;
   }
 
@@ -1264,6 +1303,93 @@
     }
 
     s += `<g transform="translate(100 ${f(headCY)})">${H.face}</g>`;
+    return `<svg viewBox="0 -10 200 302" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100 ${grd}) scale(${f(rig.sc)}) translate(-100 ${-grd})">${s}</g></svg>`;
+  }
+
+  // ---------- 6b. Widok z tyłu (M3, tylko stojąca, bez ubrania) ----------
+  // Obrys ten sam co z przodu (szerokość z modelu ciała), w środku płaty pośladków z M.butt:
+  // rozstaw, szerokość, rowek, fałd pod pośladkiem i dołek boczny. Bez model-ciala.js same linie podstawowe.
+  function renderBackStanding(rig) {
+    const CX = 100, skin = rig.C.look.skin || '#e6b894', hair = rig.C.look.hair || '#5a3a22';
+    const { torsoTop, yS, yA, yW, yH, yC, yK, grd, nw, headCY, headH, headW, an, kn } = rig;
+    const upperOut = [[nw * 0.94, headCY + headH * 0.62]];
+    for (let y = torsoTop - 2; y < yH; y += 4.5) upperOut.push([rig.bodyWidthAt(y), y]);
+    const { outLeg, inLeg, xK, xA } = buildStandingLegsFrontPoints(rig);
+    const Lside = [...upperOut, ...outLeg].map(([x, y]) => [CX - x, y]);
+    const Rside = [...upperOut, ...outLeg].slice().reverse().map(([x, y]) => [CX + x, y]);
+    const Lin = inLeg.map(([x, y]) => [CX - x, y]);
+    const Rin = inLeg.slice().reverse().map(([x, y]) => [CX + x, y]);
+    // stopy od tyłu: pięty bliżej środka, palce schowane
+    const footL = [[CX - xA - an * 1.1, grd - 2.2], [CX - xA, grd], [CX - xA + an * 1.0, grd - 2.0]];
+    const footR = [[CX + xA - an * 1.0, grd - 2.0], [CX + xA, grd], [CX + xA + an * 1.1, grd - 2.2]];
+    const bodyD = polyCurve([...Lside, ...footL, ...Lin, [CX, yC], ...Rin, ...footR, ...Rside], true, 0.45);
+
+    const armSide = k => {
+      const sx = CX + k * rig.shX, sy = rig.shY;
+      const wx = CX + k * rig.handRestX, wy = sy + rig.armLen * 0.86;
+      return { sx, sy, ex: lerp(sx, wx, 0.48) + k * 1.2, ey: lerp(sy, wy, 0.49), wx, wy };
+    };
+    const AL = armSide(-1), AR = armSide(1);
+    const hw = headW, hh = headH;
+
+    let s = `<ellipse fill="#000" opacity=".17" cx="100" cy="${grd + 2}" rx="${f(Math.max(32, xA + an + 14))}" ry="5.5"/>`;
+    s += drawOrganicArm([AL.sx, AL.sy], [AL.ex, AL.ey], [AL.wx, AL.wy], rig, skin, false, 'outline');
+    s += drawOrganicArm([AR.sx, AR.sy], [AR.ex, AR.ey], [AR.wx, AR.wy], rig, skin, false, 'outline');
+    s += `<path fill="none" stroke="${INK}" stroke-width="4" ${NS} d="${bodyD}"/>`;
+    s += drawOrganicArm([AL.sx, AL.sy], [AL.ex, AL.ey], [AL.wx, AL.wy], rig, skin, false, 'fill');
+    s += drawOrganicArm([AR.sx, AR.sy], [AR.ex, AR.ey], [AR.wx, AR.wy], rig, skin, false, 'fill');
+    s += `<path fill="${skin}" d="${bodyD}"/>`;
+
+    // głowa od tyłu: czaszka, uszy, włosy (łysy: sama skóra)
+    const hy = headCY;
+    s += `<g transform="translate(${CX} ${f(hy)})">`;
+    s += `<ellipse fill="${skin}" stroke="${INK}" stroke-width="2" ${NS} cx="${f(-hw * 0.98)}" cy="${f(hh * 0.05)}" rx="2.4" ry="4"/><ellipse fill="${skin}" stroke="${INK}" stroke-width="2" ${NS} cx="${f(hw * 0.98)}" cy="${f(hh * 0.05)}" rx="2.4" ry="4"/>`;
+    s += `<ellipse fill="${skin}" stroke="${INK}" stroke-width="2" ${NS} cx="0" cy="0" rx="${f(hw * 0.96)}" ry="${f(hh * 1.0)}"/>`;
+    if (rig.C.look.style !== 'bald') {
+      s += `<path fill="${hair}" stroke="${INK}" stroke-width="2" ${NS} d="M${f(-hw * 1.04)} ${f(hh * 0.25)}Q${f(-hw * 1.08)} ${f(-hh * 1.16)} 0 ${f(-hh * 1.16)}Q${f(hw * 1.08)} ${f(-hh * 1.16)} ${f(hw * 1.04)} ${f(hh * 0.25)}Q${f(hw * 0.6)} ${f(hh * (rig.fem ? 0.95 : 0.62))} 0 ${f(hh * (rig.fem ? 1.0 : 0.66))}Q${f(-hw * 0.6)} ${f(hh * (rig.fem ? 0.95 : 0.62))} ${f(-hw * 1.04)} ${f(hh * 0.25)}Z"/>`;
+    }
+    s += `</g>`;
+
+    const sl = (op, w = 1.2) => `fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="${w}" ${NS}`;
+    // łopatki i kręgosłup
+    const shw = rig.sh * 0.42;
+    s += `<path ${sl(0.22)} d="M${f(CX - shw - 5)} ${f(yA - 4)}q2 9 ${f(4)} 13M${f(CX + shw + 5)} ${f(yA - 4)}q-2 9 ${f(-4)} 13"/>`;
+    s += `<path ${sl(0.2)} d="M${CX} ${f(yS + 2)}V${f(yW + 6)}"/>`;
+    // dołki nad pośladkami (krzyż)
+    s += `<path ${sl(0.3)} d="M${f(CX - 5)} ${f(lerp(yW, yH, 0.45))}q.8 .9 1.6 0M${f(CX + 3.4)} ${f(lerp(yW, yH, 0.45))}q.8 .9 1.6 0"/>`;
+    // dół kolan
+    s += [-1, 1].map(k => `<path ${sl(0.22)} d="M${f(CX + k * (xK - kn * 0.4))} ${f(yK + 3)}q${f(k * kn * 0.4)} -1.2 ${f(k * kn * 0.8)} 0"/>`).join('');
+
+    const M = rig.bodyModel && rig.bodyModel();
+    const B = M && M.butt;
+    if (B) {
+      const bp = B.params;
+      // cień pod płatami i fałd pod pośladkiem
+      const fy = B.fold.y, xIn = rig.gap + 0.6;
+      const xOut = Math.min(rig.bodyWidthAt(fy) - 1.5, B.center.x + B.halfW * 0.85);
+      const sag = 1.2 + 2.2 * B.fold.sag + 1.2 * bp.buttFold;
+      const foldOp = 0.3 + 0.4 * bp.buttFold;
+      for (const k of [-1, 1]) {
+        const xi = CX + k * xIn, xo = CX + k * xOut, xm = CX + k * lerp(xIn, xOut, 0.45);
+        s += `<path fill="#000" opacity="${f(0.04 + 0.06 * bp.buttFold)}" d="M${f(xi)} ${f(fy - 1)}Q${f(xm)} ${f(fy + sag + 1.5)} ${f(xo)} ${f(fy - 3)}Q${f(xm)} ${f(fy + sag - 2.5)} ${f(xi)} ${f(fy - 1)}Z"/>`;
+        s += `<path ${sl(foldOp.toFixed(2), 1.3)} d="M${f(xi)} ${f(fy - 1)}Q${f(xm)} ${f(fy + sag)} ${f(xo)} ${f(fy - 3)}"/>`;
+        // obrys płata od boku (łagodny łuk górny i boczny), pokazuje szerokość i rozstaw
+        const cx = CX + k * B.center.x, rw = B.halfW * 0.9;
+        const yTop = lerp(B.top, B.center.y, 0.35);
+        s += `<path ${sl(0.16)} d="M${f(cx - k * rw * 0.15)} ${f(yTop)}Q${f(cx + k * rw)} ${f(yTop + 1)} ${f(cx + k * rw)} ${f(lerp(yTop, fy, 0.6))}"/>`;
+      }
+      // rowek
+      s += `<path ${sl((0.35 + 0.35 * B.cleft.depth).toFixed(2), 1.35)} d="M${CX} ${f(B.cleft.top)}Q${f(CX + 0.4)} ${f(lerp(B.cleft.top, yC, 0.6))} ${CX} ${f(yC + 1)}"/>`;
+      // dołek boczny
+      if (B.hollow.depth > 0.3) {
+        for (const k of [-1, 1]) {
+          const xh = CX + k * (rig.bodyWidthAt(B.hollow.y) - 2.2);
+          s += `<path ${sl(Math.min(0.4, 0.1 * B.hollow.depth).toFixed(2))} d="M${f(xh)} ${f(B.hollow.y - B.hollow.r * 0.6)}q${f(-k * 1.4)} ${f(B.hollow.r * 0.6)} 0 ${f(B.hollow.r * 1.2)}"/>`;
+        }
+      }
+    } else {
+      s += `<path ${sl(0.45, 1.3)} d="M${CX} ${f(lerp(yH, yC, 0.2))}V${f(yC + 1)}"/>`;
+    }
     return `<svg viewBox="0 -10 200 302" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100 ${grd}) scale(${f(rig.sc)}) translate(-100 ${-grd})">${s}</g></svg>`;
   }
 
@@ -2453,6 +2579,7 @@
     shadeHex,
     renderFront: (rig, dressed) => renderFrontStanding(rig, dressed ? 'dressed' : 'nude'),
     renderProfile: (rig, dressed) => renderProfileUnified(rig, dressed ? 'dressed' : 'nude', 'stoi'),
+    renderBack: (rig) => renderBackStanding(rig),
     renderMannequin: (rig, poseKey, sideView) => sideView ? renderProfileUnified(rig, 'kukla', poseKey) : renderMannequinFront(rig, poseKey),
     renderBustCardSVG,
     resolvePose,

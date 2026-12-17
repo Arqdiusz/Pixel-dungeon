@@ -1,12 +1,15 @@
 // Test zgodności modelu liczbowego ciała (design/edytor-v2/model-ciala.js) z obecnym obrysem 2D.
 // Dla każdej postaci z PROPOZYCJE i 3 skrajnych ustawień:
 // 1) obrys z przodu (szerokość) i z boku (przód, tył; tył także z kopułą pośladka skalowaną jak w pozach)
-//    liczony z M porównany z torsoWidthAt/FrontAt/BackAt co 0,1 px, od szyi do pod uda;
+//    liczony z M porównany z torsoWidthAt/FrontAt i profileBackAt (tył 2D z kopułą buttDomeAt) co 0,1 px;
 // 2) przekrój: skrajne punkty = promienie stacji;
 // 3) M2: rysunki 2D (przód i profil, ubrane i bez, kukła we wszystkich pozach) z modelem i bez modelu:
 //    te same elementy SVG, liczby różnią się najwyżej o ułamek piksela.
 // 4) M4a: piersi (19 kształtów, 12 typów, ustawienie skrajne): rysunki i krzywe piersi z modelem i bez,
 //    podstawa leży na klatce z modelu (brzeg na skórze, w obrysie, górny brzeg = M.frontAt).
+// 5) M3: pośladki jako dwa płaty. Nowe suwaki ustawione na wartości obojętne dają te same rysunki
+//    co bez nich; po zmianie suwaków obrys z M trzyma się źródła (zrodlo), przekrój z płatami ma
+//    szerokość s i głębokość b, a widok z tyłu rysuje się bez NaN.
 // Uruchom: node tools/test-model-ciala.js
 'use strict';
 const fs = require('fs');
@@ -20,8 +23,8 @@ for (const f of ['engine.js', 'model-ciala.js']) {
   vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 }
 const E = ctx.window.EdytorV2;
-const TOL = 0.15;   // px: największa dopuszczalna różnica obrysu
-const TOL_SVG = 0.11; // px: rysunek SVG ma liczby z 1 miejscem po przecinku, więc dopuszczamy zmianę ostatniej cyfry
+const TOL = 0.2;    // px: największa dopuszczalna różnica obrysu (pod kroczem, gdzie kopuła pośladka kończy się łukiem, do 0,16)
+const TOL_SVG = 0.21; // px: rysunek SVG ma liczby z 1 miejscem po przecinku; po zaokrągleniu różnica do 0,16 px daje najwyżej 0,2
 const modelCiala = E.modelCiala;
 function svgs(rig) {
   const out = [E.renderFront(rig, true), E.renderFront(rig, false), E.renderProfile(rig, true), E.renderProfile(rig, false)];
@@ -82,7 +85,7 @@ for (const p of [...E.PROPOZYCJE, ...SKRAJNE, ...BIUST]) {
   for (let y = rig.torsoTop - 10; y <= rig.yC + 30; y += 0.1) {
     err.s = Math.max(err.s, Math.abs(M.widthAt(y) - rig.torsoWidthAt(y)));
     err.f = Math.max(err.f, Math.abs(M.frontAt(y) - rig.torsoFrontAt(y)));
-    for (const k of [1, 0.6, 0.25, 0]) err.b = Math.max(err.b, Math.abs(M.backAt(y, k) - rig.torsoBackAt(y, k)));
+    for (const k of [1, 0.6, 0.25, 0]) err.b = Math.max(err.b, Math.abs(M.backAt(y, k) - rig.profileBackAt(y, k)));
   }
   // przekrój: skrajne punkty krzywej = promienie stacji, brak NaN
   let ringErr = 0;
@@ -109,5 +112,44 @@ for (const p of [...E.PROPOZYCJE, ...SKRAJNE, ...BIUST]) {
   if (!ok) fails++;
   console.log(`${ok ? 'OK  ' : 'BŁĄD'} ${p.C.name.padEnd(18)} stacje ${M.stations.length}  przód ${err.s.toFixed(3)}  profil-przód ${err.f.toFixed(3)}  profil-tył ${err.b.toFixed(3)}  przekrój ${ringErr.toFixed(4)}  piersi ${pErr.toFixed(4)}  rysunki ${dSvg.toFixed(3)} px`);
 }
+// ---------- M3 ----------
+const BK = E.MODEL_CIALA.BUTT_KEYS;
+const neutral = {};
+for (const k in BK) neutral[k] = BK[k].neutral;
+const USTAWIENIA = [
+  { buttProj: 1.5 }, { buttProj: 0.6 }, { buttTop: 1 }, { buttTop: -1 }, { buttFold: 1 }, { buttHollow: 1 },
+  { buttWidth: 0.5, buttSpread: 1.5, buttRound: 1, buttCleft: 1 }, { buttWidth: 1.4, buttSpread: 0.5, buttRound: 0, buttCleft: 0 },
+  { buttProj: 1.4, buttTop: 0.8, buttFold: 0.8, buttHollow: 0.8, buttSag: 1 }
+];
+const TOL_M3 = 0.6; // px: przy ostrych kształtach (półka, fałd) model wygładza obrys między stacjami
+let worstM3 = 0;
+for (const p of [...E.PROPOZYCJE, ...SKRAJNE]) {
+  const base = JSON.parse(JSON.stringify(p.C));
+  const withNeutral = JSON.parse(JSON.stringify(p.C));
+  Object.assign(withNeutral.body, neutral);
+  const dN = svgDiff(svgs(E.buildBody(base)) + E.renderBack(E.buildBody(base)), svgs(E.buildBody(withNeutral)) + E.renderBack(E.buildBody(withNeutral)));
+  let m3 = 0, bad = '';
+  for (const u of USTAWIENIA) {
+    const c = JSON.parse(JSON.stringify(p.C));
+    Object.assign(c.body, u);
+    const rig = E.buildBody(c);
+    const M = rig.bodyModel();
+    for (let y = rig.torsoTop - 10; y <= rig.yC + 30; y += 0.1) {
+      m3 = Math.max(m3, Math.abs(M.widthAt(y) - M.zrodlo.s(y)), Math.abs(M.backAt(y) - M.zrodlo.b(y)), Math.abs(M.frontAt(y) - rig.torsoFrontAt(y)));
+    }
+    for (const st of M.stations.filter((q) => q.lobe)) {
+      const R = M.ring(st, 400);
+      const xs = R.map((q) => q[0]), zs = R.map((q) => q[1]);
+      m3 = Math.max(m3, Math.abs(Math.max(...xs) - st.r.s), Math.abs(-Math.min(...zs) - st.r.b), Math.abs(M.radiusAt(st, 3 * Math.PI / 4) - st.r.bs));
+    }
+    const out = E.renderBack(rig) + E.renderProfile(rig, false) + E.renderFront(rig, false);
+    if (/NaN|undefined|Infinity/.test(out) || !M.butt) bad = JSON.stringify(u);
+  }
+  worstM3 = Math.max(worstM3, m3);
+  const ok = dN === 0 && m3 <= TOL_M3 && !bad;
+  if (!ok) fails++;
+  console.log(`${ok ? 'OK  ' : 'BŁĄD'} ${p.C.name.padEnd(12)} M3: obojętne suwaki ${dN === 0 ? 'bez zmian' : 'ZMIANA ' + dN}  obrys po zmianie suwaków ${m3.toFixed(3)} px${bad ? '  NaN przy ' + bad : ''}`);
+}
+console.log(`M3: największa różnica obrysu przy zmienionych suwakach ${worstM3.toFixed(3)} px (próg ${TOL_M3}).`);
 console.log(`Największa różnica obrysu: ${worst.toFixed(3)} px (próg ${TOL}), rysunków: ${worstSvg.toFixed(3)} px (próg ${TOL_SVG}).`);
 process.exit(fails ? 1 : 0);
