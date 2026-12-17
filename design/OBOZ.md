@@ -2,6 +2,36 @@
 
 Ustalenia z rozmowy (grudzień 2026). Wdrożenie dopiero po zatwierdzeniu planu.
 
+## Decyzje z 17.12.2026: odpoczynek i okno Obóz (jeszcze niewdrożone)
+
+Zatwierdził Arek, na podstawie propozycji v2. Zastępują dotychczasowe zasady ryzyka i odpoczynku tam, gdzie są sprzeczne.
+
+### Ryzyko napadu godzinowe
+- Ryzyko liczone godzina po godzinie: p = 1 − ∏(1 − r_i), r_i = baza × pora_i × zestaw. Pora liczona dla każdej godziny osobno.
+- Baza na godzinę: pole 0,5%, las 0,8%, wioska, strażnica i młyn 0%.
+- Pora: poranek i dzień ×1, wieczór ×1,5, noc ×2 (poranek 6–12, dzień 12–18, wieczór 18–22, noc 22–6).
+- Zestaw: P1 ×1, P2 ×0,75, P3 ×0,5 (zamiast odejmowania 0,5 pp na poziom).
+- Limit 10% na jeden odpoczynek.
+- Napad nadal przerywa sen po 1 godzinie. Drugi napad po obronie: ryzyko pozostałych godzin ×0,5.
+
+### Tryby odpoczynku (cztery, bez czuwania)
+| Tryb | Czas | Łyki we flaszkach |
+|---|---|---|
+| Drzemka | 1 h | brak (zmiana: dziś każdy odpoczynek dodaje łyk) |
+| Postój | 2 h | +1 |
+| Nocleg | stałe 8 h | do pełna |
+| Do pełna | tyle godzin, ile brakuje (`fullRestHours`) | do pełna tylko od 6 h, krócej +1 |
+
+### Głodny
+W każdym trybie jak odpoczynek awaryjny (`_emergencyRest`): stamina do pełna, Chaber ustawiony na 50% (także w dół), życie i moc bez zmian. Okno pokazuje to przed decyzją.
+
+### Okno Obóz
+- Jedna przewijana kolumna (w poziomie dwie: stan i odpoczynek / posiłki i gotowanie), bez zakładek.
+- Wybór trybu przez zaznaczenie, potem przycisk „Odpocznij" (dwa dotknięcia). Przy każdym trybie widoczne ryzyko.
+- Podgląd skutków przed decyzją: godzina końca, zyski zasobów, łyki, ryzyko całego odpoczynku, bonus z posiłku i sytość po odpoczynku. Dla głodnego inny zestaw i linia „Głodny: życie się nie goi".
+- Ekran końca obozowania jako podsumowanie (godziny, zyski, flaszki, bonus, sytość).
+- Bez zmian: ceny przepisów 8 / 6 / 5 monet, ulepszenie obozu 12 i 24 monety, stawki godzinowe zestawu.
+
 ## Wdrożone w v46.0: posiłki 2 (ustalenia z 8.12.2026)
 
 Zastępuje starsze zasady niżej tam, gdzie są sprzeczne. Cel: prosto, czytelnie, posiłki rzadkie i cenne, bez ciągłego zbierania.

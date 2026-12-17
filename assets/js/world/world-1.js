@@ -603,14 +603,31 @@ function useExit(e) {
   detectEnemies();
 }
 
+// Ryzyko napadu na obóz (model v2): liczone co godzinę, p = 1 − ∏(1 − r_i),
+// r_i = baza miejsca × mnożnik pory tej godziny × mnożnik zestawu. Wynik w %, najwyżej 10%.
+const RYZYKO_BAZA = { forest: 0.8, village: 0, tower: 0, mill: 0 }; // % na godzinę, reszta: pole
+const RYZYKO_POLE = 0.5;
+const RYZYKO_PORA = { Poranek: 1, Dzień: 1, Wieczór: 1.5, Noc: 2 };
+const RYZYKO_ZESTAW = [1, 0.75, 0.5]; // P1, P2, P3
+const RYZYKO_LIMIT = 10;
+
+function phaseAt(minutes) {
+  let h = Math.floor(minutes / 60) % 24;
+  return h >= 6 && h < 12 ? 'Poranek' : h >= 12 && h < 18 ? 'Dzień' : h >= 18 && h < 22 ? 'Wieczór' : 'Noc';
+}
+
+function campRisk(mapId, startMinuta, godziny, poziom) {
+  let baza = mapId in RYZYKO_BAZA ? RYZYKO_BAZA[mapId] : RYZYKO_POLE,
+    zestaw = RYZYKO_ZESTAW[Math.min(3, Math.max(1, poziom)) - 1],
+    spokoj = 1;
+  for (let i = 0; i < Math.ceil(godziny); i++)
+    spokoj *= 1 - (baza * RYZYKO_PORA[phaseAt(startMinuta + i * 60)] * zestaw) / 100;
+  return Math.min(RYZYKO_LIMIT, Math.round((1 - spokoj) * 1000) / 10);
+}
+
+// Zgodność ze starymi wywołaniami (okno Obóz): ryzyko jednej godziny od teraz, w %.
 function campRiskAt(id = S.map) {
-  if (['village', 'tower', 'mill'].includes(id)) return 0;
-  return Math.max(
-    0,
-    (id === 'forest' ? 3 : 2) +
-      (['Wieczór', 'Noc'].includes(timePhase()) ? 2 : 0) -
-      (S.p.camp.level - 1) * 0.5,
-  );
+  return campRisk(id, S.minutes, 1, S.p.camp.level);
 }
 
 function hourlyRates() {
@@ -715,7 +732,7 @@ function restAtCamp(mode = 'short') {
   };
   history = [];
   pending = null;
-  if (rng(1, 10000) / 100 <= campRiskAt()) {
+  if (rng(1, 10000) / 100 <= campRisk(S.map, S.minutes, hours, S.p.camp.level)) {
     addTime(60);
     S.campSession = { ...point, stage: 'firstFight', secondaryUsed: false };
     enterCampBattle(false);
@@ -753,7 +770,7 @@ function fullRecoveryAfterDefense() {
     finishCamp('Pełnia sił.');
     return;
   }
-  if (!cs.secondaryUsed && rng(1, 10000) / 100 <= campRiskAt(cs.map) / 2) {
+  if (!cs.secondaryUsed && rng(1, 10000) / 100 <= campRisk(cs.map, S.minutes, hours, S.p.camp.level) / 2) {
     cs.secondaryUsed = true;
     cs.stage = 'secondFight';
     let elapsed = Math.max(0, Math.min(hours - 1, Math.floor(hours / 2)));
