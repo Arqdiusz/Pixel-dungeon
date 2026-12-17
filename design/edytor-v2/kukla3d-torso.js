@@ -109,10 +109,40 @@
     return { buttCorr: buttCorr, lumbarCorr: lumbarCorr };
   }
 
+  // K1a (decyzja D1): kąty póz jak na arkuszach wzorcowych, tylko w kukle 3D.
+  // POSES w engine.js i edytor 2D bez zmian; korekty użytkownika (rig.poseJoints) dodają się jak w 2D.
+  // Na czworaka: tułów mniej pochylony (barki trochę wyżej niż biodra), proste ręce pionowo pod barkami,
+  // głowa uniesiona, patrzy w przód.
+  const POSE_3D_FIX = {
+    czworaka: { tp: 55, gp: -47, armW: [0, 0], el: [0, 0] }
+  };
+
+  function applyPose3DFix(p, rig, poseKey) {
+    const fix = POSE_3D_FIX[poseKey];
+    if (!fix) return p;
+    const pj = rig && rig.poseJoints && typeof rig.poseJoints === 'object' && !Array.isArray(rig.poseJoints)
+      ? rig.poseJoints
+      : null;
+    const out = Object.assign({}, p);
+    for (const k of Object.keys(fix)) {
+      const v = fix[k];
+      const d = pj ? pj[k] : undefined;
+      if (Array.isArray(v)) {
+        out[k] = [
+          v[0] + (Array.isArray(d) ? num(d[0], 0) : 0),
+          v[1] + (Array.isArray(d) ? num(d[1], 0) : 0)
+        ];
+      } else {
+        out[k] = v + num(d, 0);
+      }
+    }
+    return out;
+  }
+
   function resolvePoseSafe(E2, rig, poseKey) {
     if (typeof E2.resolvePose === 'function') {
       const p = E2.resolvePose(rig, poseKey);
-      if (p) return p;
+      if (p) return applyPose3DFix(p, rig, poseKey);
     }
     return {
       n: poseKey || 'stoj',
@@ -173,7 +203,7 @@
     const ang0 = (Math.abs(tp) < 1 || isLying)
       ? tp
       : isAllFours
-        ? tp * 0.88
+        ? tp + 22   // miednica pochylona do przodu (krzyż prawie poziomo), lędźwie wklęsłe aż do klatki
         : poseKey === 'schylanie'
           ? tp * 0.75
           : tp * 0.82;
@@ -338,12 +368,16 @@
         const wristFloorY = targetFloorY + 3.5;
         const dy = sh[1] - wristFloorY;
         const maxReach = Math.max(8, upperArmLen + foreArmLen - 1);
+        // K1a: ręka prosta jak na arkuszu. Gdy bark jest niżej niż długość ręki, dłoń wysuwa się
+        // przed bark (ręka lekko skośna), zamiast zginać łokieć w tył.
         const targetD = clamp(dy, 12, maxReach);
-        const cosHalf = clamp(targetD / (upperArmLen + foreArmLen), 0.25, 0.999);
-        const bendOff = Math.sqrt(Math.max(0, 1 - cosHalf * cosHalf)) * upperArmLen;
-        // Łokieć cofnięty w -Z (naturalne ugięcie ludzkiego łokcia), dłoń bezpośrednio pod barkiem na podłodze
-        arm.elbow.pos = [sh[0] + arm.shoulder.sideK * bendOff * 0.12, sh[1] - targetD * 0.5, sh[2] - bendOff];
-        arm.wrist.pos = [sh[0], wristFloorY, sh[2] + 1.5];
+        const fwdOff = Math.sqrt(Math.max(0, maxReach * maxReach - targetD * targetD));
+        arm.wrist.pos = [sh[0], wristFloorY, sh[2] + 1.5 + fwdOff];
+        arm.elbow.pos = [
+          sh[0],
+          lerp(sh[1], wristFloorY, upperArmLen / (upperArmLen + foreArmLen)),
+          lerp(sh[2], arm.wrist.pos[2], upperArmLen / (upperArmLen + foreArmLen))
+        ];
       }
     }
 
@@ -755,8 +789,14 @@
     // P.6: w pozach ze zgiętym biodrem pośladek jest dłuższy (rozciąga się nad udem).
     // Kopuła na krzyżu przechodzi za biodro tylko przy mocno pochylonym tułowiu
     // (Pochylenie, Na czworaka); w Kucaniu tułów stoi prawie pionowo i pośladek zostaje z tyłu.
-    const pitchK = sstep(30, 75, Math.abs(num(skel.P0 && skel.P0.tp, 0))) * flexK;
-    const extDrop = Math.max(8, 12 + num(rig.buttSag, 0) * 5) * (1 + 1.1 * pitchK);
+    // Na czworaka pochylenie liczymy po miednicy (pierwszy węzeł kręgosłupa), bo tułów jest wygięty w lędźwiach.
+    const pitchDeg = skel.isAllFours && skel.spine && skel.spine[0]
+      ? Math.max(Math.abs(num(skel.P0 && skel.P0.tp, 0)), Math.abs(num(skel.spine[0].angDeg, 0)))
+      : Math.abs(num(skel.P0 && skel.P0.tp, 0));
+    const pitchK = sstep(30, 75, pitchDeg) * flexK;
+    // Na czworaka: pośladek wynika z miednicy i góry uda, nie zwisa po udzie jak balon (AF = 0 w innych pozach).
+    const AF = skel.isAllFours ? pitchK : 0;
+    const extDrop = Math.max(8, 12 + num(rig.buttSag, 0) * 5) * (1 + 1.1 * pitchK * (1 - 0.55 * AF));
     const EXT_T = [1.0, 0.93, 0.84, 0.74, 0.63, 0.52, 0.41, 0.3, 0.19, 0.09];   // od najniższego (fałd) w górę, ułamek extDrop
     const SEG = 24;
     const rings = [];
@@ -777,7 +817,7 @@
       // extT: 0 = w kroczu i wyżej, 1 = na fałdzie pośladkowym (najniższy pierścień)
       const e = num(extT, 0);
       const frontK = 1 - 0.78 * (1 - 0.6 * pitchK) * sstep(0, 0.7, e);        // przód chowa się między udami
-      const sideK2 = (1 - 0.22 * e * e) * (1 - 0.3 * pitchK * sstep(0.3, 1, e));   // boki schodzą do środka (przy pochyleniu bardziej: pośladek zwęża się ku udom)
+      const sideK2 = (1 - 0.22 * e * e) * (1 - 0.3 * pitchK * (1 - 0.6 * AF) * sstep(0.3, 1, e));   // boki schodzą do środka (przy pochyleniu bardziej: pośladek zwęża się ku udom)
       // Koniec bryły zaokrąglony jak półkula (bez płaskiego denka): od e = 0.55 promienie maleją po ćwiartce koła.
       const endU = clamp((e - lerp(0.55, 0.3, pitchK)) / lerp(0.45, 0.7, pitchK), 0, 1);
       // Przy pochylonym tułowiu koniec bryły też domykamy (prawie jak w staniu), żeby nie sterczał z tyłu uda jak płaski klocek.
@@ -823,15 +863,16 @@
       let rzB = backAt(y);
       if (pitchK > 0) {
         if (extT === undefined) {
-          const keep = 1 - 0.3 * pitchK * sstep(yW, lerp(yW, yC, 0.6), y);
+          const keep = 1 - lerp(0.3, 0.05, AF) * pitchK * sstep(yW, lerp(yW, yC, 0.6), y);
           rzB = bWaistRef + (rzB - bWaistRef) * keep;
         } else {
-          const atC = bWaistRef + (backAt(yC) - bWaistRef) * (1 - 0.3 * pitchK);
+          const atC = bWaistRef + (backAt(yC) - bWaistRef) * (1 - lerp(0.3, 0.05, AF) * pitchK);
           const peak = Math.max(buttPeak, rzB) * 1.05;
           const thighBack = num(rig.thighR0, 12) * 0.95;
-          const bent = extT < 0.4
-            ? lerp(atC, peak, Math.sin(Math.PI * 0.5 * extT / 0.4))
-            : thighBack + (peak - thighBack) * Math.sqrt(Math.max(0, 1 - Math.pow((extT - 0.4) / 0.6, 2)));   // ćwiartka koła: obły łuk w tył uda, bez pionowej ścianki
+          const tPk = lerp(0.4, 0.22, AF);
+          const bent = extT < tPk
+            ? lerp(atC, peak, Math.sin(Math.PI * 0.5 * extT / tPk))
+            : thighBack + (peak - thighBack) * Math.sqrt(Math.max(0, 1 - Math.pow((extT - tPk) / (1 - tPk), 2)));   // ćwiartka koła: obły łuk w tył uda, bez pionowej ścianki
           rzB = lerp(rzB, bent, pitchK);
         }
       }
@@ -864,7 +905,8 @@
     }
     const P0b = crotchNode.pos;
     const P1b = vAdd(P0b, vScale(negUp, extDrop * 0.4));
-    const P2b = vAdd([0, thighStart[1], thighStart[2]], vScale([0, thighDir[1], thighDir[2]], extDrop * 0.95));
+    const pDir = AF > 0 ? vScale(vAdd(vScale(thighDir, 1 - 0.5 * AF), vScale(negUp, 0.5 * AF)), 1) : thighDir;
+    const P2b = vAdd([0, thighStart[1], thighStart[2]], vScale([0, pDir[1], pDir[2]], extDrop * 0.95));
     function pathAt(t) {
       const straight = vAdd(P0b, vScale(negUp, extDrop * t));
       const u = 1 - t;
