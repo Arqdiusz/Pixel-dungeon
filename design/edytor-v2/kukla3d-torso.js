@@ -61,7 +61,8 @@
   // a ankDeg to zgięcie kostki względem goleni (ta sama konwencja co w 2D: fDir = kA + 90 - ank).
   // Uniesienie pięty (stopa na palcach): cała stopa obraca się palcami w dół, a palce zginają się
   // w stawie śródstopia z powrotem płasko (toeBend), więc stopa opiera się na palcach i śródstopiu.
-  const FOOT_HEEL_LIFT = { kucanie: 26 };
+  // Na czworaka: stopa na palcach jak na wzorcu (podeszwa w tył, palce podwinięte płasko na podłodze).
+  const FOOT_HEEL_LIFT = { kucanie: 26, czworaka: 75 };
   const FOOT_BALL_F = 0.70;
 
   function footDims(rig) {
@@ -91,6 +92,17 @@
     return vAdd(pivot, vAdd(vScale(toeFwd, f - fb), vScale(toeDown, d - dims.footH)));
   }
 
+  // Długość ręki w kukle 3D (bark–nadgarstek). W 2D rig.armLen sięga 14 j. poniżej krocza, co w 3D (z dłonią)
+  // daje za długie ręce; tu domyślnie nadgarstek na wysokości krocza, jak u człowieka.
+  // Suwak C.body.armLen3d (0,85–1,15) mnoży tę długość; edytor 2D go nie używa.
+  function armLen3D(rig) {
+    const body = (rig && rig.C && rig.C.body) || {};
+    const base = num(rig.yC, 160) - num(rig.shY, num(rig.yS, 102));
+    const k = clamp(num(body.armLen3d, 1), 0.8, 1.2);
+    return base > 20 ? base * k : num(rig.armLen, 76) * k;
+  }
+
+  K3D.armLen3D = armLen3D;
   K3D.footDims = footDims;
   K3D.footPoint = footPoint;
 
@@ -114,7 +126,7 @@
   // Na czworaka: tułów mniej pochylony (barki trochę wyżej niż biodra), proste ręce pionowo pod barkami,
   // głowa uniesiona, patrzy w przód.
   const POSE_3D_FIX = {
-    czworaka: { tp: 55, gp: -47, armW: [0, 0], el: [0, 0] }
+    czworaka: { tp: 63, gp: -67, armW: [0, 0], el: [0, 0], kn: [105, 105], ank: [-99, -99] }
   };
 
   function applyPose3DFix(p, rig, poseKey) {
@@ -176,7 +188,7 @@
     const shY = num(rig.shY, num(rig.yS, 102));
     const shX = num(rig.shX, 18);
     const armR = num(rig.armR, 6);
-    const armLen = num(rig.armLen, 76);
+    const armLen = armLen3D(rig);
     const thighR0 = num(rig.thighR0, 12);
     const gap = num(rig.gap, 1.5);
     const headH = num(rig.headH, 34);
@@ -406,7 +418,7 @@
         legRData.ankle.pos[1] - (isAllFours ? footDrop * 0.65 : footDrop)
       );
     const minContactY = isAllFours
-      ? Math.min(kneeFloorY, armLData.wrist.pos[1] - 3.5, armRData.wrist.pos[1] - 3.5)
+      ? Math.min(kneeFloorY, armLData.wrist.pos[1] - 3.5, armRData.wrist.pos[1] - 3.5, minFootBottom)
       : minFootBottom;
     // Leżenie na plecach: podłogi dotyka tył tułowia (lub pośladek), nie stopy.
     let lyingContactY = minContactY;
@@ -795,7 +807,7 @@
       : Math.abs(num(skel.P0 && skel.P0.tp, 0));
     const pitchK = sstep(30, 75, pitchDeg) * flexK;
     // Na czworaka: pośladek wynika z miednicy i góry uda, nie zwisa po udzie jak balon (AF = 0 w innych pozach).
-    const AF = skel.isAllFours ? pitchK : 0;
+    const AF = skel.isAllFours ? 1 : 0;
     const extDrop = Math.max(8, 12 + num(rig.buttSag, 0) * 5) * (1 + 1.1 * pitchK * (1 - 0.55 * AF));
     const EXT_T = [1.0, 0.93, 0.84, 0.74, 0.63, 0.52, 0.41, 0.3, 0.19, 0.09];   // od najniższego (fałd) w górę, ułamek extDrop
     const SEG = 24;
@@ -803,7 +815,7 @@
     // Poprawka 1 (POPRAWKI-POZ): przy pochylonym tułowiu (Pochylenie, Na czworaka) kopuła pośladka leży
     // w pierścieniach pod kroczem, a pierścienie tułowia od krocza w górę to już grzbiet (krzyż).
     // Tam nie ma ani rowka, ani dwóch półkul pośladka: grzbiet jest gładki. 0 = stanie/kucanie, 1 = pochylenie.
-    const cleftCut = sstep(0.15, 0.6, pitchK);
+    const cleftCut = Math.max(sstep(0.15, 0.6, pitchK), AF);
 
     function ringFromFrame(center, right, fwd, rx, rzF, rzB, y2d, extT) {
       const ring = [];
@@ -813,7 +825,7 @@
       const lumbarZone = y2d !== null
         ? Math.exp(-Math.pow((y2d - lerp(yW, yH, 0.42)) / Math.max(6, (yH - yW) * 0.5), 2))
         : 0;
-      const rzBeff = Math.max(2, rzB + flexK * lumbarZone * (1.5 - 2.8 * (corr.lumbarCorr - 1)));
+      const rzBeff = Math.max(2, rzB + (1 - AF) * flexK * lumbarZone * (1.5 - 2.8 * (corr.lumbarCorr - 1)));
       // extT: 0 = w kroczu i wyżej, 1 = na fałdzie pośladkowym (najniższy pierścień)
       const e = num(extT, 0);
       const frontK = 1 - 0.78 * (1 - 0.6 * pitchK) * sstep(0, 0.7, e);        // przód chowa się między udami
@@ -822,22 +834,27 @@
       const endU = clamp((e - lerp(0.55, 0.3, pitchK)) / lerp(0.45, 0.7, pitchK), 0, 1);
       // Przy pochylonym tułowiu koniec bryły też domykamy (prawie jak w staniu), żeby nie sterczał z tyłu uda jak płaski klocek.
       const roundK = lerp(Math.max(0.22, Math.sqrt(1 - endU * endU)), 1, 0);
-      const lowK = roundK;
+      const lowK = lerp(roundK, 1, AF);
       const cleftK = 0.16 + 0.20 * sstep(0, 1, e);         // rowek między pośladkami pogłębia się w dół
 
       for (let j = 0; j < SEG; j++) {
         const theta = (j / SEG) * Math.PI * 2;
         const c = Math.cos(theta);
         const s = Math.sin(theta);
-        const lx = rx * sideK2 * lerp(1, roundK, 0.75) * c;
+        // Na czworaka od tyłu: pośladek szeroki i okrągły (najszerszy w połowie), każda półkula nad swoim udem,
+        // zamiast zwężać się do kolan jak odwrócone serce.
+        const wAF = (1 + 0.10 * Math.sin(Math.PI * clamp(e / 0.75, 0, 1))) * (1 - 0.12 * sstep(0.7, 1, e));
+        const lx = AF > 0 ? rx * lerp(sideK2 * lerp(1, roundK, 0.75), wAF, AF) * c : rx * sideK2 * lerp(1, roundK, 0.75) * c;
         let lz;
         if (s >= 0) {
           lz = rzF * frontK * s;
         } else {
           const bz = Math.max(buttZone * (1 - cleftCut), sstep(0, 0.3, e));
+          const lobeK = lerp(0.14, 0.22, AF);
+          const cleftAF = lerp(cleftK, 0.18 + 0.42 * sstep(0, 1, e), AF);
           const gluteShape = 1 + bz * (-s) * (
-            0.14 * Math.sin(Math.PI * Math.min(1, Math.abs(c) * 1.4)) -
-            cleftK * Math.pow(1 - Math.abs(c), 3)
+            lobeK * Math.sin(Math.PI * Math.min(1, Math.abs(c) * 1.4)) -
+            cleftAF * Math.pow(1 - Math.abs(c), lerp(3, 2.4, AF))
           );
           lz = rzBeff * lowK * s * gluteShape;
         }
@@ -905,13 +922,83 @@
     }
     const P0b = crotchNode.pos;
     const P1b = vAdd(P0b, vScale(negUp, extDrop * 0.4));
-    const pDir = AF > 0 ? vScale(vAdd(vScale(thighDir, 1 - 0.5 * AF), vScale(negUp, 0.5 * AF)), 1) : thighDir;
+    const pDir = thighDir;
     const P2b = vAdd([0, thighStart[1], thighStart[2]], vScale([0, pDir[1], pDir[2]], extDrop * 0.95));
     function pathAt(t) {
       const straight = vAdd(P0b, vScale(negUp, extDrop * t));
       const u = 1 - t;
       const bez = vAdd(vAdd(vScale(P0b, u * u), vScale(P1b, 2 * u * t)), vScale(P2b, t * t));
       return [straight[0], lerp(straight[1], bez[1], pitchK), lerp(straight[2], bez[2], pitchK)];
+    }
+    // Na czworaka: linia grzbietu z jednej krzywej (profil YZ) od łopatek przez dołek w krzyżu,
+    // szczyt pośladka nad biodrem, tył pośladka, aż do tyłu uda. Tył każdego pierścienia
+    // (rzB) sięga dokładnie do tej krzywej, więc grzbiet i pośladek są jedną bryłą, bez garbu i bez „piłki”.
+    let dorsal = null;
+    let cheekSpec = null;
+    if (AF > 0 && an.hipL && an.hipR) {
+      const thighR = num(rig.thighR0, 12);
+      const thighLen = Math.max(18, num(rig.yK, 214) - yC + 2);
+      const H = [0, thighStart[1], thighStart[2]];
+      const back = function (y) {
+        const nd = skel.spineAt(y);
+        const b = backAt(y);
+        return [0, nd.pos[1] - nd.fwd[1] * b, nd.pos[2] - nd.fwd[2] * b];
+      };
+      const bC = backAt(yC);
+      const bPk = Math.max(buttPeak, bC);
+      const dz = [0, thighDir[1], thighDir[2]];   // oś uda (w dół)
+      const bz = [0, dz[2], -dz[1]];               // prostopadle do uda, w przód
+      // Grzbiet: od karku prosto do szczytu pośladka, z łagodnym dołkiem w krzyżu (bez garbu na łopatkach).
+      const N0 = back(torsoTop);
+      const Bt = [0, H[1] + bC * 1.05, H[2] - bPk * 0.30];             // szczyt pośladka nad biodrem
+      const L = [0, Bt[1] - N0[1], Bt[2] - N0[2]];
+      const Ll = Math.hypot(L[1], L[2]) || 1;
+      const inward = [0, -L[2] / Ll, L[1] / Ll];                          // prostopadle do linii grzbietu
+      const inwardK = inward[1] > 0 ? -1 : 1;                             // w stronę ciała (w dół)
+      const sag = Ll * 0.07;
+      const pts = [N0];
+      for (const f of [0.2, 0.4, 0.58, 0.72, 0.86]) {
+        const w = Math.sin(Math.PI * Math.pow(f, 1.4)) * sag;
+        pts.push([0, lerp(N0[1], Bt[1], f) + inward[1] * inwardK * w, lerp(N0[2], Bt[2], f) + inward[2] * inwardK * w]);
+      }
+      pts.push(
+        Bt,
+        [0, H[1] + bC * 0.55, H[2] - bPk * 0.62],
+        [0, H[1] + bC * 0.05, H[2] - bPk * 0.70],                       // rdzeń miednicy (półkule pośladka są osobno)
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.22)), vScale(bz, -thighR * 0.95)),
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.32)), vScale(bz, -thighR * 0.90)),
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.48)), vScale(bz, -thighR * 0.98)),   // tył uda
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.75)), vScale(bz, -thighR * 0.90))
+      );
+      // Catmull-Rom: gładka łamana gęsto próbkowana
+      dorsal = [];
+      for (let i = 0; i + 1 < pts.length; i++) {
+        const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+        for (let k = 0; k < 8; k++) {
+          const u = k / 8, u2 = u * u, u3 = u2 * u;
+          const f = function (a, b, c, d) { return 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (-a + 3 * b - 3 * c + d) * u3); };
+          dorsal.push([0, f(p0[1], p1[1], p2[1], p3[1]), f(p0[2], p1[2], p2[2], p3[2])]);
+        }
+      }
+      dorsal.push(pts[pts.length - 1]);
+      cheekSpec = { H: H, bC: bC, bPk: bPk, thighR: thighR, Bt: Bt };
+    }
+    // Odległość od środka pierścienia do krzywej grzbietu wzdłuż -fwd (tył pierścienia); null = brak przecięcia.
+    function dorsalDist(c, fwd) {
+      if (!dorsal) return null;
+      const dy = -fwd[1], dzz = -fwd[2];
+      let best = null;
+      for (let i = 0; i + 1 < dorsal.length; i++) {
+        const a = dorsal[i], b = dorsal[i + 1];
+        const ey = b[1] - a[1], ez = b[2] - a[2];
+        const den = dy * ez - dzz * ey;
+        if (Math.abs(den) < 1e-9) continue;
+        const wy = a[1] - c[1], wz = a[2] - c[2];
+        const t = (wy * ez - wz * ey) / den;
+        const u = (wy * dzz - wz * dy) / den;
+        if (t > 0.5 && u >= 0 && u <= 1 && (best === null || t < best)) best = t;
+      }
+      return best;
     }
     const extUp = EXT_T.slice().reverse();      // od krocza w dół
     const extRings = [];
@@ -927,6 +1014,8 @@
       const fwd = [0, -up[2], up[1]];        // right × up, right = +X
       const y = yC + extDrop * t / (1 + 1.1 * pitchK);
       const sec = sectionAt(y, t);
+      const dd = dorsalDist(pos, fwd);
+      if (dd !== null) sec.rzB = lerp(sec.rzB, dd, AF);
       extRings.push(ringFromFrame(pos, crotchNode.right, fwd, sec.rx, sec.rzF, sec.rzB, y, t));
     }
     for (let k = extRings.length - 1; k >= 0; k--) rings.push(extRings[k]);
@@ -943,6 +1032,8 @@
       if (y >= cleftTopY) cleftRings.push(EXT_T.length + i);
       const node = skel.spineAt(y);
       const sec = sectionAt(y);
+      const dd = dorsalDist(node.pos, node.fwd);
+      if (dd !== null) sec.rzB = lerp(sec.rzB, dd, AF);
       rings.push(ringFromFrame(node.pos, node.right, node.fwd, sec.rx, sec.rzF, sec.rzB, y, 0));
     }
 
@@ -992,7 +1083,7 @@
     }
 
     const inkEdges = [];
-    for (let k = 0; k + 1 < cleftRings.length; k++) {
+    for (let k = 0; !cheekSpec && k + 1 < cleftRings.length; k++) {
       if (cleftRings[k + 1] !== cleftRings[k] + 1) break;
       for (let r = cleftRings[k] * Q; r < cleftRings[k + 1] * Q; r++) {
         inkEdges.push([r * SEGQ + cleftJ * Q, (r + 1) * SEGQ + cleftJ * Q]);
@@ -1011,6 +1102,62 @@
       zBias: 0,
       opacity: 1
     }];
+
+    // Na czworaka: pośladek to dwie półkule, każda nad swoim udem. Ich obrys tworzy rowek między nimi
+    // i fałd w miejscu przejścia w udo; góra półkul wtapia się w krzyż bez kreski (noInkVerts).
+    if (cheekSpec) {
+      const cs = cheekSpec;
+      const wHipC = typeof rig.torsoWidthAt === 'function' ? num(rig.torsoWidthAt(yH), 16) : 16;
+      const rxC = Math.max(wHipC * 0.56, cs.thighR * 1.05);
+      const ryC = cs.bC * 1.05;
+      const rzC = cs.bPk * 0.56;
+      const cy = cs.H[1] - cs.bC * 0.08;
+      const cz = cs.H[2] - cs.bPk * 0.46;
+      const segU = 20 * Q, segV = 12 * Q;
+      for (const sideK of [-1, 1]) {
+        const cx = sideK * rxC * 0.80;
+        const rs = [];
+        const noInk = [];
+        let vi = 0;
+        rs.push([[cx, cy - ryC, cz]]); vi += 1;
+        for (let iv = 1; iv < segV; iv++) {
+          const phi = -Math.PI * 0.5 + (iv / segV) * Math.PI;
+          const sp = Math.sin(phi), cp = Math.cos(phi);
+          const ring = [];
+          for (let iu = 0; iu < segU; iu++) {
+            const th = (iu / segU) * Math.PI * 2;
+            const lx = Math.cos(th), lz = -Math.sin(th);   // lz > 0: w przód (pod krzyż), lz < 0: w tył
+            // Spód półkuli lekko spłaszczony i podwinięty ku udu (fałd), tył najbardziej wypukły.
+            // Kształt brzoskwini: najszersza i najgłębsza poniżej środka, góra wąska i płytka (wtapia się w krzyż).
+            const up = Math.max(0, sp);
+            const wK = 1 - 0.28 * up * up;
+            const dK = lz > 0 ? 1.25 : 1 - 0.45 * up * up;
+            const pt = [cx + rxC * cp * lx * wK, cy + ryC * sp, cz + rzC * cp * lz * dK];
+            ring.push(pt);
+            // bez kreski: góra i przód (tam, gdzie półkula wchodzi w krzyż i miednicę)
+            if (sp > -0.15 && (lz > -0.35 || sp > 0.55)) noInk.push(vi);
+            vi++;
+          }
+          rs.push(ring);
+        }
+        rs.push([[cx, cy + ryC, cz]]); noInk.push(vi);
+        const m = loftFn(rs, { capStart: false, capEnd: false, part: 'butt', color: skin, stroke: stroke });
+        if (m && Array.isArray(m.verts) && m.verts.length) {
+          meshes.push({
+            part: 'butt',
+            color: skin,
+            stroke: stroke,
+            verts: m.verts,
+            faces: m.faces,
+            noInkVerts: noInk,
+            flat: false,
+            doubleSided: false,
+            zBias: 0,
+            opacity: 1
+          });
+        }
+      }
+    }
 
     if (skel.bench) {
       const b = skel.bench;
