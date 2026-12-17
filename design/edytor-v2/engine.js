@@ -319,6 +319,38 @@
     };
   }
 
+  // M4a (MODEL-CIALA.md 4.3): podstawa piersi na klatce. Pierś = podstawa (owal na powierzchni klatki:
+  // górny brzeg pod obojczykiem, fałd podpiersiowy, szerokość z przodu) + objętość (wysokość szczytu h nad klatką
+  // i reszta liczb z computeBreastSpec). frontAt = głębokość klatki z przodu w funkcji y: z modelu ciała
+  // (model-ciala.js, M.podstawaPiersi), a bez modelu z torsoFrontAt. Liczby jak dawniej w krzywych piersi.
+  function breastBaseOn(rig, sp, frontAt) {
+    const yTop = rig.yA + sp.yTopOffset;
+    const yBot = rig.yA + sp.yBotOffset;
+    const yApex = rig.yA + sp.yApexOffset;
+    // Przy zwisie dolna część piersi opada PONIŻEJ fałdu podpiersiowego i podwija się do niego od spodu
+    const yFold = yBot - (yBot - yTop) * clamp(0.10 + sp.grav * 0.16, 0.08, 0.28);
+    const yMid = lerp(yTop, yFold, 0.55);
+    // Szerokość z przodu (bez zwężenia między rękami w pozach): rW na zewnątrz od środka bx, innerW do mostka
+    const rW = (4.2 + sp.sz * 6.0 + sp.proj * 0.32) * sp.width * (1 + sp.bell * 0.06);
+    const innerW = breastInnerW(sp, rW);
+    const xC = 1.5 + sp.spread * 6.0 + innerW;   // środek bx od osi ciała (frontSep · 0,80)
+    return {
+      yTop, yBot, yApex, yFold, yMid,
+      zTop: frontAt(yTop), zMid: frontAt(yMid), zFold: frontAt(yFold),
+      rW, innerW, xC, xIn: xC - innerW, xOut: xC + rW,
+      h: sp.proj * (1 - sp.grav * 0.10),         // szczyt nad klatką (w profilu, od zMid)
+      frontAt                                     // powierzchnia klatki, z której pierś wyrasta
+    };
+  }
+  // Wewnętrzna połowa szerokości (od środka piersi do mostka) przy zewnętrznej rW.
+  function breastInnerW(sp, rW) {
+    return rW * lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14) * (1 - sp.hook * 0.32);
+  }
+  function breastBase(rig, sp) {
+    const M = rig.bodyModel ? rig.bodyModel() : null;
+    return M && M.podstawaPiersi ? M.podstawaPiersi(sp) : breastBaseOn(rig, sp, rig.torsoFrontAt);
+  }
+
   // Styl sutka/otoczki — osobny, prosty element dorysowany na szczycie piersi (Front i Profil)
   function drawNipple(cxp, cyp, rig, skinFill, sideAng = 0, isProfile = false) {
     const style = rig.bustNippleStyle || 'none';
@@ -364,21 +396,18 @@
   // Krzywa piersi z profilu na stojąco (bez obrotu tułowia): punkty [x od osi kręgosłupa w przód, y2d],
   // od nasady na klatce przez sutek do fałdu podpiersiowego. Wspólna dla 2D (buildBreastSVGRaw) i kukły 3D (kukla3d-bust.js).
   function breastProfileCurve(rig, sp) {
-    const yTop = rig.yA + sp.yTopOffset;
-    const yBot = rig.yA + sp.yBotOffset;
-    const yApex = rig.yA + sp.yApexOffset;
+    // M4a: podstawa na klatce i wysokość szczytu nad klatką z modelu ciała (breastBase).
+    const B = breastBase(rig, sp);
+    const { yTop, yBot, yApex, yFold } = B;
     const G = sp.grav;
-    // Przy zwisie dolna część piersi opada PONIŻEJ fałdu podpiersiowego i podwija się do niego od spodu
-    const yFold = yBot - (yBot - yTop) * clamp(0.10 + G * 0.16, 0.08, 0.28);
-
-    const wTop = rig.torsoFrontAt(yTop) - 0.8;
-    const wMid = rig.torsoFrontAt(lerp(yTop, yFold, 0.55));
-    const wFold = rig.torsoFrontAt(yFold) - 1.5;
-    const xApex = wMid + sp.proj * (1 - G * 0.10);
+    const wTop = B.zTop - 0.8;
+    const wMid = B.zMid;
+    const wFold = B.zFold - 1.5;
+    const xApex = wMid + B.h;
 
     const pts = [];
     // 1) Górny stok: od nasady przy klatce do sutka. Pełna góra = wypukły łuk, grawitacja = długi, płaski/wklęsły stok.
-    const NU = 8;
+    const NU = 12;
     for (let i = 0; i <= NU; i++) {
       const u = i / NU;
       const convex = Math.sin(u * Math.PI * 0.5);
@@ -386,7 +415,23 @@
       sw = Math.pow(sw, 1 + G * 0.40 + sp.bell * 0.30);
       sw = lerp(sw, u, sp.cone * 0.85);                       // stożek: prosty stok
       sw -= sp.hook * Math.pow(Math.sin(u * Math.PI), 1.3) * 0.34;  // hak: wcięcie przy klatce
-      pts.push([lerp(wTop, xApex, clamp(sw, 0, 1)), lerp(yTop, yApex, u)]);
+      // Stok liczony od skóry klatki na tej samej wysokości (nie od stałego wTop), więc pierś wyrasta
+      // z obrysu klatki stycznie (początek kreski leży na kresce klatki) i nie chowa się pod wypukłość mostka (bez uskoku nad piersią).
+      // Przy nasadzie stok odchodzi od klatki stycznie (zerowe nachylenie względem skóry), a nie pod kątem.
+      sw *= sstep(0, 0.2, u);
+      const yu = lerp(yTop, yApex, u);
+      pts.push([lerp(B.frontAt(yu), xApex, clamp(sw, 0, 1)), yu]);
+    }
+    // Początek kreski piersi: ostatni punkt stoku, który leży jeszcze na kresce klatki (bliżej niż pół grubości kreski).
+    // Wyżej pierś biegnie po skórze, więc rysuje ją sam obrys tułowia (bez podwójnej kreski i bez uskoku).
+    let iStart = 0;
+    while (iStart < NU - 1 && pts[iStart + 1][0] - B.frontAt(pts[iStart + 1][1]) < 0.1) iStart++;
+    // Przedbieg kreski: kawałek po samej skórze klatki nad iStart. Kreska piersi zaczyna się wtedy w środku kreski
+    // klatki (zaokrąglony początek się w niej chowa), więc obie linie przechodzą jedna w drugą bez ząbka.
+    const yS0 = pts[iStart][1], lead = [];
+    for (let k = 3; k >= 1; k--) {
+      const yl = yS0 - k * 1.0;
+      if (yl >= yTop - 3) lead.push([B.frontAt(yl), yl]);
     }
     // 2) Dolna część: ciężki, zaokrąglony spód. Najniższy punkt cofnięty pod sutek, potem podwinięcie do fałdu.
     const xLow = lerp(wFold, xApex, clamp(0.46 + G * 0.06 - sp.cone * 0.16, 0.3, 0.62));
@@ -415,7 +460,20 @@
         p[1] = yApex + dx * rs + dy * rc;
       }
     }
-    return { pts, nipP, nipAng, yTop, yBot, yApex, yFold, wTop, wMid, wFold, xApex, xLow };
+    // Punkty kreski (bez obrotu piersi): przedbieg po klatce + krzywa od iStart. Obrys tułowia to kreska 4 px pod
+    // wypełnieniem, więc widać jej zewnętrzną połowę: środek widocznej linii leży 1 px na zewnątrz skóry. Kreskę piersi
+    // (2 px) przesuwamy o ten 1 px na zewnątrz tam, gdzie pierś leży jeszcze na klatce, i gasimy przesunięcie, gdy wznosi
+    // się nad nią na 2,5 px. Linia klatki przechodzi wtedy w linię piersi płynnie, a reszta piersi wygląda jak dawniej.
+    const raw = [...lead, ...pts.slice(iStart)];
+    const nUp = lead.length + (NU + 1 - iStart);   // punkty przedbiegu i górnego stoku
+    const strokePts = raw.map((q, i) => {
+      if (i >= nUp) return q;
+      const a0 = raw[Math.max(0, i - 1)], a1 = raw[Math.min(raw.length - 1, i + 1)];
+      const dx = a1[0] - a0[0], dy = a1[1] - a0[1], L = Math.hypot(dx, dy) || 1;
+      const w = 1 - sstep(0, 2.5, q[0] - B.frontAt(q[1]));
+      return [q[0] + w * dy / L, q[1] - w * dx / L];
+    });
+    return { pts, iStart, lead, strokePts, nipP, nipAng, yTop, yBot, yApex, yFold, wTop, wMid, wFold, xApex, xLow };
   }
 
   // Obrys jednej piersi z przodu (k = -1 lewa, +1 prawa): punkty konturu po przechyle i ograniczeniach,
@@ -435,7 +493,7 @@
     const hSpan = yBot - yTop;
     // Szerokość miseczki z przodu sprzężona z rozmiarem ORAZ projekcją z profilu (wg rodzaje_piersi.png):
     // większa, mocniej wysunięta pierś jest z przodu szeroka i pełna u dołu, a nie wąską pionową „rurką”.
-    let rW = (4.2 + sp.sz * 6.0 + sp.proj * 0.32) * sp.width * (1 + sp.bell * 0.06);
+    let rW = breastBase(rig, sp).rW;
     // Gdy pierś musi się zmieścić między rękami (widok z przodu w pozach z podparciem), zwężamy cały kształt
     // proporcjonalnie zamiast ściskać punkty konturu — piersi nie nachodzą na siebie, kształt zostaje ten sam.
     if (maxOuterHalfW) {
@@ -443,7 +501,7 @@
       const outer = 1.5 + sp.spread * 6.0 + rW * (inK + 1.0 + sp.spread * 0.48 + sp.bell * 0.2);
       rW *= Math.min(1, (maxOuterHalfW * 0.97 - 1.5 - sp.spread * 6.0) / (outer - 1.5 - sp.spread * 6.0));
     }
-    const innerW = rW * lerp(0.68, 0.82, sp.fullTop) * (1 - sp.bell * 0.14) * (1 - sp.hook * 0.32);
+    const innerW = breastInnerW(sp, rW);
     // Wewnętrzna krawędź tuż przy mostku, zewnętrzna sięga ku krawędzi klatki
     const frontSep = (1.5 + sp.spread * 6.0 + innerW) / 0.80;
 
@@ -476,7 +534,7 @@
       return [bx + dx * Math.cos(a) - dy * Math.sin(a), yMid + dx * Math.sin(a) + dy * Math.cos(a)];
     });
 
-    const maxTopW = maxOuterHalfW ?? (rig.torsoWidthAt(clamp(pts[0][1], rig.yS, rig.yH)) - 0.9);
+    const maxTopW = maxOuterHalfW ?? ((rig.bodyWidthAt || rig.torsoWidthAt)(clamp(pts[0][1], rig.yS, rig.yH)) - 0.9);
     if (Math.abs(pts[0][0] - cx) > maxTopW) pts[0][0] = cx + k * maxTopW;
     if (maxOuterHalfW) {
       for (const p of pts) {
@@ -537,7 +595,14 @@
         return `<path fill="${fillCol}" d="${flD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${stD}"/>${nip}`;
       }
 
-      const { pts, nipP, nipAng, yTop, yFold, wTop, wFold, xApex, yApex } = breastProfileCurve(rig, sp);
+      const curve = breastProfileCurve(rig, sp);
+      const { nipP, nipAng, yTop, yFold, wTop, wFold, xApex, yApex } = curve;
+      // Kreska i wypełnienie od miejsca, gdzie pierś odrywa się od klatki (iStart). Wyżej pierś leży na skórze, więc
+      // rysuje ją obrys tułowia; wypełnienie domyka się poziomo na tej wysokości (p0) w głąb klatki, więc nie przykrywa
+      // kreski klatki nad piersią (wcześniej ukośny brzeg wypełnienia ucinał ją i zostawał ząbek).
+      const pts = curve.pts.slice(curve.iStart);
+      const p0 = pts[0];
+      const ptsSt = sp.rotDeg ? pts : curve.strokePts;   // kreska z przedbiegiem po klatce (patrz breastProfileCurve)
 
       if (chestOrigin) {
         const ox = chestOrigin[0], oy = chestOrigin[1];
@@ -546,22 +611,24 @@
           const dy = y - rig.yA;
           return [ox + c * x - s * dy, oy + s * x + c * dy];
         });
-        const backTop = [ox + c * (wTop - 4) - s * (yTop - rig.yA), oy + s * (wTop - 4) + c * (yTop - rig.yA)];
+        const backTop = [ox + c * (p0[0] - 4.5) - s * (p0[1] - rig.yA), oy + s * (p0[0] - 4.5) + c * (p0[1] - rig.yA)];
         const backBot = [ox + c * (wFold - 4) - s * (yFold - rig.yA), oy + s * (wFold - 4) + c * (yFold - rig.yA)];
-        const dSt = polyCurve(trPts, false, 0.5);
-        const dFl = dSt + `L${f(backBot[0])} ${f(backBot[1])}L${f(backTop[0])} ${f(backTop[1])}Z`;
+        const tr = ([x, y]) => { const dy = y - rig.yA; return [ox + c * x - s * dy, oy + s * x + c * dy]; };
+        const dSt = polyCurve(ptsSt.map(tr), false, 0.5);
+        const dFl = polyCurve(trPts, false, 0.5) + `L${f(backBot[0])} ${f(backBot[1])}L${f(backTop[0])} ${f(backTop[1])}Z`;
         const nipTip = [ox + c * nipP[0] - s * (nipP[1] - rig.yA), oy + s * nipP[0] + c * (nipP[1] - rig.yA)];
         const nip = drawNipple(nipTip[0], nipTip[1], rig, fillCol, chestAngDeg + nipAng + sp.rotDeg, true);
         return `<path fill="${fillCol}" d="${dFl}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${dSt}"/>${nip}`;
       }
-      let closeA = [wTop - 3, yFold], closeB = [wTop - 3, yTop];
+      let closeA = [wTop - 3, yFold];
       if (sp.rotDeg) {
         const rr = sp.rotDeg * rad, rc = Math.cos(rr), rs = Math.sin(rr);
         const rot = ([x, y]) => { const dx = x - xApex, dy = y - yApex; return [xApex + dx * rc - dy * rs, yApex + dx * rs + dy * rc]; };
-        closeA = rot(closeA); closeB = rot(closeB);
+        closeA = rot(closeA);
       }
-      const strokeD = polyCurve(pts, false, 0.5);
-      const fillD = strokeD + `L${f(closeA[0])} ${f(closeA[1])}L${f(closeB[0])} ${f(closeB[1])}Z`;
+      const closeB = [p0[0] - 4.5, p0[1]];   // p0 jest już po obrocie piersi
+      const strokeD = polyCurve(ptsSt, false, 0.5);
+      const fillD = polyCurve(pts, false, 0.5) + `L${f(closeA[0])} ${f(closeA[1])}L${f(closeB[0])} ${f(closeB[1])}Z`;
       const nip = drawNipple(nipP[0] + 100, nipP[1], rig, fillCol, nipAng + sp.rotDeg, true);
       return `<path fill="${fillCol}" d="${fillD}" transform="translate(100 0)"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}" transform="translate(100 0)"/>${nip}`;
     }
@@ -1679,7 +1746,13 @@
         const brOrigin = [chNode.x + Math.cos(chNode.ang * rad) * chF * 0.88 + backShift, chNode.y + Math.sin(chNode.ang * rad) * chF * 0.88];
         s += buildBreastSVG(rig, 'profile', skin, { gravity: true, chestOrigin: brOrigin, axisAng: chNode.ang });
       } else {
-        s += buildBreastSVG(rig, 'profile', skin, { chestAngDeg: chNode.ang, chestOrigin: [chNode.x, chNode.y] });
+        // Nasada piersi zaczepiona na kręgosłupie dokładnie na wysokości yA (krzywa piersi liczy y względem yA).
+        // Najbliższy węzeł chNode leży do pół odcinka obok, co przesuwało pierś w dół względem klatki (uskok nad piersią).
+        const fiA = clamp(((rig.yC - rig.yA) / (rig.yC - rig.torsoTop)) * Nsp, 0, Nsp);
+        const iA0 = Math.floor(fiA), iA1 = Math.min(Nsp, iA0 + 1), tA = fiA - iA0;
+        const spA0 = spine[iA0], spA1 = spine[iA1];
+        const chestA = [lerp(spA0.x, spA1.x, tA), lerp(spA0.y, spA1.y, tA)];
+        s += buildBreastSVG(rig, 'profile', skin, { chestAngDeg: lerp(spA0.ang, spA1.ang, tA), chestOrigin: chestA });
       }
     } else {
       // Wersja w ubraniu (stojąca z profilu)
@@ -2493,6 +2566,8 @@
   window.EdytorV2 = {
     buildBody,
     computeBreastSpec,
+    breastBaseOn,
+    breastBase,
     breastProfileCurve,
     breastFrontCurve,
     corrK,
