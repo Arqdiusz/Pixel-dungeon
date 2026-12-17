@@ -1,4 +1,4 @@
-// model-ciala.js — model liczbowy ciała (etapy M1–M2 z MODEL-CIALA.md).
+// model-ciala.js — model liczbowy ciała (etapy M1–M3 z MODEL-CIALA.md).
 // Same liczby, bez rysowania. Suwaki ustawiają funkcje sylwetki w engine.js
 // (torsoWidthAt/FrontAt/BackAt), model z nich wychodzi, a od M2 rysunki 2D tułowia
 // (przód, profil, pozy) czytają obrys z modelu (rig.bodyWidthAt/FrontAt/BackAt).
@@ -27,6 +27,87 @@
   const NECK_DY = 2;                   // stacja szyi: torsoTop − 2 (powyżej obrys stały)
   const THIGH_DY = [3.5, 7, 10.5, 14]; // stacje pod kroczem (góra ud z pośladkiem), w px od yC; poniżej obrys stały
   const SQ2 = Math.SQRT2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Ten sam dzwon co dome() w engine.js (kopuła brzucha i pośladka).
+  function dome(y, center, rUp, rDown, power) {
+    const r = y < center ? rUp : rDown;
+    if (r <= 0.001) return 0;
+    const u = Math.abs(y - center) / r;
+    if (u >= 1) return 0;
+    return Math.pow(0.5 + 0.5 * Math.cos(Math.PI * u), power);
+  }
+
+  // ---------- M3: pośladki ----------
+  // Wartości obojętne nowych suwaków (= wygląd sprzed M3) i ich zakresy.
+  const BUTT_KEYS = {
+    buttProj:   { neutral: 1,   min: 0.5, max: 1.6 }, // wysunięcie w tył (mnożnik kopuły w profilu)
+    buttWidth:  { neutral: 1,   min: 0.5, max: 1.4 }, // jak daleko płat sięga na boki
+    buttSpread: { neutral: 1,   min: 0.5, max: 1.5 }, // odległość środków płatów
+    buttRound:  { neutral: 0.5, min: 0,   max: 1 },   // od płaskiego do kulistego
+    buttTop:    { neutral: 0,   min: -1,  max: 1 },   // −1 łagodne wejście z krzyża, +1 „półka”
+    buttCleft:  { neutral: 0.5, min: 0,   max: 1 },   // głębokość i długość rowka
+    buttFold:   { neutral: 0,   min: 0,   max: 1 },   // ostrość fałdu pod pośladkiem
+    buttHollow: { neutral: 0,   min: 0,   max: 1 }    // dołek z boku biodra
+  };
+
+  function buttParams(P) {
+    const o = {};
+    for (const k in BUTT_KEYS) {
+      const d = BUTT_KEYS[k], v = P && P[k];
+      o[k] = clamp(Number.isFinite(v) ? v : d.neutral, d.min, d.max);
+    }
+    return o;
+  }
+
+  // Kopuła pośladka w profilu (wysunięcie tyłu ponad b0) z nowymi suwakami.
+  // Przy buttProj = 1, buttTop = 0, buttFold = 0 to dokładnie kopuła z torsoBackAt.
+  function buttDomeAt(D, bp, y) {
+    const top = bp.buttTop, fold = bp.buttFold;
+    // wykładnik nie schodzi poniżej ~0,6: niższy daje pionową styczną na brzegu kopuły (ostry kant)
+    const up = D.up * (1 - 0.30 * Math.max(0, top));
+    const dn = D.dn * (1 - 0.35 * fold);
+    const p = y < D.center ? D.power * Math.pow(1.3, -top) : D.power * (1 - 0.22 * fold);
+    return D.amp * bp.buttProj * dome(y, D.center, up, dn, p);
+  }
+
+  // Kształt płatów w przekroju: L(u) dla u = |x| / s (0 = rowek, 1 = bok), 1 na szczycie płata.
+  function lobeShape(lo, u) {
+    if (u <= lo.c) {
+      const t = (lo.c - u) / lo.c;          // 0 na szczycie płata, 1 w rowku
+      return 1 - (1 - lo.cl) * Math.pow(t, 3);
+    }
+    const t = (u - lo.c) / lo.h;
+    if (t >= 1) return 0;
+    return Math.pow(1 - Math.pow(t, lo.m), 1 / lo.m);
+  }
+
+  // Tył przekroju ze stacją z płatami: głębokość z(u) >= 0 dla u w [0, 1].
+  // Podstawa (elipsa o półosiach s i b − A) plus płat o wysokości A, przeskalowane tak,
+  // żeby najdalszy punkt był równo r.b (obrys w profilu się nie zmienia) i z(1) = 0 (szerokość s).
+  function lobeBackZ(st, u) {
+    const lo = st.lobe;
+    const se = Math.sqrt(Math.max(0, 1 - u * u));
+    return lo.k * ((st.r.b - lo.A) * se + lo.A * lobeShape(lo, u));
+  }
+
+  function makeLobe(st, A, bp) {
+    const c = clamp(0.40 * bp.buttSpread, 0.2, 0.7);
+    const lo = {
+      A, c,
+      h: clamp((1 - c) * bp.buttWidth, 0.15, 1 - c),
+      m: 1.4 + 2.6 * bp.buttRound,
+      cl: 1 - (0.15 + 0.6 * bp.buttCleft),
+      k: 1
+    };
+    st.lobe = lo;
+    let zmax = 0;
+    for (let i = 0; i <= 400; i++) zmax = Math.max(zmax, lobeBackZ(st, i / 400));
+    lo.k = zmax > 0 ? st.r.b / zmax : 1;
+    st.r.bs = radiusAt(st, 3 * Math.PI / 4);
+    return lo;
+  }
 
   // Promień skośny (45°) elipsy o półosiach a (bok) i c (przód lub tył).
   function ellipseDiag(a, c) {
@@ -73,6 +154,11 @@
       const th = (j / seg) * Math.PI * 2;
       const sx = Math.sin(th), cz = Math.cos(th);
       const front = cz >= 0;
+      if (!front && st.lobe) {
+        const u = Math.abs(sx);
+        out.push([st.r.s * sx, -lobeBackZ(st, u)]);
+        continue;
+      }
       const n = front ? st.n.f : st.n.b;
       const c = front ? st.r.f : st.r.b;
       const e = 2 / n;
@@ -88,6 +174,23 @@
   function radiusAt(st, phi) {
     const sx = Math.abs(Math.sin(phi)), cz = Math.cos(phi);
     const front = cz >= 0;
+    if (!front && st.lobe) {
+      // przecięcie promienia (sx, |cz|) z tyłem z płatami; szukamy najbardziej zewnętrznego
+      const az = -cz, s = st.r.s;
+      const h = (u) => lobeBackZ(st, u) * sx - az * s * u;
+      const N = 200;
+      let hi = 1, lo = 1;
+      for (let i = N - 1; i >= 0; i--) {
+        const u = i / N;
+        if (h(u) >= 0) { lo = u; hi = (i + 1) / N; break; }
+      }
+      for (let i = 0; i < 40; i++) {
+        const mid = 0.5 * (lo + hi);
+        if (h(mid) >= 0) lo = mid; else hi = mid;
+      }
+      const u = 0.5 * (lo + hi);
+      return Math.hypot(s * u, lobeBackZ(st, u));
+    }
     const n = front ? st.n.f : st.n.b;
     const c = front ? st.r.f : st.r.b;
     const az = Math.abs(cz);
@@ -125,6 +228,29 @@
     return [(fn(y - h) - fn(y - 2 * h)) / h, (fn(y + 2 * h) - fn(y + h)) / h];
   }
 
+  // Opis płatów do widoku z tyłu i do 3D (T2): środek płata, zasięg w pionie, rowek, fałd, dołek.
+  function buildButt(rig, bp, D, stations, hol) {
+    if (!D) return null;
+    const lob = stations.filter((st) => st.lobe);
+    if (!lob.length) return null;
+    // szczyt płata = stacja, gdzie płat najbardziej wystaje
+    const peak = lob.reduce((a, st) => (st.lobe.A > a.lobe.A ? st : a), lob[0]);
+    const up = D.up * (1 - 0.30 * Math.max(0, bp.buttTop));
+    const dn = D.dn * (1 - 0.35 * bp.buttFold);
+    const yFold = Math.max(rig.yC + 1.5, D.center + dn * 0.62);
+    return {
+      params: bp,
+      center: { y: D.center, x: peak.r.s * peak.lobe.c },   // środek prawego płata (lewy: −x)
+      halfW: peak.r.s * peak.lobe.h,                         // zasięg płata na bok od środka
+      top: D.center - up * 0.85,
+      bottom: D.center + dn,
+      cleft: { top: D.center - up * (0.25 + 0.35 * bp.buttCleft), bottom: rig.yC, depth: 1 - peak.lobe.cl },
+      fold: { y: yFold, sharp: bp.buttFold, sag: rig.P.buttSag || 0 },
+      hollow: { y: hol.y, r: hol.r, depth: hol.depth },
+      peakAmp: peak.lobe.A
+    };
+  }
+
   // Model ciała w pozie stojącej, z obecnego rig (EdytorV2.buildBody).
   // Poza promieniami stacja niesie r.b0: tył bez kopuły pośladka (torsoBackAt(y, 0)),
   // bo pozy 2D skalują samą kopułę (buttK); M.backAt(y, k) = b0 + k·(b − b0), jak w engine.js.
@@ -132,24 +258,37 @@
     const stations = [];
     const yC = rig.yC;
     const back0 = (y) => rig.torsoBackAt(y, 0);
+
+    // M3: źródła obrysu. Przy obojętnych suwakach pośladków to wprost funkcje z engine.js.
+    const bp = buttParams(rig.P);
+    const D = rig.buttDome;
+    const profNeutral = !D || (bp.buttProj === 1 && bp.buttTop === 0 && bp.buttFold === 0);
+    const backFn = profNeutral ? (y) => rig.torsoBackAt(y) : (y) => back0(y) + buttDomeAt(D, bp, y);
+    // dołek boczny: wgłębienie obrysu między grzebieniem biodra a krętarzem (nad yH)
+    const hol = {
+      y: lerp(rig.yW, rig.yH, 0.6),
+      r: Math.max(4, (rig.yH - rig.yW) * 0.45),
+      depth: 3.2 * (rig.hp / 30) * bp.buttHollow
+    };
+    const widthFn = bp.buttHollow === 0 ? rig.torsoWidthAt : (y) => rig.torsoWidthAt(y) - hol.depth * dome(y, hol.y, hol.r, hol.r, 1);
+    const fns = { s: widthFn, f: rig.torsoFrontAt, b: backFn, b0: back0 };
     const ys = [rig.torsoTop];
     for (const [a, b, n] of TORSO_SEG) {
       for (let i = 1; i <= n; i++) ys.push(rig[a] + (rig[b] - rig[a]) * (i / n));
     }
     {
       const y = rig.torsoTop - NECK_DY;
-      stations.push(makeStation(y, rig.torsoWidthAt(y), rig.torsoFrontAt(y), rig.torsoBackAt(y), { part: 'szyja' }));
+      stations.push(makeStation(y, fns.s(y), fns.f(y), fns.b(y), { part: 'szyja' }));
     }
     for (const y of ys) {
-      stations.push(makeStation(y, rig.torsoWidthAt(y), rig.torsoFrontAt(y), rig.torsoBackAt(y), { part: 'tulow' }));
+      stations.push(makeStation(y, fns.s(y), fns.f(y), fns.b(y), { part: 'tulow' }));
     }
     for (const dy of THIGH_DY) {
       const y = yC + dy;
       // pod kroczem przekrój dzieli się na dwa uda; s to zewnętrzny obrys obu ud razem (jak w 2D)
-      stations.push(makeStation(y, rig.torsoWidthAt(y), rig.torsoFrontAt(y), rig.torsoBackAt(y), { part: 'uda', split: true }));
+      stations.push(makeStation(y, fns.s(y), fns.f(y), fns.b(y), { part: 'uda', split: true }));
     }
 
-    const fns = { s: rig.torsoWidthAt, f: rig.torsoFrontAt, b: (y) => rig.torsoBackAt(y), b0: back0 };
     for (const st of stations) {
       st.r.b0 = back0(st.y);
       st.d = {};
@@ -162,8 +301,17 @@
       }
     }
 
+    // Płaty pośladków: na każdej stacji, gdzie kopuła wystaje ponad tył bez pośladka.
+    for (const st of stations) {
+      const A = st.r.b - st.r.b0;
+      if (D && A > 0.05) makeLobe(st, A, bp);
+    }
+    const butt = buildButt(rig, bp, D, stations, hol);
+
     const M = {
       stations,
+      butt,
+      zrodlo: fns,
       // obrys z przodu i z boku liczony z modelu (do porównania z rysunkami 2D)
       widthAt: (y) => profileAt(stations, 's', y),
       frontAt: (y) => profileAt(stations, 'f', y),
@@ -192,7 +340,7 @@
     return M;
   }
 
-  const api = { modelCiala, MODEL_CIALA: { N_TORSO, NECK_DY, TORSO_SEG, THIGH_DY, ellipseDiag, exponentFor, ring, radiusAt } };
+  const api = { modelCiala, MODEL_CIALA: { N_TORSO, NECK_DY, TORSO_SEG, THIGH_DY, BUTT_KEYS, ellipseDiag, exponentFor, ring, radiusAt, lobeBackZ } };
   if (typeof window !== 'undefined') {
     window.EdytorV2 = Object.assign(window.EdytorV2 || {}, api);
   }

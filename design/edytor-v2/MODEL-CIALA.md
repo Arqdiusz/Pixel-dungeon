@@ -134,6 +134,8 @@ Każdy etap to osobny wątek i PR ze zrzutem przed/po, do oceny Arka. Nie ruszam
 
 M3 oraz para M4a → M4b nie zależą od siebie, mogą iść równolegle.
 
+**M3 zrobione (17.12):** `model-ciala.js` czyta 8 nowych kluczy (`BUTT_KEYS`, wartości obojętne: `buttProj` 1, `buttWidth` 1, `buttSpread` 1, `buttRound` 0,5, `buttTop` 0, `buttCleft` 0,5, `buttFold` 0, `buttHollow` 0). Wysunięcie, pełność góry i fałd przebudowują kopułę pośladka w profilu (`buttDomeAt`, parametry kopuły z `rig.buttDome`), dołek boczny wcina obrys z przodu nad `yH`; szerokość, rozstaw, okrągłość i rowek zmieniają tylko przekrój i widok z tyłu. Stacje z kopułą dostają `st.lobe`: tył przekroju to elipsa plus dwa płaty z rowkiem, przeskalowane tak, że najdalszy punkt to dalej `r.b` (obrys w profilu), a szerokość to `r.s`. `M.butt` opisuje płaty (środek, zasięg, rowek, fałd, dołek) dla widoku z tyłu (`E.renderBack`, tylko stojąca bez ubrania) i dla T2. Test: obojętne suwaki dają identyczne SVG co brak kluczy; po zmianie suwaków obrys z `M` trzyma się źródła z dokładnością 0,6 px. Poza na czworaka w 2D ma własny łuk pośladka i nowych suwaków nie czyta.
+
 **Część 3D (po akceptacji 2D):**
 
 | Etap | Zakres | Pliki | Zależy od |
