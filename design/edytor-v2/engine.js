@@ -57,6 +57,12 @@
   }
 
   // ---------- 1. Analityczny model anatomiczny postaci ----------
+  // Kopuła pośladka w 2D: wykładnik góry (większy = łagodniejsze wejście z krzyża), wykładnik dołu
+  // i koniec dołu w px pod kroczem.
+  const BUTT_TOP_Q = 1.4;
+  const BUTT_DN_P = 1.3;
+  const BUTT_DN_END = 3.5; // = odstęp stacji uda w model-ciala.js (THIGH_DY), koniec kopuły trafia w stację
+
   function buildBody(C) {
     const P = C.body || {};
     const fem = P.sex !== 'm';
@@ -174,13 +180,41 @@
       else base = lerp(bPelvis0, thighR0 * 0.85, sstep(yC, yC + 14, y));
 
       const scapDome = (bChest0 * 0.14) * dome(y, yA + 2, 16, 20, 1.0);
-      // Pośladek: szeroki, łagodny pół-owal o dużym promieniu (pełna obłość jak na wzorcach P2–P11!)
-      const buttCenter = yButt + (P.buttSag || 0) * 5;
-      const buttUp = Math.max(26, buttCenter - (yW - 7));
-      const buttDn = Math.max(20, (yC + 12) - buttCenter);
-      const buttAmp = 4.2 + butt * 7.2 + bel * 1.4;
-      const buttDome = buttAmp * buttK * dome(y, buttCenter, buttUp, buttDn, 0.78);
+      // Pośladek: szeroki, łagodny pół-owal o dużym promieniu. Tej kopuły używa kukła 3D (do etapu T2);
+      // rysunki 2D biorą tył z profileBackAt (kopuła buttDomeAt niżej).
+      const buttDome = buttDomeP.amp * buttK * dome(y, buttDomeP.center, buttDomeP.up, buttDomeP.dn, 0.78);
       return base + scapDome + buttDome;
+    }
+
+    // Kopuła pośladka w rysunkach 2D (wysunięcie tyłu ponad plecy bez pośladka), z suwakami
+    // buttProj, buttTop, buttFold. Obie połowy to krzywa (1 − u²)^q, wypukła na całej długości:
+    // tył idzie od krzyża jednym łukiem przez szczyt do uda, bez wklęsłych ogonów (dawny „balon”).
+    // Dół kończy się przy kroczu (rysunek tułowia w profilu kończy się na yC, niżej rysuje się udo),
+    // więc pod pośladkiem nie zostaje półka.
+    const buttCenter = yButt + (P.buttSag || 0) * 5;
+    const buttDomeP = {
+      center: buttCenter,
+      up: Math.max(26, buttCenter - (yW - 7)),
+      dn: Math.max(20, (yC + 12) - buttCenter),
+      // dół kończy się na pierwszej stacji uda z modelu ciała (co 3,5 px pod kroczem), co najmniej 6 px pod szczytem
+      dn2: (yC + BUTT_DN_END * Math.max(1, Math.ceil((buttCenter + 6 - yC) / BUTT_DN_END))) - buttCenter,
+      amp: 4.2 + butt * 7.2 + bel * 1.4
+    };
+    function buttDomeAt(y, o) {
+      const D = buttDomeP;
+      const top = (o && o.buttTop) || 0, fold = (o && o.buttFold) || 0;
+      const proj = o && Number.isFinite(o.buttProj) ? o.buttProj : 1;
+      let v;
+      if (y < D.center) {
+        const u = (D.center - y) / (D.up * (1 + 0.12 * top));
+        if (u >= 1) return 0;
+        v = Math.pow(1 - u * u, BUTT_TOP_Q - 0.25 * top);
+      } else {
+        const u = (y - D.center) / D.dn2;
+        if (u >= 1) return 0;
+        v = Math.pow(1 - u * u, BUTT_DN_P - 0.3 * fold);
+      }
+      return D.amp * proj * v;
     }
 
     // Ręce
@@ -223,18 +257,11 @@
       bustNippleStyle, bustNippleSize, bustNippleOffsetX, bustBaseY, bustY: P.bustY ?? 0,
       torsoWidthAt, torsoFrontAt, torsoBackAt
     };
-    // M3: parametry kopuły pośladka z torsoBackAt (te same liczby), żeby model ciała mógł z niej
-    // zrobić dwa płaty i przebudować ją nowymi suwakami (buttProj, buttTop, buttFold).
-    {
-      const center = yButt + (P.buttSag || 0) * 5;
-      rig.buttDome = {
-        center,
-        up: Math.max(26, center - (yW - 7)),
-        dn: Math.max(20, (yC + 12) - center),
-        amp: 4.2 + butt * 7.2 + bel * 1.4,
-        power: 0.78
-      };
-    }
+    // M3: kopuła pośladka dla modelu ciała (dwa płaty, suwaki buttProj, buttTop, buttFold).
+    rig.buttDome = buttDomeP;
+    rig.buttDomeAt = buttDomeAt;
+    // Tył w profilu dla rysunków 2D: plecy bez pośladka + kopuła 2D (o = suwaki pośladka z modelu).
+    rig.profileBackAt = (y, buttK = 1, o) => torsoBackAt(y, 0) + buttK * buttDomeAt(y, o);
 
     // M2 (MODEL-CIALA.md): rysunki 2D tułowia (przód, profil, pozy) czytają obrys z modelu ciała
     // (model-ciala.js), który powstaje z funkcji wyżej. Bez wczytanego model-ciala.js czytają funkcje.
@@ -249,7 +276,7 @@
     rig.bodyModel = bodyModel;
     rig.bodyWidthAt = (y) => { const M = bodyModel(); return M ? M.widthAt(y) : torsoWidthAt(y); };
     rig.bodyFrontAt = (y) => { const M = bodyModel(); return M ? M.frontAt(y) : torsoFrontAt(y); };
-    rig.bodyBackAt = (y, buttK = 1) => { const M = bodyModel(); return M ? M.backAt(y, buttK) : torsoBackAt(y, buttK); };
+    rig.bodyBackAt = (y, buttK = 1) => { const M = bodyModel(); return M ? M.backAt(y, buttK) : rig.profileBackAt(y, buttK); };
     return rig;
   }
 

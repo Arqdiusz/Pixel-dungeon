@@ -61,17 +61,6 @@
     return o;
   }
 
-  // Kopuła pośladka w profilu (wysunięcie tyłu ponad b0) z nowymi suwakami.
-  // Przy buttProj = 1, buttTop = 0, buttFold = 0 to dokładnie kopuła z torsoBackAt.
-  function buttDomeAt(D, bp, y) {
-    const top = bp.buttTop, fold = bp.buttFold;
-    // wykładnik nie schodzi poniżej ~0,6: niższy daje pionową styczną na brzegu kopuły (ostry kant)
-    const up = D.up * (1 - 0.30 * Math.max(0, top));
-    const dn = D.dn * (1 - 0.35 * fold);
-    const p = y < D.center ? D.power * Math.pow(1.3, -top) : D.power * (1 - 0.22 * fold);
-    return D.amp * bp.buttProj * dome(y, D.center, up, dn, p);
-  }
-
   // Kształt płatów w przekroju: L(u) dla u = |x| / s (0 = rowek, 1 = bok), 1 na szczycie płata.
   function lobeShape(lo, u) {
     if (u <= lo.c) {
@@ -235,9 +224,9 @@
     if (!lob.length) return null;
     // szczyt płata = stacja, gdzie płat najbardziej wystaje
     const peak = lob.reduce((a, st) => (st.lobe.A > a.lobe.A ? st : a), lob[0]);
-    const up = D.up * (1 - 0.30 * Math.max(0, bp.buttTop));
-    const dn = D.dn * (1 - 0.35 * bp.buttFold);
-    const yFold = Math.max(rig.yC + 1.5, D.center + dn * 0.62);
+    const up = D.up * (1 + 0.12 * bp.buttTop);
+    const dn = D.dn2;
+    const yFold = Math.max(rig.yC + 1, D.center + dn * 0.9);
     return {
       params: bp,
       center: { y: D.center, x: peak.r.s * peak.lobe.c },   // środek prawego płata (lewy: −x)
@@ -262,8 +251,7 @@
     // M3: źródła obrysu. Przy obojętnych suwakach pośladków to wprost funkcje z engine.js.
     const bp = buttParams(rig.P);
     const D = rig.buttDome;
-    const profNeutral = !D || (bp.buttProj === 1 && bp.buttTop === 0 && bp.buttFold === 0);
-    const backFn = profNeutral ? (y) => rig.torsoBackAt(y) : (y) => back0(y) + buttDomeAt(D, bp, y);
+    const backFn = D ? (y) => rig.profileBackAt(y, 1, bp) : (y) => rig.torsoBackAt(y);
     // dołek boczny: wgłębienie obrysu między grzebieniem biodra a krętarzem (nad yH)
     const hol = {
       y: lerp(rig.yW, rig.yH, 0.6),
