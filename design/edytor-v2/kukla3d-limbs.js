@@ -392,7 +392,7 @@
     const foreR = num(rig.foreR, armR * 0.84);
     const wristR = num(rig.wristR, armR * 0.62);
     const handW = num(rig.handW, wristR * 1.18);
-    const armLen = num(rig.armLen, 74);
+    const armLen = typeof K3D.armLen3D === 'function' ? K3D.armLen3D(rig) : num(rig.armLen, 74);
     const upperLenDefault = Math.max(14, armLen * 0.48);
     const foreLenDefault = Math.max(14, armLen * 0.52);
     const handLen = Math.max(7, armLen * 0.19);

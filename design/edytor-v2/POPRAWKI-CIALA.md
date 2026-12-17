@@ -23,3 +23,4 @@ Wzorce: karta „specyfikacja pozycji na czworaka” od Arka (rząd III: proste 
 9. **Nogi.** Kolano i łydka obłe, bez kulek na kolanach od tyłu. Plik: `kukla3d-limbs.js` (`buildLegMesh`).
 10. **Barki i ręce.** Ręce kukły są dłuższe niż wysokość barków na czworaka, więc dłoń wychodzi przed bark; skrócić rękę albo przesunąć bark, i wygładzić styk barku z tułowiem. Plik: `kukla3d-limbs.js` (`buildArmMesh`) i góra tułowia.
 11. ✓ **Na czworaka: stopa na palcach.** Pięta w górze, podeszwa w tył, palce podwinięte płasko na podłodze, goleń lekko uniesiona. Plik: `kukla3d-torso.js` (`FOOT_HEEL_LIFT`, `POSE_3D_FIX`).
+12. ✓ **Długość rąk w kukle 3D.** Domyślnie nadgarstek na wysokości krocza (bark–krocze), zamiast 14 j. niżej jak w 2D; suwak „Długość rąk (kukła 3D)” 0,85–1,15. Na czworaka ręce stoją pionowo pod barkami. Plik: `kukla3d-torso.js` (`armLen3D`), `kukla3d-limbs.js`, `suwaki.html`.
