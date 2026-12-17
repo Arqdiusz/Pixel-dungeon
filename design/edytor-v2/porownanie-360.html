@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Porównanie 360° — kukła 3D a arkusze</title>
+<!--
+  K0 z POPRAWKI-CIALA.md: arkusz porównawczy kukły.
+  Strona tylko czyta moduły kukły (engine.js, kukla3d-*.js), niczego w nich nie zmienia.
+  Układ jak na arkuszach 360°: 8 kolumn kątów (0°…315°, 90° = profil prawy) × 3 rzędy póz.
+  Do skryptów zrzutów: window.sheet(indeksPostaci, pozy, kąty, W, H, jakość) zwraca {url, err};
+  window.Z = mnożnik przybliżenia (×1 = cała postać w kadrze).
+-->
+<style>
+  :root {
+    --parch: #f5eedc;
+    --parch2: #ede2c6;
+    --line: #b9a47a;
+    --ink: #221c16;
+    --mut: #6b5842;
+    --wax: #7a2e25;
+    --onbg: #f5eedc;
+    --head: #3a2a1c;
+    --headmut: #d8c8a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.4 'Segoe UI', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--parch);
+  }
+  header {
+    background: var(--head);
+    color: var(--onbg);
+    padding: 10px 18px;
+    border-bottom: 3px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+  }
+  header h1 { margin: 0; font: 700 18px Georgia, serif; }
+  header p { margin: 1px 0 0; font-size: 12px; color: var(--headmut); }
+  header a { color: var(--headmut); }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px; }
+  .ctl label { display: flex; align-items: center; gap: 6px; }
+  select, button {
+    font: inherit;
+    background: var(--parch);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 3px 8px;
+  }
+  button { cursor: pointer; font-weight: 600; }
+  button:hover { background: var(--parch2); }
+  #zv { min-width: 3.2em; display: inline-block; }
+  main { padding: 12px; overflow-x: auto; }
+  #status { font-size: 13px; color: var(--mut); margin: 0 0 8px; }
+  #status.err { color: var(--wax); font-weight: 600; }
+  canvas { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--parch); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Porównanie 360°</h1>
+    <p>Kukła w układzie arkuszy wzorcowych: 8 kątów × 3 pozy. <a href="kukla3d.html">Kukła 3D</a></p>
+  </div>
+  <div class="ctl">
+    <label>Postać <select id="postac"></select></label>
+    <label>Przybliżenie <input id="zoom" type="range" min="0.6" max="2.5" step="0.1" value="1"> <span id="zv"></span></label>
+    <label>Siatka <select id="jakosc">
+      <option value="1">×1 (szybko)</option>
+      <option value="2" selected>×2</option>
+      <option value="3">×3 (dokładnie)</option>
+    </select></label>
+    <button id="zapisz" type="button">Zapisz PNG</button>
+  </div>
+</header>
+<main>
+  <p id="status">Rysuję…</p>
+  <canvas id="c"></canvas>
+</main>
+<script src="engine.js"></script>
+<script src="kukla3d-core.js"></script>
+<script src="kukla3d-torso.js"></script>
+<script src="kukla3d-limbs.js"></script>
+<script src="kukla3d-bust.js"></script>
+<script src="kukla3d-head.js"></script>
+<script>
+(function () {
+  'use strict';
+  const E = window.EdytorV2, K = window.Kukla3D;
+  const KATY = [0, 45, 90, 135, 180, 225, 270, 315];
+  const POZY = [
+    ['stoi', 'I. na stojąco'],
+    ['kucanie', 'II. kucająca'],
+    ['czworaka', 'III. na czworaka'],
+  ];
+  const KOL = { tlo: '#f5eedc', ramka: '#b9a47a', tusz: '#221c16', mut: '#6b5842' };
+  const LEWY = 34, GORA = 22;   // margines na podpisy rzędów i kolumn
+
+  // Siatki póz dla danej postaci i jakości (liczone raz, potem z pamięci).
+  const pamiec = new Map();
+  function siatki(ci, pk, q) {
+    const klucz = ci + '|' + pk + '|' + q;
+    if (pamiec.has(klucz)) return pamiec.get(klucz);
+    const C = structuredClone(E.PROPOZYCJE[ci].C);
+    C.body.buttPos = C.body.buttPos ?? 0.68;
+    C.body.buttSag = C.body.buttSag ?? 0;
+    C.body.lumbar = C.body.lumbar ?? 0.35;
+    C.body.bustY = C.body.bustY ?? 0;
+    const rig = E.buildBody(C);
+    const sk = K.buildSkeleton(rig, pk);
+    const m = [];
+    [K.buildTorsoMeshes(rig, sk), K.buildLimbsMeshes(rig, sk), K.buildBustMeshes(rig, sk), K.buildHeadMeshes(rig, sk)]
+      .forEach(a => Array.isArray(a) && m.push(...a));
+    if (sk.isLying && K.pressToFloor) K.pressToFloor(m, 3.5);
+    // Środek bryły: kamera celuje w niego, więc postać stoi pośrodku kadru przy każdym kącie.
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    m.forEach(me => (me.verts || []).forEach(v => {
+      for (let k = 0; k < 3; k++) if (Number.isFinite(v[k])) { lo[k] = Math.min(lo[k], v[k]); hi[k] = Math.max(hi[k], v[k]); }
+    }));
+    const r = { m, srodek: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2] };
+    pamiec.set(klucz, r);
+    return r;
+  }
+
+  function kamera(s, yaw, zoom) {
+    const cam = K.createCamera({ target: s.srodek, dist: 520, zoom });
+    cam.yaw = yaw * Math.PI / 180;
+    cam.pitch = 0.05;
+    return cam;
+  }
+
+  // Wspólne przybliżenie dla całej siatki: największa postać mieści się w swoim kadrze.
+  // Ta sama skala we wszystkich kadrach, żeby proporcje póz dało się porównać jak na arkuszu.
+  function dopasuj(wiersze, yaws, W, H) {
+    let z = Infinity;
+    wiersze.forEach(s => yaws.forEach(y => {
+      const cam = kamera(s, y, 1);
+      let dx = 0, dy = 0;
+      s.m.forEach(me => (me.verts || []).forEach(v => {
+        const p = K.projectPoint(v, cam, W, H);
+        if (!p) return;
+        dx = Math.max(dx, Math.abs(p.sx - W / 2));
+        dy = Math.max(dy, Math.abs(p.sy - H / 2));
+      }));
+      if (dx > 0) z = Math.min(z, (W * 0.46) / dx);
+      if (dy > 0) z = Math.min(z, (H * 0.45) / dy);
+    }));
+    return Number.isFinite(z) ? z : 1;
+  }
+
+  // Rysuje siatkę: rzędy = pozy, kolumny = kąty. Zwraca {url, err}.
+  // Przybliżenie ×1 = cała postać w kadrze; window.Z albo opts.zoom mnoży tę wartość.
+  function sheet(ci, poses, yaws, W, H, q, opts) {
+    opts = opts || {};
+    const podpisy = !!opts.podpisy;
+    if (q) K.meshQuality = q;
+    const jq = K.getMeshQuality ? K.getMeshQuality() : q;
+    const ox = podpisy ? LEWY : 0, oy = podpisy ? GORA : 0;
+    const cv = opts.canvas || document.getElementById('c');
+    cv.width = ox + W * yaws.length;
+    cv.height = oy + H * poses.length;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = KOL.tlo;
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    const err = [];
+    const wiersze = poses.map(pk => {
+      try { return siatki(ci, pk, jq); } catch (e) { err.push(pk + ': ' + e); return null; }
+    });
+    const zoom = dopasuj(wiersze.filter(Boolean), yaws, W, H) * (window.Z || opts.zoom || 1);
+    if (podpisy) {
+      ctx.fillStyle = KOL.tusz;
+      ctx.font = '600 13px Segoe UI, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      yaws.forEach((y, c) => ctx.fillText(y + '°', ox + c * W + W / 2, oy / 2));
+    }
+    poses.forEach((pk, r) => {
+      const s = wiersze[r];
+      yaws.forEach((y, c) => {
+        const x0 = ox + c * W, y0 = oy + r * H;
+        if (s) {
+          ctx.save();
+          ctx.translate(x0, y0);
+          ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+          try {
+            K.renderMeshes(ctx, s.m, kamera(s, y, zoom), { showGround: true, defaultStroke: KOL.tusz, width: W, height: H });
+          } catch (e) { err.push(pk + ' ' + y + '°: ' + e); }
+          ctx.restore();
+        }
+        ctx.strokeStyle = KOL.ramka;
+        ctx.strokeRect(x0 + 0.5, y0 + 0.5, W - 1, H - 1);
+      });
+      if (podpisy) {
+        const lab = (POZY.find(p => p[0] === pk) || [pk, pk])[1];
+        ctx.save();
+        ctx.translate(ox / 2, oy + r * H + H / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = KOL.tusz;
+        ctx.font = '600 13px Segoe UI, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lab, 0, 0);
+        ctx.restore();
+      }
+    });
+    return { url: cv.toDataURL('image/png'), err };
+  }
+  window.sheet = sheet;
+
+  const selP = document.getElementById('postac');
+  const zoom = document.getElementById('zoom');
+  const zv = document.getElementById('zv');
+  const jak = document.getElementById('jakosc');
+  const status = document.getElementById('status');
+  E.PROPOZYCJE.forEach((p, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = p.C.name || p.id;
+    selP.appendChild(o);
+  });
+
+  let czeka = 0;
+  function rysuj() {
+    zv.textContent = '×' + Number(zoom.value).toFixed(1);
+    status.className = '';
+    status.textContent = 'Rysuję…';
+    clearTimeout(czeka);
+    czeka = setTimeout(() => {
+      const t = performance.now();
+      const r = sheet(+selP.value, POZY.map(p => p[0]), KATY, 200, 240, +jak.value, { podpisy: true, zoom: +zoom.value });
+      if (r.err.length) {
+        status.className = 'err';
+        status.textContent = 'Błędy: ' + r.err.join(' | ');
+        r.err.forEach(e => console.error(e));
+      } else {
+        status.textContent = E.PROPOZYCJE[+selP.value].C.name + ': 24 kadry, ' + Math.round(performance.now() - t) + ' ms.';
+      }
+    }, 30);
+  }
+  [selP, jak].forEach(el => el.addEventListener('change', rysuj));
+  zoom.addEventListener('input', rysuj);
+
+  document.getElementById('zapisz').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = document.getElementById('c').toDataURL('image/png');
+    const n = (E.PROPOZYCJE[+selP.value].C.name || 'kukla').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+    a.download = 'porownanie-360-' + n + '.png';
+    a.click();
+  });
+
+  rysuj();
+})();
+</script>
+</body>
+</html>
