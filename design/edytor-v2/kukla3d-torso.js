@@ -126,7 +126,7 @@
   // Na czworaka: tułów mniej pochylony (barki trochę wyżej niż biodra), proste ręce pionowo pod barkami,
   // głowa uniesiona, patrzy w przód.
   const POSE_3D_FIX = {
-    czworaka: { tp: 55, gp: -47, armW: [0, 0], el: [0, 0], kn: [105, 105], ank: [-99, -99] }
+    czworaka: { tp: 63, gp: -67, armW: [0, 0], el: [0, 0], kn: [105, 105], ank: [-99, -99] }
   };
 
   function applyPose3DFix(p, rig, poseKey) {
