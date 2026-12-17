@@ -81,6 +81,7 @@
 | ~~**P.18**~~ ✓ | Piersi w pozach, krok 3: leżenie na plecach — rozlanie na boki, spłaszczenie projekcji, sutek w bok-do góry | **Pro** |
 | ~~**P.19**~~ ✓ | Piersi w pozach, krok 4: poza „Leżenie na boku” (jedna pierś przyciśnięta, druga opada) | **Flash** |
 | ~~**P.20**~~ ✓ | Piersi w pozach, krok 5: przegląd zrzutów wszystkich póz, korekta suwaków `bustCone`/`bustDroop` w pozach, wpis w dzienniku | **Flash** |
+| **PP.1** ✓ | Poprawki póz (lista `POPRAWKI-POZ.md`), punkt 1: kreska na grzbiecie w `schylanie`/`czworaka`. Pozioma kreska to był obrys pierwszego pierścienia uda (zakładka `hipOverlap` w środku tułowia, rysowana na wierzchu przez sortowanie ścianek), więc przy pochyleniu ten brzeg ma `noInkVerts` (`kukla3d-limbs.js`). Rowek (`inkEdges` i wcięcie `cleftK`) kończy się na szczycie kopuły pośladka, grzbiet nad nim gładki (`cleftCut` w `kukla3d-torso.js`). Pozostałe pozy bez zmian (porównanie pikseli 4 postacie × 12 póz × 4 kąty) | **Opus** |
 
 *(Etap D — przeniesienie do gry i ubrania dopasowane do biustu — dopiero po wyraźnej decyzji Arka.)*
 

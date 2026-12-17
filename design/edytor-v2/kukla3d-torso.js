@@ -760,6 +760,10 @@
     const EXT_T = [1.0, 0.93, 0.84, 0.74, 0.63, 0.52, 0.41, 0.3, 0.19, 0.09];   // od najniższego (fałd) w górę, ułamek extDrop
     const SEG = 24;
     const rings = [];
+    // Poprawka 1 (POPRAWKI-POZ): przy pochylonym tułowiu (Pochylenie, Na czworaka) kopuła pośladka leży
+    // w pierścieniach pod kroczem, a pierścienie tułowia od krocza w górę to już grzbiet (krzyż).
+    // Tam nie ma ani rowka, ani dwóch półkul pośladka: grzbiet jest gładki. 0 = stanie/kucanie, 1 = pochylenie.
+    const cleftCut = sstep(0.15, 0.6, pitchK);
 
     function ringFromFrame(center, right, fwd, rx, rzF, rzB, y2d, extT) {
       const ring = [];
@@ -790,7 +794,7 @@
         if (s >= 0) {
           lz = rzF * frontK * s;
         } else {
-          const bz = Math.max(buttZone, sstep(0, 0.3, e));
+          const bz = Math.max(buttZone * (1 - cleftCut), sstep(0, 0.3, e));
           const gluteShape = 1 + bz * (-s) * (
             0.14 * Math.sin(Math.PI * Math.min(1, Math.abs(c) * 1.4)) -
             cleftK * Math.pow(1 - Math.abs(c), 3)
@@ -887,8 +891,9 @@
 
     // Rowek między pośladkami: pionowa linia tuszu na środku tyłu (theta = 270°)
     // od fałdu pośladkowego do kości krzyżowej. Pierścienie loftu leżą w verts po kolei.
+    // Przy pochyleniu (cleftCut) rowek kończy się na szczycie kopuły i nie przechodzi kreską na grzbiet.
     const cleftJ = Math.round(SEG * 0.75);
-    const cleftTopY = lerp(num(rig.yH, yH), yW, 0.25);
+    const cleftTopY = lerp(lerp(num(rig.yH, yH), yW, 0.25), yC - 0.5, cleftCut);
     const cleftRings = [];
     for (let k = 0; k < EXT_T.length; k++) cleftRings.push(k);
     for (let i = 0; i < yList.length; i++) {
