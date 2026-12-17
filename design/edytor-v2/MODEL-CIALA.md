@@ -152,7 +152,9 @@ M3 oraz para M4a → M4b nie zależą od siebie, mogą iść równolegle.
 
 Każdy wątek czyta tylko ten dokument, swój wiersz i podane pliki.
 
-## 7. Pozy z modelu stojącego (propozycja, 17.12, bez kodu)
+## 7. Pozy z modelu stojącego (17.12)
+
+**Decyzja Arka (17.12, 21:10):** tak, pozy powstają jako płaski rzut jednego ciała 3D, etapy P1–P6. Zastępuje to decyzję z 17.12, że pozy 2D nie pochodzą z 3D. Postać stojąca, głowa i twarz zostają rysunkami 2D. M5 i T1–T5 nie są już robione osobno (patrz 7.4).
 
 **Cel Arka:** kształt ustawia się raz, suwakami, na postaci stojącej z przodu i z profilu (pośladki, piersi, wielkość części ciała). Potem wybiera się tylko pozę i ona powstaje sama, kompletna, bez suwaków i korekt dla danej pozy.
 
@@ -175,7 +177,7 @@ Każdy wątek czyta tylko ten dokument, swój wiersz i podane pliki.
 - **Stanie z przodu i z profilu:** bez zmian. Te rysunki zostają dzisiejszymi rysunkami 2D (i są źródłem `M`). Rzut potrzebny jest tylko w pozach.
 - **Pozy:** sylwetka, proporcje i zasłanianie będą poprawne i spójne między widokami, czego dzisiejsze rysunki nie dają. Jakość konturu zależy od gęstości siatki i wygładzenia obrysu; przy wielkości kukły w edytorze i w scenkach jest to do osiągnięcia.
 - **Ryzyka:** (1) mocne zgięcia (kucanie: biodro 108°, kolano 148°) przy zwykłym skórowaniu zapadają się albo skręcają; poprawki z punktu 4 trzeba dostroić i to jest najtrudniejszy etap. (2) Rzut nie ma „rysowniczych” uproszczeń, które dziś są w czworaka z przodu (np. pierś pokazana jak na stojąco); będzie wyglądał jak prawdziwe ciało z tego kąta. (3) Twarz i włosy z rzutu byłyby gorsze, dlatego zostają z 2D.
-- **Wniosek:** do scenek dialogowych z ciałem w pozie rzut wystarczy, jeśli etap 4 się uda; twarze i stojące postacie zostają rysunkami 2D. To zmienia decyzję z 17.12 (pozy 2D nie z rzutu 3D), więc wymaga zgody Arka.
+- **Wniosek:** do scenek dialogowych z ciałem w pozie rzut wystarczy, jeśli etap 4 się uda; twarze i stojące postacie zostają rysunkami 2D. To zmienia decyzję z 17.12 (pozy 2D nie z rzutu 3D); Arek ją zmienił (wyżej).
 
 ### 7.4. Co to zmienia w planie
 - **M4b** zostaje bez zmian (suwaki piersi na postaci stojącej), może iść równolegle.
