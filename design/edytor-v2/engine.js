@@ -96,14 +96,13 @@
     const belSag = P.bellySag ?? 0;                  // 0..1
     const butt = P.butt ?? (fem ? 1.0 : 0.65);       // 0.3..1.8
 
-    // Krzywizna pośladka/lędźwi w pozach ze zgiętym biodrem: wspólne suwaki (butt/buttPos/buttSag/lumbar)
-    // powyżej + osobne korekty dopieszczające tylko dla tych 4 póz (domyślnie 0 = brak zmiany)
+    // Krzywizna pośladka/lędźwi w pozach ze zgiętym biodrem wynika wyłącznie ze wspólnych suwaków
+    // (butt/buttPos/buttSag/lumbar, sekcja „Pośladki”). Dawne ręczne korekty pozowe usunięto z panelu:
+    // stałe wewnętrzne = 0 (dają dotychczasowy domyślny wygląd), klucze buttCorrect/lumbarCorrect
+    // ze starych zapisów JSON są ignorowane.
     const BENT_HIP_POSES = ['kucanie', 'schylanie', 'czworaka', 'lawa'];
     const buttCorrect = {}, lumbarCorrect = {};
-    for (const k of BENT_HIP_POSES) {
-      buttCorrect[k] = clamp((P.buttCorrect && P.buttCorrect[k]) || 0, -1, 1);
-      lumbarCorrect[k] = clamp((P.lumbarCorrect && P.lumbarCorrect[k]) || 0, -1, 1);
-    }
+    for (const k of BENT_HIP_POSES) { buttCorrect[k] = 0; lumbarCorrect[k] = 0; }
 
     // Opcjonalne nadpisania kątów stawów kukły (delta względem pozy bazowej; puste/undefined = brak zmiany)
     const poseJoints = normalizePoseJoints(P.poseJoints);

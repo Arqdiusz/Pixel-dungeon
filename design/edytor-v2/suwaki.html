@@ -148,9 +148,6 @@
   .jbtns button.primary { background: var(--wax); color: #fff; border-color: #5c211a; }
   #jsonMsg { font-size: 12.5px; color: var(--mut); min-height: 1.2em; }
 
-  .corr-cols { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  @media (max-width: 1250px) and (min-width: 1051px) { .corr-cols { grid-template-columns: 1fr; } }
-  .corr-cols h3 { margin: 0 0 4px; font-size: 12.5px; color: var(--ink); }
 
   .row.joint-row { grid-template-columns: minmax(125px, 165px) 1fr 48px; }
   @media (max-width: 420px) {
@@ -162,7 +159,7 @@
 <header>
   <div>
     <h1>Edytor postaci v2 — panel suwaków (Etap B)</h1>
-    <p>Interaktywne suwaki sylwetki i biustu, presety P1–P12 / Typ 1–12, korekty krzywizn, podgląd na żywo + JSON.</p>
+    <p>Interaktywne suwaki sylwetki i biustu, presety P1–P12 / Typ 1–12, podgląd na żywo + JSON.</p>
   </div>
   <a href="index.html">← Galeria Etap A</a>
 </header>
@@ -199,11 +196,6 @@
       <div id="nippleSliders"></div>
     </section>
 
-    <section class="card">
-      <h2>Krzywizna pośladków / lędźwi</h2>
-      <p style="margin:0 0 8px;font-size:12.5px;color:var(--mut)">Kształt łuku lędźwie → biodra → pośladki wynika z suwaków w sekcjach „Sylwetka" i „Pośladki" powyżej (Wielkość, Wysokość szczytu, Opad, Wysunięcie, Pełność góry, Fałd, Lędźwie, Biodra, Brzuch) i płynnie reaguje na całym ich zakresie we wszystkich pozach. Poniżej ręczna korekta (−1…+1, krok 0,01) dopieszczająca łuk tylko w pozach ze zgiętym biodrem: „Pośladek" = wysokość i wysięg kopuły, „Lędźwie" = ugięcie grzbietu przed kopułą (0 = bez zmiany).</p>
-      <div class="corr-cols" id="corrSliders"></div>
-    </section>
 
     <section class="card">
       <h2>Stawy kukły (ręczne poprawki °)</h2>
@@ -311,7 +303,6 @@
     ['bustNippleOffsetX', 'Przesunięcie na bok (tylko „Przesunięty”)', 0.5, 5, 0.1]
   ];
 
-  const BENT_POSE_LABELS = { kucanie: 'Kucanie', schylanie: 'Pochylenie', czworaka: 'Na czworaka', lawa: 'Siedzenie' };
 
   // ---------- Stan ----------
   let C = structuredClone(E.PROPOZYCJE[0].C);
@@ -320,12 +311,9 @@
   const MAX_POSES = 3;
 
   function ensureCorrectShape() {
-    C.body.buttCorrect = C.body.buttCorrect || {};
-    C.body.lumbarCorrect = C.body.lumbarCorrect || {};
-    for (const k of E.BENT_HIP_POSES) {
-      C.body.buttCorrect[k] = C.body.buttCorrect[k] ?? 0;
-      C.body.lumbarCorrect[k] = C.body.lumbarCorrect[k] ?? 0;
-    }
+    // Dawne ręczne korekty pośladka/lędźwi (stare zapisy JSON): kształt wynika z suwaków, klucze usuwamy
+    delete C.body.buttCorrect;
+    delete C.body.lumbarCorrect;
     C.body.butt = C.body.butt ?? (C.body.sex === 'm' ? 0.65 : 1.0);
     C.body.buttPos = C.body.buttPos ?? 0.68;
     const BK = (E.MODEL_CIALA && E.MODEL_CIALA.BUTT_KEYS) || {};
@@ -429,15 +417,6 @@
     syncJsonBox();
   });
 
-  const corrSlidersEl = document.getElementById('corrSliders');
-  corrSlidersEl.innerHTML = E.BENT_HIP_POSES.map(pk => `
-    <div>
-      <h3>${BENT_POSE_LABELS[pk]}</h3>
-      <div class="row" data-path="buttCorrect.${pk}"><label>Pośladek</label><input type="range" min="-1" max="1" step="0.01"><output></output></div>
-      <div class="row" data-path="lumbarCorrect.${pk}"><label>Lędźwie</label><input type="range" min="-1" max="1" step="0.01"><output></output></div>
-    </div>
-  `).join('');
-  wireSliderRows(corrSlidersEl);
 
   // ---------- Suwaki stawów kukły (delta ° z JOINT_OFFSETS_SPEC) ----------
   function getPoseJoint(key, idx) {
@@ -683,7 +662,6 @@
     syncSliderRows(bodySlidersEl);
     syncSliderRows(bustSlidersEl);
     syncSliderRows(buttSlidersEl);
-    syncSliderRows(corrSlidersEl);
     syncSliderRows(nippleSlidersEl);
     syncJointSliders();
     nippleStyleSelectEl.value = C.body.bustNippleStyle;
