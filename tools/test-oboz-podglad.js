@@ -2,8 +2,6 @@
 // Sprawdza, że sam podgląd nie zmienia stanu gry i że jego wynik zgadza się z prawdziwym
 // odpoczynkiem (różnica stanu po restAtCamp, napad wyłączony).
 // Serwer: python3 -m http.server 8765 w katalogu gry; uruchom: node tools/test-oboz-podglad.js
-// Tryby 'drzemka' i 'nocleg' wchodzą w etapie E2. Dopóki restAtCamp ich nie zna, test odtwarza
-// odpoczynek ręcznie (addTime + recoverHours) i nie porównuje łyków drzemki.
 const { chromium } = require('playwright');
 const ok = (c, m) => { console.log((c ? 'OK   ' : 'BŁĄD ') + m); if (!c) process.exitCode = 1; };
 const U = 'http://127.0.0.1:8765/index.html';
@@ -44,16 +42,11 @@ const U = 'http://127.0.0.1:8765/index.html';
       min: S.minutes, lyki: Mikstury53.lykow(), glod: S.survival.hunger, sat: m.sat, bonus: m.last ? Meals44.R[m.last].name : null }; };
     const s0 = st(), _rng = rng;
     rng = (x, y) => y; // bez napadu
-    // Przed E2 restAtCamp zna tylko 'short' (2 h) i 'full': drzemkę i nocleg odtwarzamy ręcznie.
-    const e2 = restAtCamp.toString().includes('nocleg');
-    const tryb = e2 ? c.tryb : { postoj: 'short', pelna: 'full' }[c.tryb];
-    const recznie = !tryb;
     try {
-      if (tryb) restAtCamp(tryb);
-      else { addTime(w.godziny * 60); recoverHours(w.godziny); }
+      restAtCamp(c.tryb);
     } finally { rng = _rng; }
     const s1 = st();
-    return { w, bezZmian, recznie, s0, s1 };
+    return { w, bezZmian, s0, s1 };
   }, c);
 
   const PRZ = [
@@ -67,13 +60,12 @@ const U = 'http://127.0.0.1:8765/index.html';
   const tabela = [];
   for (const c0 of PRZ) for (const tryb of ['drzemka', 'postoj', 'nocleg', 'pelna']) {
     const c = { ...c0, tryb }, r = await przypadek(c), w = r.w, d = (k) => r.s1[k] - r.s0[k];
-    const nazwa = c.n + ', ' + tryb + (r.recznie ? ' (ręcznie, przed E2)' : '');
+    const nazwa = c.n + ', ' + tryb;
     ok(r.bezZmian, nazwa + ': podgląd nie zmienia stanu');
     const zgodne = w.koniec === r.s1.min && ['hp', 'sta', 'power', 'chaber'].every(k => w.zyski[k] === d(k));
     ok(zgodne, nazwa + ': zyski zgodne (' + JSON.stringify(w.zyski) + ' vs ' +
       JSON.stringify({ hp: d('hp'), sta: d('sta'), power: d('power'), chaber: d('chaber'), h: d('min') / 60 }) + ')');
-    if (!(r.recznie && tryb === 'drzemka'))
-      ok(w.lyki && w.lyki.po === r.s1.lyki, nazwa + ': łyki ' + (w.lyki && w.lyki.przed) + '→' + (w.lyki && w.lyki.po) + ' (gra: ' + r.s1.lyki + ')');
+    ok(w.lyki && w.lyki.po === r.s1.lyki, nazwa + ': łyki ' + (w.lyki && w.lyki.przed) + '→' + (w.lyki && w.lyki.po) + ' (gra: ' + r.s1.lyki + ')');
     ok((w.glodny || w.zgloduje) === (r.s1.glod === 'hungry'), nazwa + ': głód po odpoczynku zgodny');
     ok(w.sytoscPo === r.s1.sat && (w.bonusPo ? w.bonusPo.nazwa : null) === r.s1.bonus,
       nazwa + ': sytość ' + w.sytoscPo + ', bonus ' + (w.bonusPo ? w.bonusPo.nazwa + ' ' + w.bonusPo.godziny + ' h' : 'brak'));
