@@ -109,10 +109,40 @@
     return { buttCorr: buttCorr, lumbarCorr: lumbarCorr };
   }
 
+  // K1a (decyzja D1): kąty póz jak na arkuszach wzorcowych, tylko w kukle 3D.
+  // POSES w engine.js i edytor 2D bez zmian; korekty użytkownika (rig.poseJoints) dodają się jak w 2D.
+  // Na czworaka: tułów mniej pochylony (barki trochę wyżej niż biodra), proste ręce pionowo pod barkami,
+  // głowa uniesiona, patrzy w przód.
+  const POSE_3D_FIX = {
+    czworaka: { tp: 62, gp: -54, armW: [0, 0], el: [0, 0] }
+  };
+
+  function applyPose3DFix(p, rig, poseKey) {
+    const fix = POSE_3D_FIX[poseKey];
+    if (!fix) return p;
+    const pj = rig && rig.poseJoints && typeof rig.poseJoints === 'object' && !Array.isArray(rig.poseJoints)
+      ? rig.poseJoints
+      : null;
+    const out = Object.assign({}, p);
+    for (const k of Object.keys(fix)) {
+      const v = fix[k];
+      const d = pj ? pj[k] : undefined;
+      if (Array.isArray(v)) {
+        out[k] = [
+          v[0] + (Array.isArray(d) ? num(d[0], 0) : 0),
+          v[1] + (Array.isArray(d) ? num(d[1], 0) : 0)
+        ];
+      } else {
+        out[k] = v + num(d, 0);
+      }
+    }
+    return out;
+  }
+
   function resolvePoseSafe(E2, rig, poseKey) {
     if (typeof E2.resolvePose === 'function') {
       const p = E2.resolvePose(rig, poseKey);
-      if (p) return p;
+      if (p) return applyPose3DFix(p, rig, poseKey);
     }
     return {
       n: poseKey || 'stoj',
@@ -338,12 +368,16 @@
         const wristFloorY = targetFloorY + 3.5;
         const dy = sh[1] - wristFloorY;
         const maxReach = Math.max(8, upperArmLen + foreArmLen - 1);
+        // K1a: ręka prosta jak na arkuszu. Gdy bark jest niżej niż długość ręki, dłoń wysuwa się
+        // przed bark (ręka lekko skośna), zamiast zginać łokieć w tył.
         const targetD = clamp(dy, 12, maxReach);
-        const cosHalf = clamp(targetD / (upperArmLen + foreArmLen), 0.25, 0.999);
-        const bendOff = Math.sqrt(Math.max(0, 1 - cosHalf * cosHalf)) * upperArmLen;
-        // Łokieć cofnięty w -Z (naturalne ugięcie ludzkiego łokcia), dłoń bezpośrednio pod barkiem na podłodze
-        arm.elbow.pos = [sh[0] + arm.shoulder.sideK * bendOff * 0.12, sh[1] - targetD * 0.5, sh[2] - bendOff];
-        arm.wrist.pos = [sh[0], wristFloorY, sh[2] + 1.5];
+        const fwdOff = Math.sqrt(Math.max(0, maxReach * maxReach - targetD * targetD));
+        arm.wrist.pos = [sh[0], wristFloorY, sh[2] + 1.5 + fwdOff];
+        arm.elbow.pos = [
+          sh[0],
+          lerp(sh[1], wristFloorY, upperArmLen / (upperArmLen + foreArmLen)),
+          lerp(sh[2], arm.wrist.pos[2], upperArmLen / (upperArmLen + foreArmLen))
+        ];
       }
     }
 
