@@ -43,7 +43,7 @@ Tego nie da się naprawić jedną stałą. Trzeba po kolei: rozdzielić kręgos�
 **D1. Ułożenie ciała w pozach różni się od arkuszy.** To nie jest wada kształtu, tylko kątów stawów, ale bez tego porównanie z arkuszem zawsze będzie wyglądać źle.
 - Na czworaka, arkusz: ręce proste i pionowe pod barkami, barki trochę wyżej niż biodra, głowa uniesiona, patrzy w przód, uda pionowo. Kukła: łokcie ugięte, barki niżej niż biodra, głowa opuszczona prawie do ziemi (`tp` 88, `gp` −68).
 - Kucanie, arkusz: kolana szeroko na boki (uda pod ok. 40° od osi), przedramiona oparte na kolanach, pośladek nisko, tuż nad piętami. Kukła: kolana prawie do przodu (`hipB` 22), ręce zwisają do podłogi.
-- **Propozycja:** ustawić kąty jak na arkuszach, ale tylko w kukle (nadpisanie w `resolvePoseSafe` w `kukla3d-torso.js`), żeby nie ruszać edytora 2D, który używa tych samych `POSES` z `engine.js`. Druga możliwość: zmienić `POSES` w `engine.js` i przyjąć, że zmienią się też pozy 2D.
+- **Decyzja Arka (17.12.2026):** kąty jak na arkuszach, **tylko w kukle 3D** (nadpisanie w `resolvePoseSafe` w `kukla3d-torso.js`). `POSES` w `engine.js` i edytor 2D zostają bez zmian.
 
 **D2. Pięty w Kucaniu.** Na arkuszach stopy w kucaniu stoją płasko, pięty na podłodze (najlepiej widać: gruba – średni, kucanie 90°). Po PR 37 kukła ma piętę uniesioną (`FOOT_HEEL_LIFT.kucanie = 26`). **Propozycja:** zostawić jak jest teraz (Arek uznał PR 37 za dobry), a do płaskich stóp wrócić, jeśli po K1 i K6 pięta będzie wyglądać źle.
 
@@ -64,7 +64,7 @@ Każdy krok to osobny wątek i osobny PR ze zrzutem przed/po. „Arkusz” mówi
 - **Sprawdzenie:** strona pokazuje Jagnę, Bognę i Małgorzatę w 24 kadrach bez błędów w konsoli; kadr 90° patrzy w prawo jak na arkuszu.
 - **Model AI:** Sonnet.
 
-### K1. Kąty stawów na czworaka i w kucaniu (po decyzji D1)
+### K1. Kąty stawów na czworaka i w kucaniu (D1: tylko w kukle)
 - **Co jest nie tak:** patrz D1. Na czworaka zgięte łokcie i opuszczona głowa „zwijają” tułów w kulę; w kucaniu kolana zasłaniają brzuch, a pośladek nie ma gdzie się oprzeć.
 - **Kod:** `kukla3d-torso.js`, `resolvePoseSafe` (nadpisanie `tp`, `gp`, `armW`, `el`, `hip`, `hipB`, `kn` dla `czworaka` i `kucanie`); dłonie i przedramiona: `makeArm` w `buildSkeleton`.
 - **Arkusz:** chuda – normalny biust, rząd III 90° i 0° (ręce, głowa, wysokość barków), rząd II 0° i 180° (rozstaw kolan, przedramiona na kolanach).
