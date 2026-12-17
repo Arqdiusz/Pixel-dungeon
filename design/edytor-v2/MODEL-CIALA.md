@@ -151,3 +151,49 @@ M3 oraz para M4a → M4b nie zależą od siebie, mogą iść równolegle.
 | T5 | Udo jako przedłużenie stacji miednicy (bez `hipFit`). | `kukla3d-limbs.js` | T3 |
 
 Każdy wątek czyta tylko ten dokument, swój wiersz i podane pliki.
+
+## 7. Pozy z modelu stojącego (17.12)
+
+**Decyzja Arka (17.12, 21:10):** tak, pozy powstają jako płaski rzut jednego ciała 3D, etapy P1–P6. Zastępuje to decyzję z 17.12, że pozy 2D nie pochodzą z 3D. Postać stojąca, głowa i twarz zostają rysunkami 2D. M5 i T1–T5 nie są już robione osobno (patrz 7.4).
+
+**Cel Arka:** kształt ustawia się raz, suwakami, na postaci stojącej z przodu i z profilu (pośladki, piersi, wielkość części ciała). Potem wybiera się tylko pozę i ona powstaje sama, kompletna, bez suwaków i korekt dla danej pozy.
+
+### 7.1. Jak pozy powstają dziś
+- **Każda poza jest rysowana osobno, trzy razy.** Profil 2D: `renderProfileUnified` (ok. 430 linii, własny łańcuch kręgosłupa, gałęzie `isAllFours`, `kucanie`, `PROFILE_POSE_FIX`, `BUTT_GAIN`). Przód 2D: `renderMannequinFront` (ok. 600 linii, osobny rysunek „na czworaka” i „kucanie” z liczbami wpisanymi na sztywno, np. `cosT = 0.86`, `yBack = grd − armLen·0,72 − 8`). 3D: `buildSkeleton` z `POSE_3D_FIX` i łatkami tułowia (`dorsal`, `cheekSpec`, `pathAt`). Warunki na nazwę pozy są w 29 miejscach `engine.js` i w 34 miejscach `kukla3d-*.js`.
+- **Te same pozy mają różne kąty** w profilu, z przodu i w 3D (np. czworaka: `tp` 88 w `POSES`, 63 w 3D). Przód i profil tej samej pozy nie opisują więc jednego ciała.
+- **Model `M` (M1–M4a) opisuje tylko stanie.** Rysunki póz czytają z niego obrys tułowia, ale zginają go każdy po swojemu.
+- Skutek: kucanie z przodu ma za szeroki tułów (przekrój stojący ściśnięty `cosT`, bez skrócenia głębokości), czworaka z przodu zlewa głowę z piersiami (płaski rysunek nie wie, co jest bliżej oka). Tego nie da się naprawić w 2D bez głębokości, bo w tych dwóch widokach ciało idzie w stronę patrzącego.
+
+### 7.2. Proponowana droga: jedno ciało, jeden szkielet, rzut
+1. **Ciało w staniu** = jedna siatka 3D zbudowana ze stacji `M` (tułów, uda, łydki, ramiona jako przedłużenia tej samej skóry; piersi i pośladki już w skórze). Ponieważ `M` powstaje z przodu i profilu 2D, rzut tej siatki z przodu i z boku w staniu daje dokładnie dzisiejszy obrys. **Źródłem kształtu dalej są rysunki 2D i suwaki.**
+2. **Jeden szkielet** ze stawami liczonymi z `M` (kostki, kolana, biodra, kręgosłup w odcinkach, barki, łokcie, szyja). **Jedna tabela póz** `POSES`: tylko kąty stawów, wspólne dla przodu, profilu i 3D (znikają `PROFILE_POSE_FIX` i `POSE_3D_FIX`).
+3. **Wagi skóry liczone automatycznie** z położenia punktu względem kości (strefa przejścia przy stawie zależna od grubości kończyny). Nikt ich nie ustawia.
+4. **Poprawki automatyczne, zależne tylko od kątów stawów i suwaków kształtu:** zachowanie objętości przy biodrze i kolanie (żeby zgięcie się nie zapadało), fałd pachwiny, spłaszczenie pośladka przy siedzeniu, opad piersi według grawitacji i `bustSoft`. To są stałe reguły, a nie suwaki pozy.
+5. **Płaski rzut w stylu 2D:** każdy widok póz (przód, profil, także 3/4) to rzut siatki, narysowany jak dziś: płaskie wypełnienie, kolor skóry z cieniem odległej strony, obrys tuszem z krawędzi sylwetki (`collectSilhouetteEdges` już jest), wygładzony krzywą. Głowa, twarz i włosy zostają rysunkami 2D, przypiętymi do stawu szyi (przód albo profil, zależnie od obrotu głowy).
+
+**Różnica wobec dziś:** zamiast trzech osobnych rysunków każdej pozy jest jedno ciało i jeden zestaw kątów, a każdy widok jest jego rzutem. Nowa poza = jeden wiersz kątów w `POSES`, bez kodu rysującego. Przód i profil tej samej pozy zawsze opisują to samo ciało, a zasłanianie (głowa przed piersiami) wynika z głębokości.
+
+### 7.3. Szczerze o jakości płaskiego rzutu
+- **Stanie z przodu i z profilu:** bez zmian. Te rysunki zostają dzisiejszymi rysunkami 2D (i są źródłem `M`). Rzut potrzebny jest tylko w pozach.
+- **Pozy:** sylwetka, proporcje i zasłanianie będą poprawne i spójne między widokami, czego dzisiejsze rysunki nie dają. Jakość konturu zależy od gęstości siatki i wygładzenia obrysu; przy wielkości kukły w edytorze i w scenkach jest to do osiągnięcia.
+- **Ryzyka:** (1) mocne zgięcia (kucanie: biodro 108°, kolano 148°) przy zwykłym skórowaniu zapadają się albo skręcają; poprawki z punktu 4 trzeba dostroić i to jest najtrudniejszy etap. (2) Rzut nie ma „rysowniczych” uproszczeń, które dziś są w czworaka z przodu (np. pierś pokazana jak na stojąco); będzie wyglądał jak prawdziwe ciało z tego kąta. (3) Twarz i włosy z rzutu byłyby gorsze, dlatego zostają z 2D.
+- **Wniosek:** do scenek dialogowych z ciałem w pozie rzut wystarczy, jeśli etap 4 się uda; twarze i stojące postacie zostają rysunkami 2D. To zmienia decyzję z 17.12 (pozy 2D nie z rzutu 3D); Arek ją zmienił (wyżej).
+
+### 7.4. Co to zmienia w planie
+- **M4b** zostaje bez zmian (suwaki piersi na postaci stojącej), może iść równolegle.
+- **M5** (stawy i wagi) staje się etapami P1 i P3 niżej; widok „Konstrukcja” jest opcjonalny.
+- **T1, T2, T5** łączą się w P2 (jedna siatka ciała ze stacji `M`), **T3 i T4** w P3–P4. Osobne pozy 3D znikają: kukła 3D i widoki 2D póz to ta sama siatka.
+- **Do usunięcia na końcu:** gałęzie póz w `renderProfileUnified` i `renderMannequinFront`, `PROFILE_POSE_FIX`, `BUTT_GAIN`, `POSE_3D_FIX`, `dorsal`, `cheekSpec`, `pathAt`, osobne siatki piersi, `hipFit`.
+
+### 7.5. Etapy (małe, każdy z jednym kryterium)
+
+| Etap | Zakres | Kryterium ukończenia |
+|---|---|---|
+| P1 | Szkielet ze stawami z `M` i jedna tabela `POSES` (same kąty). Rysunki jeszcze po staremu. | Test `node`: w staniu stawy pokrywają się z dzisiejszymi (`yK`, `yAnk`, biodra, barki) do 0,5 px; wszystkie pozy dają skończone położenia stawów. Bez zrzutu. |
+| P2 | Jedna siatka ciała w staniu ze stacji `M` (tułów, nogi, ręce, piersi, pośladki w skórze). | Test: rzut siatki z przodu i z boku w staniu różni się od obrysu 2D najwyżej o 1 px dla 4 postaci wzorcowych. Jeden zrzut. |
+| P3 | Wagi automatyczne i zwykłe skórowanie (bez poprawek). | Test: w staniu siatka po skórowaniu = siatka spoczynkowa; suma wag 1; każda poza bez `NaN`. Zrzut 3 póz (stanie, kucanie, czworaka) z boku. |
+| P4 | Poprawki automatyczne: objętość przy biodrze i kolanie, fałd pachwiny, pośladek, grawitacja piersi. | Arek akceptuje kucanie i czworaka z przodu, z boku i z tyłu w porównaniu z kartą 360°. Test: objętość tułowia w pozach różni się od stania najwyżej o 5%. |
+| P5 | Płaski rzut w stylu 2D (wypełnienie, cień, obrys tuszem, głowa 2D na stawie szyi) jako widok póz w `suwaki.html`, obok starego rysunku. | Arek akceptuje porównanie stary/nowy dla 4 postaci w 3 pozach. |
+| P6 | Przełączenie póz na rzut i usunięcie starych gałęzi i łatek (lista w 7.4). | `grep` nie znajduje usuniętych nazw; `node tools/test-model-ciala.js` przechodzi; konsola bez błędów; zrzut wszystkich póz. |
+
+P1 i P2 nie zmieniają wyglądu, więc są tanie (bez oceny Arka). Ocena Arka potrzebna jest dopiero przy P4 i P5.
