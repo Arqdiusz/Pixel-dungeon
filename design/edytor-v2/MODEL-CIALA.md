@@ -68,7 +68,38 @@ Widok z tyłu w 2D (nowy) pokazuje szerokość, rozstaw, rowek i fałd. Profil p
 - **Podstawa na klatce**: owal na powierzchni stacji klatki (środek, szerokość, wysokość, górny brzeg pod obojczykiem, fałd podpiersiowy). Brzeg podstawy jest przyklejony do klatki zawsze, w każdej pozie.
 - **Objętość** to przesunięcie skóry od podstawy na zewnątrz, opisane profilem (projekcja, pełność góry, dół, szczyt, zwis). To te same liczby, co dziś w `computeBreastSpec`, tylko liczone jako wysokość nad klatką, a nie osobny kształt.
 - **Zachowanie (do 3D)**: ruch rośnie od brzegu podstawy (0) do szczytu (1). Grawitacja w pozie przesuwa tylko część „miękką”, proporcjonalnie do tej wagi; nasada nie odrywa się od klatki.
-- Wszystkie obecne suwaki biustu i 19 kształtów zostają (kształty to dalej ustawienia suwaków). Dochodzą najwyżej: „Miękkość” (`bustSoft`, jak bardzo pierś reaguje na pozę) i ewentualnie „Szerokość podstawy” oddzielona od szerokości piersi.
+- Wszystkie obecne suwaki biustu (`bust`, `bustY`, `bustDroop`, `bustWidth`, `bustTop`, `bustProj`, `bustSpread`, `bustBell`, `bustAsym`, `bustRotL/R`, `bustHook`, `bustCone`) i 19 kształtów zostają. Stare zapisy JSON wyglądają tak samo.
+
+**Nowe suwaki (szersza edycja, każdy robi jedną rzecz):**
+
+| Suwak | Klucz | Zakres i działanie |
+|---|---|---|
+| Jędrność / miękkość | `bustSoft` | 0 = jędrna, trzyma kształt w każdej pozie; 1 = miękka, mocno opada i rozlewa się |
+| Pełność dołu | `bustLow` | ile objętości siedzi w dolnej połowie (pod szczytem) |
+| Zbocze górne | `bustSlope` | −1 wklęsłe (zapadnięte), 0 proste, +1 wypukłe (nabite) |
+| Okrągłość | `bustRound` | przekrój od spłaszczonego (owal) do kulistego |
+| Szerokość podstawy | `bustBase` | szerokość nasady na klatce, niezależnie od szerokości samej piersi |
+| Wysokość podstawy | `bustBaseH` | od nasady wąskiej (pierś wyrasta z małego pola) do długiej, od obojczyka po fałd |
+| Kierunek czubka w bok | `bustAim` | −1 do środka (schodzące do środka), +1 na zewnątrz (wywinięte), osobno dla lewej i prawej przez `bustAsym` |
+| Kierunek czubka góra/dół | `bustTilt` | −1 czubek w dół, +1 czubek w górę (sterczące) |
+
+`bustAim` i `bustTilt` obracają tylko część miękką od nasady do czubka, więc podstawa zostaje przyklejona do klatki (inaczej niż `bustRotL/R`, które obracają cały kształt).
+
+**Typy (gotowe ustawienia suwaków, dalej poprawiane ręcznie):**
+
+| Typ | Najważniejsze ustawienia |
+|---|---|
+| Normalne | wartości domyślne |
+| Naturalne | lekki zwis, `bustSlope` ≈ 0 (proste zbocze), pełniejszy dół, średnia miękkość |
+| Wiszące | duży `bustDroop`, wysoki `bustSoft`, `bustSlope` < 0, `bustTilt` < 0, długa podstawa |
+| Sterczące | wysoki `bustProj`, `bustTilt` > 0, mały zwis, niski `bustSoft` |
+| Nabite | `bustSlope` > 0, wysoka `bustRound` i `bustTop`, niski `bustSoft` |
+| Płaskie | niski `bustProj`, szeroka niska podstawa, `bustRound` niski |
+| Trójkątne | wysoki `bustCone`, wąska góra podstawy, `bustSlope` ≈ 0 |
+| Wywinięte na zewnątrz | `bustAim` > 0, większy `bustSpread` |
+| Schodzące do środka | `bustAim` < 0, mniejszy `bustSpread` |
+
+Typy łączą się z resztą, np. wiszące i wywinięte na zewnątrz. Obecne 19 kształtów dostaje wartości nowych suwaków dobrane tak, żeby wyglądały jak dziś.
 
 ### 4.4. Stawy z kształtu
 `M.joints`: biodro, bark, krocze, kolano liczone ze stacji (np. staw biodrowy = punkt w przekroju `yH` przesunięty o stały ułamek szerokości). Pokazywane w 2D jako kropki. 3D bierze je stąd, a nie liczy osobno.
@@ -93,10 +124,11 @@ Każdy etap to osobny wątek i PR ze zrzutem przed/po, do oceny Arka. Nie ruszam
 | M1 | `model-ciala.js`: stacje z 8 promieniami z obecnych funkcji, bez zmian wyglądu. Test: obrys z przodu i z boku z `M` pokrywa się z obecnym. | `model-ciala.js` (nowy), `suwaki.html` (dołączenie skryptu) | — |
 | M2 | Widok „Konstrukcja” w `suwaki.html`: przód, profil, tył i 3 przekroje z góry (klatka, talia, biodra), sam obrys z `M`. | `suwaki.html` | M1 |
 | M3 | Pośladki jako dwa płaty w `M` + 8 nowych suwaków + widok z tyłu. Stare zapisy JSON bez zmian wyglądu. | `model-ciala.js`, `suwaki.html` | M2 |
-| M4 | Piersi jako podstawa na klatce + objętość w `M`; obrys piersi w 2D z `M`. Stare suwaki i kształty działają. | `model-ciala.js`, `engine.js` (tylko odczyt piersi z `M`) | M2 |
+| M4a | Piersi jako podstawa na klatce + objętość w `M`; obrys piersi w 2D z `M`, bez zmiany wyglądu. Stare suwaki i kształty działają. | `model-ciala.js`, `engine.js` (tylko odczyt piersi z `M`) | M2 |
+| M4b | 8 nowych suwaków piersi i 9 typów (sekcja 4.3), widoczne z przodu i z profilu. | `model-ciala.js`, `engine.js`, `suwaki.html` | M4a |
 | M5 | Stawy i wagi w `M`, pokazane w widoku „Konstrukcja”. | `model-ciala.js`, `suwaki.html` | M3, M4 |
 
-M3 i M4 są niezależne, mogą iść równolegle.
+M3 i M4a/M4b są niezależne, mogą iść równolegle.
 
 **Część 3D (po akceptacji 2D):**
 
