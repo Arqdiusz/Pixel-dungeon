@@ -313,6 +313,32 @@ def run():
             )
             f.evaluate("try { closeDialog(); } catch (e) {}")
 
+            # 8b. Obóz o pustym brzuchu: oba tryby jak awaryjny (STA pełna, Chaber ≥ 50%,
+            #     życie i moc bez zmian, czas liczony raz, Chaber nie traci energii)
+            hungry = f.evaluate("""(() => {
+                const a = hero(), h = S.p.horse, out = {};
+                const fed = Meals44.ms().fed;
+                const prep = (horse) => { Meals44.ms().fed = S.minutes - 2000; S.survival.hunger = 'hungry'; a.hp = 3; a.power = 1; a.sta = 1; h.power = horse; };
+                for (const [mode, horse] of [['short', 1], ['full', h.maxPower]]) {
+                    prep(horse);
+                    const m0 = S.minutes, hrs = mode === 'full' ? fullRestHours() : 2;
+                    restAtCamp(mode);
+                    out[mode] = { hp: a.hp, power: a.power, staFull: a.sta === total('sta'),
+                                  horse: h.power, dt: S.minutes - m0, hrs };
+                }
+                out.half = Math.ceil(h.maxPower * 0.5); out.max = h.maxPower;
+                Meals44.ms().fed = fed; S.survival.hunger = 'full'; forceFullRecovery(); render();
+                return out;
+            })()""")
+            hs, hf = hungry["short"], hungry["full"]
+            check(
+                hs["hp"] == 3 and hs["power"] == 1 and hs["staFull"]
+                and hs["horse"] == hungry["half"] and hs["dt"] == 120
+                and hf["hp"] == 3 and hf["power"] == 1 and hf["staFull"]
+                and hf["horse"] == hungry["max"] and hf["dt"] == hf["hrs"] * 60,
+                f"Obóz głodny: jak awaryjny w obu trybach ({hungry})",
+            )
+
             # 9. Ekwipunek: zdjęcie części rynsztunku do sakwy i ponowne założenie
             #    (rynsztunek startowy jest losowy, więc bierzemy pierwszy zajęty slot)
             slot = f.evaluate(
