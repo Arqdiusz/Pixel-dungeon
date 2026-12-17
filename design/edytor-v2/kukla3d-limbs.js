@@ -193,7 +193,7 @@
     return faces;
   }
 
-  function buildLoftedLimbMesh(rings, part, color) {
+  function buildLoftedLimbMesh(rings, part, color, noInkFirstRing) {
     const opts = {
       part: part,
       color: color,
@@ -214,13 +214,22 @@
     });
     const faces = ensureOutwardCCW(verts, raw && Array.isArray(raw.faces) ? raw.faces : []);
 
-    return {
+    const mesh = {
       part: part,
       color: color,
       stroke: '#221c16',
       verts: verts,
       faces: faces
     };
+    // Poprawka 1 (POPRAWKI-POZ): pierwszy pierścień uda (zakładka hipOverlap) leży w środku tułowia.
+    // Ścianki są sortowane po głębi, więc przy pochylonym tułowiu ścianka uda bywa rysowana na wierzchu
+    // grzbietu i jej brzeg dawał czarną kreskę w poprzek pleców. Brzegu tej zakładki nie obrysowujemy.
+    if (noInkFirstRing && Array.isArray(rings[0]) && rings[0].length > 2) {
+      const n0 = rings[0].length;
+      mesh.noInkVerts = [];
+      for (let k = 0; k < n0 && k < verts.length; k++) mesh.noInkVerts.push(k);
+    }
+    return mesh;
   }
 
   function buildLegMesh(rig, skeleton, idx, skin) {
@@ -340,7 +349,11 @@
     ];
 
     const rings = stationsToRings(stations, 12, [1, 0, 0]);
-    return buildLoftedLimbMesh(rings, part, skin);
+    // Tylko przy pochylonym tułowiu (Pochylenie, Na czworaka), tak samo jak pitchK w kukla3d-torso.js.
+    const tpAbs = Math.abs(num(P0.tp, 0));
+    const tpK = clamp((tpAbs - 30) / 45, 0, 1);
+    const pitchK = tpK * tpK * (3 - 2 * tpK) * num(skeleton && skeleton.flexK, 0);
+    return buildLoftedLimbMesh(rings, part, skin, pitchK > 0.5);
   }
 
   function buildArmMesh(rig, skeleton, idx, skin) {
