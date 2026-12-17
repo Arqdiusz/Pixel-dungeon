@@ -714,9 +714,21 @@ function enterCampBattle(weak) {
   render();
 }
 
-function restAtCamp(mode = 'short') {
+// Tryby odpoczynku (model v2). Stare nazwy z okna Obóz: 'short' = postój, 'full' = do pełna.
+const TRYBY_ODPOCZYNKU = {
+  drzemka: { nazwa: 'Drzemka', godziny: () => 1 },
+  postoj: { nazwa: 'Postój', godziny: () => 2 },
+  nocleg: { nazwa: 'Nocleg', godziny: () => 8 },
+  pelna: { nazwa: 'Odpoczynek do pełna', godziny: () => fullRestHours() },
+};
+const TRYBY_DAWNE = { short: 'postoj', full: 'pelna' };
+
+function restAtCamp(mode = 'postoj') {
   if (!canAct() || fighting() || !S.prologue.done || S.campSession) return;
-  let hours = mode === 'full' ? fullRestHours() : 2;
+  mode = TRYBY_DAWNE[mode] || mode;
+  let tryb = TRYBY_ODPOCZYNKU[mode];
+  if (!tryb) return;
+  let hours = tryb.godziny();
   if (!hours) {
     log('Zasoby pełne.');
     render();
@@ -741,8 +753,12 @@ function restAtCamp(mode = 'short') {
     return;
   }
   addTime(hours * 60);
-  let g = mode === 'full' ? forceFullRecovery() : recoverHours(hours);
-  log('Obóz ' + hours + ' godz. ' + resourceText(g), 'heal');
+  // Flaszki (mikstury-v53): drzemka bez łyku, do pełna pełne dopiero od 6 h.
+  let g =
+    mode === 'pelna'
+      ? forceFullRecovery(hours)
+      : recoverHours(hours, { bezLyku: mode === 'drzemka' });
+  log(tryb.nazwa + ': ' + hours + ' godz. ' + resourceText(g), 'heal');
   save();
   render();
 }

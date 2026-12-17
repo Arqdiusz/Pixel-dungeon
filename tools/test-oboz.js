@@ -1,4 +1,4 @@
-// Test obozu, etap E1 (model v2): godzinowe ryzyko napadu z limitem 10% (campRisk w world-1.js).
+// Test obozu (model v2): E1 godzinowe ryzyko napadu (campRisk), E2 cztery tryby odpoczynku (restAtCamp) i łyki we flaszkach.
 // Serwer: python3 -m http.server 8765 w katalogu gry; uruchom: node tools/test-oboz.js
 // Wypisuje też tabelę ryzyka dla typowych przypadków (do opisu PR).
 const { chromium } = require('playwright');
@@ -51,6 +51,39 @@ const U = 'http://127.0.0.1:8765/index.html';
   for (const [n, m, h, s, l] of cases)
     console.log('| ' + n + ' | ' + String(old(m, s, l)).replace('.', ',') + '% | ' + String(await risk(m, h, s, l)).replace('.', ',') + '% |');
   console.log('');
+
+  // E2: cztery tryby odpoczynku. Wieś (ryzyko 0%), żeby nie było napadu.
+  const tryb = (mode, opt = {}) => F.evaluate(([mode, opt]) => {
+    closeDialog(); if ($('dialog').open) $('dialog').close(); S.prologue.done = true; S.campSession = null; S.map = 'village'; S.scene = null;
+    S.survival.hunger = 'fed'; S.p.camp.level = 1; S.minutes = 12 * 60;
+    for (const k of ['hp', 'sta', 'power']) S.p[k] = Math.max(1, Math.floor(total(k, S.p) * (opt.zasoby ?? 0.5)));
+    S.p.horse.power = Math.floor(S.p.horse.maxPower * (opt.zasoby ?? 0.5));
+    const z = Mikstury53.P(); z.hp.l = 0; z.sta.l = 0;
+    const t0 = S.minutes; restAtCamp(mode);
+    const pelne = k => z[k].l === Mikstury53.maxL(k, z[k].q);
+    return { godz: (S.minutes - t0) / 60, hp: z.hp.l, sta: z.sta.l, pelne: pelne('hp') && pelne('sta'),
+      zasobyPelne: ['hp', 'sta', 'power'].every(k => S.p[k] === total(k, S.p)) && S.p.horse.power === S.p.horse.maxPower,
+      zycie: S.p.hp / total('hp', S.p) };
+  }, [mode, opt]);
+  let r = await tryb('drzemka');
+  ok(r.godz === 1 && r.hp === 0 && r.sta === 0 && r.zycie > 0.5, 'drzemka: 1 h, bez łyku, życie rośnie');
+  r = await tryb('postoj');
+  ok(r.godz === 2 && r.hp === 1 && r.sta === 1, 'postój: 2 h, +1 łyk');
+  r = await tryb('short');
+  ok(r.godz === 2 && r.hp === 1, "stare 'short' = postój");
+  r = await tryb('nocleg', { zasoby: 1 });
+  ok(r.godz === 8 && r.pelne, 'nocleg: stałe 8 h także przy pełnych zasobach, flaszki pełne');
+  r = await tryb('pelna', { zasoby: 0.05 });
+  ok(r.godz >= 6 && r.pelne && r.zasobyPelne, 'do pełna od 6 h: zasoby i flaszki pełne (' + r.godz + ' h)');
+  r = await tryb('pelna', { zasoby: 0.8 });
+  ok(r.godz > 0 && r.godz < 6 && r.hp === 1 && r.sta === 1 && r.zasobyPelne, 'do pełna krócej niż 6 h: zasoby pełne, flaszki +1 (' + r.godz + ' h)');
+  r = await tryb('full', { zasoby: 0.05 });
+  ok(r.zasobyPelne, "stare 'full' = do pełna");
+  ok(await F.evaluate(() => { const z = Mikstury53.P(); z.hp.l = 0; forceFullRecovery(); return z.hp.l === Mikstury53.maxL('hp', z.hp.q); }),
+    'forceFullRecovery() bez godzin (noc u Jagny, po obronie): flaszki pełne');
+  r = await tryb('drzemka', { zasoby: 0.5 });
+  const glod = await F.evaluate(() => { S.survival.hunger = 'hungry'; S.minutes = 12 * 60; if ($('dialog').open) $('dialog').close(); const hp = S.p.hp = 5; restAtCamp('drzemka'); return { hp: S.p.hp === hp, sta: S.p.sta === total('sta', S.p) }; });
+  ok(glod.hp && glod.sta, 'głodny, drzemka: życie bez zmian, STA pełna');
 
   ok(errs.length === 0, 'konsola bez błędów' + (errs.length ? ': ' + errs.join(' | ') : ''));
   await b.close();
