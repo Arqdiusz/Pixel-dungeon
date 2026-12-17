@@ -38,16 +38,16 @@ Przyczyna (sprawdzona w kodzie, nie tylko na zrzutach), dwie główne rzeczy:
 
 Tego nie da się naprawić jedną stałą. Trzeba po kolei: rozdzielić kręgosłup na odcinki, zmienić przekroje w pochyleniu, przypiąć pośladek do miednicy, a potem dopracować styk tułów–udo. To są kroki K2–K5 poniżej.
 
-## Decyzje dla Arka (przed krokami K1 i K6)
+## Decyzje Arka
 
 **D1. Ułożenie ciała w pozach różni się od arkuszy.** To nie jest wada kształtu, tylko kątów stawów, ale bez tego porównanie z arkuszem zawsze będzie wyglądać źle.
 - Na czworaka, arkusz: ręce proste i pionowe pod barkami, barki trochę wyżej niż biodra, głowa uniesiona, patrzy w przód, uda pionowo. Kukła: łokcie ugięte, barki niżej niż biodra, głowa opuszczona prawie do ziemi (`tp` 88, `gp` −68).
 - Kucanie, arkusz: kolana szeroko na boki (uda pod ok. 40° od osi), przedramiona oparte na kolanach, pośladek nisko, tuż nad piętami. Kukła: kolana prawie do przodu (`hipB` 22), ręce zwisają do podłogi.
 - **Decyzja Arka (17.12.2026):** kąty jak na arkuszach, **tylko w kukle 3D** (nadpisanie w `resolvePoseSafe` w `kukla3d-torso.js`). `POSES` w `engine.js` i edytor 2D zostają bez zmian.
 
-**D2. Pięty w Kucaniu.** Na arkuszach stopy w kucaniu stoją płasko, pięty na podłodze (najlepiej widać: gruba – średni, kucanie 90°). Po PR 37 kukła ma piętę uniesioną (`FOOT_HEEL_LIFT.kucanie = 26`). **Propozycja:** zostawić jak jest teraz (Arek uznał PR 37 za dobry), a do płaskich stóp wrócić, jeśli po K1 i K6 pięta będzie wyglądać źle.
+**D2. Pięty w Kucaniu.** Na arkuszach stopy w kucaniu stoją płasko, pięty na podłodze (najlepiej widać: gruba – średni, kucanie 90°). Po PR 37 kukła ma piętę uniesioną (`FOOT_HEEL_LIFT.kucanie = 26`). **Decyzja Arka (17.12.2026):** zostawić uniesioną piętę jak po PR 37 i ocenić ją jeszcze raz po K1 i K6.
 
-**D3. Pochylenie bez arkusza.** **Propozycja:** dla tułowia stosować te same zasady co na czworaka (rząd III), a dla nóg sylwetkę stojącą (rząd I, 90°). Jeśli Arek ma rysunek Pochylenia w 360°, warto go dorzucić przed krokiem K4.
+**D3. Pochylenie bez arkusza.** **Decyzja Arka (17.12.2026):** tułów według rzędu III (na czworaka), nogi według sylwetki stojącej (rząd I, 90°).
 
 ## Co jest dobre (nie ruszać)
 
@@ -141,8 +141,12 @@ Każdy krok to osobny wątek i osobny PR ze zrzutem przed/po. „Arkusz” mówi
 - **Sprawdzenie:** pośladek w profilu nie szerszy niż ok. 1,35× udo w pozach ze zgiętym biodrem; Małgorzata wygląda jak arkusz gruba – duży, a nie jak balon; zero `NaN`.
 - **Model AI:** Opus.
 
-### Poza listą (do ewentualnego osobnego zestawu)
-Barki i ręce: ręce są cienkimi patykami doklejonymi do boku tułowia, bez zaokrąglenia barku; na arkuszach bark jest obły, a ramię wyraźnie grubsze. Nie dotyczy tułowia, więc tu tylko notuję.
+### K12. Barki i ręce (dopisane na prośbę Arka, na końcu)
+- **Co jest nie tak:** ręce to cienkie patyki doklejone do boku tułowia, bez zaokrąglenia barku; na stojąco między ręką a tułowiem widać szczelinę przy barku. Na arkuszach bark jest obły (mięsień naramienny), ramię wyraźnie grubsze od przedramienia, a u grubszych sylwetek pełne.
+- **Kod:** `kukla3d-limbs.js`, `buildArmMesh` (pierwsze pierścienie ramienia, promienie `armR`, `foreR`, `wristR`); `kukla3d-torso.js`, górne pierścienie tułowia przy `yS` i `torsoTop` (linia barków); położenie barku `makeArm` w `buildSkeleton`.
+- **Arkusz:** gruba – duży i gruba – średni biust, rząd I 0°, 90°, 180°; chuda – normalny rząd I 0° i 45°; rząd III 0° i 90° (ręce proste, podpierające).
+- **Sprawdzenie:** na stojąco 0° i 180°: bark obły, bez szczeliny i bez schodka; ramię grubsze niż przedramię; na czworaka ręka łączy się z barkiem bez dziury.
+- **Model AI:** Opus. Po K11.
 
 ## Kolejność i równoległość
 
@@ -159,8 +163,9 @@ Barki i ręce: ręce są cienkimi patykami doklejonymi do boku tułowia, bez zao
 | K8 | `kukla3d-limbs.js` | K5 | K6, K7, K9 |
 | K9 | `kukla3d-bust.js` | K1 | K2–K8 |
 | K10 | `kukla3d-torso.js` (`lawa`, `kleczy`) | K6 | K8, K9 |
-| K11 | `kukla3d-torso.js` (`buildSkeleton`) | na końcu | nic |
+| K11 | `kukla3d-torso.js` (`buildSkeleton`) | K10 | nic |
+| K12 | `kukla3d-limbs.js` (`buildArmMesh`), góra tułowia | K11 | nic |
 
-Proponowana kolejność: **K0 → D1 → K1 → K2 → K3 → K4 → K5 → K6 → K7 → K10 → K11**, a obok, gdy jest wolny wątek: **K9** (po K1) i **K8** (po K5).
+Proponowana kolejność: **K0 → K1 → K2 → K3 → K4 → K5 → K6 → K7 → K10 → K11 → K12**, a obok, gdy jest wolny wątek: **K9** (po K1) i **K8** (po K5).
 
 Zasady kontrolne dla każdego kroku: `node --check` na zmienionych plikach; przegląd 4 postacie × 12 póz bez `NaN`; zrzut przed/po z arkusza porównawczego (K0) dla kątów podanych w kroku; pozy, których krok nie dotyczy, mają wyglądać tak samo jak przed nim.
