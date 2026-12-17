@@ -321,10 +321,38 @@
     const kneePost = Math.min(knR * 0.85, shinLen * 0.22);
     const hipOverlap = Math.min(thighR0 * 0.35, thighLen * 0.15);
 
+    // K5a: styk biodra z udem na stojąco. Staw biodrowy leży bardziej na zewnątrz niż środek uda,
+    // więc góra uda wystawała poza linię biodra (próg), a między udami została prostokątna dziura.
+    // Przy wyprostowanym tułowiu i udzie w dół pierwsze stacje uda przesuwają się do środka:
+    // od zewnątrz kończą się na dolnej szerokości tułowia, od wewnątrz dochodzą do krocza (litera V).
+    const gapV = num(rig.gap, 1.5);
+    const pelvisA = anchors.pelvis;
+    const pelvisPos = (pelvisA && vFinite(pelvisA.pos)) ? pelvisA.pos : [0, hipPos[1], hipPos[2]];
+    const pelvisRight = (pelvisA && vFinite(pelvisA.right)) ? vNorm(pelvisA.right, [1, 0, 0]) : [1, 0, 0];
+    const uprightK = 1 - clamp((Math.abs(num(P0.tp, 0)) - 10) / 20, 0, 1);
+    const legDownK = clamp((-thighDir[1] - 0.94) / 0.05, 0, 1);
+    const standK = uprightK * legDownK;
+    const hipEdgeX = gapV + thighR0 * 2 * 0.96;
+    function hipFit(pos, rx, innerX, outerX) {
+      if (standK <= 0) return { pos: pos, rx: rx };
+      const cx = sideK * vDot(vSub(pos, pelvisPos), pelvisRight);
+      const outer = Math.min(cx + rx, outerX);
+      const inner = Math.min(cx - rx, innerX);
+      const shift = ((outer + inner) * 0.5 - cx) * standK;
+      return {
+        pos: vAdd(pos, vScale(pelvisRight, sideK * shift)),
+        rx: lerp(rx, (outer - inner) * 0.5, standK)
+      };
+    }
+    const st0 = hipFit(vSub(hipPos, vScale(thighDir, hipOverlap)), thighR0 * 0.90, gapV + thighR0 * 0.06, hipEdgeX - thighR0 * 0.12);
+    const st1 = hipFit(hipPos, thighR0 * 0.96, gapV, hipEdgeX);
+    const st2R = lerp(thighR0, knR, 0.24);
+    const st2 = hipFit(vAdd(hipPos, vScale(thighDir, thighLen * 0.28)), st2R * 0.98, gapV + thighR0 * 0.08, hipEdgeX);
+
     const stations = [
-      { pos: vSub(hipPos, vScale(thighDir, hipOverlap)), rx: thighR0 * 0.90, rz: thighR0 * 0.96 },
-      { pos: hipPos, rx: thighR0 * 0.96, rz: thighR0 * 1.05 },
-      { pos: vAdd(hipPos, vScale(thighDir, thighLen * 0.28)), rx: lerp(thighR0, knR, 0.24) * 0.98, rz: lerp(thighR0, knR, 0.24) * 1.06 },
+      { pos: st0.pos, rx: st0.rx, rz: thighR0 * 0.96 },
+      { pos: st1.pos, rx: st1.rx, rz: thighR0 * 1.05 },
+      { pos: st2.pos, rx: st2.rx, rz: st2R * 1.06 },
       { pos: vAdd(hipPos, vScale(thighDir, thighLen * 0.64)), rx: lerp(thighR0, knR, 0.62), rz: lerp(thighR0, knR, 0.62) * 1.02 },
       { pos: vSub(kneePos, vScale(thighDir, kneePre)), rx: knR * 1.04, rz: knR * (1.04 + 0.06 * kneeFlexK), offF: knR * 0.12 * kneeFlexK },
       // Kolano: im mocniej zgięte, tym wyraźniej rzepka wychodzi na zewnątrz zgięcia (przód nogi = offF > 0),
