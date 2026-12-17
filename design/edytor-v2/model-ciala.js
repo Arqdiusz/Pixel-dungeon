@@ -390,13 +390,12 @@
   //   gp: głowa względem szyi, roll: obrót całego ciała wokół osi tułowia (leżenie na boku),
   //   armW/armB: ramię przód-tył/na bok, el: łokieć (przedramię = armW + el), hip/hipB: udo, kn: kolano (goleń = hip − kn),
   //   ank: kostka względem goleni, pieta: uniesienie pięty (stopa na palcach).
-  // Skąd liczby: E.POSES; kucanie z PROFILE_POSE_FIX (wzorzec Arka 17.12; P4a: biodro 118, kolano 160, żeby pośladek
-  // zszedł tuż nad pięty), czworaka z POSE_3D_FIX (arkusz);
+  // Skąd liczby: E.POSES; kucanie z PROFILE_POSE_FIX (wzorzec Arka 17.12), czworaka z POSE_3D_FIX (arkusz);
   // miednica = dawne reguły 3D (tp·0,82; pochylenie tp·0,75; czworaka tp + 22; leżenie tp); pieta z FOOT_HEEL_LIFT.
   const POSE_KEYS = ['tp', 'miednica', 'gp', 'roll', 'armW', 'armB', 'el', 'hip', 'hipB', 'kn', 'ank', 'pieta'];
   const POSES = {
     stoi:       { tp: 0,   miednica: 0,    gp: 0,   roll: 0,  armW: [3, 3],       armB: [0, 0],   el: [6, 6],     hip: [0, 0],     hipB: [0, 0],  kn: [0, 0],     ank: [0, 0],     pieta: [0, 0] },
-    kucanie:    { tp: 40,  miednica: 32.8, gp: -34, roll: 0,  armW: [32, 32],     armB: [-6, 6],  el: [12, 12],   hip: [118, 118], hipB: [22, 22], kn: [160, 160], ank: [-30, -30], pieta: [26, 26] },
+    kucanie:    { tp: 40,  miednica: 32.8, gp: -34, roll: 0,  armW: [32, 32],     armB: [-6, 6],  el: [12, 12],   hip: [108, 108], hipB: [22, 22], kn: [148, 148], ank: [-30, -30], pieta: [26, 26] },
     schylanie:  { tp: 82,  miednica: 61.5, gp: -54, roll: 0,  armW: [2, 2],       armB: [-2, 2],  el: [4, 4],     hip: [-4, -4],   hipB: [0, 0],  kn: [4, 4],     ank: [-4, -4],   pieta: [0, 0] },
     kleczy:     { tp: 3,   miednica: 2.5,  gp: 0,   roll: 0,  armW: [10, 10],     armB: [2, -2],  el: [18, 18],   hip: [2, 2],     hipB: [2, 2],  kn: [95, 95],   ank: [65, 65],   pieta: [0, 0] },
     lawa:       { tp: 2,   miednica: 1.6,  gp: 0,   roll: 0,  armW: [24, 24],     armB: [2, -2],  el: [48, 48],   hip: [88, 88],   hipB: [2, 2],  kn: [88, 88],   ank: [0, 0],     pieta: [0, 0] },
