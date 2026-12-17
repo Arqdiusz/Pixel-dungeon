@@ -189,7 +189,7 @@ Każdy wątek czyta tylko ten dokument, swój wiersz i podane pliki.
 
 | Etap | Zakres | Kryterium ukończenia |
 |---|---|---|
-| P1 | Szkielet ze stawami z `M` i jedna tabela `POSES` (same kąty). Rysunki jeszcze po staremu. | Test `node`: w staniu stawy pokrywają się z dzisiejszymi (`yK`, `yAnk`, biodra, barki) do 0,5 px; wszystkie pozy dają skończone położenia stawów. Bez zrzutu. |
+| P1 ✓ | Szkielet ze stawami z `M` (`M.szkielet`) i jedna tabela `POSES` (same kąty, `MODEL_CIALA.POSES` w `model-ciala.js`; test `tools/test-szkielet.js`). Rysunki jeszcze po staremu. | Test `node`: w staniu stawy pokrywają się z dzisiejszymi (`yK`, `yAnk`, biodra, barki) do 0,5 px; wszystkie pozy dają skończone położenia stawów. Bez zrzutu. |
 | P2 | Jedna siatka ciała w staniu ze stacji `M` (tułów, nogi, ręce, piersi, pośladki w skórze). | Test: rzut siatki z przodu i z boku w staniu różni się od obrysu 2D najwyżej o 1 px dla 4 postaci wzorcowych. Jeden zrzut. |
 | P3 | Wagi automatyczne i zwykłe skórowanie (bez poprawek). | Test: w staniu siatka po skórowaniu = siatka spoczynkowa; suma wag 1; każda poza bez `NaN`. Zrzut 3 póz (stanie, kucanie, czworaka) z boku. |
 | P4 | Poprawki automatyczne: objętość przy biodrze i kolanie, fałd pachwiny, pośladek, grawitacja piersi. | Arek akceptuje kucanie i czworaka z przodu, z boku i z tyłu w porównaniu z kartą 360°. Test: objętość tułowia w pozach różni się od stania najwyżej o 5%. |

@@ -376,21 +376,138 @@
       };
     };
 
-    // Stawy liczone z kształtu (poza stojąca). Bark z rig (shX, shY), biodro z szerokości
-    // przekroju na wysokości bioder: ten sam wzór co dziś w kukle 3D (legCenterX), ale z M.
-    const wHip = M.widthAt(rig.yH);
-    const hipX = Math.max(rig.gap + rig.thighR0 * 0.90, wHip - rig.thighR0 * 0.94);
-    M.joints = {
-      krocze: { x: 0, y: yC, z: 0 },
-      biodroP: { x: hipX, y: yC - 2, z: 1 },
-      biodroL: { x: -hipX, y: yC - 2, z: 1 },
-      barkP: { x: rig.shX, y: rig.shY, z: 0 },
-      barkL: { x: -rig.shX, y: rig.shY, z: 0 }
-    };
+    // P1: szkielet ze stawami liczonymi z kształtu (patrz szkielet() niżej). M.joints = stawy w spoczynku.
+    M.szkielet = szkielet(rig, M);
+    M.joints = M.szkielet.spoczynek;
     return M;
   }
 
-  const api = { modelCiala, MODEL_CIALA: { N_TORSO, NECK_DY, TORSO_SEG, THIGH_DY, BUTT_KEYS, ellipseDiag, exponentFor, ring, radiusAt, lobeBackZ } };
+  // ---------- P1: jedna tabela póz i szkielet z modelu ----------
+  // POSES: same kąty stawów (stopnie), jedna tabela dla przodu, profilu i 3D (MODEL-CIALA.md, sekcja 7).
+  // Rysunki jeszcze jej nie czytają (do P6 rysują z E.POSES, PROFILE_POSE_FIX i POSE_3D_FIX).
+  // Kąty jak w kukle 3D (buildSkeleton): kończyny w układzie świata od pionu w dół (+ w przód),
+  //   tp: tułów nad lędźwiami (od pionu, + w przód), miednica: dół kręgosłupa (kąt przechodzi w tp do 0,65 wysokości tułowia),
+  //   gp: głowa względem szyi, roll: obrót całego ciała wokół osi tułowia (leżenie na boku),
+  //   armW/armB: ramię przód-tył/na bok, el: łokieć (przedramię = armW + el), hip/hipB: udo, kn: kolano (goleń = hip − kn),
+  //   ank: kostka względem goleni, pieta: uniesienie pięty (stopa na palcach).
+  // Skąd liczby: E.POSES; kucanie z PROFILE_POSE_FIX (wzorzec Arka 17.12), czworaka z POSE_3D_FIX (arkusz);
+  // miednica = dawne reguły 3D (tp·0,82; pochylenie tp·0,75; czworaka tp + 22; leżenie tp); pieta z FOOT_HEEL_LIFT.
+  const POSE_KEYS = ['tp', 'miednica', 'gp', 'roll', 'armW', 'armB', 'el', 'hip', 'hipB', 'kn', 'ank', 'pieta'];
+  const POSES = {
+    stoi:       { tp: 0,   miednica: 0,    gp: 0,   roll: 0,  armW: [3, 3],       armB: [0, 0],   el: [6, 6],     hip: [0, 0],     hipB: [0, 0],  kn: [0, 0],     ank: [0, 0],     pieta: [0, 0] },
+    kucanie:    { tp: 40,  miednica: 32.8, gp: -34, roll: 0,  armW: [32, 32],     armB: [-6, 6],  el: [12, 12],   hip: [108, 108], hipB: [22, 22], kn: [148, 148], ank: [-30, -30], pieta: [26, 26] },
+    schylanie:  { tp: 82,  miednica: 61.5, gp: -54, roll: 0,  armW: [2, 2],       armB: [-2, 2],  el: [4, 4],     hip: [-4, -4],   hipB: [0, 0],  kn: [4, 4],     ank: [-4, -4],   pieta: [0, 0] },
+    kleczy:     { tp: 3,   miednica: 2.5,  gp: 0,   roll: 0,  armW: [10, 10],     armB: [2, -2],  el: [18, 18],   hip: [2, 2],     hipB: [2, 2],  kn: [95, 95],   ank: [65, 65],   pieta: [0, 0] },
+    lawa:       { tp: 2,   miednica: 1.6,  gp: 0,   roll: 0,  armW: [24, 24],     armB: [2, -2],  el: [48, 48],   hip: [88, 88],   hipB: [2, 2],  kn: [88, 88],   ank: [0, 0],     pieta: [0, 0] },
+    czworaka:   { tp: 63,  miednica: 85,   gp: -67, roll: 0,  armW: [0, 0],       armB: [0, 0],   el: [0, 0],     hip: [6, 6],     hipB: [0, 0],  kn: [105, 105], ank: [-99, -99], pieta: [75, 75] },
+    bieg:       { tp: 16,  miednica: 13.1, gp: -8,  roll: 0,  armW: [46, -34],    armB: [5, -5],  el: [88, 82],   hip: [54, -30],  hipB: [0, 0],  kn: [78, 92],   ank: [-10, 24],  pieta: [0, 0] },
+    chod:       { tp: 4,   miednica: 3.3,  gp: -2,  roll: 0,  armW: [22, -20],    armB: [3, -3],  el: [18, 12],   hip: [26, -22],  hipB: [0, 0],  kn: [14, 24],   ank: [-4, 12],   pieta: [0, 0] },
+    skok:       { tp: -5,  miednica: -4.1, gp: 3,   roll: 0,  armW: [-148, -160], armB: [40, 40], el: [-14, -10], hip: [18, 12],   hipB: [10, 10], kn: [104, 114], ank: [38, 44],  pieta: [0, 0] },
+    lezy_plecy: { tp: -90, miednica: -90,  gp: 0,   roll: 0,  armW: [84, 84],     armB: [14, 14], el: [4, 4],     hip: [90, 90],   hipB: [6, 6],  kn: [4, 4],     ank: [0, 0],     pieta: [0, 0] },
+    lezy_bok:   { tp: -90, miednica: -90,  gp: 0,   roll: 90, armW: [100, 100],   armB: [6, 6],   el: [100, 100], hip: [112, 120], hipB: [4, 4],  kn: [48, 58],   ank: [0, 0],     pieta: [0, 0] },
+    sieganie:   { tp: 5,   miednica: 4.1,  gp: -3,  roll: 0,  armW: [80, 20],     armB: [48, 12], el: [16, 26],   hip: [2, -2],    hipB: [3, 3],  kn: [4, 6],     ank: [-2, 2],    pieta: [0, 0] }
+  };
+  const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const rad = (d) => (d * Math.PI) / 180;
+
+  // Kierunek kończyny (jak limbDir w kukle 3D, ale w układzie rysunku: y w dół, z w przód).
+  function limbDir(side, sagDeg, abdDeg) {
+    const a = rad(sagDeg), b = rad(abdDeg), cb = Math.cos(b);
+    return [side * Math.sin(b), Math.cos(a) * cb, Math.sin(a) * cb];
+  }
+  const add = (p, d, s) => [p[0] + d[0] * s, p[1] + d[1] * s, p[2] + d[2] * s];
+  const pt = (p) => ({ x: p[0], y: p[1], z: p[2] });
+
+  // Szkielet: stawy i długości kości z kształtu postaci (rig + M), te same wzory co dziś w kukle 3D
+  // (biodro z szerokości M na wysokości bioder, kolano yK, kostka yAnk, bark shX/shY, ręka bark–krocze).
+  // ustaw(poza) = kinematyka prosta: krocze stoi w miejscu (oparcie o podłogę przyjdzie w P3/P4),
+  // kręgosłup całkowany w 16 odcinkach od krocza do szyi, kończyny według kątów z POSES.
+  // Poprawki zależne od pozy (ręka omija biodro, dłonie do podłogi na czworaka) nie należą do P1.
+  function szkielet(rig, M) {
+    const yC = rig.yC, top = rig.torsoTop;
+    const wHip = M.widthAt(rig.yH);
+    const hipX = Math.max(rig.gap + rig.thighR0 * 0.90, wHip - rig.thighR0 * 0.94);
+    const body = (rig.C && rig.C.body) || {};
+    const armK = clamp(Number.isFinite(body.armLen3d) ? body.armLen3d : 1, 0.8, 1.2);
+    const armBase = yC - rig.shY;
+    const armLen = (armBase > 20 ? armBase : rig.armLen) * armK; // = armLen3D w kukla3d-torso.js
+    const shZ = -rig.armR * 0.46;                                 // bark lekko za osią, jak w 3D
+    const headDist = Math.max(rig.headH * 0.65, top - rig.headCY);
+    const kosci = {
+      udo: Math.max(18, rig.yK - yC + 2),
+      golen: Math.max(18, rig.yAnk - rig.yK),
+      stopa: rig.footLen * 0.70,         // kostka–śródstopie (FOOT_BALL_F w 3D)
+      ramie: armLen * 0.5,
+      przedramie: armLen * 0.5,
+      szyja: Math.max(4, headDist - rig.headH * 0.55),
+      glowa: rig.headH * 0.55
+    };
+    const N = 16, span = Math.max(1, yC - top);
+
+    function ustaw(poza) {
+      const P = typeof poza === 'string' ? (POSES[poza] || POSES.stoi) : poza;
+      // kręgosłup: węzły od krocza (t = 0) do szyi (t = 1)
+      const ang = (t) => lerp(P.miednica, P.tp, sstep(0, 0.65, t));
+      const sp = [{ p: [0, yC, 0], a: ang(0) }];
+      for (let i = 1; i <= N; i++) {
+        const a = ang(i / N), mid = rad((sp[i - 1].a + a) / 2), ds = span / N;
+        const q = sp[i - 1].p;
+        sp.push({ p: [0, q[1] - ds * Math.cos(mid), q[2] + ds * Math.sin(mid)], a });
+      }
+      const at = (y) => {
+        const f = clamp((yC - y) / span, 0, 1) * N, i = Math.min(N - 1, Math.floor(f)), u = f - i;
+        const a = sp[i], b = sp[i + 1], d = rad(lerp(a.a, b.a, u));
+        return {
+          p: [0, lerp(a.p[1], b.p[1], u), lerp(a.p[2], b.p[2], u)],
+          up: [0, -Math.cos(d), Math.sin(d)], fwd: [0, Math.sin(d), Math.cos(d)], a: lerp(a.a, b.a, u)
+        };
+      };
+      const S = {};
+      const miedn = at(yC), szyja = at(top), barki = at(rig.shY);
+      S.krocze = miedn.p;
+      S.ledzwie = at(rig.yW).p;
+      S.klatka = at(rig.yA).p;
+      S.szyja = szyja.p;
+      S.szyjaGora = add(szyja.p, szyja.up, kosci.szyja);
+      const ga = rad(szyja.a + P.gp);
+      S.glowa = add(S.szyjaGora, [0, -Math.cos(ga), Math.sin(ga)], kosci.glowa);
+      for (const [i, s, n] of [[0, -1, 'L'], [1, 1, 'P']]) {
+        let b = add(add(barki.p, [s, 0, 0], rig.shX), barki.fwd, shZ);
+        S['bark' + n] = b;
+        S['lokiec' + n] = b = add(b, limbDir(s, P.armW[i], P.armB[i]), kosci.ramie);
+        S['nadgarstek' + n] = add(b, limbDir(s, P.armW[i] + P.el[i], P.armB[i] * 0.6), kosci.przedramie);
+        let h = add(add(add(miedn.p, [s, 0, 0], hipX), miedn.up, 2), miedn.fwd, 1);
+        S['biodro' + n] = h;
+        S['kolano' + n] = h = add(h, limbDir(s, P.hip[i], P.hipB[i]), kosci.udo);
+        const kDeg = P.hip[i] - P.kn[i];
+        S['kostka' + n] = h = add(h, limbDir(s, kDeg, P.hipB[i] * 0.85), kosci.golen);
+        const fd = rad(P.ank[i] - kDeg + P.pieta[i]);
+        S['srodstopie' + n] = add(h, [0, Math.sin(fd), Math.cos(fd)], kosci.stopa);
+      }
+      if (P.roll) {
+        // obrót wokół osi przez krocze wzdłuż z (przy leżeniu to oś tułowia), jak P.19 w 3D
+        const c = Math.cos(rad(P.roll)), s = Math.sin(rad(P.roll));
+        for (const k in S) {
+          const [x, y, z] = S[k], dy = y - yC;
+          S[k] = [x * c + dy * s, yC - x * s + dy * c, z];
+        }
+      }
+      const out = {};
+      for (const k in S) out[k] = pt(S[k]);
+      return out;
+    }
+    // Kości (rodzic, dziecko, długość) do sprawdzania, że poza ich nie rozciąga.
+    const lista = [['szyja', 'szyjaGora', kosci.szyja], ['szyjaGora', 'glowa', kosci.glowa]];
+    for (const n of ['L', 'P']) {
+      lista.push(['bark' + n, 'lokiec' + n, kosci.ramie], ['lokiec' + n, 'nadgarstek' + n, kosci.przedramie],
+        ['biodro' + n, 'kolano' + n, kosci.udo], ['kolano' + n, 'kostka' + n, kosci.golen], ['kostka' + n, 'srodstopie' + n, kosci.stopa]);
+    }
+    const zero = { tp: 0, miednica: 0, gp: 0, roll: 0 };
+    for (const k of POSE_KEYS) if (!(k in zero)) zero[k] = [0, 0];
+    return { kosci, lista, ustaw, spoczynek: ustaw(zero), POSES };
+  }
+
+  const api = { modelCiala, MODEL_CIALA: { POSES, POSE_KEYS, N_TORSO, NECK_DY, TORSO_SEG, THIGH_DY, BUTT_KEYS, ellipseDiag, exponentFor, ring, radiusAt, lobeBackZ } };
   if (typeof window !== 'undefined') {
     window.EdytorV2 = Object.assign(window.EdytorV2 || {}, api);
   }
