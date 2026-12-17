@@ -61,6 +61,9 @@
   // i koniec dołu w px pod kroczem.
   const BUTT_TOP_Q = 1.4;
   const BUTT_DN_P = 1.3;
+  // Gładka wersja kopuły tylko dla profilu na stojąco (rysunek 2D): oba końce wchodzą w tył stycznie (wykładnik > 1,6).
+  const BUTT_TOP_Q_SMOOTH = 1.9;
+  const BUTT_DN_P_SMOOTH = 2.0;
   const BUTT_DN_END = 3.5; // = odstęp stacji uda w model-ciala.js (THIGH_DY), koniec kopuły trafia w stację
 
   function buildBody(C) {
@@ -198,22 +201,27 @@
       up: Math.max(26, buttCenter - (yW - 7)),
       dn: Math.max(20, (yC + 12) - buttCenter),
       // dół kończy się na pierwszej stacji uda z modelu ciała (co 3,5 px pod kroczem), co najmniej 6 px pod szczytem
-      dn2: (yC + BUTT_DN_END * Math.max(1, Math.ceil((buttCenter + 6 - yC) / BUTT_DN_END))) - buttCenter,
       amp: 4.2 + butt * 7.2 + bel * 1.4
     };
-    function buttDomeAt(y, o) {
+    buttDomeP.dn2 = (yC + BUTT_DN_END * Math.max(1, Math.ceil((buttCenter + 6 - yC) / BUTT_DN_END))) - buttCenter;
+    // Dół gładkiej kopuły (profil na stojąco): co najmniej 6 px pod szczytem, a przy dużej wysokości kopuły ~0,9 jej wysokości
+    // (bez płaskiej półki pod nią); kończy się na stacji uda (co 3,5 px pod kroczem, najniższa 14 px).
+    buttDomeP.dn2s = (yC + BUTT_DN_END * clamp(Math.ceil((buttCenter + Math.max(6, 0.9 * buttDomeP.amp) - yC) / BUTT_DN_END), 1, 4)) - buttCenter;
+    function buttDomeAt(y, o, smooth) {
       const D = buttDomeP;
+      const qTop = smooth ? BUTT_TOP_Q_SMOOTH : BUTT_TOP_Q, qDn = smooth ? BUTT_DN_P_SMOOTH : BUTT_DN_P;
+      const dn = smooth ? D.dn2s : D.dn2;
       const top = (o && o.buttTop) || 0, fold = (o && o.buttFold) || 0;
       const proj = o && Number.isFinite(o.buttProj) ? o.buttProj : 1;
       let v;
       if (y < D.center) {
         const u = (D.center - y) / (D.up * (1 + 0.12 * top));
         if (u >= 1) return 0;
-        v = Math.pow(1 - u * u, BUTT_TOP_Q - 0.25 * top);
+        v = Math.pow(1 - u * u, qTop - 0.25 * top);
       } else {
-        const u = (y - D.center) / D.dn2;
+        const u = (y - D.center) / dn;
         if (u >= 1) return 0;
-        v = Math.pow(1 - u * u, BUTT_DN_P - 0.3 * fold);
+        v = Math.pow(1 - u * u, qDn - 0.3 * fold);
       }
       return D.amp * proj * v;
     }
@@ -1523,7 +1531,37 @@
     // Styczne przejście pośladka i dołu miednicy w udo dla każdej pozy (zero prostokątnych schodków i zero cypelków!)
     let torsoPts, hasButtTail = false;
     if (poseKey === 'stoi' && L0.tA < 35) {
-      torsoPts = [...backEnv.slice().reverse(), [CX + 1, rig.yC + 8], ...frontEnv];
+      // Tył na stojąco: od talii w dół obrys liczony gęsto (co ~1,75 px) i prowadzony poniżej krocza aż do
+      // tylnej krawędzi uda, więc pośladek płynie jedną krzywą w udo (bez uciętego dołu pod kopułą i bez kantu).
+      let back = backEnv;
+      if (P0.tp === 0) {
+        const yEnd = rig.yC + 16, yTop = rig.yW;
+        const thighBackX = y => {
+          const sT = clamp((y - hipJoint[1]) / ((L0.kn[1] - hipJoint[1]) || 1), 0, 1);
+          const hamR = rig.thighR0 * (0.88 - 0.34 * sT) + rig.thighR0 * 0.10 * Math.sin(sT * Math.PI);
+          return lerp(hipJoint[0], L0.kn[0], sT) - ln1x * hamR;
+        };
+        const bpSt = (rig.bodyModel() && rig.bodyModel().butt && rig.bodyModel().butt.params) || undefined;
+        const dense = [];
+        const nD = Math.ceil((yEnd - yTop) / 1.75);
+        for (let i = 0; i <= nD; i++) {
+          const y = yEnd - (yEnd - yTop) * (i / nD);
+          let x = CX - (rig.bodyBackAt(y, 0) + rig.buttDomeAt(y, bpSt, true));
+          // przy małym pośladku tył uda w biodrze bywa szerszy niż miednica: tył tułowia nie schodzi poniżej niego
+          const yLeg = Math.max(y, hipJoint[1]);
+          x = lerp(x, Math.min(x, thighBackX(yLeg) - 1.2), sstep(rig.yC - 12, rig.yC - 4, y) * (1 - sstep(rig.yC, rig.yC + 11, y)));
+          if (y > rig.yC) x = lerp(x, thighBackX(y), sstep(rig.yC, rig.yC + 11, y));
+          dense.push([x, y]);
+        }
+        // wygładzenie (dwumian 1-2-1, 4 przejścia ≈ promień 2 px): usuwa ostatnie załamania przy skrajnych suwakach
+        for (let pass = 0; pass < 4; pass++) {
+          const prev = dense.map(q => q[0]);
+          for (let i = 1; i < dense.length - 1; i++) dense[i][0] = (prev[i - 1] + 2 * prev[i] + prev[i + 1]) / 4;
+        }
+        dense.unshift([thighBackX(yEnd + 3) + 3, yEnd + 3]); // koniec ścieżki schowany w udzie, bez wystającego rogu obrysu
+        back = [...dense, ...backEnv.filter((p, i) => i < spine.length && spine[i].srcY < yTop - 2.5 || i >= spine.length)];
+      }
+      torsoPts = [...back.slice().reverse(), [CX + 1, rig.yC + 8], ...frontEnv];
     } else if (isAllFours) {
       // Pełny, obły pośladek opadający długim łukiem C od lędźwi płynnie w tył uda (bez garbu na krzyżu i bez ostrego progu pod pośladkiem!)
       // Łuk lędźwie → pośladek → udo liczony Z USTAWIEŃ SYLWETKI (a nie z samej korekty pozowej):
