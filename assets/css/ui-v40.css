@@ -243,6 +243,18 @@ body.v40 .questList *{color:var(--ink)}
 body.v40 .camp40 p.numeric{font-size:14px!important}
 body.v40 #dialogBody .camp40>p:first-of-type{font-size:14px!important;color:var(--mut)}
 body.v40 .recipe40 .t40{width:42px;height:42px}
+body.v40 .good40{color:var(--good)}
+body.v40 .campHead40{background:var(--parch2);border:1px solid var(--line);border-radius:2px;padding:6px 10px;display:flex;flex-direction:column;gap:2px}
+body.v40 #dialogBody .campHead40 p{margin:0;font:14px/1.35 var(--body);color:var(--ink)}
+body.v40 #dialogBody .campHead40 p+p{color:var(--mut)}
+body.v40 #dialogBody .campHead40 p b{color:var(--ink)}
+body.v40 #dialogBody .campHead40 p b.good40{color:var(--good)}
+body.v40 .campBars40{display:grid;grid-template-columns:1fr;gap:5px}
+body.v40 .campBars40 .c39Bar{min-width:0;font:13px var(--body)}
+body.v40 .campBars40 .c39Bar b{flex:0 0 4.2em}
+body.v40 .campBars40 .c39Bar span{height:8px}
+body.v40 .campBars40 .c39Bar em{flex:0 0 auto;min-width:3.6em;text-align:right}
+body.v40 .campStan40 p.hint40{margin:0}
 
 /* Stara tabela statystyk i tooltipy w oknie */
 body.v40 #dialogBody table.stats{width:100%;border-collapse:collapse;font:14px var(--body)}
