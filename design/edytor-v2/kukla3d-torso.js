@@ -92,6 +92,17 @@
     return vAdd(pivot, vAdd(vScale(toeFwd, f - fb), vScale(toeDown, d - dims.footH)));
   }
 
+  // Długość ręki w kukle 3D (bark–nadgarstek). W 2D rig.armLen sięga 14 j. poniżej krocza, co w 3D (z dłonią)
+  // daje za długie ręce; tu domyślnie nadgarstek na wysokości krocza, jak u człowieka.
+  // Suwak C.body.armLen3d (0,85–1,15) mnoży tę długość; edytor 2D go nie używa.
+  function armLen3D(rig) {
+    const body = (rig && rig.C && rig.C.body) || {};
+    const base = num(rig.yC, 160) - num(rig.shY, num(rig.yS, 102));
+    const k = clamp(num(body.armLen3d, 1), 0.8, 1.2);
+    return base > 20 ? base * k : num(rig.armLen, 76) * k;
+  }
+
+  K3D.armLen3D = armLen3D;
   K3D.footDims = footDims;
   K3D.footPoint = footPoint;
 
@@ -115,7 +126,7 @@
   // Na czworaka: tułów mniej pochylony (barki trochę wyżej niż biodra), proste ręce pionowo pod barkami,
   // głowa uniesiona, patrzy w przód.
   const POSE_3D_FIX = {
-    czworaka: { tp: 55, gp: -47, armW: [0, 0], el: [0, 0], kn: [105, 105], ank: [-99, -99] }
+    czworaka: { tp: 63, gp: -67, armW: [0, 0], el: [0, 0], kn: [105, 105], ank: [-99, -99] }
   };
 
   function applyPose3DFix(p, rig, poseKey) {
@@ -177,7 +188,7 @@
     const shY = num(rig.shY, num(rig.yS, 102));
     const shX = num(rig.shX, 18);
     const armR = num(rig.armR, 6);
-    const armLen = num(rig.armLen, 76);
+    const armLen = armLen3D(rig);
     const thighR0 = num(rig.thighR0, 12);
     const gap = num(rig.gap, 1.5);
     const headH = num(rig.headH, 34);
