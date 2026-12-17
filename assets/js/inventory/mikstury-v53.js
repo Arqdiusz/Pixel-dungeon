@@ -107,10 +107,12 @@
   parryItems = function (a = hero()) { return [..._parryItems(a), ...effects('parry', a)]; };
 
   /* ── Odpoczynek: łyki wracają ──────────────────────────────────── */
+  // Od 6 h snu flaszki pełne, krócej +1 łyk. Drzemka (opcje.bezLyku) nie dolewa nic.
+  // forceFullRecovery(godziny): „do pełna” z obozu podaje godziny; bez nich (np. noc u Jagny) pełne.
   const _recover = recoverHours;
-  recoverHours = function (hours) { const g = _recover(hours); try { if (S && S.p && hours > 0 && !asMaster()) napelnij(hours >= 6); } catch (e) { console.warn('[mikstury53]', e); } return g; };
+  recoverHours = function (hours, opcje) { const g = _recover(hours); try { if (S && S.p && hours > 0 && !(opcje && opcje.bezLyku) && !asMaster()) napelnij(hours >= 6); } catch (e) { console.warn('[mikstury53]', e); } return g; };
   const _full = forceFullRecovery;
-  forceFullRecovery = function () { const g = _full(); try { if (S && S.p && !asMaster()) napelnij(true); } catch (e) { console.warn('[mikstury53]', e); } return g; };
+  forceFullRecovery = function (hours) { const g = _full(); try { if (S && S.p && !asMaster()) napelnij(hours === undefined || hours >= 6); } catch (e) { console.warn('[mikstury53]', e); } return g; };
 
   /* ── Wygląd: flaszka, pas w Ekwipunku, dymek w walce ───────────── */
   const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');

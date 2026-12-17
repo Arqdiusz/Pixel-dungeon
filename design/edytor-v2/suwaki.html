@@ -182,6 +182,12 @@
     </section>
 
     <section class="card">
+      <h2>Pośladki</h2>
+      <p style="margin:0 0 8px;font-size:12.5px;color:var(--mut)">Dwa płaty skóry. Profil pokazuje wysokość, wysunięcie, opad, pełność góry i fałd; widok z tyłu (przy „Bez ubrania”) pokazuje szerokość, rozstaw, rowek, fałd i dołek boczny.</p>
+      <div id="buttSliders"></div>
+    </section>
+
+    <section class="card">
       <h2>Biust</h2>
       <label for="bustShapeSelect" style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:4px">Kształt (lista do wyboru, dalej dopieszczany suwakami):</label>
       <select id="bustShapeSelect" style="width:100%;font:13px 'Segoe UI',system-ui,sans-serif;padding:6px;margin-bottom:6px;border:2px solid #8c7652;background:var(--parch)"></select>
@@ -195,7 +201,7 @@
 
     <section class="card">
       <h2>Krzywizna pośladków / lędźwi</h2>
-      <p style="margin:0 0 8px;font-size:12.5px;color:var(--mut)">Kształt łuku lędźwie → biodra → pośladki wynika z suwaków w sekcji „Sylwetka" powyżej (Pośladek, Pozycja, Opad, Lędźwie, Biodra, Brzuch) i płynnie reaguje na całym ich zakresie we wszystkich pozach. Poniżej ręczna korekta (−1…+1, krok 0,01) dopieszczająca łuk tylko w pozach ze zgiętym biodrem: „Pośladek" = wysokość i wysięg kopuły, „Lędźwie" = ugięcie grzbietu przed kopułą (0 = bez zmiany).</p>
+      <p style="margin:0 0 8px;font-size:12.5px;color:var(--mut)">Kształt łuku lędźwie → biodra → pośladki wynika z suwaków w sekcjach „Sylwetka" i „Pośladki" powyżej (Wielkość, Wysokość szczytu, Opad, Wysunięcie, Pełność góry, Fałd, Lędźwie, Biodra, Brzuch) i płynnie reaguje na całym ich zakresie we wszystkich pozach. Poniżej ręczna korekta (−1…+1, krok 0,01) dopieszczająca łuk tylko w pozach ze zgiętym biodrem: „Pośladek" = wysokość i wysięg kopuły, „Lędźwie" = ugięcie grzbietu przed kopułą (0 = bez zmiany).</p>
       <div class="corr-cols" id="corrSliders"></div>
     </section>
 
@@ -240,6 +246,7 @@
 </main>
 
 <script src="engine.js"></script>
+<script src="model-ciala.js"></script>
 <script>
 (() => {
   const E = window.EdytorV2;
@@ -256,9 +263,6 @@
     ['belly', 'Brzuch', 0, 1.1, 0.02],
     ['bellyPos', 'Pozycja brzucha', 0.35, 0.60, 0.01],
     ['bellySag', 'Opad brzucha', 0, 1, 0.02],
-    ['butt', 'Pośladek', 0.5, 1.8, 0.02],
-    ['buttPos', 'Pozycja pośladka', 0.5, 0.85, 0.01],
-    ['buttSag', 'Opad pośladka', 0, 1, 0.02],
     ['lumbar', 'Lędźwie', 0, 1, 0.02],
     ['thigh', 'Uda', 0.8, 1.35, 0.01],
     ['knee', 'Kolana', 0.8, 1.35, 0.01],
@@ -268,6 +272,22 @@
     ['armLen3d', 'Długość rąk (kukła 3D)', 0.85, 1.15, 0.01],
     ['neckW', 'Szyja (szerokość)', 5, 10, 0.1],
     ['neckLen', 'Szyja (długość)', 6, 12, 0.1]
+  ];
+
+  // M3 (MODEL-CIALA.md): pośladki jako dwa płaty. Trzy pierwsze to dawne suwaki (bez zmian),
+  // nowe mają wartości obojętne = wygląd sprzed M3. Szerokość, rozstaw, okrągłość i rowek widać w widoku z tyłu.
+  const BUTT_SLIDERS = [
+    ['butt', 'Wielkość', 0.5, 1.8, 0.02],
+    ['buttPos', 'Wysokość szczytu', 0.5, 0.85, 0.01],
+    ['buttSag', 'Opad', 0, 1, 0.02],
+    ['buttProj', 'Wysunięcie w tył', 0.5, 1.6, 0.01],
+    ['buttWidth', 'Szerokość (z tyłu)', 0.5, 1.4, 0.01],
+    ['buttSpread', 'Rozstaw (z tyłu)', 0.5, 1.5, 0.01],
+    ['buttRound', 'Okrągłość (płaskie ↔ kuliste)', 0, 1, 0.01],
+    ['buttTop', 'Pełność góry (− łagodnie, + półka)', -1, 1, 0.01],
+    ['buttCleft', 'Rowek', 0, 1, 0.01],
+    ['buttFold', 'Fałd pod pośladkiem', 0, 1, 0.01],
+    ['buttHollow', 'Dołek boczny', 0, 1, 0.01]
   ];
 
   const BUST_SLIDERS = [
@@ -306,7 +326,10 @@
       C.body.buttCorrect[k] = C.body.buttCorrect[k] ?? 0;
       C.body.lumbarCorrect[k] = C.body.lumbarCorrect[k] ?? 0;
     }
+    C.body.butt = C.body.butt ?? (C.body.sex === 'm' ? 0.65 : 1.0);
     C.body.buttPos = C.body.buttPos ?? 0.68;
+    const BK = (E.MODEL_CIALA && E.MODEL_CIALA.BUTT_KEYS) || {};
+    for (const k in BK) C.body[k] = C.body[k] ?? BK[k].neutral;
     C.body.buttSag = C.body.buttSag ?? 0;
     C.body.lumbar = C.body.lumbar ?? 0.35;
     C.body.bustY = C.body.bustY ?? 0;
@@ -390,6 +413,9 @@
   const nippleSlidersEl = document.getElementById('nippleSliders');
   buildSliderRows(bodySlidersEl, BODY_SLIDERS, '');
   buildSliderRows(bustSlidersEl, BUST_SLIDERS, '');
+  const buttSlidersEl = document.getElementById('buttSliders');
+  buildSliderRows(buttSlidersEl, BUTT_SLIDERS, '');
+  wireSliderRows(buttSlidersEl);
   buildSliderRows(nippleSlidersEl, NIPPLE_SLIDERS, '');
   wireSliderRows(bodySlidersEl);
   wireSliderRows(bustSlidersEl);
@@ -584,7 +610,8 @@
       items.push({
         lbl: dressed ? 'Ubranie' : 'Bez ubrania',
         front: E.renderFront(rig, dressed),
-        prof: E.renderProfile(rig, dressed)
+        prof: E.renderProfile(rig, dressed),
+        back: dressed ? null : E.renderBack(rig)
       });
     }
     for (const p of poses) {
@@ -598,9 +625,10 @@
     const g = document.getElementById('grids');
     g.classList.toggle('multi', items.length > 1);
     g.innerHTML = items.length
-      ? items.map(it => `<div class="pair">
+      ? items.map(it => `<div class="pair"${it.back ? ' style="grid-template-columns:1fr 1fr 1fr"' : ''}>
           <div class="panel"><div class="lbl">${it.lbl} · Front</div><div class="svgbox">${it.front}</div></div>
-          <div class="panel"><div class="lbl">${it.lbl} · Profil</div><div class="svgbox">${it.prof}</div></div>
+          <div class="panel"><div class="lbl">${it.lbl} · Profil</div><div class="svgbox">${it.prof}</div></div>${it.back ? `
+          <div class="panel"><div class="lbl">${it.lbl} · Tył</div><div class="svgbox">${it.back}</div></div>` : ''}
         </div>`).join('')
       : '<p class="hint">Zaznacz co najmniej jedną postać albo pozę kukły.</p>';
   }
@@ -654,6 +682,7 @@
     ensureCorrectShape();
     syncSliderRows(bodySlidersEl);
     syncSliderRows(bustSlidersEl);
+    syncSliderRows(buttSlidersEl);
     syncSliderRows(corrSlidersEl);
     syncSliderRows(nippleSlidersEl);
     syncJointSliders();
