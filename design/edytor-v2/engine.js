@@ -1099,8 +1099,8 @@
   }
 
   // Czysta funkcja zwracająca nową kopię pozy bazowej z nałożonymi delta-przesunięciami z rig.poseJoints.
-  function resolvePose(rig, poseKey) {
-    const base = POSES[poseKey] || POSES.stoi;
+  function resolvePose(rig, poseKey, baseOverride) {
+    const base = baseOverride || POSES[poseKey] || POSES.stoi;
     const pj = (rig && rig.poseJoints && typeof rig.poseJoints === 'object' && !Array.isArray(rig.poseJoints)) ? rig.poseJoints : null;
     const out = {
       n: base.n,
@@ -1400,12 +1400,19 @@
   // Pochylenie / Kucanie / Siedzenie: korekta skaluje samą kopułę pośladka w obwiedni pleców (backEnv).
   const BUTT_GAIN = { schylanie: [1.5, 2.6], kucanie: [2.1, 3.0], lawa: [1.9, 2.2] };
 
+  // Kąty póz tylko dla rysunku z boku (kukła 2D, profil). POSES zostaje dla widoku z przodu i kukły 3D.
+  // Kucanie wg wzorca: tułów wyraźnie pochylony w przód, głowa patrzy przed siebie, pięty lekko uniesione
+  // (ręce opuszczone na kolana liczy calcArm).
+  const PROFILE_POSE_FIX = {
+    kucanie: Object.assign({}, POSES.kucanie, { tp: 40, gp: -34, ank: [-30, -30] })
+  };
+
   // Gdy poseKey === 'stoi' i !dressed -> Bez ubrania i Kukła (1. Stawanie) mają IDENTYCZNY obrys co do piksela!
   function renderProfileUnified(rig, mode, poseKey = 'stoi') {
     const id = 'v2pu' + (++uid);
     const dressed = mode === 'dressed', isKukla = mode === 'kukla';
-    const basePose = POSES[poseKey] || POSES.stoi;
-    const P0 = isKukla ? resolvePose(rig, poseKey) : basePose;
+    const basePose = PROFILE_POSE_FIX[poseKey] || POSES[poseKey] || POSES.stoi;
+    const P0 = isKukla ? resolvePose(rig, poseKey, basePose) : basePose;
     const hasLegOffsets = isKukla && (
       P0.hip[0] !== basePose.hip[0] || P0.hip[1] !== basePose.hip[1] ||
       P0.kn[0] !== basePose.kn[0] || P0.kn[1] !== basePose.kn[1] ||
@@ -1593,16 +1600,19 @@
             [hipJoint[0] + 2.2, yUnder - 0.8]
           ];
       if (poseKey === 'kucanie') {
-        // Kucanie: łuk zaczyna się od samego dołu kopuły (backEnv[0]) i schodzi pionowo, bez wciągania punktu
-        // ku biodru, więc pełny pośladek (korekta > 0) zostaje okrągły, bez „noska” na tylnej krawędzi.
-        const b0 = backEnv[0];
-        const arcK = [
-          [b0[0] + (hipJoint[0] - b0[0]) * 0.03 + lcBent * 10, lerp(b0[1], yUnder, 0.55)],
-          [lerp(b0[0], hipJoint[0], 0.22), yUnder - 0.6],
-          [lerp(b0[0], hipJoint[0], 0.56), yUnder],
-          [hipJoint[0] + 15.5, yUnder - 2.0]
-        ];
-        torsoPts = [...backEnv.slice().reverse(), ...arcK, ...frontEnv.slice(1)];
+        // Kucanie (wzorzec Arka 17.12): tył to jeden wypukły łuk. Od najdalej cofniętego punktu kopuły pośladka
+        // obrys schodzi ćwiartką elipsy w dół i w przód, a najniższy punkt leży tuż nad piętami, bez worka pod pośladkiem.
+        let m = 0;
+        for (let i = 1; i < (backEnv.length >> 1); i++) if (backEnv[i][0] < backEnv[m][0]) m = i;
+        const Pm = backEnv[m];
+        const bot = [lerp(Pm[0], L0.ank[0], 0.55), yUnder];
+        const arcK = [];
+        for (const a of [0.2, 0.4, 0.6, 0.8]) {
+          const th = a * Math.PI / 2;
+          arcK.push([bot[0] - (bot[0] - Pm[0]) * Math.cos(th) + lcBent * 10 * (1 - a), Pm[1] + (bot[1] - Pm[1]) * Math.sin(th)]);
+        }
+        arcK.push(bot, [hipJoint[0] + 15.5, yUnder - 2.0]);
+        torsoPts = [...backEnv.slice(m).reverse(), ...arcK, ...frontEnv.slice(1)];
       } else {
         torsoPts = [...backEnv.slice(2).reverse(), ...buttArc, ...frontEnv.slice(1)];
       }
@@ -1641,6 +1651,10 @@
     }
     const torsoD = polyCurve(torsoPts, true, 0.48);
 
+    // Ręce na kolanach tylko w podstawowej pozie kucania (bez ręcznych korekt rąk suwakami)
+    const kucArmsOnKnees = poseKey === 'kucanie' && P0.armW[0] === basePose.armW[0] && P0.armW[1] === basePose.armW[1] &&
+      P0.el[0] === basePose.el[0] && P0.el[1] === basePose.el[1];
+    const L1Leg = L1;
     const calcArm = idx => {
       if (isAllFours) {
         // Na czworaka: ramię pionowo od barku do poziomu ziemi pod kolanem, dłoń płasko w przód
@@ -1653,6 +1667,15 @@
       // Kąt ramienia armW jest względem PIONU W DÓŁ (0° = wisi pionowo w dół jak w Schylaniu się!)
       const uA = P0.armW[idx], eA = uA + P0.el[idx];
       const L1 = rig.armLen * 0.47, L2 = rig.armLen * 0.42;
+      if (kucArmsOnKnees) {
+        // Kucanie (wzorzec): ramię z barku na wierzch kolana, łokieć oparty o kolano, przedramię w przód i w dół, dłoń przed kolanem.
+        const L = idx ? L1Leg : L0;
+        const kTop = [L.kn[0] + ln1x * rig.kn, L.kn[1] + ln1y * rig.kn];
+        const ux = kTop[0] - shJoint[0], uy = kTop[1] - shJoint[1], ul = Math.hypot(ux, uy) || 1;
+        const elb = [shJoint[0] + ux / ul * L1, shJoint[1] + uy / ul * L1];
+        const fa = 30 * rad; // przedramię 30° poniżej poziomu
+        return { sh: shJoint, elb, wr: [elb[0] + Math.cos(fa) * L2, elb[1] + Math.sin(fa) * L2] };
+      }
       const elb = [shJoint[0] + Math.sin(uA * rad) * L1, shJoint[1] + Math.cos(uA * rad) * L1];
       const wr = [elb[0] + Math.sin(eA * rad) * L2, elb[1] + Math.cos(eA * rad) * L2];
       return { sh: shJoint, elb, wr };
@@ -1740,7 +1763,7 @@
         s += `<path fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="1.4" ${NS} d="M${f(bx + 0.8)} ${f(rig.yC + 3)}q5 2.2 9 .5"/>`;
       }
       // Piersi: w głębokim skłonie (Pochylenie / Na czworaka) zwisają PIONOWO W DÓŁ zgodnie z grawitacją!
-      if (P0.tp >= 45) {
+      if (P0.tp >= 45 || poseKey === 'kucanie') {
         const chF = rig.bodyFrontAt(chNode.srcY) * lerp(0.88, 0.97, sstep(0.0, 0.40, (rig.yC - chNode.srcY) / (rig.yC - rig.torsoTop)));
         const backShift = isAllFours ? -rig.armR * 1.15 : 0;
         const brOrigin = [chNode.x + Math.cos(chNode.ang * rad) * chF * 0.88 + backShift, chNode.y + Math.sin(chNode.ang * rad) * chF * 0.88];
