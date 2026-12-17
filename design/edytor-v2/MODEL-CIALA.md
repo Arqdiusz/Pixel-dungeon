@@ -30,7 +30,9 @@ Wniosek: 3D czyta z 2D tylko sylwetkę w staniu, a wszystko, co trudne (poślade
 
 ## 3. Odpowiedź na pytanie: czy z 2D da się wyjść do 3D?
 
-Tak, pod jednym warunkiem: **model 2D opisuje ciało w staniu, w trzech widokach i w przekrojach, a nie rysunki póz.** Wtedy 2D i 3D to nie dwa byty, tylko jeden model: 2D jest jego „rysunkiem technicznym” (przód, profil, tył, przekroje z góry), a 3D tę samą powierzchnię zgina szkieletem. Póz nie rysujemy już w 2D osobno (patrz karta decyzji).
+Tak, pod jednym warunkiem: **model 2D opisuje ciało w staniu, w trzech widokach i w przekrojach, a nie rysunki póz.** Wtedy 2D i 3D to nie dwa byty, tylko jeden model: 2D jest jego „rysunkiem technicznym” (przód, profil, tył, przekroje z góry), a 3D tę samą powierzchnię zgina szkieletem. Póz nie rysujemy już w 2D osobno.
+
+**Decyzja Arka (17.12):** 2D pokazuje tylko ciało w staniu; pozy robi szkielet 3D, a później rysunki póz w 2D zostaną zastąpione płaskim rzutem kukły 3D (etap T6). Do tego czasu stare rysunki póz w 2D zostają, ale ich już nie poprawiamy.
 
 ## 4. Projekt modelu 2D
 
@@ -105,5 +107,6 @@ M3 i M4 są niezależne, mogą iść równolegle.
 | T3 | Zginanie wagami w pozach; usunięcie `pathAt`, `dorsal`, `cheekSpec`. | `kukla3d-torso.js` | M5, T2 |
 | T4 | Poprawki pozy: grawitacja piersi, pośladek przy siedzeniu i klęczeniu. | `kukla3d-torso.js` | T3 |
 | T5 | Udo jako przedłużenie stacji miednicy (bez `hipFit`). | `kukla3d-limbs.js` | T3 |
+| T6 | Pozy w 2D jako płaski rzut kukły 3D (zamiast `renderProfileUnified` / `renderMannequinFront` dla póz); usunięcie `buttCorrect` / `lumbarCorrect`. | `suwaki.html`, `engine.js` | T4 |
 
 Każdy wątek czyta tylko ten dokument, swój wiersz i podane pliki.
