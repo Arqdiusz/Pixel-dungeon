@@ -795,7 +795,7 @@
       : Math.abs(num(skel.P0 && skel.P0.tp, 0));
     const pitchK = sstep(30, 75, pitchDeg) * flexK;
     // Na czworaka: pośladek wynika z miednicy i góry uda, nie zwisa po udzie jak balon (AF = 0 w innych pozach).
-    const AF = skel.isAllFours ? pitchK : 0;
+    const AF = skel.isAllFours ? 1 : 0;
     const extDrop = Math.max(8, 12 + num(rig.buttSag, 0) * 5) * (1 + 1.1 * pitchK * (1 - 0.55 * AF));
     const EXT_T = [1.0, 0.93, 0.84, 0.74, 0.63, 0.52, 0.41, 0.3, 0.19, 0.09];   // od najniższego (fałd) w górę, ułamek extDrop
     const SEG = 24;
@@ -803,7 +803,7 @@
     // Poprawka 1 (POPRAWKI-POZ): przy pochylonym tułowiu (Pochylenie, Na czworaka) kopuła pośladka leży
     // w pierścieniach pod kroczem, a pierścienie tułowia od krocza w górę to już grzbiet (krzyż).
     // Tam nie ma ani rowka, ani dwóch półkul pośladka: grzbiet jest gładki. 0 = stanie/kucanie, 1 = pochylenie.
-    const cleftCut = sstep(0.15, 0.6, pitchK);
+    const cleftCut = Math.max(sstep(0.15, 0.6, pitchK), AF);
 
     function ringFromFrame(center, right, fwd, rx, rzF, rzB, y2d, extT) {
       const ring = [];
@@ -813,7 +813,7 @@
       const lumbarZone = y2d !== null
         ? Math.exp(-Math.pow((y2d - lerp(yW, yH, 0.42)) / Math.max(6, (yH - yW) * 0.5), 2))
         : 0;
-      const rzBeff = Math.max(2, rzB + flexK * lumbarZone * (1.5 - 2.8 * (corr.lumbarCorr - 1)));
+      const rzBeff = Math.max(2, rzB + (1 - AF) * flexK * lumbarZone * (1.5 - 2.8 * (corr.lumbarCorr - 1)));
       // extT: 0 = w kroczu i wyżej, 1 = na fałdzie pośladkowym (najniższy pierścień)
       const e = num(extT, 0);
       const frontK = 1 - 0.78 * (1 - 0.6 * pitchK) * sstep(0, 0.7, e);        // przód chowa się między udami
@@ -822,7 +822,7 @@
       const endU = clamp((e - lerp(0.55, 0.3, pitchK)) / lerp(0.45, 0.7, pitchK), 0, 1);
       // Przy pochylonym tułowiu koniec bryły też domykamy (prawie jak w staniu), żeby nie sterczał z tyłu uda jak płaski klocek.
       const roundK = lerp(Math.max(0.22, Math.sqrt(1 - endU * endU)), 1, 0);
-      const lowK = roundK;
+      const lowK = lerp(roundK, 1, AF);
       const cleftK = 0.16 + 0.20 * sstep(0, 1, e);         // rowek między pośladkami pogłębia się w dół
 
       for (let j = 0; j < SEG; j++) {
@@ -905,13 +905,80 @@
     }
     const P0b = crotchNode.pos;
     const P1b = vAdd(P0b, vScale(negUp, extDrop * 0.4));
-    const pDir = AF > 0 ? vScale(vAdd(vScale(thighDir, 1 - 0.5 * AF), vScale(negUp, 0.5 * AF)), 1) : thighDir;
+    const pDir = thighDir;
     const P2b = vAdd([0, thighStart[1], thighStart[2]], vScale([0, pDir[1], pDir[2]], extDrop * 0.95));
     function pathAt(t) {
       const straight = vAdd(P0b, vScale(negUp, extDrop * t));
       const u = 1 - t;
       const bez = vAdd(vAdd(vScale(P0b, u * u), vScale(P1b, 2 * u * t)), vScale(P2b, t * t));
       return [straight[0], lerp(straight[1], bez[1], pitchK), lerp(straight[2], bez[2], pitchK)];
+    }
+    // Na czworaka: linia grzbietu z jednej krzywej (profil YZ) od łopatek przez dołek w krzyżu,
+    // szczyt pośladka nad biodrem, tył pośladka, aż do tyłu uda. Tył każdego pierścienia
+    // (rzB) sięga dokładnie do tej krzywej, więc grzbiet i pośladek są jedną bryłą, bez garbu i bez „piłki”.
+    let dorsal = null;
+    if (AF > 0 && an.hipL && an.hipR) {
+      const thighR = num(rig.thighR0, 12);
+      const thighLen = Math.max(18, num(rig.yK, 214) - yC + 2);
+      const H = [0, thighStart[1], thighStart[2]];
+      const back = function (y) {
+        const nd = skel.spineAt(y);
+        const b = backAt(y);
+        return [0, nd.pos[1] - nd.fwd[1] * b, nd.pos[2] - nd.fwd[2] * b];
+      };
+      const bC = backAt(yC);
+      const bPk = Math.max(buttPeak, bC);
+      const dz = [0, thighDir[1], thighDir[2]];   // oś uda (w dół)
+      const bz = [0, dz[2], -dz[1]];               // prostopadle do uda, w przód
+      // Grzbiet: od karku prosto do szczytu pośladka, z łagodnym dołkiem w krzyżu (bez garbu na łopatkach).
+      const N0 = back(torsoTop);
+      const Bt = [0, H[1] + bC * 1.05, H[2] - bPk * 0.30];             // szczyt pośladka nad biodrem
+      const L = [0, Bt[1] - N0[1], Bt[2] - N0[2]];
+      const Ll = Math.hypot(L[1], L[2]) || 1;
+      const inward = [0, -L[2] / Ll, L[1] / Ll];                          // prostopadle do linii grzbietu
+      const inwardK = inward[1] > 0 ? -1 : 1;                             // w stronę ciała (w dół)
+      const sag = Ll * 0.07;
+      const pts = [N0];
+      for (const f of [0.2, 0.4, 0.58, 0.72, 0.86]) {
+        const w = Math.sin(Math.PI * Math.pow(f, 1.4)) * sag;
+        pts.push([0, lerp(N0[1], Bt[1], f) + inward[1] * inwardK * w, lerp(N0[2], Bt[2], f) + inward[2] * inwardK * w]);
+      }
+      pts.push(
+        Bt,
+        [0, H[1] + bC * 0.62, H[2] - bPk * 0.86],
+        [0, H[1] + bC * 0.10, H[2] - bPk * 1.02],                       // najdalej w tył
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.24)), vScale(bz, -(lerp(thighR, bPk, 0.5)))),
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.45)), vScale(bz, -thighR * 0.98)),   // tył uda
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.75)), vScale(bz, -thighR * 0.90))
+      );
+      // Catmull-Rom: gładka łamana gęsto próbkowana
+      dorsal = [];
+      for (let i = 0; i + 1 < pts.length; i++) {
+        const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+        for (let k = 0; k < 8; k++) {
+          const u = k / 8, u2 = u * u, u3 = u2 * u;
+          const f = function (a, b, c, d) { return 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (-a + 3 * b - 3 * c + d) * u3); };
+          dorsal.push([0, f(p0[1], p1[1], p2[1], p3[1]), f(p0[2], p1[2], p2[2], p3[2])]);
+        }
+      }
+      dorsal.push(pts[pts.length - 1]);
+    }
+    // Odległość od środka pierścienia do krzywej grzbietu wzdłuż -fwd (tył pierścienia); null = brak przecięcia.
+    function dorsalDist(c, fwd) {
+      if (!dorsal) return null;
+      const dy = -fwd[1], dzz = -fwd[2];
+      let best = null;
+      for (let i = 0; i + 1 < dorsal.length; i++) {
+        const a = dorsal[i], b = dorsal[i + 1];
+        const ey = b[1] - a[1], ez = b[2] - a[2];
+        const den = dy * ez - dzz * ey;
+        if (Math.abs(den) < 1e-9) continue;
+        const wy = a[1] - c[1], wz = a[2] - c[2];
+        const t = (wy * ez - wz * ey) / den;
+        const u = (wy * dzz - wz * dy) / den;
+        if (t > 0.5 && u >= 0 && u <= 1 && (best === null || t < best)) best = t;
+      }
+      return best;
     }
     const extUp = EXT_T.slice().reverse();      // od krocza w dół
     const extRings = [];
@@ -927,6 +994,8 @@
       const fwd = [0, -up[2], up[1]];        // right × up, right = +X
       const y = yC + extDrop * t / (1 + 1.1 * pitchK);
       const sec = sectionAt(y, t);
+      const dd = dorsalDist(pos, fwd);
+      if (dd !== null) sec.rzB = lerp(sec.rzB, dd, AF);
       extRings.push(ringFromFrame(pos, crotchNode.right, fwd, sec.rx, sec.rzF, sec.rzB, y, t));
     }
     for (let k = extRings.length - 1; k >= 0; k--) rings.push(extRings[k]);
@@ -943,6 +1012,8 @@
       if (y >= cleftTopY) cleftRings.push(EXT_T.length + i);
       const node = skel.spineAt(y);
       const sec = sectionAt(y);
+      const dd = dorsalDist(node.pos, node.fwd);
+      if (dd !== null) sec.rzB = lerp(sec.rzB, dd, AF);
       rings.push(ringFromFrame(node.pos, node.right, node.fwd, sec.rx, sec.rzF, sec.rzB, y, 0));
     }
 
