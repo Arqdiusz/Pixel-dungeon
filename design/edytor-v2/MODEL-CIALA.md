@@ -197,3 +197,36 @@ Każdy wątek czyta tylko ten dokument, swój wiersz i podane pliki.
 | P6 | Przełączenie póz na rzut i usunięcie starych gałęzi i łatek (lista w 7.4). | `grep` nie znajduje usuniętych nazw; `node tools/test-model-ciala.js` przechodzi; konsola bez błędów; zrzut wszystkich póz. |
 
 P1 i P2 nie zmieniają wyglądu, więc są tanie (bez oceny Arka). Ocena Arka potrzebna jest dopiero przy P4 i P5.
+
+## 7.6. Zmiana metody póz po P4a (17.12, wieczór)
+
+**Ocena Arka (17.12, 23:05):** kucanie z siatki (P4a, PR 62) jest nieczytelne, „losowy zbiór kształtów”; PR 62 jest wycofywany. Do tego pośladek w profilu na stojąco ma kanciasty dół. Wzorzec: kobieta kucająca z profilu (rysunek z obrysem tuszem: udo poziomo przed tułowiem, łydka pionowo za udem, okrągły pośladek nad piętami, pierś oparta o udo, ręka przez kolano) oraz karta 360°.
+
+**Co poszło źle:** skórowana siatka przy zgięciach 118° w biodrze i 160° w kolanie zgniata się i przenika, a obrys tuszem z rastra rysuje każdą fałdę i szczelinę. Wychodzi plama bez części, które oko rozpoznaje (udo, łydka, pośladek). Zostaje to, co zadziałało: `M`, szkielet z P1 (`M.szkielet`) i jedna tabela `POSES`. Odpada: rzut siatki jako rysunek (punkty 4 i 5 w 7.2, etapy P4–P5 w obecnej formie).
+
+### Nowa droga: części ciała jako gładkie kształty na stawach
+1. **Każda część to jeden zamknięty, gładki kształt 2D:** tułów (klatka z miednicą), pośladek, pierś, udo, łydka, stopa, ramię, przedramię, dłoń, szyja. Kształt części bierze szerokości z `M` (stacje uda, łydki, ramienia; pośladek z `M.butt`, pierś z `M.piersi`), więc suwaki wyglądu działają jak dziś i niczego nie ustawia się dla pozy.
+2. **Osadzenie na szkielecie:** każda część wisi na swojej kości z P1 i obraca się z nią. Gdy kość idzie w stronę oka (udo w kucaniu z przodu), część skraca się według kąta kości, a jej koniec przechodzi w przekrój (owal o szerokości z `M`).
+3. **Kolejność zasłaniania z głębokości stawów:** dalsza ręka i noga, tułów, pośladek, pierś, bliższe udo, bliższa łydka, bliższa ręka; kolejność liczona z głębokości środka kości w danej pozie, nie wpisywana dla pozy.
+4. **Gładkie łączenia:** na każdym stawie okrągły „kapsel” o promieniu stawu z `M`, a obrys rysowany sposobem „kreska pod spodem”: najpierw grube kreski wszystkich części, potem wszystkie wypełnienia. Zewnętrzny obrys wychodzi jeden i ciągły, bez kresek w środku ciała. Kreska wewnętrzna zostaje tylko tam, gdzie część leży wyraźnie przed inną (udo przed brzuchem, ręka przed udem), tak jak we wzorcu.
+5. **Kilka stałych reguł zależnych od kątów** (wspólne dla wszystkich póz i postaci): pośladek przy zgiętym biodrze obraca się z miednicą i zaokrągla w stronę pięt; pierś przy pochylonym tułowiu opada i może oprzeć się o udo; brzuch przy mocno zgiętym biodrze chowa się za udem. Głowa, twarz i włosy jak dziś, z 2D, na stawie szyi.
+
+To jest zwykła metoda animacji wycinankowej („rig 2D”): nie liczy prawdziwej powierzchni, tylko układa czytelne części. Ten sam sposób daje przód i profil.
+
+### Czego ta metoda nie zagwarantuje (szczerze)
+- **Anatomicznej ciągłości na mocnych zgięciach.** W pachwinie i pod kolanem dwa kształty nachodzą na siebie; przy zgięciu 120–160° mogą powstać wcięcia albo zgrubienia. Reguły z punktu 5 to łagodzą, ale wynik nie dorówna rysunkowi ręcznemu z wzorca w każdym szczególe.
+- **Ugniatania miękkich części.** Pośladek nie spłaszczy się na piętach, brzuch nie zrobi fałdy, chyba że dopiszemy osobną regułę.
+- **Widoków skośnych (3/4).** Dobrze wychodzą przód, profil i tył; widok pod kątem będzie uproszczony.
+- **Zgodności z kukłą 3D.** Kukła 3D zostaje osobnym widokiem i nie wynika z tych rysunków.
+- Plus: każda część zawsze wygląda jak ta część, więc rysunek nie rozpadnie się na „losowe kształty”.
+
+### Etapy
+
+| Etap | Zakres | Kryterium ukończenia |
+|---|---|---|
+| L0 | Kanciasty dół pośladka w profilu na stojąco (rysunek 2D, niezależnie od póz). | Obrys tyłu od krzyża do uda bez załamania: kąt między sąsiednimi odcinkami najwyżej 12° dla 4 postaci wzorcowych; zrzut przed/po. |
+| L1 | Części jako kształty na szkielecie, **tylko profil**: stanie i kucanie, obok obecnego rysunku. | Stanie z części różni się od obecnego profilu najwyżej o 1,5 px (poza kapslami stawów); Arek akceptuje kucanie z profilu obok wzorca kobiety kucającej. |
+| L2 | Ten sam układ z przodu i z tyłu (skrót kości, przekrój na końcu) dla kucania i czworaka. | Arek akceptuje kucanie i czworaka z przodu w porównaniu z kartą 360°; głowa nie zlewa się z piersiami (kolejność zasłaniania z testu). |
+| L3 | Pozostałe pozy z tabeli `POSES`, przełączenie i usunięcie starych gałęzi póz (lista z 7.4) oraz `poza-z-siatki.js`. | Wszystkie pozy z części; `grep` nie znajduje usuniętych nazw; testy `node` przechodzą; konsola bez błędów; jeden zrzut wszystkich póz. |
+
+`siatka-ciala.js` (P2, P3) zostaje dla kukły 3D, ale rysunki 2D jej nie używają.
