@@ -225,47 +225,71 @@
     save();
   }
 
-  /* ── 8–10. Prowiant i obóz (v44) ─────────────────────────────────────────
+  /* ── 8–10. Prowiant i obóz (v44, ujednolicone w etapie 3a obozu) ─────────
    * Jedzenie to przedmioty w sakwie i jukach (items-v40), posiłki w meals-v44.js.
-   * Odpoczynek nie zjada już porcji. Głodny odpoczywa awaryjnie: bez leczenia życia.
-   * Odpoczynek od 6 godzin to sen: kończy bonus z posiłku i przejedzenie. */
+   * Odpoczynek nie zjada już porcji. Odpoczynek od 6 godzin to sen: kończy bonus z posiłku i przejedzenie.
+   * Głodny w KAŻDYM trybie odpoczywa awaryjnie (_emergencyRest): stamina pełna,
+   * Chaber co najmniej 50% (nigdy nie traci), życie i moc bez zmian.
+   * Czas dolicza funkcja wołająca (restAtCamp itd.), tu go nie dodajemy. */
+  const hungry = () => !!(S && S.survival && S.survival.hunger === 'hungry');
+  const NOTE_HUNGRY = 'Odpoczynek o pustym brzuchu: wraca stamina i część sił Chabra, ale życie się nie goi. Zjedz coś.';
+
   recoverHours = function(hours){
     if(hours <= 0) return orig.recoverHours(hours);
     let out;
-    if(sv().hunger === 'hungry'){
-      log('Odpoczynek o pustym brzuchu: wraca stamina i część sił Chabra, ale życie się nie goi. Zjedz coś.', 'miss');
-      out = _emergencyRest(hours);
+    if(hungry()){
+      log(NOTE_HUNGRY, 'miss');
+      out = _emergencyRest(() => orig.recoverHours(hours));
     } else out = orig.recoverHours(hours);
     if(hours >= 6 && window.Meals44) Meals44.sleep();
     save();
     return out;
   };
 
-  // v46: „Odpocznij do pełna” i sen po obronie obozu też nie leczą życia głodnemu.
-  function hungryKeepsHp(fn, note){
-    return function(...args){
-      const hungry = S && sv().hunger === 'hungry', hp = S ? S.p.hp : 0;
-      const out = fn.apply(this, args);
-      if(hungry && S.p.hp > hp){
-        S.p.hp = hp;
-        if(out && typeof out === 'object' && 'hp' in out) out.hp = 0;
-        if(note) log('Odpoczynek o pustym brzuchu: życie się nie goi. Zjedz coś.', 'miss');
-        save();
-      }
-      return out;
-    };
-  }
-  forceFullRecovery = hungryKeepsHp(forceFullRecovery, true);
-  safeRecoveryAfterDefense = hungryKeepsHp(safeRecoveryAfterDefense, true);
-
-  function _emergencyRest(hours){
-    // Awaryjny odpoczynek: stamina do max, energia konia do 50%, HP bez zmian
-    const a = hero(), h = S.p.horse;
-    a.sta = total('sta');
-    h.power = Math.min(h.maxPower, Math.ceil(h.maxPower * 0.5));
-    orig.addTime(hours * 60);
+  // „Odpocznij do pełna” (także po obronie obozu): głodny dostaje to samo co w awaryjnym.
+  const _sv37full = forceFullRecovery;
+  forceFullRecovery = function(...args){
+    if(!hungry()) return _sv37full.apply(this, args);
+    log(NOTE_HUNGRY, 'miss');
+    const out = _emergencyRest(() => _sv37full.apply(this, args));
     save();
-    return { emergency: true };
+    return out;
+  };
+
+  // „Bezpieczne dwie godziny” po obronie obozu: głodny też jak w awaryjnym.
+  const _sv37safe = safeRecoveryAfterDefense;
+  safeRecoveryAfterDefense = function(...args){
+    if(!hungry() || S.campSession?.stage !== 'afterDefense') return _sv37safe.apply(this, args);
+    log(NOTE_HUNGRY, 'miss');
+    const g = _emergencyRest(() => orig.recoverHours(2));
+    addTime(120);
+    finishCamp('Bezpieczne 2 godziny o pustym brzuchu. ' + resourceText(g) + '. Życie się nie goi.');
+  };
+
+  // Głodnemu „do pełna” liczy tylko godziny potrzebne na staminę i 50% Chabra,
+  // bo życie i moc i tak nie wracają (wcześniej marnował godziny bez efektu).
+  const _sv37hours = fullRestHours;
+  fullRestHours = function(...args){
+    if(!hungry()) return _sv37hours.apply(this, args);
+    const r = hourlyRates(), a = S.p, h = a.horse, m = total('sta', a);
+    const half = Math.ceil(h.maxPower * 0.5);
+    return Math.max(0,
+      m > 0 ? Math.ceil(Math.max(0, m - a.sta) / (m * r.sta) - 1e-10) : 0,
+      Math.ceil(Math.max(0, half - h.power) / (h.maxPower * 0.35) - 1e-10));
+  };
+
+  // Awaryjny odpoczynek: stamina do maks., Chaber do co najmniej 50%, życie i moc bez zmian.
+  // `base` to zwykły odpoczynek, wołany dla skutków ubocznych (np. reset zapasu Chabra
+  // w travel-v36); jego zmiany zasobów cofamy. Zwraca przyrosty jak recoverHours.
+  function _emergencyRest(base){
+    const a = S.p, h = a.horse;
+    const before = { hp: a.hp, sta: a.sta, power: a.power, horse: h.power };
+    if(base) base();
+    a.hp = before.hp;
+    a.power = before.power;
+    a.sta = total('sta', a);
+    h.power = Math.min(h.maxPower, Math.max(before.horse, Math.ceil(h.maxPower * 0.5)));
+    return { hp: 0, sta: a.sta - before.sta, power: 0, horse: h.power - before.horse, emergency: true };
   }
 
   /* ── 11. Karta postaci — info o głodzie i prowiancie ────────────────────── */
@@ -313,6 +337,7 @@
     applyWalkFatigue: _applyWalkFatigue,
     applyHunger: _applyHunger,
     applyTurnRegen: _applyTurnRegen,
+    emergencyRest: _emergencyRest,
     phaseIndex,
     currentDay,
   };
