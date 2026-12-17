@@ -121,12 +121,14 @@ Każdy etap to osobny wątek i PR ze zrzutem przed/po, do oceny Arka. Nie ruszam
 
 | Etap | Zakres | Pliki | Zależy od |
 |---|---|---|---|
-| M1 | `model-ciala.js`: stacje z 8 promieniami z obecnych funkcji, bez zmian wyglądu. Test: obrys z przodu i z boku z `M` pokrywa się z obecnym. | `model-ciala.js` (nowy), `suwaki.html` (dołączenie skryptu) | — |
+| M1 ✓ | `model-ciala.js`: stacje z 8 promieniami z obecnych funkcji, bez zmian wyglądu. Test: obrys z przodu i z boku z `M` pokrywa się z obecnym. | `model-ciala.js` (nowy), `suwaki.html` (dołączenie skryptu) | — |
 | M2 | Widok „Konstrukcja” w `suwaki.html`: przód, profil, tył i 3 przekroje z góry (klatka, talia, biodra), sam obrys z `M`. | `suwaki.html` | M1 |
 | M3 | Pośladki jako dwa płaty w `M` + 8 nowych suwaków + widok z tyłu. Stare zapisy JSON bez zmian wyglądu. | `model-ciala.js`, `suwaki.html` | M2 |
 | M4a | Piersi jako podstawa na klatce + objętość w `M`; obrys piersi w 2D z `M`, bez zmiany wyglądu. Stare suwaki i kształty działają. | `model-ciala.js`, `engine.js` (tylko odczyt piersi z `M`) | M2 |
 | M4b | 8 nowych suwaków piersi i 9 typów (sekcja 4.3), widoczne z przodu i z profilu. | `model-ciala.js`, `engine.js`, `suwaki.html` | M4a |
 | M5 | Stawy i wagi w `M`, pokazane w widoku „Konstrukcja”. | `model-ciala.js`, `suwaki.html` | M3, M4b |
+
+**M1 zrobione (17.12):** `EdytorV2.modelCiala(rig)` zwraca 22 stacje (18 tułowia zaczepionych o `torsoTop`, `yS`, `yA`, `yW`, `yC` + 4 pod kroczem). Przekrój: dwie ćwiartki superelipsy (przód, tył), wykładnik z promienia skośnego; domyślnie skosy = elipsa (dzisiejszy przekrój 3D). Obrys po wysokości: Hermite z nachyleniami z funkcji 2D (`M.widthAt/frontAt/backAt`). Stawy (krocze, biodra, barki) w `M.joints`, biodro z szerokości przekroju jak `legCenterX` w 3D. Test `node tools/test-model-ciala.js`: 4 postacie + 3 skrajne ustawienia, największa różnica obrysu 0,26 px (to drobny skok samej funkcji `torsoWidthAt` przy pasze). Nic jeszcze nie czyta modelu.
 
 M3 oraz para M4a → M4b nie zależą od siebie, mogą iść równolegle.
 
