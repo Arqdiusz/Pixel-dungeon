@@ -299,7 +299,8 @@
       yTop, yBot, yApex, yFold, yMid,
       zTop: frontAt(yTop), zMid: frontAt(yMid), zFold: frontAt(yFold),
       rW, innerW, xC, xIn: xC - innerW, xOut: xC + rW,
-      h: sp.proj * (1 - sp.grav * 0.10)          // szczyt nad klatką (w profilu, od zMid)
+      h: sp.proj * (1 - sp.grav * 0.10),         // szczyt nad klatką (w profilu, od zMid)
+      frontAt                                     // powierzchnia klatki, z której pierś wyrasta
     };
   }
   // Wewnętrzna połowa szerokości (od środka piersi do mostka) przy zewnętrznej rW.
@@ -367,7 +368,7 @@
 
     const pts = [];
     // 1) Górny stok: od nasady przy klatce do sutka. Pełna góra = wypukły łuk, grawitacja = długi, płaski/wklęsły stok.
-    const NU = 8;
+    const NU = 12;
     for (let i = 0; i <= NU; i++) {
       const u = i / NU;
       const convex = Math.sin(u * Math.PI * 0.5);
@@ -375,8 +376,17 @@
       sw = Math.pow(sw, 1 + G * 0.40 + sp.bell * 0.30);
       sw = lerp(sw, u, sp.cone * 0.85);                       // stożek: prosty stok
       sw -= sp.hook * Math.pow(Math.sin(u * Math.PI), 1.3) * 0.34;  // hak: wcięcie przy klatce
-      pts.push([lerp(wTop, xApex, clamp(sw, 0, 1)), lerp(yTop, yApex, u)]);
+      // Stok liczony od skóry klatki na tej samej wysokości (nie od stałego wTop), więc pierś wyrasta
+      // z obrysu klatki stycznie (początek kreski leży na kresce klatki) i nie chowa się pod wypukłość mostka (bez uskoku nad piersią).
+      // Przy nasadzie stok odchodzi od klatki stycznie (zerowe nachylenie względem skóry), a nie pod kątem.
+      sw *= sstep(0, 0.2, u);
+      const yu = lerp(yTop, yApex, u);
+      pts.push([lerp(B.frontAt(yu), xApex, clamp(sw, 0, 1)), yu]);
     }
+    // Początek kreski piersi: ostatni punkt stoku, który leży jeszcze na kresce klatki (bliżej niż pół grubości kreski).
+    // Wyżej pierś biegnie po skórze, więc rysuje ją sam obrys tułowia (bez podwójnej kreski i bez uskoku).
+    let iStart = 0;
+    while (iStart < NU - 1 && pts[iStart + 1][0] - B.frontAt(pts[iStart + 1][1]) < 0.9) iStart++;
     // 2) Dolna część: ciężki, zaokrąglony spód. Najniższy punkt cofnięty pod sutek, potem podwinięcie do fałdu.
     const xLow = lerp(wFold, xApex, clamp(0.46 + G * 0.06 - sp.cone * 0.16, 0.3, 0.62));
     const rx1 = xApex - xLow, ry1 = Math.max(2, yBot - yApex);
@@ -404,7 +414,7 @@
         p[1] = yApex + dx * rs + dy * rc;
       }
     }
-    return { pts, nipP, nipAng, yTop, yBot, yApex, yFold, wTop, wMid, wFold, xApex, xLow };
+    return { pts, iStart, nipP, nipAng, yTop, yBot, yApex, yFold, wTop, wMid, wFold, xApex, xLow };
   }
 
   // Obrys jednej piersi z przodu (k = -1 lewa, +1 prawa): punkty konturu po przechyle i ograniczeniach,
@@ -526,7 +536,9 @@
         return `<path fill="${fillCol}" d="${flD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${stD}"/>${nip}`;
       }
 
-      const { pts, nipP, nipAng, yTop, yFold, wTop, wFold, xApex, yApex } = breastProfileCurve(rig, sp);
+      const curve = breastProfileCurve(rig, sp);
+      const { nipP, nipAng, yTop, yFold, wTop, wFold, xApex, yApex } = curve;
+      const pts = curve.pts.slice(curve.iStart);
 
       if (chestOrigin) {
         const ox = chestOrigin[0], oy = chestOrigin[1];
@@ -1581,7 +1593,13 @@
         const brOrigin = [chNode.x + Math.cos(chNode.ang * rad) * chF * 0.88 + backShift, chNode.y + Math.sin(chNode.ang * rad) * chF * 0.88];
         s += buildBreastSVG(rig, 'profile', skin, { gravity: true, chestOrigin: brOrigin, axisAng: chNode.ang });
       } else {
-        s += buildBreastSVG(rig, 'profile', skin, { chestAngDeg: chNode.ang, chestOrigin: [chNode.x, chNode.y] });
+        // Nasada piersi zaczepiona na kręgosłupie dokładnie na wysokości yA (krzywa piersi liczy y względem yA).
+        // Najbliższy węzeł chNode leży do pół odcinka obok, co przesuwało pierś w dół względem klatki (uskok nad piersią).
+        const fiA = clamp(((rig.yC - rig.yA) / (rig.yC - rig.torsoTop)) * Nsp, 0, Nsp);
+        const iA0 = Math.floor(fiA), iA1 = Math.min(Nsp, iA0 + 1), tA = fiA - iA0;
+        const spA0 = spine[iA0], spA1 = spine[iA1];
+        const chestA = [lerp(spA0.x, spA1.x, tA), lerp(spA0.y, spA1.y, tA)];
+        s += buildBreastSVG(rig, 'profile', skin, { chestAngDeg: lerp(spA0.ang, spA1.ang, tA), chestOrigin: chestA });
       }
     } else {
       // Wersja w ubraniu (stojąca z profilu)
