@@ -61,7 +61,8 @@
   // a ankDeg to zgięcie kostki względem goleni (ta sama konwencja co w 2D: fDir = kA + 90 - ank).
   // Uniesienie pięty (stopa na palcach): cała stopa obraca się palcami w dół, a palce zginają się
   // w stawie śródstopia z powrotem płasko (toeBend), więc stopa opiera się na palcach i śródstopiu.
-  const FOOT_HEEL_LIFT = { kucanie: 26 };
+  // Na czworaka: stopa na palcach jak na wzorcu (podeszwa w tył, palce podwinięte płasko na podłodze).
+  const FOOT_HEEL_LIFT = { kucanie: 26, czworaka: 75 };
   const FOOT_BALL_F = 0.70;
 
   function footDims(rig) {
@@ -114,7 +115,7 @@
   // Na czworaka: tułów mniej pochylony (barki trochę wyżej niż biodra), proste ręce pionowo pod barkami,
   // głowa uniesiona, patrzy w przód.
   const POSE_3D_FIX = {
-    czworaka: { tp: 55, gp: -47, armW: [0, 0], el: [0, 0] }
+    czworaka: { tp: 55, gp: -47, armW: [0, 0], el: [0, 0], kn: [105, 105], ank: [-99, -99] }
   };
 
   function applyPose3DFix(p, rig, poseKey) {
@@ -406,7 +407,7 @@
         legRData.ankle.pos[1] - (isAllFours ? footDrop * 0.65 : footDrop)
       );
     const minContactY = isAllFours
-      ? Math.min(kneeFloorY, armLData.wrist.pos[1] - 3.5, armRData.wrist.pos[1] - 3.5)
+      ? Math.min(kneeFloorY, armLData.wrist.pos[1] - 3.5, armRData.wrist.pos[1] - 3.5, minFootBottom)
       : minFootBottom;
     // Leżenie na plecach: podłogi dotyka tył tułowia (lub pośladek), nie stopy.
     let lyingContactY = minContactY;
@@ -829,15 +830,20 @@
         const theta = (j / SEG) * Math.PI * 2;
         const c = Math.cos(theta);
         const s = Math.sin(theta);
-        const lx = rx * sideK2 * lerp(1, roundK, 0.75) * c;
+        // Na czworaka od tyłu: pośladek szeroki i okrągły (najszerszy w połowie), każda półkula nad swoim udem,
+        // zamiast zwężać się do kolan jak odwrócone serce.
+        const wAF = (1 + 0.10 * Math.sin(Math.PI * clamp(e / 0.75, 0, 1))) * (1 - 0.12 * sstep(0.7, 1, e));
+        const lx = AF > 0 ? rx * lerp(sideK2 * lerp(1, roundK, 0.75), wAF, AF) * c : rx * sideK2 * lerp(1, roundK, 0.75) * c;
         let lz;
         if (s >= 0) {
           lz = rzF * frontK * s;
         } else {
           const bz = Math.max(buttZone * (1 - cleftCut), sstep(0, 0.3, e));
+          const lobeK = lerp(0.14, 0.22, AF);
+          const cleftAF = lerp(cleftK, 0.18 + 0.42 * sstep(0, 1, e), AF);
           const gluteShape = 1 + bz * (-s) * (
-            0.14 * Math.sin(Math.PI * Math.min(1, Math.abs(c) * 1.4)) -
-            cleftK * Math.pow(1 - Math.abs(c), 3)
+            lobeK * Math.sin(Math.PI * Math.min(1, Math.abs(c) * 1.4)) -
+            cleftAF * Math.pow(1 - Math.abs(c), lerp(3, 2.4, AF))
           );
           lz = rzBeff * lowK * s * gluteShape;
         }
@@ -947,8 +953,9 @@
         Bt,
         [0, H[1] + bC * 0.62, H[2] - bPk * 0.86],
         [0, H[1] + bC * 0.10, H[2] - bPk * 1.02],                       // najdalej w tył
-        vAdd(vAdd(H, vScale(dz, thighLen * 0.24)), vScale(bz, -(lerp(thighR, bPk, 0.5)))),
-        vAdd(vAdd(H, vScale(dz, thighLen * 0.45)), vScale(bz, -thighR * 0.98)),   // tył uda
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.20)), vScale(bz, -(lerp(thighR, bPk, 0.62)))),   // spód pośladka
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.32)), vScale(bz, -thighR * 0.86)),   // fałd pod pośladkiem
+        vAdd(vAdd(H, vScale(dz, thighLen * 0.48)), vScale(bz, -thighR * 0.98)),   // tył uda
         vAdd(vAdd(H, vScale(dz, thighLen * 0.75)), vScale(bz, -thighR * 0.90))
       );
       // Catmull-Rom: gładka łamana gęsto próbkowana
@@ -1067,6 +1074,15 @@
       if (cleftRings[k + 1] !== cleftRings[k] + 1) break;
       for (let r = cleftRings[k] * Q; r < cleftRings[k + 1] * Q; r++) {
         inkEdges.push([r * SEGQ + cleftJ * Q, (r + 1) * SEGQ + cleftJ * Q]);
+      }
+    }
+
+    // Na czworaka: fałd pod każdym pośladkiem (przejście w tył uda), kreska tuszu na dolnym pierścieniu pośladka.
+    if (AF > 0) {
+      const foldRing = 4 * Q;   // EXT_T[4] = 0.63: dolny brzeg półkuli, widoczny nad udem
+      for (const [j0, j1] of [[0.53, 0.71], [0.79, 0.97]]) {
+        const a0 = Math.round(j0 * SEGQ), a1 = Math.round(j1 * SEGQ);
+        for (let j = a0; j < a1; j++) inkEdges.push([foldRing * SEGQ + j, foldRing * SEGQ + j + 1]);
       }
     }
 
