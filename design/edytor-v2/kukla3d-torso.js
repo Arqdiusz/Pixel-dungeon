@@ -55,6 +55,45 @@
     ];
   }
 
+  // ---- Stopa: wspólna geometria dla szkieletu (oparcie o podłogę) i siatki nogi (kukla3d-limbs.js) ----
+  // footDirDeg: 0 = palce w przód, 90 = w dół, 180 = w tył (footFwd = [0, -sin, cos]).
+  // Kąt goleni kDeg liczony jest od pionu w dół ku przodowi, więc sztywna stopa obraca się o -kDeg,
+  // a ankDeg to zgięcie kostki względem goleni (ta sama konwencja co w 2D: fDir = kA + 90 - ank).
+  // Uniesienie pięty (stopa na palcach): cała stopa obraca się palcami w dół, a palce zginają się
+  // w stawie śródstopia z powrotem płasko (toeBend), więc stopa opiera się na palcach i śródstopiu.
+  const FOOT_HEEL_LIFT = { kucanie: 26 };
+  const FOOT_BALL_F = 0.70;
+
+  function footDims(rig) {
+    const anR = num(rig.an, 4.4);
+    const footLen = num(rig.footLen, 18);
+    const footH = clamp(
+      (Number.isFinite(rig.grd) && Number.isFinite(rig.yAnk)) ? (rig.grd - rig.yAnk) : anR * 1.6,
+      Math.max(4, anR * 1.1),
+      anR * 2.1
+    );
+    return { anR: anR, footLen: footLen, footH: footH };
+  }
+
+  // Punkt stopy w jej układzie: f = wzdłuż stopy od kostki, d = w stronę podeszwy.
+  // Za śródstopiem (f > FOOT_BALL_F·footLen) palce obracają się o toeBendDeg wokół punktu podeszwy pod śródstopiem.
+  function footPoint(anklePos, footFwd, footDown, toeBendDeg, dims, f, d) {
+    const fb = FOOT_BALL_F * dims.footLen;
+    if (!toeBendDeg || f <= fb) {
+      return vAdd(anklePos, vAdd(vScale(footFwd, f), vScale(footDown, d)));
+    }
+    const t = (toeBendDeg * Math.PI) / 180;
+    const ct = Math.cos(t);
+    const st = Math.sin(t);
+    const toeFwd = vSub(vScale(footFwd, ct), vScale(footDown, st));
+    const toeDown = vAdd(vScale(footDown, ct), vScale(footFwd, st));
+    const pivot = vAdd(anklePos, vAdd(vScale(footFwd, fb), vScale(footDown, dims.footH)));
+    return vAdd(pivot, vAdd(vScale(toeFwd, f - fb), vScale(toeDown, d - dims.footH)));
+  }
+
+  K3D.footDims = footDims;
+  K3D.footPoint = footPoint;
+
   function getCorrFactors(E2, rig) {
     const bg = E2.BUTT_GAIN;
     const gUp = typeof bg === 'number' ? bg : (bg && typeof bg.up === 'number' ? bg.up : 0.35);
@@ -227,10 +266,16 @@
       const sDir = limbDir(sideK, kDeg, bDeg * 0.85);
       const anklePos = vAdd(kneePos, vScale(sDir, shinLen));
 
+      const heelLift = isLying ? 0 : num(FOOT_HEEL_LIFT[poseKey], 0);
       return {
         hip: { pos: hipPos, sideK: sideK },
         knee: { pos: kneePos, sideK: sideK },
-        ankle: { pos: anklePos, footDirDeg: isLying ? -82 : kDeg + ankDeg, sideK: sideK }
+        ankle: {
+          pos: anklePos,
+          footDirDeg: isLying ? -82 : ankDeg - kDeg + heelLift,
+          toeBendDeg: heelLift,
+          sideK: sideK
+        }
       };
     }
 
@@ -308,10 +353,24 @@
       legLData.knee.pos[1] - num(rig.kn, 7) * 0.85,
       legRData.knee.pos[1] - num(rig.kn, 7) * 0.85
     );
-    const minFootBottom = Math.min(
-      legLData.ankle.pos[1] - (isAllFours ? footDrop * 0.65 : footDrop),
-      legRData.ankle.pos[1] - (isAllFours ? footDrop * 0.65 : footDrop)
-    );
+    // Stopa na palcach (FOOT_HEEL_LIFT): podłogi dotyka najniższy punkt podeszwy (pięta, śródstopie, czubek palców).
+    function soleBottomY(ankle) {
+      const dims = footDims(rig);
+      const fd = (ankle.footDirDeg * Math.PI) / 180;
+      const fwd = [0, -Math.sin(fd), Math.cos(fd)];
+      const down = [0, -Math.cos(fd), -Math.sin(fd)];
+      let lo = Infinity;
+      for (const fd2 of [[0, dims.footH], [FOOT_BALL_F * dims.footLen, dims.footH], [dims.footLen * 0.98, dims.footH * 0.92]]) {
+        lo = Math.min(lo, footPoint(ankle.pos, fwd, down, ankle.toeBendDeg, dims, fd2[0], fd2[1])[1]);
+      }
+      return lo;
+    }
+    const minFootBottom = (!isLying && FOOT_HEEL_LIFT[poseKey])
+      ? Math.min(soleBottomY(legLData.ankle), soleBottomY(legRData.ankle))
+      : Math.min(
+        legLData.ankle.pos[1] - (isAllFours ? footDrop * 0.65 : footDrop),
+        legRData.ankle.pos[1] - (isAllFours ? footDrop * 0.65 : footDrop)
+      );
     const minContactY = isAllFours
       ? Math.min(kneeFloorY, armLData.wrist.pos[1] - 3.5, armRData.wrist.pos[1] - 3.5)
       : minFootBottom;

@@ -295,7 +295,19 @@
       );
     }
     const footDown = vNorm(vCross(latR, footFwd), [0, -1, 0]);
+    const toeBend = ankleAnchor ? num(ankleAnchor.toeBendDeg, 0) : 0;
+    const footDimsV = { anR: anR, footLen: footLen, footH: footH };
+    // Stopa wyprostowana w linii goleni (Na czworaka, Klęczenie: palce do tyłu, podbicie na podłodze):
+    // grzbiet stopy ma przechodzić w przód goleni bez schodka, więc stopa przesuwa się o promień kostki
+    // w stronę grzbietu. Przy stopie prostopadłej do goleni (stanie, chód) pointK = 0 i nic się nie zmienia.
+    const pointK = clamp((vDot(footFwd, shinDir) - 0.3) / 0.6, 0, 1);
+    const ankleBase = vAdd(anklePos, vScale(footDown, -anR * 0.95 * pointK));
+    function footPt(f, d) {
+      if (typeof K3D.footPoint === 'function') return K3D.footPoint(ankleBase, footFwd, footDown, toeBend, footDimsV, f, d);
+      return vAdd(ankleBase, vAdd(vScale(footFwd, f), vScale(footDown, d)));
+    }
 
+    const kneeFlexK = clamp((Math.abs(knBend) - 60) / 60, 0, 1);
     const kneePre = Math.min(knR * 0.85, thighLen * 0.22);
     const kneePost = Math.min(knR * 0.85, shinLen * 0.22);
     const hipOverlap = Math.min(thighR0 * 0.35, thighLen * 0.15);
@@ -305,38 +317,23 @@
       { pos: hipPos, rx: thighR0 * 0.96, rz: thighR0 * 1.05 },
       { pos: vAdd(hipPos, vScale(thighDir, thighLen * 0.28)), rx: lerp(thighR0, knR, 0.24) * 0.98, rz: lerp(thighR0, knR, 0.24) * 1.06 },
       { pos: vAdd(hipPos, vScale(thighDir, thighLen * 0.64)), rx: lerp(thighR0, knR, 0.62), rz: lerp(thighR0, knR, 0.62) * 1.02 },
-      { pos: vSub(kneePos, vScale(thighDir, kneePre)), rx: knR * 1.04, rz: knR * 1.04 },
-      { pos: kneePos, rx: knR, rz: knR * 1.04, offF: knR * 0.08 },
-      { pos: vAdd(kneePos, vScale(shinDir, kneePost)), rx: lerp(knR, cfR, 0.30), rz: lerp(knR, cfR, 0.30) },
+      { pos: vSub(kneePos, vScale(thighDir, kneePre)), rx: knR * 1.04, rz: knR * (1.04 + 0.06 * kneeFlexK), offF: knR * 0.12 * kneeFlexK },
+      // Kolano: im mocniej zgięte, tym wyraźniej rzepka wychodzi na zewnątrz zgięcia (przód nogi = offF > 0),
+      // żeby w Kucaniu i Na czworaka był widoczny obły garb kolana, a nie ścięty róg dwóch walców.
+      { pos: kneePos, rx: knR * (1 + 0.06 * kneeFlexK), rz: knR * (1.04 + 0.20 * kneeFlexK), offF: knR * (0.08 + 0.30 * kneeFlexK) },
+      { pos: vAdd(kneePos, vScale(shinDir, kneePost)), rx: lerp(knR, cfR, 0.30), rz: lerp(knR, cfR, 0.30), offF: knR * 0.12 * kneeFlexK },
       { pos: vAdd(kneePos, vScale(shinDir, shinLen * 0.32)), rx: cfR, rz: cfR * 1.08, offF: -Math.max(0.4, (cfR - knR) * 0.45) },
       { pos: vAdd(kneePos, vScale(shinDir, shinLen * 0.65)), rx: lerp(cfR, anR, 0.60), rz: lerp(cfR, anR, 0.62) },
       { pos: vSub(anklePos, vScale(shinDir, Math.min(anR * 0.55, shinLen * 0.12))), rx: anR * 1.06, rz: anR * 1.12 },
-      // Płynne przejście kostka -> pięta -> stopa oparta w kierunku podłoża
-      {
-        pos: vAdd(anklePos, vAdd(vScale(footDown, footH * 0.30), vScale(footFwd, -anR * 0.18))),
-        rx: anR * 1.08,
-        rz: anR * 1.24
-      },
-      {
-        pos: vAdd(anklePos, vAdd(vScale(footDown, footH * 0.56), vScale(footFwd, footLen * 0.24))),
-        rx: anR * 1.18,
-        rz: footH * 0.44
-      },
-      {
-        pos: vAdd(anklePos, vAdd(vScale(footDown, footH * 0.63), vScale(footFwd, footLen * 0.62))),
-        rx: anR * 1.26,
-        rz: footH * 0.37
-      },
-      {
-        pos: vAdd(anklePos, vAdd(vScale(footDown, footH * 0.69), vScale(footFwd, footLen * 0.86))),
-        rx: anR * 1.08,
-        rz: footH * 0.31
-      },
-      {
-        pos: vAdd(anklePos, vAdd(vScale(footDown, footH * 0.74), vScale(footFwd, footLen * 0.98))),
-        rx: anR * 0.62,
-        rz: footH * 0.18
-      }
+      // Płynne przejście kostka -> pięta -> stopa oparta w kierunku podłoża.
+      // Punkty stopy z K3D.footPoint (kukla3d-torso.js): przy uniesionej pięcie palce zginają się płasko na podłodze.
+      // Pięta: pierścień cofnięty za oś goleni, żeby za kostką był widoczny garb pięty.
+      // Tylko przy mocno zgiętym kolanie (Kucanie, Na czworaka), stanie zostaje bez zmian.
+      { pos: footPt(-anR * lerp(0.18, 0.42, kneeFlexK), footH * lerp(0.30, 0.40, kneeFlexK)), rx: anR * lerp(1.08, 1.10, kneeFlexK), rz: anR * lerp(1.24, 1.30, kneeFlexK) },
+      { pos: footPt(footLen * 0.24, footH * 0.56), rx: anR * 1.18, rz: footH * 0.44 },
+      { pos: footPt(footLen * 0.62, footH * 0.63), rx: anR * 1.26, rz: footH * 0.37 },
+      { pos: footPt(footLen * 0.86, footH * 0.69), rx: anR * 1.08, rz: footH * 0.31 },
+      { pos: footPt(footLen * 0.98, footH * 0.74), rx: anR * 0.62, rz: footH * 0.18 }
     ];
 
     const rings = stationsToRings(stations, 12, [1, 0, 0]);
