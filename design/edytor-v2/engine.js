@@ -179,7 +179,8 @@
       else if (y < yC) base = lerp(bWaist0, bPelvis0, sstep(yW, yC, y));
       else base = lerp(bPelvis0, thighR0 * 0.85, sstep(yC, yC + 14, y));
 
-      const scapDome = (bChest0 * 0.14) * dome(y, yA + 2, 16, 20, 1.0);
+      // Łopatki: płaska, szeroka kopuła (u człowieka łopatka ledwie zaznacza się na plecach, nie tworzy garbu)
+      const scapDome = (bChest0 * 0.06) * dome(y, yA + 2, 22, 26, 1.0);
       // Pośladek: szeroki, łagodny pół-owal o dużym promieniu. Tej kopuły używa kukła 3D (do etapu T2);
       // rysunki 2D biorą tył z profileBackAt (kopuła buttDomeAt niżej).
       const buttDome = buttDomeP.amp * buttK * dome(y, buttDomeP.center, buttDomeP.up, buttDomeP.dn, 0.78);
@@ -782,9 +783,9 @@
       const fillD = `${strokeD}Z`;
       return `<path fill="${col}" d="${fillD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}"/>`;
     }
-    const capTop = [sh[0] - t1x * rig.armR * 0.90 - n1x * rig.armR * 0.08, sh[1] - t1y * rig.armR * 0.90 - n1y * rig.armR * 0.08];
-    const capFront = [sh[0] - t1x * rig.armR * 0.42 + n1x * rig.armR * 0.78, sh[1] - t1y * rig.armR * 0.42 + n1y * rig.armR * 0.78];
-    const strokePts = [...sideA.slice(1), ...handPts, ...sideB.slice().reverse(), capTop, capFront];
+    // Kreska ramienia kończy się krótkim, płaskim łukiem na barku (bez haka zawiniętego w przód, który czytał się jak wystająca łopatka)
+    const capTop = [sh[0] - t1x * rig.armR * 0.72 - n1x * rig.armR * 0.30, sh[1] - t1y * rig.armR * 0.72 - n1y * rig.armR * 0.30];
+    const strokePts = [...sideA.slice(1), ...handPts, ...sideB.slice().reverse(), capTop];
     const strokeD = polyCurve(strokePts, false, 0.45);
     const fillD = strokeD + `L${f(sideA[1][0])} ${f(sideA[1][1])}Z`;
     return `<path fill="${col}" d="${fillD}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}"/>`;
@@ -1160,7 +1161,8 @@
 
     if (!dressed) {
       const sl = (op, w = 1.2) => `fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="${w}" ${NS}`;
-      s += `<path ${sl(0.24)} d="M${f(CX - nw * 1.15)} ${f(torsoTop + 4)}Q${f(CX - sh * 0.42)} ${f(torsoTop + 6.5)} ${f(CX - sh * 0.62)} ${f(yS + 1)}M${f(CX + nw * 1.15)} ${f(torsoTop + 4)}Q${f(CX + sh * 0.42)} ${f(torsoTop + 6.5)} ${f(CX + sh * 0.62)} ${f(yS + 1)}"/>`;
+      // obojczyki: krótkie i delikatne, nie dochodzą do barku
+      s += `<path ${sl(0.16)} d="M${f(CX - nw * 1.2)} ${f(torsoTop + 4.5)}Q${f(CX - sh * 0.36)} ${f(torsoTop + 6)} ${f(CX - sh * 0.5)} ${f(yS + 0.5)}M${f(CX + nw * 1.2)} ${f(torsoTop + 4.5)}Q${f(CX + sh * 0.36)} ${f(torsoTop + 6)} ${f(CX + sh * 0.5)} ${f(yS + 0.5)}"/>`;
       s += `<path ${sl(0.42)} d="M${CX - 1} ${f(lerp(yW, yBel, 0.68))}q1 1.4 2 0"/>`;
       if (bel > 0.16) {
         const bw = Math.min(hp * 0.85, lerp(wa, hp, 0.58) * 0.72 + bel * 11);
