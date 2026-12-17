@@ -2608,7 +2608,6 @@
     renderBack: (rig) => renderBackStanding(rig),
     renderMannequin: (rig, poseKey, sideView) => sideView ? renderProfileUnified(rig, 'kukla', poseKey) : renderMannequinFront(rig, poseKey),
     renderBustCardSVG,
-    drawHead,
     resolvePose,
     POSES,
     JOINT_OFFSETS_SPEC,
