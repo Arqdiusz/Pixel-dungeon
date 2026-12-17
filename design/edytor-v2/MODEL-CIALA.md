@@ -200,7 +200,7 @@ P1 i P2 nie zmieniają wyglądu, więc są tanie (bez oceny Arka). Ocena Arka po
 
 ## 7.6. Zmiana metody póz po P4a (17.12, wieczór)
 
-**Ocena Arka (17.12, 23:05):** kucanie z siatki (P4a, PR 62) jest nieczytelne, „losowy zbiór kształtów”; PR 62 jest wycofywany. Do tego pośladek w profilu na stojąco ma kanciasty dół. Wzorzec: kobieta kucająca z profilu (rysunek z obrysem tuszem: udo poziomo przed tułowiem, łydka pionowo za udem, okrągły pośladek nad piętami, pierś oparta o udo, ręka przez kolano) oraz karta 360°.
+**Ocena Arka (17.12, 23:05):** kucanie z siatki (P4a, PR 62) jest nieczytelne, „losowy zbiór kształtów”; PR 62 cofnięty (PR 63), kucanie wróciło do rysunku z PR 56. Do tego pośladek w profilu na stojąco ma kanciasty dół. Wzorzec: kobieta kucająca z profilu (rysunek z obrysem tuszem: udo poziomo przed tułowiem, łydka pionowo za udem, okrągły pośladek nad piętami, pierś oparta o udo, ręka przez kolano) oraz karta 360°.
 
 **Co poszło źle:** skórowana siatka przy zgięciach 118° w biodrze i 160° w kolanie zgniata się i przenika, a obrys tuszem z rastra rysuje każdą fałdę i szczelinę. Wychodzi plama bez części, które oko rozpoznaje (udo, łydka, pośladek). Zostaje to, co zadziałało: `M`, szkielet z P1 (`M.szkielet`) i jedna tabela `POSES`. Odpada: rzut siatki jako rysunek (punkty 4 i 5 w 7.2, etapy P4–P5 w obecnej formie).
 
@@ -227,6 +227,6 @@ To jest zwykła metoda animacji wycinankowej („rig 2D”): nie liczy prawdziwe
 | L0 | Kanciasty dół pośladka w profilu na stojąco (rysunek 2D, niezależnie od póz). | Obrys tyłu od krzyża do uda bez załamania: kąt między sąsiednimi odcinkami najwyżej 12° dla 4 postaci wzorcowych; zrzut przed/po. |
 | L1 | Części jako kształty na szkielecie, **tylko profil**: stanie i kucanie, obok obecnego rysunku. | Stanie z części różni się od obecnego profilu najwyżej o 1,5 px (poza kapslami stawów); Arek akceptuje kucanie z profilu obok wzorca kobiety kucającej. |
 | L2 | Ten sam układ z przodu i z tyłu (skrót kości, przekrój na końcu) dla kucania i czworaka. | Arek akceptuje kucanie i czworaka z przodu w porównaniu z kartą 360°; głowa nie zlewa się z piersiami (kolejność zasłaniania z testu). |
-| L3 | Pozostałe pozy z tabeli `POSES`, przełączenie i usunięcie starych gałęzi póz (lista z 7.4) oraz `poza-z-siatki.js`. | Wszystkie pozy z części; `grep` nie znajduje usuniętych nazw; testy `node` przechodzą; konsola bez błędów; jeden zrzut wszystkich póz. |
+| L3 | Pozostałe pozy z tabeli `POSES`, przełączenie i usunięcie starych gałęzi póz (lista z 7.4). (`poza-z-siatki.js` usunięty już w PR 63.) | Wszystkie pozy z części; `grep` nie znajduje usuniętych nazw; testy `node` przechodzą; konsola bez błędów; jeden zrzut wszystkich póz. |
 
 `siatka-ciala.js` (P2, P3) zostaje dla kukły 3D, ale rysunki 2D jej nie używają.
