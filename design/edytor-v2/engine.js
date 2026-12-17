@@ -386,7 +386,14 @@
     // Początek kreski piersi: ostatni punkt stoku, który leży jeszcze na kresce klatki (bliżej niż pół grubości kreski).
     // Wyżej pierś biegnie po skórze, więc rysuje ją sam obrys tułowia (bez podwójnej kreski i bez uskoku).
     let iStart = 0;
-    while (iStart < NU - 1 && pts[iStart + 1][0] - B.frontAt(pts[iStart + 1][1]) < 0.9) iStart++;
+    while (iStart < NU - 1 && pts[iStart + 1][0] - B.frontAt(pts[iStart + 1][1]) < 0.1) iStart++;
+    // Przedbieg kreski: kawałek po samej skórze klatki nad iStart. Kreska piersi zaczyna się wtedy w środku kreski
+    // klatki (zaokrąglony początek się w niej chowa), więc obie linie przechodzą jedna w drugą bez ząbka.
+    const yS0 = pts[iStart][1], lead = [];
+    for (let k = 3; k >= 1; k--) {
+      const yl = yS0 - k * 1.0;
+      if (yl >= yTop - 3) lead.push([B.frontAt(yl), yl]);
+    }
     // 2) Dolna część: ciężki, zaokrąglony spód. Najniższy punkt cofnięty pod sutek, potem podwinięcie do fałdu.
     const xLow = lerp(wFold, xApex, clamp(0.46 + G * 0.06 - sp.cone * 0.16, 0.3, 0.62));
     const rx1 = xApex - xLow, ry1 = Math.max(2, yBot - yApex);
@@ -414,7 +421,20 @@
         p[1] = yApex + dx * rs + dy * rc;
       }
     }
-    return { pts, iStart, nipP, nipAng, yTop, yBot, yApex, yFold, wTop, wMid, wFold, xApex, xLow };
+    // Punkty kreski (bez obrotu piersi): przedbieg po klatce + krzywa od iStart. Obrys tułowia to kreska 4 px pod
+    // wypełnieniem, więc widać jej zewnętrzną połowę: środek widocznej linii leży 1 px na zewnątrz skóry. Kreskę piersi
+    // (2 px) przesuwamy o ten 1 px na zewnątrz tam, gdzie pierś leży jeszcze na klatce, i gasimy przesunięcie, gdy wznosi
+    // się nad nią na 2,5 px. Linia klatki przechodzi wtedy w linię piersi płynnie, a reszta piersi wygląda jak dawniej.
+    const raw = [...lead, ...pts.slice(iStart)];
+    const nUp = lead.length + (NU + 1 - iStart);   // punkty przedbiegu i górnego stoku
+    const strokePts = raw.map((q, i) => {
+      if (i >= nUp) return q;
+      const a0 = raw[Math.max(0, i - 1)], a1 = raw[Math.min(raw.length - 1, i + 1)];
+      const dx = a1[0] - a0[0], dy = a1[1] - a0[1], L = Math.hypot(dx, dy) || 1;
+      const w = 1 - sstep(0, 2.5, q[0] - B.frontAt(q[1]));
+      return [q[0] + w * dy / L, q[1] - w * dx / L];
+    });
+    return { pts, iStart, lead, strokePts, nipP, nipAng, yTop, yBot, yApex, yFold, wTop, wMid, wFold, xApex, xLow };
   }
 
   // Obrys jednej piersi z przodu (k = -1 lewa, +1 prawa): punkty konturu po przechyle i ograniczeniach,
@@ -538,7 +558,12 @@
 
       const curve = breastProfileCurve(rig, sp);
       const { nipP, nipAng, yTop, yFold, wTop, wFold, xApex, yApex } = curve;
+      // Kreska i wypełnienie od miejsca, gdzie pierś odrywa się od klatki (iStart). Wyżej pierś leży na skórze, więc
+      // rysuje ją obrys tułowia; wypełnienie domyka się poziomo na tej wysokości (p0) w głąb klatki, więc nie przykrywa
+      // kreski klatki nad piersią (wcześniej ukośny brzeg wypełnienia ucinał ją i zostawał ząbek).
       const pts = curve.pts.slice(curve.iStart);
+      const p0 = pts[0];
+      const ptsSt = sp.rotDeg ? pts : curve.strokePts;   // kreska z przedbiegiem po klatce (patrz breastProfileCurve)
 
       if (chestOrigin) {
         const ox = chestOrigin[0], oy = chestOrigin[1];
@@ -547,22 +572,24 @@
           const dy = y - rig.yA;
           return [ox + c * x - s * dy, oy + s * x + c * dy];
         });
-        const backTop = [ox + c * (wTop - 4) - s * (yTop - rig.yA), oy + s * (wTop - 4) + c * (yTop - rig.yA)];
+        const backTop = [ox + c * (p0[0] - 4.5) - s * (p0[1] - rig.yA), oy + s * (p0[0] - 4.5) + c * (p0[1] - rig.yA)];
         const backBot = [ox + c * (wFold - 4) - s * (yFold - rig.yA), oy + s * (wFold - 4) + c * (yFold - rig.yA)];
-        const dSt = polyCurve(trPts, false, 0.5);
-        const dFl = dSt + `L${f(backBot[0])} ${f(backBot[1])}L${f(backTop[0])} ${f(backTop[1])}Z`;
+        const tr = ([x, y]) => { const dy = y - rig.yA; return [ox + c * x - s * dy, oy + s * x + c * dy]; };
+        const dSt = polyCurve(ptsSt.map(tr), false, 0.5);
+        const dFl = polyCurve(trPts, false, 0.5) + `L${f(backBot[0])} ${f(backBot[1])}L${f(backTop[0])} ${f(backTop[1])}Z`;
         const nipTip = [ox + c * nipP[0] - s * (nipP[1] - rig.yA), oy + s * nipP[0] + c * (nipP[1] - rig.yA)];
         const nip = drawNipple(nipTip[0], nipTip[1], rig, fillCol, chestAngDeg + nipAng + sp.rotDeg, true);
         return `<path fill="${fillCol}" d="${dFl}"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${dSt}"/>${nip}`;
       }
-      let closeA = [wTop - 3, yFold], closeB = [wTop - 3, yTop];
+      let closeA = [wTop - 3, yFold];
       if (sp.rotDeg) {
         const rr = sp.rotDeg * rad, rc = Math.cos(rr), rs = Math.sin(rr);
         const rot = ([x, y]) => { const dx = x - xApex, dy = y - yApex; return [xApex + dx * rc - dy * rs, yApex + dx * rs + dy * rc]; };
-        closeA = rot(closeA); closeB = rot(closeB);
+        closeA = rot(closeA);
       }
-      const strokeD = polyCurve(pts, false, 0.5);
-      const fillD = strokeD + `L${f(closeA[0])} ${f(closeA[1])}L${f(closeB[0])} ${f(closeB[1])}Z`;
+      const closeB = [p0[0] - 4.5, p0[1]];   // p0 jest już po obrocie piersi
+      const strokeD = polyCurve(ptsSt, false, 0.5);
+      const fillD = polyCurve(pts, false, 0.5) + `L${f(closeA[0])} ${f(closeA[1])}L${f(closeB[0])} ${f(closeB[1])}Z`;
       const nip = drawNipple(nipP[0] + 100, nipP[1], rig, fillCol, nipAng + sp.rotDeg, true);
       return `<path fill="${fillCol}" d="${fillD}" transform="translate(100 0)"/><path fill="none" stroke="${INK}" stroke-width="2" ${NS} d="${strokeD}" transform="translate(100 0)"/>${nip}`;
     }
