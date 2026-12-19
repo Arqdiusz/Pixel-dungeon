@@ -16,6 +16,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 ## Mapa dokumentów (czytaj na żądanie)
 - `STATUS.md`: aktualny stan gry (`Status`) oraz lista otwartych tematów (`Do zrobienia`).
 - `CODE-MAP.md`: gdzie znajduje się dana funkcja w kodzie.
+- `docs/POSTACIE.md`: wszystkie postacie (bohater, NPC, wrogowie, losowi zbóje, wzorce edytora): rola, statystyki, wygląd, dialogi, pliki. Czytaj przed zmianą lub dodaniem postaci.
 - `design/KOLEJKA.md`: bieżąca kolejność prac (pierwszy nieodhaczony punkt = co brać teraz).
 - `design/STYL.md`: zasady rysowania i stylu graficznego.
 - `design/UKLAD.md`: szczegóły układu pion/poziom oraz ciemnego motywu.

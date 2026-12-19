@@ -37,6 +37,8 @@ v46.3: **ciemny motyw** (Gorzkie kakao): `html.ciemny` w `theme.css`, przełącz
 v46.2: wszystkie kolory CSS jako zmienne w `assets/css/theme.css` (jasny motyw bez zmian, sprawdzone `tools/porownaj-style.js`). Grafika w JS (świat, postacie, portrety) ma własne kolory i się nie zmienia z motywem.
 v46.1 (test): układ poziomy na stronie `poziom.html` (`poziom.css`, `poziom.js`, klasa `html.poziom` z `?poziom=1`). Kolumny: bohater i krzyżak · okno gry · akcje. Duże panele na cały ekran w dwóch kolumnach. Zwykła gra bez zmian.
 
+Spis postaci (19.12, dokument, bez zmian w grze): `docs/POSTACIE.md` opisuje wszystkie postacie, typy wrogów, losowanie wyglądu zbójów (`bandit(seed)`) i miejsca zapisu ustawień wyglądu. Znalezione przy okazji: wszyscy losowi zbóje i wilki mają to samo ziarno (`hash()` dostaje tekstowe id), a NPC typu 9 mają w rozmowie portret Kupca (szczegóły w rozdz. 12). Twarze w rozmowach będą później generowane na nowo z edytora lub generatora postaci (decyzja Arka), więc obu spraw nie poprawiamy bez osobnej prośby.
+
 ## Do zrobienia
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
