@@ -94,7 +94,7 @@ Kolory nowych postaci (od v48) są zmiennymi `--pg-…` w `assets/css/theme.css`
 
 1. **Figurka na planszy**: `little()` w `render-1.js` (płaskie prostokąty, kolor z typu). Bogna, Jagna, Stach, Olek, Jakub mają własne figurki z `SPR` w `postacie-v48.js` (`NPC48.draw`).
 2. **Postać SVG** (karta, oś tury, popiersie): `Chars39.svgFor(ent, 'full'|'bare'|'portrait'|'face')`.
-3. **Portret w rozmowie**: `Chars39.speaker(type, name)`. Kolejność wyboru: imię w `NAMED` (Bogna, Jagna, Stach, Olek, Jakub) → typ 10/Dobromir → 5/Brunon → 8/Mateusz → **9/Kupiec** → imię z `GIRLS` → imię kończące się na „a” = `HEROES.jagna` → typ 6/Strażnik (losowy zbój w hełmie) → `HEROES.rolnik`. Skutki tej kolejności opisuje rozdz. 12.
+3. **Portret w rozmowie**: `Chars39.speaker(type, name)`. Planowane: twarze w rozmowach będą generowane na nowo z wyglądu postaci z edytora lub generatora postaci (rozdz. 12, pkt 2). Kolejność wyboru: imię w `NAMED` (Bogna, Jagna, Stach, Olek, Jakub) → typ 10/Dobromir → 5/Brunon → 8/Mateusz → **9/Kupiec** → imię z `GIRLS` → imię kończące się na „a” = `HEROES.jagna` → typ 6/Strażnik (losowy zbój w hełmie) → `HEROES.rolnik`. Skutki tej kolejności opisuje rozdz. 12.
 
 ---
 
@@ -229,7 +229,7 @@ Wieś: lista `V.NPCS` w `village-v41.js` (pozycje na mapie 48×48) plus `NPC` w 
 |---|---|---|---|---|
 | Ksiądz Mateusz (`priest`) | wieś, kościół | 8 | `HEROES.mateusz`: starszy, chudy, tonsura, sutanna, księga | Zadanie „Kielich i księga” (`priestDialog`): pokonaj Brunona, oddaj kielich → umiejętność piesza, awans, mikstury mocy, sława +5. Rozpoznaje tarczę Dobromira (`mateusz-v48.js`). Po kielichu 4a: odczytuje imiona z księgi (otwiera krok 2 rodziny). |
 | Kupiec Wojciech (`merchant`) | wieś | 9 | `HEROES.kupiec`: okrągły, czerwona suknia z futrem, kaptur | Okradany przez złodzieja w scenie `thief`. Sprzedaje wstążkę dla Jagny i żelazo do zbroi (krok 5). |
-| Gniewosz, kowal (`gniewosz`) | wieś | 9 | portret Kupca (rozdz. 12) | Krok 1 rodziny: poznaje miecz Dobromira, sława +1. Krok 5: przekuwa napierśnik (3 żelaza, 2 skóry, 20 monet; Bogna może dołożyć 15). |
+| Gniewosz, kowal (`gniewosz`) | wieś | 9 | portret Kupca na razie (rozdz. 12) | Krok 1 rodziny: poznaje miecz Dobromira, sława +1. Krok 5: przekuwa napierśnik (3 żelaza, 2 skóry, 20 monet; Bogna może dołożyć 15). |
 | Marta, zielarka (`c0`) | wieś | 9 | portret Kupca (rozdz. 12) | Zbieractwo i nauka ziół, odtrutka, przegląd grzybów, przepisy (`herbDialog` w `forage-v43.js`, `Meals44.npcOptions('herb')`). W kroku 3 rodziny: kupno ziół (12 monet), zbieranie albo pogodzenie z Bogną. |
 | Marysia, uczennica zielarki (`marysia`) | wieś | 4 | `GIRLS.marysia`: ruda, piegi, zielona suknia, koszyk | Kwestia domyślna. |
 | Bogdan, karczmarz (`bogdan`) | wieś, karczma „Pod Brzozą” | 9 | portret Kupca | Kwestia domyślna, jabłonie za karczmą (`forage-v43.js`). |
@@ -308,10 +308,10 @@ Edytor v1 (`design/edytor-postaci/`, archiwum) ma bazy „z gry” (`gra-…` ko
 
 ## 12. Znane osobliwości i pułapki
 
-Stan na 19.12.2026, sprawdzone w kodzie. Tu tylko opis. Poprawki wymagają osobnej decyzji.
+Stan na 19.12.2026, sprawdzone w kodzie. Tu tylko opis. Nie poprawiać bez osobnej prośby Arka (dotyczy też ziarna losowania zbójów z pkt 1).
 
 1. **Wszyscy losowi zbóje i wszystkie wilki wyglądają tak samo.** `hash()` w `core.js` przyjmuje liczby, a `personOf()` podaje mu tekstowe `e.id` (`'church1'`, `'escortA'`…). `Math.imul('church157', …)` daje 0, więc każde id daje to samo ziarno 978089601. Z tego ziarna `bandit()` zwraca „Jadwiga Krągła” (kobieta, figura Gruszka, koszula, długie włosy). Różnią się tylko bronią z typu. Tak samo `beastRoll()` daje jednego wilka, a `speaker()` jednego Strażnika. Generator działa poprawnie dla liczb (ziarno 1 = „Racibor Krzywonos”, 2 = „Sobiesław Nochal”, 3 = „Bogna Szrama”).
-2. **Portret Kupca u wielu mężczyzn i u Marty.** W `speaker()` warunek `type === 9` stoi przed listą `GIRLS` i przed regułą imion na „a”. Dlatego wszyscy NPC typu 9 spoza `NAMED` (Gniewosz, Bogdan, Janek, Wojtek, Roch, Pasterz, Bartosz, a także Marta i Anna) mają w rozmowie twarz Kupca Wojciecha.
+2. **Portret Kupca u wielu mężczyzn i u Marty (stan przejściowy, nie poprawiać).** W `speaker()` warunek `type === 9` stoi przed listą `GIRLS` i przed regułą imion na „a”. Dlatego wszyscy NPC typu 9 spoza `NAMED` (Gniewosz, Bogdan, Janek, Wojtek, Roch, Pasterz, Bartosz, a także Marta i Anna) mają w rozmowie twarz Kupca Wojciecha. **Planowane (decyzja Arka, 19.12):** wszystkie twarze w rozmowach będą później generowane na nowo z wyglądu postaci z edytora lub generatora postaci (`design/edytor-v2/`, `design/generator-postaci/`). Do tego czasu nie łatać `speaker()` ani pojedynczych portretów.
 3. **Typ 4 ma dwa znaczenia**: Zbójca kościelny w `TYPES` i kobiety NPC. Przy zmianach `little()` albo `TYPES[4]` sprawdź oba przypadki.
 4. **Dwa silniki postaci**: `chars-v39.js` (`Chars39`, wszyscy) i `chars-cialo.js` (`ChCialo`, kopia z edytora v1, tylko postacie `cialo: true`). Obie kopie mają własne `bandit()`, `speaker()` itd. Gra używa wersji z `Chars39`.
 5. **Dwie Jagny w kodzie**: `HEROES.jagna` (stary przykład, zapasowy portret kobiet) i `H.jagna48` (właściwa Jagna). `NAMED.Jagna` wskazuje na `jagna48`.
