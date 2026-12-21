@@ -1,5 +1,20 @@
 # Skrypty cięcia warstw (stan z 21.12.2026)
 
+## Do użycia: `wytnij_bron.py`
+
+```
+pip install numpy pillow scipy opencv-python-headless
+python3 design/giermek/skrypty/wytnij_bron.py design/giermek/zrodla/<nazwa>-roz.jpg <nazwa>
+```
+
+Z obrazu na różu robi `warstwy/bron-<nazwa>.png`, `palce-<nazwa>.png`, `ikona-<nazwa>.png`
+oraz złożenia na golasie, tunice i skórze w `zlozenia/` (plus `podglad-<nazwa>.png`).
+Sprawdzone 21.12: dla `miecz-roz.jpg` i `bulawa-roz.jpg` daje warstwy identyczne co do piksela
+z zatwierdzonymi; złożenia na golasie i skórze też identyczne, na tunice różnią się tylko
+niewidocznym wypełnieniem pod nową dłonią. Działa tylko dla pozy A i kadru jak w `zrodla/`.
+
+## Archiwum: łańcuch roboczy
+
 Kopia skryptów roboczych, tak jak powstały w wątku „Wytnij warstwy broni i nałóż na giermka”.
 Nie są jeszcze narzędziem: czytają i zapisują pliki pośrednie w `/tmp/w/`, ładują się nawzajem
 z `/tmp/s/` (`exec(open(...))`), a obrazy źródłowe biorą z `/mnt/user-data/uploads/`.
