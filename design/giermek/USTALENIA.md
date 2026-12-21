@@ -1,6 +1,8 @@
 # Giermek: grafiki i ustalenia (stan 21.12.2026)
 
-Zabezpieczenie tego, co Arek zatwierdził w rozmowach 21.12. Cechy, sloty, kowale, łup i mikstury są w
+Zabezpieczenie tego, co Arek zatwierdził w rozmowach 21.12. Arek = właściciel gry, decyduje o wyglądzie.
+**Zatwierdzone** jest wszystko poza miejscami oznaczonymi „propozycja” albo „do ustalenia”. Agent bez
+kontekstu: zacznij od sekcji 0 i 8. Cechy, sloty, kowale, łup i mikstury są w
 [`design/EQ-GIERMEK.md`](../EQ-GIERMEK.md) (PR #67), tutaj ich nie powtarzam. Kod gry bez zmian.
 
 ## 0. Dwie różne grafiki giermka: mapa i karta postaci
@@ -26,7 +28,7 @@ Jak to się łączy:
 | `zrodla/` | Oryginały z Nano Banana (JPEG 1728×2304, 1 piksel gry ≈ 7,2 px): `golas.jpg` (baza poprawiona przez Arka), `tunika.jpg`, `skora.jpg` (pierwsza wersja, patrz niżej), `tunika-miecz.jpg`, `tunika-bulawa.jpg`, `miecz-roz.jpg`, `bulawa-roz.jpg` (dłoń z bronią na różu). |
 | `warstwy/` | Natywne 240×320: `baza-golas/tunika/skora.png`, `bron-miecz/bulawa.png` (sama broń z dorysowaną rękojeścią, RGBA), `palce-miecz/bulawa.png` (palce na rękojeści, RGBA), `ikona-miecz/bulawa.png` (wycięta broń = ikona slotu w EQ). |
 | `zlozenia/` | Wynik nałożenia: 3 bazy × 2 bronie + `podglad-9.png` (wszystkie razem, 2×). |
-| `skrypty/` | Skrypty cięcia i składania (Python, numpy/PIL/scipy/cv2), opis w `skrypty/README.md`. |
+| `skrypty/` | `wytnij_bron.py` = gotowe narzędzie (róż → warstwy i złożenia, sekcja 8); reszta to archiwum łańcucha roboczego. Opis w `skrypty/README.md`. |
 | `chibi-wzory/` | 3 przykłady Arka mini ludzika chibi do chodu po mapie (oryginały). |
 | `chibi/` | Generator mini ludzików: `chibi.js` (silnik, `rysujChibi(ctx, opcje, kierunek, tryb, klatka, x, y, skala)`), `chibi-v1-profil.js` (poprzednia wersja boku), `szablon.html` + `zloz.py` (skleja `index.html` z wzorami). Podgląd: artefakt „Mini ludziki chibi” (4qjir5czANVXQKMSeDMciw). |
 
@@ -37,7 +39,7 @@ Kolejność warstw przy składaniu: **ciało/ubiór → broń → palce**.
 1. **Baza naga** (golas w bokserkach). Każdy kolejny obraz powstaje z niej edycją, więc poza zostaje co do piksela.
 2. **Ubiór** = cały zestaw na bazie (tunika, skóra). Jeden obraz na zestaw.
 3. **Broń**: najpierw giermek z bronią na tunice (ocena wyglądu), potem ten sam obraz z dłonią i bronią na jednolitym różu **#FF00FF**.
-4. **Wycinanie** (`skrypty/key.py`): usunięcie jednego koloru na siatce pikseli gry, bez ręcznych poprawek. Dłoń dostaje paletę skóry danej bazy, potem rozdział na broń i palce (`split.py`).
+4. **Wycinanie** (`skrypty/wytnij_bron.py`): usunięcie jednego koloru na siatce pikseli gry, bez ręcznych poprawek. Dłoń dostaje paletę skóry danej bazy, potem rozdział na broń i palce (`split.py`).
 
 Wycinanie z różnicy obrazów (bez różu) dawało poszarpane krawędzie tam, gdzie broń ma kolor tła lub tuniki. Od 21.12 każda nowa broń idzie przez róż.
 
@@ -112,3 +114,29 @@ Arek zapowiedział (21.12, 12:40), że sam opisze projekt tunik. Wszystko w tej 
 - Chód po mapie: **mini pixelowy ludzik chibi (~12×17 px) generowany kodem** z parametrów EQ (generator w `chibi/`, wzory w `chibi-wzory/`); przy chodzie w bok widok ¾. Duża grafika tylko na karcie postaci.
 - **Mapy nie zmieniamy.**
 - **Żadnego 3D** (kukła 3D porzucona, próba Three.js → piksele wypadła słabo).
+
+## 8. Dla agenta: co robić dalej
+
+**Nie rób:** żadnego 3D (Three.js, kukła 3D), żadnych zmian map, żadnych zmian w kodzie gry
+(`assets/js/*`) bez wyraźnej prośby Arka, żadnego noszenia łupu jak w hack'n'slashu. Nowy wygląd
+najpierw jako projekt do oceny w artefakcie (zasada z `AGENTS.md`), do gry dopiero po akceptacji.
+
+**Jak dodać nową broń (procedura):**
+1. Daj Arkowi prompt broni wzorowany na mieczu/buławie z sekcji 3 (wejście: `zrodla/tunika.jpg`). Arek generuje w Nano Banana i ocenia wygląd.
+2. Zaakceptowany obraz Arek przepuszcza przez prompt „Róż” (sekcja 3) i przysyła wynik.
+3. Zapisz go jako `zrodla/<nazwa>-roz.jpg` i uruchom `python3 design/giermek/skrypty/wytnij_bron.py design/giermek/zrodla/<nazwa>-roz.jpg <nazwa>`.
+4. Obejrzyj `zlozenia/podglad-<nazwa>.png` w powiększeniu. Dłoń musi leżeć tam, gdzie ręka bazy; jeśli generator ją przesunął, poproś o nowy obraz zamiast łatać ręcznie.
+5. Pokaż Arkowi podgląd (artefakt), po akceptacji commit nowych plików w tym folderze.
+
+Nowy ubiór działa inaczej: to cała nowa baza (obraz z Nano Banana z gołej bazy), którą trzeba
+sprowadzić do 240×320 (siatka 7,2 px, jak `snap.py` w archiwum skryptów); na razie nie ma na to
+gotowego narzędzia.
+
+**Kolejka (21.12, w tej kolejności):**
+1. Czekać na opis tunik od Arka, potem ustalić linie ubioru (sekcja 5) i wygenerować bazy.
+2. Topór (prompt w sekcji 3), potem tarcze jako nakładka w lewej dłoni.
+3. Hełmy (kaptur, czapka), buty (osobny slot), pas ze stałym wyglądem.
+4. Decyzja Arka o pozie B (dwuręczna).
+5. Mini ludziki chibi: dopasować `chibi/chibi.js` do tych samych parametrów EQ (wątek generatora chibi).
+6. Odpowiedzi Arka na pytania z `design/EQ-GIERMEK.md` (sekcja 8 tamtego pliku), potem wdrożenie w grze małymi krokami.
+7. Rynsztunek Dobromira i dalsze zestawy fabularne.
