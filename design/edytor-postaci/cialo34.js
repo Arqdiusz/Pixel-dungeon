@@ -24,7 +24,7 @@ function rysuj(C,eq={},opt={}){
  const tulow=gl(TR)+`Q${fx(CX+(TR.at(-1)[0]-CX)*.3)} ${fx(yT+2)} ${fx(CX)} ${fx(yT+2)}Q${fx(CX-(CX-TL.at(-1)[0])*.3)} ${fx(yT+2)} `+gl(TL.slice().reverse(),false).slice(1)+'Z';
  // ---- nogi: k=-1 bliższa (lewa na ekranie), k=1 dalsza ----
  const noga=k=>{const R=[],L=[];let xa=0;noga.R=R;
-  for(const y of steps(yH-4,ANK,32)){const o=Ks.outX(y),i=Ks.innX(y),rx=Math.max(2,(o-i)/2),cx=k*(o+i)/2,f=Ks.legF(y),b=Ks.legB(y),zc=(f-b)/2,rz=(f+b)/2;
+  for(const y of steps(yH-4,ANK,32)){const o=Ks.outX(y),i=Ks.innX(y),rx=Math.max(2,(o-i)/2),cx=k*((o+i)/2+Math.max(0,(y-yC)/(ANK-yC))*m.lw*.35),f=Ks.legF(y),b=Ks.legB(y),zc=(f-b)/2,rz=(f+b)/2;
    const x=CX+cx*c+zc*s, h=Math.sqrt(rx*rx*c*c+rz*rz*s*s);R.push([x+h,y]);L.push([x-h,y]);xa=x;}
   const fl=m.D.fl, an=m.lw*.27*(m.B.kost??1), fh=GRD-ANK, toe=xa+an*c*.6+fl*.62*s+an*.4, heel=xa-an*c-fl*.18*s;
   const stopa=`L${fx(R.at(-1)[0])} ${fx(ANK+fh*.25)}Q${fx(toe-2)} ${fx(ANK+fh*.35)} ${fx(toe)} ${fx(GRD-fh*.35)}Q${fx(toe+1)} ${fx(GRD)} ${fx(toe-3)} ${fx(GRD)}L${fx(heel+2)} ${fx(GRD)}Q${fx(heel-1)} ${fx(GRD)} ${fx(heel)} ${fx(GRD-fh*.4)}L${fx(L.at(-1)[0])} ${fx(ANK)}`;
@@ -34,14 +34,27 @@ function rysuj(C,eq={},opt={}){
  const ox=Math.max(m.hp+2,m.g+2*m.tW+1,m.ch+3,m.wa+m.tum*.35+2)+m.arm*.35+m.fr*.7, hY=sy+(m.hy+6-sy)*.7;
  const reka=k=>{const S=[CX+k*sx*c,sy], zH=k<0?2:-2, H=[CX+k*ox*c+zH*s+(k<0?-1:1)*m.fr*.2*s,hY];return {S,H,d:limb(S,[H[0],H[1]-m.fr*.5],m.arm,m.V2?5:10,k<0?1:-1)}};
  const rB=reka(-1), rD=reka(1);
- // ---- piersi: kształt z przodu ścieśniony w poziomie i przesunięty o wysunięcie z profilu ----
+ // ---- piersi (21.12, v2): w każdym rzędzie szerokość z kształtu z przodu (w) i wysunięcie z profilu (d, kształt łezki z PBUST);
+ // brzeg od twarzy = środek + √(w²cos²k + d²sin²k), brzeg od pleców = środek − w·cos k (tam pierś leży na klatce). Rysowane jako część tułowia:
+ // wspólny obrys z ciałem, od wewnątrz tylko fałd pod piersią i sutek.
  let piersi=[];
  if(m.V2&&m.G&&m.B.bsz>.02){const T0=Cialo.PBUST[m.B.btpl]||Cialo.PBUST.kule, pB=m.Pf.biust??1;
-  for(const sd of m.G.sides){const Q=[];for(let i=0;i<48;i++)Q.push(sd.P((-180+360*i/48)*rad));
+  const apex=Math.max(.2,Math.min(.9,T0.apex+(m.Pf.bSzczyt||0))), uf=Math.max(0,Math.min(1.3,T0.uf+(m.Pf.bGora||0))), lf=Math.max(.1,Math.min(1.4,T0.lf+(m.Pf.bDol||0)));
+  for(const sd of m.G.sides){const Q=[];for(let i=0;i<72;i++)Q.push(sd.P((-180+360*i/72)*rad));
    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const [x,y] of Q){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
-   const xc=(x0+x1)/2, yc=(y0+y1)/2, rx=(x1-x0)/2, dep=sd.rr*(m.B.bsx??1)*1.1*T0.d*pB, zc=Ks.f(yc)*.97+dep*.42;
-   const nx=CX+(xc-CX)*c+zc*s, k=Math.sqrt(c*c+(dep*.55/rx)**2*s*s);
-   piersi.push({blisko:xc<CX,d:Q.map(([x,y],i)=>(i?'L':'M')+fx(nx+(x-xc)*k)+' '+fx(y)).join('')+'Z',sut:[nx+rx*k*.42*s+dep*.15*s,lerp(yc,y1,.28)],rr:sd.rr});}
+   const xc=(x0+x1)/2, dep=sd.rr*(m.B.bsx??1)*1.1*T0.d*pB, yAp=lerp(y0,y1,apex);
+   // szerokość kształtu z przodu w rzędzie y (przecięcie wielokąta)
+   const span=y=>{let lo=1e9,hi=-1e9;for(let i=0;i<Q.length;i++){const A=Q[i],B=Q[(i+1)%Q.length];if((A[1]-y)*(B[1]-y)<=0&&A[1]!==B[1]){const x=A[0]+(B[0]-A[0])*(y-A[1])/(B[1]-A[1]);lo=Math.min(lo,x);hi=Math.max(hi,x)}}return hi>lo?[lo,hi]:null};
+   const prof=y=>y<yAp?Math.pow(Math.max(0,(y-y0)/(yAp-y0)),1.7-uf):Math.pow(Math.max(0,1-((y-yAp)/(y1-yAp))**2),.35+.4*(1.4-lf));
+   const R=[],L=[];
+   for(const y of steps(y0+.3,y1-.3,26)){const sp=span(y);if(!sp)continue;const w=(sp[1]-sp[0])/2, mx=(sp[0]+sp[1])/2, d=dep*prof(y), cP=CX+(mx-CX)*c+Ks.f(y)*.97*s;
+    R.push([cP+Math.sqrt(w*w*c*c+d*d*s*s),y]);L.push([cP-w*c,y]);}
+   if(R.length<3)continue;
+   const cA=CX+(xc-CX)*c+Ks.f(yAp)*.97*s;
+   const dP=gl(R)+gl(L.slice().reverse(),false)+'Z';
+   // fałd: dolna część obrysu, od szczytu po stronie twarzy, przez spód, do połowy wysokości po stronie pleców
+   const fR=R.filter(p=>p[1]>=yAp), fL=L.filter(p=>p[1]>=lerp(y0,y1,.55)).reverse();
+   piersi.push({blisko:xc<CX,d:dP,falda:gl([...fR,...fL]),sut:[cA+dep*s*.92,yAp+(y1-yAp)*.08],rr:sd.rr});}
   piersi.sort((a,b)=>a.blisko-b.blisko);}
  // ---- składanie: dalsze części pierwsze; każda grupa najpierw obrys (gruby tusz), potem wypełnienie ----
  const ow=OW(m), ink=d=>`<path fill="${INK}" stroke="${INK}" stroke-width="${ow}" stroke-linejoin="round" ${NS} d="${d}"/>`, fil=(d,f)=>`<path fill="${f}" d="${d}"/>`;
@@ -52,12 +65,12 @@ function rysuj(C,eq={},opt={}){
   o+=`<g transform="${HT}">${Hh.back}</g>`;
  // jeden obrys dla tułowia i obu nóg; dalsza noga lekko ciemniejsza, przód bliższej nogi oddzielony kreską od krocza w dół
  const przod=NB.R.filter(p=>p[1]>=yC-2);
- o+=`<g>${ink(tulow)}${ink(nB)}${ink(nD)}${piersi.map(p=>ink(p.d)).join('')}</g>`+fil(nD,d2)+fil(tulow,skin)+fil(nB,skin)+`<path fill="none" stroke="${INK}" stroke-width="${(ow*.8).toFixed(2)}" stroke-linecap="round" ${NS} d="${gl(przod)}"/>`;
+ o+=`<g>${ink(tulow)}${ink(nB)}${ink(nD)}${piersi.map(p=>ink(p.d)).join('')}</g>`+fil(nD,skin)+fil(tulow,skin)+fil(nB,skin)+`<path fill="none" stroke="${INK}" stroke-width="${(ow*.8).toFixed(2)}" stroke-linecap="round" ${NS} d="${gl(przod)}"/>`;
  // linie ciała: pępek, pachwina bliższej nogi, kolano
  const L1=(op,w=1.2)=>`fill="none" stroke="${INK}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" ${NS}`, yP=lerp(m.yW,m.yH,.36), xP=CX+Ks.f(yP)*s*.92;
  o+=`<path ${L1(.45)} d="M${fx(xP-1)} ${fx(yP)}q1 1.4 2 0"/>`;
  o+=`<path ${L1(.25)} d="M${fx(CX-m.hp*.4*c+Ks.f(yH)*s*.4)} ${fx(yH+2)}Q${fx(CX+Ks.f(yC)*s*.5)} ${fx(yC-2)} ${fx(CX+Ks.f(yC)*s*.7)} ${fx(yC+2)}"/>`;
- for(const p of piersi)o+=fil(p.d,skin)+`<path ${L1(.5,1.3)} d="${p.d}"/>`+`<ellipse fill="${shade(skin,.78)}" cx="${fx(p.sut[0])}" cy="${fx(p.sut[1])}" rx="${fx(Math.max(1.2,p.rr*.16)*(p.blisko?c*.9+.1:c*.7))}" ry="${fx(Math.max(1.2,p.rr*.16))}"/>`;
+ for(const p of piersi)o+=fil(p.d,skin)+`<path ${L1(p.blisko?.55:.4,1.3)} d="${p.falda}"/>`+`<ellipse fill="${shade(skin,.78)}" cx="${fx(p.sut[0])}" cy="${fx(p.sut[1])}" rx="${fx(Math.max(1.2,p.rr*.16)*(p.blisko?c*.9+.1:c*.7))}" ry="${fx(Math.max(1.2,p.rr*.16))}"/>`;
  const wpn=eq.weapon&&eq.weapon!=='none', two=eq.weapon==='great'||eq.weapon==='maul', wS=1+(m.sh*1.6-50)/120;
  if(wpn) o+=`<g transform="translate(${fx(rB.H[0])} ${fx(rB.H[1])}) rotate(${two?-28:-8}) scale(${fx(wS)})">${Chars39.weapon(eq.weapon)}</g>`;  // broń z gry, ta sama co z przodu
  o+=ink(rB.d)+fil(rB.d,skin)+hand(rB.H[0],rB.H[1],m.fr,skin,1,wpn?'fist':'open');             // bliższa ręka na wierzchu
