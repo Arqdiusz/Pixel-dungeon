@@ -207,7 +207,7 @@ function drawMap(){
 const BUST3=C39.BUST3||{kule:{gap:.4},zlaczone:{gap:0},lezki:{gap:.6},drobne:{gap:.8},rozchylone:{gap:4,tilt:-18},boczne:{gap:3},smukle:{gap:.8},plytkie:{gap:1.2},plaskie:{gap:1}};
 const DV=(c,s)=>typeof c.def==='function'?c.def(s):c.def;
 // skrajne zakresy: suwaki sięgają daleko poza zwykłe wartości
-const SK='edytor-postaci-skrajne';let SKR=true;try{SKR=localStorage.getItem(SK)!=='0'}catch(e){}
+const SK='edytor-postaci-skrajne';let SKR=false;try{SKR=localStorage.getItem(SK)==='1'}catch(e){}  // 21.12: skrajne zakresy domyślnie wyłączone (rysunek nie jest na nie przygotowany)
 function lim(c){if(!SKR)return [c.min,c.max];const span=c.max-c.min,ang=/°/.test(c.l)||/\.(r|o|gr|rA|lA|wR|iR)$/.test(c.p);
  if(ang)return [Math.min(c.min,-180),Math.max(c.max,180)];
  const mn=c.min>=0?(c.min>0?+(c.min*.1).toFixed(3):0):c.min-span*1.5;return [mn,+(c.max+span*1.5).toFixed(3)]}
