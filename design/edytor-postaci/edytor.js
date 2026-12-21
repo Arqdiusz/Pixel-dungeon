@@ -162,7 +162,7 @@ function buildVariants(){
 const sized=(svg,vb)=>{let s=svg.replace('<svg','<svg width="100%" height="100%" preserveAspectRatio="xMidYMid meet"');if(vb)s=s.replace(/viewBox="[^"]*"/,`viewBox="${vb}"`);return s};
 // kukła: widok bez ubrań (strój w ustawieniach zostaje, zmienia się tylko rysunek)
 const KK='edytor-postaci-kukla';let TRYB=0;try{TRYB=+(localStorage.getItem(KK)||0)||0}catch(e){}
-let KUK=TRYB>0;
+let KUK=TRYB>0, KAT34=35;  // widok trzy czwarte (prototyp 21.12): kąt obrotu w stopniach
 const eqView=C=>KUK?{...C.eq,armor:'kukla',pants:'kukla',boots:'kukla',helm:'none',weapon:'none',left:'none',apron:false,keys:undefined,rolled:false,col:undefined,skirt:undefined,_guides:true}:C.eq;
 const noHands=C=>({...eqView(C),weapon:'none',left:'none',_guides:false});
 // kadr na głowie: środek twarzy (z uwzględnieniem nakrycia) mierzony z rysunku, więc przesunięcie, obrót i wielkość głowy z suwaków nie wypychają jej z ramki
@@ -185,6 +185,7 @@ function draw0(){
  const C=st.C;
  // kukła i ubranie: wspólny model ciała (cialo.js); ubranie rysowane na ciele kukły
  if(TRYB===2){$('pCal').innerHTML=sized(Stawy.rysuj(C,{label:'Kukła'}));$('pProf').innerHTML=sized(Stawy.rysuj(C,{obrot:90,label:'Kukła, widok obrócony o 90°'}));}
+ else if(TRYB===3){$('pCal').innerHTML=sized(Cialo.front(C,eqView(C)));$('pProf').innerHTML=sized(Cialo34.rysuj(C,eqView(C),{kat:KAT34,label:'Bez ubrania, trzy czwarte'}));}
  else{$('pCal').innerHTML=sized(Cialo.front(C,eqView(C)));
  $('pProf').innerHTML=sized(Cialo.side(C,eqView(C)));}
  const nh={...noHands(C),_guides:false};
@@ -375,7 +376,7 @@ load(start,null,false);hist=[];undoBtns();
 const wbs=[...document.querySelectorAll('#widok .vb')];
 function ustawTryb(v){TRYB=v;KUK=v>0;try{localStorage.setItem(KK,String(v))}catch(e){};wbs.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===TRYB)))}
 ustawTryb(TRYB);
-wbs.forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.k;if(v===TRYB)return;ustawTryb(v);ustawFiltr(['','cialo','stawy'][v]);draw();if(props.length)propozycje()}));
+wbs.forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.k;if(v===TRYB)return;ustawTryb(v);ustawFiltr(['','cialo','stawy','cialo'][v]);draw();if(props.length)propozycje()}));
 window.EDYTOR={get st(){return st},load,mutate};
 }
 
