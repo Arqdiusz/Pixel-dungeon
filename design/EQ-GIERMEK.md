@@ -117,7 +117,7 @@ Materiały: żelazo (kupno), stal (miasto, łupy), rzadkie (np. żelazo z maula 
 | Krzyżyk z grobu Dobromira | fabuła (unikat) | parowanie +5%, po parowaniu +2 STA |
 | Kieł wilka alfy | rzadki wróg (unikat) | pierwszy cios w walce +30% |
 
-Trzy talizmany startowe to te, o których pisał Arek, „brylok” rozumiem jako brelok. Do potwierdzenia.
+Trzy talizmany startowe: dwa od Arka (matka, ucho zająca), trzeci („brylok” był roboczą nazwą bez pomysłu) to brelok z wilczym kłem.
 
 **Pierścienie**: 1 miejsce, drugie po zadaniu (np. od Kupca za eskortę). Proste bonusy do cech:
 - Miedziany: regeneracja +1.
@@ -191,7 +191,9 @@ Do tego trzech kowali jako NPC (wiejski, grodowy, mistrz płatnerz).
 9. **Trzecie miejsce na miksturę**: z pasem skórzanym, za zadanie czy od poziomu? Rekomendacja: pas skórzany od rymarza albo z zadania.
 10. **Drugi pierścień**: za zadanie (np. eskorta Kupca)?
 11. **Losowe łupy z ekwipunkiem** wyłączyć (zostają tylko mikstury, monety, materiały i rzadkie unikaty)? Rekomendacja: tak.
-12. **Talizmany startowe**: matka, ucho zająca, brelok z wilczym kłem. Co miało znaczyć „brylok”?
+12. **Talizmany startowe**: matka, ucho zająca, brelok z wilczym kłem. Pasuje?
+
+Uwaga (Arek, 21.12): posiłki z obozu (bonus 24 h, leczenie po odpoczynku) zostają osobnym systemem i będą projektowane na nowo, prosto, z nieskomplikowanym gotowaniem. Flaszki z pasa ich nie zastępują.
 
 ## 9. Wdrożenie (po decyzjach, małe kroki)
 
