@@ -33,12 +33,19 @@ Zasady Arka (21.12): mało przedmiotów, to przygoda, nie PoE2. Broń się nie z
 | Broń | jeden miecz giermka, przekuwany | zamiast 11 broni |
 | Tarcza | 4 tarcze + unikat | bez losowania |
 | Hełm | 5 hełmów | bez losowania |
-| Ubiór | cały zestaw: tunika → skóra → nabijana skóra → kolczuga → płyta | łączy zbroję, spodnie i buty (tak jak warstwy grafiki) |
+| Ubiór | cały zestaw: tunika → skóra → nabijana skóra → kolczuga → płyta | łączy zbroję i spodnie (tułów, rękawy, nogawice) |
+| Buty | miękkie, skórzane, okute + Trzewiki Gońca | osobny slot, bonusy do ruchu i obrony |
 | Pas (nie slot) | 3 talizmany, 1–2 pierścienie, 3 mikstury | nowe |
 
-Razem w grze około 25 przedmiotów zamiast ponad 40 bazowych z losowanymi wariantami. Losowanie jakości i przydomków znika. Przedmioty zdobywa się z fabuły, od kupców i z rzadkich łupów (bossy, rzadcy wrogowie).
+Razem w grze około 30 przedmiotów zamiast ponad 40 bazowych z losowanymi wariantami. Losowanie jakości i przydomków znika. Przedmioty zdobywa się z fabuły, od kupców i z rzadkich łupów (bossy, rzadcy wrogowie).
 
 **Ciężar ubioru** waży na Koncentracji: lekki (tunika, skóra) bez kary, średni (nabijana, kolczuga) −2 do uniku i −1 regeneracji, ciężki (płyta) bez uniku i −2 regeneracji. Ciężki ubiór i duże tarcze wymagają Siły.
+
+**Buty** (osobny slot, bo dają bonusy Koncentracji i ruchu, a ubiór daje głównie życie):
+- Miękkie (łapcie, ciżmy): unik +2%, regeneracja STA +1.
+- Skórzane z cholewą: K +1, stamina +3.
+- Okute: życie +4, zastaw +5%, unik −1% (wymóg S 6).
+- Trzewiki Gońca (unikat): unik +4%, regeneracja STA +2, K +1, marsz mniej męczy.
 
 ---
 
@@ -126,7 +133,7 @@ Trzy talizmany startowe: dwa od Arka (matka, ucho zająca), trzeci („brylok”
 - Złoty sygnet: S +1, życie +3.
 - Sygnet rodu Dobromira (unikat): S +1, K +1, parowanie +3%.
 
-**Unikaty** z dużymi bonusami (przegląd): Tarcza Rodu Dobromira (parowanie +10%, życie +8), Skóra Alfy (ubiór lekki z bonusami średniego), Krzyżyk z grobu, Kieł alfy, Sygnet rodu. Trzewiki Gońca nie mają już slotu: albo znikają, albo zmieniają się w talizman „Ostroga gońca” (stamina +6). Miecz Dobromira: do decyzji (pytanie 3).
+**Unikaty** z dużymi bonusami (przegląd): Tarcza Rodu Dobromira (parowanie +10%, życie +8), Skóra Alfy (ubiór lekki z bonusami średniego), Krzyżyk z grobu, Kieł alfy, Sygnet rodu. Trzewiki Gońca zostają jako unikatowe buty. Miecz Dobromira: do decyzji (pytanie 3).
 
 ---
 
@@ -170,9 +177,10 @@ Sprite giermka 25×42 px, 4 kierunki × 4 klatki chodu, warstwy na bazie nagiej 
 | Hełm | kaptur, czapka skórzana, kolczy kaptur, hełm z nosalem, wielki hełm | 0/5 |
 | Broń (prawa dłoń, opuszczona) | miecz I, II, III, IV i V ciężki, IV i V lekki | 0/7 |
 | Tarcza | puklerz, okrągła, wędrowna, herbowa, Tarcza Rodu | 0/5 |
+| Buty | miękkie, skórzane, okute, Trzewiki Gońca | 0/4 |
 | Pas | pas sznurkowy, skórzany; pęk talizmanów (1 grafika); 2–3 flaszki na pasie | 0/4 |
 
-Ikony do okna Ekwipunku (małe, płaskie): 7 mieczy, 5 tarcz, 5 hełmów, 6 ubiorów, 8 talizmanów, 5 pierścieni, 2 pasy, flaszki życia i staminy w 3 jakościach (kolor korka albo kreski), 4 wywary, materiały kowala (żelazo, stal, żelazo Brunona). Razem około 60 ikon, część jest już w grze (`icons-v38.js`, `Chars39.potionSVG`).
+Ikony do okna Ekwipunku (małe, płaskie): 7 mieczy, 5 tarcz, 5 hełmów, 6 ubiorów, 4 pary butów, 8 talizmanów, 5 pierścieni, 2 pasy, flaszki życia i staminy w 3 jakościach (kolor korka albo kreski), 4 wywary, materiały kowala (żelazo, stal, żelazo Brunona). Razem około 65 ikon, część jest już w grze (`icons-v38.js`, `Chars39.potionSVG`).
 
 Do tego trzech kowali jako NPC (wiejski, grodowy, mistrz płatnerz).
 
@@ -180,7 +188,7 @@ Do tego trzech kowali jako NPC (wiejski, grodowy, mistrz płatnerz).
 
 ## 8. Pytania do Arka (decyzje)
 
-1. **Ubiór jako jeden slot** (zbroja, spodnie i buty razem, zgodnie z warstwami grafiki)? Rekomendacja: tak.
+1. **Ubiór jako jeden slot** (tułów, rękawy i spodnie razem), a **buty osobno** z bonusami do uniku, staminy i Koncentracji (3 wyglądy + unikat)? Rekomendacja: tak.
 2. **Gałąź broni** od poziomu IV (ciężka albo lekka) czy jedna linia bez wyboru? Rekomendacja: gałąź, bo wiąże broń z Siłą albo Koncentracją.
 3. **Miecz Dobromira**: zostaje jedyną fabularną wymianą broni (giermek dostaje miecz pana), czy jego klejnot zostaje wtopiony przy przekuciu? Rekomendacja: klejnot, broń giermka zostaje ta sama.
 4. **Tarcza**: kilka tarcz do zdobycia (jak w tabeli) czy też przekuwana? Rekomendacja: kilka tarcz.
@@ -198,7 +206,7 @@ Uwaga (Arek, 21.12): posiłki z obozu (bonus 24 h, leczenie po odpoczynku) zosta
 ## 9. Wdrożenie (po decyzjach, małe kroki)
 
 1. Cechy S i K, unik, zastaw, regeneracja z K (migracja zapisu: Siła zostaje, trening parowania przechodzi na K).
-2. Ubiór jako jeden slot, nowe listy przedmiotów, wyłączenie losowania (migracja: zbroja zostaje ubiorem, spodnie i buty do juk lub na sprzedaż).
+2. Ubiór jako jeden slot, buty osobno, nowe listy przedmiotów, wyłączenie losowania (migracja: zbroja zostaje ubiorem, buty zostają butami, spodnie do juk lub na sprzedaż).
 3. Broń: poziomy, kowal wiejski, biegłość.
 4. Pas: talizmany, pierścienie.
 5. Mikstury: 3 sztuki, procenty, trzecie miejsce.
