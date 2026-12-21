@@ -3,6 +3,22 @@
 Zabezpieczenie tego, co Arek zatwierdził w rozmowach 21.12. Cechy, sloty, kowale, łup i mikstury są w
 [`design/EQ-GIERMEK.md`](../EQ-GIERMEK.md) (PR #67), tutaj ich nie powtarzam. Kod gry bez zmian.
 
+## 0. Dwie różne grafiki giermka: mapa i karta postaci
+
+| | **A. Mini ludzik na mapie** | **B. Duża postać na karcie** |
+|---|---|---|
+| Gdzie | okno gry: chód po mapie (pieszo, konno) | karta postaci i okno EQ |
+| Wielkość | ok. 12×17 px | 240×320 px |
+| Skąd | **rysowany kodem** (`chibi/chibi.js`), piksel po pikselu | **obrazy z Nano Banana**, cięte na warstwy (baza, ubiór, broń, palce) z różu #FF00FF |
+| Widoki | przód, tył, bok (bok w ¾), 4 klatki chodu | jedna poza z przodu (poza A, później B) |
+| Co go zmienia | parametry EQ | warstwy wybrane w EQ |
+
+Jak to się łączy:
+- Oba czytają **te same parametry EQ i karty postaci**: ubiór, hełm, tarcza, broń oraz kolory skóry, włosów i ubioru. Zmiana w EQ zmienia obie grafiki naraz.
+- **Mini ludzik NIE jest pomniejszeniem grafiki z Nano Banana.** To osobny, prosty rysunek, który tylko oddaje to samo wyposażenie (hełm, tarcza i broń jako plamy koloru).
+- Duża grafika nie trafia na mapę. **Mapy nie zmieniamy.**
+- Animowane postacie z arkuszy Nano Banana w skali ok. 25×42 px (np. ksiądz z 20.12) to **osobny temat**. Ten dokument go nie dotyczy.
+
 ## 1. Pliki w tym folderze
 
 | Folder | Co jest |
