@@ -28,22 +28,24 @@ Zasady Arka (21.12): mało przedmiotów, to przygoda, nie PoE2. Broń się nie z
 
 ## 2. Jedna rzecz na miejsce, przeróbki zamiast łupów
 
-Zasada Arka (21.12): giermek nie nosi setek zbroi i nie przebiera się wedle woli. Ma po jednej rzeczy na każde miejsce i ulepsza ją u rzemieślnika. To, co zostaje po przeciwnikach, to **materiał do przeróbki**, nie gotowy ekwipunek. Giermek jest biedny, więc każda przeróbka kosztuje monety i materiał. Zbroja pana jest dla niego za duża: można ją najwyżej przekuć.
+Zasada Arka (21.12): giermek nie nosi setek zbroi i nie przebiera się wedle woli. Ma po jednej rzeczy na każde miejsce i ulepsza ją u rzemieślnika. Sprzęt po przeciwnikach można zebrać, ale nie służy do przebierania się: ma miejsce w sakwie, można go sprzedać, przechować albo rozebrać u kowala na **materiał do przeróbki** (niżej). Giermek jest biedny, więc każda przeróbka kosztuje monety i materiał. Zbroja pana jest dla niego za duża: można ją najwyżej przekuć.
 
 | Miejsce | Ścieżka ulepszeń | Kto przerabia |
 |---|---|---|
 | Broń | jeden miecz, poziomy I–V (sekcja 4) | kowal |
-| Ubiór (tułów, rękawy, spodnie) | tunika → skórznia → kolczuga na przeszywanicy → półpłyta → płyta | kowal, garbarz (skóra) |
-| Hełm | kaptur → czapka skórzana → hełm z nosalem → kapalin | kowal |
+| Ubiór (tułów, rękawy, spodnie) | tunika → przeszywanica (pikowany gambeson) → kolczuga na przeszywanicy → półpłyta → płyta | krawiec (przeszywanica), kowal |
+| Hełm | kaptur → kolczy czepiec → hełm z nosalem → kapalin | kowal |
 | Tarcza | drewniana okrągła → okuta → wędrowna (migdałowa) | stolarz/kowal |
 | Buty | trzewiki → buty z cholewą → do wyboru: lekkie albo okute | szewc, kowal (okucie) |
 | Pas (nie slot) | 3 talizmany, 1–2 pierścienie, 3 mikstury | rymarz (pas) |
 
 Talizmany i pierścienie zostają zwykłymi przedmiotami: są małe, można je znaleźć albo dostać.
 
-**Barwy.** Na starcie giermek nie ma barw pana: tunika i tarcza są gołe, w szarym płótnie i drewnie. Barwy Dobromira (płaszcz albo tunika z herbem na ubiorze i malowanie tarczy) dostaje dopiero po nadaniu przez pana. Na grafice to jedna nakładka, nie nowe zestawy.
+**Kierunek: rycerz, nie łotrzyk.** Giermek został pasowany przez umierającego Dobromira w prologu („Klęknij… Strzeż słabszych”), więc ubiór idzie drogą rycerza. Skórzany zestaw wypada z drabinki (zostaje dla zbójów i NPC). Wiejskim kowalem jest Gniewosz, który już dziś przerabia napierśnik Dobromira (`rodzina-v50.js`).
 
-**Ciężar ubioru** waży na Koncentracji: tunika i skórznia bez kary, kolczuga −2% uniku i −1 regeneracji, półpłyta −4% i −1, płyta bez uniku i −2. Kolczuga i dalej wymagają Siły (5/7/9).
+**Barwy.** Na starcie giermek nie ma barw: tunika i tarcza są gołe, w szarym płótnie i drewnie. Barwy dostaje później (pytanie 11). Na grafice to jedna nakładka (płaszcz albo tunika z herbem i malowanie tarczy), nie nowe zestawy.
+
+**Ciężar ubioru** waży na Koncentracji: tunika i przeszywanica bez kary, kolczuga −2% uniku i −1 regeneracji, półpłyta −4% i −1, płyta bez uniku i −2. Kolczuga i dalej wymagają Siły (5/7/9).
 
 **Buty** (osobny slot, bo dają bonusy Koncentracji i ruchu, a ubiór daje głównie życie):
 - Trzewiki (start): bez bonusu.
@@ -52,26 +54,40 @@ Talizmany i pierścienie zostają zwykłymi przedmiotami: są małe, można je z
 - Okute (kowal): życie +4, zastaw +5%, unik −1%, wymóg S 6.
 - Trzewiki Gońca (unikat, nagroda od Kupca): unik +4%, regeneracja STA +2, K +1, marsz mniej męczy.
 
-### Łup i materiały
-Z przeciwników spadają: monety, mikstury, materiały, rzadko talizman albo pierścień. Nie spada broń ani zbroja do założenia.
+### Łup: zbierz, sprzedaj, przechowaj, rozbierz
+Z przeciwników spadają monety, mikstury, materiały i ich sprzęt (broń, kolczuga, hełm), rzadko talizman albo pierścień. Sprzętu się nie zakłada, bo giermek ma jedną ścieżkę na każde miejsce. Można go:
+- **zabrać**, jeśli jest miejsce: zbroja i broń zajmują po całym miejscu, a sakwa ma 8 miejsc, juki 16 (tylko przy Chabrze). Reszta zostaje na ziemi.
+- **sprzedać** kupcowi albo kowalowi, tanio (np. ⅓ wartości), bo to używany sprzęt zbójów.
+- **oddać na przechowanie** księdzu Mateuszowi (schowek w plebanii, 12 miejsc, za darmo, tylko w Brzezinach; w większych osadach może być drugi).
+- **rozebrać u kowala** na materiały, za drobną opłatę (2 monety za sztukę) albo za darmo, jeśli od razu zamawiasz przekucie.
 
-| Materiał | Skąd | Na co |
+| Rozbiórka | Daje |
+|---|---|
+| Pałka, siekiera, miecz, włócznia | złom żelaza 1–3 |
+| Kolczuga, kolczy czepiec | kółka kolczugi 3–5 |
+| Hełm, okute buty, płyty | złom 2 albo stal 1 |
+| Skórznia, buty, pasy | skóry 1–2 |
+| Przeszywanica | płótno 1–2 |
+| Sprzęt bossa (maul Brunona) | materiał rzadki |
+
+| Materiał | Skąd poza rozbiórką | Na co |
 |---|---|---|
-| Złom żelaza | broń zbójców, okucia | miecz II–III, okucie tarczy i butów, hełm |
-| Skóry | wilki, dziki, zbóje w skórzniach | skórznia, buty, pas |
-| Kółka kolczugi | zbrojni, włócznicy | kolczuga, kolczy czepiec |
-| Stal | kupno w mieście, rzadko u zbrojnych | miecz IV–V, półpłyta, płyta, kapalin |
+| Złom żelaza | kupno u kowala | miecz II–III, okucie tarczy i butów, hełm |
+| Płótno | kupno we wsi | przeszywanica |
+| Skóry | polowanie | buty, pas, rzemienie kolczugi i płyt |
+| Kółka kolczugi | tylko rozbiórka | kolczuga, kolczy czepiec |
+| Stal | kupno w mieście | miecz IV–V, półpłyta, płyta, kapalin |
 | Rzadkie | bossy i fabuła: żelazo z maula Brunona, skóra wilka alfy, zbroja pana | przeróbka unikatowa |
 
-Materiały leżą w jukach w stosach. Nadmiar złomu i skór sprzedaje się kowalowi i garbarzowi za drobne monety.
+Materiały leżą w stosach (po 5), więc rozebrany sprzęt zajmuje mniej miejsca niż cały. To jest nagroda za wożenie łupu do kowala.
 
 ### Koszty (giermek jest biedny)
 Dla skali: przepis kosztuje dziś 5–8 monet, dobra flaszka 15, ulepszenie obozu 12 i 24.
 
 | Ulepszenie | Monety | Materiał |
 |---|---|---|
-| Poziom II | 10 | 2 złomu albo 2 skóry |
-| Poziom III | 25 | 4 złomu albo 3 skóry + 2 kółka |
+| Poziom II | 10 | 2 złomu albo 2 bele płótna (przeszywanica) |
+| Poziom III | 25 | 4 złomu albo 4 kółka + 2 skóry |
 | Poziom IV | 60 | 2 stali + 4 kółka albo złomu |
 | Poziom V | 120 | 4 stali + 1 rzadki |
 
@@ -103,7 +119,7 @@ Start: S 4, K 4 (te same obrażenia 5–7 i regeneracja 3 co dziś, parowanie 24
 | | Poziom 1 | Poziom 10, siłacz | Poziom 10, szermierz |
 |---|---|---|---|
 | S / K | 4 / 4 | 12 / 5 | 6 / 11 |
-| Ubiór | tunika | kolczuga | skóra |
+| Ubiór | tunika | kolczuga | przeszywanica |
 | Zwykły cios | 5–7 | 14–19 (gałąź ciężka) | 9–12 (gałąź lekka) |
 | Parowanie | 24% | 39% | 60% (limit) |
 | Zastaw | 48% | 64% | 52% |
@@ -134,9 +150,9 @@ Od poziomu IV gracz wybiera gałąź, raz na grę:
 - Kowal wiejski (Brzeziny): do III.
 - Kowal grodowy (miasto): do IV. Przekuje zbroję pana.
 - Mistrz płatnerz (rzadki, za zadanie): V; przy każdym przekuciu +1 do głównej cechy na zawsze („mistrzowskie”).
-- Garbarz i szewc: skórznia, buty, Skóra Alfy. Rymarz: pas.
+- Krawiec: przeszywanica. Szewc: buty. Rymarz: pas.
 
-**Przeróbki unikatowe** zamiast unikatowych łupów: żelazo z maula Brunona dodaje przy przekuciu miecza +1 Siły, skóra wilka alfy zmienia skórznię w Skórę Alfy.
+**Przeróbki unikatowe** zamiast unikatowych łupów: żelazo z maula Brunona dodaje przy przekuciu miecza +1 Siły, skóra wilka alfy staje się płaszczem z wilczej skóry na ubiór (Skóra Alfy).
 
 **Biegłość** (0–5) rośnie z walki: trafienie 1 pkt, parowanie 2 pkt. Progi 20/60/120/200/300. Każdy poziom: +2% parowania i co drugi −1 STA kosztu ciężkiego ciosu. Poziom 5 odblokowuje ripostę (po parowaniu darmowy zwykły cios). Biegłość zostaje po przekuciu.
 
@@ -167,7 +183,7 @@ Trzy talizmany startowe: dwa od Arka (matka, ucho zająca), trzeci („brylok”
 - Złoty sygnet: S +1, życie +3.
 - Sygnet rodu Dobromira (unikat): S +1, K +1, parowanie +3%.
 
-**Unikaty** z dużymi bonusami (przegląd): Tarcza Rodu Dobromira (dar pana razem z barwami: parowanie +10%, życie +8), Skóra Alfy (przeróbka skórzni, lekka z bonusami kolczugi), Trzewiki Gońca (nagroda), Krzyżyk z grobu, Kieł alfy, Sygnet rodu. Miecz Dobromira: do decyzji (pytanie 3).
+**Unikaty** z dużymi bonusami (przegląd): Tarcza Rodu Dobromira (razem z barwami rodu: parowanie +10%, życie +8), Skóra Alfy (płaszcz z wilczej skóry na dowolny ubiór: życie +6, stamina +4, regeneracja +1), Trzewiki Gońca (nagroda), Krzyżyk z grobu, Kieł alfy, Sygnet rodu. Miecz Dobromira: do decyzji (pytanie 3).
 
 ---
 
@@ -207,33 +223,36 @@ Sprite giermka 25×42 px, 4 kierunki × 4 klatki chodu, warstwy na bazie nagiej 
 
 | Warstwa | Sztuki | Stan |
 |---|---|---|
-| Ubiór | tunika giermka, skórznia, kolczuga, półpłyta, płyta, Skóra Alfy | skóra gotowa, tunika w pracy |
+| Ubiór | tunika giermka, przeszywanica, kolczuga, półpłyta, płyta | tunika w pracy; gotowa skóra wypada (zostaje dla NPC) |
+| Płaszcz | Skóra Alfy (nakładka) | 0/1 |
 | Barwy pana | nakładka na ubiór (płaszcz albo tunika z herbem) | 0/1 |
-| Hełm | kaptur, czapka skórzana, hełm z nosalem, kapalin | 0/4 |
+| Hełm | kaptur, kolczy czepiec, hełm z nosalem, kapalin | 0/4 |
 | Broń (prawa dłoń, opuszczona) | miecz I, II, III, IV i V ciężki, IV i V lekki | 0/7 |
 | Tarcza | drewniana okrągła, okuta, wędrowna, Tarcza Rodu (w barwach) | 0/4 |
 | Buty | trzewiki, z cholewą, lekkie, okute, Trzewiki Gońca | 0/5 (trzewiki może są w bazie) |
 | Pas | pas sznurkowy, skórzany; pęk talizmanów (1 grafika); 2–3 flaszki na pasie | 0/4 |
 
-Ikony do okna Ekwipunku (małe, płaskie): 7 mieczy, 4 tarcze, 4 hełmy, 6 ubiorów, 5 par butów, 8 talizmanów, 5 pierścieni, 2 pasy, flaszki życia i staminy w 3 jakościach (kolor korka albo kreski), 4 wywary, 6 materiałów (złom, skóra, kółka, stal, żelazo Brunona, skóra alfy). Razem około 65 ikon, część jest już w grze (`icons-v38.js`, `Chars39.potionSVG`).
+Ikony do okna Ekwipunku (małe, płaskie): 7 mieczy, 4 tarcze, 4 hełmy, 5 ubiorów, płaszcz, 5 par butów, 8 talizmanów, 5 pierścieni, 2 pasy, flaszki życia i staminy w 3 jakościach (kolor korka albo kreski), 4 wywary, 6 materiałów (złom, płótno, skóra, kółka, stal, żelazo Brunona, skóra alfy). Razem około 65 ikon, część jest już w grze (`icons-v38.js`, `Chars39.potionSVG`).
 
-Do tego rzemieślnicy jako NPC: kowal wiejski, kowal grodowy, mistrz płatnerz, garbarz lub szewc, rymarz. Mniej wariantów niż przy swobodnej zmianie ekwipunku: każdy element to jedna ścieżka, a nie kilka równoległych przedmiotów.
+Do tego rzemieślnicy jako NPC: kowal wiejski (Gniewosz, już jest), kowal grodowy, mistrz płatnerz, krawiec, szewc, rymarz. Mniej wariantów niż przy swobodnej zmianie ekwipunku: każdy element to jedna ścieżka, a nie kilka równoległych przedmiotów.
 
 ---
 
 ## 8. Pytania do Arka (decyzje)
 
-1. **Ścieżka ubioru**: tunika → skórznia → kolczuga na przeszywanicy → półpłyta → płyta (skóra już narysowana) czy tunika → przeszywanica → kolczuga → półpłyta → płyta? Rekomendacja: pierwsza, bo wykorzystuje gotową skórę. Buty osobno.
+1. **Ścieżka ubioru**: tunika → przeszywanica → kolczuga → półpłyta → płyta, bez skóry (rycerz, nie łotrzyk)? Rekomendacja: tak. Buty osobno.
 2. **Gałąź broni** od poziomu IV (ciężka albo lekka) czy jedna linia bez wyboru? Rekomendacja: gałąź, bo wiąże broń z Siłą albo Koncentracją.
 3. **Miecz Dobromira**: zostaje jedyną fabularną wymianą broni (giermek dostaje miecz pana), czy jego klejnot zostaje wtopiony przy przekuciu? Rekomendacja: klejnot, broń giermka zostaje ta sama.
 4. **Koszty przeróbek** (sekcja 2): monety i materiał, z możliwością zapłaty przysługą? Rekomendacja: tak.
+13. **Schowek u księdza**: 12 miejsc, za darmo, tylko w Brzezinach? Rekomendacja: tak, w miastach później drugi (np. u karczmarza, płatny).
+14. **Rozbiórka u kowala**: 2 monety za sztukę albo gratis przy zamówieniu przekucia? Rekomendacja: tak.
 5. **Tylko dwie cechy** (S i K), życie i stamina rosną same? Rekomendacja: tak.
 6. **Mikstury w procentach maksimum** zamiast stałych liczb? Rekomendacja: tak.
 7. **Jeden łyk z pasa na turę** zostaje? Rekomendacja: tak.
 8. **Uzupełnianie**: opcja B? Rekomendacja: B, C później.
 9. **Trzecie miejsce na miksturę**: z pasem skórzanym, za zadanie czy od poziomu? Rekomendacja: pas skórzany od rymarza albo z zadania.
 10. **Drugi pierścień**: za zadanie (np. eskorta Kupca)?
-11. **Barwy pana**: dostaje je po nadaniu przez Dobromira (kiedy w fabule?), razem z Tarczą Rodu? Rekomendacja: jedna scena nadania w połowie gry.
+11. **Barwy**: Dobromir pasował giermka i umarł, więc nie nada mu barw. Barwy rodu i Tarczę Rodu może dać rodzina Dobromira (linia z łaźni), albo giermek dostaje własny herb, gdy zdobędzie sławę. Rekomendacja: barwy rodu od rodziny Dobromira, w połowie gry.
 12. **Talizmany startowe**: matka, ucho zająca, brelok z wilczym kłem. Pasuje?
 
 Uwaga (Arek, 21.12): posiłki z obozu (bonus 24 h, leczenie po odpoczynku) zostają osobnym systemem i będą projektowane na nowo, prosto, z nieskomplikowanym gotowaniem. Flaszki z pasa ich nie zastępują.
@@ -241,7 +260,7 @@ Uwaga (Arek, 21.12): posiłki z obozu (bonus 24 h, leczenie po odpoczynku) zosta
 ## 9. Wdrożenie (po decyzjach, małe kroki)
 
 1. Cechy S i K, unik, zastaw, regeneracja z K (migracja zapisu: Siła zostaje, trening parowania przechodzi na K).
-2. Jedna rzecz na miejsce i ścieżki ulepszeń, łup jako materiały, wyłączenie losowania (migracja: założone rzeczy przechodzą na najbliższy poziom ścieżki, reszta z sakwy i juk zamienia się w materiały).
+2. Jedna rzecz na miejsce i ścieżki ulepszeń, wyłączenie losowania, schowek u księdza, sprzedaż i rozbiórka u kowala (migracja: założone rzeczy przechodzą na najbliższy poziom ścieżki, reszta zostaje w sakwie i jukach jako łup).
 3. Kowal wiejski: przekuwanie miecza i ubioru, koszty, biegłość.
 4. Pas: talizmany, pierścienie.
 5. Mikstury: 3 sztuki, procenty, trzecie miejsce.
