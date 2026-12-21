@@ -54,7 +54,7 @@ Talizmany i pierścienie zostają zwykłymi przedmiotami: są małe, można je z
 | **Rynsztunek Dobromira** (napierśnik na kolczudze + hełm) | zestaw | życie +14, parowanie +3%, zastaw +5%; wymóg S 6 | z juk od prologu („dorośniesz”), Gniewosz przekuwa na miarę (`rodzina-v50.js`) |
 | Kolczuga, półpłyta, płyta | zestawy | do ustalenia | płatnerz w mieście (300+ monet i stal) albo fabuła pod koniec gry |
 
-**Cudza zbroja trzeba przerobić.** Skórznia zdjęta ze zbója nie pasuje na giermka. Szewc (albo rymarz) przeszywa ją na miarę: 20 monet i znaleziona zbroja daje Skórznię I. Bez znalezionej uszyje ją od zera za 80 monet i 4 skóry. Przeróbka znalezionej zawsze wychodzi taniej niż nowa. To samo dotyczy rzeczy pana: tylko przekute przez kowala.
+**Cudzą zbroję trzeba przerobić.** Skórznia zdjęta ze zbója nie pasuje na giermka. Szewc (albo rymarz) przeszywa ją na miarę: 20 monet i znaleziona zbroja daje Skórznię I. Bez znalezionej uszyje ją od zera za 80 monet i 4 skóry. Przeróbka znalezionej zawsze wychodzi taniej niż nowa. To samo dotyczy rzeczy pana: tylko przekute przez kowala.
 
 Dzięki temu pierwszy prawdziwy awans wyglądu to rzeczy po panu, a nie przypadkowy łup. Giermek idzie drogą rycerza (pasowany w prologu), skórznia to skromny etap przed nim. Wiejskim kowalem jest Gniewosz.
 
