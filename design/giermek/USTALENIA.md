@@ -11,7 +11,8 @@ Zabezpieczenie tego, co Arek zatwierdził w rozmowach 21.12. Cechy, sloty, kowal
 | `warstwy/` | Natywne 240×320: `baza-golas/tunika/skora.png`, `bron-miecz/bulawa.png` (sama broń z dorysowaną rękojeścią, RGBA), `palce-miecz/bulawa.png` (palce na rękojeści, RGBA), `ikona-miecz/bulawa.png` (wycięta broń = ikona slotu w EQ). |
 | `zlozenia/` | Wynik nałożenia: 3 bazy × 2 bronie + `podglad-9.png` (wszystkie razem, 2×). |
 | `skrypty/` | Skrypty cięcia i składania (Python, numpy/PIL/scipy/cv2), opis w `skrypty/README.md`. |
-| `chibi-wzory/` | 3 przykłady Arka mini ludzika chibi do chodu po mapie. |
+| `chibi-wzory/` | 3 przykłady Arka mini ludzika chibi do chodu po mapie (oryginały). |
+| `chibi/` | Generator mini ludzików: `chibi.js` (silnik, `rysujChibi(ctx, opcje, kierunek, tryb, klatka, x, y, skala)`), `chibi-v1-profil.js` (poprzednia wersja boku), `szablon.html` + `zloz.py` (skleja `index.html` z wzorami). Podgląd: artefakt „Mini ludziki chibi” (4qjir5czANVXQKMSeDMciw). |
 
 Kolejność warstw przy składaniu: **ciało/ubiór → broń → palce**.
 
@@ -35,7 +36,7 @@ Wycinanie z różnicy obrazów (bez różu) dawało poszarpane krawędzie tam, g
 **Skóra** (wejście: goła baza; to z niej jest `skora.jpg`):
 > Edit this image. Keep the character, face, hair, pose, proportions, pixel size, canvas size, flat gray background and camera angle EXACTLY the same. Only add clothing: a brown leather jerkin with a thin belt, leather bracers on the forearms, dark brown trousers, and sturdy brown leather boots. Keep the hands empty and bare. No helmet, no weapon, no shield. Hard pixel edges, no anti-aliasing, no blur, no new shadows.
 
-Arek uznał, że ta wersja wygląda jak łotrzyk. **Skóra poprawiona** (jeszcze niewygenerowana):
+Arek uznał, że ta wersja wygląda jak łotrzyk. **Skóra poprawiona** (jeszcze niewygenerowana; prawdopodobnie zastąpiona przez linie ubioru z sekcji 5):
 > Edit this image. Keep the character, face, hair, pose, proportions, pixel size, canvas size, flat gray background and camera angle EXACTLY the same. Only add clothing: a brown leather jerkin with a laced front worn OVER a plain dark-blue linen tunic with long sleeves visible at the arms (the sleeves are dark-blue linen, not bare skin), a plain brown leather belt with a small metal buckle, dark brown trousers, and sturdy brown leather boots. No bracers, no gloves. Hands bare and empty. No weapon, no helmet, no shield. Hard pixel edges, no anti-aliasing, no blur, no new shadows.
 
 **Miecz** (wejście: tunika). Generator dał ostrze w dół i do przodu, w stronę patrzenia postaci, i tę wersję Arek przyjął:
@@ -50,24 +51,48 @@ Arek uznał, że ta wersja wygląda jak łotrzyk. **Skóra poprawiona** (jeszcze
 **Topór** (propozycja, jeszcze nie próbowana; wejście: `miecz-roz.jpg`):
 > Edit this image. Remove the hand and the sword. Draw a medieval one-handed iron axe with a short wooden handle and a single broad curved blade, in the exact same position, angle, grip location and overall length as the sword had; the handle runs continuously where the hand was. Same pixel-art style and pixel size. Fill everything else with flat solid magenta #FF00FF. Hard pixel edges, no anti-aliasing, no shadows.
 
-## 4. Pozy z bronią
+## 4. Pozy i warstwy broni
 
 - **Poza A (zatwierdzona): broń jednoręczna.** Broń w prawej dłoni giermka (po lewej stronie obrazu, ręka bliżej widza), ręka opuszczona przy biodrze, pięść na środku rękojeści, głowica nad pięścią, jelec pod nią. Ostrze w dół i do przodu, w kierunku patrzenia postaci (w prawo na obrazie). Odrzucone: ostrze w dół na zewnątrz (dziwne), ostrze w górę (niepraktyczne). Tarcza w lewej dłoni jako osobna nakładka.
 - **Poza B (propozycja, czeka na zgodę Arka): broń dwuręczna** trzymana oburącz po skosie przed ciałem.
 - Łuk później, jako tryb polowania.
+- **Palce i broń to osobne warstwy.** Nowa broń = obraz giermka (ta sama poza), na którym wszystko poza dłonią i bronią jest zalane różem #FF00FF; z niego skrypt robi warstwę broni, palców i ikonę.
 
-## 5. Lista grafik
+## 5. Ubiór: dwie linie po trzy poziomy (DO USTALENIA, niezatwierdzone)
 
-- **Na start:** tunika ✓, skóra (do ponownej generacji promptem „poprawiona”), miecz ✓, buława ✓, topór, tarcze, hełmy (kaptur, czapka), buty, pas (jeden stały wygląd z talizmanami i flaszkami).
+Arek zapowiedział (21.12, 12:40), że sam opisze projekt tunik. Wszystko w tej sekcji to propozycja Claude, nie decyzja. Zasada od Arka: każdy poziom coś dokłada (korpus, ramiona, dół).
+
+| Poziom | Linia tuniki (tkanina) | Linia skórzana |
+|---|---|---|
+| I | tunika giermka (obecna niebieska, spodnie i buty brązowe) | skórzana kamizela ze szwami i ćwiekami na białej koszuli |
+| II | + miękkie skórzane naramienniki i karwasze | + warstwowe naramienniki i karwasze |
+| III | + skórzane nogawice (spodnie wzmocnione skórą) i krótka skórzana spódniczka na biodrach | + spódnica z nabijanych płatów i wzmocnione nogawice (pełny wzór) |
+
+**Wzór linii skórzanej** (zdjęcie od Arka, leży w plikach projektu, nie w repo, bo to obce zdjęcie): ciężka brązowa skóra z nabijanymi płatami na korpusie, warstwowe naramienniki, sznurowane karwasze, spódnica z prostokątnych nabijanych płatów do kolan, pod spodem biała koszula z długimi rękawami.
+
+**Kolejność generowania:** najpierw poziom III (z referencją), potem II i I przez usuwanie elementów („usuń dół”, „usuń naramienniki i karwasze”), żeby krój i kolory były wspólne. Prompty na skórę I i II jeszcze nie istnieją.
+
+**Skóra III** (wejście: goła baza + zdjęcie zbroi jako referencja):
+> Edit the first image (the squire). Keep the character, face, hair, pose, proportions, pixel size, canvas size, flat gray background and camera angle EXACTLY the same. Only add clothing, using the second image as a style reference but simplified for pixel art: a plain white linen shirt with long sleeves visible at the arms, a brown leather cuirass made of layered studded leather panels with a few metal studs, simple layered leather shoulder pieces (pauldrons) on both shoulders, a leather belt with a small metal buckle, a short skirt of hanging studded leather straps to mid-thigh, dark brown trousers, leather forearm bracers laced with straps, and sturdy brown leather boots. Hands bare and empty. No weapon, no helmet, no shield. Keep shapes simple and readable at small size, not too much detail. Hard pixel edges, no anti-aliasing, no blur, no new shadows.
+
+**Tunika II** (wejście: obraz tuniki):
+> Edit this image. Keep the character, face, hair, pose, proportions, pixel size, canvas size, flat gray background and camera angle EXACTLY the same, and keep the blue tunic, belt, trousers and boots exactly as they are. Only add: simple brown leather shoulder pads (pauldrons) over both shoulders and brown leather laced bracers on both forearms. Hands bare and empty. No weapon, no helmet, no shield. Hard pixel edges, no anti-aliasing, no blur, no new shadows.
+
+**Tunika III** (wejście: obraz z tuniką II):
+> Edit this image. Keep everything EXACTLY the same (character, face, hair, pose, proportions, pixel size, canvas, background, tunic, shoulder pads, bracers, belt, boots). Only change the lower body: replace the plain trousers with brown leather-reinforced trousers with a visible knee patch, and add a short brown leather skirt of hanging straps around the hips just below the belt. No weapon, no helmet, no shield. Hard pixel edges, no anti-aliasing, no blur, no new shadows.
+
+## 6. Lista grafik
+
+- **Na start:** tunika ✓ (projekt tunik do ustalenia z Arkiem), skóra (do ponownej generacji, patrz sekcja 5), miecz ✓, buława ✓, topór, tarcze, hełmy (kaptur, czapka), buty, pas (jeden stały wygląd z talizmanami i flaszkami).
 - **Później:** Rynsztunek Dobromira (pierwszy unikatowy zestaw fabularny: napierśnik na kolczudze + hełm, przekuty przez Gniewosza), dalsze zestawy fabularne.
 
-## 6. Decyzje Arka (21.12)
+## 7. Decyzje Arka (21.12)
 
 - Ubiór to **cały zestaw** (tułów, rękawy, spodnie). **Buty osobno**, z własnymi bonusami. Hełm, broń i tarcza to osobne warstwy.
-- Na start tunika, najwyżej kupiona skórznia. Wyżej tylko bardzo drogo albo zestawy unikatowe z fabuły, noszone w całości albo wcale. Kierunek: rycerz, nie łotrzyk. Bez barw pana na starcie.
-- Łup z przeciwników można zabrać (limit miejsc), **sprzedać, oddać na przechowanie u księdza albo rozebrać u kowala** na materiały do przekucia. Nie zakłada się go.
+- Fabuła: giermek zostaje **pasowany na rycerza przez Dobromira w prologu**. Na start tunika, najwyżej kupiona skórznia. Pierwszy unikat to **Rynsztunek Dobromira** (hełm + napierśnik z juk, przekuty przez Gniewosza). Zbroja pana jest dla giermka za duża, można ją tylko przekuć. Wyżej tylko bardzo drogo albo zestawy unikatowe z fabuły, noszone w całości albo wcale. Kierunek: rycerz, nie łotrzyk. Bez barw pana na starcie.
+- Łup z przeciwników można zabrać (limit miejsc), **sprzedać, oddać na przechowanie u księdza albo rozebrać u kowala** na materiały do przekucia. Znalezionej zbroi nie zakłada się od razu: trzeba ją **przeszyć na miarę** (taniej) albo **uszyć od zera** (za duże pieniądze).
 - Broń się nie zmienia, tylko jest przekuwana u kowali.
 - **Pas na grafice ma jeden stały, ogólny wygląd**: talizmany, pierścienie i mikstury nie zmieniają rysunku postaci ani karty. Konkretne ikony i opisy są tylko w karcie EQ.
-- Chód po mapie: **mini pixelowy ludzik chibi (~14×18 px) generowany kodem** z parametrów EQ (wzory w `chibi-wzory/`). Duża grafika tylko na karcie postaci.
+- Chód po mapie: **mini pixelowy ludzik chibi (~12×17 px) generowany kodem** z parametrów EQ (generator w `chibi/`, wzory w `chibi-wzory/`); przy chodzie w bok widok ¾. Duża grafika tylko na karcie postaci.
 - **Mapy nie zmieniamy.**
 - **Żadnego 3D** (kukła 3D porzucona, próba Three.js → piksele wypadła słabo).

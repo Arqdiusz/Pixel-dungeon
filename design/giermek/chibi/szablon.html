@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini ludziki chibi</title>
+<meta name="claude:search" content="Generator małych pikselowych ludzików chibi rysowanych kodem: duża głowa, hełm, tarcza i broń jako czytelne plamy koloru. Pokazuje chód w czterech kierunkach i spokojne kołysanie w miejscu, w skali 1:1 i powiększeniu, z wyborem ubioru, hełmu, tarczy, broni, skóry i włosów.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#858087,#4a464e);--pan:light-dark(#77727a,#3d3a41);--ink:light-dark(#151218,#eeeaf2);--sub:light-dark(#2e2933,#c9c3cf);--ak:#f0c64a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:'Pixelify Sans',Inter,sans-serif;line-height:1.05;margin:0 0 6px}
+h1{font-size:44px}h2{font-size:28px;margin-top:36px}
+p{margin:0 0 12px;max-width:70ch;color:var(--sub)}
+canvas{image-rendering:pixelated;display:block}
+.por{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.por>div{background:var(--pan);border-radius:10px;padding:10px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.por img{width:192px;height:192px;image-rendering:pixelated;border-radius:6px}
+.por small{width:100%;text-align:center;color:var(--sub);font-size:13px}
+.zest{display:grid;gap:10px}
+.wiersz{background:var(--pan);border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.wiersz b{width:100%;font-weight:600}
+.wiersz .kier{display:flex;gap:4px}
+.wiersz .mini{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--sub)}
+.karta{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;background:var(--pan);border-radius:10px;padding:14px}
+label{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:8px;font-size:14px}
+select,button{font:16px Inter,sans-serif;min-height:44px;border-radius:8px;border:2px solid #1e1a24;background:light-dark(#d9d4dc,#29262d);color:var(--ink);padding:0 10px}
+button.on{background:var(--ak);color:#1e1a24}
+select:focus-visible,button:focus-visible{outline:3px solid var(--ak);outline-offset:2px}
+.przy{display:flex;gap:8px;margin-top:6px}
+.duze{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.duze figure{margin:0;font-size:13px;color:var(--sub);text-align:center}
+.ark{background:var(--pan);border-radius:10px;padding:14px;display:flex;gap:24px;flex-wrap:wrap;align-items:start}
+.ark .scroll{overflow-x:auto;max-width:100%}
+.uwagi{columns:2 320px;font-size:15px;color:var(--sub)}
+.uwagi li{margin-bottom:6px}
+@media(max-width:700px){.por{grid-template-columns:minmax(0,1fr)}.karta{grid-template-columns:minmax(0,1fr)}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Mini ludziki chibi</h1>
+<p>Generator rysuje ludzika kodem, piksel po pikselu, z parametrów karty postaci: ubiór, hełm, tarcza, broń, skóra, włosy. Siatka 26×22, sama postać ok. 12×17 plus broń i cień. Mapa gry nietknięta.</p>
+
+<h2>Twoje wzory i generator</h2>
+<p>Po lewej Twój obrazek, po prawej najbliższy zestaw z generatora w tej samej skali (piksel ok. 6×6).</p>
+<div class="por" id="por"></div>
+
+<h2>Zestawy EQ w chodzie</h2>
+<p>Przód, tył, lewo, prawo w powiększeniu ×4, obok 1:1 i ×3 (tyle ma piksel na mapie gry).</p>
+<div class="zest" id="zest"></div>
+
+<h2>Karta postaci</h2>
+<div class="karta">
+  <div id="pola"></div>
+  <div>
+    <div class="przy"><button id="bChod" class="on" type="button">Chód</button><button id="bIdle" type="button">Stoi (idle)</button></div>
+    <div class="duze" id="duze"></div>
+  </div>
+</div>
+
+<h2>Arkusz klatek</h2>
+<p>Wiersze: przód, tył, lewo, prawo. Kolumny: 4 klatki chodu, potem 4 klatki stania. Tak wyglądałby plik do gry, gdyby chcieć go zapisać jako obrazek.</p>
+<div class="ark"><div class="scroll"><canvas id="ark1"></canvas></div><div class="scroll"><canvas id="ark4"></canvas></div></div>
+
+<h2>Jak to działa</h2>
+<ul class="uwagi">
+<li>Każda część to osobna warstwa: nogi, tułów z pasem, ręce, głowa z hełmem, tarcza, broń, dłonie.</li>
+<li>Warstwa z obrysem zostawia ciemną kreskę na tym, co leży pod nią (broda nad tułowiem, miecz nad tarczą), a całość dostaje obrys zewnętrzny.</li>
+<li>Boki są w widoku ¾ (twarz i tułów skośnie do widza), bez odbicia lustrzanego: miecz zawsze w prawej ręce, tarcza w lewej. W prawo tarcza prowadzi, a broń opada po skosie za ciałem; w lewo broń prowadzi, a tarcza jest za plecami.</li>
+<li>Chód: 4 klatki. Przód i tył: noga unosi się o 1 piksel. Boki ¾: krok po skosie, tylna noga wyżej, przednia niżej. Przy stawianiu kroku ciało przysiada o 1 piksel. Stanie: głowa opada o 1 piksel co drugą parę klatek.</li>
+<li>Kolory na razie w pliku generatora; przy przenosinach do gry pójdą do zmiennych w theme.css.</li>
+</ul>
+</main>
+<script>
+/*CHIBI*/
+</script>
+<script>
+{
+const WZ = /*WZORY*/;
+const ZESTAWY = [
+  {n:'Giermek na start: tunika, bez hełmu, miecz', o:{ubior:'tunika',helm:'brak',tarcza:'brak',bron:'miecz',skora:'jasna',wlosy:'braz'}},
+  {n:'Gambeson, kapalin, włócznia, tarcza okrągła', o:{ubior:'gambeson',helm:'kapalin',tarcza:'okragla',bron:'wlocznia',skora:'sniada',wlosy:'czarne'}},
+  {n:'Kolczuga, szyszak, miecz, tarcza herbowa', o:{ubior:'kolczuga',helm:'szyszak',tarcza:'herbowa',bron:'miecz',skora:'jasna',wlosy:'blond'}},
+  {n:'Półpłyta, szyszak, buława, tarcza herbowa', o:{ubior:'polplyta',helm:'szyszak',tarcza:'herbowa',bron:'bulawa',skora:'jasna',wlosy:'rude'}},
+  {n:'Płyta, hełm garnczkowy, topór, tarcza herbowa', o:{ubior:'plyta',helm:'wielki',tarcza:'herbowa',bron:'topor',skora:'jasna',wlosy:'braz'}},
+];
+const PARY = [[0, {ubior:'kolczuga',helm:'szyszak',tarcza:'herbowa',bron:'miecz',skora:'jasna',wlosy:'braz'}],
+              [1, {ubior:'gambeson',helm:'kapalin',tarcza:'brak',bron:'wlocznia',skora:'jasna',wlosy:'czarne'}],
+              [2, {ubior:'plyta',helm:'wielki',tarcza:'herbowa',bron:'topor',skora:'jasna',wlosy:'braz'}]];
+const KIER = ['przod','tyl','lewo','prawo'], KN = {przod:'przód',tyl:'tył',lewo:'lewo',prawo:'prawo'};
+const POLA = [
+  ['ubior','Ubiór',[['tunika','tunika'],['gambeson','gambeson'],['kolczuga','kolczuga'],['polplyta','półpłyta'],['plyta','płyta']]],
+  ['helm','Hełm',[['brak','brak'],['kapalin','kapalin'],['szyszak','szyszak'],['wielki','garnczkowy']]],
+  ['tarcza','Tarcza',[['brak','brak'],['okragla','okrągła'],['herbowa','herbowa']]],
+  ['bron','Broń',[['brak','brak'],['miecz','miecz'],['topor','topór'],['bulawa','buława'],['wlocznia','włócznia']]],
+  ['skora','Skóra',[['jasna','jasna'],['sniada','śniada'],['ciemna','ciemna']]],
+  ['wlosy','Włosy',[['braz','brąz'],['blond','blond'],['czarne','czarne'],['rude','rude']]],
+];
+const anim = []; // {c, o, kier, tryb(), s}
+const mk = (w,h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const add = (o, kier, s, tryb) => { const c = mk(CH_W*s, CH_H*s); anim.push({c, o, kier, s, tryb}); return c; };
+
+// porównanie
+const por = document.getElementById('por');
+PARY.forEach(([i,o]) => {
+  const d = document.createElement('div');
+  const img = new Image(); img.src = WZ[i]; img.alt = 'Wzór ' + (i+1);
+  d.append(img, add(o,'przod',6,()=>'chod'));
+  const s = document.createElement('small'); s.textContent = 'Wzór ' + (i+1) + ' i generator'; d.append(s);
+  por.append(d);
+});
+
+// zestawy
+const zest = document.getElementById('zest');
+ZESTAWY.forEach(z => {
+  const w = document.createElement('div'); w.className = 'wiersz';
+  const b = document.createElement('b'); b.textContent = z.n; w.append(b);
+  const k = document.createElement('div'); k.className = 'kier';
+  KIER.forEach(d => k.append(add(z.o, d, 4, ()=>'chod'))); w.append(k);
+  for (const s of [1,3]) {
+    const m = document.createElement('div'); m.className = 'mini';
+    const r = document.createElement('div'); r.style.display = 'flex'; r.style.gap = s + 'px';
+    KIER.forEach(d => r.append(add(z.o, d, s, ()=>'chod')));
+    m.append(r, s === 1 ? '1:1' : '×3 jak w grze'); w.append(m);
+  }
+  zest.append(w);
+});
+
+// karta
+const karta = Object.assign({}, ZESTAWY[2].o);
+let trybK = 'chod';
+const pola = document.getElementById('pola');
+POLA.forEach(([k,lab,opc]) => {
+  const l = document.createElement('label'); l.append(lab);
+  const s = document.createElement('select'); s.id = 'p_' + k;
+  opc.forEach(([v,t]) => s.add(new Option(t, v, false, karta[k] === v)));
+  s.addEventListener('change', () => { karta[k] = s.value; arkusz(); });
+  l.append(s); pola.append(l);
+});
+const duze = document.getElementById('duze');
+KIER.forEach(d => { const f = document.createElement('figure'); f.append(add(karta, d, 8, ()=>trybK)); const c = document.createElement('figcaption'); c.textContent = KN[d]; f.append(c); duze.append(f); });
+{ const f = document.createElement('figure'); const r = document.createElement('div'); r.style.display='flex'; r.style.gap='3px';
+  KIER.forEach(d => r.append(add(karta, d, 1, ()=>trybK))); f.append(r); const c = document.createElement('figcaption'); c.textContent = '1:1'; f.append(c); duze.append(f); }
+const bC = document.getElementById('bChod'), bI = document.getElementById('bIdle');
+bC.onclick = () => { trybK = 'chod'; bC.classList.add('on'); bI.classList.remove('on'); };
+bI.onclick = () => { trybK = 'idle'; bI.classList.add('on'); bC.classList.remove('on'); };
+
+function arkusz() {
+  for (const [id, s] of [['ark1',1],['ark4',4]]) {
+    const c = document.getElementById(id); c.width = CH_W*8*s; c.height = CH_H*4*s;
+    const x = c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
+    KIER.forEach((d,r) => { for (let i = 0; i < 8; i++) rysujChibi(x, karta, d, i < 4 ? 'chod' : 'idle', i % 4, i*CH_W*s, r*CH_H*s, s); });
+  }
+}
+arkusz();
+
+const ruch = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = -1;
+function tick(t) {
+  const fw = Math.floor(t / 170) % 4, fi = Math.floor(t / 420) % 4, key = fw * 10 + fi;
+  if (key !== last) {
+    last = key;
+    for (const a of anim) {
+      const tr = a.tryb(); const x = a.c.getContext('2d');
+      x.clearRect(0,0,a.c.width,a.c.height);
+      rysujChibi(x, a.o, a.kier, tr, ruch ? (tr === 'chod' ? fw : fi) : 0, 0, 0, a.s);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
