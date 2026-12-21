@@ -244,8 +244,6 @@ Do tego rzemieślnicy jako NPC: kowal wiejski (Gniewosz, już jest), kowal grodo
 2. **Gałąź broni** od poziomu IV (ciężka albo lekka) czy jedna linia bez wyboru? Rekomendacja: gałąź, bo wiąże broń z Siłą albo Koncentracją.
 3. **Miecz Dobromira**: zostaje jedyną fabularną wymianą broni (giermek dostaje miecz pana), czy jego klejnot zostaje wtopiony przy przekuciu? Rekomendacja: klejnot, broń giermka zostaje ta sama.
 4. **Koszty przeróbek** (sekcja 2): monety i materiał, z możliwością zapłaty przysługą? Rekomendacja: tak.
-13. **Schowek u księdza**: 12 miejsc, za darmo, tylko w Brzezinach? Rekomendacja: tak, w miastach później drugi (np. u karczmarza, płatny).
-14. **Rozbiórka u kowala**: 2 monety za sztukę albo gratis przy zamówieniu przekucia? Rekomendacja: tak.
 5. **Tylko dwie cechy** (S i K), życie i stamina rosną same? Rekomendacja: tak.
 6. **Mikstury w procentach maksimum** zamiast stałych liczb? Rekomendacja: tak.
 7. **Jeden łyk z pasa na turę** zostaje? Rekomendacja: tak.
@@ -254,6 +252,8 @@ Do tego rzemieślnicy jako NPC: kowal wiejski (Gniewosz, już jest), kowal grodo
 10. **Drugi pierścień**: za zadanie (np. eskorta Kupca)?
 11. **Barwy**: Dobromir pasował giermka i umarł, więc nie nada mu barw. Barwy rodu i Tarczę Rodu może dać rodzina Dobromira (linia z łaźni), albo giermek dostaje własny herb, gdy zdobędzie sławę. Rekomendacja: barwy rodu od rodziny Dobromira, w połowie gry.
 12. **Talizmany startowe**: matka, ucho zająca, brelok z wilczym kłem. Pasuje?
+13. **Schowek u księdza**: 12 miejsc, za darmo, tylko w Brzezinach? Rekomendacja: tak, w miastach później drugi (np. u karczmarza, płatny).
+14. **Rozbiórka u kowala**: 2 monety za sztukę albo gratis przy zamówieniu przekucia? Rekomendacja: tak.
 
 Uwaga (Arek, 21.12): posiłki z obozu (bonus 24 h, leczenie po odpoczynku) zostają osobnym systemem i będą projektowane na nowo, prosto, z nieskomplikowanym gotowaniem. Flaszki z pasa ich nie zastępują.
 
