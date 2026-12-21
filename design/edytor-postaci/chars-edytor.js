@@ -455,7 +455,8 @@ function jawPath(F,J){const {hw,hh}=F, jaw=F.jaw||0, jW=F.jawW||1, chS=(F.chin??
  for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n];
   const k1=b[2]/6,k2=c[2]/6;d+=`C${fx(b[0]+(c[0]-a[0])*k1)} ${fx(b[1]+(c[1]-a[1])*k1)} ${fx(c[0]-(e[0]-b[0])*k2)} ${fx(c[1]-(e[1]-b[1])*k2)} ${fx(c[0])} ${fx(c[1])}`}
  return d+'Z'}
-function headShape(F){const {hw,hh,jaw}=F;
+function headShape(F){const d=headShape_(F);return window.TF34&&TF34.on?TF34.warpD(d):d}
+function headShape_(F){const {hw,hh,jaw}=F;
  if(JAWS[F.jawShape]) return jawPath(F,JAWS[F.jawShape]);
  if(F.jawShape==='square'){const j=F.jawW||1,cw=hw*(F.chin||.45)*j,jw=hw*j+jaw*.2;return `M${100-hw} 50Q${100-hw} ${52-hh} 100 ${52-hh}Q${100+hw} ${52-hh} ${100+hw} 50Q${100+hw} ${52+hh*.3} ${100+jw} ${52+hh*.55}Q${100+jw} ${52+hh*.8} ${100+hw*.82*j} ${52+hh*.86}L${100+cw} ${52+hh+1}Q100 ${52+hh+1.6} ${100-cw} ${52+hh+1}L${100-hw*.82*j} ${52+hh*.86}Q${100-jw} ${52+hh*.8} ${100-jw} ${52+hh*.55}Q${100-hw} ${52+hh*.3} ${100-hw} 50Z`}
  return `M${100-hw} 50Q${100-hw} ${52-hh} 100 ${52-hh}Q${100+hw} ${52-hh} ${100+hw} 50Q${100+hw+jaw*.3} ${52+hh*.7} ${100+hw*.5+jaw} ${52+hh*.92}Q100 ${52+hh+2} ${100-hw*.5-jaw} ${52+hh*.92}Q${100-hw-jaw*.3} ${52+hh*.7} ${100-hw} 50Z`}
@@ -470,7 +471,9 @@ function hairBack(F,Lk,eq){
  if(Lk.style==='bun'&&(eq.helm==='none'||eq.helm==='ribbon'||eq.helm==='wreath')) return `<circle ${o(Lk.hair)} cx="100" cy="${52-hh-5}" r="8"/>`;
  return '';
 }
-function TF(F,part,svg,cx,cy,side){
+// widok trzy czwarte (21.12): gdy włączony (window.TF34.on), każda część twarzy przechodzi przez TF34.wrap (cialo34.js)
+function TF(F,part,svg,cx,cy,side){const r=TF_(F,part,svg,cx,cy,side);return window.TF34&&TF34.on&&r?TF34.wrap(F,part,r,cx,cy,side):r}
+function TF_(F,part,svg,cx,cy,side){
  const tf=F.tf;if(!svg||!tf)return svg;let t=tf[part];if(side===1&&tf[part+'P'])t=tf[part+'P'];if(!t)return svg;
  const m=side===-1?-1:1, dx=side?side*(t.d||0)+(side===1&&tf[part+'P']?0:0)+(t.x||0)*(side?m:1):(t.x||0), dy=t.y||0, r=(t.r||0)*m, o=(t.o||0)*m, sc=t.s??1, sx=sc*(t.sx??1), sy=sc*(t.sy??1);
  if(!dx&&!dy&&!r&&!o&&sx===1&&sy===1)return svg;

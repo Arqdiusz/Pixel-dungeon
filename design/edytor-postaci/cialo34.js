@@ -13,6 +13,26 @@ const gl=(P,start=true)=>{let d=start?`M${fx(P[0][0])} ${fx(P[0][1])}`:`L${fx(P[
 const OW=m=>(m.B.obrys??(m.fem||m.V2?2.6:3.6)).toFixed(2);
 const kszt=(c,s)=>(w,f,b)=>[Math.sqrt(w*w*c*c+f*f*s*s),Math.sqrt(w*w*c*c+b*b*s*s)];
 
+// ---- twarz ¾: części twarzy z edytora (oczy, brwi, nos, usta, uszy) przesunięte po kuli głowy i ścieśnione;
+// obrys głowy, włosy i zarost przesunięte łagodnie w stronę twarzy (broda wysunięta). Suwaki twarzy działają jak z przodu.
+const GLEB={nos:.12,usta:.06,zarost:.05,oczy:0,brwi:.02,policzki:0,uszy:-.05}, RT=.86;  // RT: promień, po którym idą części twarzy (część szerokości głowy)
+const TF34={on:false,late:[],kat:45,hw:16,hh:20,
+ G(x,y){const t=this, s=Math.sin(t.kat*rad), hw=t.hw, u=(x-100)/hw, q=Math.max(0,1-u*u), c0=Math.min(.42,.75*s);
+  const ch=Math.max(0,Math.min(1,(y-(52+t.hh*.25))/(t.hh*.8)));return [100+hw*(u+c0*q)+s*hw*.22*ch*ch*q,y]},
+ warpD(d){if(/[a-df-zA-DF-KN-PR-SU-Z]/.test(d.replace(/[MLQCTZ]/g,'')))return d;  // tylko ścieżki z punktami bezwzględnymi
+  const toks=d.match(/[MLQCTZ]|-?\d*\.?\d+(?:e-?\d+)?/g);if(!toks)return d;let o='',buf=[];
+  for(const k of toks){if(/[A-Z]/.test(k)){o+=k;continue}buf.push(+k);if(buf.length===2){const [x,y]=this.G(buf[0],buf[1]);o+=fx(x)+' '+fx(y)+' ';buf=[]}}
+  return o},
+ wrap(F,part,svg,cx,cy,side){const s=Math.sin(this.kat*rad), hw=this.hw;
+  if(part==='wlosy'||part==='zarost'||part==='nakrycie')return svg.replace(/ d="([^"]*)"/g,(m0,d)=>` d="${this.warpD(d)}"`);
+  const R0=part==='uszy'?hw*1.05:hw*RT, u=Math.max(-.99,Math.min(.99,(cx-100)/R0)), a=Math.asin(u), b=a+this.kat*rad;
+  if(b>Math.PI/2*.92)return '';                                    // dalsze ucho i to, co schowane za policzkiem
+  const X=100+R0*Math.sin(b)-(part==='uszy'?2:0)+(GLEB[part]??0)*hw*s, sx=part==='uszy'?.8:Math.max(.25,Math.cos(b)/Math.cos(a));
+  const g=`<g transform="translate(${fx(X)} ${fx(cy)}) scale(${fx(sx)} 1) translate(${fx(-cx)} ${fx(-cy)})">${svg}</g>`;
+  if(part==='uszy'){this.late.push(g);return ''}                  // bliższe ucho leży na policzku: rysowane po obrysie głowy
+  return g}};
+window.TF34=TF34;
+
 function rysuj(C,eq={},opt={}){
  C=prepC(C); const m=Cialo.model(C), Ks=Cialo.ksztalt(m), skin=C.look.skin, dk=shade(skin,.84);
  const kat=opt.kat??35, c=Math.cos(kat*rad), s=Math.sin(kat*rad), E=kszt(c,s);
@@ -58,7 +78,10 @@ function rysuj(C,eq={},opt={}){
   piersi.sort((a,b)=>a.blisko-b.blisko);}
  // ---- składanie: dalsze części pierwsze; każda grupa najpierw obrys (gruby tusz), potem wypełnienie ----
  const ow=OW(m), ink=d=>`<path fill="${INK}" stroke="${INK}" stroke-width="${ow}" stroke-linejoin="round" ${NS} d="${d}"/>`, fil=(d,f)=>`<path fill="${f}" d="${d}"/>`;
- const Hh=Cialo.headSide(m.F,C.look,eq,m.Pf), HT=`translate(${fx(CX-100*hs+(m.Pf.glowaX||0)+NW*.15*s)} ${fx(headCY-52*hs+(P.gy||0))}) scale(${hs})`;
+ // głowa ¾: twarz z edytora obrócona o trochę więcej niż ciało (jak giermek: ciało ~35°, głowa ~45°)
+ const F=m.F, Lk=C.look, HT=`translate(${fx(CX-100*hs+NW*.2*s)} ${fx(headCY-52*hs+(P.gy||0))}) scale(${hs})`;
+ TF34.on=true;TF34.late=[];TF34.kat=opt.katGlowy??Math.min(60,kat+8);TF34.hw=F.hw;TF34.hh=F.hh;
+ let Hh;try{Hh={back:K.LONGS.includes(Lk.style)&&eq.helm!=='great'?K.TF(F,'wlosy',K.hairBack({...F,back:true},Lk,eq),100,52-F.hh,0):'',head:K.face(F,Lk,eq)+TF34.late.join('')+K.TF(F,'nakrycie',K.helm(eq),100,34,0)}}finally{TF34.on=false}
  const ND=noga(1), NB=noga(-1), nD=ND.d, nB=NB.d, d2=shade(skin,.93);
  let o=`<ellipse fill="#000" opacity=".25" cx="${fx(CX+6*s)}" cy="${GRD+3}" rx="${fx(30+m.hp*.7)}" ry="7"/>`;
  o+=ink(rD.d)+fil(rD.d,dk)+hand(rD.H[0],rD.H[1],m.fr,dk,-1,'open');               // dalsza ręka w cieniu

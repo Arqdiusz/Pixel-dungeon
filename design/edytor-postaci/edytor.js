@@ -191,7 +191,7 @@ function draw0(){
  const nh={...noHands(C),_guides:false};
  $('pPor').innerHTML=sized(Cialo.front(C,nh));
  $('pTw').innerHTML=sized(Cialo.front(C,nh));
- $('pTwP').innerHTML=sized(Cialo.side(C,nh));
+ $('pTwP').innerHTML=sized(TRYB===3?Cialo34.rysuj(C,nh,{kat:KAT34,label:'Twarz trzy czwarte'}):Cialo.side(C,nh));
  centerHead($('pTwP'),1);centerHead($('pPor'),1.75);centerHead($('pTw'),1);
  drawMap();
  $('eksport').value=exportText();save();
