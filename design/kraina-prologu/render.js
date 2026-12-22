@@ -56,6 +56,10 @@ function horseP(g, x, y) { const X = x * T + 4, Y = y * T + 10, c = '#7a4e2c', d
   R(g, X + 22, Y, 4, 8, c); R(g, X + 24, Y - 2, 8, 5, c); R(g, X + 30, Y, 3, 3, '#2a1f16'); R(g, X + 22, Y - 2, 3, 6, '#2a1f16'); R(g, X + 1, Y + 5, 3, 9, '#2a1f16');
   R(g, X + 34, Y + 2, 2, 18, '#5b3f27'); R(g, X + 30, Y + 2, 4, 1, '#c2b593') }
 
+function mileP(g, x, y) { // kamień milowy: słup z ciosanego kamienia, znak wyryty, mech u podstawy (pod szybką podróż)
+  const X = x * T + 16, Y = (y + 1) * T - 4; R(g, X - 10, Y - 2, 26, 6, SH); stone(g, X - 10, Y - 2, 6, 4, 77); stone(g, X + 10, Y - 1, 5, 3, 78);
+  R(g, X - 8, Y - 44, 16, 44, '#8f957b'); R(g, X - 8, Y - 44, 4, 44, '#a7ab8f'); R(g, X + 4, Y - 44, 4, 44, '#69705c'); R(g, X - 6, Y - 48, 12, 4, '#a7ab8f');
+  R(g, X - 2, Y - 38, 4, 14, '#4a4e40'); R(g, X - 6, Y - 32, 12, 3, '#4a4e40'); R(g, X - 8, Y - 8, 16, 8, '#5a8b3d'); R(g, X - 4, Y - 12, 4, 4, '#73ad38') }
 // ---------- budowa planszy z tekstu ----------
 function rysuj(txt, opt = {}) {
   const A = txt.split('\n'); MH = A.length; MW = Math.max(...A.map(r => r.length));
@@ -76,7 +80,7 @@ function rysuj(txt, opt = {}) {
   const ents = [], add = (yy, fn) => ents.push({ y: yy, fn });
   const tree = (x, y, kind, k) => { const px = x * T + 16 + (hsh(x, y, 2) % 9) - 4, py = (y + 1) * T - 2 - (hsh(x, y, 3) % 6);
     add(py, kind === 'pine' ? gg => pine(gg, px, py, k) : gg => treeK(gg, px, py, k, kind === 'birch' ? PAL.birch : PAL.oak)) };
-  const PROP = { o: rockP, k: logP, D: oakBig, K: moundP, j: denP, s: signP, c: crateP, w: wheelP, h: horseP };
+  const PROP = { M: mileP, o: rockP, k: logP, D: oakBig, K: moundP, j: denP, s: signP, c: crateP, w: wheelP, h: horseP };
   const wag = new Set();
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
     const s = ch(x, y);

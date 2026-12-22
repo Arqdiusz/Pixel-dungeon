@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kraina prologu: szkic układu</title>
-<meta name="claude:search" content="Szkic dwóch plansz pikselowej gry RPG: leśny trakt z polaną wilków i przewróconym wozem kupca oraz kamienny zakręt z miejscem napadu, starym dębem i kopcem. Każda plansza to wyspa o nieregularnym brzegu otoczona pustką, rysowana kodem kafel po kaflu. Można przełączać plansze, wariant jednej długiej planszy, nakładkę scen i widok 1:1.">
+<meta name="claude:search" content="Szkic dwóch plansz pikselowej gry RPG: leśny trakt z polaną wilków i przewróconym wozem kupca oraz kamienny zakręt z miejscem napadu, starym dębem i kopcem. Każda plansza to wyspa o nieregularnym brzegu otoczona pustką, rysowana kodem kafel po kaflu. Można przełączać plansze, nakładkę scen i widok 1:1.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -41,11 +41,10 @@ table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1p
 <body>
 <header>
 <h1>Kraina prologu: szkic układu</h1>
-<p class="lead">Dwie krainy, jak w dawnym prologu. <b>Wilczy trakt</b>: krótki spacer i rozmowa z mistrzem, wilki na polanie, a przed wyjściem kupiec przy przewróconym wozie. <b>Kamienny zakręt</b>: napad Brunona już przed Brzezinami, potem dąb z kopcem i trakt do wsi. Wszystko rysowane kodem w stylu B (piksel 4 px, kafel 32 px), każda kraina to wyspa w pustce.</p>
+<p class="lead">Dwie krainy, jak w dawnym prologu. <b>Wilczy trakt</b>: krótki spacer i rozmowa z mistrzem, wilki na polanie pod jamą, a przed wyjściem kupiec przy przewróconym wozie. <b>Kamienny zakręt</b>: napad Brunona, przysięga, łup i kopiec pod starym dębem w jednym miejscu, potem trakt na wschód do Brzezin. Obie krainy zostają w świecie po prologu. Rysowane kodem w stylu B (piksel 4 px, kafel 32 px), każda kraina to wyspa w pustce, pod każdym brzegiem przepaść.</p>
 <div class="bar" role="group" aria-label="Plansza">
  <button id="b1" aria-pressed="true">Kraina 1: Wilczy trakt</button>
  <button id="b2" aria-pressed="false">Kraina 2: Kamienny zakręt</button>
- <button id="b3" aria-pressed="false">Wariant: jedna długa plansza</button>
  <label class="t"><input type="checkbox" id="sc" checked> Sceny</label>
  <button id="zm" aria-pressed="false">Powiększ 1:1</button>
 </div>
@@ -57,11 +56,15 @@ table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1p
 <div class="cols">
  <section><h2 id="tyt">Sceny na planszy</h2><ol class="sceny" id="lista"></ol></section>
  <section>
-  <h2>Dwie krainy czy jeden trakt</h2>
-  <div class="duo">
-   <div><h3 class="rek">Dwie krainy (zalecane)</h3><p>Tak było w prologu i tak zdecydowałeś. Przejście między krainami to naturalna przerwa: wilki i kupiec zostają za plecami, a za granicą czeka Brunon. Każda wyspa ma własną kompozycję jak na wzorcu. W kodzie zostają nazwy <code>road1</code> i <code>road3</code>, do których dziś odwołują się kopiec, linia rodziny i finał walki z Brunonem, więc migracja zapisu jest mała.</p></div>
-   <div><h3>Jedna długa plansza</h3><p>Ciągły marsz bez ładowania, 96 kafli traktu. Zalety: płynność i widok, że Brzeziny są blisko. Wady: z bliska to długi pas bez wyraźnego obrysu wyspy, dużo pustego marszu między scenami i jedna wielka mapa do przeniesienia w zapisie. Szkic w trzeciej zakładce.</p></div>
-  </div>
+  <h2>Ustalenia (22.12)</h2>
+  <ul>
+   <li>Dwie krainy. Brzeziny leżą na wschód od krainy 2, trakt wchodzi do wsi od zachodu. Młyn przenosimy na wschód wsi, tam gdzie był las Brunona.</li>
+   <li>Brunon z bandą mieszka na północ od krainy 2. Ścieżka od rozstajów prowadzi do jego obozu (osobna mapa później).</li>
+   <li>Wilcza jama na północy krainy 1. Basior rani Dobromira i ucieka do jamy. Wróci w zadaniu kupca (dostawy stoją przez Brunona i watahę), a jego trofeum to jeden z pierwszych talizmanów.</li>
+   <li>Napad, przysięga i wybór łupu dzieją się prawie jednocześnie, więc stary dąb z kopcem stoi tuż przy zasadzce, na zakręcie.</li>
+   <li>Mapy nie znikają po prologu: lasy, brzezina, łąki i oczko wodne zostają na polowanie i zbieranie.</li>
+   <li>Na każdej krainie stoi kamień milowy pod przyszłą szybką podróż (w kodzie później).</li>
+  </ul>
  </section>
 </div>
 
@@ -70,7 +73,8 @@ table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1p
 <tr><th>Co</th><th>PROLOG.md v2</th><th>Ten szkic (Twoja decyzja)</th></tr>
 <tr><td>Kolejność</td><td>wóz kupca, potem wilki</td><td><b>wilki, potem wóz</b> tuż przed przejściem do krainy 2</td></tr>
 <tr><td>Liczba plansz</td><td>trzy drogi (road1, road2, road3)</td><td><b>dwie krainy</b>: road1 (wilki i wóz) oraz road3 (Brunon, kopiec); road2 znika</td></tr>
-<tr><td>Kopiec</td><td>pod dębem przy trakcie, road3</td><td>bez zmian: dąb na łące przy trakcie, kilka kroków przed Brzezinami</td></tr>
+<tr><td>Szef watahy</td><td>Dobromir go zabija</td><td><b>Basior ucieka</b> do jamy, wraca w zadaniu kupca</td></tr>
+<tr><td>Kopiec</td><td>pod dębem przy trakcie, osobna scena dalej</td><td><b>w miejscu napadu</b>: dąb na zakręcie, przysięga, łup i kopiec bez przechodzenia</td></tr>
 </table>
 <p class="lead" style="margin-top:8px">Kupiec mówi „pół godziny temu, herszt z młotem” po walce z wilkami, a zaraz za granicą krainy jest Brunon. Zapowiedź działa nawet mocniej niż wcześniej.</p>
 
@@ -78,8 +82,7 @@ table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1p
 <div class="leg" id="leg"></div>
 <pre id="ascii"></pre>
 
-<h2>Pytania</h2>
-<ol id="pyt"></ol>
+
 </main>
 <script>/*KOD*/</script>
 <script>
@@ -88,32 +91,31 @@ const MAPY=window.MAPY,T2=32;
 const SC={
  plansza1:[
   {n:1,x:3,y:17,t:'Na trakcie',d:'Start: Dobromir na Chabrze, giermek pieszo. Podpowiedzi o ruchu w kronice.',f:[['D',2,18],['G',2,19]]},
-  {n:2,x:9,y:17,t:'Mistrz i uczeń',d:'Po 3–5 krokach rozmowa i dwie lekcje, przy łące.'},
-  {n:3,x:22,y:13,t:'Wataha',d:'Wejście na polanę (x ≥ 20). Trzy wilki wychodzą z lasu od wilczej jamy, basior stoi dwa pola dalej. Zamach, krwawienie.',f:[['D',21,14],['w',23,11],['w',25,12],['w',27,11],['B',25,8]],tr:20},
+  {n:2,x:10,y:17,t:'Mistrz i uczeń',d:'Po 3–5 krokach rozmowa i dwie lekcje, przy łące.'},
+  {n:'M',x:6,y:14,t:'Kamień milowy',d:'Przy starcie. Później punkt szybkiej podróży.'},
+  {n:3,x:22,y:13,t:'Wataha',d:'Wejście na polanę (x ≥ 20). Trzy wilki wychodzą z lasu od jamy, basior stoi dwa pola dalej. Zamach kładzie wilki, basior rani Dobromira (krwawienie).',f:[['D',21,14],['w',23,11],['w',25,12],['w',27,11],['B',25,8]],tr:20},
+  {n:'↑',x:26,y:4,t:'Basior ucieka do jamy',d:'Wróci w zadaniu kupca; jego trofeum to jeden z pierwszych talizmanów.'},
   {n:4,x:30,y:13,t:'Po walce',d:'Pas z flaszkami, „Pies mnie liznął”, księga.'},
   {n:5,x:46,y:13,t:'Rozbity wóz',d:'Za mostkiem, tuż przed granicą krainy. Wóz na boku w rowie, koło, rozbite skrzynie, koń przy palu. Pomóc albo jechać.',f:[['K',48,16]],tr:44},
+  {n:'·',x:22,y:22,t:'Później: polowanie',d:'Las na południe od traktu.'},
+  {n:'·',x:40,y:6,t:'Później: zioła',d:'Łąka nad strumieniem.'},
   {n:'→',x:54,y:12,t:'Do krainy 2',d:'Wyjście na wschód: Kamienny zakręt.'}],
  plansza2:[
-  {n:6,x:3,y:12,t:'Napad Brunona',d:'Za pierwszym zakrętem, między lasem a skałami (x ≥ 14). Brunon wychodzi z leśnej ścieżki, czterech zbirów otacza z obu stron.',f:[['D',17,10],['Br',16,8],['z',19,9],['z',22,9],['z',14,12],['z',21,12]],tr:14},
-  {n:7,x:26,y:12,t:'Ostatnia przysięga',d:'W miejscu napadu, po walce.'},
-  {n:8,x:26,y:14,t:'Broń i zbroja po zbirach',d:'Łup leży na trakcie w miejscu napadu. Ekran wyboru.'},
-  {n:'↑',x:16,y:3,t:'Ucieczka Brunona',d:'Wąska ścieżka na północ, do jego obozu w lesie.'},
-  {n:9,x:30,y:20,t:'Kopiec pod dębem',d:'Stary dąb na łące przy trakcie, kopiec dwa pola dalej. Potem giermek na Chabrze.',f:[['G',30,23]]},
-  {n:'→',x:38,y:16,t:'Brzeziny',d:'Drogowskaz i wyjście do wsi. Za traktem pierwsze pola Brzezin.'}]
+  {n:6,x:3,y:12,t:'Napad Brunona',d:'Za pierwszym zakrętem, między lasem a skałami (x ≥ 14). Brunon wychodzi ścieżką z lasu, czterech zbirów otacza z obu stron.',f:[['D',17,10],['Br',20,8],['z',16,9],['z',24,9],['z',14,12],['z',23,12]],tr:14},
+  {n:7,x:30,y:14,t:'Ostatnia przysięga',d:'Pod dębem, kilka kroków od miejsca napadu.'},
+  {n:8,x:30,y:16,t:'Broń i zbroja po zbirach',d:'Łup leży na trakcie przy zakręcie. Ekran wyboru.'},
+  {n:9,x:34,y:10,t:'Kopiec pod dębem',d:'Stary dąb na zakręcie, kopiec dwa pola dalej. Wszystko w jednym miejscu z napadem.',f:[['G',32,13]]},
+  {n:'M',x:10,y:6,t:'Kamień milowy',d:'Na rozstajach: trakt i ścieżka do obozu Brunona. Później punkt szybkiej podróży.'},
+  {n:'↑',x:21,y:2,t:'Do obozu Brunona',d:'Ścieżka ucieczki na północ; obóz to osobna mapa.'},
+  {n:'·',x:4,y:21,t:'Później: polowanie',d:'Brzezina.'},
+  {n:'·',x:15,y:29,t:'Później: zioła',d:'Łąka i oczko wodne.'},
+  {n:'→',x:45,y:16,t:'Brzeziny',d:'Drogowskaz i wyjście na wschód, do wsi. Za traktem pierwsze pola Brzezin.'}]
 };
-const off=MAPY.plansza1.split('\n')[0].length;
-SC.dlugi=[...SC.plansza1.filter(s=>s.n!=='→'),...SC.plansza2.map(s=>({...s,x:s.x+off,tr:s.tr&&s.tr+off,f:s.f&&s.f.map(([c,x,y])=>[c,x+off,y])}))];
-const NAZ={plansza1:'Kraina 1: Wilczy trakt (road1), 56×30 kafli',plansza2:'Kraina 2: Kamienny zakręt (road3), 40×30 kafli',dlugi:'Wariant: jedna długa plansza, 96×30 kafli'};
+const NAZ={plansza1:'Kraina 1: Wilczy trakt (road1), 56×30 kafli',plansza2:'Kraina 2: Kamienny zakręt (road3), 48×34 kafli'};
 const KOL={D:['#3d6fb0','Dobromir'],G:['#4f8f3a','giermek'],K:['#b8463a','kupiec'],w:['#8c8c86','wilk'],B:['#4b4a48','basior'],Br:['#1b1414','Brunon'],z:['#7a5a36','zbir']};
-const LEG=[[' ','pustka'],['.','trawa'],['=','trakt'],['-','ścieżka'],['~','woda'],['b','mostek'],['q','łąka'],['f','pole'],['T','las'],['t','zagajnik'],['o','skała'],['k','kłoda'],['j','wilcza jama'],['W','wóz kupca'],['c','skrzynia'],['w','koło'],['h','koń kupca'],['D','stary dąb'],['K','kopiec (po prologu)'],['s','drogowskaz']];
+const LEG=[[' ','pustka'],['.','trawa'],['=','trakt'],['-','ścieżka'],['~','woda'],['b','mostek'],['q','łąka'],['f','pole'],['T','las'],['t','zagajnik'],['o','skała'],['k','kłoda'],['j','wilcza jama'],['W','wóz kupca'],['c','skrzynia'],['w','koło'],['h','koń kupca'],['D','stary dąb'],['K','kopiec (po prologu)'],['s','drogowskaz'],['M','kamień milowy']];
 document.getElementById('leg').innerHTML=LEG.map(([c,t])=>`<span><code>${c===' '?'␣':c}</code> ${t}</span>`).join('');
-const PYT=[
- 'Z której strony trakt wchodzi do Brzezin? Nowy szkic wsi ma wejścia: młyn (zachód), las (wschód), łąki (południe), stolica (północ). Propozycja: prolog wchodzi północnym traktem „do stolicy”, bo rycerz jedzie z dalekiego świata, a Brunon ucieka na wschód do lasu, gdzie i tak jest jego obóz.',
- 'Wilki na polanie otoczonej lasem, z jamą na północy (jak w szkicu), czy na otwartej łące?',
- 'Kopiec na łące przy trakcie, kilka kroków przed Brzezinami (łatwo wrócić na grób), czy dalej, w głębi krainy 2?',
- 'Wielkość: 56×30 i 40×30 kafli, czyli krótki samouczek. Mają być większe, z miejscem na zbieranie i polowanie później?',
- 'Czy po prologu obie krainy zostają dostępne z Brzezin (kraina 1 przez krainę 2), czy tylko kraina 2 z kopcem?'];
-document.getElementById('pyt').innerHTML=PYT.map(p=>`<li>${p}</li>`).join('');
+
 const cv=document.getElementById('cv'),g=cv.getContext('2d'),box=document.getElementById('mapa');
 const cache={};let cur='plansza1';
 function nak(k){
@@ -124,13 +126,13 @@ function nak(k){
   g.fillStyle='rgba(20,18,12,.78)';g.fillRect(lx,Y-13,w+16,26);g.fillStyle='#fff3cf';g.textAlign='left';g.textBaseline='middle';g.fillText(s.t,lx+8,Y+1);
   g.fillStyle='#e8c87c';g.beginPath();g.arc(X,Y,16,0,7);g.fill();g.strokeStyle='#1b1a12';g.lineWidth=3;g.stroke();g.fillStyle='#1b1a12';g.font='700 16px Inter,sans-serif';g.textAlign='center';g.fillText(String(s.n),X,Y+1)}}
 function pokaz(k){cur=k;const c=cache[k]||(cache[k]=rysuj(MAPY[k]));cv.width=c.width;cv.height=c.height;g.imageSmoothingEnabled=false;g.drawImage(c,0,0);if(document.getElementById('sc').checked)nak(k);
- ['plansza1','plansza2','dlugi'].forEach((n,i)=>document.getElementById('b'+(i+1)).setAttribute('aria-pressed',n===k));
+ ['plansza1','plansza2'].forEach((n,i)=>document.getElementById('b'+(i+1)).setAttribute('aria-pressed',n===k));
  document.getElementById('wym').textContent=NAZ[k]+'. Przerywana linia: miejsce, w którym rusza scena.';
  document.getElementById('tyt').textContent='Sceny: '+NAZ[k].split(',')[0];
  const kl=Object.entries(KOL).map(([c,[col,n]])=>`<span style="color:${col==='#1b1414'?'#d9c9a8':col};font-weight:600">${c==='w'?'W':c}</span> ${n}`).join(' · ');
  document.getElementById('lista').innerHTML=SC[k].map(s=>`<li><b class="n">${s.n}</b><div><b>${s.t}</b><br><span>${s.d}</span></div></li>`).join('')+`<li><b></b><div><span>Znaczniki: ${kl}</span></div></li>`;
  document.getElementById('ascii').textContent=MAPY[k]}
-document.getElementById('b1').onclick=()=>pokaz('plansza1');document.getElementById('b2').onclick=()=>pokaz('plansza2');document.getElementById('b3').onclick=()=>pokaz('dlugi');
+document.getElementById('b1').onclick=()=>pokaz('plansza1');document.getElementById('b2').onclick=()=>pokaz('plansza2');
 document.getElementById('sc').onchange=()=>pokaz(cur);
 document.getElementById('zm').onclick=e=>{const on=box.classList.toggle('pelna');e.currentTarget.setAttribute('aria-pressed',on)};
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>pokaz('plansza1'));
