@@ -469,6 +469,7 @@
     ['juki', -123, 240, 76, 56],
     ['left', 123, 96, 76, 124],
     ['ring', 123, 193, 46, 46],
+    ['podreczna', 123, 252, 46, 46], // v60: broń podręczna (nóż), prolog-v60.js
   ];
   function frame([slot, dx, cy, w, h]) {
     const pos = `left:calc(50% + ${dx - w / 2}px);top:${cy - h / 2}px;width:${w}px;height:${h}px`;

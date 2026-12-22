@@ -450,7 +450,9 @@ function spawnBandits() {
     'Napad Brunona. Dobromir jest ranny.',
   );
   S.scene = { kind: 'banditIntro', step: 0 };
-  log('Bełt z zasadzki rani Dobromira. Brunon Żelazny odcina trakt.', 'enemy');
+  // v60: rana od Basiora zastępuje bełt (prolog-v60.js); stare zapisy bez rany zostają przy bełcie.
+  if (window.Prolog60 && Prolog60.krwawi(a)) log('Rana od Basiora znów się otwiera. Brunon Żelazny odcina trakt.', 'enemy');
+  else log('Bełt z zasadzki rani Dobromira. Brunon Żelazny odcina trakt.', 'enemy');
 }
 
 function move(dx, dy) {

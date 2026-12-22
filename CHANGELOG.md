@@ -5,6 +5,21 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v60.0 — Prolog v2, kraina 1: Basior, krwawienie, wóz kupca, nóż i tarcza u Brunona ✅
+
+**Data:** 2026-12-22
+
+Pierwszy krok wdrożenia Prologu v2 (`design/PROLOG.md`, sceny 3–5). Nowy plik `assets/js/story/prolog-v60.js`.
+- **Wataha**: obok trzech wilków stoi Basior, szef watahy (nowy typ wroga, większy i siwy wilk). Stoi dwa pola dalej, więc szeroki zamach Dobromira go nie sięga. Jego pierwszy cios zawsze trafia i nakłada na Dobromira **krwawienie**. Rundę później Basior ucieka do wilczej jamy (nie ginie; wróci w zadaniu kupca). Stan: `S.prologue.basior` (`walka` → `jama`).
+- **Krwawienie**: efekt w `a.effects` (`krwawi60`). W walce −2 HP na rundę, poza walką −1 HP co 6 kroków (nie niżej niż 40). Przed napadem Brunona rana „znów się otwiera” zamiast dawnego bełtu (Dobromir nadal ma najwyżej 35 HP).
+- **Po walce**: Basior znika w jamie, „Herszt bez psów to już tylko pies.” Giermek widzi krew, Dobromir odmawia flaszki i tłumaczy pas: z pasa pije się w walce bez utraty tury.
+- **Wóz za mostkiem**: woźnica to Kupiec Wojciech z Brzezin (na mapie przy wozie). Wóz rozbiła banda Brunona (młot, zez, czterech ludzi). Pomoc kosztuje 10 STA giermka i 20 minut, daje miksturę staminy i **ukrytą** flagę `S.flags.kupiec60`. Przy wyborze gracz nie wie o nagrodzie.
+- **Brzeziny**: przy pierwszej rozmowie kupiec poznaje giermka. Kto pomógł, ten ma u niego stałą zniżkę 20% (żelazo dla Gniewosza, wstążka dla Jagny); kto nie pomógł, słyszy „A, to ty. Pamiętam.”
+- **Nowy zestaw startowy** (decyzja Arka 22.12: kij wypada): miecz treningowy, łatana tunika, portki, trzewiki, pas z dwiema flaszkami i **nóż jako broń podręczna**. Nowe miejsce „Podręczna” w ekwipunku (pod pierścieniem), ikona noża (`--pg-noz-…` w `theme.css`). Stare zapisy dostają nóż (`S.flags.noz60`). Okazja w walce dojdzie w następnym kroku.
+- **Tarcza Dobromira u Brunona** (decyzja Arka 22.12): Dobromir rani Brunona, ale ten ucieka z tarczą mistrza. Do juków jadą miecz, hełm i napierśnik; Tarcza Rodu leży przy Brunonie w jego obozie, obok kielicha. Nowe kwestie w pożegnaniu („Tarczę ten pies zabrał… Odbierz mu ją kiedyś.”) i w starcie z pominiętym samouczkiem. Scena Mateusza z tarczą pojawi się więc dopiero, gdy giermek ją odbije (do dopracowania).
+- Rysunek wroga: typ z polem `beast` i wygląd z wroga (`e.bestia`) w `personOf` (`chars-v39.js`, `chars-cialo.js`).
+- Test: `tools/test-gra.py` 30/30, scena prologu `.scratch/p60/test.js`, zero błędów w konsoli.
+
 ## v59.0 — spokojny ruch postaci, przenikanie przez NPC, kropki statusu ✅
 
 **Data:** 2026-12-22

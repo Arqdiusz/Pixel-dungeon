@@ -58,8 +58,10 @@
   }
 
   /* ── Kupiec Wojciech: wstążka ──────────────────────────────────── */
+  // v60: zniżka u kupca za pomoc przy wozie w prologu (prolog-v60.js)
+  const cenaW = () => (window.Prolog60 ? Prolog60.cena(CENA) : CENA);
   function kupiec(who, n) {
-    const d = open(N.kupiec);
+    const d = open(N.kupiec), CENA = cenaW();
     s(d, 'kupiec', 'Towar z miasta, uczciwa cena. Czego szukasz?');
     choices(d, [
       { text: 'Masz jakąś wstążkę?', meta: 'Koszt: ' + CENA + ' monety.', disabled: S.p.gold < CENA, fn: kupWstazke },
@@ -68,7 +70,7 @@
     ]);
   }
   function kupWstazke() {
-    const r = Z(); if (r.wstazka || S.p.gold < CENA) return;
+    const r = Z(), CENA = cenaW(); if (r.wstazka || S.p.gold < CENA) return;
     S.p.gold -= CENA; r.wstazka = 1;
     S.p.bag.push({ kind: 'quest', questId: 'wstazka54', name: 'Czerwona wstążka', rarity: 1, quest: true, desc: 'Wstążka z miasta, od Kupca Wojciecha. Dla Jagny.' });
     log('Kupujesz czerwoną wstążkę. −' + CENA + ' monety.', 'heal'); save();

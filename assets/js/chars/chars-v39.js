@@ -2266,8 +2266,8 @@
   }
   function personOf(e) {
     const t = window.TYPES && TYPES[e.type],
-      m = (t && TYPE39[t.name]) || { weapon: 'club' };
-    if (m.beast) return { beast: beastRoll(m.beast, hash(e.id)) };
+      m = (t && (TYPE39[t.name] || (t.beast && { beast: t.beast }))) || { weapon: 'club' };
+    if (m.beast) return { beast: { ...beastRoll(m.beast, hash(e.id)), ...(e.bestia || {}) } };
     if (m.hero) {
       const H = HEROES[m.hero];
       return { C: H, eq: { ...H.eq } };
