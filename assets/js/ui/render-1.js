@@ -362,8 +362,8 @@ function draw() {
       py = v.y,
       dx = 0;
     if (
-      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
       fx?.frame.kind === 'hit' &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
       fx.progress > 0.34 &&
       fx.progress < 0.7 &&
       fx.frame.targets.some((t) => t.x === a.x && t.y === a.y && !t.miss && !t.parry)

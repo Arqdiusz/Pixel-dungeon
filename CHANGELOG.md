@@ -5,6 +5,20 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v60.1 — Płynny chód i mniejsze zużycie procesora ✅
+
+**Data:** 2026-12-22
+
+Zgłoszenie Arka: gra się zacina, a przy trzymanej strzałce bohater potrafi stanąć. Pomiar (Playwright, wieś, przytrzymana strzałka, procesor spowolniony 6×, jak słabszy telefon): jeden krok wywoływał 4–5 przerysowań paneli, 2 zapisy do localStorage (stan i 5 kopii do cofania), po 2 rysowania planszy na każde przerysowanie i wymuszone przeliczanie układu strony przy każdym odczycie rozmiaru okna gry. Krok kosztował ok. 300 ms przy rytmie 155 ms. Do tego spacer NPC (v59) rysował planszę w każdej klatce, także gdy bohater stoi.
+- Nowy plik `assets/js/core/wydajnosc-v61.js` (ładowany ostatni):
+  - jeden krok = jedno przerysowanie paneli i jedno rysowanie planszy (wywołania w trakcie `move()` zbierane i wykonywane raz na końcu, rysowania wewnątrz `render()` łączone w jedno);
+  - zapis w marszu odkładany o 0,7 s (każdy kolejny krok przesuwa termin), każdy inny zapis od razu dopisuje odłożony, przy zamknięciu, przeładowaniu i schowaniu karty zapis leci natychmiast;
+  - `VW()`/`VH()` z pamięci (`ResizeObserver`), bez wymuszania układu strony;
+  - sam spacer NPC rysowany ok. 30 razy na sekundę (chód bohatera nadal w każdej klatce).
+- Klawisze (`init-02.js`): puszczenie innej strzałki niż ta, w którą idziesz, już nie zatrzymuje marszu (wcześniej np. strzałka w dół wciśnięta przed puszczeniem prawej zatrzymywała chód). Po puszczeniu bieżącej idziesz w poprzednio wciśniętą. Klawisz wciąż trzymany po scenie, oknie albo zdarzeniu rusza dalej sam. Utrata fokusu okna zatrzymuje marsz.
+- `render-1.js`: `matchMedia` w pętli postaci sprawdzane tylko przy trafieniu.
+- Wynik (to samo spowolnienie 6×): średnia klatka 129 ms → 20 ms, klatek powyżej 100 ms 36 → 0, kroków wolniejszych niż 250 ms 31 z 33 → 1 z 42; bezczynnie (sam spacer NPC) rysowań planszy 252 → 100 na 5 s. Test `tools/test-gra.py`: 30/30.
+
 ## v60.0 — Prolog v2, kraina 1: Basior, krwawienie, wóz kupca, nóż i tarcza u Brunona ✅
 
 **Data:** 2026-12-22
