@@ -1,1 +1,1 @@
-v60.4 — Galop nie staje przy mijanych NPC
+v60.5 — Przybliżenie tylko ×1 i ×2

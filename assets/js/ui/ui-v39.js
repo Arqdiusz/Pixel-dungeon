@@ -250,17 +250,17 @@
     if (canAct()) panel('map');
   };
   mapBtns.append($('zoom38'), eye, mapBtn);
-  // Zoom: licznik ×1/×2/×3 na ikonie (×3 = najbliżej).
+  // Zoom: licznik ×1/×2 na ikonie (×2 = bliżej).
   const zoomBadge = () => {
     const z = $('zoom38');
     if (!z) return;
-    const i = Ustawienia.get('zoom');
+    const i = window.Zoom38 ? Zoom38.get() : Ustawienia.get('zoom');
     let b = z.querySelector('.badge39');
     if (!b) {
       b = el('b', { class: 'badge39' });
       z.append(b);
     }
-    b.textContent = '×' + (3 - i);
+    b.textContent = '×' + ((window.Zoom38 ? Zoom38.n : 3) - i);
   };
   $('zoom38').addEventListener('click', () => setTimeout(zoomBadge));
   addEventListener('keydown', (e) => {

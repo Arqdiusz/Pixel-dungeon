@@ -9,11 +9,17 @@
   'use strict';
   const old = { hit };
 
-  // Zoom wybiera gracz (3 poziomy, ten sam w eksploracji i w walce).
-  // Wartość = ile pól mieści się w szerokości okna.
-  const ZOOMS = [{ tiles: 12, name: 'Bliski' }, { tiles: 18, name: 'Średni' }, { tiles: 26, name: 'Daleki' }];
+  // Zoom wybiera gracz (ten sam w eksploracji i w walce). Wartość = ile pól mieści się w szerokości okna.
+  // v60.5 (decyzja Arka): tylko ×1 (dawne ×2, 18 pól, domyślny) i ×2 (dawne ×3, 12 pól).
+  // Indeksy 0 i 1 zostają jak dawniej; dawny daleki (2, 26 pól) przechodzi na ×1.
+  const ZOOMS = [{ tiles: 12, name: 'Bliski (×2)' }, { tiles: 18, name: 'Zwykły (×1)' }];
   let zoom = 1;
-  { const z = Ustawienia.get('zoom'); if (z >= 0 && z < ZOOMS.length) zoom = z; } // zapis: Ustawienia.zoom
+  {
+    const z = Ustawienia.get('zoom');
+    if (z >= 0 && z < ZOOMS.length) zoom = z;
+    else if (z >= ZOOMS.length) Ustawienia.set('zoom', zoom);
+  } // zapis: Ustawienia.zoom
+  window.Zoom38 = { get: () => zoom, n: ZOOMS.length };
 
   // Kamera zawsze śledzi bohatera i trzyma go na środku wolnego obszaru okna
   // (między rzędem wrogów u góry a kroniką). Karta przeciwnika to nakładka.
@@ -36,7 +42,7 @@
   zb.id = 'zoom38'; zb.className = 'round';
   const zoomLabel = () => {
     zb.innerHTML = icon('zoom') + '<small class="zoomDots">' + '●'.repeat(ZOOMS.length - zoom) + '○'.repeat(zoom) + '</small>';
-    zb.dataset.help = 'Zoom [Z]: ' + ZOOMS[zoom].name + '\nPrzełącza: bliski → średni → daleki.\nTen sam w eksploracji i w walce.';
+    zb.dataset.help = 'Zoom [Z]: ' + ZOOMS[zoom].name + '\nPrzełącza: ×1 (zwykły) ↔ ×2 (bliski).\nTen sam w eksploracji i w walce.';
     zb.setAttribute('aria-label', 'Zoom: ' + ZOOMS[zoom].name);
   };
   const cycleZoom = () => {
