@@ -20,3 +20,4 @@ Warianty: **A1 Klasyczna** (podwójna linia, romby, chorągiewka z poziomem), **
 - Trzy warianty sprzed poprawek: `trzy-warianty.html`.
 - 19:01: drzewo na karcie w brązowym odcieniu (sepia), przy pniu nowy miecz i tarcza w pełnym kolorze (ten sam układ co w Ekwipunku).
 - 19:04: oręż na karcie ułożony jak na wzorze Arka (miecz oparty o pień lekko w skos, tarcza przed nim na korzeniach), skala 0,63 rysunku z PNG; `grafiki/orez_karta.png` (216×384). Docelowe ułożenie jeszcze do ustalenia.
+- 19:24: drzewo wygasza się ku krawędziom (maska radialna), za giermkiem ciepła poświata jak w Ekwipunku, słabsza winieta; w Ekwipunku więcej koloru (grayscale .55, opacity .55/.5).
