@@ -92,9 +92,22 @@ generator lepiej trzyma jedną rzecz powtórzoną sześć razy niż mieszankę. 
 
 ## 4. Prompty
 
-Wszystkie po angielsku. W nawiasach: co załączyć, w tej kolejności. `wzor-styl.jpg` = `design/wrogowie/wzory/styl.jpg` (arkusz stylu Arka), `wzor-giermek-miecz.jpg` = `design/giermek/zrodla/tunika-miecz.jpg`, `wzor-brunon.png` = `design/wrogowie/wzory/brunon.png` (wycinek z obrazu „bohaterowie gry” Arka). Kopie wszystkich leżą też w plikach projektu, w folderze `wrogowie/`.
+Wszystkie po angielsku. Każdy prompt zaczyna się linią **„Dołącz do Gemini: …”** ze stałymi nazwami plików referencyjnych, w tej kolejności, w jakiej prompt o nich mówi (pierwszy, drugi, trzeci załącznik). Arek trzyma te pliki na swoim Dysku Google pod tymi nazwami i dodaje je z Dysku w aplikacji Gemini.
 
-### G1. Czwórka Brunona (załącz: `wzor-styl.jpg`, `wzor-giermek-miecz.jpg`; format 16:9)
+**Spis stałych nazw referencji** (nazwa na Dysku = nazwa pliku w plikach projektu, folder `wrogowie/`):
+
+| Nazwa | Co to | Źródło w repo |
+|---|---|---|
+| `arkusz_stylu` | 6 postaci z historii w jednym rzędzie, kierunek stylu | `design/wrogowie/wzory/styl.jpg` |
+| `wzor_giermek_miecz` | giermek w tunice z mieczem, poza A | `design/giermek/zrodla/tunika-miecz.jpg` |
+| `wzor_brunon` | Brunon wycięty z arkusza stylu | `design/wrogowie/wzory/brunon.png` |
+| `zboj_kolek`, `zboj_pniak`, `zboj_szczurek`, `zboj_dlugi` | wycięci zbóje z G1 (powstaną po G1) | `design/wrogowie/czworka/` |
+
+Nowa referencja dostaje nazwę małymi literami, bez polskich znaków, słowa łączone podkreślnikiem, i trafia do tego spisu.
+
+### G1. Czwórka Brunona (format 16:9)
+
+Dołącz do Gemini: `arkusz_stylu`, `wzor_giermek_miecz`
 
 > Pixel-art character lineup on a flat, solid magenta background (#FF00FF) with nothing else on it. Four full-body men standing in one row, evenly spaced, not overlapping, all at the same scale, feet on the same horizontal line. Use the first attached image (a row of six characters: a squire, a knight, a girl, a brute with a hammer, a wolf and a boar) as the reference for the art style: the same pixel size, proportions, shading, colors and dark outline, as if these four robbers belonged to the same picture as the brute with the hammer. Use the second attached image (the squire holding a sword) as the reference for the pose. Every character has the same pose as that squire: standing, body turned slightly to the right (three-quarter view), feet slightly apart, the weapon held in the hand on the LEFT side of the image, the arm hanging naturally at the hip. Setting: Central Europe, 13th century, a gang of poor forest robbers. They look rough, unwashed and poor, with patched, worn clothes in muted colors (brown, grey, dull green, undyed linen), dark trousers and worn leather boots. No metal armor, no helmets, no shields, no capes, no cloaks.
 > From left to right:
@@ -104,11 +117,15 @@ Wszystkie po angielsku. W nawiasach: co załączyć, w tej kolejności. `wzor-st
 > 4. A lanky man in his fifties with grey stubble, wearing a thin, worn, patched quilted padded jacket in faded beige that is too tight for him, and a plain linen coif tied under the chin. Weapon: a simple spear taller than him, held upright in the same hand, the butt resting on the ground next to his foot, a plain iron leaf-shaped spearhead at the top.
 > No text, no labels, no ground, no shadows on the background. Hard pixel edges, no anti-aliasing, no blur.
 
-### G2. Brunon Żelazny (załącz: `wzor-brunon.png`)
+### G2. Brunon Żelazny (format 3:4)
+
+Dołącz do Gemini: `wzor_brunon`
 
 > Edit this image. Keep the character EXACTLY the same: same bald head, same face with the squint and the crooked nose, same body, same clothes (dark leather and iron vest, wide belt, brown trousers, boots), same pixel-art style, same pixel size, same pose with the hammer resting on his shoulder. Only change: make the hammer a huge two-handed maul with a long dark wooden haft and a massive head of black, rough-forged iron (the only one like it in the world, it must look heavy and dangerous). Show his full body, nothing cut off at the edges. Replace the whole background with one flat solid magenta color #FF00FF. No shadows, no ground, no text. Hard pixel edges, no anti-aliasing, no blur.
 
-### G4–G8. Arkusze paczek (wzór; załącz: `wzor-styl.jpg`, `wzor-giermek-miecz.jpg` i wycięty wzorcowy zbój z G1; format 21:9)
+### G4–G8. Arkusze paczek (wzór; format 21:9)
+
+Dołącz do Gemini: `arkusz_stylu`, `wzor_giermek_miecz`, wzorcowy zbój paczki (`zboj_kolek` dla P1a, `zboj_pniak` dla P1b, `zboj_szczurek` dla P3, `zboj_dlugi` dla P4; P2 bez trzeciego)
 
 > Pixel-art character sheet on a flat, solid magenta background (#FF00FF) with nothing else on it. Six full-body characters standing in one row, evenly spaced, not overlapping, all at the same scale, feet on the same horizontal line. Use the first attached image (a row of six characters) as the reference for the art style: the same pixel size, proportions, shading, colors and dark outline. Use the second attached image (a squire holding a sword) as the reference for the pose. Use the third attached image as the model for the clothes and the weapon: all six are members of the same gang and look like him, but they are different people. Every character has the same pose as the squire: standing, body turned slightly to the right (three-quarter view), feet slightly apart, the weapon held in the hand on the LEFT side of the image, the arm hanging naturally at the hip. Setting: Central Europe, 13th century, poor forest robbers. Clothes for all six: [STRÓJ]. Weapon for all six: [BROŃ]. Head: [GŁOWA]. Vary only: age (18 to 60), body build (thin, stocky, fat, tall, short), face, hair, beard, skin tone, and the color and wear of the clothes. One of the six is a woman with the same clothes and weapon. No metal armor, no helmets, no capes. No text, no labels, no ground, no shadows on the background. Hard pixel edges, no anti-aliasing, no blur.
 
