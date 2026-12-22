@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kraina prologu: szkic układu</title>
+<meta name="claude:search" content="Szkic dwóch plansz pikselowej gry RPG: leśny trakt z polaną wilków i przewróconym wozem kupca oraz kamienny zakręt z miejscem napadu, starym dębem i kopcem. Każda plansza to wyspa o nieregularnym brzegu otoczona pustką, rysowana kodem kafel po kaflu. Można przełączać plansze, wariant jednej długiej planszy, nakładkę scen i widok 1:1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14201a;--pan:#1e3028;--ram:#5a7a60;--ak:#e8c87c;--ink:#eee2c5;--dim:#b8b09a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding:20px 16px}
+h1{font:700 clamp(30px,5vw,46px)/1.05 'Pixelify Sans',Inter,sans-serif;margin:0 0 8px;color:var(--ak)}
+h2{font:700 24px/1.2 'Pixelify Sans',Inter,sans-serif;margin:32px 0 10px;color:var(--ak)}
+p,li{max-width:75ch}p{margin:0 0 10px}
+.lead{color:var(--dim)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button,label.t{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:2px solid var(--ram);background:var(--pan);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button[aria-pressed=true]{background:var(--ak);color:#1b1a12;border-color:var(--ak)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ak);outline-offset:2px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ak)}
+.mapa{overflow:auto;border:2px solid var(--ram);border-radius:6px;background:#343849;max-height:82vh}
+.mapa canvas{display:block;image-rendering:pixelated;width:100%;height:auto}
+.mapa.pelna canvas{width:auto;max-width:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+ol.sceny{padding-left:0;list-style:none;margin:0}
+ol.sceny li{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #2c4236}
+ol.sceny b.n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ak);color:#1b1a12;font:700 15px 'Pixelify Sans',sans-serif}
+ol.sceny span{color:var(--dim)}
+pre{overflow-x:auto;background:#0f1813;border:1px solid #2c4236;border-radius:6px;padding:12px;font:12px/1.15 ui-monospace,Menlo,Consolas,monospace;color:#cfe0c4}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid #2c4236;text-align:left;vertical-align:top}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--dim)}.leg code{color:var(--ak);font-size:15px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.duo>div{background:var(--pan);border-radius:8px;padding:14px 16px}
+.duo h3{margin:0 0 6px;font:700 19px 'Pixelify Sans',sans-serif}
+.rek{color:var(--ak)}
+</style>
+</head>
+<body>
+<header>
+<h1>Kraina prologu: szkic układu</h1>
+<p class="lead">Dwie krainy, jak w dawnym prologu. <b>Wilczy trakt</b>: krótki spacer i rozmowa z mistrzem, wilki na polanie, a przed wyjściem kupiec przy przewróconym wozie. <b>Kamienny zakręt</b>: napad Brunona już przed Brzezinami, potem dąb z kopcem i trakt do wsi. Wszystko rysowane kodem w stylu B (piksel 4 px, kafel 32 px), każda kraina to wyspa w pustce.</p>
+<div class="bar" role="group" aria-label="Plansza">
+ <button id="b1" aria-pressed="true">Kraina 1: Wilczy trakt</button>
+ <button id="b2" aria-pressed="false">Kraina 2: Kamienny zakręt</button>
+ <button id="b3" aria-pressed="false">Wariant: jedna długa plansza</button>
+ <label class="t"><input type="checkbox" id="sc" checked> Sceny</label>
+ <button id="zm" aria-pressed="false">Powiększ 1:1</button>
+</div>
+</header>
+<main>
+<div class="mapa" id="mapa"><canvas id="cv"></canvas></div>
+<p class="lead" id="wym" style="margin-top:8px"></p>
+
+<div class="cols">
+ <section><h2 id="tyt">Sceny na planszy</h2><ol class="sceny" id="lista"></ol></section>
+ <section>
+  <h2>Dwie krainy czy jeden trakt</h2>
+  <div class="duo">
+   <div><h3 class="rek">Dwie krainy (zalecane)</h3><p>Tak było w prologu i tak zdecydowałeś. Przejście między krainami to naturalna przerwa: wilki i kupiec zostają za plecami, a za granicą czeka Brunon. Każda wyspa ma własną kompozycję jak na wzorcu. W kodzie zostają nazwy <code>road1</code> i <code>road3</code>, do których dziś odwołują się kopiec, linia rodziny i finał walki z Brunonem, więc migracja zapisu jest mała.</p></div>
+   <div><h3>Jedna długa plansza</h3><p>Ciągły marsz bez ładowania, 96 kafli traktu. Zalety: płynność i widok, że Brzeziny są blisko. Wady: z bliska to długi pas bez wyraźnego obrysu wyspy, dużo pustego marszu między scenami i jedna wielka mapa do przeniesienia w zapisie. Szkic w trzeciej zakładce.</p></div>
+  </div>
+ </section>
+</div>
+
+<h2>Różnice względem PROLOG.md v2</h2>
+<table>
+<tr><th>Co</th><th>PROLOG.md v2</th><th>Ten szkic (Twoja decyzja)</th></tr>
+<tr><td>Kolejność</td><td>wóz kupca, potem wilki</td><td><b>wilki, potem wóz</b> tuż przed przejściem do krainy 2</td></tr>
+<tr><td>Liczba plansz</td><td>trzy drogi (road1, road2, road3)</td><td><b>dwie krainy</b>: road1 (wilki i wóz) oraz road3 (Brunon, kopiec); road2 znika</td></tr>
+<tr><td>Kopiec</td><td>pod dębem przy trakcie, road3</td><td>bez zmian: dąb na łące przy trakcie, kilka kroków przed Brzezinami</td></tr>
+</table>
+<p class="lead" style="margin-top:8px">Kupiec mówi „pół godziny temu, herszt z młotem” po walce z wilkami, a zaraz za granicą krainy jest Brunon. Zapowiedź działa nawet mocniej niż wcześniej.</p>
+
+<h2>Mapa tekstowa (1 znak = 1 kafel)</h2>
+<div class="leg" id="leg"></div>
+<pre id="ascii"></pre>
+
+<h2>Pytania</h2>
+<ol id="pyt"></ol>
+</main>
+<script>// ---------- Kraina prologu, szkic E0: rysowanie mapy tekstowej w stylu B ----------
+// Wymaga: stylB-teren.js (teren, drzewa), mapy.js (window.MAPY z gen.py).
+// Nic z gry: samodzielne zastępstwa R, hsh, shade, mk, PAL, zone.
+const T = 32, K = 1;
+let MW = 0, MH = 0, zone = [];
+function hsh(x, y, s = 0) { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 2147483647)) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return (h ^ (h >>> 16)) >>> 0 }
+function mk(w, h) { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); const g = c.getContext('2d'); g.imageSmoothingEnabled = false; return [c, g] }
+const R = (g, x, y, w, h, col) => { g.fillStyle = col; g.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))) };
+function shade(hex, k) { const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * k)))); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('') }
+const PAL = { oak: {}, birch: {}, lime: {} };
+const isRoad = (x, y) => x >= 0 && y >= 0 && x < MW && y < MH && ['road', 'bridge'].includes(zone[y][x]);
+const ZMAP = { ' ': 'void', '=': 'road', '-': 'path', '~': 'water', 'b': 'bridge', 'f': 'field', 'q': 'meadow' };
+const r01 = (x, y, s) => hsh(x, y, s) / 4294967296;
+
+// ---------- rekwizyty prologu (piksel 4 px, światło z lewej góry) ----------
+const FL = ['#f2a0b8', '#fff2d8', '#f6d55c', '#e8706a', '#b9a0e8', '#ffffff'];
+const SKALA = ['#5d6152', '#69705c', '#7a8169', '#8f957b', '#a7ab8f', '#bfc2a6'];
+const DESKA = ['#4a3322', '#5b3f27', '#6b4a2e', '#7d5835', '#8f6a40'];
+const SH = 'rgba(40,30,24,.28)';
+function meadowTile(g, x, y) {
+  grassTile(g, x, y);
+  for (let i = 0; i < 5; i++) { const a = hsh(x, y, 120 + i), px = x * T + (a % 7) * 4 + 2, py = y * T + ((a >>> 5) % 7) * 4 + 2;
+    if (a % 3) { R(g, px, py, 2, 4, '#4d8526'); R(g, px + 2, py - 2, 2, 4, '#a9d860') } else { R(g, px + 1, py + 2, 1, 3, '#4d8526'); R(g, px, py, 3, 3, FL[(a >>> 12) % FL.length]) } }
+}
+function stone(g, cx, cy, rx, ry, seed) { R(g, cx - rx + 4, cy + ry - 4, rx * 2, 6, SH); B_blob(g, cx, cy, rx, ry, SKALA, seed) }
+function rockP(g, x, y) { const a = hsh(x, y, 9), X = x * T + 16 + (a % 7) - 3, Y = (y + 1) * T - 4; stone(g, X, Y - 14, 17 + a % 5, 15 + (a >>> 4) % 4, a); if (a % 2) stone(g, X + 14, Y - 4, 8, 6, a + 1); else stone(g, X - 14, Y - 2, 6, 5, a + 2) }
+function logP(g, x, y) { const X = x * T, Y = y * T + 14; R(g, X - 2, Y + 12, T + 4, 5, SH); R(g, X, Y, T, 12, DESKA[2]); R(g, X, Y, T, 4, DESKA[3]); R(g, X, Y + 8, T, 4, DESKA[1]);
+  if (hsh(x, y, 3) % 2) { R(g, X + T - 4, Y, 6, 12, '#c49a62'); R(g, X + T - 2, Y + 4, 2, 4, '#8f6a40') } R(g, X + 10, Y - 4, 4, 4, '#4d8526') }
+function oakBig(g, x, y) { const X = x * T + 16, Y = (y + 1) * T - 2; R(g, X - 30, Y - 8, 80, 12, 'rgba(16,40,20,.3)'); R(g, X - 6, Y - 30, 12, 30, '#4a3322'); R(g, X - 2, Y - 28, 4, 26, '#5b3f27');
+  R(g, X - 12, Y - 4, 24, 4, '#4a3322'); B_blob(g, X - 14, Y - 48, 22, 18, B_TP.oak, 5); B_blob(g, X + 14, Y - 46, 22, 18, B_TP.oak, 6); B_blob(g, X, Y - 66, 30, 22, B_TP.oak, 7) }
+function moundP(g, x, y) { const X = x * T + 16, Y = (y + 1) * T - 6; R(g, X - 22, Y - 2, 46, 6, SH);
+  B_blob(g, X, Y - 8, 22, 10, ['#5d4830', '#6c5538', '#7b6240', '#8a7048', '#9a8058'], 11);
+  for (let i = 0; i < 6; i++) { const a = hsh(x, y, 30 + i); stone(g, X - 20 + i * 8, Y - 2 + (a % 3) - 1, 4, 3, a) }
+  R(g, X - 2, Y - 34, 5, 26, '#5b3f27'); R(g, X - 10, Y - 28, 21, 5, '#6b4a2e'); R(g, X - 10, Y - 28, 21, 2, '#8f6a40') }
+function denP(g, x, y) { const X = x * T + 16, Y = (y + 1) * T - 2; stone(g, X - 14, Y - 16, 16, 14, 21); stone(g, X + 16, Y - 14, 14, 12, 22); stone(g, X, Y - 28, 18, 12, 23);
+  R(g, X - 8, Y - 16, 16, 12, '#1d1a17'); R(g, X - 6, Y - 18, 12, 2, '#1d1a17'); R(g, X - 18, Y, 8, 2, '#e9e3d0'); R(g, X - 16, Y - 2, 2, 6, '#e9e3d0'); R(g, X + 10, Y + 2, 10, 2, '#d8cfb8'); R(g, X + 12, Y, 2, 2, '#d8cfb8') }
+function signP(g, x, y) { const X = x * T + 14, Y = (y + 1) * T - 4; R(g, X - 2, Y - 2, 12, 4, SH); R(g, X, Y - 36, 4, 36, '#5b3f27'); R(g, X - 8, Y - 34, 28, 10, '#8f6a40'); R(g, X - 8, Y - 26, 28, 2, '#6b4a2e'); R(g, X + 20, Y - 32, 4, 6, '#8f6a40'); R(g, X - 4, Y - 31, 18, 2, '#4a3322') }
+function crateP(g, x, y) { const a = hsh(x, y, 4), X = x * T + 4 + a % 6, Y = y * T + 8; R(g, X - 2, Y + 18, 26, 5, SH);
+  if (a % 3 === 0) { // rozbita
+    R(g, X, Y + 8, 22, 12, DESKA[3]); R(g, X, Y + 8, 22, 3, DESKA[4]); R(g, X + 2, Y + 2, 4, 14, DESKA[2]); R(g, X + 14, Y + 4, 10, 4, DESKA[3]); R(g, X + 6, Y + 12, 4, 4, '#d9534a'); R(g, X + 12, Y + 14, 4, 4, '#e8c87c') }
+  else { R(g, X, Y, 22, 20, DESKA[3]); R(g, X, Y, 22, 6, DESKA[4]); R(g, X, Y + 12, 22, 2, DESKA[1]); R(g, X, Y, 2, 20, DESKA[1]); R(g, X + 20, Y, 2, 20, DESKA[1]) } }
+function wheelP(g, x, y, X = x * T + 16, Y = y * T + 18, flat = true) { const rx = 14, ry = flat ? 8 : 14; R(g, X - rx + 2, Y + ry - 2, rx * 2, 4, SH);
+  for (let a = 0; a < 24; a++) { const t = a / 24 * Math.PI * 2; R(g, X + Math.cos(t) * rx - 2, Y + Math.sin(t) * ry - 2, 4, 4, a < 12 ? '#6b4a2e' : '#8f6a40') }
+  for (let a = 0; a < 4; a++) { const t = a / 4 * Math.PI; R(g, X + Math.cos(t) * rx * .55 - 1, Y + Math.sin(t) * ry * .55 - 1, 3, 3, '#5b3f27'); R(g, X - Math.cos(t) * rx * .55 - 1, Y - Math.sin(t) * ry * .55 - 1, 3, 3, '#5b3f27') }
+  R(g, X - 3, Y - 3, 6, 6, '#4a3322') }
+function wagonP(g, x, y) { // wóz przewrócony na bok, spód skrzyni do oglądającego, płótno wysypane na południe
+  const X = x * T, Y = y * T; R(g, X + 6, Y + 52, 92, 10, SH);
+  R(g, X + 4, Y + 10, 86, 40, DESKA[2]); for (let i = 0; i < 5; i++) R(g, X + 4, Y + 10 + i * 8, 86, 2, DESKA[i % 2 ? 0 : 3]);
+  R(g, X + 4, Y + 10, 86, 3, DESKA[4]); R(g, X + 16, Y + 6, 6, 46, '#3e2b1c'); R(g, X + 68, Y + 6, 6, 46, '#3e2b1c');
+  R(g, X + 90, Y + 26, 18, 4, '#5b3f27'); R(g, X + 104, Y + 18, 4, 14, '#5b3f27'); // dyszel
+  wheelP(g, 0, 0, X + 19, Y + 4, false); // koło sterczy w górę
+  B_blob(g, X + 40, Y + 56, 26, 9, ['#a89a7c', '#c2b593', '#d8cdb0', '#e9e1cb', '#f3eedf'], 31); R(g, X + 30, Y + 54, 14, 2, '#7d705a'); R(g, X + 50, Y + 58, 10, 2, '#7d705a');
+  R(g, X + 22, Y + 60, 4, 4, '#d9534a'); R(g, X + 64, Y + 58, 4, 4, '#e8c87c'); R(g, X + 8, Y + 58, 4, 4, '#8fc46a') }
+function horseP(g, x, y) { const X = x * T + 4, Y = y * T + 10, c = '#7a4e2c', d = '#5b3a20'; R(g, X + 2, Y + 20, 30, 4, SH);
+  R(g, X + 4, Y + 4, 20, 10, c); R(g, X + 4, Y + 4, 20, 3, '#8f6038'); R(g, X + 4, Y + 14, 3, 8, d); R(g, X + 9, Y + 14, 3, 8, c); R(g, X + 18, Y + 14, 3, 8, d); R(g, X + 22, Y + 14, 3, 8, c);
+  R(g, X + 22, Y, 4, 8, c); R(g, X + 24, Y - 2, 8, 5, c); R(g, X + 30, Y, 3, 3, '#2a1f16'); R(g, X + 22, Y - 2, 3, 6, '#2a1f16'); R(g, X + 1, Y + 5, 3, 9, '#2a1f16');
+  R(g, X + 34, Y + 2, 2, 18, '#5b3f27'); R(g, X + 30, Y + 2, 4, 1, '#c2b593') }
+
+// ---------- budowa planszy z tekstu ----------
+function rysuj(txt, opt = {}) {
+  const A = txt.split('\n'); MH = A.length; MW = Math.max(...A.map(r => r.length));
+  zone = A.map(r => Array.from({ length: MW }, (_, x) => ZMAP[r[x] ?? ' '] ?? ''));
+  const ch = (x, y) => (A[y] || '')[x] ?? ' ', isVoid = (x, y) => x < 0 || y < 0 || x >= MW || y >= MH || zone[y][x] === 'void';
+  const [c, g] = mk(MW * T, MH * T);
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const z = zone[y][x];
+    if (z === 'void') { voidTile(g, x, y); continue }
+    if (z === 'water') { waterTile(g, x, y); continue }
+    if (z === 'field') { fieldTile(g, x, y); continue }
+    if (z === 'meadow') { meadowTile(g, x, y); continue }
+    grassTile(g, x, y);
+    if (z === 'road' || z === 'bridge') dirtTile(g, x, y); else if (z === 'path') pathTile(g, x, y);
+    if (z === 'bridge') { R(g, x * T, y * T, T, T, '#7d5835'); for (let i = 0; i < 8; i++) R(g, x * T + i * 4, y * T, 1, T, '#5b3f27') }
+  }
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) rimTile(g, x, y);
+  const ents = [], add = (yy, fn) => ents.push({ y: yy, fn });
+  const tree = (x, y, kind, k) => { const px = x * T + 16 + (hsh(x, y, 2) % 9) - 4, py = (y + 1) * T - 2 - (hsh(x, y, 3) % 6);
+    add(py, kind === 'pine' ? gg => pine(gg, px, py, k) : gg => treeK(gg, px, py, k, kind === 'birch' ? PAL.birch : PAL.oak)) };
+  const PROP = { o: rockP, k: logP, D: oakBig, K: moundP, j: denP, s: signP, c: crateP, w: wheelP, h: horseP };
+  const wag = new Set();
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const s = ch(x, y);
+    if (s === 'W') { if (!wag.size) { wag.add(1); add((y + 2) * T, gg => wagonP(gg, x, y)) } continue }
+    if (PROP[s]) { add((y + 1) * T - (s === 'k' ? 6 : 2), gg => PROP[s](gg, x, y)); continue }
+    if (zone[y][x] && zone[y][x] !== 'meadow') continue;
+    const r = r01(x, y, 22), k = r01(x, y, 23), roadBelow = isRoad(x, y + 1) || isRoad(x, y);
+    if (s === 'T') { if (!roadBelow && r < .9) tree(x, y, k < .55 ? 'pine' : k < .9 ? 'oak' : 'birch', .95 + k * .25); continue }
+    if (s === 't') { if (r < .55) tree(x, y, k < .7 ? 'birch' : 'oak', .9 + k * .2); continue }
+    if (s === 'i') { tree(x, y, 'oak', .95); continue }
+    const rim = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => isVoid(x + a, y + b));
+    let p = rim ? .16 : .012; if (roadBelow || zone[y][x] === 'meadow') p = 0;
+    if (r < p) tree(x, y, k < .5 ? 'birch' : k < .8 ? 'oak' : 'pine', .85 + k * .25);
+    else if (!zone[y][x] && !roadBelow && hsh(x, y, 34) % 29 === 0) add((y + 1) * T - 4, gg => B_flowers(gg, x * T + 16, (y + 1) * T - 4, 50));
+  }
+  ents.sort((a, b) => a.y - b.y).forEach(e => e.fn(g));
+  // ciepły filtr jak w szkicu wsi (cozy)
+  g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,176,96,.45)'; g.fillRect(0, 0, MW * T, MH * T); g.restore();
+  return c;
+}
+function B_flowers(g, x, y, seed) { for (let i = 0; i < 7; i++) { const a = hsh(x, y, seed + i), px = x - 12 + (a % 24), py = y - 14 + ((a >>> 6) % 14); R(g, px + 1, py + 2, 1, 3, '#4d8526'); R(g, px, py, 3, 3, FL[(a >>> 12) % FL.length]) } }
+
+// ---------- STYL B (skopiowane z /mnt/project-files/swiat-wies/stylB.js, szkic wsi E0) ----------
+const P4=4,N4=T/P4;
+const B_r=(u,v,s)=>hsh(u,v,s)/4294967296;
+function B_vn(u,v,sc,s){const fx=u/sc,fy=v/sc,x0=Math.floor(fx),y0=Math.floor(fy),tx=fx-x0,ty=fy-y0,sm=t=>t*t*(3-2*t),a=B_r(x0,y0,s),b=B_r(x0+1,y0,s),c=B_r(x0,y0+1,s),d=B_r(x0+1,y0+1,s),X=sm(tx),Y=sm(ty);return a+(b-a)*X+(c-a)*Y+(a-b-c+d)*X*Y}
+const B_pick=(arr,n)=>arr[Math.max(0,Math.min(arr.length-1,Math.floor(n*arr.length)))];
+const B_GR=['#5b962c','#679f31','#73ad38','#80b93f','#8dc447','#9bce52'];
+const B_PAS=['#4f8a2a','#5a962f','#66a236','#73ae3d'];
+const B_CEM=['#3d6a2a','#467530','#508036','#5a8b3d'];
+const B_PEN=['#8a7448','#957e50','#a08958','#7e6a40'];
+const B_DIRT=['#b3955c','#bea064','#c9ab6f','#d3b77c','#dcc188'];
+const B_WAT=['#33719a','#3a7ca6','#4387b0','#4f93bb'];
+function B_noise(u,v,s){return B_vn(u,v,9,s)*.7+B_vn(u,v,2.5,s+1)*.2+B_r(u,v,s+2)*.16-.04}
+function B_cells(g,x,y,fn){for(let j=0;j<N4;j++)for(let i=0;i<N4;i++){const c=fn(x*N4+i,y*N4+j,i,j);if(c)R(g,x*T+i*P4,y*T+j*P4,P4,P4,c)}}
+const B_land=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&zone[y][x]!=='void';
+function grassTile(g,x,y){B_cells(g,x,y,(u,v)=>B_pick(B_GR,B_noise(u,v,1)));
+ for(let k=0;k<3;k++){const a=hsh(x,y,70+k);if(a%3)continue;const X=x*T+(a%7)*4,Y=y*T+((a>>>5)%7)*4;R(g,X+1,Y,1,3,'#a9d860');R(g,X+2,Y+1,1,2,'#4d8526')}}
+function B_road(g,x,y,inner){const rd=(a,b)=>isRoad(x+a,y+b)||zone[y+b]&&['road','path','cob','bridge'].includes(zone[y+b][x+a]);
+ B_cells(g,x,y,(u,v,i,j)=>{let edge=0;const lo=inner?2:0,hi=inner?5:7;
+  if(inner){const inX=i>=lo&&i<=hi,inY=j>=lo&&j<=hi;const on=(inX&&inY)||(inY&&i<lo&&rd(-1,0))||(inY&&i>hi&&rd(1,0))||(inX&&j<lo&&rd(0,-1))||(inX&&j>hi&&rd(0,1));if(!on)return null;
+   if((i===lo&&!rd(-1,0))||(i===hi&&!rd(1,0))||(j===lo&&!rd(0,-1))||(j===hi&&!rd(0,1)))edge=1}
+  else{if((i===0&&!rd(-1,0))||(i===7&&!rd(1,0))||(j===0&&!rd(0,-1))||(j===7&&!rd(0,1)))edge=1}
+  if(edge&&B_r(u,v,80)<.5)return null;
+  return B_pick(B_DIRT,B_noise(u,v,9)*.9+.08)})}
+function dirtTile(g,x,y){B_road(g,x,y,false)}
+function pathTile(g,x,y){B_road(g,x,y,true)}
+function waterTile(g,x,y){const w=(a)=>zone[y]&&(zone[y][x+a]==='water'||zone[y][x+a]==='bridge');
+ B_cells(g,x,y,(u,v,i)=>{if((i===0&&!w(-1))||(i===7&&!w(1)))return B_r(u,v,81)<.55?'#d9c48a':'#5f9a8a';const t=B_vn(u,v*.35,3,12);if(t>.78&&B_r(u,v,83)<.6)return '#8cc3dd';return B_pick(B_WAT,B_vn(u,v,4,11)*.8+B_r(u,v,82)*.25)})}
+function fieldTile(g,x,y){B_cells(g,x,y,(u,v,i,j)=>{const row=j%2===0;const n=B_r(u,v,90);return row?(n<.5?'#e6bf3e':'#efcc52'):(n<.3?'#c99a2c':n<.8?'#d8ab34':'#f4d868')})}
+function penTile(g,x,y,z){const pal=z==='pasture'?B_PAS:B_PEN;B_cells(g,x,y,(u,v)=>B_pick(pal,B_noise(u,v,z==='pasture'?14:15)))}
+function cemTile(g,x,y){B_cells(g,x,y,(u,v)=>B_pick(B_CEM,B_noise(u,v,16)))}
+function orchTile(g,x,y){B_cells(g,x,y,(u,v)=>B_pick(B_PAS,B_noise(u,v,17)*.9+.1))}
+const B_VOID='#343849';
+function voidTile(g,x,y){const X=x*T,Y=y*T;R(g,X,Y,T,T,B_VOID);
+ const up=y>0?zone[y-1][x]:'void',up2=y>1?zone[y-2][x]:'void';
+ if(up==='water'||up==='bridge'){B_cells(g,x,y,(u,v,i,j)=>j<6?(B_r(u,v,91)<.3?'#cfe6ef':j<3?'#6fb0d2':'#4f93bb'):j<7?'rgba(20,24,36,.5)':null);return}
+ if(up!=='void'){B_cells(g,x,y,(u,v,i,j)=>{if(j===7)return 'rgba(15,18,28,.45)';const c=['#8a7048','#7b6240','#6c5538','#5d4830','#4f3d29','#42331f','#3a2d1c'][j];return B_r(u,v,92)<.2?shade(c,1.12):c})}
+ else if(up2!=='void'&&y>1)R(g,X,Y,T,8,'rgba(15,18,28,.35)')}
+function rimTile(g,x,y){if(zone[y][x]==='void')return;
+ B_cells(g,x,y,(u,v,i,j)=>{const lv=!B_land(x-1,y),rv=!B_land(x+1,y),tv=!B_land(x,y-1);
+  if((i===0&&lv)||(i===7&&rv)||(j===0&&tv))return B_r(u,v,93)<.35?B_VOID:null;
+  if((i===1&&lv)||(i===6&&rv)||(j===1&&tv))return B_r(u,v,94)<.25?'rgba(20,30,20,.25)':null;return null})}
+// ---------- drzewa: kępy z pikseli 4 px, światło z lewej góry, cień rzucony w prawo ----------
+const B_TP={oak:['#123d2b','#184c35','#205d40','#2a704b','#3b8756','#55a362'],birch:['#2f6a2a','#3c7d31','#4c913a','#61a646','#7bbb52','#9dd066'],lime:['#1b4a2a','#245c33','#2e6f3c','#3c8546','#519c52','#6ab45e'],pine:['#0f3a2e','#144636','#1b5540','#22654a','#2d7755']};
+function B_blob(g,cx,cy,rx,ry,pal,seed){
+ const x0=Math.floor((cx-rx)/P4)*P4,x1=Math.ceil((cx+rx)/P4)*P4,y0=Math.floor((cy-ry)/P4)*P4,y1=Math.ceil((cy+ry)/P4)*P4;
+ for(let py=y0;py<y1;py+=P4)for(let px=x0;px<x1;px+=P4){const dx=(px+2-cx)/rx,dy=(py+2-cy)/ry,d=dx*dx+dy*dy,n=B_r(px,py,seed);
+  if(d>1+(n-.5)*.35)continue;let l=.62-dx*.28-dy*.42+(n-.5)*.35;if(d>.72&&dy>0)l-=.25;R(g,px,py,P4,P4,B_pick(pal,l))}}
+function treeK(g,x,y,k,pal){const P=pal===PAL.birch?B_TP.birch:pal===PAL.lime?B_TP.lime:B_TP.oak,r=Math.round(15*k),cy=y-Math.round(22*k);
+ R(g,x-r+6,y-6,r*2+4,8,'rgba(16,40,20,.28)');R(g,x-r+10,y-2,r*2-4,4,'rgba(16,40,20,.2)');
+ R(g,x-2,y-Math.round(10*k),5,Math.round(10*k),pal===PAL.birch?'#e9e3d0':'#5b3f27');if(pal===PAL.birch)R(g,x-2,y-6,5,2,'#3a3028');
+ B_blob(g,x,cy,r,Math.round(r*.92),P,(x*7+y)|0)}
+function pine(g,x,y,k=1){const P=B_TP.pine;R(g,x-8,y-6,24,7,'rgba(16,40,20,.28)');R(g,x-2,y-8,4,8,'#4a3322');
+ for(let t=0;t<4;t++){const w=Math.round((24-t*5)*k),top=y-Math.round((14+t*9)*k);for(let py=top;py<top+Math.round(12*k);py+=P4){const f=(py-top)/(12*k),ww=Math.round(w*(.45+.55*f)/P4)*P4;for(let px=x-ww/2;px<x+ww/2;px+=P4){const l=.55-(px-x)/w*.6+(f>.7?-.25:0)+(B_r(px|0,py,t)-.5)*.3;R(g,Math.round(px),py,P4,P4,B_pick(P,l))}}}}
+
+// wygenerowane przez gen.py — nie edytuj ręcznie
+window.MAPY={"plansza1": "        TTTTTT    TTT                                   \n        TTTTTTTTTTTTT                                   \n        TTTTTTTTTTTT              TT  T                 \n      TTTTTTTTTTTTTTT          TT TTT T .  .            \n      TTTTTTTTTTTTTTTTTT      TTTTTTTTTqqqq q           \n      TTTTTTTTTTTTTTTTTT.j..TTTTTTTTTTTqqqqq ~  q   q   \n      TTTTTTTTTTTTTTTTTT....TTTTTTTTTTTqqqqqq~~q qqq .  \n  TTTTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTqqqqqq~~qqqqqq.. \n .TTTTTTTTTTTTTTTTTTTT...T...kkTTTTTTTTqqqqqq~~qqqqqq.  \n  ..........TTTTTTTTTTo.........TTTTTTTqqqqqq~~qqqqqq.  \n  .qqqqqqq..TTTTTTTTT...........oTTTTTT......~~.......  \n . qqqqqqq..TTTTTT.T..............TTTTT..o...~~.......  \n  .qqqqqqq..TTTTTTT...............TTTTT.......~~........\n  .qqqqqqq..TTTTTTT................TTTT.......~~........\n  .qqqqqqq..TTTT==============================bb========\n  ..........TTTT==============================bb========\n.......o....TTTT==T......qqqqqqq..TTTTT.......~~.WWWc...\n............TTTT==.......qqqqqqq..TTTTT.......~~.WWW..h.\n==================T.......qqqqq...TTTTT.......~~c...wc  \n==================TTTo..........TTTTTTTttttt..~~......  \n............TTTTTTTTTT.....T.TTTTTTTTTTttttt...~~.....  \n............TTTTTTTTTTTTTTT.TTTTTTTToTTttttt...~~.....  \n  .. q qqq..TTTTTTTTTTTTTTTTTTTTTTTTTTTttttt...~~. ..   \n        qq..TTTTTTTTTTTTTTTTTTTTTTTTTTTttttt...~   .    \n       qqq..TTTTTTTTTTTTTTTTTTTTTTTTTTTttttt...~        \n       .....TTTTTTTTTTTTTTTTTTTTTTTTTTT........~        \n       . ... .......... .  ..... ..............~        \n       . .      .  .. . .         ...........  ~        \n                                  ...........           \n                                  ... .. ..             ", "plansza2": "           TTTTT-TTTTT                  \n          TTTTTT-TTTTT                  \n         TTTTTTT-TTTTTT T               \n      TTT TTTTTT-TTTTTTTTTT             \n       TTTTTTTTT-TTTTTTTTTTT            \n        TTTTTTTT-TTTTTTTTTTT   T     T  \n        TTTTTTTT-TTTTTTTTTTTTTT T  TTT  \n  T    TTTTTTTTT-TTTTTTTTTTTTTTTTTTTTT  \n .TTTTTTTTTTTTTT-TTTTTTTTTTTTTTTTTTTTT. \n ..........o....-..........oTTTTTTTTTT  \n  ........o.==============..TTTTTTTTT . \n  ..........==============..TTTTTTTTTT. \n............==..........==..TTTTTTTTT   \n............==.oo.o.....==..TTTTTTTTTT  \n==============.ooo.oo...==............  \n==============.oooo..o..==............  \n................oo.oo...==..............\n................o.o..o..==..........s...\n  ...............o......================\n  .tttttttt.............================\n   tttttttt...............qqqqqqq.......\n  .tttttttt..............qqqqqqqqq......\n  .tttttttt..............qqqqDqKqq....  \n   tt    tt.ffffff.......qqqqqqqqq..    \n        ttt.ffffff.........qqqqqq ..    \n       .....ffffff.fffffff.......       \n        .... ... ..fffffff........      \n           .    . .fffffff....          \n                  ............          \n                  ..... ....  .         ", "dlugi": "        TTTTTT    TTT                                              TTTTT-TTTTT                  \n        TTTTTTTTTTTTT                                             TTTTTT-TTTTT                  \n        TTTTTTTTTTTT              TT  T                          TTTTTTT-TTTTTT T               \n      TTTTTTTTTTTTTTT          TT TTT T .  .                  TTT TTTTTT-TTTTTTTTTT             \n      TTTTTTTTTTTTTTTTTT      TTTTTTTTTqqqq q                  TTTTTTTTT-TTTTTTTTTTT            \n      TTTTTTTTTTTTTTTTTT.j..TTTTTTTTTTTqqqqq ~  q   q           TTTTTTTT-TTTTTTTTTTT   T     T  \n      TTTTTTTTTTTTTTTTTT....TTTTTTTTTTTqqqqqq~~q qqq .          TTTTTTTT-TTTTTTTTTTTTTT T  TTT  \n  TTTTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTqqqqqq~~qqqqqq..   T    TTTTTTTTT-TTTTTTTTTTTTTTTTTTTTT  \n .TTTTTTTTTTTTTTTTTTTT...T...kkTTTTTTTTqqqqqq~~qqqqqq.   .TTTTTTTTTTTTTT-TTTTTTTTTTTTTTTTTTTTT. \n  ..........TTTTTTTTTTo.........TTTTTTTqqqqqq~~qqqqqq.   ..........o....-..........oTTTTTTTTTT  \n  .qqqqqqq..TTTTTTTTT...........oTTTTTT......~~.......TTTT........o.==============..TTTTTTTTT . \n . qqqqqqq..TTTTTT.T..............TTTTT..o...~~.......TTTT..........==============..TTTTTTTTTT. \n  .qqqqqqq..TTTTTTT...............TTTTT.......~~....................==..........==..TTTTTTTTT   \n  .qqqqqqq..TTTTTTT................TTTT.......~~....................==.oo.o.....==..TTTTTTTTTT  \n  .qqqqqqq..TTTT==============================bb======================.ooo.oo...==............  \n  ..........TTTT==============================bb======================.oooo..o..==............  \n.......o....TTTT==T......qqqqqqq..TTTTT.......~~.WWWc...................oo.oo...==..............\n............TTTT==.......qqqqqqq..TTTTT.......~~.WWW..h.................o.o..o..==..........s...\n==================T.......qqqqq...TTTTT.......~~c...wcTTTT...............o......================\n==================TTTo..........TTTTTTTttttt..~~......TTTT.tttttttt.............================\n............TTTTTTTTTT.....T.TTTTTTTTTTttttt...~~.....     tttttttt...............qqqqqqq.......\n............TTTTTTTTTTTTTTT.TTTTTTTToTTttttt...~~.....    .tttttttt..............qqqqqqqqq......\n  .. q qqq..TTTTTTTTTTTTTTTTTTTTTTTTTTTttttt...~~. ..     .tttttttt..............qqqqDqKqq....  \n        qq..TTTTTTTTTTTTTTTTTTTTTTTTTTTttttt...~   .       tt    tt.ffffff.......qqqqqqqqq..    \n       qqq..TTTTTTTTTTTTTTTTTTTTTTTTTTTttttt...~                ttt.ffffff.........qqqqqq ..    \n       .....TTTTTTTTTTTTTTTTTTTTTTTTTTT........~               .....ffffff.fffffff.......       \n       . ... .......... .  ..... ..............~                .... ... ..fffffff........      \n       . .      .  .. . .         ...........  ~                   .    . .fffffff....          \n                                  ...........                             ............          \n                                  ... .. ..                               ..... ....  .         "};
+</script>
+<script>
+{
+const MAPY=window.MAPY,T2=32;
+const SC={
+ plansza1:[
+  {n:1,x:3,y:17,t:'Na trakcie',d:'Start: Dobromir na Chabrze, giermek pieszo. Podpowiedzi o ruchu w kronice.',f:[['D',2,18],['G',2,19]]},
+  {n:2,x:9,y:17,t:'Mistrz i uczeń',d:'Po 3–5 krokach rozmowa i dwie lekcje, przy łące.'},
+  {n:3,x:22,y:13,t:'Wataha',d:'Wejście na polanę (x ≥ 20). Trzy wilki wychodzą z lasu od wilczej jamy, basior stoi dwa pola dalej. Zamach, krwawienie.',f:[['D',21,14],['w',23,11],['w',25,12],['w',27,11],['B',25,8]],tr:20},
+  {n:4,x:30,y:13,t:'Po walce',d:'Pas z flaszkami, „Pies mnie liznął”, księga.'},
+  {n:5,x:46,y:13,t:'Rozbity wóz',d:'Za mostkiem, tuż przed granicą krainy. Wóz na boku w rowie, koło, rozbite skrzynie, koń przy palu. Pomóc albo jechać.',f:[['K',48,16]],tr:44},
+  {n:'→',x:54,y:12,t:'Do krainy 2',d:'Wyjście na wschód: Kamienny zakręt.'}],
+ plansza2:[
+  {n:6,x:3,y:12,t:'Napad Brunona',d:'Za pierwszym zakrętem, między lasem a skałami (x ≥ 14). Brunon wychodzi z leśnej ścieżki, czterech zbirów otacza z obu stron.',f:[['D',17,10],['Br',16,8],['z',19,9],['z',22,9],['z',14,12],['z',21,12]],tr:14},
+  {n:7,x:26,y:12,t:'Ostatnia przysięga',d:'W miejscu napadu, po walce.'},
+  {n:8,x:26,y:14,t:'Broń i zbroja po zbirach',d:'Łup leży na trakcie w miejscu napadu. Ekran wyboru.'},
+  {n:'↑',x:16,y:3,t:'Ucieczka Brunona',d:'Wąska ścieżka na północ, do jego obozu w lesie.'},
+  {n:9,x:30,y:20,t:'Kopiec pod dębem',d:'Stary dąb na łące przy trakcie, kopiec dwa pola dalej. Potem giermek na Chabrze.',f:[['G',30,23]]},
+  {n:'→',x:38,y:16,t:'Brzeziny',d:'Drogowskaz i wyjście do wsi. Za traktem pierwsze pola Brzezin.'}]
+};
+const off=MAPY.plansza1.split('\n')[0].length;
+SC.dlugi=[...SC.plansza1.filter(s=>s.n!=='→'),...SC.plansza2.map(s=>({...s,x:s.x+off,tr:s.tr&&s.tr+off,f:s.f&&s.f.map(([c,x,y])=>[c,x+off,y])}))];
+const NAZ={plansza1:'Kraina 1: Wilczy trakt (road1), 56×30 kafli',plansza2:'Kraina 2: Kamienny zakręt (road3), 40×30 kafli',dlugi:'Wariant: jedna długa plansza, 96×30 kafli'};
+const KOL={D:['#3d6fb0','Dobromir'],G:['#4f8f3a','giermek'],K:['#b8463a','kupiec'],w:['#8c8c86','wilk'],B:['#4b4a48','basior'],Br:['#1b1414','Brunon'],z:['#7a5a36','zbir']};
+const LEG=[[' ','pustka'],['.','trawa'],['=','trakt'],['-','ścieżka'],['~','woda'],['b','mostek'],['q','łąka'],['f','pole'],['T','las'],['t','zagajnik'],['o','skała'],['k','kłoda'],['j','wilcza jama'],['W','wóz kupca'],['c','skrzynia'],['w','koło'],['h','koń kupca'],['D','stary dąb'],['K','kopiec (po prologu)'],['s','drogowskaz']];
+document.getElementById('leg').innerHTML=LEG.map(([c,t])=>`<span><code>${c===' '?'␣':c}</code> ${t}</span>`).join('');
+const PYT=[
+ 'Z której strony trakt wchodzi do Brzezin? Nowy szkic wsi ma wejścia: młyn (zachód), las (wschód), łąki (południe), stolica (północ). Propozycja: prolog wchodzi północnym traktem „do stolicy”, bo rycerz jedzie z dalekiego świata, a Brunon ucieka na wschód do lasu, gdzie i tak jest jego obóz.',
+ 'Wilki na polanie otoczonej lasem, z jamą na północy (jak w szkicu), czy na otwartej łące?',
+ 'Kopiec na łące przy trakcie, kilka kroków przed Brzezinami (łatwo wrócić na grób), czy dalej, w głębi krainy 2?',
+ 'Wielkość: 56×30 i 40×30 kafli, czyli krótki samouczek. Mają być większe, z miejscem na zbieranie i polowanie później?',
+ 'Czy po prologu obie krainy zostają dostępne z Brzezin (kraina 1 przez krainę 2), czy tylko kraina 2 z kopcem?'];
+document.getElementById('pyt').innerHTML=PYT.map(p=>`<li>${p}</li>`).join('');
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),box=document.getElementById('mapa');
+const cache={};let cur='plansza1';
+function nak(k){
+ for(const s of SC[k]){
+  if(s.tr!=null){g.save();g.setLineDash([10,8]);g.strokeStyle='rgba(255,232,150,.75)';g.lineWidth=3;g.beginPath();g.moveTo(s.tr*T2,0);g.lineTo(s.tr*T2,cv.height);g.stroke();g.restore()}
+  for(const [c,x,y] of s.f||[]){const X=x*T2+16,Y=y*T2+16;g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(X+2,Y+3,13,0,7);g.fill();g.fillStyle=KOL[c][0];g.beginPath();g.arc(X,Y,13,0,7);g.fill();g.lineWidth=2;g.strokeStyle='#fff6dc';g.stroke();g.fillStyle='#fff6dc';g.font='700 13px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(c==='w'?'W':c,X,Y+1)}
+  const X=s.x*T2+16,Y=s.y*T2+16;g.font='700 17px "Pixelify Sans",Inter,sans-serif';const w=g.measureText(s.t).width,L=X+w+40>cv.width,lx=L?X-w-30:X+14;
+  g.fillStyle='rgba(20,18,12,.78)';g.fillRect(lx,Y-13,w+16,26);g.fillStyle='#fff3cf';g.textAlign='left';g.textBaseline='middle';g.fillText(s.t,lx+8,Y+1);
+  g.fillStyle='#e8c87c';g.beginPath();g.arc(X,Y,16,0,7);g.fill();g.strokeStyle='#1b1a12';g.lineWidth=3;g.stroke();g.fillStyle='#1b1a12';g.font='700 16px Inter,sans-serif';g.textAlign='center';g.fillText(String(s.n),X,Y+1)}}
+function pokaz(k){cur=k;const c=cache[k]||(cache[k]=rysuj(MAPY[k]));cv.width=c.width;cv.height=c.height;g.imageSmoothingEnabled=false;g.drawImage(c,0,0);if(document.getElementById('sc').checked)nak(k);
+ ['plansza1','plansza2','dlugi'].forEach((n,i)=>document.getElementById('b'+(i+1)).setAttribute('aria-pressed',n===k));
+ document.getElementById('wym').textContent=NAZ[k]+'. Przerywana linia: miejsce, w którym rusza scena.';
+ document.getElementById('tyt').textContent='Sceny: '+NAZ[k].split(',')[0];
+ const kl=Object.entries(KOL).map(([c,[col,n]])=>`<span style="color:${col==='#1b1414'?'#d9c9a8':col};font-weight:600">${c==='w'?'W':c}</span> ${n}`).join(' · ');
+ document.getElementById('lista').innerHTML=SC[k].map(s=>`<li><b class="n">${s.n}</b><div><b>${s.t}</b><br><span>${s.d}</span></div></li>`).join('')+`<li><b></b><div><span>Znaczniki: ${kl}</span></div></li>`;
+ document.getElementById('ascii').textContent=MAPY[k]}
+document.getElementById('b1').onclick=()=>pokaz('plansza1');document.getElementById('b2').onclick=()=>pokaz('plansza2');document.getElementById('b3').onclick=()=>pokaz('dlugi');
+document.getElementById('sc').onchange=()=>pokaz(cur);
+document.getElementById('zm').onclick=e=>{const on=box.classList.toggle('pelna');e.currentTarget.setAttribute('aria-pressed',on)};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>pokaz('plansza1'));
+}
+</script>
+</body>
+</html>

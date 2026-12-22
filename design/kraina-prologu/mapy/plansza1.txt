@@ -1,0 +1,30 @@
+        TTTTTT    TTT                                   
+        TTTTTTTTTTTTT                                   
+        TTTTTTTTTTTT              TT  T                 
+      TTTTTTTTTTTTTTT          TT TTT T .  .            
+      TTTTTTTTTTTTTTTTTT      TTTTTTTTTqqqq q           
+      TTTTTTTTTTTTTTTTTT.j..TTTTTTTTTTTqqqqq ~  q   q   
+      TTTTTTTTTTTTTTTTTT....TTTTTTTTTTTqqqqqq~~q qqq .  
+  TTTTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTqqqqqq~~qqqqqq.. 
+ .TTTTTTTTTTTTTTTTTTTT...T...kkTTTTTTTTqqqqqq~~qqqqqq.  
+  ..........TTTTTTTTTTo.........TTTTTTTqqqqqq~~qqqqqq.  
+  .qqqqqqq..TTTTTTTTT...........oTTTTTT......~~.......  
+ . qqqqqqq..TTTTTT.T..............TTTTT..o...~~.......  
+  .qqqqqqq..TTTTTTT...............TTTTT.......~~........
+  .qqqqqqq..TTTTTTT................TTTT.......~~........
+  .qqqqqqq..TTTT==============================bb========
+  ..........TTTT==============================bb========
+.......o....TTTT==T......qqqqqqq..TTTTT.......~~.WWWc...
+............TTTT==.......qqqqqqq..TTTTT.......~~.WWW..h.
+==================T.......qqqqq...TTTTT.......~~c...wc  
+==================TTTo..........TTTTTTTttttt..~~......  
+............TTTTTTTTTT.....T.TTTTTTTTTTttttt...~~.....  
+............TTTTTTTTTTTTTTT.TTTTTTTToTTttttt...~~.....  
+  .. q qqq..TTTTTTTTTTTTTTTTTTTTTTTTTTTttttt...~~. ..   
+        qq..TTTTTTTTTTTTTTTTTTTTTTTTTTTttttt...~   .    
+       qqq..TTTTTTTTTTTTTTTTTTTTTTTTTTTttttt...~        
+       .....TTTTTTTTTTTTTTTTTTTTTTTTTTT........~        
+       . ... .......... .  ..... ..............~        
+       . .      .  .. . .         ...........  ~        
+                                  ...........           
+                                  ... .. ..             

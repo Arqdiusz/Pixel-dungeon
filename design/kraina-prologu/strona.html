@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kraina prologu: szkic układu</title>
+<meta name="claude:search" content="Szkic dwóch plansz pikselowej gry RPG: leśny trakt z polaną wilków i przewróconym wozem kupca oraz kamienny zakręt z miejscem napadu, starym dębem i kopcem. Każda plansza to wyspa o nieregularnym brzegu otoczona pustką, rysowana kodem kafel po kaflu. Można przełączać plansze, wariant jednej długiej planszy, nakładkę scen i widok 1:1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14201a;--pan:#1e3028;--ram:#5a7a60;--ak:#e8c87c;--ink:#eee2c5;--dim:#b8b09a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding:20px 16px}
+h1{font:700 clamp(30px,5vw,46px)/1.05 'Pixelify Sans',Inter,sans-serif;margin:0 0 8px;color:var(--ak)}
+h2{font:700 24px/1.2 'Pixelify Sans',Inter,sans-serif;margin:32px 0 10px;color:var(--ak)}
+p,li{max-width:75ch}p{margin:0 0 10px}
+.lead{color:var(--dim)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button,label.t{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:2px solid var(--ram);background:var(--pan);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button[aria-pressed=true]{background:var(--ak);color:#1b1a12;border-color:var(--ak)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ak);outline-offset:2px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ak)}
+.mapa{overflow:auto;border:2px solid var(--ram);border-radius:6px;background:#343849;max-height:82vh}
+.mapa canvas{display:block;image-rendering:pixelated;width:100%;height:auto}
+.mapa.pelna canvas{width:auto;max-width:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+ol.sceny{padding-left:0;list-style:none;margin:0}
+ol.sceny li{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #2c4236}
+ol.sceny b.n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ak);color:#1b1a12;font:700 15px 'Pixelify Sans',sans-serif}
+ol.sceny span{color:var(--dim)}
+pre{overflow-x:auto;background:#0f1813;border:1px solid #2c4236;border-radius:6px;padding:12px;font:12px/1.15 ui-monospace,Menlo,Consolas,monospace;color:#cfe0c4}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid #2c4236;text-align:left;vertical-align:top}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--dim)}.leg code{color:var(--ak);font-size:15px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.duo>div{background:var(--pan);border-radius:8px;padding:14px 16px}
+.duo h3{margin:0 0 6px;font:700 19px 'Pixelify Sans',sans-serif}
+.rek{color:var(--ak)}
+</style>
+</head>
+<body>
+<header>
+<h1>Kraina prologu: szkic układu</h1>
+<p class="lead">Dwie krainy, jak w dawnym prologu. <b>Wilczy trakt</b>: krótki spacer i rozmowa z mistrzem, wilki na polanie, a przed wyjściem kupiec przy przewróconym wozie. <b>Kamienny zakręt</b>: napad Brunona już przed Brzezinami, potem dąb z kopcem i trakt do wsi. Wszystko rysowane kodem w stylu B (piksel 4 px, kafel 32 px), każda kraina to wyspa w pustce.</p>
+<div class="bar" role="group" aria-label="Plansza">
+ <button id="b1" aria-pressed="true">Kraina 1: Wilczy trakt</button>
+ <button id="b2" aria-pressed="false">Kraina 2: Kamienny zakręt</button>
+ <button id="b3" aria-pressed="false">Wariant: jedna długa plansza</button>
+ <label class="t"><input type="checkbox" id="sc" checked> Sceny</label>
+ <button id="zm" aria-pressed="false">Powiększ 1:1</button>
+</div>
+</header>
+<main>
+<div class="mapa" id="mapa"><canvas id="cv"></canvas></div>
+<p class="lead" id="wym" style="margin-top:8px"></p>
+
+<div class="cols">
+ <section><h2 id="tyt">Sceny na planszy</h2><ol class="sceny" id="lista"></ol></section>
+ <section>
+  <h2>Dwie krainy czy jeden trakt</h2>
+  <div class="duo">
+   <div><h3 class="rek">Dwie krainy (zalecane)</h3><p>Tak było w prologu i tak zdecydowałeś. Przejście między krainami to naturalna przerwa: wilki i kupiec zostają za plecami, a za granicą czeka Brunon. Każda wyspa ma własną kompozycję jak na wzorcu. W kodzie zostają nazwy <code>road1</code> i <code>road3</code>, do których dziś odwołują się kopiec, linia rodziny i finał walki z Brunonem, więc migracja zapisu jest mała.</p></div>
+   <div><h3>Jedna długa plansza</h3><p>Ciągły marsz bez ładowania, 96 kafli traktu. Zalety: płynność i widok, że Brzeziny są blisko. Wady: z bliska to długi pas bez wyraźnego obrysu wyspy, dużo pustego marszu między scenami i jedna wielka mapa do przeniesienia w zapisie. Szkic w trzeciej zakładce.</p></div>
+  </div>
+ </section>
+</div>
+
+<h2>Różnice względem PROLOG.md v2</h2>
+<table>
+<tr><th>Co</th><th>PROLOG.md v2</th><th>Ten szkic (Twoja decyzja)</th></tr>
+<tr><td>Kolejność</td><td>wóz kupca, potem wilki</td><td><b>wilki, potem wóz</b> tuż przed przejściem do krainy 2</td></tr>
+<tr><td>Liczba plansz</td><td>trzy drogi (road1, road2, road3)</td><td><b>dwie krainy</b>: road1 (wilki i wóz) oraz road3 (Brunon, kopiec); road2 znika</td></tr>
+<tr><td>Kopiec</td><td>pod dębem przy trakcie, road3</td><td>bez zmian: dąb na łące przy trakcie, kilka kroków przed Brzezinami</td></tr>
+</table>
+<p class="lead" style="margin-top:8px">Kupiec mówi „pół godziny temu, herszt z młotem” po walce z wilkami, a zaraz za granicą krainy jest Brunon. Zapowiedź działa nawet mocniej niż wcześniej.</p>
+
+<h2>Mapa tekstowa (1 znak = 1 kafel)</h2>
+<div class="leg" id="leg"></div>
+<pre id="ascii"></pre>
+
+<h2>Pytania</h2>
+<ol id="pyt"></ol>
+</main>
+<script>/*KOD*/</script>
+<script>
+{
+const MAPY=window.MAPY,T2=32;
+const SC={
+ plansza1:[
+  {n:1,x:3,y:17,t:'Na trakcie',d:'Start: Dobromir na Chabrze, giermek pieszo. Podpowiedzi o ruchu w kronice.',f:[['D',2,18],['G',2,19]]},
+  {n:2,x:9,y:17,t:'Mistrz i uczeń',d:'Po 3–5 krokach rozmowa i dwie lekcje, przy łące.'},
+  {n:3,x:22,y:13,t:'Wataha',d:'Wejście na polanę (x ≥ 20). Trzy wilki wychodzą z lasu od wilczej jamy, basior stoi dwa pola dalej. Zamach, krwawienie.',f:[['D',21,14],['w',23,11],['w',25,12],['w',27,11],['B',25,8]],tr:20},
+  {n:4,x:30,y:13,t:'Po walce',d:'Pas z flaszkami, „Pies mnie liznął”, księga.'},
+  {n:5,x:46,y:13,t:'Rozbity wóz',d:'Za mostkiem, tuż przed granicą krainy. Wóz na boku w rowie, koło, rozbite skrzynie, koń przy palu. Pomóc albo jechać.',f:[['K',48,16]],tr:44},
+  {n:'→',x:54,y:12,t:'Do krainy 2',d:'Wyjście na wschód: Kamienny zakręt.'}],
+ plansza2:[
+  {n:6,x:3,y:12,t:'Napad Brunona',d:'Za pierwszym zakrętem, między lasem a skałami (x ≥ 14). Brunon wychodzi z leśnej ścieżki, czterech zbirów otacza z obu stron.',f:[['D',17,10],['Br',16,8],['z',19,9],['z',22,9],['z',14,12],['z',21,12]],tr:14},
+  {n:7,x:26,y:12,t:'Ostatnia przysięga',d:'W miejscu napadu, po walce.'},
+  {n:8,x:26,y:14,t:'Broń i zbroja po zbirach',d:'Łup leży na trakcie w miejscu napadu. Ekran wyboru.'},
+  {n:'↑',x:16,y:3,t:'Ucieczka Brunona',d:'Wąska ścieżka na północ, do jego obozu w lesie.'},
+  {n:9,x:30,y:20,t:'Kopiec pod dębem',d:'Stary dąb na łące przy trakcie, kopiec dwa pola dalej. Potem giermek na Chabrze.',f:[['G',30,23]]},
+  {n:'→',x:38,y:16,t:'Brzeziny',d:'Drogowskaz i wyjście do wsi. Za traktem pierwsze pola Brzezin.'}]
+};
+const off=MAPY.plansza1.split('\n')[0].length;
+SC.dlugi=[...SC.plansza1.filter(s=>s.n!=='→'),...SC.plansza2.map(s=>({...s,x:s.x+off,tr:s.tr&&s.tr+off,f:s.f&&s.f.map(([c,x,y])=>[c,x+off,y])}))];
+const NAZ={plansza1:'Kraina 1: Wilczy trakt (road1), 56×30 kafli',plansza2:'Kraina 2: Kamienny zakręt (road3), 40×30 kafli',dlugi:'Wariant: jedna długa plansza, 96×30 kafli'};
+const KOL={D:['#3d6fb0','Dobromir'],G:['#4f8f3a','giermek'],K:['#b8463a','kupiec'],w:['#8c8c86','wilk'],B:['#4b4a48','basior'],Br:['#1b1414','Brunon'],z:['#7a5a36','zbir']};
+const LEG=[[' ','pustka'],['.','trawa'],['=','trakt'],['-','ścieżka'],['~','woda'],['b','mostek'],['q','łąka'],['f','pole'],['T','las'],['t','zagajnik'],['o','skała'],['k','kłoda'],['j','wilcza jama'],['W','wóz kupca'],['c','skrzynia'],['w','koło'],['h','koń kupca'],['D','stary dąb'],['K','kopiec (po prologu)'],['s','drogowskaz']];
+document.getElementById('leg').innerHTML=LEG.map(([c,t])=>`<span><code>${c===' '?'␣':c}</code> ${t}</span>`).join('');
+const PYT=[
+ 'Z której strony trakt wchodzi do Brzezin? Nowy szkic wsi ma wejścia: młyn (zachód), las (wschód), łąki (południe), stolica (północ). Propozycja: prolog wchodzi północnym traktem „do stolicy”, bo rycerz jedzie z dalekiego świata, a Brunon ucieka na wschód do lasu, gdzie i tak jest jego obóz.',
+ 'Wilki na polanie otoczonej lasem, z jamą na północy (jak w szkicu), czy na otwartej łące?',
+ 'Kopiec na łące przy trakcie, kilka kroków przed Brzezinami (łatwo wrócić na grób), czy dalej, w głębi krainy 2?',
+ 'Wielkość: 56×30 i 40×30 kafli, czyli krótki samouczek. Mają być większe, z miejscem na zbieranie i polowanie później?',
+ 'Czy po prologu obie krainy zostają dostępne z Brzezin (kraina 1 przez krainę 2), czy tylko kraina 2 z kopcem?'];
+document.getElementById('pyt').innerHTML=PYT.map(p=>`<li>${p}</li>`).join('');
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),box=document.getElementById('mapa');
+const cache={};let cur='plansza1';
+function nak(k){
+ for(const s of SC[k]){
+  if(s.tr!=null){g.save();g.setLineDash([10,8]);g.strokeStyle='rgba(255,232,150,.75)';g.lineWidth=3;g.beginPath();g.moveTo(s.tr*T2,0);g.lineTo(s.tr*T2,cv.height);g.stroke();g.restore()}
+  for(const [c,x,y] of s.f||[]){const X=x*T2+16,Y=y*T2+16;g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(X+2,Y+3,13,0,7);g.fill();g.fillStyle=KOL[c][0];g.beginPath();g.arc(X,Y,13,0,7);g.fill();g.lineWidth=2;g.strokeStyle='#fff6dc';g.stroke();g.fillStyle='#fff6dc';g.font='700 13px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(c==='w'?'W':c,X,Y+1)}
+  const X=s.x*T2+16,Y=s.y*T2+16;g.font='700 17px "Pixelify Sans",Inter,sans-serif';const w=g.measureText(s.t).width,L=X+w+40>cv.width,lx=L?X-w-30:X+14;
+  g.fillStyle='rgba(20,18,12,.78)';g.fillRect(lx,Y-13,w+16,26);g.fillStyle='#fff3cf';g.textAlign='left';g.textBaseline='middle';g.fillText(s.t,lx+8,Y+1);
+  g.fillStyle='#e8c87c';g.beginPath();g.arc(X,Y,16,0,7);g.fill();g.strokeStyle='#1b1a12';g.lineWidth=3;g.stroke();g.fillStyle='#1b1a12';g.font='700 16px Inter,sans-serif';g.textAlign='center';g.fillText(String(s.n),X,Y+1)}}
+function pokaz(k){cur=k;const c=cache[k]||(cache[k]=rysuj(MAPY[k]));cv.width=c.width;cv.height=c.height;g.imageSmoothingEnabled=false;g.drawImage(c,0,0);if(document.getElementById('sc').checked)nak(k);
+ ['plansza1','plansza2','dlugi'].forEach((n,i)=>document.getElementById('b'+(i+1)).setAttribute('aria-pressed',n===k));
+ document.getElementById('wym').textContent=NAZ[k]+'. Przerywana linia: miejsce, w którym rusza scena.';
+ document.getElementById('tyt').textContent='Sceny: '+NAZ[k].split(',')[0];
+ const kl=Object.entries(KOL).map(([c,[col,n]])=>`<span style="color:${col==='#1b1414'?'#d9c9a8':col};font-weight:600">${c==='w'?'W':c}</span> ${n}`).join(' · ');
+ document.getElementById('lista').innerHTML=SC[k].map(s=>`<li><b class="n">${s.n}</b><div><b>${s.t}</b><br><span>${s.d}</span></div></li>`).join('')+`<li><b></b><div><span>Znaczniki: ${kl}</span></div></li>`;
+ document.getElementById('ascii').textContent=MAPY[k]}
+document.getElementById('b1').onclick=()=>pokaz('plansza1');document.getElementById('b2').onclick=()=>pokaz('plansza2');document.getElementById('b3').onclick=()=>pokaz('dlugi');
+document.getElementById('sc').onchange=()=>pokaz(cur);
+document.getElementById('zm').onclick=e=>{const on=box.classList.toggle('pelna');e.currentTarget.setAttribute('aria-pressed',on)};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>pokaz('plansza1'));
+}
+</script>
+</body>
+</html>
