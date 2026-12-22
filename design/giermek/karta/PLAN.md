@@ -141,6 +141,14 @@ Na początku każdego: **Dołącz do Gemini: `giermek_bazowy`**. Jedna rzecz na 
 | 9 kołpak, `giermek_kolpak` | a shabby round gray felt cap with a turned-up brim, sitting on top of the head with some hair showing below it; the whole face stays visible |
 | 10 buty, `giermek_buty_zboja` | worn, patched brown leather boots reaching just below the knee, tied with leather straps, and loose faded dark-gray wool trousers tucked into them, with a patch on one knee; the trousers reach up to the waist and cover the underpants |
 | 11 rękawice, `giermek_rekawice_bez_palcow` | a pair of worn brown leather work gloves with the fingertips cut off and short cuffs at the wrists, scuffed and darkened; the fingers keep exactly the same position |
+| 12 portki i trzewiki (start), `giermek_portki_trzewiki` | plain dark brown linen trousers reaching up to the waist and covering the underpants, tucked into worn brown leather ankle boots with a turned-down cuff |
+
+### Wynik 4: przeszywanica (22.12, 12:55) ✓
+Arek wyciął ją sam (PNG z przezroczystością, 1512×2688). Siatka 8,4 px, poza i postać zgodne z bazą co do piksela
+(przesunięcie o 28 px gry w poziomie). Warstwa: `warstwy/przeszywanica.png` (240×320), karta: `podglad/karta-przeszywanica.png`.
+Wniosek: portki z obecnej tuniki kończą się tam, gdzie zaczynała się tunika, więc spod krótszej przeszywanicy
+wystaje udo. Startowe portki i trzewiki trzeba wygenerować na golasie (prompt 12), jak każde buty.
+Skrypty: `skrypty/siatka.py` (siatka → natywne piksele), `skrypty/wytnij_tors.py` (tors = obraz minus skóra bazy, dziury w środku zamknięte).
 
 ## 6. Kolejność pracy
 
