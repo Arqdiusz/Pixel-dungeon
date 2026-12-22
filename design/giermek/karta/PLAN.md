@@ -10,8 +10,8 @@ Powiązane: [`../USTALENIA.md`](../USTALENIA.md) (metoda różu, stara poza z br
 
 ## 1. Ustalenia (Arek, 22.12)
 
-- **Jeden kadr na wszystko.** Wzorem są dwa obrazy Arka z 22.12 w `zrodla/`: `wzor-miecz-tarcza.png` i
-  `wzor-topor.png` (PNG 1512×2688, pion 9:16). Giermek i drzewo są w nich identyczne co do piksela, różni się
+- **Jeden kadr na wszystko.** Wzorem są dwa obrazy Arka z 22.12 w `zrodla/`: `giermek_na_drzewie_miecz_tarcza.png` i
+  `giermek_na_drzewie_topor.png` (PNG 1512×2688, pion 9:16). Giermek i drzewo są w nich identyczne co do piksela, różni się
   tylko oręż. Każdy nowy obraz powstaje z nich (albo z obrazów z nich zrobionych), w tym samym rozmiarze, bez kadrowania.
 - Giermek stoi przed drzewem z **pustymi rękami**. Oręż jest oparty o pień jako osobna warstwa, tarcza obok,
   przy broni dwuręcznej bez tarczy, podręczna wbita w pień (szczegóły broni: `OREZ.md` 6.1, nie ten plik).
@@ -28,48 +28,75 @@ Powiązane: [`../USTALENIA.md`](../USTALENIA.md) (metoda różu, stara poza z br
 Uwaga: rzeczy zbójeckie wyglądają jak szmaty także po dopasowaniu do poziomu 3, bo poziom nie zmienia grafiki.
 Ładniejszy wygląd daje dopiero inny rodzaj (np. czysta przeszywanica od krawca, kolczuga).
 
-## 2. Jak to składamy
+## 2. Referencje (Arek, 22.12, 11:20) i jak to składamy
+
+Pliki w `zrodla/`:
+| Plik | Co to | Do czego |
+|---|---|---|
+| `arkusz_stylu.jpg` | arkusz 6 postaci (giermek, rycerz-mistrz, dziewczyna, osiłek z młotem, wilk, dzik) | **kierunek stylu całej gry**; drugi obraz w promptach na nowe postacie |
+| `giermek_bazowy.jpg` (kopia `../zrodla/golas.jpg`) | goły giermek w krótkich gaciach, 1728×2304, siatka 7,2 px → 240×320 | **baza do ubierania** (także łysy i inne szablony) |
+| `giermek_bazowy_roz.png` | ta sama baza z tłem zalanym czystym różem #FF00FF (zrobione kodem, poza i piksele bez zmian) | **to wgrywasz do Nano Banana** przy każdej rzeczy |
+| `drzewo_puste.jpg` | drzewo bez niczego (1K, 756×1344) | tło karty |
+| `drzewo_miecz_tarcza.jpg` | to samo drzewo z mieczem i tarczą | wzór oparcia oręża (`OREZ.md` 6.1) |
+| `giermek_na_drzewie_miecz_tarcza.png`, `giermek_na_drzewie_topor.png` | giermek w tunice na tle drzewa | wzór wyglądu całej karty |
+
+**Stałe nazwy na Dysku Arka.** Arek trzyma referencje na Google Drive pod tymi samymi nazwami co pliki
+w `zrodla/` (bez rozszerzenia) i dodaje je w Gemini z Dysku. Każdy prompt zaczyna się linijką
+„Dołącz do Gemini: …” z tymi nazwami, w kolejności (pierwszy = obraz do edycji). Nowe pliki wyników
+dostają nazwy według tego samego wzoru (`giermek_<rzecz>`, np. `giermek_przeszywanica`).
+
+| Nazwa | Plik w `zrodla/` |
+|---|---|
+| `arkusz_stylu` | `arkusz_stylu.jpg` |
+| `giermek_bazowy` | `giermek_bazowy.jpg` |
+| `giermek_bazowy_roz` | `giermek_bazowy_roz.png` (do pobrania z repo albo z wiadomości w wątku) |
+| `drzewo_puste` | `drzewo_puste.jpg` |
+| `drzewo_miecz_tarcza` | `drzewo_miecz_tarcza.jpg` |
+| `giermek_na_drzewie_miecz_tarcza` | `giermek_na_drzewie_miecz_tarcza.png` |
+| `giermek_na_drzewie_topor` | `giermek_na_drzewie_topor.png` |
+
+Zmiana wobec pierwszej wersji planu: golasa nie generujemy z obrazu z drzewem, bo Arek ma bazę.
+Kroki „giermek na różu”, „golas na różu” i „scena pusta” odpadają; różowe tło bazy zrobiłem kodem.
+
+**Składanie karty (sprawdzone, `podglad/karta-proba.png`):** giermek wchodzi na kartę 1:1 w swoich
+pikselach (ok. 83×260), a drzewo jest zmniejszone do tej samej wielkości piksela. Karta ma wtedy natywnie
+216×384 (pion 9:16), giermek stoi po lewej przed pniem jak we wzorze. Baza i obecna tunika (`../warstwy/`)
+już tak siedzą.
 
 **Warstwy karty od tyłu:** tło (drzewo) → broń podręczna → broń → tarcza → korona drzewa → **giermek**.
-**Giermek od spodu:** ciało (golas) → buty ze spodniami → tors → rękawice → głowa.
+**Giermek od spodu:** golas → buty ze spodniami → tors → rękawice → głowa.
 
-Metoda (ta sama co przy broni w dłoni, tylko giermek na różu zamiast tła):
-1. Z wzoru robimy **giermka na różu #FF00FF** (cała reszta obrazu zalana różem).
-2. Z niego **golasa na różu** (ta sama poza, tylko bielizna).
-3. Każdą rzecz Arek dokłada edycją **golasa na różu**: jedna rzecz na obraz, reszta ciała bez zmian.
-   Claude wycina warstwę z różnicy z golasem (poza jest zgodna co do piksela, więc cięcie jest czyste).
-4. Tło drzewa bez giermka i bez oręża robimy raz („scena pusta”); koronę Claude wycina z niej sam (maska).
-5. Ikona rzeczy w EQ = ta sama wycięta warstwa, przycięta do zawartości.
+**Metoda dla rzeczy:** Arek wgrywa `giermek_bazowy_roz.png` i dokłada jedną rzecz na obraz. Claude wycina warstwę
+z różnicy z golasem (poza jest ta sama co do piksela) i zgarnia ją do siatki 240×320. Ikona rzeczy w EQ =
+ta sama warstwa przycięta do zawartości.
 
-Siatka pikseli wzoru: wstępnie ok. 5,75 px na piksel gry, czyli ok. 263×467 natywnie (do potwierdzenia na
-pierwszym wyniku). Stare warstwy 240×320 z `../warstwy/` są z innego kadru i tu się nie przydadzą.
+**Jakość w Nano Banana:** Arek generuje w 1K. Wtedy piksel gry ma ok. 3,6 px obrazu i da się go zgarnąć,
+ale krawędzie są mniej pewne. Jeśli przy ubiorze jest do wyboru 2K, lepiej 2K (tak powstały baza, tunika
+i bronie). Tło i oręż przy drzewie w 1K wystarczą.
 
-**Zasady dla Arka przy każdym obrazie:** zawsze nowy czat albo „edytuj ten obraz” na wskazanym pliku;
-wynik ma mieć ten sam rozmiar (1512×2688). Jeśli Nano Banana zmieni rozmiar, przytnie kadr, przesunie postać
-albo tło przestanie być czystym różem, wygeneruj jeszcze raz zamiast poprawiać. Przysyłaj PNG, nie JPG, jeśli się da.
+**Zasady przy każdym obrazie:** „edytuj ten obraz” na wskazanym pliku, wynik w tych samych proporcjach (3:4
+pion), bez kadrowania. Jeśli postać się przesunie, zmieni pozę albo róż przestanie być czysty, wygeneruj
+jeszcze raz zamiast poprawiać.
 
-## 3. Lista obrazów i priorytety
+## 3. NPC i wrogowie (zasada Arka, 22.12)
 
-Nazwy plików dla wyników (Claude zapisze je w `zrodla/`).
+- Każdy NPC ma **własną kartę z własnym tłem** (jak giermek z drzewem).
+- NPC mogą trzymać narzędzia i broń w rękach; **wrogowie trzymają broń w rękach zawsze**.
+- Styl wszystkich postaci = `arkusz_stylu.jpg`; ten obraz idzie jako referencja stylu do promptów na nowe postacie.
+  Grafiki NPC i wrogów robią osobne wątki, ten plik dotyczy giermka.
 
-### Priorytet 1: fundament (bez tego nic nie złożymy)
-| # | Obraz | Wejście (wgrać do Nano Banana) | Wynik |
-|---|---|---|---|
-| 1 | Giermek w tunice na różu | `wzor-miecz-tarcza.png` | `giermek-tunika-roz.png` |
-| 2 | Golas na różu | wynik 1 | `golas-roz.png` |
-| 3 | Scena pusta (drzewo bez giermka i oręża) | `wzor-topor.png` | `scena-pusta.png` |
+## 4. Lista obrazów giermka i priorytety
 
-### Priorytet 2: start prologu (bez nowych obrazów)
+### Gotowe
 | Rzecz | Slot | Skąd |
 |---|---|---|
-| Stara tunika („stara szmata”, przedmiot fabularny) | tors | wycina Claude z obrazu 1 (różnica z golasem, do linii pasa i rąbka) |
-| Znoszone portki i trzewiki | buty | wycina Claude z obrazu 1 (spodnie + buty) |
-| Gołe ręce | rękawice | brak warstwy |
-| Goła głowa | głowa | brak warstwy |
+| Baza (golas) | ciało | `giermek_bazowy.jpg`, na różu `giermek_bazowy_roz.png` |
+| Tło karty | — | `drzewo_puste.jpg` |
+| Stara tunika („stara szmata”, potem przedmiot fabularny) | tors | `../warstwy/baza-tunika.png`, Claude oddzieli tors od spodni i butów |
+| Znoszone portki i trzewiki | buty | z tej samej tuniki |
+| Gołe ręce, goła głowa | rękawice, głowa | brak warstwy |
 
-Jeśli tunika ma wyglądać biedniej (łaty, postrzępiony rąbek), to jedna edycja obrazu 1 (prompt 1b), zanim powstanie golas.
-
-### Priorytet 3: szmaty po zbirach (poziom 0, wybór po walce)
+### Priorytet 1: szmaty po zbirach (poziom 0, wybór po walce)
 **Propozycja** zestawu do wyboru. Trzy zbroje do wyboru odpowiadają trzem stylom gry, nakrycie głowy
 dochodzi razem ze zbroją, buty i rękawice to dodatkowy łup.
 
@@ -84,54 +111,37 @@ dochodzi razem ze zbroją, buty i rękawice to dodatkowy łup.
 | 10 | Wysokie łatane buty zbója z wełnianymi portkami | buty | każdy zbój | lepsze od trzewików |
 | 11 | Skórzane rękawice bez palców | rękawice | każdy zbój | pierwsze rękawice |
 
-### Priorytet 4: dalsze rodzaje (po prologu, kolejność do ustalenia)
+### Priorytet 2: dalsze rodzaje (po prologu, kolejność do ustalenia)
 - Tors: czysta przeszywanica (od krawca), skórznia, kolczuga z tuniką na wierzch,
   **Rynsztunek Dobromira** (napierśnik na kolczudze, unikat z juk; razem z hełmem).
 - Głowa: kapalin, hełm stożkowy z nosalem, kaptur kolczy, **hełm Dobromira**.
 - Buty: buty jeździeckie do kolan, buty z nogawicami kolczymi.
 - Rękawice: rycerskie z mankietem, kolcze.
 
-Razem: 3 obrazy fundamentu, 8 obrazów szmat po zbirach (priorytet 3), ok. 11 dalszych. Prompty do
-priorytetu 4 dopiszę, gdy przyjdzie na nie kolej.
+Razem: 8 obrazów szmat po zbirach (priorytet 1), ok. 11 dalszych. Prompty do
+priorytetu 2 dopiszę, gdy przyjdzie na nie kolej.
 
-## 4. Prompty (po angielsku, do wklejenia)
-
-### Prompt 1: giermek na różu
-Wgraj: `wzor-miecz-tarcza.png`.
-> Keep the boy (the squire) exactly as he is: same pixels, same position, same size and the same pose, every part of him including his hair, face, hands, belt, trousers and boots. Replace everything else (the tree, the leaves, the gray sky, the ground, the grass, the sword and the shield) with one solid flat color #FF00FF. Do not change the canvas size and do not crop. No shadow under his feet, no gradients, no glow, no anti-aliasing at the edges.
-
-### Prompt 1b (opcjonalnie): biedniejsza stara tunika
-Wgraj: wynik promptu 1.
-> Edit this image. Keep the boy, his face, hair, pose, hands, proportions, pixel size, canvas size and the solid magenta #FF00FF background EXACTLY the same, pixel for pixel. Only make his blue tunic look old and poor: two or three small patches of a different faded cloth, a frayed, slightly uneven hem and a small tear on one sleeve. Do not change the shape or outline of the tunic, the colors of the trousers and boots, or anything else. Hard pixel edges, no anti-aliasing, no blur.
-
-### Prompt 2: golas na różu
-Wgraj: wynik promptu 1 (albo 1b).
-> Edit this image. Keep the boy's head, face, hair, pose, the position of his arms, hands, legs and feet, his body proportions, the pixel size, the canvas size and the solid magenta #FF00FF background EXACTLY the same. Only remove his clothes: no tunic, no sleeves, no belt, no trousers, no boots. Show a slim young male body with a bare chest, bare arms, bare legs and bare feet, wearing only short plain off-white linen underpants. Skin tone the same as his face and hands. The body must stay inside the outline the clothes had. No accessories, no shadow. Hard pixel edges, no anti-aliasing, no blur.
-
-### Prompt 3: scena pusta
-Wgraj: `wzor-topor.png`.
-> Edit this image. Remove the boy (the squire) and the axe completely. Where they were, continue the scene so it matches the surrounding pixels: the tree trunk with its bark and roots, the gray background and the ground with small grass tufts. Do not change anything else: the same tree, leaves, branches and ground, the same pixel size, canvas size and framing. Nothing new in the scene: no person, no weapon, no shield, no objects. Hard pixel edges, no anti-aliasing, no blur.
+## 5. Prompty (po angielsku, do wklejenia)
 
 ### Prompty 4–11: rzeczy na golasie
-Wgraj za każdym razem: `golas-roz.png` (wynik promptu 2). Jedna rzecz na obraz. Wklej szablon i wstaw opis z tabeli w miejsce `[RZECZ]`.
+Na początku każdego: **Dołącz do Gemini: `giermek_bazowy_roz`**. Jedna rzecz na obraz, wynik zapisz jako `giermek_<rzecz>` (nazwa w tabeli). Wklej szablon i wstaw opis z tabeli w miejsce `[RZECZ]`.
 
 > Edit this image. Keep the boy, his face, hair, body, pose, the position of his arms, hands, legs and feet, his proportions, the pixel size, the canvas size and the solid magenta #FF00FF background EXACTLY the same, pixel for pixel. Only add one item of clothing: [RZECZ]. Every part of the body that this item does not cover stays exactly as it is now. No weapon, no shield, no other clothing or accessories. The same pixel-art style and pixel size as the boy, light from the upper left, a dark outline like his. Hard pixel edges, no anti-aliasing, no blur, no shadow on the background.
 
-| # | `[RZECZ]` |
+| # i nazwa wyniku | `[RZECZ]` |
 |---|---|
-| 4 przeszywanica | a worn, dirty padded quilted jacket (gambeson) of faded off-white linen with vertical quilting lines, reaching to mid-thigh, with long padded sleeves ending at the wrists, a few torn holes with stuffing showing, a frayed hem, some dark stains, tied at the waist with a plain rope |
-| 5 kaftan | a scuffed, patched sleeveless brown leather jerkin laced at the front with a leather thong, reaching to the hips, worn over a coarse undyed gray linen shirt with long sleeves ending at the wrists, with two mismatched patches and a cracked old leather belt |
-| 6 kożuszek | a ragged sleeveless sheepskin vest with the matted, dirty off-white fleece on the outside, reaching to the hips, worn over a coarse brown wool shirt with long sleeves ending at the wrists and frayed cuffs, tied with a plain leather strap |
-| 7 kaptur | a coarse dark-brown wool hood pulled up over the hair, with a short cape over the shoulders and frayed edges; the whole face stays visible |
-| 8 czepiec | a dirty cream quilted linen arming cap covering the hair and ears, tied under the chin with two strings; the whole face stays visible |
-| 9 kołpak | a shabby round gray felt cap with a turned-up brim, sitting on top of the head with some hair showing below it; the whole face stays visible |
-| 10 buty | worn, patched brown leather boots reaching just below the knee, tied with leather straps, and loose faded dark-gray wool trousers tucked into them, with a patch on one knee; the trousers reach up to the waist and cover the underpants |
-| 11 rękawice | a pair of worn brown leather work gloves with the fingertips cut off and short cuffs at the wrists, scuffed and darkened; the fingers keep exactly the same position |
+| 4 przeszywanica, `giermek_przeszywanica` | a worn, dirty padded quilted jacket (gambeson) of faded off-white linen with vertical quilting lines, reaching to mid-thigh, with long padded sleeves ending at the wrists, a few torn holes with stuffing showing, a frayed hem, some dark stains, tied at the waist with a plain rope |
+| 5 kaftan, `giermek_kaftan` | a scuffed, patched sleeveless brown leather jerkin laced at the front with a leather thong, reaching to the hips, worn over a coarse undyed gray linen shirt with long sleeves ending at the wrists, with two mismatched patches and a cracked old leather belt |
+| 6 kożuszek, `giermek_kozuszek` | a ragged sleeveless sheepskin vest with the matted, dirty off-white fleece on the outside, reaching to the hips, worn over a coarse brown wool shirt with long sleeves ending at the wrists and frayed cuffs, tied with a plain leather strap |
+| 7 kaptur, `giermek_kaptur` | a coarse dark-brown wool hood pulled up over the hair, with a short cape over the shoulders and frayed edges; the whole face stays visible |
+| 8 czepiec, `giermek_czepiec` | a dirty cream quilted linen arming cap covering the hair and ears, tied under the chin with two strings; the whole face stays visible |
+| 9 kołpak, `giermek_kolpak` | a shabby round gray felt cap with a turned-up brim, sitting on top of the head with some hair showing below it; the whole face stays visible |
+| 10 buty, `giermek_buty_zboja` | worn, patched brown leather boots reaching just below the knee, tied with leather straps, and loose faded dark-gray wool trousers tucked into them, with a patch on one knee; the trousers reach up to the waist and cover the underpants |
+| 11 rękawice, `giermek_rekawice_bez_palcow` | a pair of worn brown leather work gloves with the fingertips cut off and short cuffs at the wrists, scuffed and darkened; the fingers keep exactly the same position |
 
-## 5. Kolejność pracy
+## 6. Kolejność pracy
 
-1. Arek: prompty 1, 2 i 3 (1 i 3 można równolegle). Claude sprawdza zgodność pozy co do piksela i siatkę,
-   wycina starą tunikę i portki z trzewikami (priorytet 2) i składa pierwszą kartę w artefakcie.
-2. Arek ocenia; potem prompty 4–11 w dowolnej kolejności. Claude wycina każdą rzecz i dokłada do podglądu
-   (wszystkie zestawienia tors × głowa × buty × rękawice w jednym artefakcie).
+1. Arek: prompty 4–11, zaczynając od 4 (przeszywanica). Claude sprawdza zgodność pozy co do piksela,
+   wycina rzecz i dokłada do podglądu karty (wszystkie zestawienia tors × głowa × buty × rękawice w artefakcie).
+2. Arek ocenia; poprawki tylko przez ponowne generowanie.
 3. Dopiero po akceptacji wyglądu: warstwy do gry (osobny krok, ze zmianą kodu karty).
