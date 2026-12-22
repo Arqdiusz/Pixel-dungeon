@@ -64,7 +64,7 @@ pikselach (ok. 83×260), a drzewo jest zmniejszone do tej samej wielkości pikse
 już tak siedzą.
 
 **Warstwy karty od tyłu:** tło (drzewo) → broń podręczna → broń → tarcza → korona drzewa → **giermek**.
-**Giermek od spodu:** golas → buty ze spodniami → tors → rękawice → głowa.
+**Giermek od spodu:** ciało łyse → buty ze spodniami → tors → dłonie albo rękawice → włosy → nakrycie głowy → twarz (szczegóły w [`WARSTWY.md`](WARSTWY.md)).
 
 **Metoda dla rzeczy:** Arek wgrywa `giermek_bazowy` (szare tło) i dokłada jedną rzecz na obraz. Claude wycina
 warstwę z różnicy z bazą (poza ta sama co do piksela), a granicę z tłem wyznacza ciemny kontur: wszystko
@@ -126,8 +126,25 @@ priorytetu 2 dopiszę, gdy przyjdzie na nie kolej.
 
 ## 5. Prompty (po angielsku, do wklejenia)
 
-### Prompty 4–11: rzeczy na golasie
-Na początku każdego: **Dołącz do Gemini: `giermek_bazowy`**. Jedna rzecz na obraz, wynik zapisz jako `giermek_<rzecz>` (nazwa w tabeli). Wklej szablon i wstaw opis z tabeli w miejsce `[RZECZ]`.
+Model warstw, kolejność i umowa dla obrazów: [`WARSTWY.md`](WARSTWY.md). Każda rzecz to dwa obrazy:
+na giermku (`giermek_<rzecz>`) i sama rzecz (`rzecz_<rzecz>`, ikona i karta przedmiotu).
+
+### S1: łysy giermek
+**Dołącz do Gemini: `giermek_bazowy`**. Zapisz jako `giermek_lysy`.
+> Edit this image. Keep the boy, his face, eyebrows, ears, body, pose, the position of his arms, hands, legs and feet, his proportions, the pixel size, the canvas size and the flat plain gray background EXACTLY the same, pixel for pixel. Only remove all of his hair: make him completely bald, with a smooth natural bald head in the same skin tone as his face, the skull a little smaller than the outline his hair had (no hair volume). The eyebrows stay. A clear dark outline around the head like the rest of his body. Hard pixel edges, no anti-aliasing, no blur, no shadow on the background.
+
+### S2: same dłonie
+**Dołącz do Gemini: `giermek_bazowy`**. Zapisz jako `giermek_dlonie`.
+> Keep only the boy's two hands, from the wrists down to the fingertips, exactly as they are: same pixels, same position, same size. Replace everything else (the head, the body, the arms above the wrists, the legs and the underwear) with the same flat plain gray as the background. Where his left hand touches his thigh, keep the whole hand with its own dark outline. No shadows, no gradients, no anti-aliasing, no blur.
+
+### R: sama rzecz (ikona i karta przedmiotu), dla każdej rzeczy
+**Dołącz do Gemini: `giermek_<rzecz>`** (oryginał z Gemini, nie wycięty). Zapisz jako `rzecz_<rzecz>`.
+W miejsce `[NAZWA]` wpisz krótką nazwę rzeczy po angielsku (np. `padded gambeson`, `wool hood`).
+> Remove the boy completely: his head, hair, skin, hands, legs and underwear. Keep only the [NAZWA] exactly as it is: same pixels, same position, same size and the same shape. Where the boy's body was visible through its openings (the collar, the ends of the sleeves, the hem, the face opening), draw the inside of the [NAZWA] in darker shades of its own colors. Flat plain gray background everywhere else. A clear dark outline, hard pixel edges, no anti-aliasing, no blur, no shadow.
+
+
+### Prompty 4–12: rzeczy na giermku
+Na początku każdego: **Dołącz do Gemini: `giermek_bazowy`**, a dla nakryć głowy (7–9) **`giermek_lysy`**. Jedna rzecz na obraz, wynik zapisz jako `giermek_<rzecz>` (nazwa w tabeli). Wklej szablon i wstaw opis z tabeli w miejsce `[RZECZ]`.
 
 > Edit this image. Keep the boy, his face, hair, body, pose, the position of his arms, hands, legs and feet, his proportions, the pixel size, the canvas size and the flat plain gray background EXACTLY the same, pixel for pixel. Only add one item of clothing: [RZECZ]. Every part of the body that this item does not cover stays exactly as it is now. The item has a clear, continuous dark outline, darker than the item itself, everywhere it touches the gray background, like the boy's own outline, so it never blends into the background. No weapon, no shield, no other clothing or accessories. The same pixel-art style and pixel size as the boy, light from the upper left. Hard pixel edges, no anti-aliasing, no blur, no shadow on the background.
 
@@ -152,7 +169,7 @@ Skrypty: `skrypty/siatka.py` (siatka → natywne piksele), `skrypty/wytnij_tors.
 
 ## 6. Kolejność pracy
 
-1. Arek: prompty 4–11, zaczynając od 4 (przeszywanica). Claude sprawdza zgodność pozy co do piksela i ciągłość konturu,
+1. Arek: szablony S1 i S2, potem prompty 4–12 i do każdej rzeczy prompt R. Claude sprawdza zgodność pozy co do piksela i ciągłość konturu,
    wycina rzecz i dokłada do podglądu karty (wszystkie zestawienia tors × głowa × buty × rękawice w artefakcie).
 2. Arek ocenia; poprawki tylko przez ponowne generowanie.
 3. Dopiero po akceptacji wyglądu: warstwy do gry (osobny krok, ze zmianą kodu karty).

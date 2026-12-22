@@ -1,0 +1,71 @@
+# Model warstw giermka (karta postaci i EQ)
+
+Projekt z 22.12.2026 na prośbę Arka: z jednej bazy robimy elementy nakładane warstwami, a każda rzecz od razu
+daje też grafikę do EQ (ikona i karta przedmiotu). Kod gry bez zmian. Plan obrazów i prompty: [`PLAN.md`](PLAN.md).
+
+## 1. Warstwy od spodu
+
+| # | Warstwa | Skąd | Uwagi |
+|---|---|---|---|
+| 1 | **Ciało łyse** | `giermek_lysy` (prompt S1) | skóra, gacie, uszy, twarz; bez włosów |
+| 2 | **Buty ze spodniami** (slot „buty”) | `giermek_<buty>` na `giermek_bazowy` | buty decydują o spodniach; spodnie zawsze od pasa |
+| 3 | **Tors** (slot „tors”) | `giermek_<tors>` na `giermek_bazowy` | klatka, ręce do nadgarstka, pas razem z torsem |
+| 4 | **Dłonie** albo **rękawice** (slot „rękawice”) | `giermek_dlonie` (prompt S2) albo `giermek_<rekawice>` | zawsze nad torsem, więc rękaw nigdy nie ucina dłoni |
+| 5 | **Włosy** | `giermek_bazowy` minus `giermek_lysy` (wycina Claude) | tylko gdy nakrycie ich nie chowa (goła głowa, kołpak, czapka) |
+| 6 | **Nakrycie głowy** (slot „głowa”) | `giermek_<nakrycie>` na `giermek_lysy` | kaptur, czepiec, kołpak, hełm |
+| 7 | **Twarz** | owal twarzy z `giermek_bazowy` (wycina Claude) | wkładana na nakrycie, więc twarz zawsze ta sama |
+| 8 | **Przód nakrycia** (opcjonalnie) | część nakrycia leżąca na owalu twarzy | np. nosal hełmu, brzeg kaptura kolczego; reszta nakrycia pod twarzą |
+
+Pas z 3 fiolkami i 3 talizmanami nie jest osobną warstwą: każdy tors ma swój pas (sznurek, rzemień).
+
+Każda warstwa to PNG 240×320 z przezroczystością, w kadrze bazy (ten sam punkt 0,0). Złożenie = nałożenie
+po kolei, bez przesuwania. Na kartę idzie całość 1:1 (ok. 83×260), drzewo pod spodem (`PLAN.md`, sekcja 2).
+
+## 2. Umowa dla każdego obrazu (żeby warstwy do siebie pasowały)
+
+Wszystkie obrazy powstają z jednej bazy i mają tę samą pozę co do piksela. Dodatkowo:
+
+- **Tors**: rękawy kończą się na nadgarstku, tuż nad dłonią (dłoń leży wyżej w warstwach i przykryje
+  brzeg rękawa); dół sięga co najmniej bioder i zakrywa górę spodni; kołnierz nie zasłania brody.
+  Dłoni, głowy i nóg poniżej rąbka nie zmieniamy.
+- **Buty ze spodniami**: spodnie od pasa w górę zakrywają gacie w całości (tors i tak przykryje górę).
+- **Nakrycie głowy**: generowane na łysym, żeby dopasowało się do kształtu czaszki i nic nie wystawało.
+  Owal twarzy zostaje odsłonięty. Może sięgać na barki (pelerynka kaptura), bo leży nad torsem.
+- **Rękawice**: zastępują dłonie, sięgają kawałek na rękaw (mankiet).
+- **Wszystko**: wyraźny, ciągły ciemny kontur na styku z szarym tłem (decyzja Arka z 11:25).
+
+## 3. Jedna rzecz = dwa obrazy
+
+1. **Na giermku** (`giermek_<rzecz>`): rzecz założona na bazę. Z niego Arek wycina element (PNG z
+   przezroczystością, pełny kadr), a Claude robi z niego warstwę: zgarnia siatkę, dopasowuje do bazy,
+   zostawia tylko to, co należy do rzeczy (bez skóry i włosów bazy).
+2. **Sama rzecz** (`rzecz_<rzecz>`): ten sam obraz, z którego Gemini usuwa chłopca, a rzecz zostaje
+   w tym samym miejscu, z dorysowanym środkiem (wnętrze kołnierza, rękawów, kaptura). To jest **ikona w EQ
+   i grafika na karcie przedmiotu**. Do warstwy się nie nadaje, bo wnętrze kołnierza przykryłoby szyję.
+
+## 4. Szablony z bazy (raz, na start)
+
+| Kod | Plik wyniku | Wejście | Co robi |
+|---|---|---|---|
+| S1 | `giermek_lysy` | `giermek_bazowy` | ta sama postać bez włosów: podstawa nakryć głowy i warstwa ciała |
+| S2 | `giermek_dlonie` | `giermek_bazowy` | same dłonie od nadgarstka na szarym tle; lewa dłoń leży na udzie, więc tylko generator czysto ją oddzieli |
+| — | włosy, twarz | wycina Claude z S1 i bazy | włosy = różnica bazy i łysego; twarz = owal od brwi do brody, bez uszu |
+
+Prompty S1 i S2 są w `PLAN.md`, sekcja 5.
+
+## 5. Opis rzeczy w danych (do wdrożenia później)
+
+Każda rzecz dostaje wpis, np.:
+```
+{ slot: 'glowa', id: 'kaptur_welniany', warstwa: 'glowa-kaptur.png', przod: null,
+  ikona: 'rzecz-kaptur.png', wlosy: false }
+```
+`wlosy` mówi, czy przy tym nakryciu rysować warstwę włosów; `przod` to opcjonalna warstwa 8. Poziom 0–3
+nie zmienia pliku, tylko poświatę w EQ.
+
+## 6. Co już jest
+
+- Baza `giermek_bazowy` = `../zrodla/golas.jpg` (240×320 natywnie).
+- Przeszywanica: warstwa `warstwy/przeszywanica.png` zgodna z modelem (rękawy do nadgarstka, dłonie z bazy).
+- Stara tunika: `../warstwy/baza-tunika.png`, do rozdzielenia na tors oraz portki z trzewikami (portki
+  będą z promptu 12, bo w tunice ich góra jest zakryta).
