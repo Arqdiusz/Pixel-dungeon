@@ -4,7 +4,7 @@ Plan obrazów giermka do **karty postaci** (giermek przed drzewem, oręż oparty
 Arek generuje obrazy w Nano Banana (Gemini) według promptów z tego pliku, Claude tnie je na warstwy i składa.
 Zatwierdzone są ustalenia z sekcji 1. Wszystko oznaczone **propozycja** czeka na zdanie Arka.
 
-Powiązane: [`../USTALENIA.md`](../USTALENIA.md) (metoda różu, stara poza z bronią w dłoni),
+Powiązane: [`../USTALENIA.md`](../USTALENIA.md) (stara poza z bronią w dłoni i metoda różu, tu zastąpiona szarym tłem),
 `design/OREZ.md` sekcja 6.1 (oręż na pniu, PR #71), `design/PROLOG.md` (PR #72),
 `design/EQ-GIERMEK.md` (cechy, rzemieślnicy).
 
@@ -34,8 +34,7 @@ Pliki w `zrodla/`:
 | Plik | Co to | Do czego |
 |---|---|---|
 | `arkusz_stylu.jpg` | arkusz 6 postaci (giermek, rycerz-mistrz, dziewczyna, osiłek z młotem, wilk, dzik) | **kierunek stylu całej gry**; drugi obraz w promptach na nowe postacie |
-| `giermek_bazowy.jpg` (kopia `../zrodla/golas.jpg`) | goły giermek w krótkich gaciach, 1728×2304, siatka 7,2 px → 240×320 | **baza do ubierania** (także łysy i inne szablony) |
-| `giermek_bazowy_roz.png` | ta sama baza z tłem zalanym czystym różem #FF00FF (zrobione kodem, poza i piksele bez zmian) | **to wgrywasz do Nano Banana** przy każdej rzeczy |
+| `giermek_bazowy.jpg` (kopia `../zrodla/golas.jpg`) | goły giermek w krótkich gaciach, 1728×2304, siatka 7,2 px → 240×320 | **baza do ubierania** (także łysy i inne szablony); **to wgrywasz do Gemini przy każdej rzeczy** |
 | `drzewo_puste.jpg` | drzewo bez niczego (1K, 756×1344) | tło karty |
 | `drzewo_miecz_tarcza.jpg` | to samo drzewo z mieczem i tarczą | wzór oparcia oręża (`OREZ.md` 6.1) |
 | `giermek_na_drzewie_miecz_tarcza.png`, `giermek_na_drzewie_topor.png` | giermek w tunice na tle drzewa | wzór wyglądu całej karty |
@@ -49,14 +48,15 @@ dostają nazwy według tego samego wzoru (`giermek_<rzecz>`, np. `giermek_przesz
 |---|---|
 | `arkusz_stylu` | `arkusz_stylu.jpg` |
 | `giermek_bazowy` | `giermek_bazowy.jpg` |
-| `giermek_bazowy_roz` | `giermek_bazowy_roz.png` (do pobrania z repo albo z wiadomości w wątku) |
 | `drzewo_puste` | `drzewo_puste.jpg` |
 | `drzewo_miecz_tarcza` | `drzewo_miecz_tarcza.jpg` |
 | `giermek_na_drzewie_miecz_tarcza` | `giermek_na_drzewie_miecz_tarcza.png` |
 | `giermek_na_drzewie_topor` | `giermek_na_drzewie_topor.png` |
 
-Zmiana wobec pierwszej wersji planu: golasa nie generujemy z obrazu z drzewem, bo Arek ma bazę.
-Kroki „giermek na różu”, „golas na różu” i „scena pusta” odpadają; różowe tło bazy zrobiłem kodem.
+Zmiany wobec pierwszej wersji planu: golasa i pustego drzewa nie generujemy, bo Arek ma oba.
+**Róż odpada (decyzja Arka, 22.12, 11:25):** przy wycinaniu z różu na krawędziach zostają różowe przebicia,
+widoczne po nałożeniu, a szarość na krawędziach znika. Zostaje **płaskie szare tło jak w `giermek_bazowy`**,
+a warunkiem jest **wyraźny ciemny kontur** postaci, ubioru i broni.
 
 **Składanie karty (sprawdzone, `podglad/karta-proba.png`):** giermek wchodzi na kartę 1:1 w swoich
 pikselach (ok. 83×260), a drzewo jest zmniejszone do tej samej wielkości piksela. Karta ma wtedy natywnie
@@ -66,8 +66,11 @@ już tak siedzą.
 **Warstwy karty od tyłu:** tło (drzewo) → broń podręczna → broń → tarcza → korona drzewa → **giermek**.
 **Giermek od spodu:** golas → buty ze spodniami → tors → rękawice → głowa.
 
-**Metoda dla rzeczy:** Arek wgrywa `giermek_bazowy_roz.png` i dokłada jedną rzecz na obraz. Claude wycina warstwę
-z różnicy z golasem (poza jest ta sama co do piksela) i zgarnia ją do siatki 240×320. Ikona rzeczy w EQ =
+**Metoda dla rzeczy:** Arek wgrywa `giermek_bazowy` (szare tło) i dokłada jedną rzecz na obraz. Claude wycina
+warstwę z różnicy z bazą (poza ta sama co do piksela), a granicę z tłem wyznacza ciemny kontur: wszystko
+wewnątrz zamkniętego konturu należy do warstwy, nawet gdy ma kolor tła. Wcześniej szarą broń na szarym tle
+trzeba było łatać ręcznie, więc rzeczy szare i metalowe (kolczuga, hełm, ostrza, szara wełna) mają w prompcie
+osobne zdanie o ciemnym, nieprzerwanym konturze. Całość zgarniana do siatki 240×320. Ikona rzeczy w EQ =
 ta sama warstwa przycięta do zawartości.
 
 **Jakość w Nano Banana:** Arek generuje w 1K. Wtedy piksel gry ma ok. 3,6 px obrazu i da się go zgarnąć,
@@ -75,7 +78,7 @@ ale krawędzie są mniej pewne. Jeśli przy ubiorze jest do wyboru 2K, lepiej 2K
 i bronie). Tło i oręż przy drzewie w 1K wystarczą.
 
 **Zasady przy każdym obrazie:** „edytuj ten obraz” na wskazanym pliku, wynik w tych samych proporcjach (3:4
-pion), bez kadrowania. Jeśli postać się przesunie, zmieni pozę albo róż przestanie być czysty, wygeneruj
+pion), bez kadrowania. Jeśli postać się przesunie, zmieni pozę albo tło przestanie być płaskie i szare, wygeneruj
 jeszcze raz zamiast poprawiać.
 
 ## 3. NPC i wrogowie (zasada Arka, 22.12)
@@ -90,7 +93,7 @@ jeszcze raz zamiast poprawiać.
 ### Gotowe
 | Rzecz | Slot | Skąd |
 |---|---|---|
-| Baza (golas) | ciało | `giermek_bazowy.jpg`, na różu `giermek_bazowy_roz.png` |
+| Baza (golas) | ciało | `giermek_bazowy.jpg` |
 | Tło karty | — | `drzewo_puste.jpg` |
 | Stara tunika („stara szmata”, potem przedmiot fabularny) | tors | `../warstwy/baza-tunika.png`, Claude oddzieli tors od spodni i butów |
 | Znoszone portki i trzewiki | buty | z tej samej tuniki |
@@ -124,9 +127,9 @@ priorytetu 2 dopiszę, gdy przyjdzie na nie kolej.
 ## 5. Prompty (po angielsku, do wklejenia)
 
 ### Prompty 4–11: rzeczy na golasie
-Na początku każdego: **Dołącz do Gemini: `giermek_bazowy_roz`**. Jedna rzecz na obraz, wynik zapisz jako `giermek_<rzecz>` (nazwa w tabeli). Wklej szablon i wstaw opis z tabeli w miejsce `[RZECZ]`.
+Na początku każdego: **Dołącz do Gemini: `giermek_bazowy`**. Jedna rzecz na obraz, wynik zapisz jako `giermek_<rzecz>` (nazwa w tabeli). Wklej szablon i wstaw opis z tabeli w miejsce `[RZECZ]`.
 
-> Edit this image. Keep the boy, his face, hair, body, pose, the position of his arms, hands, legs and feet, his proportions, the pixel size, the canvas size and the solid magenta #FF00FF background EXACTLY the same, pixel for pixel. Only add one item of clothing: [RZECZ]. Every part of the body that this item does not cover stays exactly as it is now. No weapon, no shield, no other clothing or accessories. The same pixel-art style and pixel size as the boy, light from the upper left, a dark outline like his. Hard pixel edges, no anti-aliasing, no blur, no shadow on the background.
+> Edit this image. Keep the boy, his face, hair, body, pose, the position of his arms, hands, legs and feet, his proportions, the pixel size, the canvas size and the flat plain gray background EXACTLY the same, pixel for pixel. Only add one item of clothing: [RZECZ]. Every part of the body that this item does not cover stays exactly as it is now. The item has a clear, continuous dark outline, darker than the item itself, everywhere it touches the gray background, like the boy's own outline, so it never blends into the background. No weapon, no shield, no other clothing or accessories. The same pixel-art style and pixel size as the boy, light from the upper left. Hard pixel edges, no anti-aliasing, no blur, no shadow on the background.
 
 | # i nazwa wyniku | `[RZECZ]` |
 |---|---|
@@ -141,7 +144,7 @@ Na początku każdego: **Dołącz do Gemini: `giermek_bazowy_roz`**. Jedna rzecz
 
 ## 6. Kolejność pracy
 
-1. Arek: prompty 4–11, zaczynając od 4 (przeszywanica). Claude sprawdza zgodność pozy co do piksela,
+1. Arek: prompty 4–11, zaczynając od 4 (przeszywanica). Claude sprawdza zgodność pozy co do piksela i ciągłość konturu,
    wycina rzecz i dokłada do podglądu karty (wszystkie zestawienia tors × głowa × buty × rękawice w artefakcie).
 2. Arek ocenia; poprawki tylko przez ponowne generowanie.
 3. Dopiero po akceptacji wyglądu: warstwy do gry (osobny krok, ze zmianą kodu karty).

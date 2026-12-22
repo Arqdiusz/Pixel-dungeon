@@ -51,7 +51,7 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 
 **Ekwipunek i cechy giermka** (projekt 21.12, bez zmian w grze)
 - `design/EQ-GIERMEK.md`: audyt, cechy Siła i Koncentracja, broń przekuwana u kowala z biegłością, ubiór jako jeden slot, pas (3 talizmany, 1–2 pierścienie, 3 mikstury bez tury, po 3 sztuki, 3 jakości), uzupełnianie mikstur, lista grafik. Czeka na decyzje Arka (sekcja 8).
-- Karta postaci (22.12): giermek przed drzewem, plan grafik i prompty Nano Banana w `design/giermek/karta/PLAN.md` (referencje Arka pod stałymi nazwami z Dysku, baza na różu i próba karty gotowe; teraz szmaty po zbirach: 3 torsy, 3 nakrycia głowy, buty, rękawice). Czeka na pierwsze obrazy od Arka.
+- Karta postaci (22.12): giermek przed drzewem, plan grafik i prompty Nano Banana w `design/giermek/karta/PLAN.md` (referencje Arka pod stałymi nazwami z Dysku, szare tło z ciemnym konturem zamiast różu, próba karty gotowa; teraz szmaty po zbirach: 3 torsy, 3 nakrycia głowy, buty, rękawice). Czeka na pierwsze obrazy od Arka.
 
 **Do oceny przez użytkownika na telefonie**
 - Okno rozmowy v45 (wysokość kadru, długie listy odpowiedzi w sklepach NPC).
