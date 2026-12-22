@@ -127,7 +127,7 @@ priorytetu 2 dopiszę, gdy przyjdzie na nie kolej.
 ## 5. Prompty (po angielsku, do wklejenia)
 
 Model warstw, kolejność i umowa dla obrazów: [`WARSTWY.md`](WARSTWY.md). Każda rzecz to dwa obrazy:
-na giermku (`giermek_<rzecz>`) i sama rzecz (`rzecz_<rzecz>`, ikona i karta przedmiotu).
+na giermku (`giermek_<rzecz>`) i sama rzecz (`EQ_<rzecz>`, ikona i karta przedmiotu).
 
 ### S1: łysy giermek
 **Dołącz do Gemini: `giermek_bazowy`**. Zapisz jako `giermek_lysy`.
@@ -138,7 +138,7 @@ na giermku (`giermek_<rzecz>`) i sama rzecz (`rzecz_<rzecz>`, ikona i karta prze
 > Keep only the boy's two hands, from the wrists down to the fingertips, exactly as they are: same pixels, same position, same size. Replace everything else (the head, the body, the arms above the wrists, the legs and the underwear) with the same flat plain gray as the background. Where his left hand touches his thigh, keep the whole hand with its own dark outline. No shadows, no gradients, no anti-aliasing, no blur.
 
 ### R: sama rzecz (ikona i karta przedmiotu), dla każdej rzeczy
-**Dołącz do Gemini: `giermek_<rzecz>`** (oryginał z Gemini, nie wycięty). Zapisz jako `rzecz_<rzecz>`.
+**Dołącz do Gemini: `giermek_<rzecz>`** (oryginał z Gemini, nie wycięty). Zapisz jako `EQ_<rzecz>`.
 W miejsce `[NAZWA]` wpisz krótką nazwę rzeczy po angielsku (np. `padded gambeson`, `wool hood`).
 > Remove the boy completely: his head, hair, skin, hands, legs and underwear. Keep only the [NAZWA] exactly as it is: same pixels, same position, same size and the same shape. Where the boy's body was visible through its openings (the collar, the ends of the sleeves, the hem, the face opening), draw the inside of the [NAZWA] in darker shades of its own colors. Flat plain gray background everywhere else. A clear dark outline, hard pixel edges, no anti-aliasing, no blur, no shadow.
 

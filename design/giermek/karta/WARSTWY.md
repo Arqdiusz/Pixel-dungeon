@@ -40,7 +40,7 @@ Wszystkie obrazy powstają z jednej bazy i mają tę samą pozę co do piksela. 
 1. **Na giermku** (`giermek_<rzecz>`): rzecz założona na bazę. Z niego Arek wycina element (PNG z
    przezroczystością, pełny kadr), a Claude robi z niego warstwę: zgarnia siatkę, dopasowuje do bazy,
    zostawia tylko to, co należy do rzeczy (bez skóry i włosów bazy).
-2. **Sama rzecz** (`rzecz_<rzecz>`): ten sam obraz, z którego Gemini usuwa chłopca, a rzecz zostaje
+2. **Sama rzecz** (`EQ_<rzecz>`): ten sam obraz, z którego Gemini usuwa chłopca, a rzecz zostaje
    w tym samym miejscu, z dorysowanym środkiem (wnętrze kołnierza, rękawów, kaptura). To jest **ikona w EQ
    i grafika na karcie przedmiotu**. Do warstwy się nie nadaje, bo wnętrze kołnierza przykryłoby szyję.
 
