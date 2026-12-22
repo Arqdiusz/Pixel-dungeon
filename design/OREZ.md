@@ -62,10 +62,10 @@ Pomysł Arka z 22.12: sprzęt po wrogach nie leży od razu jak ulał. Można go 
 
 | Poziom | Poświata w EQ | Statystyki | Kto robi | Koszt (wstępnie) |
 |---|---|---|---|---|
-| 0 **cudzy** | szara | −20% wszystkich bonusów (w dół), co najmniej −1 do głównej cechy | — (prosto z łupu) | — |
+| 0 **cudzy** (zatwierdzone, −20%) | szara | −20% wszystkich bonusów (w dół), co najmniej −1 do głównej cechy | — (prosto z łupu) | — |
 | 1 **na miarę** | zielona | pełne, jak w tabelach | każdy rzemieślnik: kowal (broń, tarcza, hełm), szewc albo krawiec (ubiór, buty, rękawice) | broń 5 monet, ubiór 10 monet + 1 skóra |
 | 2 | niebieska | broń +1 obr. i +1% parowania; ubiór i reszta wg EQ-GIERMEK | Gniewosz i wiejscy rzemieślnicy | 15 monet + 2 złomu (albo skóry) |
-| 3 | żółta | broń +2 obr., +2% parowania, cios −1 STA | tylko kowal grodowy albo mistrz płatnerz | 50 monet + 2 stali |
+| 3 | żółta | broń +2 obr., +2% parowania, cios −1 STA | tylko kowal grodowy albo mistrz płatnerz (nie u prostego kowala, zatwierdzone) | 50 monet + 2 stali |
 | unikat | fioletowa | stałe, bez poziomów | dopasowanie u grodowego albo mistrza, jeśli zdobyty po wrogu | 30 monet + materiał rzadki |
 
 - **Dlaczego 20%, nie 10%.** Liczby są małe, więc 10% znika po zaokrągleniu (miecz 3–6 dalej bije 3–5 albo 3–6). Przy 20% widać różnicę (miecz 2–5, parowanie 5% → 4%), a dopasowanie daje odczuwalne +25%. Więcej niż 20% zniechęcałoby do zakładania łupu w ogóle.
@@ -75,8 +75,10 @@ Pomysł Arka z 22.12: sprzęt po wrogach nie leży od razu jak ulał. Można go 
 
 Wybór lekki/ciężki robi się **wyborem broni**, a poziomy tylko ją wzmacniają.
 
-### 1.5. Broń podręczna w walce turowej: „okazja”
-Pytanie Arka: jak użyć małej broni jako dodatkowej akcji i z jakiej racji. Rekomendacja:
+### 1.5. Broń podręczna w walce turowej: „okazja” (zatwierdzone 22.12)
+Pytanie Arka: jak użyć małej broni jako dodatkowej akcji i z jakiej racji. Zasada okazji zatwierdzona; mechanika walki będzie jeszcze dopracowywana.
+
+Podręczne dzielą się na **dystansowe** (proca, toporek: okazja otwarcia) i **w zwarciu** (nóż, puginał: odsłona, unik, dobicie).
 
 **Zasada okazji.** Podręczna nie kosztuje tury tylko w chwili, którą główna broń i tak by zmarnowała. Takie chwile są trzy:
 
@@ -84,13 +86,14 @@ Pytanie Arka: jak użyć małej broni jako dodatkowej akcji i z jakiej racji. Re
 |---|---|---|---|
 | **Otwarcie** | pierwsza tura walki, gdy wróg jest 2 pola dalej lub więcej | proca, toporek | wróg dopiero nadbiega, główna broń go nie sięga, a ręka zdąży rzucić |
 | **Odsłona** | zaraz po udanym parowaniu | nóż, puginał | wróg po chybionym ciosie jest za blisko i odkryty: krótkie pchnięcie spod tarczy albo zza głowni |
+| **Unik** | wróg chybił, bo giermek zrobił unik (unik z Koncentracji, EQ-GIERMEK sekcja 3) | nóż, puginał | wróg przeleciał obok i jest odwrócony bokiem: kontratak ze **zdwojoną siłą** (pomysł Arka) |
 | **Dobicie** | wróg ogłuszony albo przewrócony (hak, obuch) | puginał, nóż | leżącego dźga się krótkim ostrzem w szczelinę, nie mieczem (stąd mizerykordia) |
 
-- **Raz na walkę** (biegłość 3 w rodzinie podręcznej broni: dwa razy).
+- **Raz na walkę.**
 - Kosztuje **STA** (nóż 3, puginał 4, proca i toporek 5), więc zmęczony giermek z okazji nie skorzysta.
 - **Poza okazją** podręczną można użyć jak zwykłej akcji, za całą turę (np. proca w uciekającego).
 - Toporek po rzucie leży na polu walki, wraca do pasa po walce. Proca strzela kamieniami (bez zapasu, jak łuk bez strzał).
-- Na karcie walki to osobny przycisk, który świeci tylko w okazji. Gracz od razu widzi, kiedy warto.
+- **Monit**: gdy pojawia się okazja, gra przypomina o niej (podświetlony przycisk podręcznej broni i krótki napis w kronice walki, np. „Wróg chybił! Okazja: nóż”). Po wykorzystaniu przycisk gaśnie do końca walki.
 
 Inne możliwości, gorsze: (B) zawsze za turę, wtedy nikt jej nie użyje; (C) darmowa co turę za STA, wtedy zamienia się w drugi atak i psuje balans.
 
@@ -308,11 +311,13 @@ Decyzja Arka 22.12: wrogów nie da się losować z części, bo każdą trzeba n
 | P10 | Bracia zakonni | miecz | tarcza trójkątna z czarnym krzyżem | hełm stożkowy, garnczkowy | 15 |
 | P11 | Rycerze-rabusie | miecz półtoraręczny albo nadziak | tarcza trójkątna z zatartym herbem | hełm z przyłbicą „psi pysk” | 10 |
 
-Razem ok. 213 postaci. Postacie nazwane (Brunon, komtur, Tatar z Szablą Kipczaka) robimy pojedynczo, nie w paczkach. W paczkach zbójów (P1–P5) około jednej trzeciej to kobiety (jak dziś w `bandit()`), w P6 kilka, w P7–P11 bez kobiet, chyba że Arek zdecyduje inaczej.
+| P12 | Banda kobieca („Wilczyce”, nazwa robocza) | kord, sulica, proca, łuk (mieszane) | puklerz albo pusta | chusta, kaptur, warkocze | 20 |
+
+Razem ok. 233 postacie. Postacie nazwane (Brunon, komtur, Tatar z Szablą Kipczaka) robimy pojedynczo, nie w paczkach. **Kobiety: ok. 20% w paczkach P1–P9** (decyzja Arka; w arkuszu 6 postaci to 1, w co piątym arkuszu 2), w P10–P11 bez kobiet. **P12** to osobna banda złożona tylko z kobiet (pomysł Arka), do wplecenia w fabułę.
 
 **Wzór promptu** (po angielsku, jak poprzednie; w nawiasach kwadratowych dane z tabeli):
 
-> Pixel-art character sheet on a flat, solid magenta background (#FF00FF) with nothing else on it. Six full-body characters in a 3×2 grid, evenly spaced, not overlapping, all at the same scale. Every character has the same pose: standing, front view turned slightly (three-quarter), feet slightly apart, the weapon held in the right hand and lowered at the side[, a shield on the left forearm]. Same pixel size, proportions and art style as the attached reference image (the squire standing in front of a tree). Setting: Central Europe, 13th–14th century, poor outlaws and commoners. All six wear similar plain clothes: a knee-length tunic in muted colors (brown, grey, dull green, faded blue, undyed linen), dark trousers, worn leather boots, a simple belt. Vary only: age (20 to 60), body build (thin, stocky, fat), face, hair, beard, skin tone and the color of the tunic[; two of the six are women]. Weapon for all six: [WEAPON, described in one sentence: e.g. "a short wooden club bound with iron bands"]. Headgear, mixed: [HEADGEAR]. No text, no labels, no ground, no shadows on the background. Hard pixel edges, no anti-aliasing, no blur.
+> Pixel-art character sheet on a flat, solid magenta background (#FF00FF) with nothing else on it. Six full-body characters in a 3×2 grid, evenly spaced, not overlapping, all at the same scale. Every character has the same pose: standing, front view turned slightly (three-quarter), feet slightly apart, the weapon held in the right hand and lowered at the side[, a shield on the left forearm]. Same pixel size, proportions and art style as the attached reference image (the squire standing in front of a tree). Setting: Central Europe, 13th–14th century, poor outlaws and commoners. All six wear similar plain clothes: a knee-length tunic in muted colors (brown, grey, dull green, faded blue, undyed linen), dark trousers, worn leather boots, a simple belt. Vary only: age (20 to 60), body build (thin, stocky, fat), face, hair, beard, skin tone and the color of the tunic[; one of the six is a woman]. Weapon for all six: [WEAPON, described in one sentence: e.g. "a short wooden club bound with iron bands"]. Headgear, mixed: [HEADGEAR]. No text, no labels, no ground, no shadows on the background. Hard pixel edges, no anti-aliasing, no blur.
 
 Do każdej broni jedno stałe zdanie opisu, żeby wszystkie arkusze paczki miały tę samą broń (np. kord: „a short single-edged chopping sword with a plain wooden grip riveted to the tang”, buława: „a short iron mace with a head of square spikes”).
 
@@ -354,11 +359,9 @@ Znika z broni: losowa jakość (zużyty/dobry/mistrzowski), przydomki (Wilka, Dz
 | 9 | Nowi wrogowie | wchodzą wszyscy, odkrywani z fabułą; grafiki w paczkach (6.5) |
 | 10 | Unikaty | wchodzą wszystkie (U4–U11, Tarcza stepowa) |
 
-**Otwarte** (rekomendacje w tekście, wystarczy „tak” albo poprawka):
-- A. Broń podręczna działa w **okazjach** (otwarcie, odsłona, dobicie), raz na walkę, za STA (1.5)?
-- B. Nazwa **„cudzy”** i kara **−20%** (1.4)?
-- C. **Pułapy rzemieślników**: Gniewosz do poziomu 2, poziom 3 tylko w grodzie albo u mistrza (1.4)?
-- D. **Paczki wrogów**: kolejność P1–P11 i liczby sztuk, ile kobiet w paczkach (6.5)?
+**Druga runda decyzji (22.12)**: zasada okazji zatwierdzona, z monitem i nową okazją „unik” (kontratak ×2); „cudzy” i −20% zatwierdzone; poziom 3 nie u prostego kowala; paczki wrogów ruszają, ok. 20% kobiet, plus banda kobieca P12. Mechanika walki będzie jeszcze dopracowywana.
+
+**Następny krok**: paczka P1 (Leśni napastnicy, pałka i siekiera): gotowe prompty arkuszy, potem wycięcie i ocena. Równolegle grafiki EQ na start (sekcja 6.4).
 
 ---
 
