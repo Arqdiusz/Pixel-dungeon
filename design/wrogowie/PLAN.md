@@ -1,11 +1,11 @@
-# Wrogowie: grafiki zbójów, Brunona i wilków na start gry (22.12.2026)
+# Wrogowie: grafiki zbójów i Brunona na start gry (22.12.2026)
 
 Plan grafik przeciwników z prologu i pierwszych lasów, gotowe prompty i sposób cięcia. **Kod gry bez zmian.**
 Podstawa: `design/OREZ.md` (PR #71, sekcje 1.4, 4, 6.5), `design/PROLOG.md` (PR #72), `docs/POSTACIE.md` (rozdz. 4–5),
 `design/giermek/USTALENIA.md` (metoda Nano Banana → róż → warstwy).
 
 Podział pracy: Arek generuje obrazy w Nano Banana/Gemini według promptów z tego pliku i wgrywa wyniki, Claude tnie, składa i ocenia.
-Grafiki giermka i Dobromira prowadzą osobne wątki; tutaj są tylko przeciwnicy.
+Grafiki giermka, Dobromira, kupca i **wilków prologu (z Basiorem)** prowadzą osobne wątki (`design/prolog-grafiki/PLAN.md`, PR #73); tutaj są zbóje i Brunon.
 
 ---
 
@@ -16,7 +16,7 @@ Grafiki giermka i Dobromira prowadzą osobne wątki; tutaj są tylko przeciwnicy
 3. Wszyscy chodzą w **podobnych strojach** (XII–XIV w., coś jak Polska). Typ wroga rozpoznaje się po **broni, tarczy i nakryciu głowy**.
 4. Zbóje to leśni rabusie i złodzieje, **nie barbarzyńcy**.
 5. Po walce ze zbirami w prologu giermek **wybiera broń i zbroję po zbirach**, jak startowego stworka w grach z Pokemonami. To mają być **najniższe rangi** w hierarchii: szmaty, nic porządnego.
-6. Kobiety ok. 20% w paczkach P1–P9, osobna banda kobieca P12. Wilki prologu: kilka różnych plus **szef watahy**, który rani Dobromira.
+6. Kobiety ok. 20% w paczkach P1–P9, osobna banda kobieca P12.
 
 ---
 
@@ -55,15 +55,14 @@ i cztery bronie na karcie (pałka, siekiera, kord, włócznia). Wzorem wyglądu 
 |---|---|---|---|---|
 | **G1** | **Czwórka Brunona** (Z1–Z4) | 1 obraz (4 postacie w rzędzie) | prolog, road3 | najpierw: ustala wygląd tułowi rangi 0 i skalę |
 | G2 | **Brunon Żelazny** | 1 obraz | prolog, obóz w lesie | edycja grafiki Arka (`wzory/brunon.png`) |
-| G3 | **W1 Wilki prologu**: 3 wilki + szef watahy | 1 obraz | prolog, road2 | szef z blizną, większy |
+| — | Wilki prologu i Basior | — | prolog, road2 | w PR #73 (`design/prolog-grafiki/`), nie tutaj |
 | G4 | **P1a Pałkarze** (jak Kołek) | 2 arkusze × 6 = 12 | las, napad na obóz | wzór: Kołek z G1 |
 | G5 | **P1b Siekiernicy** (jak Pniak) | 2 arkusze × 6 = 12 | las, napad na obóz | wzór: Pniak z G1 |
 | G6 | **P2 Zbójcy kościelni** (buława, kaptur mnisi albo tonsura) | 4 arkusze = 24, wybieramy 20 | obóz Brunona | jak w `OREZ.md` |
 | G7 | P3 Oskrzydlający (kord + puklerz, jak Szczurek) | 4 arkusze | pierwsze lasy | |
 | G8 | P4 Włócznicy (włócznia + tarcza okrągła, jak Długi) | 4 arkusze | pierwsze lasy | |
-| G9 | W2 Wilki i dziki zwykłe | 1–2 obrazy | lasy | |
 
-Paczki P5–P12 bez zmian względem `OREZ.md` 6.5, po G9. Postacie nazwane (Brunon, komtur, Tatar) zawsze pojedynczo.
+Paczki P5–P12 bez zmian względem `OREZ.md` 6.5, po G8. Postacie nazwane (Brunon, komtur, Tatar) zawsze pojedynczo.
 
 P1 z `OREZ.md` (24 sztuki, pałka i siekiera) dzielę na **P1a i P1b po 12**, bo każdy arkusz ma mieć **jedną broń i jeden tułów**:
 generator lepiej trzyma jedną rzecz powtórzoną sześć razy niż mieszankę. Na start gry 12 + 12 wystarczy; gdy będzie mało, dogenerujemy.
@@ -104,10 +103,6 @@ Wszystkie po angielsku. W nawiasach: co załączyć. `wzor-giermek-miecz.jpg` = 
 
 > Edit this image. Keep the character EXACTLY the same: same bald head, same face with the squint and the crooked nose, same body, same clothes (dark leather and iron vest, wide belt, brown trousers, boots), same pixel-art style, same pixel size, same pose with the hammer resting on his shoulder. Only change: make the hammer a huge two-handed maul with a long dark wooden haft and a massive head of black, rough-forged iron (the only one like it in the world, it must look heavy and dangerous). Show his full body, nothing cut off at the edges. Replace the whole background with one flat solid magenta color #FF00FF. No shadows, no ground, no text. Hard pixel edges, no anti-aliasing, no blur.
 
-### G3. Wilki prologu (załącz: `wzor-giermek-miecz.jpg` jako wzór stylu)
-
-> Pixel-art lineup of four grey forest wolves on a flat, solid magenta background (#FF00FF) with nothing else on it. Side view, all facing right, standing in a tense, hunting pose with heads low, evenly spaced, not overlapping, paws on the same horizontal line. Use the attached image only as the reference for the art style, pixel size, shading and dark outline. From left to right: 1. a lean young grey wolf; 2. a darker brown-grey wolf with a torn ear; 3. a pale, light-grey she-wolf; 4. the pack leader: about a third bigger than the others, very dark grey almost black fur, thick mane on the neck, an old scar across the muzzle, bared teeth. Central European forest wolves, realistic proportions, not monsters. No text, no labels, no ground, no shadows on the background. Hard pixel edges, no anti-aliasing, no blur.
-
 ### G4–G8. Arkusze paczek (wzór; załącz: `wzor-giermek-miecz.jpg` + wycięty wzorcowy zbój z G1)
 
 > Pixel-art character sheet on a flat, solid magenta background (#FF00FF) with nothing else on it. Six full-body characters in a 3×2 grid, evenly spaced, not overlapping, all at the same scale, feet in each row on the same horizontal line. Use the first attached image (a young squire holding a sword) as the reference for the art style, pixel size, proportions, shading, dark outline and pose. Use the second attached image as the model for the clothes and the weapon: all six are members of the same gang and look like him, but they are different people. Every character has the same pose as the squire: standing, body turned slightly to the right (three-quarter view), feet slightly apart, the weapon held in the hand on the LEFT side of the image, the arm hanging naturally at the hip. Setting: Central Europe, 13th century, poor forest robbers. Clothes for all six: [STRÓJ]. Weapon for all six: [BROŃ]. Head: [GŁOWA]. Vary only: age (18 to 60), body build (thin, stocky, fat, tall, short), face, hair, beard, skin tone, and the color and wear of the clothes. One of the six is a woman with the same clothes and weapon. No metal armor, no helmets, no capes. No text, no labels, no ground, no shadows on the background. Hard pixel edges, no anti-aliasing, no blur.
@@ -136,7 +131,7 @@ P2 nie ma wzorcowego zbója z G1, więc drugi załącznik odpada (zdanie „Use 
 1. Róż → przezroczystość (z tolerancją), różowe obwódki na krawędziach zamieniane na kolor sąsiada.
 2. Podział na postacie po spójnych plamach (broń i włócznia należą do najbliższej postaci).
 3. Wykrycie siatki pikseli w arkuszu i zejście do natywnej rozdzielczości (jeden piksel gry = jeden piksel PNG).
-4. Każda postać do komórki **160×200 px natywnie**, stopy na linii y = 192, wyśrodkowana po tułowiu (nie po broni). Brunon i szef watahy mogą wystawać ponad przeciętnego zbója, ale mieszczą się w tej samej komórce.
+4. Każda postać do komórki **160×200 px natywnie**, stopy na linii y = 192, wyśrodkowana po tułowiu (nie po broni). Brunon może wystawać ponad przeciętnego zbója, ale mieszczą się w tej samej komórce.
 5. Wyniki: `design/wrogowie/<paczka>/<nr>.png` (np. `p1a/01.png`), arkusz podglądu `<paczka>/podglad.png` w powiększeniu ×2 i oryginały w `design/wrogowie/zrodla/`.
 6. Ocena: podgląd w artefakcie, Arek odrzuca nieudane, dogenerowujemy braki.
 
@@ -148,4 +143,3 @@ Do gry wchodzi to dopiero po akceptacji paczki (zasada z `AGENTS.md`); wtedy oso
 
 - Liczby tułowi rangi 0 i ich nazwy (kożuszek, fartuch drwala, kaftan z kapturem, przeszywanica wytarta) do potwierdzenia przy wdrożeniu prologu.
 - Przezwiska Kołek, Pniak, Szczurek, Długi są robocze; nigdzie w grze jeszcze ich nie ma.
-- Szef watahy: imię albo przezwisko (np. „Basior”) do ustalenia w wątku prologu, razem z tym, jak rani Dobromira.
