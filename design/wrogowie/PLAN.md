@@ -11,7 +11,13 @@ Grafiki giermka, Dobromira, kupca i **wilków prologu (z Basiorem)** prowadzą o
 
 ## 0. Ustalenia Arka (22.12), na których stoi ten plan
 
-1. Wrogowie mają grafiki **z bronią w ręku**, w **paczkach po 20–30 postaci** jednego rodzaju zbója z jednym orężem. Gra losuje z paczki jedną postać.
+**Referencje stylu (Arek, 22.12, 11:20)**, ważniejsze niż wszystko inne w tym pliku:
+- **Arkusz stylu** `wzory/styl.jpg`: sześć postaci z historii w jednym rzędzie (giermek, Dobromir, dziewczyna, osiłek z młotem = Brunon, wilk, dzik). To jest kierunek stylu dla wszystkich postaci i wrogów: ta sama wielkość piksela, cieniowanie, ciemny obrys, proporcje, kolory.
+- **Giermek bazowy** (w gaciach), z którego robimy wszystkie wersje giermka; **drzewo** jako tło karty giermka i giermek przed drzewem z orężem. To dotyczy wątku grafik giermka, tutaj tylko jako wzór skali.
+- **NPC** mają własne karty z własnym tłem i mogą trzymać narzędzia albo broń. **Wrogowie obowiązkowo trzymają broń w rękach.**
+- Arek generuje w Nano Banana 3 w jakości **1K** (np. pion 9:16 to 756×1344 px).
+
+1. Wrogowie mają grafiki **z bronią w ręku** (obowiązkowo), w **paczkach po 20–30 postaci** jednego rodzaju zbója z jednym orężem. Gra losuje z paczki jedną postać.
 2. Broń na wrogu ma tylko **przypominać** grafikę EQ. W łupie pokazuje się już nasza grafika EQ.
 3. Wszyscy chodzą w **podobnych strojach** (XII–XIV w., coś jak Polska). Typ wroga rozpoznaje się po **broni, tarczy i nakryciu głowy**.
 4. Zbóje to leśni rabusie i złodzieje, **nie barbarzyńcy**.
@@ -72,12 +78,11 @@ generator lepiej trzyma jedną rzecz powtórzoną sześć razy niż mieszankę. 
 ## 3. Wspólne zasady obrazów
 
 1. **Tło**: jednolity róż **#FF00FF**, bez ziemi, cieni i napisów. Tniemy jednym kolorem jak broń giermka.
-2. **Poza jak giermek w pozie A** (`design/giermek/zrodla/tunika-miecz.jpg`, załączać jako wzór stylu): ¾ w prawo, broń w ręce po lewej stronie obrazu, ręka opuszczona przy biodrze, broń w dół i do przodu.
+2. **Styl z arkusza stylu** (`wzory/styl.jpg`, zawsze pierwszy załącznik). **Poza jak giermek w pozie A** (`design/giermek/zrodla/tunika-miecz.jpg`, drugi załącznik): ¾ w prawo, broń w ręce po lewej stronie obrazu, ręka opuszczona przy biodrze, broń w dół i do przodu.
    Włócznia: pionowo, tylec na ziemi przy stopie, grot u góry. Jeśli wróg ma w oknie walki patrzeć w lewo, odbijamy obraz w kodzie.
-3. **Skala**: wszyscy w jednym obrazie w tej samej skali, stopy na jednej linii. Generator nie utrzyma tej samej wielkości piksela co duży giermek przy 6 postaciach naraz,
-   więc wrogowie mają **ok. połowę szczegółu karty giermka**: postać ok. 150 px natywnie (giermek ok. 280 px). Na karcie wroga i w oknie walki to wystarcza.
+3. **Skala**: wszyscy w jednym obrazie w tej samej skali, stopy na jednej linii, tak jak w arkuszu stylu. Wrogowie mają **ok. połowę szczegółu karty giermka**: postać ok. 150 px natywnie (giermek ok. 280 px). Na karcie wroga i w oknie walki to wystarcza.
    Gdyby Arek chciał wrogów w tej samej szczegółowości co giermek, trzeba by robić 2 postacie na obraz (3 razy więcej obrazów).
-4. **Format**: arkusz 6 postaci = poziomo 3:2 (3 kolumny × 2 rzędy); rząd 4 postaci = poziomo 16:9; pojedyncza postać = pionowo 3:4.
+4. **Format jak arkusz stylu: postacie w jednym rzędzie**, stopy na jednej linii. Paczka 6 postaci = poziomo 21:9; rząd 4 postaci = poziomo 16:9; pojedyncza postać = pionowo 3:4. W jakości 1K postać w rzędzie ma ok. 400–450 px wysokości, czyli ok. 3 px obrazu na piksel gry; to wystarcza do zejścia do 150 px natywnie.
 5. **Strój**: XIII w., biedota, stonowane kolory (brąz, szarość, zgaszona zieleń, niebielony len, spłowiały błękit). Bez metalowych zbroi, hełmów i peleryn, chyba że paczka mówi inaczej.
 6. **Jedno stałe zdanie o broni** w każdym arkuszu paczki (sekcja 4), żeby broń była ta sama.
 7. **Kobiety**: w każdym arkuszu P1–P9 jedna z sześciu jest kobietą (w tym samym stroju i z tą samą bronią). Czwórka Brunona i Brunon: sami mężczyźni.
@@ -87,11 +92,11 @@ generator lepiej trzyma jedną rzecz powtórzoną sześć razy niż mieszankę. 
 
 ## 4. Prompty
 
-Wszystkie po angielsku. W nawiasach: co załączyć. `wzor-giermek-miecz.jpg` = `design/giermek/zrodla/tunika-miecz.jpg`, `wzor-brunon.png` = `design/wrogowie/wzory/brunon.png` (wycinek z obrazu „bohaterowie gry” Arka). Kopie obu leżą też w plikach projektu, w folderze `wrogowie/`.
+Wszystkie po angielsku. W nawiasach: co załączyć, w tej kolejności. `wzor-styl.jpg` = `design/wrogowie/wzory/styl.jpg` (arkusz stylu Arka), `wzor-giermek-miecz.jpg` = `design/giermek/zrodla/tunika-miecz.jpg`, `wzor-brunon.png` = `design/wrogowie/wzory/brunon.png` (wycinek z obrazu „bohaterowie gry” Arka). Kopie wszystkich leżą też w plikach projektu, w folderze `wrogowie/`.
 
-### G1. Czwórka Brunona (załącz: `wzor-giermek-miecz.jpg`)
+### G1. Czwórka Brunona (załącz: `wzor-styl.jpg`, `wzor-giermek-miecz.jpg`; format 16:9)
 
-> Pixel-art character lineup on a flat, solid magenta background (#FF00FF) with nothing else on it. Four full-body men standing in one row, evenly spaced, not overlapping, all at the same scale, feet on the same horizontal line. Use the attached image (a young squire holding a sword) as the reference for the art style, pixel size, proportions, shading, dark outline and pose. Every character has the same pose as the squire: standing, body turned slightly to the right (three-quarter view), feet slightly apart, the weapon held in the hand on the LEFT side of the image, the arm hanging naturally at the hip. Setting: Central Europe, 13th century, a gang of poor forest robbers. They look rough, unwashed and poor, with patched, worn clothes in muted colors (brown, grey, dull green, undyed linen), dark trousers and worn leather boots. No metal armor, no helmets, no shields, no capes, no cloaks.
+> Pixel-art character lineup on a flat, solid magenta background (#FF00FF) with nothing else on it. Four full-body men standing in one row, evenly spaced, not overlapping, all at the same scale, feet on the same horizontal line. Use the first attached image (a row of six characters: a squire, a knight, a girl, a brute with a hammer, a wolf and a boar) as the reference for the art style: the same pixel size, proportions, shading, colors and dark outline, as if these four robbers belonged to the same picture as the brute with the hammer. Use the second attached image (the squire holding a sword) as the reference for the pose. Every character has the same pose as that squire: standing, body turned slightly to the right (three-quarter view), feet slightly apart, the weapon held in the hand on the LEFT side of the image, the arm hanging naturally at the hip. Setting: Central Europe, 13th century, a gang of poor forest robbers. They look rough, unwashed and poor, with patched, worn clothes in muted colors (brown, grey, dull green, undyed linen), dark trousers and worn leather boots. No metal armor, no helmets, no shields, no capes, no cloaks.
 > From left to right:
 > 1. A broad, bearded man in his forties, bare head with messy dark hair, wearing a sleeveless sheepskin vest with the woolly fleece visible at the edges, over a dirty linen shirt with long sleeves. Weapon: a short, heavy wooden club bound with two iron bands, the thick end pointing down and forward.
 > 2. A tall, strong bald man in his thirties with a thick moustache, linen shirt sleeves rolled up to the elbows, wearing a heavy brown leather woodcutter's apron that covers the chest and belly, tied at the neck and waist. Weapon: a one-handed woodcutter's axe with a short wooden handle and a plain iron head, the head pointing down and forward.
@@ -103,9 +108,9 @@ Wszystkie po angielsku. W nawiasach: co załączyć. `wzor-giermek-miecz.jpg` = 
 
 > Edit this image. Keep the character EXACTLY the same: same bald head, same face with the squint and the crooked nose, same body, same clothes (dark leather and iron vest, wide belt, brown trousers, boots), same pixel-art style, same pixel size, same pose with the hammer resting on his shoulder. Only change: make the hammer a huge two-handed maul with a long dark wooden haft and a massive head of black, rough-forged iron (the only one like it in the world, it must look heavy and dangerous). Show his full body, nothing cut off at the edges. Replace the whole background with one flat solid magenta color #FF00FF. No shadows, no ground, no text. Hard pixel edges, no anti-aliasing, no blur.
 
-### G4–G8. Arkusze paczek (wzór; załącz: `wzor-giermek-miecz.jpg` + wycięty wzorcowy zbój z G1)
+### G4–G8. Arkusze paczek (wzór; załącz: `wzor-styl.jpg`, `wzor-giermek-miecz.jpg` i wycięty wzorcowy zbój z G1; format 21:9)
 
-> Pixel-art character sheet on a flat, solid magenta background (#FF00FF) with nothing else on it. Six full-body characters in a 3×2 grid, evenly spaced, not overlapping, all at the same scale, feet in each row on the same horizontal line. Use the first attached image (a young squire holding a sword) as the reference for the art style, pixel size, proportions, shading, dark outline and pose. Use the second attached image as the model for the clothes and the weapon: all six are members of the same gang and look like him, but they are different people. Every character has the same pose as the squire: standing, body turned slightly to the right (three-quarter view), feet slightly apart, the weapon held in the hand on the LEFT side of the image, the arm hanging naturally at the hip. Setting: Central Europe, 13th century, poor forest robbers. Clothes for all six: [STRÓJ]. Weapon for all six: [BROŃ]. Head: [GŁOWA]. Vary only: age (18 to 60), body build (thin, stocky, fat, tall, short), face, hair, beard, skin tone, and the color and wear of the clothes. One of the six is a woman with the same clothes and weapon. No metal armor, no helmets, no capes. No text, no labels, no ground, no shadows on the background. Hard pixel edges, no anti-aliasing, no blur.
+> Pixel-art character sheet on a flat, solid magenta background (#FF00FF) with nothing else on it. Six full-body characters standing in one row, evenly spaced, not overlapping, all at the same scale, feet on the same horizontal line. Use the first attached image (a row of six characters) as the reference for the art style: the same pixel size, proportions, shading, colors and dark outline. Use the second attached image (a squire holding a sword) as the reference for the pose. Use the third attached image as the model for the clothes and the weapon: all six are members of the same gang and look like him, but they are different people. Every character has the same pose as the squire: standing, body turned slightly to the right (three-quarter view), feet slightly apart, the weapon held in the hand on the LEFT side of the image, the arm hanging naturally at the hip. Setting: Central Europe, 13th century, poor forest robbers. Clothes for all six: [STRÓJ]. Weapon for all six: [BROŃ]. Head: [GŁOWA]. Vary only: age (18 to 60), body build (thin, stocky, fat, tall, short), face, hair, beard, skin tone, and the color and wear of the clothes. One of the six is a woman with the same clothes and weapon. No metal armor, no helmets, no capes. No text, no labels, no ground, no shadows on the background. Hard pixel edges, no anti-aliasing, no blur.
 
 Wstawki do wzoru (to samo zdanie w każdym arkuszu paczki):
 
@@ -117,7 +122,7 @@ Wstawki do wzoru (to samo zdanie w każdym arkuszu paczki):
 | P3 Oskrzydlający | a short dark wool jacket with a hood lying down on the shoulders, dark trousers, worn leather boots; a small round iron buckler held in the other hand | a short single-edged straight chopping sword (a kord) with a plain wooden grip riveted to the tang and a small crossguard, the blade pointing down and forward | a small brown or grey felt cap |
 | P4 Włócznicy | a thin, worn, patched quilted padded jacket in faded colors, dark trousers, worn leather boots; a round wooden shield with an iron boss held on the other forearm | a simple spear taller than the character, held upright, the butt resting on the ground next to the foot, a plain iron leaf-shaped spearhead at the top | half with a plain linen coif tied under the chin, half bare-headed |
 
-P2 nie ma wzorcowego zbója z G1, więc drugi załącznik odpada (zdanie „Use the second attached image…” usuwamy).
+P2 nie ma wzorcowego zbója z G1, więc trzeci załącznik odpada (zdanie „Use the third attached image…” usuwamy).
 
 ---
 
@@ -131,7 +136,8 @@ P2 nie ma wzorcowego zbója z G1, więc drugi załącznik odpada (zdanie „Use 
 1. Róż → przezroczystość (z tolerancją), różowe obwódki na krawędziach zamieniane na kolor sąsiada.
 2. Podział na postacie po spójnych plamach (broń i włócznia należą do najbliższej postaci).
 3. Wykrycie siatki pikseli w arkuszu i zejście do natywnej rozdzielczości (jeden piksel gry = jeden piksel PNG).
-4. Każda postać do komórki **160×200 px natywnie**, stopy na linii y = 192, wyśrodkowana po tułowiu (nie po broni). Brunon może wystawać ponad przeciętnego zbója, ale mieszczą się w tej samej komórce.
+4. Każda postać do komórki **160×200 px natywnie**, stopy na linii y = 192, wyśrodkowana po tułowiu (nie po broni). Brunon może wystawać ponad przeciętnego zbója, ale mieści się w tej samej komórce.
+   Na karcie wroga postać stoi na wspólnym tle (np. leśny trakt), osobnym obrazie, tak jak NPC mają swoje tła. Tło karty wroga to osobny krok po akceptacji czwórki.
 5. Wyniki: `design/wrogowie/<paczka>/<nr>.png` (np. `p1a/01.png`), arkusz podglądu `<paczka>/podglad.png` w powiększeniu ×2 i oryginały w `design/wrogowie/zrodla/`.
 6. Ocena: podgląd w artefakcie, Arek odrzuca nieudane, dogenerowujemy braki.
 
