@@ -233,17 +233,40 @@ function resumeScene() {
       }
     }
     if (sc.kind === 'traveller') {
-      say(d, 'Woźnica', 9, 'Koło ugrzęzło. Pomożecie?');
+      // v60: Kupiec Wojciech i wóz rozbity przez bandę Brunona (design/PROLOG.md, 2.5). Nagroda za pomoc jest ukryta.
+      const krew = Prolog60.krwawi(S.master);
+      para(
+        d,
+        'Za mostkiem na poboczu leży wóz na boku. Koło wyrwane z osi, płótno pocięte, skrzynie rozbite. Przy koniu klęczy gruby kupiec w czerwonym.',
+      );
+      say(
+        d,
+        'Kupiec Wojciech',
+        9,
+        'Zbóje, panie rycerzu! Pół godziny temu. Herszt z młotem i zezem, a z nim czterech. Brali tylko to, co się świeci, resztę porozbijali.',
+      );
+      if (krew) {
+        say(d, 'Kupiec Wojciech', 9, 'Krwawicie, panie.');
+        say(d, 'Pan Dobromir', 10, 'Nie moja krew tu ważna. Dokąd pojechali?');
+        say(d, 'Kupiec Wojciech', 9, 'Traktem, na Brzeziny.');
+      }
+      say(
+        d,
+        'Pan Dobromir',
+        10,
+        'Uciekali z łupem, skoro nie zostali, żeby go dobić. Zapamiętaj ten młot, młody.',
+      );
+      say(d, 'Kupiec Wojciech', 9, 'Pomożecie postawić wóz? Sam go nie podniosę.');
       choices(d, [
         {
-          text: 'Wypchnij wóz.',
-          meta: 'Koszt: 10 STA i 10 minut. Nagroda: mikstura staminy.',
-          disabled: S.master.sta < 10,
+          text: 'Postawmy wóz.',
+          meta: 'Koszt: 10 STA giermka i 20 minut.' + (krew ? ' Dobromir krwawi, więc dźwigasz ty.' : ''),
+          disabled: S.p.sta < 10,
           fn: () => resolveTraveller(true),
         },
         {
-          text: 'Wskaż objazd.',
-          meta: 'Koszt: brak. Nagroda: brak.',
+          text: 'Nie mamy czasu.',
+          meta: 'Koszt: brak.',
           fn: () => resolveTraveller(false),
         },
       ]);
@@ -252,13 +275,17 @@ function resumeScene() {
       if (sc.step === 0) {
         para(
           d,
-          'Z lasu dobiega warczenie. Chaber staje dęba. Trzy wygłodniałe wilki wychodzą na trakt i odcinają drogę.',
+          Prolog60.basior()
+            ? 'Z lasu dobiega warczenie. Chaber staje dęba. Trzy wilki wychodzą na trakt i odcinają drogę. Za nimi, w cieniu, czwarty, większy od pozostałych.'
+            : 'Z lasu dobiega warczenie. Chaber staje dęba. Trzy wygłodniałe wilki wychodzą na trakt i odcinają drogę.',
         );
         say(
           d,
           'Pan Dobromir',
           10,
-          'Spokojnie, młody. Za mną. Najpierw oceń zagrożenie, potem sięgaj po broń.',
+          Prolog60.basior()
+            ? 'Za mną, młody. Ten duży to herszt. Najpierw jego psy.'
+            : 'Spokojnie, młody. Za mną. Najpierw oceń zagrożenie, potem sięgaj po broń.',
         );
         para(
           d,
@@ -287,24 +314,57 @@ function resumeScene() {
       }
     }
     if (sc.kind === 'wolfVictory') {
+      // v60: Basior uciekł do jamy, Dobromir krwawi i odmawia flaszki (pas z flaszkami, design/PROLOG.md, 2.3–2.4).
+      if (S.prologue.basior === 'jama') {
+        para(d, 'Basior skowyczy i znika w jamie pod korzeniami.');
+        say(d, 'Pan Dobromir', 10, 'Niech leci. Herszt bez psów to już tylko pies.');
+        say(d, 'Giermek', -1, 'Wróci, panie?');
+        say(d, 'Pan Dobromir', 10, 'Wróci. Takie zawsze wracają.');
+      }
       say(d, 'Giermek', -1, 'Jednym zamachem… Jak pan to zrobił?');
       say(
         d,
         'Pan Dobromir',
         10,
-        'Stopa, biodro, ostrze. Mam to w księdze. Chaber będzie szedł za nami — możesz go znów dosiąść.',
+        'Stopa, biodro, ostrze. Mam to w księdze. Chaber będzie szedł za nami, możesz go znów dosiąść.',
       );
-      para(d, 'Dobromir otwiera księgę, wodzi palcem po jednej stronie i szybko ją zamyka.');
+      if (Prolog60.krwawi(S.master)) {
+        say(d, 'Giermek', -1, 'Panie, krwawi pan. Nogawka cała mokra.');
+        say(d, 'Pan Dobromir', 10, 'Pies mnie liznął. Gorzej mnie w życiu gryzło.');
+        say(d, 'Giermek', -1, 'Niech pan łyknie choć z flaszki.');
+        say(
+          d,
+          'Pan Dobromir',
+          10,
+          'Schowaj. Tobie się bardziej przyda. I zapamiętaj: z pasa pije się w biegu, nawet w walce. Z sakwy nie zdążysz.',
+        );
+        para(
+          d,
+          'Flaszki z pasa pijesz w walce bez utraty tury. Pas ma kilka miejsc na flaszki, reszta czeka w sakwie.',
+          'fine',
+        );
+        para(d, 'Dobromir zaciska rzemień nad raną i otwiera księgę. Wodzi palcem po jednej stronie i szybko ją zamyka.');
+      } else
+        para(d, 'Dobromir otwiera księgę, wodzi palcem po jednej stronie i szybko ją zamyka.');
       say(d, 'Giermek', -1, 'Co tam jest, panie?');
       say(d, 'Pan Dobromir', 10, 'Stare długi.');
       progress('Idź dalej', finishScene);
     }
     if (sc.kind === 'banditIntro') {
-      say(d, 'Brunon Żelazny', 5, 'Stary wilk i jego szczenię. Zostaw sakwy, rycerzu.');
+      const krew = Prolog60.krwawi(S.master);
+      say(
+        d,
+        'Brunon Żelazny',
+        5,
+        krew ? 'Stary wilk i jego szczenię. I to krwawiący. Zostaw sakwy, rycerzu.' : 'Stary wilk i jego szczenię. Zostaw sakwy, rycerzu.',
+      );
       say(d, 'Pan Dobromir', 10, 'Za mnie, młody. Zapamiętaj jego twarz.');
       para(
         d,
-        'Dobromir został ranny bełtem: ma najwyżej 35 HP. Starcie jest grywalne, ale ma ustalony tragiczny finał: po 3 odpowiedziach wrogów albo wcześniejszym upadku mistrza Brunon zakończy napad podstępem. Możesz pokonać pomocników i zranić Brunona — wpłynie to na jego późniejsze zdrowie. W tej scenie Brunon nie ginie.',
+        (krew
+          ? 'Rana od Basiora znów się otwiera: Dobromir ma najwyżej 35 HP i dalej krwawi.'
+          : 'Dobromir został ranny bełtem: ma najwyżej 35 HP.') +
+          ' Starcie jest grywalne, ale ma ustalony tragiczny finał: po 3 odpowiedziach wrogów albo wcześniejszym upadku mistrza Brunon zakończy napad podstępem. Możesz pokonać pomocników i zranić Brunona — wpłynie to na jego późniejsze zdrowie. W tej scenie Brunon nie ginie.',
         'fine',
       );
       progress('Osłaniaj giermka', () => finishScene());
@@ -463,20 +523,24 @@ function addBag(i) {
 }
 
 function resolveTraveller(help) {
-  if (help && S.master.sta < 10) return;
+  if (help && S.p.sta < 10) return;
+  // v60: pomoc kosztuje giermka; nagroda za nią (zniżka u kupca w Brzezinach) jest ukryta do pierwszej rozmowy we wsi.
+  S.flags.kupiec60 = help ? 1 : 0;
   if (help) {
-    S.master.sta -= 10;
-    addTime(10);
+    S.p.sta -= 10;
+    addTime(20);
     addBag(potion('sta', 1));
   }
   S.scene = null;
   locked = false;
   S.outcome = {
-    title: 'Wóz — wynik',
-    story: help ? 'Wóz wrócił na trakt. Dostajesz miksturę.' : 'Wskazujesz suchy objazd.',
-    changes: [help ? 'Koszt: 10 STA i 10 minut. Nagroda: mikstura staminy.' : 'Koszt: brak.'],
+    title: 'Wóz kupca',
+    story: help
+      ? 'Podważasz wóz drągiem, kupiec ciągnie za lejce. Wóz staje na kołach. „Niech wam Bóg wynagrodzi. Jadę do Brzezin, tam mnie znajdziecie.” Wciska ci do ręki flaszkę.'
+      : 'Dobromir: „Do Brzezin niedaleko. Przyślemy kogoś.” Kupiec spluwa w błoto.',
+    changes: [help ? 'Koszt: 10 STA i 20 minut. Dostajesz miksturę staminy.' : 'Koszt: brak.'],
   };
-  log(S.outcome.story);
+  log(help ? 'Pomagasz postawić wóz Kupca Wojciecha.' : 'Jedziecie dalej bez kupca.');
   save();
   render();
   outcomeDialog();

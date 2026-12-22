@@ -271,7 +271,7 @@
   }
 
   /* ══ Kroki 4–6 (v51.0, design/DIALOGI-RODZINA-2.md) ══════════════════ */
-  const CENA_ZELAZA = 4, CENA_SKORY = 5, ROBOTA = 20, DOLOZY = 15;
+  const CENA_Z = 4, CENA_SKORY = 5, ROBOTA = 20, DOLOZY = 15;
   const N2 = { mateusz: 'Ksiądz Mateusz', kupiec: 'Kupiec Wojciech', bartosz: 'Bartosz, łowczy' };
   const s2 = (d, k, t) => say(d, N2[k], k === 'mateusz' ? 8 : 9, t);
   const pl = n => n === 1 ? 'sztabę' : n < 5 ? 'sztaby' : 'sztab';
@@ -472,8 +472,10 @@
     fin();
   }
   // Żelazo u kupca Wojciecha, skóry u Bartosza (albo własne z polowań).
+  // v60: cena u Kupca Wojciecha (zniżka za pomoc przy wozie w prologu, prolog-v60.js)
+  const cenaKupca = n => (window.Prolog60 ? Prolog60.cena(n) : n);
   function kupiecOpcje() {
-    const r = R(), need = 3 - r.zelazo;
+    const r = R(), need = 3 - r.zelazo, CENA_ZELAZA = cenaKupca(CENA_Z);
     if (r.zbroja !== 1 || need <= 0) return [];
     return [{ text: 'Potrzebuję żelaza dla Gniewosza.', fn: () => {
       const d = open(N2.kupiec);

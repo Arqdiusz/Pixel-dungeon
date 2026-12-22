@@ -2,12 +2,13 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v59.0)
+## Status (v60.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
 Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego w starym stylu lasu, skóry tylko do sprzedaży, łuk jeszcze nie działa w walce.
 v44 (`meals-v44.js`, `design/OBOZ.md`): posiłki z bonusem z ostatniego (do snu), przejedzenie od 3. posiłku dnia, 7 przepisów (część od Marty i Bartosza), gotowanie w panelu obozu, głód po dobie bez posiłku. Sakwa 8 i juki 16 miejsc (`S.p.juki`), stosy po 5, juki mieszczą broń. Walka: łyk z pasa bez tury, sakwa i zmiana broni za turę, juki tylko z siodła za turę. Mikstury bez zmian poza kosztem tury.
+v60.0 (`prolog-v60.js`): Prolog v2 w krainie 1. Wataha z Basiorem (rani Dobromira, krwawienie, ucieka do jamy), rozmowa o pasie z flaszkami, wóz Kupca Wojciecha z ukrytą zniżką w Brzezinach. Dalej: napad Brunona (podręczna i okazja), wybór broni i zbroi po zbirach, juki, zadanie „Stare graty” (plan w `design/PROLOG.md`, sekcja 7).
 v44.1: nowe dialogi prologu (cel podróży Dobromira, dzieci w księdze, kopiec pod dębem), także w wariancie z pominiętym tutorialem. Grób na mapie od v48.0 (trakt prologu).
 v45 (`dialog-v45.js`, `design/DIALOG.md`): okno rozmowy jako stały kadr na dole kolumny, kwestie jedna po drugiej (Dalej/Wstecz), lista odpowiedzi; przechwytuje `say/para/choices/progress`, więc obejmuje wszystkie sceny i NPC. Wybór odpowiedzi w pożegnaniu Dobromira (bez skutków).
 v46 (posiłki 2, `meals-v44.js`, `design/OBOZ.md`): nowe przepisy i składniki, bonus 24 h z obozu / 12 h na drogę (sen go nie kasuje), sytość z karami od 3 (−2/−3 odnawiania STA, −25%/−50% maks. STA, przy 5 brak odnawiania), przekąski z owoców i warzyw do 50% życia, dzikie zbiory co 3 dni, głodny nie leczy się przy żadnym odpoczynku. Suszone owoce usunięte (migracja).
@@ -50,7 +51,7 @@ Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na z
 
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
-**Prolog v2 jako samouczek** (`design/PROLOG.md`, 22.12): czeka na odpowiedzi Arka (sekcja 9), potem kroki 1–8 z sekcji 7; grafiki w osobnych wątkach (sekcja 6); plansze krain prologu: `design/kraina-prologu/`.
+**Prolog v2 jako samouczek** (`design/PROLOG.md`): kraina 1 w grze (v60.0). Następne: napad Brunona z bronią podręczną i okazją, wybór startowy, juki, „Stare graty” (kroki z sekcji 7); grafiki w osobnych wątkach (sekcja 6); plansze krain prologu: `design/kraina-prologu/`.
 
 **Karta postaci: format obrazów** (22.12, projekt bez zmian w grze): `design/KARTA-POSTACI.md`, artefakt [Karta postaci: format i prototyp](https://claude.ai/artifact/D3wzwzq6hDj2vEVLvnegL7). Propozycja: wszystkie karty 9:16, siatka 216×384, stopy y = 370, giermek 264 px, górne 24 px do ucięcia, popiersie 96×112 i twarz 36×36 z tej samej karty. Czeka na decyzję Arka (sekcja 8); potem dopasować prompty w PR #73, #74, #75.
 

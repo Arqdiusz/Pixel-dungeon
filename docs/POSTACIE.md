@@ -142,6 +142,7 @@ W kodzie nazywają się **rozbójnicy** albo **zbójcy** (`bandit`, komentarz �
 | 1 | Oskrzydlający | 2 | 16 | 22 | 6 | 2–4 | 1 | Doskok | losowy zbój z krótkim mieczem |
 | 2 | Włócznik | 3 | 22 | 26 | 8 | 3–5 | 2 | Mocne pchnięcie | losowy zbój z włócznią |
 | 3 | Wygłodniały wilk | 1 | 21 | 18 | 7 | 4–7 | 1 | Szarpnięcie | losowy wilk (`beastRoll('wolf')`) |
+| 6 | Basior, szef watahy (v60) | 2 | 60 | 30 | 7 | 5–8 | 1 | Szarpnięcie | wilk, wygląd stały (`e.bestia`: siwy, większy, blizna, rozerwane ucho); prolog, nie ginie, ucieka do jamy (`prolog-v60.js`) |
 | 4 | Zbójca kościelny | 1 | 14 | 20 | 6 | 2–3 | 1 | Ciężkie cięcie | losowy zbój z buzdyganem |
 | 5 | Brunon Żelazny | 2 | 34 | 32 | 8 | 4–6 | 1 | Miażdżący cios | `HEROES.brunon` |
 
@@ -254,7 +255,7 @@ Postacie z `GIRLS` i `HEROES` mają w `note` krótki opis charakteru i wyglądu.
 
 | Postać | Gdzie | Skutek |
 |---|---|---|
-| Woźnica | prolog, scena `traveller` (wóz na poboczu) | pomoc: −10 STA Dobromira, 10 minut, mikstura staminy |
+| Kupiec Wojciech na trakcie (v60, dawniej Woźnica) | prolog, scena `traveller` (wóz rozbity przez bandę Brunona, za mostkiem w krainie 1), NPC `wojciech60` | pomoc: −10 STA giermka, 20 minut, mikstura staminy, ukryta zniżka 20% w Brzezinach (`S.flags.kupiec60`) |
 | Złodziej | scena `thief` na rynku | pomoc: −15 STA, +6 monet od Kupca |
 | Maciek, parobek | zaczepka Jagny przed łaźnią (`przyslugi-v54.js`) | obrona: zażyłość Jagny +1, pchnięcie −4 STA |
 | Wiesława | tylko wspomniana w księdze (matka Bogny) | brak |

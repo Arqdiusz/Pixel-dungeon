@@ -229,16 +229,21 @@ Układ dwóch krain jest w `design/kraina-prologu/` (PLAN.md, szkic, generator m
 
 ---
 
-## 9. Pytania do Arka
+## 9. Pytania do Arka i rozstrzygnięcia
 
-1. **Kij**: 22.12 rano start miał być „nóż i kij”. Teraz giermek zaczyna z mieczem treningowym, który ląduje w jukach. Rekomendacja: start = miecz treningowy + nóż, kij wypada ze startu (można go kupić albo dostać później).
-2. **Zbroje-szmaty**: trzy propozycje z 2.8 (przeszywanica z dziurami, skórzany kubrak, zgrzebna kapota z kapturem). Pasują nazwy i podział (życie / stamina / regeneracja)?
-3. **Niewybrane rzeczy**: zostają na trakcie (rekomendacja: znikają, żeby wybór był wyborem), czy można je zabrać do juków?
-4. **Krwawienie zamiast bełtu**: rekomendacja: tak, jeden powód osłabienia jest czytelniejszy. Krwawienie wtedy ogranicza HP Dobromira przed Brunonem tak, jak dziś bełt (najwyżej 35 HP).
-5. **Rzeczy pana**: do juków tylko miecz i tarcza, kolczuga i hełm zostają w grobie (3.2)? Wtedy krok 5 linii rodziny (napierśnik) do przerobienia.
-6. **Zniżka u kupca**: ile? Rekomendacja: 20% na wszystko u Wojciecha, na stałe.
-7. **Zadanie „Stare graty”**: czy giermek może odmówić oddania miecza treningowego (zostaje pamiątką), czy rozbiórka jest obowiązkowa, żeby odblokować dopasowanie?
-8. **Lekcje**: zamienić jedną na Koncentrację dopiero przy wdrażaniu cech S/K (rekomendacja), czy od razu?
+**Stan wdrożenia (v60.0)**: kraina 1 w grze (sceny 3–5: wataha z Basiorem, krwawienie, pas z flaszkami, wóz Kupca Wojciecha z ukrytą zniżką). Krwawienie zastąpiło bełt.
+
+Rozstrzygnięte przez Claude (22.12, wg rekomendacji; Arek może zmienić):
+- Zbroje-szmaty: przeszywanica z dziurami (życie), skórzany kubrak (stamina), zgrzebna kapota z kapturem (regeneracja).
+- Niewybrane rzeczy po zbirach znikają (wybór ma być wyborem).
+- Krwawienie zamiast bełtu: tak (wdrożone w v60.0).
+- Zniżka u kupca: 20% na wszystko u Wojciecha, na stałe (wdrożone w v60.0).
+- „Stare graty”: rozbiórka miecza treningowego obowiązkowa, żeby odblokować dopasowanie; Gniewosz pyta o sentyment, bez skutków w liczbach.
+- Lekcje: Koncentracja dopiero razem z cechami S/K.
+
+Czekają na Arka:
+1. **Kij**: start = miecz treningowy + nóż, a kij wypada ze startu (rekomendacja)?
+2. **Rzeczy pana**: do juków tylko miecz i tarcza, kolczuga i hełm zostają z Dobromirem w grobie (3.2)? Wtedy krok 5 linii rodziny (Gniewosz przekuwa napierśnik) zmienia się w pierwszą prawdziwą zbroję giermka z materiałów.
 
 ---
 
