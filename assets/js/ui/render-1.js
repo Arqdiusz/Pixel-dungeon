@@ -392,8 +392,10 @@ function draw() {
       miniBar(c, px * T + 3, y, 26, a.hp, a.max, a.boss ? '#eb6b48' : '#e2524c');
       if (visualCombat) miniBar(c, px * T + 3, y + 5, 26, a.sta, a.maxSta, '#e3c26b');
       hits.push({ x: a.x * T, y: a.y * T, e: a, text: edesc(a) });
-    } else if (a.id && npcs.some((n) => n.id === a.id))
+    } else if (a.id && npcs.some((n) => n.id === a.id)) {
+      if (window.Ruch59 && !replay) Ruch59.kropka(c, px * T + 16 + dx, py * T - 3, a);
       hits.push({ x: a.x * T, y: a.y * T, npc: a, text: a.name + '\nPodejdź obok.' });
+    }
     if (a.controlled && visualCombat) {
       /* v38: paski bohatera są w panelu stanu — na mapie zasłaniały wroga nad nim */ if (a.guard) {
         c.strokeStyle = '#c6d9bb';

@@ -168,6 +168,11 @@ function occupied(x, y, id = null) {
   );
 }
 
+// v59: bohatera blokują przeszkody i wrogowie; przez NPC można przejść (ruch-v59.js).
+function heroBlocked(x, y) {
+  return blocked(x, y) || map().enemies.some((e) => e.x === x && e.y === y && !(e.hp !== undefined && e.hp <= 0));
+}
+
 function direction(dx, dy) {
   return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
 }
@@ -453,7 +458,7 @@ function move(dx, dy) {
   let a = hero(),
     x = a.x + dx,
     y = a.y + dy;
-  if (blocked(x, y) || occupied(x, y)) {
+  if (fighting() ? blocked(x, y) || occupied(x, y) : heroBlocked(x, y)) {
     if (fighting()) {
       log('Droga zablokowana.');
       render();
