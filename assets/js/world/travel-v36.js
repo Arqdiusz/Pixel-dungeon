@@ -275,8 +275,9 @@
   }
   function important() {
     const a = hero();
+    // v60.4: NPC już nie zatrzymują galopu (od v59 chodzą i da się przez nich przejechać),
+    // więc mijanie ich nie zrzuca do stępa ani nie przerywa trzymanej strzałki.
     return (
-      map().npcs.some((n) => Math.abs(n.x - a.x) + Math.abs(n.y - a.y) <= 1) ||
       map().drops.some((d) => Math.abs(d.x - a.x) + Math.abs(d.y - a.y) <= 1) ||
       map().exits.some((e) => exitAt(e, a.x, a.y))
     );

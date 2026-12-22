@@ -1,1 +1,1 @@
-v60.3 — Numer wersji na ekranie startowym aktualizuje się sam
+v60.4 — Galop nie staje przy mijanych NPC

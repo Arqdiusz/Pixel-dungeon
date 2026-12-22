@@ -5,6 +5,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v60.4 — Galop nie staje przy mijanych NPC ✅
+
+**Data:** 2026-12-22
+
+- Pomiar jazdy konno po wsi (stęp i galop, przytrzymana strzałka, procesor spowolniony 6×): wydajność jak pieszo po v60.1–v60.2 (klatka ~18 ms, bez klatek >100 ms), bo poprawki z `wydajnosc-v61.js` obejmują też ruch konno.
+- Znaleziony błąd: w galopie każde przejście obok NPC (`important()` w `travel-v36.js`) zrzucało do stępa i przerywało trzymaną strzałkę. Od v59 NPC chodzą po wsi i da się przez nich przejechać, więc galop stawał co chwilę. Teraz NPC galopu nie przerywają; nadal zatrzymują go łup na ziemi i wyjście z mapy.
+- Wynik: galop przez wieś 6 pól na 0,5 s bez zatrzymań (wcześniej stawał po 1–3 polach). Test `tools/test-gra.py`: 30/30.
+
 ## v60.3 — Numer wersji na ekranie startowym aktualizuje się sam ✅
 
 **Data:** 2026-12-22
