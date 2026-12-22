@@ -65,6 +65,7 @@ nie zmienia pliku, tylko poświatę w EQ.
 
 ## 6. Co już jest
 
+- Dłonie (22.12, 13:50): `warstwy/dlonie.png`, zgodne z bazą (dx=dy=0), leżą czysto na przeszywanicy (`podglad/dlonie-na-przeszywanicy.png`).
 - Ciało łyse, włosy i twarz (22.12, 13:45): `warstwy/cialo-lysy.png` (baza, głowa z `giermek_lysy`), `warstwy/wlosy.png`, `warstwy/twarz.png` (owal: środek 124,5×67,5, promienie 17×16,5, bez włosów). Łysy pasuje do bazy co do piksela. Złożenie ciało + włosy + twarz daje bazę (`podglad/glowa-warstwy.png`). Skrypt `skrypty/wyrownaj.py` zgarnia siatkę i ustawia obraz w kadrze bazy.
 
 - Baza `giermek_bazowy` = `../zrodla/golas.jpg` (240×320 natywnie).
