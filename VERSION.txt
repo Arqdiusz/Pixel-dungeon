@@ -1,1 +1,1 @@
-v60.0 — Prolog v2, kraina 1: Basior, krwawienie, wóz kupca, nóż i tarcza u Brunona
+v60.1 — Płynny chód i mniejsze zużycie procesora
