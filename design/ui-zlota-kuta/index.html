@@ -65,6 +65,8 @@ html,body{margin:0;height:100%;background:#0f0b08;color:#efe3c6;font:14px 'Alegr
 .name{display:flex;flex-direction:column;gap:4px;padding:2px 0 4px}
 .name h2{margin:0;font:700 22px 'Cinzel';letter-spacing:.06em;line-height:1.05}
 .chip{align-self:flex-start;display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--u-ln);font:700 11px 'Cinzel';letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;min-height:30px;cursor:pointer}
+.link{border:0;background:none;padding:0;color:var(--u-tx);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline dotted var(--u-ln);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.chip span{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .chip svg.i{width:14px;height:14px}
 .pop{position:absolute;z-index:8;width:240px;padding:14px;font-size:12px;color:var(--u-tx)}
 .pop h4{margin:0 0 6px;font:700 13px 'Cinzel';letter-spacing:.1em;text-transform:uppercase}
@@ -212,12 +214,12 @@ function popHtml(){if(!st.pop)return '';const p=st.or==='pion';
 function postac(){const p=st.or==='pion';
  const stats=[['sila','5','Siła'],['oko','4','Koncentracja'],['parowanie','17%','Parowanie'],['regen','+4','Regen. staminy'],['helm','8%','Pancerz']].map(s=>`<div class="stat" data-fr="box">${I(s[0],'i ic')}<b>${s[1]}</b><small>${s[2]}</small></div>`).join('');
  const meters=meter('serce','Życie',32,35,'--u-hp')+meter('sta','Stamina',31,36,'--u-sta')+meter('podkowa','Chaber',30,30,'--u-ch');
- const atk=`<div class="sec"><h3>Ataki</h3><small>${st.weapon==='top'?'topór dwuręczny':'miecz treningowy'}</small></div>`+[['miecz','Cios z siodła','Zasięg 1 pole · 5 STA +4 KOŃ · obrażenia 10–14'],['kon','Szarża','Zasięg 2–3 pola · 15 KOŃ +6 STA'],['zamach','Zamach','Zasięg 2 pola · 12 STA · obrażenia 5–8'],['tarcza','Obrona','+6 STA · obrażenia −50%']].map(a=>`<div class="atk" data-fr="box"><span class="ib" data-fr="slot" ${oj({col:'var(--u-ln)'})}>${I(a[0])}</span><b>${a[1]}</b><span>${a[2]}</span></div>`).join('');
+ const atk=`<div class="sec"><h3>Ataki</h3><small>Broń główna: <button class="link" data-wpn>${st.weapon==='top'?'Topór dwuręczny':'Miecz treningowy'}</button></small></div>`+[['miecz','Cios z siodła','Zasięg 1 pole · 5 STA +4 KOŃ · obrażenia 10–14'],['kon','Szarża','Zasięg 2–3 pola · 15 KOŃ +6 STA'],['zamach','Zamach','Zasięg 2 pola · 12 STA · obrażenia 5–8'],['tarcza','Obrona','+6 STA · obrażenia −50%']].map(a=>`<div class="atk" data-fr="box"><span class="ib" data-fr="slot" ${oj({col:'var(--u-ln)'})}>${I(a[0])}</span><b>${a[1]}</b><span>${a[2]}</span></div>`).join('');
  const cechy=`<div class="sec"><h3>Cechy</h3><small>baza · ekw. · chwil. · razem</small></div><table class="ct">${[['Życie',32,'+2','—',34],['Stamina',31,'+5','—',36],['Siła',4,'+1','—',5],['Koncentracja',4,'—','—',4],['Parowanie','15%','+2%','—','17%']].map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map((c,i)=>`<td class="${i==1&&c!=='—'?'up':''}">${c}</td>`).join('')}</tr>`).join('')}</table>`;
  const bieg=`<div class="sec"><h3>Biegłość</h3><small>rośnie w walce</small></div><div class="bieg">${[['Miecze',2],['Topory',0],['Krótkie',1],['Obuchowe',0],['Drzewcowe',0],['Łuk',0]].map(b=>`<div><span>${b[0]}</span><span class="pips">${[1,2,3,4,5].map(n=>`<i class="${n<=b[1]?'on':''}"></i>`).join('')}</span></div>`).join('')}</div>`;
  const body=p?`<div class="scroll"><div style="display:grid;grid-template-columns:auto 1fr;gap:12px">${stageHtml(.92,[0,24,216,354])}<div style="display:flex;flex-direction:column;gap:6px">${nameHtml()}${stats}</div></div>${meters}${atk}${cechy}${bieg}</div>`
  :`<div style="display:grid;grid-template-columns:auto 150px 1fr;gap:12px;flex:1;min-height:0">${stageHtml(.82,[0,24,216,354])}<div style="display:flex;flex-direction:column;gap:5px">${nameHtml()}${stats}</div><div class="scroll">${meters}${atk}${cechy}${bieg}</div></div>`;
- return `<div class="win" data-fr="panel">${head('Postać')}${body}${popHtml()}</div>`}
+ return `<div class="win" data-fr="panel">${head('Postać')}${body}${popHtml()}${sheet()}</div>`}
 function ekw(){const S=slots(),p=st.or==='pion';
  const crop=[18,100,200,274];const s=p?1.1:0.98;const zl=p?64:50,zr=p?56:42;
  const [cx,cy,cw,ch]=crop;const w=R(cw*s),h=R(ch*s);
@@ -252,7 +254,7 @@ function fit(){const F=$('#frame'),W=$('#stageWrap');document.documentElement.st
  const s=Math.min(aw/fw,ah/fh,2);F.style.transform=`scale(${s})`;W.style.height=(fh*s+28)+'px';W.style.paddingLeft=Math.max(14,(innerWidth-fw*s)/2)+'px'}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(t.closest('#gV'))st.v=d.v;else if(t.closest('#gScr')){st.scr=d.v;st.sel=null;st.pop=false}else if(t.closest('#gOr'))st.or=d.v;else if(t.closest('#gTh'))st.th=d.v;else if(t.closest('#gW')){st.weapon=d.v;if(st.sel==='tarcza')st.sel=null}
- else if('pop' in d)st.pop=!st.pop;else if(d.scr){st.scr=d.scr;st.sel=null;st.pop=false}else if(d.slot){const o=slots()[d.slot];st.sel=o&&o.name?d.slot:null}else if(d.lv!==undefined){const o=slots()[st.sel];st.lv[o.lvk||st.sel]=+d.lv}
+ else if('pop' in d){st.pop=!st.pop;st.sel=null}else if('wpn' in d){st.sel='bron';st.pop=false}else if(d.scr){st.scr=d.scr;st.sel=null;st.pop=false}else if(d.slot){const o=slots()[d.slot];st.sel=o&&o.name?d.slot:null}else if(d.lv!==undefined){const o=slots()[st.sel];st.lv[o.lvk||st.sel]=+d.lv}
  else if('close' in d)st.sel=null;else return;render()});
 addEventListener('resize',fit);
 (document.fonts?document.fonts.ready:Promise.resolve()).then(render);render();
