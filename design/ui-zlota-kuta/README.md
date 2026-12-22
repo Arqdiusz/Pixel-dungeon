@@ -24,3 +24,4 @@ Warianty: **A1 Klasyczna** (podwójna linia, romby, chorągiewka z poziomem), **
 - 19:26: drzewo z dwóch warstw: kolorowa w środku (maska 34%×32%) przechodzi w sepię, a ta zanika do zera przy krawędziach karty.
 - 19:29: wróciły ozdoby z pierwszej wersji A (ścięte rogi okna, ośmiokątny krzyżyk, paski z ostrymi końcami, suwak w kształcie rombu); proste kąty tylko w przyciskach. Slot: jedyną ramką jest kolorowa poświata poziomu (bez złotej ramy i wewnętrznej linii).
 - 19:36: w nagłówku Ataki „Broń główna: …” jako klikalny napis (kropkowane podkreślenie), otwiera okienko z pełnym mieczem. Zasada: wszystko klikalne w tekście ma drobne podkreślenie z kropek.
+- 19:40: w Ekwipunku za giermkiem drzewo: sepia, mocno wygaszone, zanika ku brzegom; pień za mieczem, oręż już nie wisi w powietrzu.

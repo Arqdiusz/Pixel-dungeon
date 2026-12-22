@@ -39,6 +39,8 @@ v46.1 (test): układ poziomy na stronie `poziom.html` (`poziom.css`, `poziom.js`
 
 Spis postaci (19.12, dokument, bez zmian w grze): `docs/POSTACIE.md` opisuje wszystkie postacie, typy wrogów, losowanie wyglądu zbójów (`bandit(seed)`) i miejsca zapisu ustawień wyglądu. Znalezione przy okazji: wszyscy losowi zbóje i wilki mają to samo ziarno (`hash()` dostaje tekstowe id), a NPC typu 9 mają w rozmowie portret Kupca (szczegóły w rozdz. 12). Twarze w rozmowach będą później generowane na nowo z edytora lub generatora postaci (decyzja Arka), więc obu spraw nie poprawiamy bez osobnej prośby.
 
+Styl UI „Złota kuta” w grze (22.12, gałąź `claude/project-thread-gi3bic`, NIE wdrożone na main): `assets/css/zlota-v57.css` (ładowany ostatni) + `assets/js/ui/zlota-v57.js` (ramki SVG okna, karty walki i krzyżyka, odświeżane przy zmianie rozmiaru i treści). Kolory `--zk-…` w `theme.css` (jasny i ciemny). Okna: ścięte rogi, podwójna złota linia, romby; przyciski prostokątne jak sztabki złota (aktywny = złoty zamiast wosku); zakładki jako złote podkreślenie z rombem; sloty i kafle: sama kolorowa poświata poziomu; paski karty z ostrymi końcami; nagłówki Cinzel; klikalne napisy z kropkowym podkreśleniem; dymek podpowiedzi czytelny w jasnym motywie. HUD (przyciski na planszy) bez zmian. Test 30/30. Projekt i podgląd: `design/ui-zlota-kuta/`.
+
 ## Do zrobienia
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
