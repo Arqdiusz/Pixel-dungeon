@@ -10,3 +10,11 @@ Uwagi Arka (17:01) wdrożone we wszystkich wariantach:
 - w Ekwipunku giermek w ubraniu, lekko przygaszony, oręż obok bardziej przygaszony; sloty w kolumnach po bokach (lewa: broń, tarcza, podręczna; prawa: głowa, tors, rękawice, buty), podpis nad slotem.
 
 Warianty: **A1 Klasyczna** (podwójna linia, romby, chorągiewka z poziomem), **A2 Lekka** (cienka linia, narożniki L, kropki, poziom jako pasek u dołu slotu), **A3 Okuta** (gruba złota rama z fazą, okucia, poziom jako kolorowy róg).
+
+## Poprawki Arka (22.12, 18:56): A1 jako baza
+- Przyciski i krzyżyk zamykania z A3.
+- Ramka slotu złota; poziom to delikatna kolorowa poświata (połowa intensywności z pierwszej karty) i chorągiewka z numerem.
+- Ekwipunek: giermek i oręż wygaszone jak w pierwszej wersji (`grayscale(1) contrast(.8) opacity(.38)`, ciemny: `brightness(1.4) contrast(.75) opacity(.3)`), sloty po bokach.
+- Karta Postać: giermek lekko zgaszony, drzewo w szarości jak postać w Ekwipunku, oręż przy drzewie lekko przygaszony.
+- Miecz i tarcza z PNG Arka rozdzielone (`grafiki/`, skala karty 1/7). Miecz w slocie przycięty po skosie, po dotknięciu cały; tarcza i buty w slocie w całości.
+- Trzy warianty sprzed poprawek: `trzy-warianty.html`.
