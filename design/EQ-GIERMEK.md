@@ -145,6 +145,8 @@ Siłacz bije mocno i przyjmuje ciosy na tarczę, ale się męczy. Szermierz rzad
 
 ## 4. Broń: przekuwanie, kowale, biegłość
 
+> **22.12.2026: nieaktualne.** Arek zdecydował, że giermek ma kilka broni do wyboru. Nowy projekt broni: [`design/OREZ.md`](OREZ.md). Z tej sekcji zostają kowale i ich pułapy, koszty przekuć i biegłość (teraz na rodzinę broni).
+
 Giermek ma jeden miecz przez całą grę. Kowal go przekuwa: rośnie poziom, zmienia się wygląd. Koszty jak w tabeli w sekcji 2.
 
 | Poziom | Wygląd | Obrażenia | Parowanie | Kowal |

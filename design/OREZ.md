@@ -1,0 +1,292 @@
+# Oręż: pełna lista broni i tarcz (projekt, 22.12.2026)
+
+Projekt do decyzji Arka. Kod gry bez zmian. Liczby są wstępne, do strojenia po pierwszych walkach.
+
+**Ten dokument zastępuje sekcję 4 `design/EQ-GIERMEK.md`** („jeden miecz przez całą grę”). Z tamtego projektu zostają: cechy Siła i Koncentracja (sekcja 3), przekuwanie u kowali i ich pułapy, biegłość z walki, parowanie jako rdzeń walki, łup jako materiał, schowek u księdza, pas.
+
+## 0. Ustalenia Arka z 22.12
+
+1. Giermek ma **kilka broni do wyboru**, jedno- i dwuręcznych.
+2. Przeciwnicy używają **podobnych broni**.
+3. Kilka **nietypowych unikatów**: oręże wymyślone i przywiezione z innych stron świata.
+4. Świat: środek Europy, coś jak Polska, **XII–XIV wiek**. Oręż wolno mieszać, to nasza przygoda, nie podręcznik.
+5. **Wszyscy chodzą w podobnych strojach** (gracz, NPC, wrogowie). Na grafice postaci różnią się więc głównie orężem, tarczą i nakryciem głowy.
+6. **Karta postaci**: giermek stoi przed drzewem, oręż jest oparty o pień, tarcza obok (wzór: obrazy Arka z toporem oraz z mieczem i tarczą). Broń i tarcza to osobne warstwy.
+7. Ubiór giermka: tułów (klatka i ręce), buty (decydują o wyglądzie spodni), rękawice, głowa (hełmy, czapki, czepce, kaptury), 3 flaszki i 3 talizmany przy pasie (na grafice tylko symbolicznie).
+
+---
+
+## 1. Jak działa oręż (zasady)
+
+### 1.1. Ile broni nosi giermek
+- **W ręku jedna broń**, a jednoręczna może iść z tarczą.
+- **Jedna broń zapasowa** przy siodle Chabra albo na plecach (np. dwuręczna na zmianę z jednoręczną i tarczą). Zmiana w walce kosztuje turę (tak jak dziś w v44).
+- **Łuk** ma osobne miejsce (z polowania, `POLOWANIE.md`), nie zajmuje ręki ani zapasu.
+- Reszta broni leży w schowku u księdza Mateusza albo w jukach, albo idzie do kowala na materiał.
+
+Dzięki temu gracz ma realny wybór (np. miecz z tarczą do parowania, topór dwuręczny na opancerzonych), ale nie żongluje dziesięcioma przedmiotami. Losowanie jakości i przydomków znika jak w EQ-GIERMEK: każda broń danego rodzaju jest taka sama, różni się tylko poziomem przekucia.
+
+### 1.2. Rodzina broni i biegłość
+Biegłość (0–5, z walki: trafienie 1 pkt, parowanie 2 pkt) liczy się **na rodzinę**, nie na sztukę. Przejście z kordu na miecz nie zeruje nauki.
+
+| Rodzina | Bronie | Biegłość 5 daje |
+|---|---|---|
+| Krótkie | nóż, puginał, kord | ripostę po parowaniu bez kosztu STA |
+| Miecze | miecz, szabla, miecz półtoraręczny | ripostę po parowaniu (darmowy zwykły cios) |
+| Topory | siekiera, czekan, topór brodaty, topór dwuręczny | ciężki cios rozbija tarczę wroga na całą walkę |
+| Obuchowe | pałka, buława, nadziak, kiścień, cep bojowy, maczuga | ogłuszenie po ciężkim ciosie (wróg traci turę, 25%) |
+| Drzewcowe | kij, włócznia, sulica, rohatyna, gizarma | zatrzymanie szarży: pierwszy cios zawsze przed wrogiem |
+| Łuk | łuk myśliwski, łuk tatarski | strzał tańszy o 5 STA |
+
+### 1.3. Cechy broni
+Każda broń ma: obrażenia (na poziomie I), parowanie, koszt STA zwykłego ciosu, zasięg, wymóg Siły (S) albo Koncentracji (K) i jedną **właściwość**. Obrażenia w walce = broń + ½ S (jak w EQ-GIERMEK). Brak wymaganej cechy: −15% obrażeń i +1 STA kosztu ciosu za każdy brakujący punkt.
+
+Właściwości (małe, czytelne, każda rodzina ma swoją):
+
+| Właściwość | Działa |
+|---|---|
+| **Szybka** | zwykły cios tańszy o 2 STA |
+| **Parująca** | parowanie broni liczy się podwójnie w obronie |
+| **Rąbiąca** | ciężki cios obniża zastaw tarczy wroga o 10% do końca walki |
+| **Miażdżąca** | ignoruje 30% pancerza (dobra na kolczugę i Brunona) |
+| **Omija tarczę** | wróg nie paruje tarczą (cep, kiścień), sama słabo paruje |
+| **Zasięg 2** | cios z dwóch pól (włócznia, jak dziś w kodzie) |
+| **Hak** | ciężki cios ściąga jeźdźca albo przewraca: wróg traci turę (30%) |
+| **Z konia** | +20% obrażeń w walce konnej i przy szarży Chabra |
+| **Rzucana** | raz na walkę rzut na 3 pola, potem broń leży na polu, trzeba ją podnieść |
+
+### 1.4. Przekuwanie
+Każda zwykła broń ma **poziomy I–IV**. Kowal wiejski (Gniewosz) przekuwa do II, grodowy do III, mistrz płatnerz do IV (mistrzowska). Poziom: +1 obrażeń, +1% parowania. Koszty z EQ-GIERMEK, sekcja 2 (monety + złom/stal, można przysługą). Unikaty się nie przekuwa (najwyżej naprawa).
+
+Zmiana względem EQ-GIERMEK: zamiast jednego miecza I–V z gałęzią lekką i ciężką, wybór lekki/ciężki robi się **wyborem broni**, a przekucie tylko ją wzmacnia. **Na grafice poziom nie zmienia wyglądu** (patrz pytanie 2), widać go w nazwie i w karcie EQ („Topór brodaty II, przekuty u Gniewosza”).
+
+---
+
+## 2. Bronie zwykłe
+
+Liczby: obrażenia na poziomie I (start S 4 dodaje 2), parowanie broni, koszt STA zwykłego ciosu (dziś 6). Długość podana do grafiki (sekcja 6).
+
+### 2.1. Jednoręczne (można z tarczą)
+
+| # | Broń | Rodzina | Obr. | Parow. | STA | Wymóg | Właściwość | Rola | Długość | Pochodzenie | Kto używa |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Nóż** | krótkie | 1–3 | +1% | 3 | — | szybka | awaryjna, start z prologu | 30 cm | wszędzie | gracz, chłopi, złodzieje |
+| 2 | **Puginał** | krótkie | 2–3 | +3% | 4 | K 5 | szybka | parowanie, riposta | 40 cm | rycerski, XIV w. | gracz, rycerze-rabusie (lewa ręka, tylko opis) |
+| 3 | **Kord** | krótkie | 2–5 | +3% | 4 | K 4 | szybka | lekka, tania | 70 cm | czeski i polski tasak chłopski i mieszczański | gracz, Oskrzydlający, mieszczanie |
+| 4 | **Miecz** (rycerski) | miecze | 3–6 | +5% | 6 | S 4, K 4 | parująca | do wszystkiego | 95 cm | zachodni, typ rycerski XII–XIII w. | gracz, rycerze, Krzyżacy, straż |
+| 5 | **Szabla** | miecze | 3–6 | +4% | 5 | K 6 | z konia | szermierz konny | 90 cm | ze wschodu: Ruś, Węgry, Tatarzy | gracz (od kupca ze wschodu), Tatarzy |
+| 6 | **Siekiera** | topory | 3–6 | 0% | 6 | S 4 | rąbiąca | chłopska moc | 70 cm | wszędzie | gracz, Leśny napastnik, drwale |
+| 7 | **Czekan** | topory | 3–5 | +2% | 5 | K 5 | rąbiąca + hak | lekki topór z obuchem | 75 cm | polsko-ruski, wojownicy konni | gracz, rozbójnicy konni |
+| 8 | **Topór brodaty** | topory | 4–7 | +1% | 7 | S 6 | rąbiąca + hak | cięższy, ściąga tarczę | 85 cm | słowiańsko-skandynawski | gracz, zbóje leśni |
+| 9 | **Pałka** (okuta) | obuchowe | 2–5 | 0% | 6 | — | miażdżąca | start zbójów | 70 cm | wszędzie | Leśny napastnik, chłopi |
+| 10 | **Buława** (żeberkowa) | obuchowe | 4–6 | +1% | 7 | S 6 | miażdżąca | na pancerz | 70 cm | węgierska i wschodnia; buzdygan to jej nazwa ludowa | gracz, Zbójca kościelny, straż grodowa |
+| 11 | **Nadziak** (młot z dziobem) | obuchowe | 4–7 | 0% | 7 | S 7 | miażdżąca + hak | przebija hełmy | 75 cm | późny, XIV w. (świadomy skrót) | gracz, rycerze-rabusie |
+| 12 | **Kiścień** (bijak na rzemieniu) | obuchowe | 3–6 | −2% | 6 | K 5 | omija tarczę | przeciw tarczownikom | 60 cm + rzemień | ruski i stepowy | gracz, Tatarzy, kupieccy strażnicy |
+| 13 | **Włócznia** | drzewcowe | 3–6 | +2% | 7 | S 5 | zasięg 2 | trzyma wroga z dala | 220 cm | wszędzie, podstawowa broń wojów | gracz, Włócznik, straż |
+| 14 | **Sulica** | drzewcowe | 3–5 | +1% | 6 | K 5 | rzucana | rzut, potem z bliska | 150 cm | polsko-litewska krótka włócznia | gracz, Jaćwingowie, myśliwi |
+
+### 2.2. Dwuręczne (bez tarczy)
+
+| # | Broń | Rodzina | Obr. | Parow. | STA | Wymóg | Właściwość | Rola | Długość | Pochodzenie | Kto używa |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 15 | **Kij** (okuty, podróżny) | drzewcowe | 2–4 | +6% | 4 | K 4 | parująca | najlepsze parowanie na start | 180 cm | pielgrzymi i wędrowcy | gracz, pielgrzymi, mnisi |
+| 16 | **Miecz półtoraręczny** | miecze | 5–9 | +5% | 8 | S 6, K 6 | parująca | najlepszy pośrodku | 120 cm | XIV w., „miecz długi” | gracz, rycerze, komtur |
+| 17 | **Topór dwuręczny** | topory | 7–11 | −2% | 10 | S 8 | rąbiąca | rozbija tarcze i obronę | 140 cm | duński, Waregowie, Pomorze | gracz, zbóje-siłacze |
+| 18 | **Rohatyna** | drzewcowe | 5–8 | +2% | 9 | S 7 | zasięg 2 | na dzika i na szarżę | 200 cm | polska, z poprzeczką pod grotem | gracz (od łowczego Bartosza), myśliwi |
+| 19 | **Gizarma** | drzewcowe | 5–8 | +1% | 9 | S 6, K 5 | zasięg 2 + hak | ściąga jeźdźców | 220 cm | piechota miejska XIII–XIV w. | straż miejska, gracz |
+| 20 | **Cep bojowy** | obuchowe | 6–10 | −3% | 9 | S 7 | omija tarczę + miażdżąca | chłopska moc | 170 cm | okuty cep chłopski | chłopi w buncie, gracz |
+| 21 | **Maczuga** (dwuręczna, okuta) | obuchowe | 7–12 | −2% | 10 | S 9 | miażdżąca | siłacz, wolna | 110 cm | wszędzie | zbóje-osiłki, gracz |
+
+Kusza jest **tylko u wrogów** (kusznicy miejscy, rycerze-rabusie). Gracz ma łuk bez strzał (`POLOWANIE.md`), a kusza potrzebuje bełtów.
+
+### 2.3. Łuk (z `POLOWANIE.md`)
+
+| Broń | Obr. | Koszt | Skąd | Uwagi |
+|---|---|---|---|---|
+| **Łuk myśliwski** (prosty, cisowy) | zależy od STA: pełna 100%, niska 40% | strzał ok. 30–35% paska STA | łowczy Bartosz, zadanie „Nauka łowiectwa” | bez strzał, premia za pierwszy strzał z ukrycia, biegłość „łuk” wspólna z poziomem polowania |
+
+Łuk na karcie postaci **wisi na sęku pnia**, nie opiera się o drzewo (osobna warstwa, sekcja 6), więc nie walczy o miejsce z bronią główną.
+
+### 2.4. Dobór i role (skrót)
+- **Szermierz (K)**: kord, puginał, miecz, szabla, czekan, kij, sulica. Mało STA, dużo parowania.
+- **Siłacz (S)**: topór brodaty, buława, nadziak, topór dwuręczny, maczuga, cep, rohatyna. Wolne, kosztowne, rozbijają obronę i pancerz.
+- **Pośrodku**: miecz, miecz półtoraręczny, włócznia, gizarma.
+
+Układ jest celowo „kamień–papier–nożyce”: tarczownika łamie kiścień, cep albo topór; opancerzonego buława, nadziak albo maczuga; szarżę i dzika włócznia albo rohatyna; szybkiego zbója parujący miecz albo kij.
+
+---
+
+## 3. Tarcze
+
+| Tarcza | Ręka | Parow. | Zastaw | Wymóg | Właściwość | Pochodzenie | Kto używa |
+|---|---|---|---|---|---|---|---|
+| **Puklerz** (mały, pięściowy) | lewa | +4% | +2% | K 5 | po parowaniu odpowiedź +10% | z miast, szermierze | gracz, mieszczanie, rycerze-rabusie |
+| **Tarcza okrągła** (drewno, umbo) | lewa | +6% | +8% | — | — (tania, start po prologu) | słowiańska, wszędzie | gracz, zbóje, chłopi |
+| **Tarcza migdałowa** (długa) | lewa | +7% | +12% | S 6 | osłania nogi: włócznia wroga −20% | XII w., Normanowie, rycerze | straż, starsi rycerze, gracz |
+| **Tarcza trójkątna** (herbowa) | lewa | +8% | +10% | S 5 | z konia: także w walce konnej | XIII–XIV w. | rycerze, Krzyżacy, gracz |
+| **Pawęż** (wielka, stojąca) | — | — | +25% | S 8 | kusznik chowa się za nią; gracz jej nie nosi | XIV w., kusznicy | tylko wrogowie |
+
+Tarcze przekuwa (okuwa) kowal: I drewno, II obicie skórą, III okucie żelazem (+2% parowania, +3% zastawu na poziom). Jak broń: poziom nie zmienia grafiki, chyba że Arek zechce (pytanie 2).
+
+Unikatowe tarcze w sekcji 5.
+
+---
+
+## 4. Kto czego używa (wrogowie i NPC)
+
+Wszyscy chodzą w podobnych strojach, więc **typ wroga pokazuje broń, tarcza i nakrycie głowy**. Dzisiejsze typy (`TYPES` w `init-01.js`, `TYPE39`) i propozycja nowych:
+
+| Wróg | Broń | Tarcza | Głowa | Uwagi |
+|---|---|---|---|---|
+| Leśny napastnik (0) | pałka albo siekiera | — | goła głowa, kaptur | jak dziś, siekiera jako druga odmiana |
+| Oskrzydlający (1) | kord | puklerz | czapka | dziś „krótki miecz”, zmiana nazwy na kord |
+| Włócznik (2) | włócznia | tarcza okrągła | czepiec | jak dziś |
+| Zbójca kościelny (4) | buława (buzdygan) | — | kaptur | jak dziś, nazwa „buzdygan” może zostać |
+| Brunon Żelazny (5) | **Maul Brunona** | — | — | unikat |
+| *nowy* Zbój-osiłek | topór dwuręczny albo maczuga | — | czepiec | ciężki, wolny, łup: złom |
+| *nowy* Kusznik (straż kupiecka, rabusie) | kusza + kord | pawęż | kapalin | strzela z daleka, zbliżony walczy kordem |
+| *nowy* Strażnik grodu/traktu (6) | włócznia albo gizarma | tarcza migdałowa | hełm z nosalem | dziś tylko w rozmowie; wróg, jeśli gracz narozrabia |
+| *nowy* Rycerz-rabuś | miecz półtoraręczny albo nadziak | tarcza trójkątna | hełm | mini-boss, rycerz, który zszedł na złą drogę |
+| *nowy* Tatar (zwiadowca) | szabla + łuk refleksyjny | — | futrzana czapka | rzadki, z kresów; z niego Szabla Kipczaka |
+| *nowy* Brat zakonny (Krzyżak) | miecz | tarcza trójkątna | wielki hełm | później w fabule; z komtura Miecz komtura |
+| *nowy* Chłop w buncie | cep bojowy, kij albo widły (jak kij) | — | goła głowa | może być też sprzymierzeńcem |
+| Wilk, dzik, niedźwiedź | — | — | — | bez zmian |
+
+NPC we wsi noszą narzędzia jako broń w scenach: Gniewosz (młot kowalski = wygląd maczugi), Bartosz (rohatyna, łuk), drwal (siekiera), Mateusz (Buzdygan Proboszcza, schowany). Nie trzeba do nich nowych grafik, poza rohatyną.
+
+---
+
+## 5. Unikaty
+
+Zawsze jeden egzemplarz, bez przekuwania, duże bonusy i wyraźny wygląd. Trzy pierwsze są już w grze (`UNIQ` w `items-v40.js`, `rycerz-v47.js`), reszta to propozycje.
+
+| # | Unikat | Typ | Ręce | Wymóg | Moc (wstępnie) | Skąd i fabuła |
+|---|---|---|---|---|---|---|
+| U1 | **Miecz Pana Dobromira** | miecz | 1 | S 6, K 6 | obr. 6–9, parowanie +8%, po parowaniu +3 STA | Część rzeczy po panu (Rynsztunek Dobromira: miecz, tarcza, hełm, napierśnik) jadących w jukach od prologu. Giermek bierze go do ręki, gdy dorośnie (wymóg), a Gniewosz go poznaje (`rodzina-v50.js`). Błękitny klejnot w głowicy. |
+| U2 | **Maul Brunona** | młot dwuręczny | 2 | S 10 | obr. 10–15, miażdżąca, ogłuszenie 25% po każdym ciężkim ciosie, ciosy −4 STA dla gracza | Po pokonaniu Brunona. Czarne żelazo. Można też oddać Gniewoszowi jako rzadki materiał (EQ-GIERMEK). |
+| U3 | **Buzdygan Proboszcza** | buława | 1 | S 5 | obr. 4–7, miażdżąca, +2 życia za każde trafienie, podwójnie na „bezbożnych” (zbójcy kościelni) | Nagroda od księdza Mateusza za kielich. Złoty, z krzyżem. |
+| U4 | **Szabla Kipczaka** | szabla | 1 | K 7 | obr. 4–7, z konia, krwawienie (−2 życia na turę, 3 tury) | Ze wschodu. Tatarski zwiadowca na kresach albo kupiec z Rusi za zadanie. Kipczacy (Połowcy) służyli w ordzie. |
+| U5 | **Topór Warega** | topór dwuręczny | 2 | S 8 | obr. 9–13, rąbiąca: każdy ciężki cios zdejmuje tarczę na całą walkę | Z Pomorza i Bałtyku. Kurhan nad jeziorem albo stary przewoźnik, który był najemnikiem. Runy na ostrzu. |
+| U6 | **Miecz komtura** | miecz | 1 | S 6, K 5 | obr. 6–9, pchnięcie ignoruje 50% pancerza, parowanie +5% | Z północy, od Zakonu. Komtur zabłąkanej komturii albo pojedynek o honor. Czarny krzyż na jelcu. |
+| U7 | **Miecz pielgrzyma z Damaszku** | miecz | 1 | K 6 | obr. 5–8, parowanie +10%, nigdy się nie tępi (+1 obr. w długiej walce od 5. tury) | Z Ziemi Świętej. Stary krzyżowiec umiera w gospodzie albo przy grobie świętego. Wzorzysta stal. |
+| U8 | **Sulica Jaćwinga** | sulica | 1 | K 6 | obr. 4–7, rzut co walkę **wraca** do ręki (jak bumerang, legenda), zasięg 2 | Z pogańskich puszcz (Jaćwingowie, Prusowie). Znaleziona w świętym gaju, legenda o bogu burzy. Pół historia, pół baśń. |
+| U9 | **Kiścień z gromowego kamienia** | kiścień | 1 | K 5 | obr. 4–7, omija tarczę, 20% iskry: ogłusza | Wymyślony. „Piorunek” (kamień gromowy, w ludowej wierze ślad uderzenia pioruna) na rzemieniu. Od starej szeptuchy albo z bagien. |
+| U10 | **Kosa Mory** | kosa bojowa (sztorc) | 2 | S 6, K 6 | obr. 7–11, zasięg 2, zamach trafia wszystkich wokoło, zabójstwo +5 życia | Wymyślony, ludowy. Upiorna kosa z pola, na którym pochowano zarazę. Kosa bojowa to anachronizm (później niż XIV w.), tu świadomie jako baśń. |
+| U11 | **Łuk tatarski** (refleksyjny) | łuk | — | K 6 | strzał tańszy o 10 STA, obrażenia przy niskiej STA nie spadają poniżej 60% | Od tego samego Tatara co szabla albo od Bartosza za trofeum z polowania. |
+
+Tarcze unikatowe:
+
+| # | Tarcza | Moc | Skąd |
+|---|---|---|---|
+| UT1 | **Tarcza Rodu Dobromira** (trójkątna, błękit i złote pole) | parowanie +10%, zastaw +12%, życie +8 | z juk, razem z barwami rodu (pytanie 11 w EQ-GIERMEK) |
+| UT2 | **Kałkan** (okrągła tarcza tatarska z wikliny i jedwabiu) | parowanie +8%, bez wymogu, nie męczy (−1 STA kosztu ciosu) | ze wschodu, razem z Szablą Kipczaka albo osobno |
+
+Unikatów jest celowo jedenaście broni i dwie tarcze: gracz w jednej grze zobaczy może pięć–sześć, reszta to powód, żeby szukać.
+
+---
+
+## 6. Wymagania dla grafik
+
+### 6.1. Karta postaci: drzewo i oparty oręż
+Wzór: dwa obrazy Arka z 22.12 (giermek w tunice przed drzewem; topór dwuręczny oparty o pień; miecz i tarcza oparte o pień). Rzeczy wspólne dla **każdej** grafiki broni:
+
+1. **Jedna scena, jedno płótno.** Ta sama wielkość obrazu, to samo drzewo i ten sam giermek co we wzorze. Broń jest generowana na tej scenie, a potem ta sama scena z wszystkim poza bronią zamalowanym na jednolity róż **#FF00FF** (metoda z `design/giermek/`, `wytnij_bron.py`).
+2. **Stały punkt oparcia.** Dolny koniec broni stoi na ziemi w jednej strefie po prawej stronie pnia (tam, gdzie we wzorze stoją topór i miecz). Górny koniec dotyka kory. Kąt odchylenia od pionu ok. 10–15°, zawsze w tę samą stronę.
+3. **Skala z prawdziwej długości.** Giermek (ok. 170 cm) zajmuje na wzorze ok. 70% wysokości obrazu. Broń ma długość z tabel w sekcji 2 w tej samej skali (np. miecz 95 cm ≈ 56% wzrostu giermka, włócznia 220 cm wyższa od niego).
+4. **Grupy według długości** (osobna poza dla każdej grupy, w grupie ta sama):
+   - **Krótkie (do 75 cm)**: nóż, puginał, kord, siekiera, czekan, pałka, buława, nadziak, kiścień: oparte o korzeń pnia albo **wbite w pień** na wysokości pasa giermka (nóż, puginał, kord, siekiera, czekan). Do decyzji (pytanie 6).
+   - **Średnie (85–140 cm)**: miecz, szabla, topór brodaty, miecz półtoraręczny, topór dwuręczny, maczuga: oparte jak we wzorze.
+   - **Długie (150 cm i więcej)**: sulica, kij, cep, rohatyna, włócznia, gizarma: oparte bardziej pionowo, **grot w koronie drzewa**. Liście nad grotem to osobna warstwa „korona” nad bronią, więc długa broń może ginąć w liściach bez przycinania.
+5. **Głowica, ostrze, grot na górze czy na dole.** Miecze, szable, noże: rękojeść u góry, sztych w ziemi (jak we wzorze). Topory, buławy, młoty, maczugi: głowa na ziemi, trzon o pień (jak topór we wzorze). Drzewcowe: grot u góry.
+6. **Tarcza** stoi na prawo od broni, oparta o pień albo o broń, i **zasłania dolną część broni** (jak we wzorze). Kolejność warstw: tło i pień → broń → tarcza → korona → giermek. Przy broni dwuręcznej tarczy nie ma, chyba że gracz nosi ją w zapasie (pytanie 5). Puklerz jest mały, więc wisi na rękojeści broni albo leży na korzeniu.
+7. **Łuk** wisi na sęku pnia nad bronią, osobna warstwa, zawsze w tym samym miejscu.
+8. **Broń bez rąk.** Na karcie nie ma palców ani dłoni na broni, więc nie trzeba warstw palców (inaczej niż w pozie „broń w dłoni” z 21.12).
+9. **Styl**: ten sam rozmiar piksela co postać i drzewo, twarde krawędzie, bez rozmycia, ten sam kierunek światła (z lewej góry), ciemny obrys jak u pnia. Materiały: ciemne żelazo, brązowe drewno, rzemień. Bez złota poza unikatami.
+10. **Unikaty muszą być rozpoznawalne w miniaturze**: jeden wyraźny znak (klejnot Dobromira, czarne żelazo maula, złoty krzyż buzdyganu, czarny krzyż komtura, runy Warega, wzorzysta stal, pióra na sulicy, iskra na kamieniu, blada kosa).
+
+### 6.2. Jedna grafika, trzy zastosowania
+Ten sam wycięty obraz broni (warstwa z różu) służy jako:
+- warstwa na karcie postaci,
+- **ikona w oknie EQ** (zmniejszona, ten sam obraz, bez obrotu),
+- miniatura „Oręż” na **karcie wroga** (wróg ma tę samą broń co gracz, więc nie ma osobnych grafik dla wrogów).
+
+### 6.3. Mini ludzik na mapie (chibi)
+Mapa się nie zmienia. W mini ludziku (ok. 12×17 px) broń to **plama**, a skoro stroje są podobne, rodziny muszą się różnić sylwetką:
+
+| Rodzina | Sylwetka w chibi |
+|---|---|
+| Krótkie | 2–3 px przy dłoni |
+| Miecze | prosta kreska 5–6 px, jasna |
+| Topory | kreska + plama z jednej strony na końcu |
+| Obuchowe | kreska + kulka na końcu (cep i kiścień: kulka odsunięta) |
+| Drzewcowe | kreska wyższa niż postać, grot jasny |
+| Tarcze | plama koloru na lewym boku (okrągła, długa, trójkątna) |
+
+Do generatora `chibi.js` wystarczy parametr rodziny i długości, nie po jednym rysunku na broń.
+
+### 6.4. Ile obrazów
+| Grupa | Sztuk | Na start gry |
+|---|---|---|
+| Bronie zwykłe | 21 | 6: nóż, kord, miecz, siekiera, włócznia, kij |
+| Tarcze zwykłe | 4 + pawęż (tylko karta wroga) | 1: okrągła |
+| Łuki | 2 | 1: myśliwski |
+| Unikaty broni | 11 | 3: Miecz Dobromira, Maul Brunona, Buzdygan Proboszcza |
+| Unikaty tarcz | 2 | 1: Tarcza Rodu |
+| **Razem** | **41** | **12** |
+
+Kusza: tylko na karcie wroga (1 obraz, później).
+
+---
+
+## 7. Porównanie z dzisiejszymi 11 broniami (`items-v40.js`)
+
+| Dziś (`CAT.weapon`) | Co dalej |
+|---|---|
+| `staff` Kij podróżny (jednoręczny) | **zostaje jako Kij**, ale **dwuręczny** i najlepiej parujący na start |
+| `dagger` Puginał | **zostaje**, wymóg K zamiast S |
+| `club` Pałka | **zostaje**, właściwość miażdżąca |
+| `hatchet` Siekiera | **zostaje**, właściwość rąbiąca |
+| `short` Krótki miecz | **zmiana nazwy na Kord** (pasuje do epoki i do typu Oskrzydlającego) |
+| `sword` Miecz rycerski | **zostaje jako Miecz** |
+| `spear` Włócznia (zasięg 2) | **zostaje** bez zmian zasady |
+| `mace` Buzdygan | **zmiana nazwy na Buławę** (buzdygan jako nazwa ludowa i w unikacie proboszcza) |
+| `axe` Topór bojowy (jednoręczny) | **zmiana na Topór brodaty** (+ hak) |
+| `hammer` Młot bojowy | **zmiana na Nadziak** (młot z dziobem, przebija hełmy) |
+| `great` Miecz dwuręczny | **zmiana na Miecz półtoraręczny** (prawdziwe miecze dwuręczne to XV–XVI w.) |
+| — | **nowe**: nóż, szabla, czekan, kiścień, sulica, topór dwuręczny, rohatyna, gizarma, cep bojowy, maczuga, łuk; tarcza migdałowa, trójkątna (zamiast „herbowej” i „wędrownej”), pawęż; 8 nowych unikatów i Kałkan |
+
+Znika z broni: losowa jakość (zużyty/dobry/mistrzowski), przydomki (Wilka, Dzika…), stopnie rzadkości 0–3, poziom jako blokada. Zostaje wymóg cechy (teraz S albo K). Zapis gracza trzeba przenieść (migracja jak `upgradeState41`): każda stara broń zamienia się na odpowiednik z kolumny „Co dalej” na poziomie I (mistrzowska na II).
+
+---
+
+## 8. Pytania do Arka
+
+1. **Ile broni naraz**: jedna w ręku + jedna zapasowa + łuk? Rekomendacja: tak.
+2. **Przekuwanie a wygląd**: poziomy I–IV tylko w nazwie i liczbach, grafika ta sama? Rekomendacja: tak, inaczej 21 broni × 4 = 84 obrazy.
+3. **Biegłość na rodzinę** (krótkie, miecze, topory, obuchowe, drzewcowe, łuk) zamiast na sztukę? Rekomendacja: tak.
+4. **Anachronizmy**: nadziak (XIV w.), buława/buzdygan, szabla, Kosa Mory jako baśń. Zostawiamy? Rekomendacja: tak, Arek pozwolił mieszać.
+5. **Tarcza przy broni dwuręcznej**: na karcie ma jej nie być (bo nie założona), czy stoi obok jako zapas? Rekomendacja: nie ma jej.
+6. **Krótkie bronie na karcie**: wbite w pień czy oparte o korzeń? Rekomendacja: wbite w pień (nóż, kord, siekiera, czekan), obuchowe oparte o korzeń.
+7. **Kusza tylko dla wrogów**? Rekomendacja: tak.
+8. **Broń startowa**: dziś Miecz treningowy. Proponuję: na start nóż i kij (biedny giermek), po prologu do wyboru jedna broń po zbójach (pałka, kord, siekiera albo włócznia), miecz kupny u Gniewosza. Pasuje?
+9. **Nowi wrogowie** z sekcji 4 (osiłek, kusznik, rycerz-rabuś, Tatar, Krzyżak, chłop w buncie): które wchodzą do gry, a które zostają na później?
+10. **Unikaty**: które z U4–U11 i Kałkana bierzemy? Każdy potrzebuje miejsca w fabule.
+
+---
+
+## 9. Pytania do Perplexity (gotowe do wklejenia)
+
+Do sprawdzenia przed wdrożeniem tekstów i opisów broni. Każde pytanie osobno:
+
+1. „Jakie bronie białe znajdowano w Polsce w wykopaliskach z XII–XIV wieku? Podaj typy mieczy (typologia Oakeshotta), toporów (typologia Kotowicza), grotów włóczni i buław, z przykładowymi znaleziskami i muzeami.”
+2. „Od kiedy w Polsce i Czechach pojawia się kord (tasak) i jak wyglądał w XIV wieku? Kto go nosił: chłopi, mieszczanie, rycerze?”
+3. „Czym różniła się sulica od włóczni i oszczepu w Polsce i na Litwie w XIII–XV wieku? Długość, grot, użycie (rzut, walka konna).”
+4. „Jak wyglądały i z czego były zrobione tarcze tatarskie (kałkan) i łuki refleksyjne Mongołów w XIII wieku? Jakie bronie przynieśli Tatarzy do Polski w 1241 roku?”
+5. „Czy w Polsce w XIII–XIV wieku używano kiścienia (bijaka) i cepa bojowego? Jakie są znaleziska i źródła?”
+6. „Jakie bronie nosili rycerze zakonu krzyżackiego w XIV wieku (miecze, tarcze, hełmy)? Jak wyglądał miecz i tarcza komtura?”
+7. „Jakie wierzenia ludowe w Polsce dotyczą kamienia gromowego (piorunka) i strzałek piorunowych? Czy przypisywano im moc ochronną lub bojową?”
+8. „Jakie słowiańskie i bałtyckie (pruskie, jaćwieskie) bóstwa i legendy wiążą się z bronią: włócznią, toporem, kosą? Imiona, opowieści, przedmioty w świętych gajach.”
+
+---
+
+Literatura do sprawdzenia (projekt opiera się na wiedzy ogólnej, nie na lekturze tych prac): opracowania z „Acta Archaeologica Lodziensia” i „Fasciculi Archaeologiae Historicae” (uzbrojenie średniowieczne w Polsce, miecze, puginały), Z. Żygulski jr „Broń w dawnej Polsce”, A. Nadolski „Polska broń. Broń biała”. Szczegóły do potwierdzenia pytaniami z sekcji 9.
