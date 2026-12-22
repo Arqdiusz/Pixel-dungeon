@@ -9,8 +9,9 @@ daje też grafikę do EQ (ikona i karta przedmiotu). Kod gry bez zmian. Plan obr
 |---|---|---|---|
 | 1 | **Ciało łyse** | `giermek_lysy` (prompt S1) | skóra, gacie, uszy, twarz; bez włosów |
 | 2 | **Buty ze spodniami** (slot „buty”) | `giermek_<buty>` na `giermek_bazowy` | buty decydują o spodniach; spodnie zawsze od pasa |
+| 2b | **Dłoń tylna** albo tylna rękawica | `giermek_dlonie` (prompt S2), część po prawej stronie obrazu | **pod torsem**: brzeg rękawa i poła tułowia ją nakrywają, jak na obrazie z Gemini (poprawka 22.12 po uwadze Arka) |
 | 3 | **Tors** (slot „tors”) | `giermek_<tors>` na `giermek_bazowy` | klatka, ręce do nadgarstka, pas razem z torsem |
-| 4 | **Dłonie** albo **rękawice** (slot „rękawice”) | `giermek_dlonie` (prompt S2) albo `giermek_<rekawice>` | zawsze nad torsem, więc rękaw nigdy nie ucina dłoni |
+| 4 | **Dłoń przednia** albo przednia rękawica (slot „rękawice”) | `giermek_dlonie` (lewa strona obrazu) albo `giermek_<rekawice>` | nad torsem, więc rękaw nigdy nie ucina dłoni |
 | 5 | **Włosy** | `giermek_bazowy` minus `giermek_lysy` (wycina Claude) | tylko gdy nakrycie ich nie chowa (goła głowa, kołpak, czapka) |
 | 6 | **Nakrycie głowy** (slot „głowa”) | `giermek_<nakrycie>` na `giermek_lysy` | kaptur, czepiec, kołpak, hełm |
 | 7 | **Twarz** | owal twarzy z `giermek_bazowy` (wycina Claude) | wkładana na nakrycie, więc twarz zawsze ta sama |
@@ -65,7 +66,7 @@ nie zmienia pliku, tylko poświatę w EQ.
 
 ## 6. Co już jest
 
-- Dłonie (22.12, 13:50): `warstwy/dlonie.png`, zgodne z bazą (dx=dy=0), leżą czysto na przeszywanicy (`podglad/dlonie-na-przeszywanicy.png`).
+- Dłonie (22.12, 13:50): `warstwy/dlon-przednia.png` i `warstwy/dlon-tylna.png` (z `warstwy/dlonie.png`), zgodne z bazą (dx=dy=0), leżą czysto na przeszywanicy (`podglad/dlonie-na-przeszywanicy.png`).
 - Ciało łyse, włosy i twarz (22.12, 13:45): `warstwy/cialo-lysy.png` (baza, głowa z `giermek_lysy`), `warstwy/wlosy.png`, `warstwy/twarz.png` (owal: środek 124,5×67,5, promienie 17×16,5, bez włosów). Łysy pasuje do bazy co do piksela. Złożenie ciało + włosy + twarz daje bazę (`podglad/glowa-warstwy.png`). Skrypt `skrypty/wyrownaj.py` zgarnia siatkę i ustawia obraz w kadrze bazy.
 
 - Baza `giermek_bazowy` = `../zrodla/golas.jpg` (240×320 natywnie).
