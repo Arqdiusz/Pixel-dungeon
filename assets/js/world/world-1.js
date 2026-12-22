@@ -153,7 +153,7 @@ function blocked(x, y, m = map()) {
     x > m.w - 2 ||
     y < 1 ||
     y > m.h - 2 ||
-    (m.v41
+    (m.v41 || m.kr
       ? V41.block(m, x, y)
       : m.obstacles.some(
           (o) => x >= o.x && x < o.x + (o.w || 1) && y >= o.y && y < o.y + (o.h || 1),
@@ -166,6 +166,11 @@ function occupied(x, y, id = null) {
     map().enemies.some((e) => e.id !== id && e.x === x && e.y === y) ||
     map().npcs.some((n) => n.id !== id && n.x === x && n.y === y)
   );
+}
+
+// v59: bohatera blokują przeszkody i wrogowie; przez NPC można przejść (ruch-v59.js).
+function heroBlocked(x, y) {
+  return blocked(x, y) || map().enemies.some((e) => e.x === x && e.y === y && !(e.hp !== undefined && e.hp <= 0));
 }
 
 function direction(dx, dy) {
@@ -384,13 +389,32 @@ function pickup() {
   }
 }
 
+// v58: na mapach krain (skały, las) zaplanowane pole bywa zajęte; bierzemy najbliższe wolne.
+// Wilki muszą stać tuż przy Dobromirze (lekcja szerokiego zamachu), więc najpierw szukamy wśród sąsiadów.
+function spawnSpots(list, a, nearOnly) {
+  const taken = new Set([a.x + ',' + a.y, S.p.x + ',' + S.p.y]),
+    ok = (x, y) => !blocked(x, y) && !occupied(x, y) && !taken.has(x + ',' + y),
+    ring = [[1, 0], [0, 1], [-1, 1], [1, 1], [1, -1], [0, -1], [-1, 0], [-1, -1]];
+  return list.map((p) => {
+    let q = ok(p.x, p.y) ? p : null;
+    if (!q && nearOnly) for (const [dx, dy] of ring) if (ok(a.x + dx, a.y + dy)) { q = { x: a.x + dx, y: a.y + dy }; break; }
+    for (let d = 1; !q && d < 8; d++)
+      for (let dy = -d; dy <= d && !q; dy++)
+        for (let dx = -d; dx <= d && !q; dx++)
+          if (Math.max(Math.abs(dx), Math.abs(dy)) === d && ok(p.x + dx, p.y + dy)) q = { x: p.x + dx, y: p.y + dy };
+    q = q || p;
+    taken.add(q.x + ',' + q.y);
+    return q;
+  });
+}
+
 function spawnWolves() {
   let a = hero();
-  for (let [j, p] of [
+  for (let [j, p] of spawnSpots([
     { x: a.x + 1, y: a.y },
     { x: a.x, y: a.y + 1 },
     { x: a.x - 1, y: a.y + 1 },
-  ].entries())
+  ], a, true).entries())
     map().enemies.push(enemy('wolf' + j, 3, p.x, p.y, true));
   S.prologue.wolves = true;
   S.tutorial.forceSpecial = true;
@@ -408,10 +432,11 @@ function spawnBandits() {
   S.story.banditsStarted = true;
   S.story.bossSeen = true;
   S.story.bossRound = 0;
+  const [pa, pb, pc] = spawnSpots([{ x: a.x + 1, y: a.y }, { x: a.x, y: a.y + 1 }, { x: a.x + 3, y: a.y }], a, false);
   map().enemies = [
-    enemy('escortA', 4, a.x + 1, a.y, true),
-    enemy('escortB', 4, a.x, a.y + 1, true),
-    enemy('brunonPrologue', 5, a.x + 3, a.y, true),
+    enemy('escortA', 4, pa.x, pa.y, true),
+    enemy('escortB', 4, pb.x, pb.y, true),
+    enemy('brunonPrologue', 5, pc.x, pc.y, true),
   ];
   let b = map().enemies[2];
   b.hp = b.max = 80;
@@ -433,7 +458,7 @@ function move(dx, dy) {
   let a = hero(),
     x = a.x + dx,
     y = a.y + dy;
-  if (blocked(x, y) || occupied(x, y)) {
+  if (fighting() ? blocked(x, y) || occupied(x, y) : heroBlocked(x, y)) {
     if (fighting()) {
       log('Droga zablokowana.');
       render();
@@ -513,11 +538,12 @@ function move(dx, dy) {
     if (!S.prologue.intro && S.steps >= S.prologue.introAt) {
       S.prologue.intro = true;
       S.scene = { kind: 'intro', step: 0 };
-    } else if (S.map === 'road1' && x >= 13 && !S.prologue.traveller) {
+    } else if (S.map === 'road1' && x >= 20 && !S.prologue.wolves) spawnWolves();
+    else if (S.map === 'road1' && x >= 44 && S.prologue.wolvesWon && !S.prologue.traveller) {
+      // v58: wóz kupca za mostkiem, tuż przed granicą krainy (po wilkach)
       S.prologue.traveller = true;
       S.scene = { kind: 'traveller', step: 0 };
-    } else if (S.map === 'road2' && x >= 8 && !S.prologue.wolves) spawnWolves();
-    else if (S.map === 'road3' && x >= 7 && !S.story.banditsStarted) spawnBandits();
+    } else if (S.map === 'road3' && x >= 14 && !S.story.banditsStarted) spawnBandits();
     if (S.scene) {
       stopHold();
       render();
@@ -564,7 +590,7 @@ function useExit(e) {
     save();
     return;
   }
-  if (S.map === 'road2' && e.to === 'road3' && !S.prologue.wolvesWon) {
+  if (S.map === 'road1' && e.to === 'road3' && !S.prologue.wolvesWon) {
     log('Ukończ lekcję wilków.');
     render();
     return;

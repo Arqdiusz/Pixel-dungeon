@@ -1166,8 +1166,10 @@
     c.fillRect(0, 0, cv.width, cv.height);
     for (let y = 0; y < m.h; y++)
       for (let x = 0; x < m.w; x++) {
+        const z = m.kr ? KR.zona(m.kr, x, y) : null; // v58: krainy prologu mają własny układ
+        if (z === 'void') continue;
         const b = blocked(x, y),
-          road = y >= 10 && y <= 14;
+          road = z ? z === 'road' || z === 'bridge' || z === 'path' : y >= 10 && y <= 14;
         if (b) {
           c.fillStyle = K('--mapa-las');
           c.fillRect(x * Z, y * Z, Z, Z);

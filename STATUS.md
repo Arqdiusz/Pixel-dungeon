@@ -2,7 +2,7 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v57.1)
+## Status (v59.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
@@ -41,7 +41,13 @@ Spis postaci (19.12, dokument, bez zmian w grze): `docs/POSTACIE.md` opisuje wsz
 
 Styl UI „Złota kuta” w grze (v57.1, 22.12, wdrożone): `assets/css/zlota-v57.css` (ładowany ostatni) + `assets/js/ui/zlota-v57.js` (ramki SVG okna, karty walki i krzyżyka, odświeżane przy zmianie rozmiaru i treści). Kolory `--zk-…` w `theme.css` (jasny i ciemny). Okna: ścięte rogi, podwójna złota linia, romby; przyciski prostokątne jak sztabki złota (aktywny = złoty zamiast wosku); zakładki jako złote podkreślenie z rombem; sloty i kafle: sama kolorowa poświata poziomu; paski karty z ostrymi końcami; nagłówki Cinzel; klikalne napisy z kropkowym podkreśleniem; dymek podpowiedzi czytelny w jasnym motywie. HUD (przyciski na planszy) bez zmian. Test 30/30. Projekt i podgląd: `design/ui-zlota-kuta/`.
 
+Krainy prologu i nowa wieś (v58.0, 22.12, wdrożone): `kraina-v58.js` (Wilczy trakt `road1` 56×30, Kamienny zakręt `road3` 48×34, mapy tekstowe ze szkicu `design/kraina-prologu/`, `road2` usunięta, `upgradeState58`), wieś Brzeziny w układzie ze szkicu E0 i stylu B (`village-v41.js`, `V41.przenies` przenosi stare współrzędne, `m.v41rev=58`). Wejście do wsi z zachodu z Kamiennego zakrętu, młyn na wschodzie, las (obóz Brunona) na północ od Kamiennego zakrętu. Po mapach da się chodzić; sceny prologu jeszcze w starej kolejności tylko tam, gdzie się zgadzała (wilki, wóz po wilkach, zbóje), dąb i kopiec stoją przy zasadzce.
+
+Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na zegarze losowymi ścieżkami koło domu (NPC z usługami 2 pola, przechodnie 4, wrogowie 4, Brunon 2), krok gracza nie przesuwa już świata. Przez NPC można przejść (`heroBlocked`). Kropki nad NPC z usługami i zadaniami (lista `AKTYWNI`): zielona = coś nowego, żółta = usługi albo przypomnienie zadania (pamięć `S.npc59`). Do oceny Arka: tempo (stałe `NPC`, `WROG` na górze pliku) i lista osób z kropkami.
+
 ## Do zrobienia
+**Prolog na nowych krainach** (po v58.0): sceny według `design/PROLOG.md` (ucieczka Basiora do jamy, wypadek kupca, przysięga, wybór sprzętu i kopiec przy zasadzce), las, młyn i łąki w stylu B, szybka podróż od kamieni milowych.
+
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
 **Prolog v2 jako samouczek** (`design/PROLOG.md`, 22.12): czeka na odpowiedzi Arka (sekcja 9), potem kroki 1–8 z sekcji 7; grafiki w osobnych wątkach (sekcja 6); plansze krain prologu: `design/kraina-prologu/`.

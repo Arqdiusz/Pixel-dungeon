@@ -688,6 +688,23 @@ html.ciemny{color-scheme:dark;
 --pg-olek-skora:#e8bb92;--pg-perg:#eadcb9;--pg-pieczec:#9a2c22;--pg-rod-oczy:#5b6e78;--pg-rzemien:#6b4426;--pg-skora-braz:#7a4d2a;--pg-skorzany:#6b4a2e;--pg-slomka:#d9b964;
 --pg-stach-a-odzienie:#d8ccab;--pg-stach-a-wlosy:#8a8478;--pg-stal:#b9c2c6;--pg-stal-j:#e4eaec;--pg-trawa-j:#648d47;--pg-usta:#a9534a;--pg-usta2:#c0605a;--pg-wilk:#8f8c86;
 --pg-wilk-d:#5e5b57;--pg-wilk-j:#c9c5bb;--pg-zelazo:#8b8f8a;--pg-zelazo-d:#5d625f;--pg-ziemia:#6b4f33;--pg-ziemia-j:#93744e;--pg-ziemia2:#7d5e3e;--pg-zloto:#d2b25c;
+/* v58: krainy prologu (kraina-v58.js, Kolor('--kr-…')): teren w stylu B. Grafika świata nie zmienia się z motywem (wartość ciemna = jasna). */
+--kr-trawa1:#5b962c;--kr-trawa2:#679f31;--kr-trawa3:#73ad38;--kr-trawa4:#80b93f;--kr-trawa5:#8dc447;--kr-trawa6:#9bce52;
+--kr-ziemia1:#b3955c;--kr-ziemia2:#bea064;--kr-ziemia3:#c9ab6f;--kr-ziemia4:#d3b77c;--kr-ziemia5:#dcc188;
+--kr-woda1:#33719a;--kr-woda2:#3a7ca6;--kr-woda3:#4387b0;--kr-woda4:#4f93bb;
+--kr-pole1:#e6bf3e;--kr-pole2:#efcc52;--kr-pole3:#c99a2c;--kr-pole4:#d8ab34;--kr-pole5:#f4d868;
+--kr-sciana1:#8a7048;--kr-sciana2:#7b6240;--kr-sciana3:#6c5538;--kr-sciana4:#5d4830;--kr-sciana5:#4f3d29;--kr-sciana6:#42331f;--kr-sciana7:#3a2d1c;
+--kr-dab1:#123d2b;--kr-dab2:#184c35;--kr-dab3:#205d40;--kr-dab4:#2a704b;--kr-dab5:#3b8756;--kr-dab6:#55a362;
+--kr-brzoza1:#2f6a2a;--kr-brzoza2:#3c7d31;--kr-brzoza3:#4c913a;--kr-brzoza4:#61a646;--kr-brzoza5:#7bbb52;--kr-brzoza6:#9dd066;
+--kr-sosna1:#0f3a2e;--kr-sosna2:#144636;--kr-sosna3:#1b5540;--kr-sosna4:#22654a;--kr-sosna5:#2d7755;
+--kr-kwiat1:#f2a0b8;--kr-kwiat2:#fff2d8;--kr-kwiat3:#f6d55c;--kr-kwiat4:#e8706a;--kr-kwiat5:#b9a0e8;--kr-kwiat6:#ffffff;
+--kr-skala1:#5d6152;--kr-skala2:#69705c;--kr-skala3:#7a8169;--kr-skala4:#8f957b;--kr-skala5:#a7ab8f;--kr-skala6:#bfc2a6;
+--kr-deska1:#4a3322;--kr-deska2:#5b3f27;--kr-deska3:#6b4a2e;--kr-deska4:#7d5835;--kr-deska5:#8f6a40;
+--kr-plotno1:#a89a7c;--kr-plotno2:#c2b593;--kr-plotno3:#d8cdb0;--kr-plotno4:#e9e1cb;--kr-plotno5:#f3eedf;
+--kr-kopiec1:#5d4830;--kr-kopiec2:#6c5538;--kr-kopiec3:#7b6240;--kr-kopiec4:#8a7048;--kr-kopiec5:#9a8058;
+/* v59: kropki statusu nad NPC (ruch-v59.js): zielona = coś nowego, żółta = usługi albo przypomnienie zadania. Grafika świata: wartość ciemna = jasna. */
+--npc-kropka-nowe:#5fd35a;--npc-kropka-usluga:#f2c63c;--npc-kropka-obrys:#2a1f16;--npc-kropka-blask:#fffbe6;
+--kr-trawa-jasna:#a9d860;--kr-trawa-ciemna:#4d8526;--kr-woda-blysk:#8cc3dd;--kr-woda-jasna:#6fb0d2;--kr-piana:#cfe6ef;--kr-brzeg-piasek:#d9c48a;--kr-brzeg-ziel:#5f9a8a;--kr-pustka:#343849;--kr-pien:#5b3f27;--kr-pien-brzozy:#e9e3d0;--kr-brzoza-pasek:#3a3028;--kr-pien-sosny:#4a3322;--kr-skala-rysa:#4a4e40;--kr-os:#3e2b1c;--kr-ciecie:#c49a62;--kr-plotno-rysa:#7d705a;--kr-towar1:#d9534a;--kr-towar2:#e8c87c;--kr-towar3:#8fc46a;--kr-kon:#7a4e2c;--kr-kon-ciemny:#5b3a20;--kr-kon-jasny:#8f6038;--kr-czern:#2a1f16;--kr-jama:#1d1a17;--kr-kosc1:#e9e3d0;--kr-kosc2:#d8cfb8;--kr-mech1:#5a8b3d;--kr-mech2:#73ad38;
 }
 html.ciemny{
 --leather2:#24180f;

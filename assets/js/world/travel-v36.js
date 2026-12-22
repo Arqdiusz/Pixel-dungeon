@@ -323,7 +323,7 @@
         if (!canAct() || fighting() || S.scene || S.outcome || S.map !== origin) break;
         const x = a.x + dx,
           y = a.y + dy;
-        if (blocked(x, y) || occupied(x, y)) break;
+        if (heroBlocked(x, y)) break;
         if (riding && h.power <= 0) {
           log('Chaber jest wyczerpany. Zsiądź i odpocznij w obozie.');
           calm();

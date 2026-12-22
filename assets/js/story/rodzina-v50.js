@@ -498,7 +498,7 @@
   }
 
   /* ── 6. Grób ───────────────────────────────────────────────────── */
-  const GROB = { x: 25, y: 10 };
+  const GROB = { x: 33, y: 12 }; // v58: kopiec pod dębem na Kamiennym zakręcie (kraina-v58.js)
   let blisko = false;
   function grobBlisko() {
     if (!S || S.map !== 'road3' || !S.prologue || !S.prologue.done) return false;
@@ -553,6 +553,8 @@
   function droga(st) {
     const v = st.maps && st.maps.village, r3 = st.maps && st.maps.road3;
     if (!v || !v.v41 || !r3 || !st.prologue || !st.prologue.done || st.flags.droga51) return;
+    // v58: Kamienny zakręt (road3) ma stałe wyjście do wsi, a wieś stałe wyjście na zachód (kraina-v58.js, village-v41.js)
+    if (r3.kr) { st.flags.droga51 = 1; return; }
     if (!v.exits.some(e => e.to === 'road3')) v.exits.push({ x: 1, y: 20, to: 'road3', tx: 61, ty: 12, label: 'Trakt' });
     for (const e of r3.exits) if (e.to === 'village') { e.tx = 2; e.ty = 20; }
     r3.name = 'Trakt pod Brzezinami';

@@ -199,10 +199,12 @@
 | `vector` | `assets/js/world/world-1.js` |
 | `viewRange` | `assets/js/core/core.js` |
 | `visible` | `assets/js/world/world-1.js` |
-| `wanderNPCs` | `assets/js/world/world-1.js` |
+| `wanderNPCs` | `assets/js/world/world-1.js` (nieużywane od v59) |
+| `heroBlocked` | `assets/js/world/world-1.js` |
+| `Ruch59` (ruch NPC i wrogów na zegarze, kropki statusu) | `assets/js/world/ruch-v59.js` |
 | `weakArea` | `assets/js/combat/combat.js` |
 | `worldMapPanel` | `assets/js/ui/ui.js` |
-| `worldTick` | `assets/js/world/world-1.js` |
+| `worldTick` | `assets/js/world/world-1.js` (od v59 nadpisane w `ruch-v59.js`) |
 
 Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie przenoś ich przed deklaracje bez testu.
 
