@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v57.1 — styl UI „Złota kuta” ✅
+
+**Data:** 2026-12-22
+
+- Nowa warstwa `assets/css/zlota-v57.css` (ładowana ostatnia) i `assets/js/ui/zlota-v57.js`: okna i karta walki w ramce SVG (ścięte rogi, podwójna złota linia, romby, ozdoba u góry), ośmiokątny krzyżyk zamykania.
+- Przyciski prostokątne; wybrany przycisk złoty zamiast czerwonego. Zakładki jako złote podkreślenie z rombem. Nagłówki krojem Cinzel.
+- Sloty i kafle ekwipunku: jedyną ramką jest delikatna kolorowa poświata poziomu. Paski na karcie postaci z ostrymi końcami. Klikalne napisy z kropkowym podkreśleniem.
+- Dymek podpowiedzi czytelny w jasnym motywie. Kolory `--zk-…` w `theme.css` (jasny i ciemny). Przyciski na planszy (HUD) bez zmian.
+- Projekt i podgląd: `design/ui-zlota-kuta/`, `design/KARTA-POSTACI.md`.
+
 ## v56.2 — jeden moduł ustawień i zapisu (localStorage) ✅
 
 **Data:** 2026-12-11
