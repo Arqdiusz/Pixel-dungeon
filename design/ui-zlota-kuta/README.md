@@ -22,3 +22,4 @@ Warianty: **A1 Klasyczna** (podwójna linia, romby, chorągiewka z poziomem), **
 - 19:04: oręż na karcie ułożony jak na wzorze Arka (miecz oparty o pień lekko w skos, tarcza przed nim na korzeniach), skala 0,63 rysunku z PNG; `grafiki/orez_karta.png` (216×384). Docelowe ułożenie jeszcze do ustalenia.
 - 19:24: drzewo wygasza się ku krawędziom (maska radialna), za giermkiem ciepła poświata jak w Ekwipunku, słabsza winieta; w Ekwipunku więcej koloru (grayscale .55, opacity .55/.5).
 - 19:26: drzewo z dwóch warstw: kolorowa w środku (maska 34%×32%) przechodzi w sepię, a ta zanika do zera przy krawędziach karty.
+- 19:29: wróciły ozdoby z pierwszej wersji A (ścięte rogi okna, ośmiokątny krzyżyk, paski z ostrymi końcami, suwak w kształcie rombu); proste kąty tylko w przyciskach. Slot: jedyną ramką jest kolorowa poświata poziomu (bez złotej ramy i wewnętrznej linii).
