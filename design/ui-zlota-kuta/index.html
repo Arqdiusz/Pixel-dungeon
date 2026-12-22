@@ -80,6 +80,7 @@ html,body{margin:0;height:100%;background:#0f0b08;color:#efe3c6;font:14px 'Alegr
 .slot{border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .slot img{max-width:84%;max-height:84%;image-rendering:pixelated;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
 .slot.lit{box-shadow:0 0 7px 0 color-mix(in srgb,var(--g) 50%,transparent),inset 0 0 8px -3px color-mix(in srgb,var(--g) 50%,transparent)}
+.slot .crop{position:relative;width:calc(100% - 6px);height:calc(100% - 6px);background-repeat:no-repeat;background-size:auto 235%;background-position:50% 0;image-rendering:pixelated}
 .slot img.crop{max-width:none;max-height:none;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover;filter:none}
 .slot .emp{font:700 9px 'Alegreya Sans';color:var(--u-mut);text-transform:uppercase}
 .doll{position:relative;flex:0 0 auto}
@@ -190,7 +191,7 @@ function decorate(root){root.querySelectorAll('[data-fr]').forEach(el=>{el.query
 const LV={0:['--r0','0','cudzy: −20% bonusów, prosto z łupu'],1:['--r1','1','na miarę: pełne bonusy'],2:['--r2','2','ulepszony u rzemieślnika'],3:['--r3','3','mistrzowska robota'],U:['--rU','U','unikat, bez poziomów']};
 const oj=o=>`data-o='${JSON.stringify(o)}'`;
 function slots(){const top=st.weapon==='top';return{
- bron:top?{lab:'Broń',name:'Topór dwuręczny',ic:IMG.ic_topor,lvk:'topor',d:'Dwuręczny: tarcza zostaje w jukach.',t:'miecz'}:{lab:'Broń',name:'Miecz treningowy',ic:IMG.ic_miecz_crop,crop:1,full:IMG.w_miecz,d:'Na karcie oparty o pień obok tarczy.',t:'miecz'},
+ bron:top?{lab:'Broń',name:'Topór dwuręczny',ic:IMG.ic_topor,lvk:'topor',d:'Dwuręczny: tarcza zostaje w jukach.',t:'miecz'}:{lab:'Broń',name:'Miecz treningowy',ic:IMG.w_miecz,crop:1,full:IMG.w_miecz,d:'Na karcie oparty o pień obok tarczy.',t:'miecz'},
  tarcza:top?{lab:'Tarcza',emp:'zajęta',t:'tarcza'}:{lab:'Tarcza',name:'Tarcza z krzyżami',ic:IMG.w_tarcza,d:'Zdobyta po zbirze, jeszcze niedopasowana.',t:'tarcza'},
  podreczna:{lab:'Podręczna',t:'miecz'},
  glowa:{lab:'Głowa',t:'helm'},
@@ -199,7 +200,7 @@ function slots(){const top=st.weapon==='top';return{
  buty:{lab:'Buty',name:'Znoszone trzewiki',ic:IMG.ic_buty,d:'Buty decydują też o spodniach.',t:'kon'}}}
 function slotW(k,o,z){const l=o.lvk?st.lv[o.lvk]:st.lv[k];const lv=LV[l??1];const empty=!o.name;
  const op=empty?{empty:1}:{col:`var(${lv[0]})`,lv:lv[1]};const lit=empty?'':' lit';
- return `<div class="slotw"><span class="lab">${o.lab}</span><button class="slot${lit}" data-slot="${k}" data-fr="slot" ${oj(op)} style="width:${z}px;height:${z}px;${empty?'':'--g:var('+lv[0]+')'}">${empty?`<span class="emp">${o.emp||''}</span>`:`<img src="${o.ic}" alt="${o.name}"${o.crop?' class="crop"':''}>`}</button></div>`}
+ return `<div class="slotw"><span class="lab">${o.lab}</span><button class="slot${lit}" data-slot="${k}" data-fr="slot" ${oj(op)} style="width:${z}px;height:${z}px;${empty?'':'--g:var('+lv[0]+')'}">${empty?`<span class="emp">${o.emp||''}</span>`:(o.crop?`<span class="crop" role="img" aria-label="${o.name}" style="background-image:url(${o.ic})"></span>`:`<img src="${o.ic}" alt="${o.name}">`)}</button></div>`}
 const pas=z=>`<div class="row">${[['f1','Życie','fiolka','--r1','--u-hp'],['f2','Stamina','fiolka','--r1','--u-sta'],['f3','Fiolka'],0,['t1','Ucho','ucho','--r1'],['t2','Od matki','talizman','--rU'],['t3','Talizman']].map(s=>s===0?'<span class="sep"></span>':`<div class="slotw"><button class="slot${s[2]?' lit':''}" data-fr="slot" ${oj(s[2]?{col:`var(${s[3]})`}:{empty:1})} style="width:${z}px;height:${z}px;${s[2]?'--g:var('+s[3]+')':''}">${s[2]?`<span style="width:58%;height:58%;color:var(${s[4]||'--u-ic'})">${I(s[2]).replace('class="i"','class="i" style="width:100%;height:100%"')}</span>`:''}</button><span class="lab">${s[1]}</span></div>`).join('')}</div>`;
 function head(title){const p=st.or==='pion';const tabs=`<div class="tabs" data-fr="tabs"><button data-scr="postac" class="${st.scr==='postac'?'on':''}">Postać</button><button data-scr="ekw" class="${st.scr==='ekw'?'on':''}">Ekwipunek</button><button disabled>Chaber</button></div>`;
  const x=`<button class="x" data-fr="x" aria-label="Zamknij">${I('x')}</button>`;
