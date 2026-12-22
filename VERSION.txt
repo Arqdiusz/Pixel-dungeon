@@ -1,1 +1,1 @@
-v60.2 — Kamera bez przeliczania układu, wieś rysowana tylko w oknie gry
+v60.3 — Numer wersji na ekranie startowym aktualizuje się sam

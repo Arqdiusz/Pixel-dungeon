@@ -5,6 +5,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v60.3 — Numer wersji na ekranie startowym aktualizuje się sam ✅
+
+**Data:** 2026-12-22
+
+- Ekran startowy pokazywał na sztywno „Wersja 40”. Teraz `tools/bump-version.py` czyta pierwszą linię `VERSION.txt` („vXX.Y — opis”) i wpisuje ją do `<meta name="wersja">` w `game.html` oraz do tytułu karty (`game.html`, `index.html`). `eq-v40.js` pokazuje „Wersja XX.Y” i „Nowość w wersji XX.Y: opis”. Napis „Etap 2 · Brunon i kielich” usunięty (nieaktualny po Prologu v2).
+- Przy wdrożeniu: najpierw `VERSION.txt`, potem `python3 tools/bump-version.py`.
+
 ## v60.2 — Kamera bez przeliczania układu, wieś rysowana tylko w oknie gry ✅
 
 **Data:** 2026-12-22

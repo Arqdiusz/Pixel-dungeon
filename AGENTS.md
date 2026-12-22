@@ -29,7 +29,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - Przed rysowaniem przeczytaj `design/STYL.md`. Na koniec każdej sesji zaktualizuj *Status* i *Do zrobienia* w `STATUS.md`.
 - Odpowiadaj po polsku. Rób to, co wybrał użytkownik, nie szerzej.
 - Styl: płaskie prostokąty, `rect()`, funkcje z gry (`little`, `horseDraw`, `tree`). Kobiety z „Sylwetki kobiet", twarze dziewcząt z „Sympatia i łaziebne", reszta z „Osiłki pół-chibi".
-- Przed wdrożeniem: `python3 tools/bump-version.py`, wpis w `CHANGELOG.md` i `VERSION.txt`, commit na `main`, push.
+- Przed wdrożeniem: wpis w `CHANGELOG.md` i `VERSION.txt` (pierwsza linia „vXX.Y — opis” trafia na ekran startowy), potem `python3 tools/bump-version.py`, commit na `main`, push.
 - Stopka commita: jeśli używane narzędzie wymaga atrybucji (np. Claude Code), dodaj odpowiednią stopkę (np. `Co-Authored-By:` / link sesji).
 - Nowy wygląd najpierw jako projekt do oceny w artefakcie, dopiero po akceptacji do gry.
 - Zapisy gracza są w localStorage. Zmiana map wymaga migracji stanu (patrz `upgradeState41`).

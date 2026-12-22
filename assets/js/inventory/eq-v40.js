@@ -1261,11 +1261,14 @@
 
   /* ── Ekran startowy ───────────────────────────────────────────── */
   const eb = document.querySelector('#titlePanel .eyebrow');
-  if (eb) eb.textContent = 'Etap 2 · Brunon i kielich · Wersja 40';
+  // Numer i opis wersji z <meta name="wersja"> (wpisuje tools/bump-version.py z VERSION.txt).
+  const wm = document.querySelector('meta[name="wersja"]'),
+    wNum = ((wm && wm.content) || 'v40').replace(/^v/, ''),
+    wOpis = (wm && wm.dataset.opis) || '';
+  if (eb) eb.textContent = 'Wersja ' + wNum;
   const tn = $('titleNote');
-  if (tn)
-    tn.textContent =
-      'Wersja 40: nowy arsenał, pas z miksturami, juki przy siodle i worki z łupem. Stary zapis działa: ekwipunek przechodzi na nowy arsenał przy wczytaniu.';
+  const male = (t) => (/^\p{Lu}\p{Ll}/u.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+  if (tn) tn.textContent = wOpis ? 'Nowość w wersji ' + wNum + ': ' + male(wOpis) + '.' : '';
   for (const [id, k] of [
     ['continueButton', 'undo'],
     ['newGameButton', 'person'],
