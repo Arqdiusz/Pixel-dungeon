@@ -134,25 +134,39 @@ const TYPES = [
   },
 ];
 
+// v58: układ świata — trakt prologu (Wilczy trakt, Kamienny zakręt) na zachód od Brzezin,
+// obóz Brunona na północ od Kamiennego zakrętu, młyn na wschód od wsi.
 const REGIONS = {
-  village: {
+  road1: {
+    x: 0,
+    y: 2,
+    name: 'Wilczy trakt',
+    desc: 'Leśny trakt z wilczą polaną i strumieniem. Na wschodzie Kamienny zakręt.',
+  },
+  road3: {
     x: 1,
-    y: 1,
+    y: 2,
+    name: 'Kamienny zakręt',
+    desc: 'Skały, stary dąb i rozstaje. Na wschodzie Brzeziny, na północy obóz Brunona.',
+  },
+  village: {
+    x: 2,
+    y: 2,
     name: 'Brzeziny',
-    desc: 'Kościół na północy. Las na wschodzie, młyn na zachodzie, łąki na południu.',
+    desc: 'Kościół na północy. Trakt na zachodzie, młyn na wschodzie, łąki na południu.',
   },
   forest: {
-    x: 2,
+    x: 1,
     y: 1,
     name: 'Las zbójców',
-    desc: 'Obóz rabusiów. Na północy strażnica, na zachodzie Brzeziny.',
+    desc: 'Obóz rabusiów. Na północy strażnica, na południu Kamienny zakręt.',
   },
-  tower: { x: 2, y: 0, name: 'Strażnica', desc: 'Bezpieczny postój. Las na południu.' },
-  mill: { x: 0, y: 1, name: 'Stary młyn', desc: 'Spokojna odnoga zachodnia i dom młynarza.' },
-  meadow: { x: 1, y: 2, name: 'Południowe łąki', desc: 'Łąki i wędrowcy. Brzeziny na północy.' },
+  tower: { x: 1, y: 0, name: 'Strażnica', desc: 'Bezpieczny postój. Las na południu.' },
+  mill: { x: 3, y: 2, name: 'Stary młyn', desc: 'Spokojna odnoga wschodnia i dom młynarza.' },
+  meadow: { x: 2, y: 3, name: 'Południowe łąki', desc: 'Łąki i wędrowcy. Brzeziny na północy.' },
   capital: {
-    x: 1,
-    y: 0,
+    x: 2,
+    y: 1,
     name: 'Droga do stolicy',
     locked: true,
     desc: 'Brama zamknięta. Stolica i królewska stajnia będą dalszym etapem.',

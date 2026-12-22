@@ -239,7 +239,7 @@ function enemyPhase() {
       a.counter = false;
       for (let e of es) e.state = 'idle';
       log('Walka zakończona. Wracasz do eksploracji.');
-      if (S.map === 'road2' && S.prologue.wolves && !S.prologue.wolvesWon) {
+      if (S.map === 'road1' && S.prologue.wolves && !S.prologue.wolvesWon) {
         S.prologue.wolvesWon = true;
         S.scene = { kind: 'wolfVictory', step: 0 };
       }

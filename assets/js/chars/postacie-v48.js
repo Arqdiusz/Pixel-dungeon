@@ -652,7 +652,7 @@
     if (!st.flags.npc48 && v && v.v41 && v.npcs) {
       for (const [id, name, x, y, type, text] of NPC) {
         if (v.npcs.some((n) => n.id === id)) continue;
-        const p = freeNear(v, x, y);
+        const p = freeNear(v, ...(window.V41 && V41.przenies ? V41.przenies(x, y) : [x, y])); // v58: współrzędne ze starego układu wsi
         if (!p) continue;
         v.npcs.push({
           id,
@@ -669,6 +669,7 @@
       st.flags.npc48 = 1;
     }
     const r3 = st.maps.road3;
+    if (!st.flags.grob48 && r3 && r3.kr && st.prologue && st.prologue.done) st.flags.grob48 = 1; // v58: kopiec rysuje kraina-v58.js
     if (!st.flags.grob48 && r3 && st.prologue && st.prologue.done) {
       r3.obstacles = r3.obstacles.filter(
         (o) =>
