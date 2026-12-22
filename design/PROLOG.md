@@ -1,255 +1,274 @@
-# Prolog: przebieg, sprzęt i wdrożenie nowego oręża (22.12.2026)
+# Prolog v2: prolog jako samouczek (projekt, 22.12.2026)
 
-Stan gry: v56.2 (`main`). Dokument opisuje prolog taki, jaki jest dziś w kodzie, zaznacza miejsca, w których zderza się z nowymi ustaleniami o orężu (`design/OREZ.md`, PR #71), i proponuje wdrożenie małymi krokami. **Kod gry bez zmian.**
+Projekt nowego prologu po uwagach Arka z 22.12 (10:40). Opiera się na `design/OREZ.md` (PR #71). **Kod gry bez zmian.** Dzisiejszy prolog (v56.2) opisują dodatek A (przebieg i kod) i dodatek B (obecne kwestie), żeby przy wdrażaniu było wiadomo, co się zmienia.
 
-Dawne notatki o kwestiach prologu (8.12, wdrożone w v44.1–v48.1) są na końcu, w sekcji 8.
+Zasady Arka dla v2:
+1. **Prolog to samouczek.** Każdą mechanikę, której gracz potrzebuje na start, prolog pokazuje i tłumaczy. Reszta jest schowana za zadaniami i odblokowuje się później.
+2. Nóż to **broń podręczna**.
+3. Po walce ze zbirami gracz **wybiera broń i zbroję** po nich, jak startowego stworka w grach z Nintendo. To najniższy szczebel sprzętu: **szmaty**, w dodatku **cudze** (−20%).
+4. **Projekt gry zaczynamy od nowa**, łącznie z nowymi planszami krain. Oręż Dobromira jest na start zbyt zaawansowany: w prologu nosi prostszy strój, a do juków trafia mniej.
+5. **Pasowanie zostaje tylko w tekście** („Klęknij jako giermek. Powstań jako rycerz.”). Tak jest dziś i to jest w porządku.
+6. Miecz treningowy i stara szmata giermka zostają w jukach jako **przedmioty fabularne**. U kowala jest zadanie: rozebrać je na materiały, a potem kowal proponuje dopasowanie broni i zbroi.
+7. Wilki są różne, wśród nich **szef watahy**. Dobromir rozprawia się ze zwykłymi jednym zamachem, ale szef watahy go rani. Dobromir krwawi i jest osłabiony przed Brunonem, a stary rycerz to bagatelizuje.
+8. **Kupiec z wozem** ma wygląd na mapie i własną kartę. Jego wypadek to robota bandy Brunona. Pomoc daje zniżkę w Brzezinach, ale gracz nic o niej nie wie, kiedy wybiera.
 
 ---
 
-## 1. Prolog w skrócie
+## 1. Prolog v2 w skrócie
 
-W prologu **gracz prowadzi Dobromira**, a giermek idzie za nim krok w krok i nie walczy. Sterowanie przechodzi na giermka dopiero po śmierci mistrza (`hero()` i `asMaster()` w `core/init-01.js`, linie 191–192: dopóki prolog trwa i mistrz żyje, „bohaterem” jest Dobromir).
-
-| # | Scena | Mapa | Co wywołuje | Kto | Decyzja / walka |
+| # | Scena | Mapa | Kto | Czego uczy (mechanika) | Decyzja / walka |
 |---|---|---|---|---|---|
-| 0 | Ekran tytułowy | — | `core.js` (ok. linii 253) | — | „Prolog z Dobromirem” albo „Pomiń tutorial” |
-| 1 | Start na trakcie | road1 „Leśne podejście” | `start(false)` w `story.js` | Dobromir na Chabrze, giermek pieszo | — |
-| 2 | Mistrz i uczeń (lekcje) | road1 | 3–5 kroków (`S.prologue.introAt`) | Dobromir, giermek | 2 lekcje po 2 do wyboru (stałe bonusy giermka) |
-| 3 | Wóz na poboczu | road1, x ≥ 13 | `move()` w `world-1.js` | Woźnica | pomóc (10 STA mistrza, 10 min, mikstura STA) albo wskazać objazd |
-| 4 | Lekcja walki pieszej | road2 „Wilcza polana”, x ≥ 8 | `spawnWolves()` w `world-1.js` | Dobromir, 3 wilki | walka turowa; wymuszony szeroki zamach (atak 3) |
-| 5 | Po walce | road2 | koniec walki w `enemyPhase()` (`combat.js`) | Dobromir, giermek | — (księga, „Stare długi”) |
-| 6 | Brunon Żelazny: zasadzka | road3 „Napad Brunona”, x ≥ 7 | `spawnBandits()` w `world-1.js` | Dobromir (ranny, maks. 35 HP), Brunon, 2 pomocników | walka turowa, najwyżej 3 rundy, finał ustalony |
-| 7 | Ostatnia przysięga | road3 | `prologueFatal()` w `combat.js` | Dobromir, giermek, Brunon | pasowanie; wybór odpowiedzi bez skutków |
-| 8 | Kopiec pod dębem | road3 | `applyFarewell()` w `story.js` + `rycerz-v47.js` | giermek | — (giermek dostaje rzeczy) |
-| 9 | Droga do Brzezin | road3 → village | wyjście na wschodzie road3 | giermek na Chabrze | — |
+| 1 | Na trakcie | droga 1 | Dobromir na Chabrze, giermek pieszo | ruch, kamera, kronika | — |
+| 2 | Mistrz i uczeń | droga 1 | Dobromir, giermek | lekcje (stałe bonusy), karta postaci | 2 lekcje po 2 do wyboru |
+| 3 | Rozbity wóz | droga 1 | **Kupiec Wojciech**, Dobromir, giermek | wybór z konsekwencją, czas i stamina | pomóc albo jechać dalej (ukryta zniżka) |
+| 4 | Wataha | droga 2 | Dobromir, 3 wilki + **szef watahy** | walka turowa, zsiadanie, **szeroki zamach**, **krwawienie** | walka; zamach wymuszony |
+| 5 | Po walce | droga 2 | Dobromir, giermek | **pas z flaszkami** (łyk bez tury), księga | — |
+| 6 | Napad Brunona | droga 3 | Dobromir (krwawi), Brunon, **4 zbirów** | **parowanie**, **broń podręczna i okazja** | walka, najwyżej 3 rundy, finał ustalony |
+| 7 | Ostatnia przysięga | droga 3 | Dobromir, giermek | — (pasowanie w tekście) | wybór odpowiedzi bez skutków |
+| 8 | Broń i zbroja po zbirach | droga 3 | giermek | **wybór startowy**, **cudzy sprzęt**, ekwipunek, **juki** | 1 z 4 broni i 1 z 3 zbroi |
+| 9 | Kopiec i droga do Brzezin | droga 3 → wieś | giermek na Chabrze | jazda konna | — |
 
-Wariant „Pomiń tutorial”: od razu Brzeziny, dwie lekcje i ten sam sprzęt co po scenie 8 (sekcja 2.10).
-
----
-
-## 2. Scena po scenie
-
-### 2.0. Ekran tytułowy
-- `core/core.js` (ok. linii 253–272): „Prolog z Dobromirem.” → `start(false)`, „Pomiń tutorial — start w Brzezinach.” → `start(true)`.
-- `start()` (`story/story.js`, linia 3) woła `freshState()` (`ui/ui.js`, linia 3), czyli stan nowej gry. Nakładki na `freshState`: `items-v40.js` (przelicza stare przedmioty na v40, dodaje pas i buty), `rycerz-v47.js` (flaga `rycerz47 = 0`), `zadania-v49.js`.
-
-### 2.1. Start na trakcie (road1)
-- Kronika: „Prowadzisz Dobromira na Chabrze. Giermek idzie za Tobą.”
-- Mapy prologu road1–road3 buduje `makeMaps()` (`world/world-1.js`, linia 38): pusty trakt z drzewami i kamieniami, wyjścia na wschód.
-- Chaber niesie Dobromira (`S.p.horse.rider = 'master'`).
-
-### 2.2. Mistrz i uczeń: lekcje (`intro`)
-Kod: `resumeScene()` w `story.js`, gałąź `intro`/`skip`; bonusy daje `choiceBonus()`.
-- Giermek: „Panie, trzeci tydzień w drodze. Dokąd my właściwie jedziemy?” Dobromir: „Przed siebie…”, potem pyta, co giermek zrobi, gdy przyjdzie mu prowadzić.
-- **Lekcja 1**: „Wytrwałość w marszu” (+3 maks. staminy) albo „Gotowość do dźwigania” (+1 Siły).
-- **Lekcja 2**: „Spokojny oddech” (+1 regeneracji staminy) albo „Hart ciała” (+3 maks. HP).
-- Dobromir: „Rycerza nie robi tytuł. Robi go to, co zrobi, kiedy nikt mu nie każe. Prowadź.”
-- Bonusy idą do giermka (`S.p.base`), wybory trafiają do `S.prologue.choices` (widać je w karcie, `eq-v40.js`, linia 665).
-
-### 2.3. Wóz na poboczu (`traveller`)
-Kod: `story.js`, `resolveTraveller()`.
-- Woźnica: „Koło ugrzęzło. Pomożecie?”
-- „Wypchnij wóz” (10 STA Dobromira, 10 minut, **mikstura staminy do sakwy giermka**) albo „Wskaż objazd” (nic).
-
-### 2.4. Lekcja walki pieszej (`wolfAmbush`)
-Kod: `spawnWolves()` w `world-1.js`, scena w `story.js`.
-- Trzy wilki (typ 3) odcinają drogę. Dobromir zsiada (`dismountFree()` w `combat.js`).
-- `S.tutorial.forceSpecial`: gracz musi użyć szerokiego zamachu (atak 3, trafienie gwarantowane). Dalej zwykła walka turowa Dobromirem.
-
-### 2.5. Po walce (`wolfVictory`)
-- Giermek: „Jednym zamachem… Jak pan to zrobił?” Dobromir: „Stopa, biodro, ostrze. Mam to w księdze.”
-- Dobromir otwiera księgę i szybko ją zamyka: „Stare długi.”
-
-### 2.6. Brunon Żelazny: zasadzka (`banditIntro`)
-Kod: `spawnBandits()` w `world-1.js`, koniec w `prologueFatal()` (`combat.js`, linia 150) i w `enemyPhase()`.
-- Bełt z zasadzki: Dobromir ma najwyżej 35 HP.
-- Wrogowie: **dwóch pomocników typu 4 („Zbójca kościelny”, buława)** i Brunon (80 HP, poziom 4, pancerz 45%).
-- Brunon: „Stary wilk i jego szczenię. Zostaw sakwy, rycerzu.” Dobromir: „Za mnie, młody. Zapamiętaj jego twarz.”
-- Walka trwa najwyżej 3 odpowiedzi wrogów albo do upadku Dobromira, potem „podstępny cios” Brunona. Rany zadane Brunonowi (do 12) zapisują się w `S.story.bossWounds` i zmniejszają jego zdrowie w obozie w lesie (`applyFarewell`: `max(22, 34 − rany)`).
-- Zabici pomocnicy zostawiają zwykły łup z tabeli „Zbójca kościelny” (`LOOT` w `items-v40.js`), leży na trakcie.
-
-### 2.7. Ostatnia przysięga (`farewell`, kroki 0, 1, 3)
-- Krok 0: cios pod uszkodzony napierśnik, Brunon: „Jeszcze się spotkamy, szczeniaku.”
-- Krok 1, **pasowanie**: „Klęknij jako giermek. Powstań jako rycerz. Strzeż słabszych. Weź księgę. Miecz, tarczę, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz.” Potem: „Jechałem przeprosić… Mam w tych stronach dzieci… Zapisałem je w księdze… powiedz któremuś, gdzie leżę.”
-- Wybór bez skutków: „Tak, oczywiście.” albo „Ale nie umiem czytać.” (krok 3, dwie wersje odpowiedzi Dobromira, obie kierują do kościoła w Brzezinach).
-- Flaga `S.prologue.knighted = true` jest ustawiana, ale **nic w grze jej nie czyta**.
-
-### 2.8. Kopiec pod dębem (`farewell`, krok 2)
-Kod: `applyFarewell()` w `story.js`, opakowany przez `rycerz-v47.js`.
-- Narracja: „Mistrz umiera. Zawijasz rzeczy mistrza w derkę i troczysz do juków. Przy jednym ze zbirów znajdujesz broń i kawałek rynsztunku. Na początek musi wystarczyć. Dosiadasz Chabra.” oraz „Pod starym dębem przy trakcie usypujesz kopiec.”
-- Mechanika: giermek staje w miejscu mistrza, na koniu; z sakwy znikają przedmioty zadań, dochodzi **księga**; Dobromir `alive = false`.
-- `rycerz-v47.js` (`equipNew`): broń po zbirze **losowo** (pałka albo puginał, jakość −1…+1) od razu do ręki; jedna część **losowo** (czapka, kaptur albo puklerz), zakładana, jeśli miejsce wolne; **miecz, tarcza, hełm i napierśnik Dobromira do juków** (wymagają 5. poziomu). Log: „Po zbirze: …”.
-
-### 2.9. Droga do Brzezin
-- Giermek jedzie na wschód, wyjście road3 → village. Po prologu na road3 stoi kopiec (`postacie-v48.js`, `grob48`), a od v51 z wioski prowadzi tam droga (`rodzina-v50.js`, „Trakt pod Brzezinami”, scena przy grobie `krok6`).
-
-### 2.10. Wariant „Pomiń tutorial” (`skip`)
-- `start(true)`: prolog oznaczony jako zrobiony, giermek od razu we wsi (x 3, y 24), na koniu, z księgą.
-- Narracja: „Mistrz zginął z ręki Brunona Żelaznego… Jego miecz, tarcza, hełm i zbroja jadą w jukach. Docierasz do Brzezin. Przydziel dwie lekcje.” Te same dwie lekcje co w 2.2.
-- Koniec: „Masz konia, miecz i nieodczytaną księgę.” (**miecza w ręku już nie ma**, patrz K6).
-- Sprzęt jak po scenie 8: `rycerz-v47.js` opakowuje też `start(true)`.
+Wariant „Pomiń samouczek” prowadzi od razu do Brzezin: dwie lekcje i ekran wyboru ze sceny 8 (sekcja 2.10).
 
 ---
 
-## 3. Sprzęt w każdym momencie
+## 2. Sceny po kolei
 
-| Moment | Giermek: w ręku i na sobie | Sakwa i pas | Juki Chabra | Dobromir |
+### 2.1. Na trakcie
+- Gracz prowadzi Dobromira na Chabrze, giermek idzie za nim krok w krok (tak jak dziś: `hero()` = Dobromir do jego śmierci).
+- Krótkie podpowiedzi w kronice: ruch, przybliżanie, mapa. Bez okienek.
+
+### 2.2. Mistrz i uczeń (lekcje)
+- Jak dziś: „Dokąd my właściwie jedziemy?” „Przed siebie.” i dwie lekcje.
+- Lekcje uczą, że wybory zmieniają kartę postaci. Po pierwszej lekcji podpowiedź: „Bonus widać w karcie postaci.”
+- Później, razem z cechami Siła i Koncentracja (`EQ-GIERMEK.md`, sekcja 3), jedna lekcja da Koncentrację (pytanie 8).
+
+### 2.3. Rozbity wóz (Kupiec Wojciech)
+To ten sam kupiec, który potem handluje w Brzezinach (`merchant`, „Kupiec Wojciech”, `docs/POSTACIE.md`).
+
+- Narracja: „Na poboczu leży wóz na boku. Koło wyrwane z osi, płótno pocięte, skrzynie rozbite. Przy koniu klęczy gruby kupiec w czerwonym.”
+- Kupiec: „Zbóje, panie rycerzu! Pół godziny temu. Herszt z młotem i zezem, z nim czterech. Brali tylko to, co się świeci, resztę rozbili.”
+- Dobromir (do giermka): „Uciekali z łupem, skoro nie zostali dobić. Zapamiętaj ten młot, młody.”
+- Kupiec: „Pomożecie postawić wóz? Sam go nie podniosę.”
+- Wybór (bez opisu nagrody):
+  - „Postawmy wóz.” Koszt widoczny: 10 STA giermka i 20 minut. Kupiec: „Niech wam Bóg wynagrodzi. Jadę do Brzezin, tam mnie znajdziecie.” Do sakwy giermka mikstura staminy. Ukryta flaga `S.flags.kupiecPomoc = 1`.
+  - „Nie mamy czasu.” Dobromir: „Do Brzezin niedaleko. Przyślemy kogoś.” Kupiec spluwa w błoto.
+- **Konsekwencja w Brzezinach**: przy pierwszej rozmowie kupiec poznaje giermka. Pomógł: „To ty! Postawiłeś mi wóz. Dla ciebie zawsze taniej.” i stała zniżka (propozycja 20%, pytanie 6). Nie pomógł: „A, to ty. Pamiętam.” i ceny zwykłe. O zniżce gracz dowiaduje się dopiero tutaj.
+- Scena zapowiada Brunona: jego młot, zez i czterech ludzi gracz spotka w scenie 6.
+
+### 2.4. Wataha (tutorial szerokiego zamachu i krwawienia)
+Dziś (`spawnWolves()` w `world/world-1.js`, scena `wolfAmbush` w `story/story.js`): trzy wilki, Dobromir musi zsiąść i użyć ataku 3. Szeroki zamach Dobromira bije 28–40 we wszystkich wokół (`damage()` w `combat/combat.js`), a wilk ma 21 HP, więc jeden zamach kończy walkę. **Tutorial jest i zostaje**, v2 go rozbudowuje.
+
+- Wataha: **trzy zwykłe wilki**, każdy inny (Szary, Wadera, Siwy: futro i rozmiar z `beastRoll()` w `chars-v39.js`), i **szef watahy**: większy basior z rozerwanym uchem i siwym pyskiem. Szef stoi z tyłu, dwa pola dalej, poza zasięgiem zamachu.
+- Krok 0: „Z lasu dobiega warczenie. Chaber staje dęba. Trzy wilki wychodzą na trakt. Za nimi, w cieniu, czwarty, większy od pozostałych.” Dobromir: „Za mną, młody. Ten duży to herszt. Najpierw jego psy.”
+- Krok 1 (jak dziś): Dobromir zsiada i pokazuje szeroki zamach. **Jeden zamach kładzie trzy wilki.**
+- Krok 2: szef watahy skacze, zanim Dobromir wróci do gardy. **Trafienie wymuszone** (szarpnięcie), mała strata HP, nakłada efekt **krwawienie** (np. −2 HP na turę, do opatrzenia w obozie). Kronika: „Szef watahy szarpie Dobromira za udo. Krwawienie: −2 HP na turę.”
+- Dalej zwykła walka z szefem watahy (Dobromir wygrywa bez trudu). To pierwsza walka turowa „na serio”: cios, obrona, koszt STA.
+- Nowe w kodzie: efekt krwawienia w `a.effects` (tury już się odliczają w `enemyPhase()`), typ wroga „Szef watahy”, wymuszone trafienie.
+
+### 2.5. Po walce (pas z flaszkami)
+- Giermek: „Jednym zamachem… Jak pan to zrobił?” Dobromir: „Stopa, biodro, ostrze. Mam to w księdze.” (jak dziś)
+- Giermek: „Panie, krwawi pan. Nogawka cała mokra.”
+- Dobromir: „Pies mnie liznął. Gorzej mnie w życiu gryzło.”
+- Giermek sięga do pasa: „Niech pan łyknie choć z flaszki.”
+- Dobromir: „Schowaj. Tobie się bardziej przyda. Pamiętaj: z pasa pije się w biegu, nawet w walce. Z sakwy nie zdążysz.”
+- Podpowiedź (drobny druk): „Flaszki z pasa pijesz w walce bez utraty tury. Pas ma miejsca na flaszki, reszta czeka w sakwie.”
+- Dobromir zaciska rzemień nad raną, otwiera księgę, wodzi palcem po stronie i ją zamyka: „Stare długi.” (jak dziś)
+- Krwawienie trwa do sceny 6. **Zastępuje dzisiejszy bełt z zasadzki** jako powód, dla którego Dobromir wchodzi w walkę z Brunonem osłabiony (pytanie 4).
+
+### 2.6. Napad Brunona (parowanie, broń podręczna, okazja)
+- Brunon i **czterech zbirów**, każdy z inną bronią: pałka, kord, siekiera, włócznia. To te same bronie, które gracz wybiera w scenie 8, więc wybór ma pokrycie w tym, co widział. Wszyscy w szmatach (zbroje do wyboru w scenie 8).
+- Brunon: „Stary wilk i jego szczenię. I to krwawiący. Zostaw sakwy, rycerzu.” Dobromir: „Za mnie, młody. Zapamiętaj jego twarz.”
+- Dobromir ma przy pasie **sztylet** (broń podręczna). Walka uczy dwóch rzeczy:
+  1. **Parowanie**: przy pierwszym ciosie zbira podpowiedź o obronie.
+  2. **Okazja** (`OREZ.md`, sekcja 1.5): po pierwszym udanym parowaniu przycisk sztyletu świeci, kronika: „Zbir chybił i odsłonił bok! Okazja: sztylet.” Pchnięcie nie kosztuje tury, tylko STA, raz na walkę.
+- Finał jak dziś: po 3 odpowiedziach wrogów albo po upadku Dobromira podstępny cios Brunona (`prologueFatal()` w `combat.js`). Rany Brunona przechodzą do jego obozu w lesie.
+
+### 2.7. Ostatnia przysięga
+- Jak dziś (`farewell`, kroki 0, 1, 3), z pasowaniem tylko w tekście. Zmienia się zdanie o rzeczach (sekcja 3.2): zamiast „Miecz, tarczę, hełm i zbroję też” Dobromir mówi o tym, co naprawdę trafia do juków.
+- Wybór odpowiedzi „Tak, oczywiście.” / „Ale nie umiem czytać.” bez skutków, jak dziś.
+
+### 2.8. Broń i zbroja po zbirach (wybór startowy)
+- Narracja: „Mistrz umiera. Zbóje uciekli za Brunonem i zostawili na trakcie, co im wypadło z rąk.”
+- **Ekran wyboru**, osobny i większy niż zwykły dialog: cztery bronie obok siebie, każda z grafiką, nazwą, jednym zdaniem i trzema liczbami (obrażenia, parowanie, koszt ciosu). Pod spodem trzy zbroje-szmaty. Gracz zaznacza jedną broń i jedną zbroję, potem „Biorę”.
+  - Bronie (poziom 0, cudze): **pałka** (prosta, miażdży), **kord** (szybki), **siekiera** (rąbie tarcze), **włócznia** (zasięg 2).
+  - Zbroje-szmaty (poziom 0, cudze), propozycja: **przeszywanica z dziurami** (więcej życia), **skórzany kubrak** (więcej staminy), **zgrzebna kapota z kapturem** (lepsza regeneracja). Nazwy i liczby do oceny (pytanie 2).
+- Na ekranie wyboru krótko o **cudzym sprzęcie**: „Cudzy sprzęt działa słabiej (−20%), dopóki rzemieślnik nie dopasuje go do ciebie.” Ikony mają szarą poświatę.
+- Po wyborze otwiera się **ekwipunek** z podpowiedzią: co jest na sobie, co w sakwie, co w jukach Chabra.
+- Giermek zdejmuje swoją starą tunikę i odkłada miecz treningowy. **Oba jadą w jukach jako przedmioty fabularne** (nie da się ich sprzedać ani wyrzucić). Nóż zostaje przy pasie jako broń podręczna giermka.
+- Niewybrana broń i zbroje zostają na trakcie (pytanie 3).
+
+### 2.9. Kopiec i droga do Brzezin
+- „Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.” (jak dziś)
+- Giermek dosiada Chabra i jedzie do Brzezin. Podpowiedź o jeździe konnej (koń szybszy, walka konna inna).
+
+### 2.10. Wariant „Pomiń samouczek”
+- Narracja jak dziś, poprawiona o nowy sprzęt, potem dwie lekcje i **ten sam ekran wyboru** broni i zbroi co w 2.8. Flaga kupca = 0 (nie pomógł, bo go nie spotkał).
+- Koniec: „Masz konia, nóż, cudzy oręż i nieodczytaną księgę. Misje poznasz w rozmowach.”
+
+---
+
+## 3. Sprzęt w prologu v2
+
+### 3.1. Kto co ma
+
+| Moment | Giermek na sobie | Pas i sakwa | Juki Chabra | Dobromir |
 |---|---|---|---|---|
-| Start (road1) | **Miecz treningowy** (krótki miecz, Siła +1), Łatana tunika, Znoszone portki, Trzewiki skórzane, Pas sznurkowy (2 pętle) | pas: 1× HP, 1× STA; sakwa: 1× HP, 1× STA | puste | Miecz Pana Dobromira, Hełm weterana (z nosalem), Stara zbroja (kolczuga), **bez tarczy**; na Chabrze |
-| Po wozie (jeśli pomógł) | bez zmian | + mikstura STA | — | −10 STA |
-| Wilki, Brunon | bez zmian (giermek nie walczy) | — | — | walczy, traci HP |
-| Po kopcu | broń po zbirze: **pałka albo puginał** (losowa jakość); jeśli wylosowano: czapka skórzana albo kaptur na głowie, albo puklerz w lewej ręce. **Miecz treningowy znika** (nadpisany w `applyFarewell`) | + **księga** | **Miecz Pana Dobromira, Tarcza Rodu Dobromira, Hełm Pana Dobromira, Napierśnik Pana Dobromira** (od 5. poziomu) | nie żyje |
-| Brzeziny | jak wyżej + Chaber | — | jak wyżej | — |
+| Start | miecz treningowy (tępy), stara tunika, portki, trzewiki, **nóż przy pasie** (podręczna) | pas: flaszka życia i staminy; sakwa: po jednej zapasowej | prowiant | strój prosty (3.2), miecz, tarcza, **sztylet** (podręczna) |
+| Po wozie (pomoc) | bez zmian | + mikstura staminy | — | — |
+| Po watasze | bez zmian | — | — | **krwawi** |
+| Po wyborze (scena 8) | **wybrana broń (cudza)**, **wybrana zbroja-szmata (cudza)**, portki, trzewiki, nóż | + księga | prowiant, **miecz treningowy**, **stara tunika** (fabularne), rzeczy pana (3.2) | nie żyje |
 
-Pliki sprzętu: przedmioty i unikaty `inventory/items-v40.js` (`CAT`, `UNIQ`, `LEGACY`), rzeczy po rycerzu `story/rycerz-v47.js`, wygląd giermka z EQ `chars/chars-cialo.js` (`heroLook`).
+Wszystko od razu ma jedną skalę poziomów z `OREZ.md` (sekcja 1.4): nóż, portki i trzewiki giermka są na miarę (poziom 1), łup po zbirach jest cudzy (poziom 0).
 
-### 3.1. Co dalej w grze zależy od prologu
-- **Tarcza Rodu** (`shield_d`) gdziekolwiek u gracza → Mateusz ją rozpoznaje przy pierwszej rozmowie (`mateusz-v48.js`).
-- **Miecz Dobromira** (`sword_d`) → „Pokaż miecz Dobromira” u Gniewosza otwiera linię rodziny i Bognę (`rodzina-v50.js`, `gniewosz`, `krok1`).
-- **Napierśnik Dobromira** (`armor_d`) → Gniewosz przekuwa go na giermka za 3 żelaza, 2 skóry i 20 monet (`rodzina-v50.js`, `krok5`).
-- **Księga** → zadanie u Mateusza (nauka liter za kielich).
-- **Rany Brunona** → jego zdrowie w obozie w lesie.
-- **Kopiec** → scena przy grobie (`rodzina-v50.js`, `krok6`).
+### 3.2. Dobromir: prostszy strój i co jedzie w jukach
+Dziś Dobromir nosi „Hełm weterana” i „Starą zbroję” (kolczugę), nie ma tarczy, a do juków trafiają cztery mocne unikaty (miecz, Tarcza Rodu, hełm z przyłbicą, napierśnik). Arek: to za dużo na start.
+
+Propozycja:
+- **Wygląd w prologu**: stara, łatana kolczuga pod spłowiałą tuniką w barwach rodu (błękit i złoto), prosty hełm z nosalem, miecz, trójkątna tarcza z herbem, sztylet przy pasie. Stary rycerz, nie bogacz. Ten sam strój na karcie, na mapie i w rozmowie.
+- **Do juków trafiają tylko dwie rzeczy, obie fabularne**: **miecz Dobromira** i **tarcza z herbem**. Fabuła ich potrzebuje: miecz poznaje Gniewosz (linia rodziny, `rodzina-v50.js`), tarczę ksiądz Mateusz (`mateusz-v48.js`). Na start są dla giermka za ciężkie (wysoki wymóg Siły), więc to nagroda na później, nie przewaga od razu.
+- **Kolczuga i hełm zostają z Dobromirem w grobie** („Rycerza chowa się w jego zbroi”). Kolczuga jest i tak rozcięta ciosem Brunona.
+- Zdanie Dobromira w przysiędze: „Weź księgę. Miecz i tarczę też. Za ciężkie dla ciebie, ale dorośniesz.”
+- Kolizja: dzisiejszy krok 5 linii rodziny (Gniewosz przekuwa napierśnik Dobromira na giermka) traci przedmiot. Propozycja: Gniewosz przekuwa **pierwszą prawdziwą zbroję giermka** z materiałów (pytanie 5).
 
 ---
 
-## 4. Kolizje z nowymi ustaleniami
+## 4. Mechaniki: gdzie gracz je poznaje
 
-Nowe ustalenia (Arek, 21–22.12; `OREZ.md` sekcje 1.1, 1.4, 8; `EQ-GIERMEK.md` sekcje 3 i 5): start z nożem i kijem; po prologu jedna broń po zbójach do wyboru (pałka, kord, siekiera, włócznia); miecz kupny u Gniewosza; znaleziony sprzęt „cudzy” (−20%) do dopasowania; Rynsztunek Dobromira (hełm + napierśnik na kolczudze) z juk, przekuty przez Gniewosza; giermek pasowany, idzie drogą rycerza.
+| Mechanika | Gdzie | Jak |
+|---|---|---|
+| Ruch, kamera, kronika | scena 1 | podpowiedzi w kronice |
+| Lekcje i karta postaci | scena 2 | wybór i podpowiedź |
+| Wybór z konsekwencją | scena 3 | ukryta zniżka u kupca |
+| Walka turowa, zsiadanie | scena 4 | wilki |
+| Szeroki zamach | scena 4 | wymuszony (jak dziś) |
+| Krwawienie (efekty w czasie) | scena 4–6 | szef watahy |
+| Pas z flaszkami, łyk bez tury | scena 5 | Dobromir odmawia flaszki i tłumaczy |
+| Parowanie | scena 6 | podpowiedź przy pierwszym ciosie |
+| Broń podręczna i okazja | scena 6 | sztylet Dobromira po parowaniu |
+| Wybór startowy, cudzy sprzęt | scena 8 | ekran wyboru |
+| Ekwipunek, sakwa, juki | scena 8 | ekwipunek otwiera się sam |
+| Jazda konna | scena 9 | podpowiedź |
+| **Za zadaniami (po prologu)** | | |
+| Rozbieranie na materiały | zadanie u Gniewosza (4.1) | miecz treningowy i stara tunika |
+| Dopasowanie (poziom 0 → 1) | to samo zadanie | Gniewosz proponuje po rozbiórce |
+| Poziomy 2–3 | Gniewosz, potem gród | później |
+| Okazja giermka nożem | pierwsza walka we wsi albo w lesie | monit jak u Dobromira |
+| Specjalny cios giermka | ksiądz i księga (już jest: „Pokaż księgę księdzu”, `attack()` w `combat.js`) | bez zmian |
+| Biegłość w rodzinie broni | pierwsza wygrana walka giermka | podpowiedź przy pierwszym punkcie |
+| Łuk i polowanie | łowczy Bartosz (już jest) | bez zmian |
+| Obóz i odpoczynek | pierwszy nocleg (model v2, `oboz-model`) | osobno |
+| Handel i zniżka | Kupiec Wojciech w Brzezinach | konsekwencja sceny 3 |
 
-| # | Gdzie | Dziś | Nowe ustalenie | Ocena |
+### 4.1. Zadanie u Gniewosza: „Stare graty” (szkic)
+1. Gniewosz widzi cudzą broń giermka: „Kto ci to dał? Trzymasz to jak łopatę. Cudze, nie twoje.”
+2. „Masz coś na złom? Za samą robotę nie wezmę, ale materiał przyjmę.” Giermek oddaje miecz treningowy i starą tunikę z juków.
+3. **Rozbieranie**: miecz treningowy daje złom żelaza, tunika płótno na podszewkę. Ekran rozbierania pokazuje, co z czego wychodzi.
+4. Gniewosz: „Z tego dopasuję ci broń i kubrak, żeby leżały jak trzeba.” **Dopasowanie**: cudzy oręż i zbroja przechodzą z poziomu 0 na 1 (szara poświata → zielona) za materiał z rozbiórki i kilka monet.
+5. Sentyment: Gniewosz pyta, czy na pewno oddać miecz treningowy („Pierwszy miecz się pamięta”). Bez skutków w liczbach (pytanie 7).
+
+Uwaga: dziś pierwsza rozmowa z Gniewoszem przy mieczu Dobromira otwiera linię rodziny (`rodzina-v50.js`, `gniewosz`, `krok1`). Oba wątki muszą się zmieścić w jednej rozmowie: najpierw graty, potem miecz pana, albo odwrotnie (do ustalenia przy wdrożeniu).
+
+---
+
+## 6. Grafiki, których prolog potrzebuje
+
+Dla osobnych wątków graficznych. Wszystko według `design/STYL.md` i wymagań z `OREZ.md`, sekcja 6 (róż `#FF00FF`, jedna grafika broni = ikona EQ = miniatura na karcie wroga, chibi na mapę).
+
+**Wątek: giermek**
+- G1. Giermek na karcie (przed drzewem): stara tunika i miecz treningowy (start), nóż wbity w pień.
+- G2. Bronie do wyboru jako warstwy i ikony: pałka, kord, siekiera, włócznia. Nóż i miecz treningowy jako ikony.
+- G3. Trzy zbroje-szmaty na giermku (warstwy tułowia) i jako ikony.
+- G4. Chibi na mapę: start (tunika, miecz treningowy) i po wyborze (każda broń, każda zbroja).
+
+**Wątek: Dobromir, wilki i kupiec**
+- D1. Dobromir: karta, portret do rozmów, chibi na mapie konno i pieszo. Strój z 3.2 (łatana kolczuga, tunika w barwach, hełm z nosalem, tarcza z herbem, miecz, sztylet). Arek ma już grafikę Dobromira.
+- D2. Dobromir ranny: krew na nogawce (warstwa albo wariant), leżący w scenie śmierci (kadr do przysięgi, opcjonalnie).
+- D3. Ikony: miecz Dobromira, tarcza z herbem, sztylet, księga.
+- W1. Wilki: trzy różne (Szary, Wadera, Siwy) i szef watahy (większy, siwy pysk, rozerwane ucho). Mapa i karta wroga.
+- K1. Kupiec Wojciech: karta, portret, chibi na mapie (to samo w prologu i w Brzezinach).
+- K2. Wóz kupca: przewrócony na bok, z wyrwanym kołem i rozbitymi skrzyniami, oraz postawiony (koń pociągowy przy wozie). Na mapie zajmuje pola.
+
+**Wątek: zbóje**
+- Z1. Brunon Żelazny: karta i mapa (młot, zez). Jeśli dzisiejszy wygląd zostaje, tylko sprawdzić z nowym stylem.
+- Z2. Czterech zbirów Brunona: z pałką, z kordem, z siekierą, z włócznią; w szmatach, które gracz potem wybiera. To część paczki P1 i pokrewnych z `OREZ.md` (sekcja 6.5).
+
+**Plansze**: drogi 1–3 (trakt, polana, zakręt z dębem) do narysowania od nowa razem z krainami (sekcja 8).
+
+---
+
+## 7. Plan wdrożenia małymi krokami
+
+Każdy krok to osobna wersja (bump, CHANGELOG, testy, zero błędów w konsoli, pion i poziom, jasny i ciemny motyw). Grafiki idą równolegle w swoich wątkach; do czasu ich przyjęcia kod rysuje zastępstwa.
+
+| Krok | Co | Pliki (dziś) | Zależy od |
+|---|---|---|---|
+| 0 | Odpowiedzi Arka na pytania z sekcji 9 | — | — |
+| 1 | Poziomy 0–3 i „cudzy” (−20%, szara poświata) dla całego sprzętu; nowe bronie startowe (nóż, kord, pałka, siekiera, włócznia) i zbroje-szmaty; przedmioty fabularne (nie do sprzedania) | `items-v40.js`, `eq-v40.js`, `theme.css` (`--rar0…4`) | 0 |
+| 2 | Broń podręczna: miejsce w EQ, przycisk w walce, **okazja** (odsłona po parowaniu, monit, raz na walkę) | `combat.js`, `turnbased-v38.js`, `eq-v40.js` | 1 |
+| 3 | Efekt krwawienia i szef watahy; przepisana scena wilków (2.4–2.5) | `world-1.js`, `story.js`, `init-01.js` (`TYPES`), `combat.js` | — |
+| 4 | Kupiec Wojciech na trakcie, wóz, ukryta flaga i zniżka w Brzezinach (2.3) | `story.js`, `world-1.js`, `rodzina-v50.js` (ceny kupca) | grafiki K1–K2 (zastępstwa na start) |
+| 5 | Napad Brunona: czterech zbirów z bronią do wyboru, sztylet Dobromira, podpowiedzi parowania i okazji, krwawienie zamiast bełtu (2.6) | `world-1.js`, `story.js`, `combat.js` | 2, 3 |
+| 6 | Nowy start giermka i strój Dobromira (3.1–3.2); ekran wyboru broni i zbroi; miecz treningowy i tunika do juków; do juków tylko miecz i tarcza pana; wariant „Pomiń samouczek” (2.7–2.10). Zastępuje `rycerz-v47.js` | `ui.js` (`freshState`), `story.js`, nowy plik zamiast `rycerz-v47.js` | 1, 5 |
+| 7 | Zadanie „Stare graty” u Gniewosza: rozbieranie i dopasowanie (4.1) | `rodzina-v50.js` albo nowy plik | 1, 6 |
+| 8 | Teksty (korekta), przeniesienie starych zapisów (jak `upgradeState41`), test prologu w `tools/test-gra.py` (sprzęt po wyborze, flaga kupca, krwawienie) | wszystkie powyżej | 1–7 |
+
+---
+
+## 8. Otwarte: nowe plansze krain
+
+Arek chce narysować od nowa plansze krain według wcześniejszych ustaleń o świecie (pamięć projektu: wyspy, drogi, poziomy, plan E0–E5). Dotyczy to też trzech dróg prologu. **Osobny temat, tu nierozpisany.** Prolog v2 nie zależy od nowych plansz: sceny mają warunki na pozycję gracza na drodze, które da się przenieść na nowe mapy.
+
+---
+
+## 9. Pytania do Arka
+
+1. **Kij**: 22.12 rano start miał być „nóż i kij”. Teraz giermek zaczyna z mieczem treningowym, który ląduje w jukach. Rekomendacja: start = miecz treningowy + nóż, kij wypada ze startu (można go kupić albo dostać później).
+2. **Zbroje-szmaty**: trzy propozycje z 2.8 (przeszywanica z dziurami, skórzany kubrak, zgrzebna kapota z kapturem). Pasują nazwy i podział (życie / stamina / regeneracja)?
+3. **Niewybrane rzeczy**: zostają na trakcie (rekomendacja: znikają, żeby wybór był wyborem), czy można je zabrać do juków?
+4. **Krwawienie zamiast bełtu**: rekomendacja: tak, jeden powód osłabienia jest czytelniejszy. Krwawienie wtedy ogranicza HP Dobromira przed Brunonem tak, jak dziś bełt (najwyżej 35 HP).
+5. **Rzeczy pana**: do juków tylko miecz i tarcza, kolczuga i hełm zostają w grobie (3.2)? Wtedy krok 5 linii rodziny (napierśnik) do przerobienia.
+6. **Zniżka u kupca**: ile? Rekomendacja: 20% na wszystko u Wojciecha, na stałe.
+7. **Zadanie „Stare graty”**: czy giermek może odmówić oddania miecza treningowego (zostaje pamiątką), czy rozbiórka jest obowiązkowa, żeby odblokować dopasowanie?
+8. **Lekcje**: zamienić jedną na Koncentrację dopiero przy wdrażaniu cech S/K (rekomendacja), czy od razu?
+
+---
+
+## Dodatek A. Prolog dziś (v56.2): przebieg i kod
+
+W prologu gracz prowadzi Dobromira (`hero()` i `asMaster()` w `core/init-01.js`, linie 191–192). Sceny wywołuje `move()` w `world/world-1.js` (warunki na mapę i pozycję x), treść jest w `resumeScene()` w `story/story.js`.
+
+| # | Scena | Mapa | Wywołanie | Co się dzieje |
 |---|---|---|---|---|
-| K1 | `freshState()` w `ui.js`; `LEGACY` w `items-v40.js` | giermek zaczyna z „Mieczem treningowym” (krótki miecz) | start: **nóż** (podręczna) i **kij** (dwuręczny) | kolizja. W kodzie nie ma noża ani miejsca na broń podręczną; kij (`staff`) jest jednoręczny |
-| K2 | `zbirLoot()` w `rycerz-v47.js` | broń losowa (pałka albo puginał) z losową jakością + losowa czapka, kaptur albo puklerz | **wybór** jednej z czterech: pałka, kord, siekiera, włócznia; bez losowej jakości | kolizja, do przepisania |
-| K3 | `spawnBandits()` w `world-1.js` | pomocnicy Brunona to dwaj „Zbójcy kościelni” z buławami | gracz wybiera spośród pałki, kordu, siekiery i włóczni | niespójność: broni do wyboru nie było w ręku napastników |
-| K4 | `rycerz-v47.js` (`UNIQ.helm_d`, `armor_d`), `items-v40.js` (`sword_d`, `shield_d`) | cztery osobne rzeczy z blokadą „od 5. poziomu” | Rynsztunek Dobromira jako **zestaw** (hełm + napierśnik), wymóg Siły zamiast poziomu, „cudzy” do dopasowania u Gniewosza | kolizja w liczbach i zasadzie; fabuła zgodna |
-| K5 | `freshState()` (`S.master.eq`) | Dobromir nosi „Hełm weterana” i „Starą zbroję”, tarczy nie ma | giermek dziedziczy hełm z przyłbicą, napierśnik i Tarczę Rodu | niespójność: gracz nie widzi na mistrzu tego, co potem wiezie w jukach i co rozpoznaje Mateusz |
-| K6 | `story.js` (`start`, `applyFarewell`, teksty) | „Wysłużony miecz Dobromira” (i tak nadpisywany przez `rycerz-v47.js`); w skip „Masz konia, miecz…”; narracja „Przy jednym ze zbirów znajdujesz broń i kawałek rynsztunku”; log „(od 5. poziomu)” | nóż, kij, wybór broni | teksty do poprawy |
-| K7 | `farewell` krok 1, `S.prologue.knighted` | pasowanie jest w tekście, ale nic nie zmienia | kierunek rycerz | brak kolizji, luka: pasowanie bez śladu w grze |
-| K8 | lekcje w `intro`/`skip` | bonusy: STA, Siła, regeneracja, HP | cechy **Siła i Koncentracja** (EQ-GIERMEK sekcja 3), kij i kord wymagają K 4 | kolizja dopiero przy wdrażaniu cech S/K; na razie bez zmian |
-| K9 | prolog w ogóle | giermek nie walczy, gracz gra Dobromirem | nóż i kij giermka | brak kolizji: nóż i kij widać w EQ i na postaci, ale w prologu ich się nie używa |
-| K10 | zapisy graczy (`upgradeState33` i nakładki) | po prologu mają pałkę albo puginał z jakością, czapkę/kaptur/puklerz, rzeczy pana „od 5. poziomu” | nowe przedmioty i zasady | potrzebna migracja (jak `upgradeState41`) |
-| K11 | `tools/test-gra.py` | sprawdza tylko, czy prolog startuje | — | dopisać sprawdzenie sprzętu po kopcu |
+| 0 | Ekran tytułowy | — | `core/core.js` (ok. linii 253) | „Prolog z Dobromirem” (`start(false)`) albo „Pomiń tutorial” (`start(true)`) |
+| 1 | Start | road1 | `start()` w `story.js`, stan w `freshState()` (`ui/ui.js`) | Dobromir na Chabrze, giermek pieszo |
+| 2 | `intro` | road1 | 3–5 kroków (`S.prologue.introAt`) | 2 lekcje po 2 (`choiceBonus()`): +3 STA / +1 Siły; +1 regeneracji / +3 HP |
+| 3 | `traveller` | road1, x ≥ 13 | `move()` | Woźnica (bez imienia): pomoc za 10 STA Dobromira i 10 min = mikstura STA (`resolveTraveller()`) |
+| 4 | `wolfAmbush` | road2, x ≥ 8 | `spawnWolves()` | 3 wilki (typ 3, 21 HP); zsiadanie (`dismountFree()`), wymuszony szeroki zamach (`S.tutorial.forceSpecial`, atak 3: 28–40 we wszystkich wokół) |
+| 5 | `wolfVictory` | road2 | `enemyPhase()` w `combat.js` | „Stopa, biodro, ostrze”, księga, „Stare długi” |
+| 6 | `banditIntro` | road3, x ≥ 7 | `spawnBandits()` | bełt: Dobromir maks. 35 HP; 2× „Zbójca kościelny” (buława) i Brunon (80 HP, pancerz 45%); najwyżej 3 rundy, potem `prologueFatal()`; rany Brunona → `S.story.bossWounds` |
+| 7 | `farewell` 0, 1, 3 | road3 | `prologueFatal()` | pasowanie, dzieci w księdze, wybór odpowiedzi bez skutków; `S.prologue.knighted` (nieużywana) |
+| 8 | `farewell` 2 | road3 | `applyFarewell()` + `rycerz-v47.js` | księga; losowo pałka albo puginał i czapka/kaptur/puklerz po zbirze; miecz, Tarcza Rodu, hełm i napierśnik pana do juków (od 5. poziomu); miecz treningowy znika |
+| 9 | Droga do Brzezin | road3 → village | wyjście | kopiec na road3 (`postacie-v48.js`), od v51 droga z wioski (`rodzina-v50.js`) |
+
+Sprzęt dziś: giermek startuje z „Mieczem treningowym” (krótki miecz), łataną tuniką, portkami, trzewikami i pasem sznurkowym (2 flaszki), w sakwie po jednej zapasowej. Dobromir: Miecz Pana Dobromira, Hełm weterana, Stara zbroja, bez tarczy.
+
+Od prologu zależą: Tarcza Rodu → Mateusz ją rozpoznaje (`mateusz-v48.js`); miecz pana → Gniewosz otwiera linię rodziny (`rodzina-v50.js`, `krok1`); napierśnik → Gniewosz go przekuwa (`krok5`); księga → nauka liter u Mateusza i specjalny cios giermka; rany Brunona → jego zdrowie w lesie; kopiec → scena przy grobie (`krok6`).
 
 ---
 
-## 5. Plan wdrożenia małymi krokami
-
-Każdy krok to osobna wersja (bump, CHANGELOG, testy, zero błędów w konsoli), w pionie i poziomie, w obu motywach. Kroki 1–5 dotyczą tylko prologu i startu; reszta `OREZ.md` (poziomy 0–3 dla całego sprzętu, okazja, biegłość, nowi wrogowie) idzie osobno.
-
-**Krok 1. Nóż, kij i kord w kodzie** (`items-v40.js`, `eq-v40.js`, `chars-cialo.js`)
-- Nowe wpisy: nóż (broń podręczna), kij jako dwuręczny (bez tarczy), „Krótki miecz” → **Kord**.
-- Miejsce na broń podręczną w EQ (na razie tylko pokazane, bez okazji w walce).
-- Wygląd: kij i nóż na postaci giermka (dziś `heroLook` rysuje broń z EQ). Jeśli grafik Arka jeszcze nie ma, tymczasowo rysunek kodem.
-
-**Krok 2. Start giermka** (`freshState()` w `ui.js`)
-- Zamiast „Miecza treningowego”: kij w rękach, nóż przy pasie. Tunika, portki, trzewiki, pas i mikstury bez zmian.
-- Usunąć martwy „Wysłużony miecz Dobromira” z `start()` i `applyFarewell()`.
-
-**Krok 3. Wybór broni po zbójach** (`rycerz-v47.js` → nowy plik, `story.js`, `world-1.js`)
-- Pomocnicy Brunona niosą te bronie, które potem leżą na trakcie (pytanie 2).
-- Nowy krok sceny `farewell` po kopcu: „Na trakcie leży broń zbójów. Bierzesz jedną.” Cztery przyciski z krótkim opisem (obrażenia, parowanie, wymóg), jak przy lekcjach. Wybrana broń do ręki, kij do juków.
-- To samo w wariancie „Pomiń tutorial”, po dwóch lekcjach.
-- Losowa część rynsztunku znika albo zmienia się w stałą (pytanie 3).
-
-**Krok 4. Rynsztunek Dobromira** (`rycerz-v47.js`, `items-v40.js`, `rodzina-v50.js`, `freshState`)
-- Blokada „od 5. poziomu” → wymóg Siły (miecz S 6 i K 6, tarcza i rynsztunek S 6).
-- Hełm i napierśnik jako zestaw „Rynsztunek Dobromira”; Gniewosz w `krok5` przekuwa całość.
-- Dobromir w prologu nosi dokładnie te rzeczy (hełm, napierśnik na kolczudze, Tarcza Rodu), żeby gracz je znał, zanim trafią do juków (pytanie 5).
-
-**Krok 5. Teksty i migracja** (`story.js`, `rycerz-v47.js`, `upgradeState33`, `tools/test-gra.py`)
-- Poprawione kwestie (sekcja 6), korekta po polsku.
-- Stare zapisy po prologu: pałka i puginał zostają (puginał staje się bronią podręczną), giermek dostaje nóż, jeśli nie ma podręcznej; „Krótki miecz” → kord; rzeczy pana tracą blokadę poziomu.
-- Test: po kopcu giermek ma wybraną broń, nóż, kij w jukach i cztery rzeczy pana.
-
-Potem (poza prologiem): poziomy 0–3 i „cudzy” dla całego sprzętu, Gniewosz jako pierwszy rzemieślnik do dopasowania; cechy S/K i nowe lekcje (K8); okazja w walce turowej (nóż).
-
----
-
-## 6. Propozycje nowych kwestii (do oceny)
-
-- farewell, krok 1, Dobromir (zamiast obecnego zdania o rzeczach): „Weź księgę. Miecz, tarczę i rynsztunek też. Za wcześnie ci na nie, ale dorośniesz.”
-- farewell, krok 2, narracja: „Mistrz umiera. Zawijasz jego rzeczy w derkę i troczysz do juków. Masz swój kij i nóż. Na trakcie leży broń zbójów.”
-- farewell, nowy krok 4 (wybór): „Bierzesz jedną. Na więcej nie masz siły ani miejsca.” Przyciski: „Pałka.” / „Kord.” / „Siekiera.” / „Włócznia.”, z opisem w drobnym druku.
-- Po wyborze: „Kij przywiązujesz do juków. Dosiadasz Chabra.”
-- skip, koniec (zamiast „Masz konia, miecz i nieodczytaną księgę”): „Masz konia, kij, nóż i nieodczytaną księgę. Rzeczy mistrza jadą w jukach. Misje poznasz w rozmowach.”
-
----
-
-## 7. Pytania do Arka
-
-1. **Broń wybrana po zbójach: „cudza” czy od razu na miarę?** Rekomendacja: cudza (−20%). Pierwsza rozmowa z Gniewoszem uczy wtedy dopasowania, a koszt jest mały (5 monet).
-2. **Kto napada z Brunonem?** Dziś dwóch „Zbójców kościelnych” z buławami. Rekomendacja: czterech pomocników, każdy z jedną z broni do wyboru (Leśny napastnik z pałką, Leśny napastnik z siekierą, Oskrzydlający z kordem, Włócznik). Finał i tak jest ustalony po 3 rundach, więc trudność rośnie niewiele. Prostsza wersja: zostaje dwóch, a wybór tłumaczy narracja („banda zostawiła na trakcie broń”).
-3. **Część rynsztunku po zbirze** (dziś losowo czapka, kaptur albo puklerz). Rekomendacja: zamiast tego **tarcza okrągła** (cudza), bo wszystkie cztery bronie są jednoręczne, a `OREZ.md` i tak nazywa ją tarczą startową po prologu. Czapka i kaptur odpadają: na start sama tunika.
-4. **Kij po wyborze**: do juków (rekomendacja) czy zostaje w ręku, a wybrana broń jedzie w jukach?
-5. **Dobromir w prologu w swoim rynsztunku i z Tarczą Rodu?** Rekomendacja: tak. Wymaga poprawki wyglądu Dobromira (`chars`), więc najpierw projekt w artefakcie.
-6. **Pasowanie**: czy ma zostawić ślad w grze (np. „pasowany” w karcie postaci), czy na razie zostaje samo w tekście? Rekomendacja: na razie tekst, ślad razem z barwami rodu.
-7. **Czy rzeczy pana są „cudze”?** Rekomendacja: tak, poziom 0, a przekucie u Gniewosza (`krok5`) daje poziom 1. To fabularnie to samo, co już jest („Dobromir miał ramiona jak drzwi od stodoły”).
-
----
-
-## 8. Archiwum: kwestie prologu (8.12.2026, wdrożone v44.1–v48.1)
+## Dodatek B. Obecne kwestie prologu (archiwum, 8.12.2026, wdrożone v44.1–v48.1)
 
 Cel podróży: Dobromir czuł, że to jego ostatnia droga, i chciał odnaleźć swoje dzieci i je przeprosić. Zapisał je w księdze. Giermek nie zna liter. Gracz niczego nie musi.
-Zmieniamy tylko teksty i dodajemy kwestie, mechanika i bonusy bez zmian (`story.js`, `resumeScene`).
 
-### intro, krok 0 (przed pytaniem o prowadzenie)
-- Giermek: „Panie, trzeci tydzień w drodze. Dokąd my właściwie jedziemy?”
-- Dobromir: „Przed siebie. Na razie ci wystarczy.”
-
-### wolfVictory (po kwestii o księdze)
-- Narracja: Dobromir otwiera księgę, wodzi palcem po jednej stronie i szybko ją zamyka.
-- Giermek: „Co tam jest, panie?”
-- Dobromir: „Stare długi.”
-
-### farewell, krok 1 (po „Klęknij… Strzeż słabszych”)
-- Dobromir: „Pytałeś, dokąd jedziemy. Nie na służbę, młody. Jechałem przeprosić.”
-- Dobromir: „Mam w tych stronach dzieci. Nie wszystkie nawet widziałem. Zapisałem je w księdze.”
-- Dobromir: „Nic im nie musisz. Ale gdybyś kiedy chciał… powiedz któremuś, gdzie leżę.”
-- Giermek: „Przyrzekam strzec słabszych. Ale ja nie znam liter.”
-- Dobromir: „W Brzezinach jest kościół. Znajdź kogoś, kto je zna.”
-
-### farewell, wybór (wdrożone w v45)
-Zamiast kwestii „Przyrzekam strzec słabszych. Ale ja nie znam liter.” gracz wybiera odpowiedź (iluzja wyboru, bez skutków):
-- „Tak, oczywiście.” → Giermek: „Tak, oczywiście, panie. Przyrzekam.” Dobromir: „Wiedziałem, że mogę na ciebie liczyć. Tylko najpierw naucz się liter, bo imion nie przeczytasz.” „W Brzezinach jest kościół. Ksiądz cię nauczy.”
-- „Ale nie umiem czytać.” → Giermek: „Przyrzekam strzec słabszych. Ale ja nie umiem czytać.” Dobromir: „Wiem, młody. To się naucz.” „W Brzezinach jest kościół. Znajdź kogoś, kto zna litery.”
-
-### farewell, krok 2
-- Narracja (dopisać): Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.
-
-### skip (pominięty tutorial)
-- „Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Docierasz do Brzezin. Przydziel dwie lekcje.”
-
-### Po kielichu (wdrożone w v48.1, kwestia przy oddaniu kielicha; dalszy ciąg z linią rodziny)
-- Mateusz: „Tu są imiona, młody. Pierwsze: Bogna, z łaźni.”
-
-### Rzeczy po rycerzu (wdrożone w v47.0)
-Wdrożenie: `assets/js/rycerz-v47.js`. Hełm Pana Dobromira: Życie +8, Parowanie +3 (poziom 5, Siła 6). Napierśnik Pana Dobromira: Życie +12, Parowanie +2, Regeneracja −1 (poziom 5, Siła 7). Po zbirze: pałka albo puginał i czapka, kaptur albo puklerz, losowej jakości. Liczby tymczasowe. Odkup sprzedanych rzeczy dojdzie razem z handlem.
-
-Zastępuje „Weź miecz i księgę” oraz „Hełm i zbroja są zbyt duże… Zabierasz miecz i księgę”.
-- farewell, krok 1, Dobromir: „Weź księgę. Miecz, tarczę, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz.”
-- farewell, krok 2, narracja: „Zawijasz rzeczy mistrza w derkę i troczysz do juków. Przy jednym ze zbirów znajdujesz broń i kawałek rynsztunku. Na początek musi wystarczyć.”
-- skip: dopisać, że miecz, tarcza, hełm i zbroja mistrza jadą w jukach.
-
-Mechanika:
-- Miecz, tarcza, hełm i zbroja Dobromira to mocne przedmioty (od 5. poziomu) w jukach, zajmują miejsce. Miecz i tarcza są w `items-v40.js` (`sword_d`, `shield_d`), hełm i zbroję trzeba dodać.
-- Startowa broń i jedna część zwykłego kompletu po zbirze, zawsze, bez względu na przebieg walki. Zastępują „Wysłużony miecz Dobromira”.
-
-### Ciąg zdarzeń
-1. Dawno temu: Dobromir i Mateusz walczyli ramię w ramię, Dobromir wyniósł go z bitwy.
-2. Przed prologiem: banda Brunona ograbia kościół w Brzezinach (kielich).
-3. Uciekając z łupem, banda trafia na Dobromira i giermka. Dobromir ginie, ale ciężko rani Brunona, który ucieka bez rzeczy rycerza do lasu za wsią.
-4. Giermek chowa mistrza i z jego rzeczami jedzie do Brzezin.
-5. Mateusz rozpoznaje tarczę.
-
-### Mateusz rozpoznaje tarczę (wdrożone w v48.1, `mateusz-v48.js`)
-- Mateusz: „Stój. Skąd masz tę tarczę?”
-- Mateusz: „Znam to złote pole. Właściciel tej tarczy wyniósł mnie kiedyś z bitwy na plecach.”
-- Mateusz: „Takiej tarczy nikt nie oddaje po dobroci. Jesteś jego giermkiem albo go okradłeś.”
-Wybór (bez skutków):
-- „Byłem jego giermkiem.” → Mateusz: „Byłeś… Więc on nie żyje.”
-- „A jeśli ukradłem?” → Mateusz: „Złodziej nie przyniósłby jej do kościoła. Mów, co się stało.”
-Dalej wspólnie:
-- Giermek: „Napadli nas na trakcie. Ich herszt zezował i walczył młotem.”
-- Mateusz: „Brunon. To on ograbił mój kościół. Mówią, że dowlókł się do lasu ledwo żywy. Teraz wiem, kto go tak urządził.”
-- Mateusz: „Odzyskaj kielich, a nauczę cię liter. Wtedy sam przeczytasz, co ci zostawił.”
+- **intro, krok 0**: Giermek: „Panie, trzeci tydzień w drodze. Dokąd my właściwie jedziemy?” Dobromir: „Przed siebie. Na razie ci wystarczy.”
+- **wolfVictory**: narracja: Dobromir otwiera księgę, wodzi palcem po jednej stronie i szybko ją zamyka. Giermek: „Co tam jest, panie?” Dobromir: „Stare długi.”
+- **farewell, krok 1**: „Klęknij jako giermek. Powstań jako rycerz. Strzeż słabszych. Weź księgę. Miecz, tarczę, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz.” „Pytałeś, dokąd jedziemy. Nie na służbę, młody. Jechałem przeprosić.” „Mam w tych stronach dzieci. Nie wszystkie nawet widziałem. Zapisałem je w księdze.” „Nic im nie musisz. Ale gdybyś kiedy chciał… powiedz któremuś, gdzie leżę.”
+- **farewell, wybór** (v45, bez skutków):
+  - „Tak, oczywiście.” → Giermek: „Tak, oczywiście, panie. Przyrzekam.” Dobromir: „Wiedziałem, że mogę na ciebie liczyć. Tylko najpierw naucz się liter, bo imion nie przeczytasz.” „W Brzezinach jest kościół. Ksiądz cię nauczy.”
+  - „Ale nie umiem czytać.” → Giermek: „Przyrzekam strzec słabszych. Ale ja nie umiem czytać.” Dobromir: „Wiem, młody. To się naucz.” „W Brzezinach jest kościół. Znajdź kogoś, kto zna litery.”
+- **farewell, krok 2**: „Mistrz umiera. Zawijasz rzeczy mistrza w derkę i troczysz do juków. Przy jednym ze zbirów znajdujesz broń i kawałek rynsztunku. Na początek musi wystarczyć. Dosiadasz Chabra.” „Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.”
+- **skip**: „Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, tarcza, hełm i zbroja jadą w jukach. Docierasz do Brzezin. Przydziel dwie lekcje.” Koniec: „Masz konia, miecz i nieodczytaną księgę. Misje poznasz w rozmowach.”
+- **Po kielichu** (v48.1): Mateusz: „Tu są imiona, młody. Pierwsze: Bogna, z łaźni.”
+- **Mateusz rozpoznaje tarczę** (v48.1, `mateusz-v48.js`): „Stój. Skąd masz tę tarczę?” „Znam to złote pole. Właściciel tej tarczy wyniósł mnie kiedyś z bitwy na plecach.” „Takiej tarczy nikt nie oddaje po dobroci. Jesteś jego giermkiem albo go okradłeś.” Wybór: „Byłem jego giermkiem.” → „Byłeś… Więc on nie żyje.” / „A jeśli ukradłem?” → „Złodziej nie przyniósłby jej do kościoła. Mów, co się stało.” Dalej: Giermek: „Napadli nas na trakcie. Ich herszt zezował i walczył młotem.” Mateusz: „Brunon. To on ograbił mój kościół. Mówią, że dowlókł się do lasu ledwo żywy. Teraz wiem, kto go tak urządził.” „Odzyskaj kielich, a nauczę cię liter. Wtedy sam przeczytasz, co ci zostawił.”
+- **Ciąg zdarzeń**: dawno temu Dobromir wyniósł Mateusza z bitwy; banda Brunona ograbia kościół w Brzezinach (kielich); uciekając, trafia na Dobromira i giermka; Dobromir ginie, ale ciężko rani Brunona, który ucieka do lasu; giermek chowa mistrza i jedzie do Brzezin; Mateusz rozpoznaje tarczę.

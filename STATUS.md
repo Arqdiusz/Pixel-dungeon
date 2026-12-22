@@ -42,6 +42,8 @@ Spis postaci (19.12, dokument, bez zmian w grze): `docs/POSTACIE.md` opisuje wsz
 ## Do zrobienia
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
+**Prolog v2 jako samouczek** (`design/PROLOG.md`, 22.12): czeka na odpowiedzi Arka (sekcja 9), potem kroki 1–8 z sekcji 7; grafiki w osobnych wątkach (sekcja 6); nowe plansze krain osobno.
+
 **UI** (kroki w `design/KOLEJKA.md`, plan w `design/UKLAD.md`)
 - Zaakceptowane na telefonie: ciemny motyw (v46.3), układ automatyczny (v46.4), wyśrodkowanie kolumny (v46.6), ekrany poziome i zmiana układu (v46.7–v46.10).
 - Ekrany poziome dopracowane (v46.7–v46.10), zaakceptowane. Drobne poprawki ciemnego motywu wykreślone przez użytkownika.
@@ -59,7 +61,7 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 - Polowanie i zbieractwo (v43): przetestować i dostroić liczby.
 
 **Fabuła i zadania**
-- Bękarty Dobromira, romans (dziennik i sława od v49.0, rodzina z łaźni kroki 1–6 od v51.0, romans z Jagną i obiad u Bogny od v52.0, przysługi dla Jagny od v54.0, Jagna zostaje w Brzezinach od v55.0). Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) oraz przebieg prologu i plan wdrożenia nowego oręża (22.12) w `design/PROLOG.md`. Rzeczy po rycerzu wdrożone (v47.0). Następny krok: `design/KOLEJKA.md`.
+- Bękarty Dobromira, romans (dziennik i sława od v49.0, rodzina z łaźni kroki 1–6 od v51.0, romans z Jagną i obiad u Bogny od v52.0, przysługi dla Jagny od v54.0, Jagna zostaje w Brzezinach od v55.0). Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) oraz projekt Prologu v2 jako samouczka (22.12, plan kroków 0–8) w `design/PROLOG.md`. Rzeczy po rycerzu wdrożone (v47.0). Następny krok: `design/KOLEJKA.md`.
 - Zadania: Miecz i Tarcza Dobromira, Skóra Alfy (wilk alfa), Trzewiki Gońca (eskorta Kupca).
 
 **Mechaniki**
