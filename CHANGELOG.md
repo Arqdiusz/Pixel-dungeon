@@ -5,6 +5,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v60.5 — Przybliżenie tylko ×1 i ×2 ✅
+
+**Data:** 2026-12-22
+
+- Decyzja Arka: zostają dwa poziomy przybliżenia. Nowy ×1 (domyślny) = dawne ×2 (18 pól w szerokości okna gry), nowy ×2 = dawne ×3 (12 pól). Dawny najdalszy widok (26 pól) usunięty.
+- Zapis ustawienia: numery 0 i 1 bez zmian, więc dawne ×3 i ×2 zostają tym samym widokiem; zapisany dawny ×1 przechodzi na nowy ×1 (`layout-v38.js`). Licznik na ikonie z `Zoom38` (`ui-v39.js`), klawisz [Z] przełącza ×1 ↔ ×2.
+
 ## v60.4 — Galop nie staje przy mijanych NPC ✅
 
 **Data:** 2026-12-22
