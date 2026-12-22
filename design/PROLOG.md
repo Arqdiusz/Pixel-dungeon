@@ -16,17 +16,19 @@ Zasady Arka dla v2:
 
 ## 1. Prolog v2 w skrócie
 
+Kolejność według Arka (22.12): prolog idzie przez **dwie krainy**. W pierwszej po krótkim spacerze i rozmowie napadają wilki, a przed przejściem do drugiej stoi kupiec z wozem. W drugiej, już przed Brzezinami, napadają zbóje z Brunonem. Pasowanie, wybór sprzętu i kopiec dzieją się w drugiej krainie, na miejscu napadu, pod starym dębem przy trakcie. Dziś kod ma trzy mapy (dodatek A); v2 łączy je w dwie (krok 3 planu, a docelowo nowe plansze z sekcji 8).
+
 | # | Scena | Mapa | Kto | Czego uczy (mechanika) | Decyzja / walka |
 |---|---|---|---|---|---|
-| 1 | Na trakcie | droga 1 | Dobromir na Chabrze, giermek pieszo | ruch, kamera, kronika | — |
-| 2 | Mistrz i uczeń | droga 1 | Dobromir, giermek | lekcje (stałe bonusy), karta postaci | 2 lekcje po 2 do wyboru |
-| 3 | Rozbity wóz | droga 1 | **Kupiec Wojciech**, Dobromir, giermek | wybór z konsekwencją, czas i stamina | pomóc albo jechać dalej (ukryta zniżka) |
-| 4 | Wataha | droga 2 | Dobromir, 3 wilki + **szef watahy** | walka turowa, zsiadanie, **szeroki zamach**, **krwawienie** | walka; zamach wymuszony |
-| 5 | Po walce | droga 2 | Dobromir, giermek | **pas z flaszkami** (łyk bez tury), księga | — |
-| 6 | Napad Brunona | droga 3 | Dobromir (krwawi), Brunon, **4 zbirów** | **parowanie**, **broń podręczna i okazja** | walka, najwyżej 3 rundy, finał ustalony |
-| 7 | Ostatnia przysięga | droga 3 | Dobromir, giermek | — (pasowanie w tekście) | wybór odpowiedzi bez skutków |
-| 8 | Broń i zbroja po zbirach | droga 3 | giermek | **wybór startowy**, **cudzy sprzęt**, ekwipunek, **juki** | 1 z 4 broni i 1 z 3 zbroi |
-| 9 | Kopiec i droga do Brzezin | droga 3 → wieś | giermek na Chabrze | jazda konna | — |
+| 1 | Na trakcie | kraina 1 „Leśny trakt” | Dobromir na Chabrze, giermek pieszo | ruch, kamera, kronika | — |
+| 2 | Mistrz i uczeń | kraina 1 | Dobromir, giermek | lekcje (stałe bonusy), karta postaci | 2 lekcje po 2 do wyboru |
+| 3 | Wataha | kraina 1 | Dobromir, 3 wilki + **szef watahy** | walka turowa, zsiadanie, **szeroki zamach**, **krwawienie** | walka; zamach wymuszony |
+| 4 | Po walce | kraina 1 | Dobromir, giermek | **pas z flaszkami** (łyk bez tury), księga | — |
+| 5 | Rozbity wóz (przed przejściem do krainy 2) | kraina 1, przy wyjściu | **Kupiec Wojciech**, Dobromir, giermek | wybór z konsekwencją, czas i stamina | pomóc albo jechać dalej (ukryta zniżka) |
+| 6 | Napad Brunona | kraina 2 „Trakt pod Brzezinami” | Dobromir (krwawi), Brunon, **4 zbirów** | **parowanie**, **broń podręczna i okazja** | walka, najwyżej 3 rundy, finał ustalony |
+| 7 | Ostatnia przysięga (pasowanie) | kraina 2, miejsce napadu | Dobromir, giermek | — (pasowanie w tekście) | wybór odpowiedzi bez skutków |
+| 8 | Broń i zbroja po zbirach | kraina 2, miejsce napadu | giermek | **wybór startowy**, **cudzy sprzęt**, ekwipunek, **juki** | 1 z 4 broni i 1 z 3 zbroi |
+| 9 | Kopiec pod dębem i droga do Brzezin | kraina 2 → wieś | giermek na Chabrze | jazda konna | — |
 
 Wariant „Pomiń samouczek” prowadzi od razu do Brzezin: dwie lekcje i ekran wyboru ze sceny 8 (sekcja 2.10).
 
@@ -43,20 +45,7 @@ Wariant „Pomiń samouczek” prowadzi od razu do Brzezin: dwie lekcje i ekran 
 - Lekcje uczą, że wybory zmieniają kartę postaci. Po pierwszej lekcji podpowiedź: „Bonus widać w karcie postaci.”
 - Później, razem z cechami Siła i Koncentracja (`EQ-GIERMEK.md`, sekcja 3), jedna lekcja da Koncentrację (pytanie 8).
 
-### 2.3. Rozbity wóz (Kupiec Wojciech)
-To ten sam kupiec, który potem handluje w Brzezinach (`merchant`, „Kupiec Wojciech”, `docs/POSTACIE.md`).
-
-- Narracja: „Na poboczu leży wóz na boku. Koło wyrwane z osi, płótno pocięte, skrzynie rozbite. Przy koniu klęczy gruby kupiec w czerwonym.”
-- Kupiec: „Zbóje, panie rycerzu! Pół godziny temu. Herszt z młotem i zezem, z nim czterech. Brali tylko to, co się świeci, resztę rozbili.”
-- Dobromir (do giermka): „Uciekali z łupem, skoro nie zostali dobić. Zapamiętaj ten młot, młody.”
-- Kupiec: „Pomożecie postawić wóz? Sam go nie podniosę.”
-- Wybór (bez opisu nagrody):
-  - „Postawmy wóz.” Koszt widoczny: 10 STA giermka i 20 minut. Kupiec: „Niech wam Bóg wynagrodzi. Jadę do Brzezin, tam mnie znajdziecie.” Do sakwy giermka mikstura staminy. Ukryta flaga `S.flags.kupiecPomoc = 1`.
-  - „Nie mamy czasu.” Dobromir: „Do Brzezin niedaleko. Przyślemy kogoś.” Kupiec spluwa w błoto.
-- **Konsekwencja w Brzezinach**: przy pierwszej rozmowie kupiec poznaje giermka. Pomógł: „To ty! Postawiłeś mi wóz. Dla ciebie zawsze taniej.” i stała zniżka (propozycja 20%, pytanie 6). Nie pomógł: „A, to ty. Pamiętam.” i ceny zwykłe. O zniżce gracz dowiaduje się dopiero tutaj.
-- Scena zapowiada Brunona: jego młot, zez i czterech ludzi gracz spotka w scenie 6.
-
-### 2.4. Wataha (tutorial szerokiego zamachu i krwawienia)
+### 2.3. Wataha (tutorial szerokiego zamachu i krwawienia)
 Dziś (`spawnWolves()` w `world/world-1.js`, scena `wolfAmbush` w `story/story.js`): trzy wilki, Dobromir musi zsiąść i użyć ataku 3. Szeroki zamach Dobromira bije 28–40 we wszystkich wokół (`damage()` w `combat/combat.js`), a wilk ma 21 HP, więc jeden zamach kończy walkę. **Tutorial jest i zostaje**, v2 go rozbudowuje.
 
 - Wataha: **trzy zwykłe wilki**, każdy inny (Szary, Wadera, Siwy: futro i rozmiar z `beastRoll()` w `chars-v39.js`), i **szef watahy**: większy basior z rozerwanym uchem i siwym pyskiem. Szef stoi z tyłu, dwa pola dalej, poza zasięgiem zamachu.
@@ -66,7 +55,7 @@ Dziś (`spawnWolves()` w `world/world-1.js`, scena `wolfAmbush` w `story/story.j
 - Dalej zwykła walka z szefem watahy (Dobromir wygrywa bez trudu). To pierwsza walka turowa „na serio”: cios, obrona, koszt STA.
 - Nowe w kodzie: efekt krwawienia w `a.effects` (tury już się odliczają w `enemyPhase()`), typ wroga „Szef watahy”, wymuszone trafienie.
 
-### 2.5. Po walce (pas z flaszkami)
+### 2.4. Po walce (pas z flaszkami)
 - Giermek: „Jednym zamachem… Jak pan to zrobił?” Dobromir: „Stopa, biodro, ostrze. Mam to w księdze.” (jak dziś)
 - Giermek: „Panie, krwawi pan. Nogawka cała mokra.”
 - Dobromir: „Pies mnie liznął. Gorzej mnie w życiu gryzło.”
@@ -74,7 +63,22 @@ Dziś (`spawnWolves()` w `world/world-1.js`, scena `wolfAmbush` w `story/story.j
 - Dobromir: „Schowaj. Tobie się bardziej przyda. Pamiętaj: z pasa pije się w biegu, nawet w walce. Z sakwy nie zdążysz.”
 - Podpowiedź (drobny druk): „Flaszki z pasa pijesz w walce bez utraty tury. Pas ma miejsca na flaszki, reszta czeka w sakwie.”
 - Dobromir zaciska rzemień nad raną, otwiera księgę, wodzi palcem po stronie i ją zamyka: „Stare długi.” (jak dziś)
-- Krwawienie trwa do sceny 6. **Zastępuje dzisiejszy bełt z zasadzki** jako powód, dla którego Dobromir wchodzi w walkę z Brunonem osłabiony (pytanie 4).
+- Krwawienie trwa przez scenę z wozem aż do sceny 6. **Zastępuje dzisiejszy bełt z zasadzki** jako powód, dla którego Dobromir wchodzi w walkę z Brunonem osłabiony (pytanie 4).
+
+### 2.5. Rozbity wóz (Kupiec Wojciech)
+To ten sam kupiec, który potem handluje w Brzezinach (`merchant`, „Kupiec Wojciech”, `docs/POSTACIE.md`).
+
+- Wóz stoi przy wyjściu z krainy 1, już po watasze, więc Dobromir krwawi.
+- Narracja: „Na poboczu leży wóz na boku. Koło wyrwane z osi, płótno pocięte, skrzynie rozbite. Przy koniu klęczy gruby kupiec w czerwonym.”
+- Kupiec: „Zbóje, panie rycerzu! Pół godziny temu. Herszt z młotem i zezem, z nim czterech. Brali tylko to, co się świeci, resztę rozbili.”
+- Kupiec patrzy na nogawkę Dobromira: „Krwawicie, panie.” Dobromir: „Nie moja krew tu ważna. Dokąd pojechali?” Kupiec: „Traktem, na Brzeziny.”
+- Dobromir (do giermka): „Uciekali z łupem, skoro nie zostali dobić. Zapamiętaj ten młot, młody.”
+- Kupiec: „Pomożecie postawić wóz? Sam go nie podniosę.”
+- Wybór (bez opisu nagrody):
+  - „Postawmy wóz.” Koszt widoczny: 10 STA giermka i 20 minut (wóz podnosi giermek, bo Dobromir krwawi). Kupiec: „Niech wam Bóg wynagrodzi. Jadę do Brzezin, tam mnie znajdziecie.” Do sakwy giermka mikstura staminy. Ukryta flaga `S.flags.kupiecPomoc = 1`.
+  - „Nie mamy czasu.” Dobromir: „Do Brzezin niedaleko. Przyślemy kogoś.” Kupiec spluwa w błoto.
+- **Konsekwencja w Brzezinach**: przy pierwszej rozmowie kupiec poznaje giermka. Pomógł: „To ty! Postawiłeś mi wóz. Dla ciebie zawsze taniej.” i stała zniżka (propozycja 20%, pytanie 6). Nie pomógł: „A, to ty. Pamiętam.” i ceny zwykłe. O zniżce gracz dowiaduje się dopiero tutaj.
+- Scena zapowiada Brunona: jego młot, zez i czterech ludzi gracz spotka zaraz za granicą krain, w scenie 6.
 
 ### 2.6. Napad Brunona (parowanie, broń podręczna, okazja)
 - Brunon i **czterech zbirów**, każdy z inną bronią: pałka, kord, siekiera, włócznia. To te same bronie, które gracz wybiera w scenie 8, więc wybór ma pokrycie w tym, co widział. Wszyscy w szmatach (zbroje do wyboru w scenie 8).
@@ -115,8 +119,8 @@ Dziś (`spawnWolves()` w `world/world-1.js`, scena `wolfAmbush` w `story/story.j
 | Moment | Giermek na sobie | Pas i sakwa | Juki Chabra | Dobromir |
 |---|---|---|---|---|
 | Start | miecz treningowy (tępy), stara tunika, portki, trzewiki, **nóż przy pasie** (podręczna) | pas: flaszka życia i staminy; sakwa: po jednej zapasowej | prowiant | strój prosty (3.2), miecz, tarcza, **sztylet** (podręczna) |
-| Po wozie (pomoc) | bez zmian | + mikstura staminy | — | — |
 | Po watasze | bez zmian | — | — | **krwawi** |
+| Po wozie (pomoc) | bez zmian | + mikstura staminy | — | — |
 | Po wyborze (scena 8) | **wybrana broń (cudza)**, **wybrana zbroja-szmata (cudza)**, portki, trzewiki, nóż | + księga | prowiant, **miecz treningowy**, **stara tunika** (fabularne), rzeczy pana (3.2) | nie żyje |
 
 Wszystko od razu ma jedną skalę poziomów z `OREZ.md` (sekcja 1.4): nóż, portki i trzewiki giermka są na miarę (poziom 1), łup po zbirach jest cudzy (poziom 0).
@@ -139,11 +143,11 @@ Propozycja:
 |---|---|---|
 | Ruch, kamera, kronika | scena 1 | podpowiedzi w kronice |
 | Lekcje i karta postaci | scena 2 | wybór i podpowiedź |
-| Wybór z konsekwencją | scena 3 | ukryta zniżka u kupca |
-| Walka turowa, zsiadanie | scena 4 | wilki |
-| Szeroki zamach | scena 4 | wymuszony (jak dziś) |
-| Krwawienie (efekty w czasie) | scena 4–6 | szef watahy |
-| Pas z flaszkami, łyk bez tury | scena 5 | Dobromir odmawia flaszki i tłumaczy |
+| Wybór z konsekwencją | scena 5 | ukryta zniżka u kupca |
+| Walka turowa, zsiadanie | scena 3 | wilki |
+| Szeroki zamach | scena 3 | wymuszony (jak dziś) |
+| Krwawienie (efekty w czasie) | sceny 3–6 | szef watahy |
+| Pas z flaszkami, łyk bez tury | scena 4 | Dobromir odmawia flaszki i tłumaczy |
 | Parowanie | scena 6 | podpowiedź przy pierwszym ciosie |
 | Broń podręczna i okazja | scena 6 | sztylet Dobromira po parowaniu |
 | Wybór startowy, cudzy sprzęt | scena 8 | ekran wyboru |
@@ -158,7 +162,7 @@ Propozycja:
 | Biegłość w rodzinie broni | pierwsza wygrana walka giermka | podpowiedź przy pierwszym punkcie |
 | Łuk i polowanie | łowczy Bartosz (już jest) | bez zmian |
 | Obóz i odpoczynek | pierwszy nocleg (model v2, `oboz-model`) | osobno |
-| Handel i zniżka | Kupiec Wojciech w Brzezinach | konsekwencja sceny 3 |
+| Handel i zniżka | Kupiec Wojciech w Brzezinach | konsekwencja sceny 5 |
 
 ### 4.1. Zadanie u Gniewosza: „Stare graty” (szkic)
 1. Gniewosz widzi cudzą broń giermka: „Kto ci to dał? Trzymasz to jak łopatę. Cudze, nie twoje.”
@@ -193,7 +197,7 @@ Dla osobnych wątków graficznych. Wszystko według `design/STYL.md` i wymagań 
 - Z1. Brunon Żelazny: karta i mapa (młot, zez). Jeśli dzisiejszy wygląd zostaje, tylko sprawdzić z nowym stylem.
 - Z2. Czterech zbirów Brunona: z pałką, z kordem, z siekierą, z włócznią; w szmatach, które gracz potem wybiera. To część paczki P1 i pokrewnych z `OREZ.md` (sekcja 6.5).
 
-**Plansze**: drogi 1–3 (trakt, polana, zakręt z dębem) do narysowania od nowa razem z krainami (sekcja 8).
+**Plansze**: dwie krainy prologu (leśny trakt z polaną i miejscem na wóz; trakt pod Brzezinami ze starym dębem) do narysowania od nowa razem z resztą krain (sekcja 8).
 
 ---
 
@@ -206,8 +210,8 @@ Każdy krok to osobna wersja (bump, CHANGELOG, testy, zero błędów w konsoli, 
 | 0 | Odpowiedzi Arka na pytania z sekcji 9 | — | — |
 | 1 | Poziomy 0–3 i „cudzy” (−20%, szara poświata) dla całego sprzętu; nowe bronie startowe (nóż, kord, pałka, siekiera, włócznia) i zbroje-szmaty; przedmioty fabularne (nie do sprzedania) | `items-v40.js`, `eq-v40.js`, `theme.css` (`--rar0…4`) | 0 |
 | 2 | Broń podręczna: miejsce w EQ, przycisk w walce, **okazja** (odsłona po parowaniu, monit, raz na walkę) | `combat.js`, `turnbased-v38.js`, `eq-v40.js` | 1 |
-| 3 | Efekt krwawienia i szef watahy; przepisana scena wilków (2.4–2.5) | `world-1.js`, `story.js`, `init-01.js` (`TYPES`), `combat.js` | — |
-| 4 | Kupiec Wojciech na trakcie, wóz, ukryta flaga i zniżka w Brzezinach (2.3) | `story.js`, `world-1.js`, `rodzina-v50.js` (ceny kupca) | grafiki K1–K2 (zastępstwa na start) |
+| 3 | Efekt krwawienia i szef watahy; przepisana scena wilków (2.3–2.4); trzy mapy prologu → dwie krainy (wilki i wóz w pierwszej, Brunon w drugiej) | `world-1.js`, `story.js`, `init-01.js` (`TYPES`), `combat.js` | — |
+| 4 | Kupiec Wojciech na trakcie, wóz, ukryta flaga i zniżka w Brzezinach (2.5) | `story.js`, `world-1.js`, `rodzina-v50.js` (ceny kupca) | grafiki K1–K2 (zastępstwa na start) |
 | 5 | Napad Brunona: czterech zbirów z bronią do wyboru, sztylet Dobromira, podpowiedzi parowania i okazji, krwawienie zamiast bełtu (2.6) | `world-1.js`, `story.js`, `combat.js` | 2, 3 |
 | 6 | Nowy start giermka i strój Dobromira (3.1–3.2); ekran wyboru broni i zbroi; miecz treningowy i tunika do juków; do juków tylko miecz i tarcza pana; wariant „Pomiń samouczek” (2.7–2.10). Zastępuje `rycerz-v47.js` | `ui.js` (`freshState`), `story.js`, nowy plik zamiast `rycerz-v47.js` | 1, 5 |
 | 7 | Zadanie „Stare graty” u Gniewosza: rozbieranie i dopasowanie (4.1) | `rodzina-v50.js` albo nowy plik | 1, 6 |
@@ -217,7 +221,7 @@ Każdy krok to osobna wersja (bump, CHANGELOG, testy, zero błędów w konsoli, 
 
 ## 8. Otwarte: nowe plansze krain
 
-Arek chce narysować od nowa plansze krain według wcześniejszych ustaleń o świecie (pamięć projektu: wyspy, drogi, poziomy, plan E0–E5). Dotyczy to też trzech dróg prologu. **Osobny temat, tu nierozpisany.** Prolog v2 nie zależy od nowych plansz: sceny mają warunki na pozycję gracza na drodze, które da się przenieść na nowe mapy.
+Arek chce narysować od nowa plansze krain według wcześniejszych ustaleń o świecie (pamięć projektu: wyspy, drogi, poziomy, plan E0–E5). Dotyczy to też dwóch krain prologu. **Osobny temat, tu nierozpisany.** Prolog v2 nie zależy od nowych plansz: sceny mają warunki na pozycję gracza w krainie, które da się przenieść na nowe mapy.
 
 ---
 
