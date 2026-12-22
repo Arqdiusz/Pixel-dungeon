@@ -26,3 +26,4 @@ Warianty: **A1 Klasyczna** (podwójna linia, romby, chorągiewka z poziomem), **
 - 19:36: w nagłówku Ataki „Broń główna: …” jako klikalny napis (kropkowane podkreślenie), otwiera okienko z pełnym mieczem. Zasada: wszystko klikalne w tekście ma drobne podkreślenie z kropek.
 - 19:46: drzewo w tle Ekwipunku wypróbowane i odrzucone przez Arka (Ekwipunek bez drzewa).
 - 19:48: slot broni = kadr pionowego obrazu z karty przedmiotu (głowica, rękojeść, jelec, początek ostrza), bez przekrzywienia.
+- 19:49: rzeczy w slotach rysowane nad ramką i lekko z niej wystają (głowica miecza nad górną krawędzią, tarcza/tors/buty w lewo i w dół), z cieniem.
