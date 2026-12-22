@@ -564,25 +564,29 @@ function stepLife(dt){
  walkers.forEach(w=>{w.hide=night;if(night)return;const p=w.path,tg=p[(w.i+1)%p.length],tx=tg[0]*T,ty=tg[1]*T,dx=tx-w.x,dy=ty-w.y,d=Math.hypot(dx,dy);if(d<3){w.i=(w.i+1)%p.length}else{w.x+=dx/d*w.speed*dt;w.y+=dy/d*w.speed*dt;w.d4=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}})}
 function glowAt(g,x,y,w,h,col,t,k=1){const cx=x+w/2,cy=y+h/2,r=Math.max(w,h)*(1.5+Math.sin(t*5+x)*.06)*k;[1,.72,.45].forEach((f,i)=>disc(g,cx,cy,r*f,`rgba(${col},${[.12,.16,.22][i]})`))}
 const WK=mk(96,96),SL=mk(96,96);
+// v60.2: rysujemy tylko to, co w oknie gry (+2 kafle zapasu); V.okno ustawia ground()
+const wOknie=(x,y,w,h)=>{const o=V.okno;return !o||(x+w>=o[0]&&x<=o[2]&&y+h>=o[1]&&y<=o[3])};
+const widac=a=>wOknie(a.x-T,a.y-T*2,T*2,T*2);
 let lastT=0,bi=0,liveT=0;
 const sorted=BL.slice().sort((a,b)=>a.bottom-b.bottom);
 const V={
  MW,MH,
- ground(c,xmin,ymin,xmax,ymax){const g=bake()[0];if(!V.tlo){const d=g.getContext('2d').getImageData(2,2,1,1).data;V.tlo='rgb('+d[0]+','+d[1]+','+d[2]+')'}c.fillStyle=V.tlo;c.fillRect(xmin*T,ymin*T,(xmax-xmin+1)*T,(ymax-ymin+1)*T);const x0=Math.max(0,xmin*T),y0=Math.max(0,ymin*T),x1=Math.min(MW*T,(xmax+1)*T),y1=Math.min(MH*T,(ymax+1)*T);if(x1>x0&&y1>y0)c.drawImage(g,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0)},
+ ground(c,xmin,ymin,xmax,ymax){V.okno=[(xmin-2)*T,(ymin-2)*T,(xmax+3)*T,(ymax+3)*T];const g=bake()[0];if(!V.tlo){const d=g.getContext('2d').getImageData(2,2,1,1).data;V.tlo='rgb('+d[0]+','+d[1]+','+d[2]+')'}c.fillStyle=V.tlo;c.fillRect(xmin*T,ymin*T,(xmax-xmin+1)*T,(ymax-ymin+1)*T);const x0=Math.max(0,xmin*T),y0=Math.max(0,ymin*T),x1=Math.min(MW*T,(xmax+1)*T),y1=Math.min(MH*T,(ymax+1)*T);if(x1>x0&&y1>y0)c.drawImage(g,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0)},
  ambient(c){const now=performance.now()/1000,dt=Math.min(.1,now-lastT||.016);lastT=now;bi=0;V.hero=null;stepLife(dt);
-  const all=[...animals.map(a=>({y:a.y,d:()=>drawAnimal(c,a,now)})),...walkers.filter(w=>!w.hide).map(w=>({y:w.y,d:()=>drawWalker(c,w,now)}))];
+  const all=[...animals.filter(widac).map(a=>({y:a.y,d:()=>drawAnimal(c,a,now)})),...walkers.filter(w=>!w.hide&&widac(w)).map(w=>({y:w.y,d:()=>drawWalker(c,w,now)}))];
   all.sort((a,b)=>a.y-b.y).forEach(e=>e.d())},
  flush(c,row){while(bi<sorted.length&&sorted[bi].bottom/T<=row){const b=sorted[bi++],k=B_gotowy(b);c.drawImage(k.sh,b.px+8,b.py+6);c.drawImage(k.c,b.px+k.ox,b.py+k.oy)}},
  over(c){const t=performance.now()/1000;
-  LINES.forEach((l,li)=>{const n=Math.floor(l.w/16);for(let i=0;i<n;i++){const x=l.x+6+i*16,y=l.y-25,sw=Math.round(Math.sin(t*2+i+li)*1.4)*2;R(c,x,y,10,13+sw,['#f4efe3','#d9534a','#7a9ac0','#efe7d2','#e8d0c8'][(i+li)%5]);R(c,x,y,10,2,'rgba(0,0,0,.12)')}});
-  BL.forEach(b=>{b.s.smoke.forEach(([sx,sy,kind],i)=>puffs(c,b.px+sx,b.py+sy,kind,t,(i*.37+b.px*.001)%1));if(b.s.tubs)b.s.tubs.forEach((tb,i)=>puffs(c,b.px+tb.x,b.py+tb.y,'steam',t,i*.5+.1))});
+  LINES.forEach((l,li)=>{if(!wOknie(l.x,l.y-40,l.w,48))return;const n=Math.floor(l.w/16);for(let i=0;i<n;i++){const x=l.x+6+i*16,y=l.y-25,sw=Math.round(Math.sin(t*2+i+li)*1.4)*2;R(c,x,y,10,13+sw,['#f4efe3','#d9534a','#7a9ac0','#efe7d2','#e8d0c8'][(i+li)%5]);R(c,x,y,10,2,'rgba(0,0,0,.12)')}});
+  BL.forEach(b=>{if(!wOknie(b.px,b.py-T*3,b.w*T,(b.h+3)*T))return;b.s.smoke.forEach(([sx,sy,kind],i)=>puffs(c,b.px+sx,b.py+sy,kind,t,(i*.37+b.px*.001)%1));if(b.s.tubs)b.s.tubs.forEach((tb,i)=>puffs(c,b.px+tb.x,b.py+tb.y,'steam',t,i*.5+.1))});
   const sm=BX.smithy;if(sm&&sm.s.forge){const f=Math.floor((.5+.5*Math.sin(t*9)*Math.sin(t*3.7))*3),F=sm.s.forge;R(c,sm.px+F.x,sm.py+F.y,F.w,F.h,['#c9501e','#e8651e','#f08a2a'][f]);R(c,sm.px+F.x+6,sm.py+F.y+4,F.w-12,6,['#f0b84a','#f8d070','#fff0a0'][f]);for(let i=0;i<3;i++){const ph=(t*1.6+i/3)%1;if(ph<.8)R(c,sm.px+F.x+8+i*10+Math.round(Math.sin(ph*9+i)*3),sm.py+F.y-4-ph*22,2,2,'#ffd878')}}
   const st=BX.stable;if(st&&st.s.stableHeads){st.s.stableHeads.forEach((h,i)=>{const bob=Math.round(Math.sin(t*1.4+i*2))*1,x=st.px+h.x,y=st.py+h.y+bob,bc=i?'#a18562':'#927654';R(c,x+1,y+8,10,26,bc);R(c,x+1,y+6,3,22,'#4e3c2c');R(c,x+8,y+3,13,9,'#a18562');R(c,x+8,y+2,3,2,'#4e3c2c');R(c,x+7,y-2,3,5,'#6b5136');R(c,x+19,y+5,1,1,'#2e2c22');if(i===0)R(c,x+12,y+3,2,6,'#efe9da')})}
   const inn=BX.inn;if(inn&&inn.s.sign){const {x,y}=inn.s.sign,sw=Math.round(Math.sin(t*1.8)*2.4);R(c,inn.px+x-1,inn.py+y,2,6,'#2a1f16');R(c,inn.px+x-12+sw,inn.py+y+6,24,16,'#a8734f');outline(c,inn.px+x-12+sw,inn.py+y+6,24,16);R(c,inn.px+x-1+sw,inn.py+y+9,2,10,'#ebe6d6');R(c,inn.px+x-5+sw,inn.py+y+10,2,4,'#78b85a');R(c,inn.px+x+3+sw,inn.py+y+9,4,5,'#78b85a')}
   const ph=typeof timePhase==='function'?timePhase():'';
-  if(ph==='Noc'||ph==='Wieczór'){c.save();c.globalCompositeOperation='lighter';BL.forEach(b=>(b.s.glow||[]).forEach(q=>glowAt(c,b.px+q.x,b.py+q.y,q.w,q.h,q.col||'255,200,90',t,ph==='Noc'?1:.6)));c.restore()}
+  if(ph==='Noc'||ph==='Wieczór'){c.save();c.globalCompositeOperation='lighter';BL.forEach(b=>wOknie(b.px-T,b.py-T,(b.w+2)*T,(b.h+2)*T)&&(b.s.glow||[]).forEach(q=>glowAt(c,b.px+q.x,b.py+q.y,q.w,q.h,q.col||'255,200,90',t,ph==='Noc'?1:.6)));c.restore()}
   // woda: błyski tylko na kaflach wody
-  for(let y=0;y<MH;y++)for(let x=stX(y)-1;x<=stX(y)+1;x++){if(zone[y][x]!=='water')continue;for(let k=0;k<2;k++){const bx=x*T+((k*13+Math.floor(t*10+y*9))%(T-10));R(c,bx,y*T+(k*14+8),8,2,'#8fc0d6')}}},
+  const wy0=V.okno?Math.max(0,Math.floor(V.okno[1]/T)):0,wy1=V.okno?Math.min(MH,Math.ceil(V.okno[3]/T)):MH;
+  for(let y=wy0;y<wy1;y++)for(let x=stX(y)-1;x<=stX(y)+1;x++){if(zone[y][x]!=='water')continue;for(let k=0;k<2;k++){const bx=x*T+((k*13+Math.floor(t*10+y*9))%(T-10));R(c,bx,y*T+(k*14+8),8,2,'#8fc0d6')}}},
  // gracz za dachem: zostaje jasny zarys
  silhouette(c){const h=V.hero;if(!h)return;const [hx,hy,type,mounted,dir,phase,tx,ty]=h,ix=Math.round(tx),iy=Math.round(ty);
   for(const b of BL){if(!(ix>=b.x-1&&ix<=b.x+b.w&&iy<b.y&&iy>=b.y-b.roofRows-1))continue;

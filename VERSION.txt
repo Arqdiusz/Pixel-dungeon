@@ -1,1 +1,1 @@
-v60.1 — Płynny chód i mniejsze zużycie procesora
+v60.2 — Kamera bez przeliczania układu, wieś rysowana tylko w oknie gry

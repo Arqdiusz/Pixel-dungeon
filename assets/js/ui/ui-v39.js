@@ -802,14 +802,26 @@
   };
 
   /* ── Kamera: bohater zawsze na środku okna (pod osią tury w walce) ── */
+  // v60.2: bez getBoundingClientRect w każdej klatce (wymuszało przeliczenie układu strony);
+  // wysokość okna gry z VH() (pamięć w wydajnosc-v61.js), oś tury czytana tylko w walce.
+  let ramka = null; // obramowanie okna gry (getBoundingClientRect liczy je do wysokości)
+  addEventListener('resize', () => (ramka = null));
+  if (window.ResizeObserver) new ResizeObserver(() => (ramka = null)).observe($('view'));
   camera = function () {
-    old.camera();
+    if (window.camScale38) {
+      cam.follow = true;
+      cam.scale = camScale38();
+    } else old.camera();
     const w = VW(),
-      vr = $('view').getBoundingClientRect();
-    const top = fighting() && !axis.hidden ? axis.getBoundingClientRect().bottom - vr.top : 0;
+      v = $('view');
+    if (ramka === null && v.clientHeight) ramka = v.offsetHeight - v.clientHeight;
+    const h = VH() + (ramka || 0);
+    let top = 0;
+    if (fighting() && !axis.hidden)
+      top = axis.getBoundingClientRect().bottom - $('view').getBoundingClientRect().top;
     const a = entityVisual(replay?.actor || hero(), 'actor');
     cam.x = a.x * T + 16 - (w * 0.5) / cam.scale;
-    cam.y = a.y * T + 16 - ((top + vr.height) * 0.5) / cam.scale;
+    cam.y = a.y * T + 16 - ((top + h) * 0.5) / cam.scale;
   };
 
   /* ── Przytrzymanie = karta na środku ─────────────────────────────── */
