@@ -42,6 +42,8 @@ Spis postaci (19.12, dokument, bez zmian w grze): `docs/POSTACIE.md` opisuje wsz
 ## Do zrobienia
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
+**Grafiki prologu** (`design/prolog-grafiki/PLAN.md`, 22.12): Dobromir w prostym stroju (karta, ranny, szeroki zamach), wilki z Basiorem, Kupiec Wojciech z wozem. Prompty gotowe, czekają na obrazy Arka i 3 odpowiedzi (sekcja 6).
+
 **UI** (kroki w `design/KOLEJKA.md`, plan w `design/UKLAD.md`)
 - Zaakceptowane na telefonie: ciemny motyw (v46.3), układ automatyczny (v46.4), wyśrodkowanie kolumny (v46.6), ekrany poziome i zmiana układu (v46.7–v46.10).
 - Ekrany poziome dopracowane (v46.7–v46.10), zaakceptowane. Drobne poprawki ciemnego motywu wykreślone przez użytkownika.
