@@ -19,3 +19,4 @@ Warianty: **A1 Klasyczna** (podwójna linia, romby, chorągiewka z poziomem), **
 - Miecz i tarcza z PNG Arka rozdzielone (`grafiki/`, skala karty 1/7). Miecz w slocie przycięty po skosie, po dotknięciu cały; tarcza i buty w slocie w całości.
 - Trzy warianty sprzed poprawek: `trzy-warianty.html`.
 - 19:01: drzewo na karcie w brązowym odcieniu (sepia), przy pniu nowy miecz i tarcza w pełnym kolorze (ten sam układ co w Ekwipunku).
+- 19:04: oręż na karcie ułożony jak na wzorze Arka (miecz oparty o pień lekko w skos, tarcza przed nim na korzeniach), skala 0,63 rysunku z PNG; `grafiki/orez_karta.png` (216×384). Docelowe ułożenie jeszcze do ustalenia.
