@@ -37,11 +37,11 @@ body.v40 dialog#dialog .tabs40 button.on::before{content:"";position:absolute;le
 body.v40 dialog#dialog .tabs40 .icon{color:var(--zk-ic)}
 
 /* — sloty i kafle: jedyną ramką jest kolorowa poświata poziomu — */
-body.v40 .fr40{--zg:var(--r,var(--rar0));background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)!important;border:1.5px solid color-mix(in srgb,var(--zg) 85%,transparent)!important;border-radius:0!important;box-shadow:0 0 7px 0 color-mix(in srgb,var(--zg) 50%,transparent),inset 0 0 8px -3px color-mix(in srgb,var(--zg) 50%,transparent)!important}
+body.v40 .fr40{--zg:var(--r,var(--rar0));background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)!important;border:1px solid color-mix(in srgb,var(--zg) 50%,transparent)!important;border-radius:0!important;box-shadow:0 0 6px 0 color-mix(in srgb,var(--zg) 28%,transparent),inset 0 0 7px -3px color-mix(in srgb,var(--zg) 25%,transparent)!important}
 body.v40 .fr40.empty{--zg:var(--zk-ln2);border-style:dashed!important;box-shadow:none!important;background:color-mix(in srgb,var(--zk-pan2) 40%,transparent)!important}
-body.v40 .t40,.lr40 .t40{--zg:var(--rc,var(--zk-ln2));background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)!important;border:1.5px solid color-mix(in srgb,var(--zg) 85%,transparent)!important;border-radius:0!important;box-shadow:0 0 7px 0 color-mix(in srgb,var(--zg) 45%,transparent)!important}
+body.v40 .t40,.lr40 .t40{--zg:var(--rc,var(--zk-ln2));background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)!important;border:1px solid color-mix(in srgb,var(--zg) 50%,transparent)!important;border-radius:0!important;box-shadow:0 0 6px 0 color-mix(in srgb,var(--zg) 28%,transparent)!important}
 body.v40 .t40.free,body.v40 .t40.empty{--zg:var(--zk-ln2);border-style:dashed!important;box-shadow:none!important;background:color-mix(in srgb,var(--zk-pan2) 40%,transparent)!important}
-.ic40Icon{background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%);border:1.5px solid var(--rc,var(--zk-ln2));border-radius:0;box-shadow:0 0 8px 0 color-mix(in srgb,var(--rc,var(--zk-ln2)) 50%,transparent)}
+.ic40Icon{background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%);border:1px solid color-mix(in srgb,var(--rc,var(--zk-ln2)) 50%,transparent);border-radius:0;box-shadow:0 0 6px 0 color-mix(in srgb,var(--rc,var(--zk-ln2)) 28%,transparent)}
 body.v40 .board40{border-radius:0!important;border:1px solid var(--zk-ln2)!important;box-shadow:none!important;background:radial-gradient(60% 55% at 50% 45%,var(--zk-glow),transparent 75%),var(--zk-pan)!important}
 
 /* — sekcje i kafle cech: złote narożniki — */
