@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v59.0 — spokojny ruch postaci, przenikanie przez NPC, kropki statusu ✅
+
+**Data:** 2026-12-22
+
+- Nowy `assets/js/world/ruch-v59.js`: NPC i wrogowie chodzą cały czas, także gdy stoisz (wraca ruch na zegarze, który v38 zastąpił ruchem „krok za krok”). Każda postać ma własny rytm: wybiera losowe pole koło domu, idzie do niego spacerem (krok co 1,3–2 s, wolna animacja kroku), staje na kilka sekund i czasem się rozgląda. Gdy stoisz obok NPC, NPC czeka na rozmowę.
+- Kupiec, kowal, zielarka, łowczy, ksiądz, Bogna i Jagna kręcą się przy swoich domach (2 pola od domu), przechodnie chodzą szerzej (4 pola). Wrogowie patrolują losowe ścieżki koło swojego miejsca (Brunon 2 pola, reszta 4), trochę żwawiej, i po każdym kroku sprawdzają, czy Cię widzą.
+- Świat stoi w walce, w rozmowie, w oknach i scenach. Krok gracza już nie przesuwa NPC i wrogów.
+- Przez NPC można przejść na wylot (pieszo i konno). Blokują tylko przeszkody i wrogowie. Rozmowa działa też, gdy stoisz na polu NPC; przy kilku osobach obok najpierw ta na Twoim polu, potem ta, na którą patrzysz.
+- Kropki nad głowami NPC z usługami i zadaniami: zielona (pulsuje) = coś nowego (jeszcze nie rozmawiałeś albo zadanie przy tej osobie ruszyło od ostatniej rozmowy), żółta = zwykłe usługi albo przypomnienie bieżącego kroku zadania. Pamięć rozmów w zapisie: `S.npc59`. Kolory `--npc-kropka-…` w `theme.css`.
+
 ## v58.0 — krainy prologu i nowa wieś Brzeziny w grze ✅
 
 **Data:** 2026-12-22
