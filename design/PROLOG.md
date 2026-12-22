@@ -130,6 +130,9 @@ To ten sam kupiec, który potem handluje w Brzezinach (`merchant`, „Kupiec Woj
 Wszystko od razu ma jedną skalę poziomów z `OREZ.md` (sekcja 1.4): nóż, portki i trzewiki giermka są na miarę (poziom 1), łup po zbirach jest cudzy (poziom 0).
 
 ### 3.2. Dobromir: prostszy strój i co jedzie w jukach
+
+**Zmienione decyzją Arka 22.12 (sekcja 9):** do juków jadą miecz, hełm i napierśnik; tarczę zabiera uciekający Brunon. Poniżej pierwotna propozycja.
+
 Dziś Dobromir nosi „Hełm weterana” i „Starą zbroję” (kolczugę), nie ma tarczy, a do juków trafiają cztery mocne unikaty (miecz, Tarcza Rodu, hełm z przyłbicą, napierśnik). Arek: to za dużo na start.
 
 Propozycja:
@@ -231,7 +234,7 @@ Układ dwóch krain jest w `design/kraina-prologu/` (PLAN.md, szkic, generator m
 
 ## 9. Pytania do Arka i rozstrzygnięcia
 
-**Stan wdrożenia (v60.0)**: kraina 1 w grze (sceny 3–5: wataha z Basiorem, krwawienie, pas z flaszkami, wóz Kupca Wojciecha z ukrytą zniżką). Krwawienie zastąpiło bełt.
+**Stan wdrożenia (v60.0)**: kraina 1 w grze (sceny 3–5: wataha z Basiorem, krwawienie, pas z flaszkami, wóz Kupca Wojciecha z ukrytą zniżką). Krwawienie zastąpiło bełt. Nowy zestaw startowy z nożem i tarcza u Brunona (niżej).
 
 Rozstrzygnięte przez Claude (22.12, wg rekomendacji; Arek może zmienić):
 - Zbroje-szmaty: przeszywanica z dziurami (życie), skórzany kubrak (stamina), zgrzebna kapota z kapturem (regeneracja).
@@ -241,9 +244,11 @@ Rozstrzygnięte przez Claude (22.12, wg rekomendacji; Arek może zmienić):
 - „Stare graty”: rozbiórka miecza treningowego obowiązkowa, żeby odblokować dopasowanie; Gniewosz pyta o sentyment, bez skutków w liczbach.
 - Lekcje: Koncentracja dopiero razem z cechami S/K.
 
-Czekają na Arka:
-1. **Kij**: start = miecz treningowy + nóż, a kij wypada ze startu (rekomendacja)?
-2. **Rzeczy pana**: do juków tylko miecz i tarcza, kolczuga i hełm zostają z Dobromirem w grobie (3.2)? Wtedy krok 5 linii rodziny (Gniewosz przekuwa napierśnik) zmienia się w pierwszą prawdziwą zbroję giermka z materiałów.
+Decyzje Arka (22.12, 20:19), wdrożone w v60.0:
+1. **Kij wypada.** Zestaw startowy: miecz treningowy, łatana tunika, portki, trzewiki, pas z dwiema flaszkami i nóż jako broń podręczna (nowe miejsce „Podręczna” w ekwipunku).
+2. **Do juków wszystko po Dobromirze poza tarczą**: miecz, hełm i napierśnik. Dobromir ciężko rani Brunona, ale ten **ucieka z tarczą mistrza**. Tarcza Rodu leży przy Brunonie w jego obozie, obok kielicha. Propozycja z 3.2 (kolczuga i hełm w grobie) odpada; krok 5 linii rodziny (napierśnik u Gniewosza) zostaje.
+
+Do dopracowania: scena Mateusza z tarczą (`mateusz-v48.js`) dziś odpala się przy pierwszej rozmowie, jeśli giermek ma tarczę. Teraz tarcza wraca dopiero z obozu Brunona, więc Mateusz powinien ją rozpoznać przy oddaniu kielicha.
 
 ---
 

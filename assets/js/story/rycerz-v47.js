@@ -17,7 +17,8 @@
   });
   I.UNIQ.sword_d.src = SRC;
   I.UNIQ.shield_d.src = SRC;
-  const MASTER = ['sword_d', 'shield_d', 'helm_d', 'armor_d'];
+  // v60: Tarcza Rodu nie jedzie w jukach: Brunon uciekł z nią z traktu (prolog-v60.js, odzyskasz ją w jego obozie).
+  const MASTER = ['sword_d', 'helm_d', 'armor_d'];
 
   const pick = a => a[Math.floor(Math.random() * a.length)];
   // Czy gracz ma już dany unikat (na sobie, w sakwie, w jukach albo na ziemi na którejś mapie).
@@ -53,7 +54,7 @@
   function equipNew() {
     const [w, part] = zbirLoot();
     const lost = giveMaster();
-    log('Po zbirze: ' + lower1(w.name) + ' i ' + lower1(part.name) + '. Miecz, tarcza, hełm i napierśnik mistrza jadą w jukach (od 5. poziomu).', 'heal');
+    log('Po zbirze: ' + lower1(w.name) + ' i ' + lower1(part.name) + '. Miecz, hełm i napierśnik mistrza jadą w jukach (od 5. poziomu). Tarczę zabrał Brunon.', 'heal');
     if (lost.length) log('Nie zmieściło się i leży obok: ' + lost.join(', ') + '.', 'miss');
   }
 

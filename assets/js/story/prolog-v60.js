@@ -170,5 +170,52 @@
     progress('Dalej', () => { closeDialog(); next(who); });
   });
 
+  /* ── Zestaw startowy: miecz treningowy i nóż (broń podręczna) ───── */
+  // Broń podręczna (design/OREZ.md 1.1 i 1.5): osobne miejsce w ekwipunku. Okazja w walce przyjdzie w następnym kroku.
+  const I = window.Items40;
+  I.CAT.podreczna = {
+    noz: ['Nóż', 'm', 0, 'Lekka', 'przy pasie', {}, 'Zwykły nóż giermka: do chleba, do rzemienia i na czarną godzinę. Broń podręczna.', 1, 0],
+  };
+  I.SLOTNAME.podreczna = 'Podręczna';
+  if (!I.SLOTS40.includes('podreczna')) I.SLOTS40.push('podreczna');
+  const noz = () => I.make('podreczna', 'noz', { lvl: 1, str: 0, rarity: 0 });
+  const C = window.Chars39;
+  if (C && C.MISC && !C.MISC.noz60) {
+    const o = Kolor('--pg-noz-ostrze'), r = Kolor('--pg-noz-rek');
+    C.MISC.noz60 = `<path d="M30 8L20 30l4 2L32 10z" fill="${o}"/><path d="M17 31l9 4" /><path d="M21 33l-7 9 3 2 7-9z" fill="${r}"/>`;
+  }
+  if (C && C.itemSVG) {
+    const _svg = C.itemSVG;
+    C.itemSVG = function (it, mode) {
+      if (it === 'podreczna' || (it && it.slot === 'podreczna')) return C.miscSVG('noz60');
+      return _svg.call(this, it, mode);
+    };
+  }
+  Hooks.wrap('freshState', function (next, ...args) {
+    const r = next(...args);
+    if (S && S.p && S.p.eq && !S.p.eq.podreczna) S.p.eq.podreczna = noz();
+    S.flags.noz60 = 1;
+    return r;
+  });
+  Hooks.wrap('upgradeState33', function (next, st) {
+    const r = next(st);
+    if (st && st.p && st.p.eq && st.flags && !st.flags.noz60) {
+      if (!st.p.eq.podreczna) st.p.eq.podreczna = noz();
+      st.flags.noz60 = 1;
+    }
+    return r;
+  });
+
+  /* ── Tarcza Dobromira u Brunona ───────────────────────────────── */
+  // Ranny Brunon uciekł z traktu z tarczą mistrza. Leży przy nim w obozie, obok kielicha.
+  Hooks.wrap('defeat', function (next, e) {
+    const r = next(e);
+    if (e && e.id === 'brunonCamp' && !(window.Rycerz47 && Rycerz47.owned('shield_d'))) {
+      map().drops.push({ x: e.x, y: e.y, item: I.makeUnique('shield_d') });
+      log('Przy Brunonie leży Tarcza Rodu Dobromira. Odbierz ją.', 'hit');
+    }
+    return r;
+  });
+
   window.Prolog60 = { krwawi, basior: () => !!(S && S.prologue && S.prologue.basior), cena, BASIOR };
 })();

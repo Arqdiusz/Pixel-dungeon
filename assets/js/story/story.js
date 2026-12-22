@@ -190,7 +190,7 @@ function resumeScene() {
         } else
           para(
             d,
-            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, tarcza, hełm i zbroja jadą w jukach. Docierasz do Brzezin. Przydziel dwie lekcje.',
+            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, hełm i zbroja jadą w jukach. Tarczę zabrał Brunon, kiedy uciekał ranny. Docierasz do Brzezin. Przydziel dwie lekcje.',
           );
         choices(d, [
           {
@@ -228,7 +228,7 @@ function resumeScene() {
             10,
             'Rycerza nie robi tytuł. Robi go to, co zrobi, kiedy nikt mu nie każe. Prowadź.',
           );
-        else para(d, 'Masz konia, miecz i nieodczytaną księgę. Misje poznasz w rozmowach.');
+        else para(d, 'Masz konia, miecz treningowy, nóż i nieodczytaną księgę. Misje poznasz w rozmowach.');
         progress(sc.kind === 'skip' ? 'Zacznij w wiosce' : 'Jedź dalej', () => finishScene(true));
       }
     }
@@ -373,7 +373,7 @@ function resumeScene() {
       if (sc.step === 0) {
         para(
           d,
-          'Brunon korzysta z chwili zamieszania. Cios trafia pod uszkodzony napierśnik Dobromira. Rycerz upada, ale zatrzymuje zbójcę dostatecznie długo, aby giermek ocalił konia i księgę.',
+          'Brunon korzysta z chwili zamieszania. Cios trafia pod uszkodzony napierśnik Dobromira. Rycerz upada, ale zdąży jeszcze ciąć Brunona przez bok. Zbójca, ciężko ranny, wyrywa mu z ręki tarczę i ucieka z resztą bandy w las. Giermek ocala konia i księgę.',
         );
         say(d, 'Brunon Żelazny', 5, 'Jeszcze się spotkamy, szczeniaku.');
         progress('Podejdź do mistrza', () => nextScene(1));
@@ -382,7 +382,7 @@ function resumeScene() {
           d,
           'Pan Dobromir',
           10,
-          'Klęknij jako giermek. Powstań jako rycerz. Strzeż słabszych. Weź księgę. Miecz, tarczę, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz.',
+          'Klęknij jako giermek. Powstań jako rycerz. Strzeż słabszych. Weź księgę. Miecz, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz. Tarczę ten pies zabrał… Odbierz mu ją kiedyś.',
         );
         say(
           d,
