@@ -59,7 +59,7 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 - Polowanie i zbieractwo (v43): przetestować i dostroić liczby.
 
 **Fabuła i zadania**
-- Bękarty Dobromira, romans (dziennik i sława od v49.0, rodzina z łaźni kroki 1–6 od v51.0, romans z Jagną i obiad u Bogny od v52.0, przysługi dla Jagny od v54.0, Jagna zostaje w Brzezinach od v55.0). Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) w `design/PROLOG.md`. Rzeczy po rycerzu wdrożone (v47.0). Następny krok: `design/KOLEJKA.md`.
+- Bękarty Dobromira, romans (dziennik i sława od v49.0, rodzina z łaźni kroki 1–6 od v51.0, romans z Jagną i obiad u Bogny od v52.0, przysługi dla Jagny od v54.0, Jagna zostaje w Brzezinach od v55.0). Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) oraz przebieg prologu i plan wdrożenia nowego oręża (22.12) w `design/PROLOG.md`. Rzeczy po rycerzu wdrożone (v47.0). Następny krok: `design/KOLEJKA.md`.
 - Zadania: Miecz i Tarcza Dobromira, Skóra Alfy (wilk alfa), Trzewiki Gońca (eskorta Kupca).
 
 **Mechaniki**
