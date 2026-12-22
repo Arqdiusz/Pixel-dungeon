@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wygląd UI: trzy propozycje</title>
+<meta name="claude:search" content="Trzy propozycje wyglądu interfejsu pikselowej gry RPG: ramki, przyciski, zakładki, sloty ekwipunku z poziomem, paski i ikony rysowane w SVG. Pokazuje ekrany Postać i Ekwipunek oraz arkusz elementów w układzie pionowym i poziomym, w jasnym i ciemnym motywie.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0f0b08;color:#efe3c6;font:14px 'Alegreya Sans',system-ui,sans-serif}
+#bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 12px;background:#120d09;border-bottom:1px solid #4a3220}
+#bar .grp{display:flex;gap:4px;align-items:center}
+#bar .grp span{font-size:11px;color:#c9b48f;margin-right:2px}
+#bar button{font:14px 'Alegreya Sans',system-ui;padding:6px 10px;border:1px solid #6a5038;background:#2a1c12;color:#efe3c6;border-radius:3px;cursor:pointer;min-height:34px}
+#bar button[aria-pressed=true]{background:#8e2b20;border-color:#b4473a}
+#main{position:absolute;top:var(--barh,52px);left:0;right:0;bottom:0;overflow:auto}
+#stageWrap{padding:14px}
+#frame{position:relative;overflow:hidden;transform-origin:top left;font-family:'Alegreya Sans',system-ui,sans-serif}
+#frame.pion{width:420px;height:860px}#frame.poziom{width:900px;height:420px}
+
+/* ===== zmienne stylów (jasny / ciemny) ===== */
+.sA{--u-bg:#d9c9a6;--u-pan:#efe4cb;--u-pan2:#e4d5b3;--u-pan3:#d6c4a0;--u-ln:#8a6a32;--u-ln2:#b8995e;--u-tx:#2a1d12;--u-mut:#6a553a;--u-acc:#7a2a1c;--u-b1:#f3e2b8;--u-b2:#c9a364;--u-btx:#2a1d12;--u-glow:#fff6dc;--u-sh:#5a4020;--u-ic:#7a5a26;--u-hp:#a93a2b;--u-sta:#b5851f;--u-ch:#2f5f8a;--r0:#6d685c;--r1:#3f7a35;--r2:#2b5f9a;--r3:#a8791a;--rU:#6a3a96;--fT:'Cinzel',serif}
+.sA.ciemny{--u-bg:#0e0a07;--u-pan:#1b1410;--u-pan2:#241b15;--u-pan3:#2e231b;--u-ln:#c9a463;--u-ln2:#7d6340;--u-tx:#efe3c6;--u-mut:#b9a27c;--u-acc:#e2c07a;--u-b1:#e9cf98;--u-b2:#9a7440;--u-btx:#1b130c;--u-glow:#5a3f22;--u-sh:#000;--u-ic:#d1b072;--u-hp:#c0473a;--u-sta:#d29d2e;--u-ch:#4d8ccc;--r0:#9d968a;--r1:#6fbf68;--r2:#6ea0e0;--r3:#e0b23a;--rU:#b08ae0}
+.sB{--u-bg:#2a1c12;--u-pan:#eadcb9;--u-pan2:#f4ead2;--u-pan3:#e0cfa6;--u-ln:#4a3220;--u-ln2:#9c7a4e;--u-tx:#2b1d12;--u-mut:#5f4a33;--u-acc:#8e2b20;--u-b1:#b4473a;--u-b2:#7e2318;--u-btx:#f4ead2;--u-glow:#fff3d6;--u-sh:#3a2617;--u-ic:#5f4a33;--u-hp:#a93a2b;--u-sta:#b5851f;--u-ch:#24518a;--u-riv1:#e3c37a;--u-riv2:#7a5420;--r0:#6d685c;--r1:#2f6b2a;--r2:#24518a;--r3:#a8791a;--rU:#5f3389;--fT:'Cormorant Garamond',serif}
+.sB.ciemny{--u-bg:#140d0a;--u-pan:#37251e;--u-pan2:#422d24;--u-pan3:#2e1f19;--u-ln:#120c09;--u-ln2:#8d6b4a;--u-tx:#eddec7;--u-mut:#d9bb8e;--u-acc:#e08171;--u-b1:#ba4d40;--u-b2:#7a2419;--u-btx:#f4ead2;--u-glow:#5b3b28;--u-sh:#000;--u-ic:#d9bb8e;--u-hp:#c0473a;--u-sta:#d29d2e;--u-ch:#75a2db;--u-riv1:#d9b46a;--u-riv2:#5a3d16;--r0:#a69f90;--r1:#6fbf68;--r2:#6ea0e0;--r3:#e0b23a;--rU:#b08ae0}
+.sC{--u-bg:#5b4632;--u-pan:#e8d7b2;--u-pan2:#f2e5c6;--u-pan3:#d7c193;--u-ln:#2a1c12;--u-ln2:#8c6b43;--u-hi:#fff6dd;--u-lo:#a88b5e;--u-tx:#2a1c12;--u-mut:#5f4a33;--u-acc:#8e2b20;--u-b1:#a06a3a;--u-b2:#6e4523;--u-btx:#fff1d2;--u-glow:#fff1cf;--u-sh:#2a1c12;--u-ic:#4a3220;--u-iron:#6f7378;--u-iron2:#3b3e42;--u-hp:#b8402f;--u-sta:#c7941f;--u-ch:#2e6aa3;--r0:#77726a;--r1:#3c8a33;--r2:#2e6aa3;--r3:#c08a14;--rU:#7a3fb0;--fT:'Pixelify Sans',monospace}
+.sC.ciemny{--u-bg:#120d0a;--u-pan:#2b201a;--u-pan2:#352820;--u-pan3:#211812;--u-ln:#0a0705;--u-ln2:#6c5236;--u-hi:#5a4434;--u-lo:#120c08;--u-tx:#efe0c4;--u-mut:#cdb18a;--u-acc:#ff9d86;--u-b1:#8a5a30;--u-b2:#4f3018;--u-btx:#fff1d2;--u-glow:#4a3424;--u-sh:#000;--u-ic:#d8bd8e;--u-iron:#8a8f96;--u-iron2:#4a4e54;--u-hp:#cf4a37;--u-sta:#dba42a;--u-ch:#5b9ad8;--r0:#a69f90;--r1:#6fd068;--r2:#6eaaf0;--r3:#f0be3a;--rU:#c090f0}
+
+#frame{background:var(--u-bg);color:var(--u-tx)}
+[data-fr]{position:relative}
+[data-fr]>svg.fr{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+:where([data-fr])>:where(:not(svg.fr)){position:relative;z-index:1}
+.win{position:absolute;inset:6px;display:flex;flex-direction:column;padding:16px 16px 14px;gap:9px}
+.poziom .win{padding:10px 14px 10px;gap:7px}
+.sC .win{padding:22px 22px 18px}.poziom.sC .win{padding:18px 20px 14px}.sB .win{padding:18px 18px 16px}
+.scroll>:last-child{margin-bottom:8px}
+.ttl{font:700 24px var(--fT);letter-spacing:.04em;margin:0;flex:1;color:var(--u-tx)}
+.sA .ttl{text-transform:uppercase;font-size:20px;letter-spacing:.12em}
+.sC .ttl{font-size:22px;letter-spacing:0}
+.whead{display:flex;align-items:center;gap:10px}
+.x{width:38px;height:38px;border:0;background:none;color:var(--u-tx);padding:0;cursor:pointer}
+.x svg{width:100%;height:100%}
+/* zakładki */
+.tabs{display:flex;gap:2px;align-items:stretch}
+.tabs button{flex:1;border:0;background:none;color:var(--u-mut);font:700 14px var(--fT);padding:8px 4px 10px;min-height:40px;cursor:pointer}
+.sA .tabs button{text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+.sC .tabs button{font-size:14px}
+.tabs button.on{color:var(--u-tx)}
+.tabs button:disabled{opacity:.45;cursor:default}
+.poziom .whead .tabs{flex:1.6}
+/* przyciski */
+.btn{border:0;background:none;color:var(--u-btx);font:700 14px var(--fT);min-height:44px;padding:0 22px;cursor:pointer}
+.sA .btn{text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+.btn.alt{color:var(--u-tx)}
+.btn:disabled{opacity:.5}
+/* sekcje */
+.sec{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;padding-bottom:5px}
+.sec h3{margin:0;font:700 17px var(--fT);color:var(--u-tx)}
+.sA .sec h3{text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.sec small{font-size:11px;color:var(--u-mut)}
+.mut{color:var(--u-mut);font-size:12px}
+/* paski */
+.meter{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center;font-size:12px}
+.meter .ic{width:20px;height:20px;color:var(--u-ic)}
+.meter b{font:700 13px 'Alegreya Sans';color:var(--u-tx)}
+.meter label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--u-mut)}
+.br{height:12px;width:100%}
+/* pola cech */
+.stat{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:2px 8px;padding:7px 10px;min-height:46px}
+.stat .ic{grid-row:span 2;width:24px;height:24px;color:var(--u-ic)}
+.stat b{font:700 18px 'Alegreya Sans';line-height:1;color:var(--u-tx)}
+.stat small{font-size:10px;color:var(--u-mut);text-transform:uppercase;letter-spacing:.05em}
+.sC .stat b{font-family:'Pixelify Sans'}
+/* ataki */
+.atk{display:grid;grid-template-columns:42px 1fr;gap:2px 10px;align-items:center;padding:7px 10px}
+.atk .ib{grid-row:span 2;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:var(--u-ic)}
+.atk .ib svg.i{width:24px;height:24px}
+.atk b{font:700 14px 'Alegreya Sans';color:var(--u-tx)}
+.atk span{font-size:11px;color:var(--u-mut)}
+.ct{width:100%;border-collapse:collapse;font-size:12px}
+.ct th,.ct td{padding:5px 4px;text-align:right;border-bottom:1px solid var(--u-ln2);font-weight:400;color:var(--u-tx)}
+.ct th{text-align:left;font-weight:700}.ct td.up{color:var(--r1);font-weight:700}
+.bieg{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font-size:12px}
+.bieg div{display:flex;justify-content:space-between;align-items:center}
+.pips{display:flex;gap:3px}.pips i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--u-ln);background:var(--u-pan2)}.pips i.on{background:var(--u-ln)}
+.sB .pips i{transform:none;border-radius:50%}.sC .pips i{transform:none}
+/* scena postaci */
+.stage{overflow:hidden;flex:0 0 auto}
+.stage .art{position:absolute;inset:0;image-rendering:pixelated;background-repeat:no-repeat}
+.sA .stage .art{-webkit-mask-image:radial-gradient(ellipse 72% 64% at 50% 52%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 64% at 50% 52%,#000 55%,transparent 100%)}
+.sA .stage .glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 50% 55%,var(--u-glow),transparent 75%);opacity:.55}
+.sB .stage .art{inset:10px}
+.sC .stage .art{inset:8px}
+.vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px 8px var(--u-sh);opacity:.55}
+.sB .vig{inset:10px;box-shadow:inset 0 0 18px 2px var(--u-sh);opacity:.5}
+.sC .vig{inset:8px;box-shadow:inset 0 0 0 2px var(--u-ln),inset 4px 4px 0 0 rgba(0,0,0,.25);opacity:1}
+.plate{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:5px 18px;font:700 13px var(--fT);white-space:nowrap;color:var(--u-btx);z-index:3}
+.sA .plate{text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+/* lalka */
+.doll{position:relative;flex:0 0 auto}
+.doll .spot{position:absolute;inset:-10% -14% 0;background:radial-gradient(ellipse 50% 46% at 50% 46%,var(--u-glow),transparent 72%);opacity:.75}
+.doll .ground{position:absolute;left:22%;right:22%;bottom:2%;height:6%;border-radius:50%;background:radial-gradient(ellipse at center,var(--u-sh),transparent 70%);opacity:.35}
+.doll .lalka{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;filter:grayscale(1) contrast(.8) opacity(.38)}
+.ciemny .doll .lalka{filter:grayscale(1) brightness(1.4) contrast(.75) opacity(.3)}
+.slot{position:absolute;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.slot img{max-width:72%;max-height:72%;image-rendering:pixelated;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.slot .emp{font:700 9px 'Alegreya Sans';color:var(--u-mut);text-transform:uppercase;letter-spacing:.04em;opacity:.9}
+.slot .cap{position:absolute!important;left:50%;bottom:-14px;transform:translateX(-50%);font:700 9px 'Alegreya Sans';color:var(--u-mut);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;z-index:3}
+.slot.sel{outline:none}
+.row{display:flex;gap:11px;align-items:center;justify-content:center}
+.row .slot{position:relative}
+.sep{width:1px;align-self:stretch;background:var(--u-ln2);margin:0 4px}
+.grid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.poziom .grid6{grid-template-columns:repeat(6,minmax(0,58px))}
+.grid6 .slot{position:relative;aspect-ratio:1;width:100%}
+/* przewijanie z własną szyną */
+.sw{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:7px}
+.scroll{overflow-y:scroll;scrollbar-width:none;display:flex;flex-direction:column;gap:8px;min-height:0}
+.scroll::-webkit-scrollbar{display:none}
+.rail{position:relative;cursor:pointer;touch-action:none}
+.rail .th{position:absolute;left:0;right:0;top:0;cursor:grab}
+.rail.none{visibility:hidden}
+/* arkusz szczegółu */
+.sheet{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;display:flex;gap:12px;padding:14px}
+.sheet .big{width:92px;height:92px;flex:0 0 92px;display:flex;align-items:center;justify-content:center}
+.sheet h4{margin:0 0 3px;font:700 18px var(--fT);color:var(--u-tx)}
+.sA .sheet h4{text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+.sheet p{margin:3px 0;font-size:12px;color:var(--u-mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips .btn{min-height:34px;padding:0 12px;font-size:12px}
+/* arkusz elementów */
+.el{display:flex;flex-direction:column;gap:12px}
+.el h3{margin:6px 0 0;font:700 15px var(--fT);color:var(--u-tx)}
+.icons{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;color:var(--u-ic)}
+.icons div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:var(--u-mut)}
+.icons svg{width:26px;height:26px;color:var(--u-ic)}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sC svg.i{stroke-width:2.2;stroke-linecap:square;stroke-linejoin:miter;shape-rendering:crispEdges}
+/* format strony opisu */
+#about{max-width:1100px;margin:0 auto;padding:6px 16px 30px;color:#e3d6bb;line-height:1.5}
+#about h2{font:700 20px 'Cormorant Garamond',serif;color:#e6c98e;margin:14px 0 4px}
+#about p{margin:4px 0;max-width:900px}
+</style></head><body>
+<div id="bar">
+ <div class="grp" id="gSt"><span>Propozycja</span><button data-v="A">A · Złota kuta</button><button data-v="B">B · Skóra i pergamin</button><button data-v="C">C · Żelazo pikselowe</button></div>
+ <div class="grp" id="gScr"><span>Ekran</span><button data-v="postac">Postać</button><button data-v="ekw">Ekwipunek</button><button data-v="el">Elementy</button></div>
+ <div class="grp" id="gOr"><span>Układ</span><button data-v="pion">Pion</button><button data-v="poziom">Poziom</button></div>
+ <div class="grp" id="gTh"><span>Motyw</span><button data-v="jasny">Jasny</button><button data-v="ciemny">Ciemny</button></div>
+</div>
+<div id="main"><div id="stageWrap"><div id="frame"></div></div><div id="about"></div></div>
+<script src="assets.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const st={sty:'A',scr:'ekw',or:'pion',th:'ciemny',weapon:'mt',sel:null,lv:{tors:1,buty:1,bron:2,tarcza:0,topor:2}};
+const qs=new URLSearchParams(location.search);for(const k of ['sty','scr','or','th','weapon','sel'])if(qs.get(k))st[k]=qs.get(k);
+
+/* ===== ikony (SVG, kolor z currentColor) ===== */
+const IP={
+ miecz:'<path d="M5 19 18 6l1-3-3 1L3 17"/><path d="M7 13l4 4M4 20l2-2"/>',
+ tarcza:'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M12 7v10M8 11h8"/>',
+ serce:'<path d="M12 20C5 15 3 11 3 8.2a4.2 4.2 0 0 1 9-1.6 4.2 4.2 0 0 1 9 1.6C21 11 19 15 12 20z"/>',
+ sta:'<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>',
+ podkowa:'<path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M4.5 4h3M16.5 4h3M8.6 8.5h.01M15.4 8.5h.01M10 14.6h.01M14 14.6h.01"/>',
+ sila:'<path d="M4 5h10v6H4z"/><path d="M9 11v10M14 8h5"/>',
+ oko:'<path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0z"/><circle cx="12" cy="12" r="3"/>',
+ parowanie:'<path d="M4 4l16 16M20 4 4 20"/><path d="M4 16l4 4M16 20l4-4"/>',
+ regen:'<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
+ helm:'<path d="M5 15c0-6 3-11 7-11s7 5 7 11v3H5z"/><path d="M12 9v9M5 13h14"/>',
+ moneta:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>',
+ sakwa:'<path d="M8 8h8l3 4v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-6z"/><path d="M9 8 8 4h8l-1 4M10 13h4"/>',
+ zamach:'<path d="M4 18C6 9 13 4 21 4"/><path d="M15 3l6 1-2 5"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ fiolka:'<path d="M10 3h4v5l4 6a5 5 0 1 1-12 0l4-6z"/><path d="M7 15h10"/>',
+ talizman:'<path d="M12 3v4"/><circle cx="12" cy="14" r="6"/><path d="M12 11v6M9 14h6"/>',
+ ucho:'<path d="M10 21c-3-6-3-14 0-18 3 3 3 12 2 18M14 21c0-7 2-14 5-17 2 5 0 13-3 17"/>',
+ kon:'<path d="M6 21v-6l3-6-3-3 5-2 6 3 3 6-2 2-3-3-2 4v5"/>'};
+const I=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24">${IP[n]}</svg>`;
+
+/* ===== rysowanie ramek w SVG (jedna funkcja na styl i rodzaj) ===== */
+const R=Math.round;
+function poly(p){return p.map(q=>q.join(',')).join(' ')}
+function notch(x,y,w,h,c){return poly([[x+c,y],[x+w-c,y],[x+w,y+c],[x+w,y+h-c],[x+w-c,y+h],[x+c,y+h],[x,y+h-c],[x,y+c]])}
+function steps(x,y,w,h,s){ // schodkowe rogi (piksele)
+ return `M${x+3*s},${y}H${x+w-3*s}v${s}h${s}v${s}h${s}v${s}V${y+h-3*s}h${-s}v${s}h${-s}v${s}h${-s}v${s}H${x+3*s}v${-s}h${-s}v${-s}h${-s}v${-s}V${y+3*s}h${s}v${-s}h${s}v${-s}h${s}z`}
+const dia=(x,y,r,f)=>`<path d="M${x},${y-r}L${x+r},${y}L${x},${y+r}L${x-r},${y}Z" fill="${f}"/>`;
+let gid=0;
+const FR={
+ A:{
+  panel(w,h){const g='g'+(++gid);return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--u-pan2)"/><stop offset="1" stop-color="var(--u-pan)"/></linearGradient></defs>
+   <polygon points="${notch(1,1,w-2,h-2,12)}" fill="url(#${g})" stroke="var(--u-ln)" stroke-width="1.4"/>
+   <polygon points="${notch(6,6,w-12,h-12,9)}" fill="none" stroke="var(--u-ln2)" stroke-width="1"/>
+   ${[[7,7],[w-7,7],[7,h-7],[w-7,h-7]].map(([x,y])=>dia(x,y,4.5,'var(--u-ln)')).join('')}
+   <path d="M${w/2-40},1.5H${w/2-8}M${w/2+8},1.5H${w/2+40}" stroke="var(--u-ln)" stroke-width="3"/>${dia(w/2,2,6,'var(--u-ln)')}${dia(w/2,2,2.5,'var(--u-pan)')}`},
+  box(w,h){return `<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="var(--u-pan3)" fill-opacity=".55" stroke="var(--u-ln2)"/>
+   <path d="M.5,8V.5H8M${w-8},.5H${w-.5}V8M${w-.5},${h-8}V${h-.5}H${w-8}M8,${h-.5}H.5V${h-8}" fill="none" stroke="var(--u-ln)" stroke-width="1.6"/>`},
+  slot(w,h,o){const g='s'+(++gid);const c=o.col||'var(--u-ln)';return `<defs><radialGradient id="${g}" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="var(--u-pan2)"/><stop offset="1" stop-color="var(--u-pan3)"/></radialGradient></defs>
+   <rect x="1" y="1" width="${w-2}" height="${h-2}" fill="${o.empty?'var(--u-pan2)':'url(#'+g+')'}" fill-opacity="${o.empty?.35:.95}" stroke="${o.empty?'var(--u-ln2)':c}" stroke-width="${o.empty?1:1.4}" ${o.empty?'stroke-dasharray="3 3"':''}/>
+   ${o.empty?`<path d="M${w/2-5},${h/2}h10M${w/2},${h/2-5}v10" stroke="var(--u-ln2)" stroke-width="1"/>`:`<rect x="4" y="4" width="${w-8}" height="${h-8}" fill="none" stroke="var(--u-ln2)" stroke-opacity=".6"/>`}
+   ${o.lv!=null?`<path d="M${w-19},-1h16v13l-8,5l-8-5z" fill="${c}" stroke="var(--u-pan)" stroke-width="1"/><text x="${w-11}" y="10" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="10" fill="var(--u-pan)">${o.lv}</text>`:''}`},
+  btn(w,h,o){const g='b'+(++gid);return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--u-b1)"/><stop offset=".55" stop-color="var(--u-b2)"/><stop offset="1" stop-color="var(--u-b1)"/></linearGradient></defs>
+   <polygon points="${poly([[9,1],[w-9,1],[w-1,h/2],[w-9,h-1],[9,h-1],[1,h/2]])}" fill="${o.alt?'var(--u-pan2)':'url(#'+g+')'}" stroke="var(--u-ln)" stroke-width="1.3"/>
+   <polygon points="${poly([[11,4],[w-11,4],[w-5,h/2],[w-11,h-4],[11,h-4],[5,h/2]])}" fill="none" stroke="${o.alt?'var(--u-ln2)':'var(--u-pan)'}" stroke-opacity=".6"/>`},
+  tabs(w,h,o){return `<path d="M0,${h-1.5}H${w}" stroke="var(--u-ln2)"/>${o.on!=null?`<path d="M${o.x+6},${h-1.5}H${o.x+o.w-6}" stroke="var(--u-ln)" stroke-width="2.5"/><path d="M${o.x+o.w/2-6},${h-1}l6,-6l6,6z" fill="var(--u-ln)"/>`:''}`},
+  bar(w,h,o){const v=Math.max(0,Math.min(1,o.v)),f=(w-10)*v;const g='m'+(++gid);return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.c}" stop-opacity=".75"/><stop offset=".5" stop-color="${o.c}"/><stop offset="1" stop-color="${o.c}" stop-opacity=".6"/></linearGradient></defs>
+   <polygon points="${poly([[5,1],[w-5,1],[w-1,h/2],[w-5,h-1],[5,h-1],[1,h/2]])}" fill="var(--u-pan3)" stroke="var(--u-ln)" stroke-width="1"/>
+   <polygon points="${poly([[6,3],[5+f,3],[5+f+(v>.98?3:0),h/2],[5+f,h-3],[6,h-3],[3,h/2]])}" fill="url(#${g})"/>`},
+  stage(w,h){return `<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="none" stroke="var(--u-ln2)"/>${[[0,0,1,1],[w,0,-1,1],[0,h,1,-1],[w,h,-1,-1]].map(([x,y,a,b])=>`<path d="M${x+a*1},${y+b*22}V${y+b*1}H${x+a*22}" fill="none" stroke="var(--u-ln)" stroke-width="2.2"/>${dia(x+a*6,y+b*6,3,'var(--u-ln)')}`).join('')}`},
+  plate(w,h){return FR.A.btn(w,h,{})},
+  rail(w,h){return `<path d="M${w/2},2V${h-2}" stroke="var(--u-ln2)"/>${dia(w/2,3,3,'var(--u-ln)')}${dia(w/2,h-3,3,'var(--u-ln)')}`},
+  thumb(w,h){return `<polygon points="${poly([[w/2,0],[w-1,6],[w-1,h-6],[w/2,h],[1,h-6],[1,6]])}" fill="var(--u-ln)"/>`},
+  x(w,h){return `<polygon points="${notch(2,2,w-4,h-4,6)}" fill="none" stroke="var(--u-ln)" stroke-width="1.2"/>`}
+ },
+ B:{
+  panel(w,h){return `<rect x="2" y="2" width="${w-4}" height="${h-4}" rx="12" fill="var(--u-pan)" stroke="var(--u-ln)" stroke-width="4"/>
+   <rect x="9" y="9" width="${w-18}" height="${h-18}" rx="7" fill="none" stroke="var(--u-ln2)" stroke-width="1.3" stroke-dasharray="5 3.5"/>
+   ${[[12,12],[w-12,12],[12,h-12],[w-12,h-12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.2" fill="var(--u-riv2)"/><circle cx="${x-.8}" cy="${y-.8}" r="2.6" fill="var(--u-riv1)"/>`).join('')}`},
+  box(w,h){return `<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="6" fill="var(--u-pan2)" stroke="var(--u-ln2)" stroke-width="1.4"/>`},
+  slot(w,h,o){const c=o.col||'var(--u-ln)';return `<rect x="1.5" y="1.5" width="${w-3}" height="${h-3}" rx="8" fill="var(--u-pan2)" fill-opacity="${o.empty?.4:1}" stroke="${o.empty?'var(--u-ln2)':'var(--u-ln)'}" stroke-width="${o.empty?1.2:2.4}"/>
+   <rect x="5" y="5" width="${w-10}" height="${h-10}" rx="5" fill="none" stroke="${o.empty?'var(--u-ln2)':c}" stroke-width="${o.empty?1:1.6}" stroke-dasharray="${o.empty?'3 3':'4 2.5'}"/>
+   ${o.lv!=null?`<circle cx="${w-5}" cy="5" r="9" fill="${c}" stroke="var(--u-ln)" stroke-width="1.2"/><path d="M${w-11},0 l2,-2 M${w+1},9 l2,1" stroke="${c}" stroke-width="2"/><text x="${w-5}" y="8.6" text-anchor="middle" font-family="Alegreya Sans" font-weight="800" font-size="10" fill="var(--u-btx)">${o.lv}</text>`:''}`},
+  btn(w,h,o){const g='b'+(++gid);return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--u-b1)"/><stop offset="1" stop-color="var(--u-b2)"/></linearGradient></defs>
+   <rect x="1.5" y="1.5" width="${w-3}" height="${h-3}" rx="7" fill="${o.alt?'var(--u-pan2)':'url(#'+g+')'}" stroke="var(--u-ln)" stroke-width="2"/>
+   <rect x="5" y="5" width="${w-10}" height="${h-10}" rx="4" fill="none" stroke="${o.alt?'var(--u-ln2)':'var(--u-btx)'}" stroke-opacity=".7" stroke-dasharray="4 3"/>`},
+  tabs(w,h,o){return `<path d="M0,${h-1}H${w}" stroke="var(--u-ln)" stroke-width="2"/>${o.all.map((t,i)=>`<path d="M${t.x+2},${h-1}L${t.x+8},3Q${t.x+9},1 ${t.x+12},1H${t.x+t.w-12}Q${t.x+t.w-9},1 ${t.x+t.w-8},3L${t.x+t.w-2},${h-1}" fill="${i==o.on?'var(--u-pan)':'var(--u-pan3)'}" stroke="var(--u-ln)" stroke-width="2"/>${i==o.on?`<path d="M${t.x+3},${h-1}H${t.x+t.w-3}" stroke="var(--u-pan)" stroke-width="3"/>`:''}`).join('')}`},
+  bar(w,h,o){const v=Math.max(0,Math.min(1,o.v));return `<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="${h/2}" fill="var(--u-pan3)" stroke="var(--u-ln)" stroke-width="1.5"/>
+   <rect x="3" y="3" width="${Math.max(0,(w-6)*v)}" height="${h-6}" rx="${(h-6)/2}" fill="${o.c}"/><rect x="5" y="3.5" width="${Math.max(0,(w-10)*v)}" height="2" rx="1" fill="#fff" fill-opacity=".3"/>`},
+  stage(w,h){return `<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="6" fill="var(--u-pan3)" stroke="var(--u-ln)" stroke-width="2.4"/><rect x="6" y="6" width="${w-12}" height="${h-12}" rx="3" fill="none" stroke="var(--u-ln2)" stroke-dasharray="4 3"/>${[[5,5],[w-5,5],[5,h-5],[w-5,h-5]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="var(--u-riv2)"/><circle cx="${x-.7}" cy="${y-.7}" r="2.2" fill="var(--u-riv1)"/>`).join('')}`},
+  plate(w,h){return `<path d="M8,1H${w-8}L${w-1},${h/2}L${w-8},${h-1}H8L1,${h/2}Z" fill="var(--u-b2)" stroke="var(--u-ln)" stroke-width="1.5"/>`},
+  rail(w,h){return `<rect x="${w/2-2.5}" y="1" width="5" height="${h-2}" rx="2.5" fill="var(--u-pan3)" stroke="var(--u-ln2)"/>`},
+  thumb(w,h){return `<rect x="1" y="0" width="${w-2}" height="${h}" rx="${w/2-1}" fill="var(--u-ln2)" stroke="var(--u-ln)" stroke-width="1.2"/><path d="M${w/2-2},${h/2-3}h4M${w/2-2},${h/2}h4M${w/2-2},${h/2+3}h4" stroke="var(--u-pan)"/>`},
+  x(w,h){return `<circle cx="${w/2}" cy="${h/2}" r="${w/2-2}" fill="var(--u-pan2)" stroke="var(--u-ln)" stroke-width="2"/>`}
+ },
+ C:{
+  panel(w,h){const s=3;return `<path d="${steps(0,0,w,h,s)}" fill="var(--u-ln)"/><path d="${steps(s,s,w-2*s,h-2*s,s)}" fill="var(--u-b2)"/>
+   <path d="${steps(3*s,3*s,w-6*s,h-6*s,s)}" fill="var(--u-ln)"/><path d="${steps(4*s,4*s,w-8*s,h-8*s,s)}" fill="var(--u-pan)"/>
+   <path d="M${5*s},${4*s+s/2}H${w-5*s}" stroke="var(--u-hi)" stroke-width="${s}"/><path d="M${5*s},${h-4*s-s/2}H${w-5*s}" stroke="var(--u-lo)" stroke-width="${s}"/>
+   <path d="M${2*s},${3*s}V${h-3*s}M${w-2*s},${3*s}V${h-3*s}" stroke="var(--u-b1)" stroke-width="${s}"/>
+   ${[[2*s,2*s],[w-4*s,2*s],[2*s,h-4*s],[w-4*s,h-4*s]].map(([x,y])=>`<rect x="${x}" y="${y}" width="${2*s}" height="${2*s}" fill="var(--u-iron)"/><rect x="${x}" y="${y}" width="${s}" height="${s}" fill="var(--u-hi)" fill-opacity=".6"/>`).join('')}`},
+  box(w,h){return `<rect x="0" y="0" width="${w}" height="${h}" fill="var(--u-ln)"/><rect x="2" y="2" width="${w-4}" height="${h-4}" fill="var(--u-pan2)"/><rect x="2" y="2" width="${w-4}" height="2" fill="var(--u-hi)"/><rect x="2" y="${h-4}" width="${w-4}" height="2" fill="var(--u-lo)"/>`},
+  slot(w,h,o){const c=o.col||'var(--u-iron)';return o.empty?`<rect x="0" y="0" width="${w}" height="${h}" fill="var(--u-ln)" fill-opacity=".35"/><rect x="2" y="2" width="${w-4}" height="${h-4}" fill="var(--u-pan2)" fill-opacity=".35"/><path d="M${w/2-4},${h/2}h8M${w/2},${h/2-4}v8" stroke="var(--u-ln2)" stroke-width="2"/>`
+   :`<rect x="0" y="0" width="${w}" height="${h}" fill="var(--u-ln)"/><rect x="2" y="2" width="${w-4}" height="${h-4}" fill="${c}"/><rect x="5" y="5" width="${w-10}" height="${h-10}" fill="var(--u-ln)"/><rect x="6" y="6" width="${w-12}" height="${h-12}" fill="var(--u-pan2)"/><rect x="6" y="6" width="${w-12}" height="2" fill="var(--u-hi)"/><rect x="6" y="${h-8}" width="${w-12}" height="2" fill="var(--u-lo)"/>
+   ${[[2,2],[w-5,2],[2,h-5],[w-5,h-5]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3" height="3" fill="var(--u-hi)" fill-opacity=".7"/>`).join('')}
+   ${o.lv!=null?`<rect x="${w-18}" y="-3" width="18" height="15" fill="var(--u-ln)"/><rect x="${w-16}" y="-1" width="14" height="11" fill="${c}"/><text x="${w-9}" y="8.5" text-anchor="middle" font-family="Pixelify Sans" font-weight="700" font-size="11" fill="var(--u-btx)">${o.lv}</text>`:''}`},
+  btn(w,h,o){const s=2;return `<path d="${steps(0,0,w,h,s)}" fill="var(--u-ln)"/><path d="${steps(s,s,w-2*s,h-2*s,s)}" fill="${o.alt?'var(--u-pan2)':'var(--u-b1)'}"/>
+   <rect x="${3*s}" y="${s}" width="${w-6*s}" height="${s}" fill="var(--u-hi)" fill-opacity="${o.alt?1:.45}"/><rect x="${3*s}" y="${h-2*s}" width="${w-6*s}" height="${s}" fill="${o.alt?'var(--u-lo)':'var(--u-b2)'}"/>
+   ${o.alt?'':`<path d="M${4*s},${h/2-3}H${w/2-6}M${w/2+10},${h/2+4}H${w-4*s}" stroke="var(--u-b2)" stroke-width="1.5"/>`}`},
+  tabs(w,h,o){return `<rect x="0" y="${h-3}" width="${w}" height="3" fill="var(--u-ln)"/>${o.all.map((t,i)=>`<rect x="${t.x+1}" y="${i==o.on?0:5}" width="${t.w-2}" height="${h-(i==o.on?0:5)}" fill="var(--u-ln)"/><rect x="${t.x+3}" y="${i==o.on?2:7}" width="${t.w-6}" height="${h-(i==o.on?2:7)}" fill="${i==o.on?'var(--u-pan)':'var(--u-pan3)'}"/><rect x="${t.x+3}" y="${i==o.on?2:7}" width="${t.w-6}" height="2" fill="var(--u-hi)"/>`).join('')}`},
+  bar(w,h,o){const n=Math.max(6,Math.floor((w-4)/9)),sw=(w-4)/n,v=Math.max(0,Math.min(1,o.v));return `<rect x="0" y="0" width="${w}" height="${h}" fill="var(--u-ln)"/>${Array.from({length:n},(_,i)=>`<rect x="${R(2+i*sw)}" y="2" width="${R(sw)-2}" height="${h-4}" fill="${(i+1)/n<=v+1e-6||(i/n<v)?o.c:'var(--u-pan3)'}"/><rect x="${R(2+i*sw)}" y="2" width="${R(sw)-2}" height="2" fill="#fff" fill-opacity="${(i/n<v)?.3:.08}"/>`).join('')}`},
+  stage(w,h){return `<rect x="0" y="0" width="${w}" height="${h}" fill="var(--u-ln)"/><rect x="3" y="3" width="${w-6}" height="${h-6}" fill="var(--u-iron2)"/><rect x="3" y="3" width="${w-6}" height="2" fill="var(--u-iron)"/>${[[1,1],[w-7,1],[1,h-7],[w-7,h-7]].map(([x,y])=>`<rect x="${x}" y="${y}" width="6" height="6" fill="var(--u-iron)"/><rect x="${x+1}" y="${y+1}" width="2" height="2" fill="var(--u-hi)"/>`).join('')}`},
+  plate(w,h){return FR.C.btn(w,h,{})},
+  rail(w,h){return `<rect x="${w/2-3}" y="0" width="6" height="${h}" fill="var(--u-ln)"/><rect x="${w/2-1}" y="2" width="2" height="${h-4}" fill="var(--u-pan3)"/>`},
+  thumb(w,h){return `<rect x="0" y="0" width="${w}" height="${h}" fill="var(--u-ln)"/><rect x="2" y="2" width="${w-4}" height="${h-4}" fill="var(--u-iron)"/><rect x="2" y="2" width="${w-4}" height="2" fill="var(--u-hi)" fill-opacity=".6"/>`},
+  x(w,h){return FR.C.btn(w,h,{alt:1})}
+ }};
+function decorate(root){root.querySelectorAll('[data-fr]').forEach(el=>{el.querySelector(':scope>svg.fr')?.remove();const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+ const kind=el.dataset.fr,o=el.dataset.o?JSON.parse(el.dataset.o):{};if(kind==='tabs'){const bs=[...el.querySelectorAll('button')];o.all=bs.map(b=>({x:b.offsetLeft,w:b.offsetWidth}));const k=bs.findIndex(b=>b.classList.contains('on'));o.on=k;if(k>=0){o.x=o.all[k].x;o.w=o.all[k].w}}
+ const svg=`<svg class="fr" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" ${st.sty==='C'?'shape-rendering="crispEdges"':''}>${FR[st.sty][kind](w,h,o)}</svg>`;el.insertAdjacentHTML('afterbegin',svg)})}
+
+/* ===== dane ===== */
+const LV={0:['--r0','0','cudzy: −20% bonusów, prosto z łupu'],1:['--r1','1','na miarę: pełne bonusy'],2:['--r2','2','ulepszony u rzemieślnika'],3:['--r3','3','mistrzowska robota'],U:['--rU','U','unikat, bez poziomów']};
+function slots(){const top=st.weapon==='top';return{
+ glowa:{lab:'Głowa',at:[118,50]},
+ tors:{lab:'Tors',name:'Stara tunika',ic:IMG.ic_tunika,d:'Klatka i ręce. Przedmiot fabularny z prologu.',at:[121,118]},
+ podreczna:{lab:'Podręczna',at:[66,152]},
+ tarcza:top?{lab:'Tarcza',off:1,emp:'zajęta',at:[178,140]}:{lab:'Tarcza',name:'Tarcza z krzyżami',ic:IMG.ic_tarcza,d:'Zdobyta po zbirze, jeszcze niedopasowana.',at:[178,140]},
+ bron:top?{lab:'Broń',name:'Topór dwuręczny',ic:IMG.ic_topor,lvk:'topor',d:'Dwuręczny: tarcza zostaje w jukach.',at:[72,208]}:{lab:'Broń',name:'Miecz treningowy',ic:IMG.ic_miecz,d:'Na karcie oparty o pień obok tarczy.',at:[72,208]},
+ rekawice:{lab:'Rękawice',at:[164,208]},
+ buty:{lab:'Buty',name:'Znoszone trzewiki',ic:IMG.ic_buty,d:'Buty decydują też o spodniach.',at:[121,282]}}}
+const oj=o=>`data-o='${JSON.stringify(o)}'`;
+function slotEl(k,o,z,pos){const l=o.lvk?st.lv[o.lvk]:st.lv[k];const lv=LV[l??1];const empty=!o.name;
+ const op=empty?{empty:1}:{col:`var(${lv[0]})`,lv:lv[1]};
+ return `<button class="slot ${o.off?'off':''}" data-slot="${k}" data-fr="slot" ${oj(op)} style="width:${z}px;height:${z}px;${pos||''}">${empty?`<span class="emp">${o.emp||''}</span>`:`<img src="${o.ic}" alt="${o.name}">`}<span class="cap">${o.lab}</span></button>`}
+const pas=z=>`<div class="row">${[['f1','Życie',I('fiolka'),'--r1','--u-hp'],['f2','Stamina',I('fiolka'),'--r1','--u-sta'],['f3','Fiolka',''],0,['t1','Ucho',I('ucho'),'--r1'],['t2','Od matki',I('talizman'),'--rU'],['t3','Talizman','']].map(s=>s===0?'<span class="sep"></span>':`<button class="slot" data-fr="slot" ${oj(s[2]?{col:`var(${s[3]})`}:{empty:1})} style="width:${z}px;height:${z}px">${s[2]?`<span style="width:60%;height:60%;color:var(${s[4]||'--u-ic'})">${s[2].replace('class="i"','class="i" style="width:100%;height:100%"')}</span>`:''}<span class="cap">${s[1]}</span></button>`).join('')}</div>`;
+function head(title){const p=st.or==='pion';const tabs=`<div class="tabs" data-fr="tabs"><button data-scr="postac" class="${st.scr==='postac'?'on':''}">Postać</button><button data-scr="ekw" class="${st.scr==='ekw'?'on':''}">Ekwipunek</button><button disabled>Chaber</button></div>`;
+ const x=`<button class="x" data-fr="x" aria-label="Zamknij">${I('x')}</button>`;
+ return p?`<div class="whead"><h2 class="ttl">${title}</h2>${x}</div>${tabs}`:`<div class="whead"><h2 class="ttl" style="flex:0 0 auto;margin-right:14px">${title}</h2>${tabs}${x}</div>`}
+const meter=(ic,lab,v,max,c)=>`<div class="meter">${I(ic,'i ic')}<label><span>${lab}</span><div class="br" data-fr="bar" ${oj({v:v/max,c:`var(${c})`})}></div></label><b>${v}/${max}</b></div>`;
+function postac(){const p=st.or==='pion';const sc=p?0.9:0.8;const w=R(216*sc),h=R(354*sc);
+ const stage=`<div class="stage" data-fr="stage" style="width:${w}px;height:${h}px">${st.sty==='A'?'<div class="glow"></div>':''}<div class="art" style="background-image:url(${st.weapon==='top'?IMG.g_top:IMG.g_mt});background-size:${216*sc}px ${384*sc}px;background-position:0 ${-24*sc}px${st.sty!=='A'?';inset:'+(st.sty==='B'?10:8)+'px;background-position:-'+(st.sty==='B'?10:8)+'px '+(-24*sc-(st.sty==='B'?10:8))+'px':''}"></div><div class="vig"></div><div class="plate" data-fr="plate"><span>Giermek · poz. 1</span></div></div>`;
+ const stats=[['sila','5','Siła'],['oko','4','Koncentracja'],['parowanie','17%','Parowanie'],['regen','+4','Regen. staminy'],['helm','8%','Pancerz']].map(s=>`<div class="stat" data-fr="box">${I(s[0],'i ic')}<b>${s[1]}</b><small>${s[2]}</small></div>`).join('');
+ const meters=meter('serce','Życie',32,35,'--u-hp')+meter('sta','Stamina',31,36,'--u-sta')+meter('podkowa','Chaber',30,30,'--u-ch');
+ const atk=`<div class="sec"><h3>Ataki</h3><small>${st.weapon==='top'?'topór dwuręczny':'miecz treningowy'}</small></div>`+[['miecz','Cios z siodła','Zasięg 1 pole · 5 STA +4 KOŃ · obrażenia 10–14'],['kon','Szarża','Zasięg 2–3 pola · 15 KOŃ +6 STA'],['zamach','Zamach','Zasięg 2 pola · 12 STA · obrażenia 5–8'],['tarcza','Obrona','+6 STA · obrażenia −50%']].map(a=>`<div class="atk" data-fr="box"><span class="ib" data-fr="slot" ${oj({col:'var(--u-ln)'})}>${I(a[0])}</span><b>${a[1]}</b><span>${a[2]}</span></div>`).join('');
+ const cechy=`<div class="sec"><h3>Cechy</h3><small>baza · ekw. · chwil. · razem</small></div><table class="ct">${[['Życie',32,'+2','—',34],['Stamina',31,'+5','—',36],['Siła',4,'+1','—',5],['Koncentracja',4,'—','—',4],['Parowanie','15%','+2%','—','17%']].map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map((c,i)=>`<td class="${i==1&&c!=='—'?'up':''}">${c}</td>`).join('')}</tr>`).join('')}</table>`;
+ const bieg=`<div class="sec"><h3>Biegłość</h3><small>rośnie w walce</small></div><div class="bieg">${[['Miecze',2],['Topory',0],['Krótkie',1],['Obuchowe',0],['Drzewcowe',0],['Łuk',0]].map(b=>`<div><span>${b[0]}</span><span class="pips">${[1,2,3,4,5].map(n=>`<i class="${n<=b[1]?'on':''}"></i>`).join('')}</span></div>`).join('')}</div>`;
+ const slawa=`<div class="sec"><h3>Sława</h3><small>Gołowąs · 0 / 10</small></div><p class="mut">Do tytułu „Zbrojny” brakuje 10. Sławę dają ukończone zadania i dobre imię.</p>`;
+ const body=p?`<div class="scroll"><div style="display:grid;grid-template-columns:auto 1fr;gap:10px">${stage}<div style="display:flex;flex-direction:column;gap:6px">${stats}</div></div>${meters}${atk}${cechy}${bieg}${slawa}<div style="height:4px"></div></div>`
+ :`<div style="display:grid;grid-template-columns:auto 150px 1fr;gap:12px;flex:1;min-height:0">${stage}<div style="display:flex;flex-direction:column;gap:6px">${stats}</div><div class="scroll">${meters}${atk}${cechy}${bieg}${slawa}</div></div>`;
+ return `<div class="win" data-fr="panel">${head('Postać')}${body}</div>`}
+function ekw(){const S=slots(),p=st.or==='pion';const s=p?1.42:0.98,z=p?54:42;
+ const doll=`<div class="doll" style="width:${R(240*s)}px;height:${R(320*s)}px"><div class="spot"></div><div class="ground"></div><img class="lalka" src="${IMG.lalka}" alt="">${Object.entries(S).map(([k,o])=>slotEl(k,o,z,`left:${R(o.at[0]*s-z/2)}px;top:${R(o.at[1]*s-z/2)}px`)).join('')}</div>`;
+ const right=`<div class="sec"><h3>Pas</h3><small>3 fiolki · 3 talizmany</small></div>${pas(p?44:40)}<div style="height:12px"></div><div class="sec"><h3>Sakwa</h3><small>2 / 8</small></div><div class="grid6">${Array.from({length:6},(_,i)=>`<button class="slot" data-fr="slot" ${oj({empty:1})}></button>`).join('')}</div><div style="display:flex;gap:10px;justify-content:center;margin-top:10px"><button class="btn" data-fr="btn" ${oj({})}><span>Załóż</span></button><button class="btn alt" data-fr="btn" ${oj({alt:1})}><span>Do juków</span></button></div>`;
+ const coins=`<div class="mut" style="display:flex;align-items:center;gap:5px"><span style="width:16px;height:16px;color:var(--u-ic)">${I('moneta').replace('class="i"','class="i" style="width:16px;height:16px"')}</span>0 monet · poziom 1</div>`;
+ const body=p?`${coins}<div class="scroll"><div style="display:flex;justify-content:center;padding-top:4px">${doll}</div>${right}</div>`
+ :`<div style="display:grid;grid-template-columns:auto 1fr;gap:16px;flex:1;min-height:0">${doll}<div class="scroll">${coins}${right}</div></div>`;
+ return `<div class="win" data-fr="panel">${head('Ekwipunek')}${body}${sheet()}</div>`}
+function sheet(){if(!st.sel)return '';const o=slots()[st.sel];if(!o||!o.name)return '';const l=st.lv[o.lvk||st.sel]??1;
+ return `<div class="sheet" data-fr="panel"><div class="big" data-fr="slot" ${oj({col:`var(${LV[l][0]})`,lv:LV[l][1]})}><img src="${o.ic}" style="max-width:72px;max-height:72px;image-rendering:pixelated"></div><div style="flex:1"><h4>${o.name}</h4><p>${o.d}</p><p>Poziom ${l}: ${LV[l][2]}.</p><div class="chips">${[0,1,2,3].map(i=>`<button class="btn ${l==i?'':'alt'}" data-fr="btn" ${oj(l==i?{}:{alt:1})} data-lv="${i}"><span>${i}</span></button>`).join('')}${st.sel==='bron'?`<button class="btn alt" data-fr="btn" ${oj({alt:1})} data-w="${st.weapon==='top'?'mt':'top'}"><span>${st.weapon==='top'?'Miecz':'Topór'}</span></button>`:''}</div></div><button class="x" data-fr="x" data-close>${I('x')}</button></div>`}
+function elementy(){const p=st.or==='pion';
+ return `<div class="win" data-fr="panel"><div class="whead"><h2 class="ttl">Elementy</h2><button class="x" data-fr="x">${I('x')}</button></div><div class="scroll"><div class="el">
+ <h3>Zakładki</h3><div class="tabs" data-fr="tabs"><button>Postać</button><button class="on">Ekwipunek</button><button>Mapa</button></div>
+ <h3>Przyciski</h3><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-fr="btn" ${oj({})}><span>Załóż</span></button><button class="btn alt" data-fr="btn" ${oj({alt:1})}><span>Do juków</span></button><button class="btn alt" data-fr="btn" ${oj({alt:1})} disabled><span>Sprzedaj</span></button></div>
+ <h3>Sloty i poziomy (0 cudzy, 1, 2, 3, unikat, pusty)</h3><div class="row" style="justify-content:flex-start;gap:12px;flex-wrap:wrap;padding-top:6px">${['0','1','2','3','U'].map(k=>`<button class="slot" data-fr="slot" ${oj({col:`var(${LV[k][0]})`,lv:k})} style="width:54px;height:54px"><img src="${IMG.ic_miecz}"></button>`).join('')}<button class="slot" data-fr="slot" ${oj({empty:1})} style="width:54px;height:54px"><span class="emp">pusty</span></button></div>
+ <h3>Paski</h3>${meter('serce','Życie',32,35,'--u-hp')}${meter('sta','Stamina',12,36,'--u-sta')}${meter('podkowa','Chaber',30,30,'--u-ch')}
+ <h3>Pola cech</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${[['sila','5','Siła'],['oko','4','Koncentracja']].map(s=>`<div class="stat" data-fr="box">${I(s[0],'i ic')}<b>${s[1]}</b><small>${s[2]}</small></div>`).join('')}</div>
+ <h3>Ikony (SVG, kolor ze zmiennej)</h3><div class="icons">${Object.keys(IP).map(k=>`<div>${I(k)}${k}</div>`).join('')}</div>
+ </div></div></div>`}
+/* ===== szyna przewijania ===== */
+function rails(){document.querySelectorAll('#frame .scroll').forEach(sc=>{const w=document.createElement('div');w.className='sw';sc.before(w);w.append(sc);
+ const r=document.createElement('div');r.className='rail';r.dataset.fr='rail';const th=document.createElement('div');th.className='th';th.dataset.fr='thumb';r.append(th);w.append(r);
+ const upd=()=>{const H=sc.scrollHeight,h=sc.clientHeight,Rr=r.clientHeight;r.classList.toggle('none',H<=h+1);const t=Math.max(30,Rr*h/H);if(Math.abs(th.offsetHeight-t)>1){th.style.height=t+'px';decorate(r)}th.style.top=((Rr-t)*sc.scrollTop/Math.max(1,H-h))+'px'};
+ sc.addEventListener('scroll',upd);new ResizeObserver(upd).observe(sc);th.style.height='30px';upd();
+ let drag=null;th.addEventListener('pointerdown',e=>{drag={y:e.clientY,s:sc.scrollTop};th.setPointerCapture(e.pointerId);e.stopPropagation()});
+ th.addEventListener('pointermove',e=>{if(!drag)return;const F=$('#frame'),z=F.getBoundingClientRect().height/F.offsetHeight;const k=(sc.scrollHeight-sc.clientHeight)/Math.max(1,r.clientHeight-th.offsetHeight);sc.scrollTop=drag.s+(e.clientY-drag.y)/z*k});
+ th.addEventListener('pointerup',()=>drag=null);
+ r.addEventListener('pointerdown',e=>{if(e.target!==r)return;const b=th.getBoundingClientRect();sc.scrollBy({top:(e.clientY<b.top?-1:1)*sc.clientHeight*.9,behavior:'smooth'})})})}
+const ABOUT={A:'<h2>A · Złota kuta</h2><p>Ciemne panele z cienką podwójną złotą linią, ścięte rogi i romby w narożnikach, przyciski w kształcie wydłużonego sześciokąta ze złotym gradientem, poziom rzeczy jako złota „chorągiewka” z numerem. Najbliżej obrazków, które przysłałeś. Postać wtapia się w ciemne tło z ciepłą poświatą zamiast stać w prostokącie. Tytuły: Cinzel.</p>',
+ B:'<h2>B · Skóra i pergamin</h2><p>Rozwinięcie tego, co jest dziś w grze: pergamin w skórzanej oprawie, przeszycia nicią, mosiężne nity, zakładki jak skórzane fiszki, czerwony przycisk woskowy, poziom jako pieczęć. Postać w ramie jak obraz z passe-partout. Najmniej zmian w obecnym kodzie i kolorach. Tytuły: Cormorant Garamond (już w grze).</p>',
+ C:'<h2>C · Żelazo pikselowe</h2><p>Ramki rysowane w SVG, ale ze schodkowymi rogami co 3 px, okuciami i fazą (jasna krawędź u góry, ciemna u dołu), paski z kratek jak w starych grach. Pasuje do pikselowych postaci, ale na dużym ekranie wygląda „retro”. Tytuły: Pixelify Sans.</p>'};
+function render(){const F=$('#frame');F.className=`${st.or} s${st.sty}${st.th==='ciemny'?' ciemny':''}`;
+ F.innerHTML=st.scr==='postac'?postac():st.scr==='ekw'?ekw():elementy();rails();decorate(F);
+ for(const [g,k] of [['#gSt','sty'],['#gScr','scr'],['#gOr','or'],['#gTh','th']])document.querySelectorAll(g+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st[k]));
+ $('#about').innerHTML=ABOUT[st.sty]+'<p style="color:#b9a27c;font-size:13px">Wszystkie ramki, przyciski, sloty, paski i ikony to SVG liczone w kodzie z wymiarów elementu; kolory biorą się ze zmiennych (jasny i ciemny motyw). Grafika postaci i przedmiotów to atrapy z obrazów Arka.</p>';
+ fit()}
+function fit(){const F=$('#frame'),W=$('#stageWrap');document.documentElement.style.setProperty('--barh',$('#bar').offsetHeight+'px');
+ const fw=st.or==='pion'?420:900,fh=st.or==='pion'?860:420;const aw=innerWidth-28,ah=innerHeight-$('#bar').offsetHeight-28;
+ const s=Math.min(aw/fw,ah/fh,2);F.style.transform=`scale(${s})`;W.style.height=(fh*s+28)+'px';W.style.paddingLeft=Math.max(14,(innerWidth-fw*s)/2)+'px'}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.closest('#gSt'))st.sty=d.v;else if(t.closest('#gScr')){st.scr=d.v;st.sel=null}else if(t.closest('#gOr'))st.or=d.v;else if(t.closest('#gTh'))st.th=d.v;
+ else if(d.scr){st.scr=d.scr;st.sel=null}else if(d.slot){const o=slots()[d.slot];st.sel=o&&o.name?d.slot:null}else if(d.lv!==undefined){const o=slots()[st.sel];st.lv[o.lvk||st.sel]=+d.lv}
+ else if(d.w){st.weapon=d.w;if(st.sel==='tarcza')st.sel=null}else if('close' in d)st.sel=null;else return;render()});
+addEventListener('resize',fit);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(render);render();
+}
+</script></body></html>

@@ -9,26 +9,26 @@ Zasady Arka dla v2:
 4. **Projekt gry zaczynamy od nowa**, łącznie z nowymi planszami krain. Oręż Dobromira jest na start zbyt zaawansowany: w prologu nosi prostszy strój, a do juków trafia mniej.
 5. **Pasowanie zostaje tylko w tekście** („Klęknij jako giermek. Powstań jako rycerz.”). Tak jest dziś i to jest w porządku.
 6. Miecz treningowy i stara szmata giermka zostają w jukach jako **przedmioty fabularne**. U kowala jest zadanie: rozebrać je na materiały, a potem kowal proponuje dopasowanie broni i zbroi.
-7. Wilki są różne, wśród nich **szef watahy**. Dobromir rozprawia się ze zwykłymi jednym zamachem, ale szef watahy go rani. Dobromir krwawi i jest osłabiony przed Brunonem, a stary rycerz to bagatelizuje.
+7. Wilki są różne, wśród nich **szef watahy (Basior)**. Dobromir rozprawia się ze zwykłymi jednym zamachem, ale Basior go rani i **ucieka do wilczej jamy** (wraca w zadaniu kupca). Dobromir krwawi i jest osłabiony przed Brunonem, a stary rycerz to bagatelizuje.
 8. **Kupiec z wozem** ma wygląd na mapie i własną kartę. Jego wypadek to robota bandy Brunona. Pomoc daje zniżkę w Brzezinach, ale gracz nic o niej nie wie, kiedy wybiera.
 
 ---
 
 ## 1. Prolog v2 w skrócie
 
-Kolejność według Arka (22.12): prolog idzie przez **dwie krainy**. W pierwszej po krótkim spacerze i rozmowie napadają wilki, a przed przejściem do drugiej stoi kupiec z wozem. W drugiej, już przed Brzezinami, napadają zbóje z Brunonem. Pasowanie, wybór sprzętu i kopiec dzieją się w drugiej krainie, na miejscu napadu, pod starym dębem przy trakcie. Dziś kod ma trzy mapy (dodatek A); v2 łączy je w dwie (krok 3 planu, a docelowo nowe plansze z sekcji 8).
+Kolejność według Arka (22.12): prolog idzie przez **dwie krainy** (układ: `design/kraina-prologu/PLAN.md`). **Kraina 1 „Wilczy trakt”** (`road1`, 56×30): start z kamieniem milowym, krótki spacer i rozmowa, wataha na polanie pod wilczą jamą (północ), za mostkiem wóz kupca, wyjście na wschód. **Kraina 2 „Kamienny zakręt”** (`road3`, 48×34): napad Brunona, przysięga z pasowaniem, wybór łupu i kopiec pod starym dębem, wszystko na jednym zakręcie przy zasadzce, bez przechodzenia. Z rozstajów ścieżka na północ do obozu Brunona, trakt na wschód do Brzezin. `road2` znika. Obie mapy zostają w świecie po prologu (polowanie, zbieranie).
 
 | # | Scena | Mapa | Kto | Czego uczy (mechanika) | Decyzja / walka |
 |---|---|---|---|---|---|
-| 1 | Na trakcie | kraina 1 „Leśny trakt” | Dobromir na Chabrze, giermek pieszo | ruch, kamera, kronika | — |
+| 1 | Na trakcie | kraina 1 „Wilczy trakt” (`road1`) | Dobromir na Chabrze, giermek pieszo | ruch, kamera, kronika | — |
 | 2 | Mistrz i uczeń | kraina 1 | Dobromir, giermek | lekcje (stałe bonusy), karta postaci | 2 lekcje po 2 do wyboru |
-| 3 | Wataha | kraina 1 | Dobromir, 3 wilki + **szef watahy** | walka turowa, zsiadanie, **szeroki zamach**, **krwawienie** | walka; zamach wymuszony |
+| 3 | Wataha | kraina 1, polana pod wilczą jamą | Dobromir, 3 wilki + **Basior, szef watahy** (ucieka) | walka turowa, zsiadanie, **szeroki zamach**, **krwawienie** | walka; zamach wymuszony |
 | 4 | Po walce | kraina 1 | Dobromir, giermek | **pas z flaszkami** (łyk bez tury), księga | — |
-| 5 | Rozbity wóz (przed przejściem do krainy 2) | kraina 1, przy wyjściu | **Kupiec Wojciech**, Dobromir, giermek | wybór z konsekwencją, czas i stamina | pomóc albo jechać dalej (ukryta zniżka) |
-| 6 | Napad Brunona | kraina 2 „Trakt pod Brzezinami” | Dobromir (krwawi), Brunon, **4 zbirów** | **parowanie**, **broń podręczna i okazja** | walka, najwyżej 3 rundy, finał ustalony |
-| 7 | Ostatnia przysięga (pasowanie) | kraina 2, miejsce napadu | Dobromir, giermek | — (pasowanie w tekście) | wybór odpowiedzi bez skutków |
-| 8 | Broń i zbroja po zbirach | kraina 2, miejsce napadu | giermek | **wybór startowy**, **cudzy sprzęt**, ekwipunek, **juki** | 1 z 4 broni i 1 z 3 zbroi |
-| 9 | Kopiec pod dębem i droga do Brzezin | kraina 2 → wieś | giermek na Chabrze | jazda konna | — |
+| 5 | Rozbity wóz (przed przejściem do krainy 2) | kraina 1, za mostkiem | **Kupiec Wojciech**, Dobromir, giermek | wybór z konsekwencją, czas i stamina | pomóc albo jechać dalej (ukryta zniżka) |
+| 6 | Napad Brunona | kraina 2 „Kamienny zakręt” (`road3`) | Dobromir (krwawi), Brunon, **4 zbirów** | **parowanie**, **broń podręczna i okazja** | walka, najwyżej 3 rundy, finał ustalony |
+| 7 | Ostatnia przysięga (pasowanie) | kraina 2, ten sam zakręt | Dobromir, giermek | — (pasowanie w tekście) | wybór odpowiedzi bez skutków |
+| 8 | Broń i zbroja po zbirach | kraina 2, ten sam zakręt | giermek | **wybór startowy**, **cudzy sprzęt**, ekwipunek, **juki** | 1 z 4 broni i 1 z 3 zbroi |
+| 9 | Kopiec pod starym dębem przy zasadzce, droga do Brzezin | kraina 2, ten sam zakręt → wieś na wschodzie | giermek na Chabrze | jazda konna | — |
 
 Wariant „Pomiń samouczek” prowadzi od razu do Brzezin: dwie lekcje i ekran wyboru ze sceny 8 (sekcja 2.10).
 
@@ -48,12 +48,15 @@ Wariant „Pomiń samouczek” prowadzi od razu do Brzezin: dwie lekcje i ekran 
 ### 2.3. Wataha (tutorial szerokiego zamachu i krwawienia)
 Dziś (`spawnWolves()` w `world/world-1.js`, scena `wolfAmbush` w `story/story.js`): trzy wilki, Dobromir musi zsiąść i użyć ataku 3. Szeroki zamach Dobromira bije 28–40 we wszystkich wokół (`damage()` w `combat/combat.js`), a wilk ma 21 HP, więc jeden zamach kończy walkę. **Tutorial jest i zostaje**, v2 go rozbudowuje.
 
-- Wataha: **trzy zwykłe wilki**, każdy inny (Szary, Wadera, Siwy: futro i rozmiar z `beastRoll()` w `chars-v39.js`), i **szef watahy**: większy basior z rozerwanym uchem i siwym pyskiem. Szef stoi z tyłu, dwa pola dalej, poza zasięgiem zamachu.
+- Miejsce: polana pod wilczą jamą na północy krainy 1 (w szkicu x ≥ 20, `design/kraina-prologu/`).
+- Wataha: **trzy zwykłe wilki**, każdy inny (Szary, Wadera, Siwy: futro i rozmiar z `beastRoll()` w `chars-v39.js`), i **Basior, szef watahy**: większy, z rozerwanym uchem i siwym pyskiem. Stoi z tyłu, dwa pola dalej, poza zasięgiem zamachu.
 - Krok 0: „Z lasu dobiega warczenie. Chaber staje dęba. Trzy wilki wychodzą na trakt. Za nimi, w cieniu, czwarty, większy od pozostałych.” Dobromir: „Za mną, młody. Ten duży to herszt. Najpierw jego psy.”
 - Krok 1 (jak dziś): Dobromir zsiada i pokazuje szeroki zamach. **Jeden zamach kładzie trzy wilki.**
-- Krok 2: szef watahy skacze, zanim Dobromir wróci do gardy. **Trafienie wymuszone** (szarpnięcie), mała strata HP, nakłada efekt **krwawienie** (np. −2 HP na turę, do opatrzenia w obozie). Kronika: „Szef watahy szarpie Dobromira za udo. Krwawienie: −2 HP na turę.”
-- Dalej zwykła walka z szefem watahy (Dobromir wygrywa bez trudu). To pierwsza walka turowa „na serio”: cios, obrona, koszt STA.
-- Nowe w kodzie: efekt krwawienia w `a.effects` (tury już się odliczają w `enemyPhase()`), typ wroga „Szef watahy”, wymuszone trafienie.
+- Krok 2: Basior skacze, zanim Dobromir wróci do gardy. **Trafienie wymuszone** (szarpnięcie), mała strata HP, nakłada efekt **krwawienie** (np. −2 HP na turę, do opatrzenia w obozie). Kronika: „Basior szarpie Dobromira za udo. Krwawienie: −2 HP na turę.”
+- Krok 3: zwykła walka z Basiorem przez jedną, dwie tury (pierwsza walka turowa „na serio”: cios, obrona, koszt STA). Po pierwszym trafieniu Dobromira albo po 2 turach **Basior ucieka do jamy** (skrypt, jak finał z Brunonem). Kronika: „Basior skowyczy i znika w jamie pod korzeniami.”
+- Dobromir: „Niech leci. Herszt bez psów to już tylko pies.” Giermek: „Wróci, panie?” Dobromir: „Wróci. Takie zawsze wracają.”
+- Basior wraca po prologu w **zadaniu kupca** (dostawy stoją przez Brunona i watahę); jego trofeum to jeden z pierwszych talizmanów.
+- Nowe w kodzie: efekt krwawienia w `a.effects` (tury już się odliczają w `enemyPhase()`), typ wroga „Szef watahy”, wymuszone trafienie, skryptowa ucieczka do jamy (Basior zostaje na mapie w jamie, do zadania kupca).
 
 ### 2.4. Po walce (pas z flaszkami)
 - Giermek: „Jednym zamachem… Jak pan to zrobił?” Dobromir: „Stopa, biodro, ostrze. Mam to w księdze.” (jak dziś)
@@ -78,6 +81,7 @@ To ten sam kupiec, który potem handluje w Brzezinach (`merchant`, „Kupiec Woj
   - „Postawmy wóz.” Koszt widoczny: 10 STA giermka i 20 minut (wóz podnosi giermek, bo Dobromir krwawi). Kupiec: „Niech wam Bóg wynagrodzi. Jadę do Brzezin, tam mnie znajdziecie.” Do sakwy giermka mikstura staminy. Ukryta flaga `S.flags.kupiecPomoc = 1`.
   - „Nie mamy czasu.” Dobromir: „Do Brzezin niedaleko. Przyślemy kogoś.” Kupiec spluwa w błoto.
 - **Konsekwencja w Brzezinach**: przy pierwszej rozmowie kupiec poznaje giermka. Pomógł: „To ty! Postawiłeś mi wóz. Dla ciebie zawsze taniej.” i stała zniżka (propozycja 20%, pytanie 6). Nie pomógł: „A, to ty. Pamiętam.” i ceny zwykłe. O zniżce gracz dowiaduje się dopiero tutaj.
+- Później kupiec daje **zadanie**: dostawy do Brzezin stoją przez bandę Brunona i watahę Basiora. Basior czeka w wilczej jamie w krainie 1 (`design/kraina-prologu/PLAN.md`).
 - Scena zapowiada Brunona: jego młot, zez i czterech ludzi gracz spotka zaraz za granicą krain, w scenie 6.
 
 ### 2.6. Napad Brunona (parowanie, broń podręczna, okazja)
@@ -103,7 +107,7 @@ To ten sam kupiec, który potem handluje w Brzezinach (`merchant`, „Kupiec Woj
 - Niewybrana broń i zbroje zostają na trakcie (pytanie 3).
 
 ### 2.9. Kopiec i droga do Brzezin
-- „Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.” (jak dziś)
+- Dąb rośnie przy samej zasadzce, więc kopiec powstaje tam, gdzie Dobromir padł: „Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.” (jak dziś)
 - Giermek dosiada Chabra i jedzie do Brzezin. Podpowiedź o jeździe konnej (koń szybszy, walka konna inna).
 
 ### 2.10. Wariant „Pomiń samouczek”
@@ -146,7 +150,7 @@ Propozycja:
 | Wybór z konsekwencją | scena 5 | ukryta zniżka u kupca |
 | Walka turowa, zsiadanie | scena 3 | wilki |
 | Szeroki zamach | scena 3 | wymuszony (jak dziś) |
-| Krwawienie (efekty w czasie) | sceny 3–6 | szef watahy |
+| Krwawienie (efekty w czasie) | sceny 3–6 | Basior |
 | Pas z flaszkami, łyk bez tury | scena 4 | Dobromir odmawia flaszki i tłumaczy |
 | Parowanie | scena 6 | podpowiedź przy pierwszym ciosie |
 | Broń podręczna i okazja | scena 6 | sztylet Dobromira po parowaniu |
@@ -189,7 +193,7 @@ Dla osobnych wątków graficznych. Wszystko według `design/STYL.md` i wymagań 
 - D1. Dobromir: karta, portret do rozmów, chibi na mapie konno i pieszo. Strój z 3.2 (łatana kolczuga, tunika w barwach, hełm z nosalem, tarcza z herbem, miecz, sztylet). Arek ma już grafikę Dobromira.
 - D2. Dobromir ranny: krew na nogawce (warstwa albo wariant), leżący w scenie śmierci (kadr do przysięgi, opcjonalnie).
 - D3. Ikony: miecz Dobromira, tarcza z herbem, sztylet, księga.
-- W1. Wilki: trzy różne (Szary, Wadera, Siwy) i szef watahy (większy, siwy pysk, rozerwane ucho). Mapa i karta wroga.
+- W1. Wilki: trzy różne (Szary, Wadera, Siwy) i Basior, szef watahy (większy, siwy pysk, rozerwane ucho). Mapa i karta wroga. Trofeum Basiora jako ikona talizmanu.
 - K1. Kupiec Wojciech: karta, portret, chibi na mapie (to samo w prologu i w Brzezinach).
 - K2. Wóz kupca: przewrócony na bok, z wyrwanym kołem i rozbitymi skrzyniami, oraz postawiony (koń pociągowy przy wozie). Na mapie zajmuje pola.
 
@@ -197,7 +201,7 @@ Dla osobnych wątków graficznych. Wszystko według `design/STYL.md` i wymagań 
 - Z1. Brunon Żelazny: karta i mapa (młot, zez). Jeśli dzisiejszy wygląd zostaje, tylko sprawdzić z nowym stylem.
 - Z2. Czterech zbirów Brunona: z pałką, z kordem, z siekierą, z włócznią; w szmatach, które gracz potem wybiera. To część paczki P1 i pokrewnych z `OREZ.md` (sekcja 6.5).
 
-**Plansze**: dwie krainy prologu (leśny trakt z polaną i miejscem na wóz; trakt pod Brzezinami ze starym dębem) do narysowania od nowa razem z resztą krain (sekcja 8).
+**Plansze**: dwie krainy prologu Wilczy trakt i Kamienny zakręt: układ w `design/kraina-prologu/`, mapy do gry robi osobny wątek (sekcja 8).
 
 ---
 
@@ -210,7 +214,7 @@ Każdy krok to osobna wersja (bump, CHANGELOG, testy, zero błędów w konsoli, 
 | 0 | Odpowiedzi Arka na pytania z sekcji 9 | — | — |
 | 1 | Poziomy 0–3 i „cudzy” (−20%, szara poświata) dla całego sprzętu; nowe bronie startowe (nóż, kord, pałka, siekiera, włócznia) i zbroje-szmaty; przedmioty fabularne (nie do sprzedania) | `items-v40.js`, `eq-v40.js`, `theme.css` (`--rar0…4`) | 0 |
 | 2 | Broń podręczna: miejsce w EQ, przycisk w walce, **okazja** (odsłona po parowaniu, monit, raz na walkę) | `combat.js`, `turnbased-v38.js`, `eq-v40.js` | 1 |
-| 3 | Efekt krwawienia i szef watahy; przepisana scena wilków (2.3–2.4); trzy mapy prologu → dwie krainy (wilki i wóz w pierwszej, Brunon w drugiej) | `world-1.js`, `story.js`, `init-01.js` (`TYPES`), `combat.js` | — |
+| 3 | Efekt krwawienia, Basior i jego ucieczka; przepisana scena wilków (2.3–2.4) na nowej mapie krainy 1 (mapy robi osobny wątek wg `design/kraina-prologu/`) | `world-1.js`, `story.js`, `init-01.js` (`TYPES`), `combat.js` | — |
 | 4 | Kupiec Wojciech na trakcie, wóz, ukryta flaga i zniżka w Brzezinach (2.5) | `story.js`, `world-1.js`, `rodzina-v50.js` (ceny kupca) | grafiki K1–K2 (zastępstwa na start) |
 | 5 | Napad Brunona: czterech zbirów z bronią do wyboru, sztylet Dobromira, podpowiedzi parowania i okazji, krwawienie zamiast bełtu (2.6) | `world-1.js`, `story.js`, `combat.js` | 2, 3 |
 | 6 | Nowy start giermka i strój Dobromira (3.1–3.2); ekran wyboru broni i zbroi; miecz treningowy i tunika do juków; do juków tylko miecz i tarcza pana; wariant „Pomiń samouczek” (2.7–2.10). Zastępuje `rycerz-v47.js` | `ui.js` (`freshState`), `story.js`, nowy plik zamiast `rycerz-v47.js` | 1, 5 |
@@ -219,9 +223,9 @@ Każdy krok to osobna wersja (bump, CHANGELOG, testy, zero błędów w konsoli, 
 
 ---
 
-## 8. Otwarte: nowe plansze krain
+## 8. Plansze krain prologu
 
-Arek chce narysować od nowa plansze krain według wcześniejszych ustaleń o świecie (pamięć projektu: wyspy, drogi, poziomy, plan E0–E5). Dotyczy to też dwóch krain prologu. **Osobny temat, tu nierozpisany.** Prolog v2 nie zależy od nowych plansz: sceny mają warunki na pozycję gracza w krainie, które da się przenieść na nowe mapy.
+Układ dwóch krain jest w `design/kraina-prologu/` (PLAN.md, szkic, generator map tekstowych). Mapy do gry (`road1`, `road3`, migracja `road2`) robi osobny wątek. Prolog v2 korzysta z jego pozycji: wataha przy wilczej jamie (x ≥ 20), wóz za mostkiem (x ≥ 44), napad na zakręcie (x ≥ 14), dąb i kopiec przy zasadzce.
 
 ---
 

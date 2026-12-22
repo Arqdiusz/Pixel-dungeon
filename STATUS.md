@@ -2,7 +2,7 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v56.1)
+## Status (v57.1)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
@@ -39,10 +39,14 @@ v46.1 (test): układ poziomy na stronie `poziom.html` (`poziom.css`, `poziom.js`
 
 Spis postaci (19.12, dokument, bez zmian w grze): `docs/POSTACIE.md` opisuje wszystkie postacie, typy wrogów, losowanie wyglądu zbójów (`bandit(seed)`) i miejsca zapisu ustawień wyglądu. Znalezione przy okazji: wszyscy losowi zbóje i wilki mają to samo ziarno (`hash()` dostaje tekstowe id), a NPC typu 9 mają w rozmowie portret Kupca (szczegóły w rozdz. 12). Twarze w rozmowach będą później generowane na nowo z edytora lub generatora postaci (decyzja Arka), więc obu spraw nie poprawiamy bez osobnej prośby.
 
+Styl UI „Złota kuta” w grze (v57.1, 22.12, wdrożone): `assets/css/zlota-v57.css` (ładowany ostatni) + `assets/js/ui/zlota-v57.js` (ramki SVG okna, karty walki i krzyżyka, odświeżane przy zmianie rozmiaru i treści). Kolory `--zk-…` w `theme.css` (jasny i ciemny). Okna: ścięte rogi, podwójna złota linia, romby; przyciski prostokątne jak sztabki złota (aktywny = złoty zamiast wosku); zakładki jako złote podkreślenie z rombem; sloty i kafle: sama kolorowa poświata poziomu; paski karty z ostrymi końcami; nagłówki Cinzel; klikalne napisy z kropkowym podkreśleniem; dymek podpowiedzi czytelny w jasnym motywie. HUD (przyciski na planszy) bez zmian. Test 30/30. Projekt i podgląd: `design/ui-zlota-kuta/`.
+
 ## Do zrobienia
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
-**Prolog v2 jako samouczek** (`design/PROLOG.md`, 22.12): czeka na odpowiedzi Arka (sekcja 9), potem kroki 1–8 z sekcji 7; grafiki w osobnych wątkach (sekcja 6); nowe plansze krain osobno.
+**Prolog v2 jako samouczek** (`design/PROLOG.md`, 22.12): czeka na odpowiedzi Arka (sekcja 9), potem kroki 1–8 z sekcji 7; grafiki w osobnych wątkach (sekcja 6); plansze krain prologu: `design/kraina-prologu/`.
+
+**Karta postaci: format obrazów** (22.12, projekt bez zmian w grze): `design/KARTA-POSTACI.md`, artefakt [Karta postaci: format i prototyp](https://claude.ai/artifact/D3wzwzq6hDj2vEVLvnegL7). Propozycja: wszystkie karty 9:16, siatka 216×384, stopy y = 370, giermek 264 px, górne 24 px do ucięcia, popiersie 96×112 i twarz 36×36 z tej samej karty. Czeka na decyzję Arka (sekcja 8); potem dopasować prompty w PR #73, #74, #75.
 
 **UI** (kroki w `design/KOLEJKA.md`, plan w `design/UKLAD.md`)
 - Zaakceptowane na telefonie: ciemny motyw (v46.3), układ automatyczny (v46.4), wyśrodkowanie kolumny (v46.6), ekrany poziome i zmiana układu (v46.7–v46.10).

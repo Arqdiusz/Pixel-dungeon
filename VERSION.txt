@@ -1,1 +1,1 @@
-v56.2 — jeden moduł ustawień (localStorage)
+v57.1 — styl UI Złota kuta
