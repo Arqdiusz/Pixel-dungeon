@@ -18,3 +18,4 @@ Warianty: **A1 Klasyczna** (podwójna linia, romby, chorągiewka z poziomem), **
 - Karta Postać: giermek lekko zgaszony, drzewo w szarości jak postać w Ekwipunku, oręż przy drzewie lekko przygaszony.
 - Miecz i tarcza z PNG Arka rozdzielone (`grafiki/`, skala karty 1/7). Miecz w slocie przycięty po skosie, po dotknięciu cały; tarcza i buty w slocie w całości.
 - Trzy warianty sprzed poprawek: `trzy-warianty.html`.
+- 19:01: drzewo na karcie w brązowym odcieniu (sepia), przy pniu nowy miecz i tarcza w pełnym kolorze (ten sam układ co w Ekwipunku).
