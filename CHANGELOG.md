@@ -5,6 +5,15 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v60.2 — Kamera bez przeliczania układu, wieś rysowana tylko w oknie gry ✅
+
+**Data:** 2026-12-22
+
+Dalsza optymalizacja po v60.1 (prośba Arka).
+- Kamera (`ui-v39.js`, `layout-v38.js`): w każdej klatce czytała położenie 3–5 elementów strony (`getBoundingClientRect`), co wymuszało przeliczenie układu; połowa czasu rysowania planszy szła na kamerę. Teraz skala z `camScale38()`, wysokość okna gry z pamięci (`VH()` + obramowanie liczone raz), oś tury czytana tylko w walce. Położenie kamery bez zmian (sprawdzone).
+- Wieś (`village-v41.js`): zwierzęta, przechodnie, pranie, dym z kominów, poświata okien i błyski wody rysowane tylko w oknie gry (+2 kafle zapasu), dotąd na całej mapie 48×48. Ruch zwierząt liczony jak dawniej.
+- Wynik (procesor spowolniony 6×, marsz po wsi): czas rysowania planszy −40% (3,1 s → 1,85 s na 12 s marszu), czas kroku −45%. Test `tools/test-gra.py`: 30/30.
+
 ## v60.1 — Płynny chód i mniejsze zużycie procesora ✅
 
 **Data:** 2026-12-22

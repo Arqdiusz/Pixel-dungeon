@@ -17,6 +17,8 @@
 
   // Kamera zawsze śledzi bohatera i trzyma go na środku wolnego obszaru okna
   // (między rzędem wrogów u góry a kroniką). Karta przeciwnika to nakładka.
+  // v60.2: sama skala bez czytania układu strony (ui-v39 liczy resztę kamery)
+  window.camScale38 = () => VW() / (ZOOMS[zoom].tiles * T);
   camera = function () {
     cam.follow = true;
     const w = VW();
