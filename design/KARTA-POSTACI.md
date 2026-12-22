@@ -89,21 +89,26 @@ Mini ludzik na mapie zostaje osobno, z kodu (generator chibi).
 
 ## 5. Układ okien (sprawdzone w prototypie)
 
-### Karta giermka z EQ (zakładka Ekwipunek)
-- **Pion (420×860):** nagłówek i zakładki jak dziś (Postać / Ekwipunek / Chaber), pod nimi karta 216×384 w skali ok. 1,1
-  na środku. Po lewej sloty ubioru od góry: **Głowa, Tors, Rękawice, Buty**, na wysokości części ciała.
-  Po prawej oręż: **Broń, Tarcza, Podręczna**, przy miejscu, gdzie stoją przy pniu. Pod kartą **Pas**: 3 fiolki (życie,
-  stamina, trzecia do wyboru) i 3 talizmany, potem cechy (Życie, Stamina, Siła, Koncentracja, Parowanie) i Sakwa.
-- **Poziom (840–960×420):** zakładki w wierszu tytułu, w lewej kolumnie karta bez górnych 24 px w skali 1:1 ze slotami 56 px
-  po bokach, w prawej Pas, cechy, Sakwa.
-- **Poświata poziomów** na ramce slotu i w kółku z numerem: 0 cudzy szara (`--rar0`), 1 zielona (`--rar1`),
-  2 niebieska (`--rar2`), 3 żółta (`--rar4`), unikat fioletowa (`--rar3`). Kolory już są w `theme.css` (jasny i ciemny),
-  nowych nie trzeba. Grafika na karcie się nie zmienia.
+### Karta giermka: zakładki Postać i Ekwipunek (poprawka po uwagach Arka, 22.12 13:00)
+- **Postać** ma ten sam układ co karta wroga w walce, żeby szczegóły się nie rozjeżdżały: tarcza z poziomem, imię,
+  paski (Życie, Stamina, Chaber), karta giermka przed drzewem (bez górnych 24 px) obok pięciu pól (Siła, Koncentracja,
+  Parowanie, Regeneracja staminy, Pancerz), pod spodem Ataki. Jest rozwinięta: Cechy (baza, ekwipunek, chwilowe, razem),
+  Biegłość w rodzinach broni (0–5), Sława, Pas i talizmany. Treść przewija się z **własnym, zawsze widocznym paskiem
+  po prawej** (ramka `--frame` na tle `--parch2`, można go przeciągać i klikać), bo na telefonie systemowy pasek jest niewidoczny.
+  W poziomie: karta, pola, a w trzeciej kolumnie przewijane paski, ataki i reszta.
+- **Ekwipunek** pokazuje **wygaszonego, ubranego giermka** (warstwa `baza-tunika`, odcień szarości, przezroczystość ok. 40%,
+  w ciemnym motywie rozjaśniony) bez drzewa. Sloty leżą na częściach ciała: **Głowa** na głowie, **Tors** na piersi,
+  **Tarcza** przy lewym ramieniu, **Podręczna** przy biodrze, **Broń** przy prawej dłoni, **Rękawice** przy lewej dłoni,
+  **Buty** na stopach. Pusty slot jest przerywany i półprzezroczysty (widać ciało pod nim), pełny ma ikonę rzeczy.
+  Pod postacią **Pas** (3 fiolki, 3 talizmany) i **Sakwa**. W poziomie postać po lewej, Pas i Sakwa po prawej.
+- **Poziom rzeczy** to tylko kolor ramki slotu i mały kwadrat z numerem, bez poświaty: 0 cudzy szara (`--rar0`),
+  1 zielona (`--rar1`), 2 niebieska (`--rar2`), 3 żółta (`--rar4`), unikat fioletowa (`--rar3`). Grafika się nie zmienia.
 - Dotknięcie slotu otwiera arkusz u dołu okna: duża ikona, nazwa z poziomem, opis, przy broni zmiana oręża.
-  Przy broni dwuręcznej slot tarczy jest wyszarzony („zajęta: dwuręczna”), a tarcza znika z karty.
-- Ikony slotów to wycinki z tych samych warstw (w prototypie atrapa: wycinek z karty razem z tłem).
+  Przy broni dwuręcznej slot tarczy jest wyszarzony („zajęta”), a tarcza znika z karty.
+- Ikony to wycinki rzeczy bez tła (w prototypie: miecz z `ikona-miecz.png`, tarcza i topór wycięte z obrazów przy drzewie,
+  tunika i buty z `baza-tunika`). Ostateczne ikony powstaną z warstw rzeczy.
 
-### Karta NPC w rozmowie
+### Karta NPC w rozmowie (na razie bez zmian w grze, Arek przerobi rozmowy później)
 - Okno rozmowy zostaje jak dziś (pas na dole), portret 96 px zastępuje **popiersie 96×112** z karty NPC
   (w poziomie skala 1,15). Napis „karta” w rogu: dotknięcie otwiera pełną kartę NPC (obraz 9:16 + miejsce na relację,
   zadania, usługi).
