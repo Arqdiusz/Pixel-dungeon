@@ -5,6 +5,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v58.0 — krainy prologu i nowa wieś Brzeziny w grze ✅
+
+**Data:** 2026-12-22
+
+- Nowy `assets/js/world/kraina-v58.js`: dwie krainy prologu ze szkicu `design/kraina-prologu/` jako mapy tekstowe w stylu B (teren pikselem 4 px, ściana ziemi nad przepaścią, ciepły filtr). **Wilczy trakt** (`road1`, 56×30): polana z jamą wilków na północy, strumień z mostkiem, wóz kupca przed granicą. **Kamienny zakręt** (`road3`, 48×34): zakręt z głazami, stary dąb i kopiec przy zasadzce, ścieżka na północ do obozu Brunona (Las zbójców), na wschodzie Brzeziny. Na każdej kamień milowy (pod późniejszą szybką podróż).
+- Stara środkowa droga `road2` znika. Kolejność prologu: wilki → kupiec z wozem → przejście do krainy 2 → zbóje Brunona. Wilki i zbóje stają na wolnych polach obok bohatera.
+- Wieś Brzeziny w nowym układzie ze szkicu E0 (wyspa w pustce) i stylu B: domy w rzucie ¾ z kreską, cienie, ciepły filtr. Wejście z traktu od zachodu, młyn na wschodzie, łąki na południu, stolica na północy.
+- Mapa świata: Wilczy trakt, Kamienny zakręt, Brzeziny w jednym rzędzie; las na północ od Kamiennego zakrętu, młyn na wschód od wsi.
+- Migracja zapisów (`upgradeState58`, `m.v41rev=58`): drogi przebudowane, bohater i koń przeniesieni na nowe pola, postacie, sady i ogródki wsi przesunięte razem z budynkami (`V41.przenies`), nowe wyjścia wsi, młyna i lasu. Kolory krain jako `--kr-…` w `theme.css` (grafika świata ta sama w obu motywach).
+- Sceny prologu na nowych mapach (wóz po wilkach, ucieczka Basiora, przysięga przy dębie) i grafiki postaci: osobno.
+
 ## v57.1 — styl UI „Złota kuta” ✅
 
 **Data:** 2026-12-22

@@ -221,6 +221,7 @@
   function setupVillage(m) {
     m.forage43 = m.forage43 || [];
     const add = (cx, cy, k, owner, gen, price) => {
+      if (window.V41 && V41.przenies) [cx, cy] = V41.przenies(cx, cy); // v58: współrzędne ze starego układu wsi
       const p = near(m, cx, cy, 4);
       if (p)
         m.forage43.push({ x: p.x, y: p.y, k, used: null, owner, gen, price, stock: 3, day: -1 });

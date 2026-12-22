@@ -249,6 +249,7 @@ function draw() {
     ymin = Math.floor(cam.y / T) - 1,
     ymax = Math.ceil((cam.y + VH() / cam.scale) / T) + 1;
   if (m.v41) V41.ground(c, xmin, ymin, xmax, ymax);
+  else if (m.kr) KR.ground(c, xmin, ymin, xmax, ymax);
   else
     for (let y = ymin; y <= ymax; y++)
       for (let x = xmin; x <= xmax; x++) {
