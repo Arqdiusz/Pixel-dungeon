@@ -70,6 +70,8 @@ Dzięki temu pierwszy prawdziwy awans wyglądu to rzeczy po panu, a nie przypadk
 - Trzewiki Gońca (unikat, nagroda od Kupca): unik +4%, regeneracja STA +2, K +1, marsz mniej męczy.
 
 ### Łup: zbierz, sprzedaj, przechowaj, rozbierz
+
+> **22.12.2026: zmiana.** Znaleziony sprzęt (broń, tarcza, ubiór, hełm, buty) można założyć od razu jako „cudzy” (−20% bonusów), a dopasowanie u rzemieślnika to poziom 1. Szczegóły: [`design/OREZ.md`](OREZ.md), sekcja 1.4.
 Z przeciwników spadają monety, mikstury, materiały i ich sprzęt (broń, kolczuga, hełm), rzadko talizman albo pierścień. Sprzętu się nie zakłada, bo giermek ma jedną ścieżkę na każde miejsce. Można go:
 - **zabrać**, jeśli jest miejsce: zbroja i broń zajmują po całym miejscu, a sakwa ma 8 miejsc, juki 16 (tylko przy Chabrze). Reszta zostaje na ziemi.
 - **sprzedać** kupcowi albo kowalowi, tanio (np. ⅓ wartości), bo to używany sprzęt zbójów.
@@ -144,6 +146,8 @@ Siłacz bije mocno i przyjmuje ciosy na tarczę, ale się męczy. Szermierz rzad
 ---
 
 ## 4. Broń: przekuwanie, kowale, biegłość
+
+> **22.12.2026: nieaktualne.** Arek zdecydował, że giermek ma kilka broni do wyboru. Nowy projekt broni: [`design/OREZ.md`](OREZ.md). Z tej sekcji zostają kowale i ich pułapy, koszty przekuć i biegłość (teraz na rodzinę broni).
 
 Giermek ma jeden miecz przez całą grę. Kowal go przekuwa: rośnie poziom, zmienia się wygląd. Koszty jak w tabeli w sekcji 2.
 
