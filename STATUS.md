@@ -42,6 +42,8 @@ Spis postaci (19.12, dokument, bez zmian w grze): `docs/POSTACIE.md` opisuje wsz
 ## Do zrobienia
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
+**Karta postaci: format obrazów** (22.12, projekt bez zmian w grze): `design/KARTA-POSTACI.md`, artefakt [Karta postaci: format i prototyp](https://claude.ai/artifact/D3wzwzq6hDj2vEVLvnegL7). Propozycja: wszystkie karty 9:16, siatka 216×384, stopy y = 370, giermek 264 px, górne 24 px do ucięcia, popiersie 96×112 i twarz 36×36 z tej samej karty. Czeka na decyzję Arka (sekcja 8); potem dopasować prompty w PR #73, #74, #75.
+
 **UI** (kroki w `design/KOLEJKA.md`, plan w `design/UKLAD.md`)
 - Zaakceptowane na telefonie: ciemny motyw (v46.3), układ automatyczny (v46.4), wyśrodkowanie kolumny (v46.6), ekrany poziome i zmiana układu (v46.7–v46.10).
 - Ekrany poziome dopracowane (v46.7–v46.10), zaakceptowane. Drobne poprawki ciemnego motywu wykreślone przez użytkownika.
