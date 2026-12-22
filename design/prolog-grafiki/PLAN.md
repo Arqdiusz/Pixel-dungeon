@@ -115,58 +115,78 @@ W Brzezinach Wojciech pamięta pomoc: ceny niższe (np. −15%) i kwestia „Tob
 
 ## 5. Prompty (po angielsku, do wklejenia)
 
-Ustawienia: Nano Banana 3, jakość 1K, format pionowy 9:16. Wynik odsyłamy bez kadrowania i zmniejszania.
+Ustawienia: Nano Banana 3, jakość 1K, format pionowy 9:16. Każdy prompt jest kompletny, w osobnym bloku do skopiowania w całości (wymóg Arka): bez podmieniania słów i bez „jak poprzedni, tylko…”. Wynik odsyłamy bez kadrowania i zmniejszania.
 Wynik zapisz na Dysku pod nazwą z sekcji 1.1 (w repo: `zrodla/<nazwa>.jpg`).
 
 ### T1. Tło Dobromira
 **Dołącz do Gemini:** `tlo_drzewo` · **Zapisz jako:** `tlo_dobromir`
 
-> Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the flat gray sky, the camera angle and the height of the ground line EXACTLY the same. Replace the big tree with a forest road scene: a dirt road with wheel ruts running from the bottom of the image into the distance, a few dark pine and birch trunks on both sides at the edges of the image, low bushes, a small weathered wooden roadside cross on the right side, grass and small stones along the road. Keep the middle of the image open and calm, because a character will stand there later. No people, no animals. Muted, slightly cool colors of late autumn. Hard pixel edges, no anti-aliasing, no blur.
+```text
+Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the flat gray sky, the camera angle and the height of the ground line EXACTLY the same. Replace the big tree with a forest road scene: a dirt road with wheel ruts running from the bottom of the image into the distance, a few dark pine and birch trunks on both sides at the edges of the image, low bushes, a small weathered wooden roadside cross on the right side, grass and small stones along the road. Keep the middle of the image open and calm, because a character will stand there later. No people, no animals. Muted, slightly cool colors of late autumn. Hard pixel edges, no anti-aliasing, no blur.
+```
 
 ### D1. Dobromir
 **Dołącz do Gemini:** `tlo_dobromir`, `giermek_na_drzewie`, `arkusz_stylu` · **Zapisz jako:** `dobromir_karta`
 
-> Edit the first image. Keep the background EXACTLY as it is. Place one character standing on the road in the middle, in the same pixel-art style, pixel size, camera angle (full body, front view, slightly turned) and position as the squire in the second image, with his feet on the same ground line. The character is the old grey-bearded knight from the third image (second figure from the left): same face, same grey hair and long grey beard, broad shoulders, a slight belly, a tired but stern look; he is about one head taller than the squire in the second image and much broader. Change his clothes to plain, worn travelling gear, 13th-century Central European (Polish) style: a simple conical iron helmet with a nose guard, a mail coif under it covering the neck, a faded padded gambeson in dull grey-blue reaching mid-thigh, a short mail shirt visible only at the hem and at the elbows, a plain brown leather belt with an empty scabbard, brown wool trousers, worn brown leather boots, and a short dark-brown wool travelling cloak. In his right hand he holds a plain long sword low, the blade pointing down and slightly forward. No shield, no coat of arms, no heraldry, no surcoat, no gold trim, no plate armor. The character and the sword or tool have a clear, darker 1-pixel outline, like the figures in the style sheet. Hard pixel edges, no anti-aliasing, no blur.
+```text
+Edit the first image. Keep the background EXACTLY as it is. Place one character standing on the road in the middle, in the same pixel-art style, pixel size, camera angle (full body, front view, slightly turned) and position as the squire in the second image, with his feet on the same ground line. The character is the old grey-bearded knight from the third image (second figure from the left): same face, same grey hair and long grey beard, broad shoulders, a slight belly, a tired but stern look; he is about one head taller than the squire in the second image and much broader. Change his clothes to plain, worn travelling gear, 13th-century Central European (Polish) style: a simple conical iron helmet with a nose guard, a mail coif under it covering the neck, a faded padded gambeson in dull grey-blue reaching mid-thigh, a short mail shirt visible only at the hem and at the elbows, a plain brown leather belt with an empty scabbard, brown wool trousers, worn brown leather boots, and a short dark-brown wool travelling cloak. In his right hand he holds a plain long sword low, the blade pointing down and slightly forward. No shield, no coat of arms, no heraldry, no surcoat, no gold trim, no plate armor. The character and the sword or tool have a clear, darker 1-pixel outline, like the figures in the style sheet. Hard pixel edges, no anti-aliasing, no blur.
+```
 
 ### D2. Dobromir ranny
 **Dołącz do Gemini:** `dobromir_karta` · **Zapisz jako:** `dobromir_ranny`
 
-> Edit this image. Keep the background, the character, face, clothing, sword, pose, proportions, pixel size and camera angle EXACTLY the same. Only add a fresh wound: the gambeson sleeve on his left forearm is torn by a wolf bite and tied with a dirty strip of linen soaked with dark red blood; a few small drops of blood on the hand and two or three drops on the ground below it. His face is slightly paler. Nothing else changes. Hard pixel edges, no anti-aliasing, no blur.
+```text
+Edit this image. Keep the background, the character, face, clothing, sword, pose, proportions, pixel size and camera angle EXACTLY the same. Only add a fresh wound: the gambeson sleeve on his left forearm is torn by a wolf bite and tied with a dirty strip of linen soaked with dark red blood; a few small drops of blood on the hand and two or three drops on the ground below it. His face is slightly paler. Nothing else changes. Hard pixel edges, no anti-aliasing, no blur.
+```
 
 ### D3. Dobromir, szeroki zamach
 **Dołącz do Gemini:** `dobromir_karta` · **Zapisz jako:** `dobromir_zamach`
 
-> Edit this image. Keep the background, the character, face, clothing, sword, pixel size and camera angle EXACTLY the same. Change only the pose into a wide horizontal sword sweep: he swings the long sword with his right hand at waist height across the image, the blade fully extended to the side, the torso twisted, feet planted wide apart, knees bent, the cloak flaring. Add a thin pale arc of 2 to 3 pixel lines behind the blade to show the motion. The whole figure and the whole sword stay inside the image. Hard pixel edges, no anti-aliasing, no blur.
+```text
+Edit this image. Keep the background, the character, face, clothing, sword, pixel size and camera angle EXACTLY the same. Change only the pose into a wide horizontal sword sweep: he swings the long sword with his right hand at waist height across the image, the blade fully extended to the side, the torso twisted, feet planted wide apart, knees bent, the cloak flaring. Add a thin pale arc of 2 to 3 pixel lines behind the blade to show the motion. The whole figure and the whole sword stay inside the image. Hard pixel edges, no anti-aliasing, no blur.
+```
 
 ### T2. Tło wilków
 **Dołącz do Gemini:** `tlo_drzewo` · **Zapisz jako:** `tlo_wilki`
 
-> Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the camera angle and the height of the ground line EXACTLY the same. Replace the big tree with a small dark forest clearing at dusk: dense dark pine and spruce trunks at the edges and in the back, ferns and dry grass on the ground, a fallen log on the left, a thin layer of pale mist low above the ground. The sky between the trees is dull gray. Keep the middle and lower part open, because an animal will stand there later. No people, no animals. Cold, muted greens and grays. Hard pixel edges, no anti-aliasing, no blur.
+```text
+Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the camera angle and the height of the ground line EXACTLY the same. Replace the big tree with a small dark forest clearing at dusk: dense dark pine and spruce trunks at the edges and in the back, ferns and dry grass on the ground, a fallen log on the left, a thin layer of pale mist low above the ground. The sky between the trees is dull gray. Keep the middle and lower part open, because an animal will stand there later. No people, no animals. Cold, muted greens and grays. Hard pixel edges, no anti-aliasing, no blur.
+```
 
 ### W1. Wilk szary
 **Dołącz do Gemini:** `tlo_wilki`, `arkusz_stylu` · **Zapisz jako:** `wilk_szary`
 
-> Edit the first image. Keep the background EXACTLY as it is. Place one grey wolf standing on the ground in the lower middle of the image, seen from the side, facing LEFT, in the same pixel-art style and pixel size as the second image. Use the wolf from the second image as the model: lean, long legs, bushy tail held low, grey fur with a lighter belly and darker back, yellow eyes, ears up, a tense, watchful stance. The wolf is large: it fills about two thirds of the image width. The wolf has a clear, darker 1-pixel outline, like the animals in the style sheet. Hard pixel edges, no anti-aliasing, no blur.
+```text
+Edit the first image. Keep the background EXACTLY as it is. Place one grey wolf standing on the ground in the lower middle of the image, seen from the side, facing LEFT, in the same pixel-art style and pixel size as the second image. Use the wolf from the second image as the model: lean, long legs, bushy tail held low, grey fur with a lighter belly and darker back, yellow eyes, ears up, a tense, watchful stance. The wolf is large: it fills about two thirds of the image width. The wolf has a clear, darker 1-pixel outline, like the animals in the style sheet. Hard pixel edges, no anti-aliasing, no blur.
+```
 
 ### W2. Basior, szef watahy
 **Dołącz do Gemini:** `wilk_szary` · **Zapisz jako:** `wilk_basior`
 
-> Edit this image. Keep the background, pixel size, camera angle and facing direction EXACTLY the same. Turn the wolf into the pack leader: about 20 percent bigger and heavier, with a thick neck ruff, very dark grey almost black fur with silver-grey on the muzzle, a torn left ear, an old pale scar across the muzzle, bared teeth, head lowered, ready to leap. Hard pixel edges, no anti-aliasing, no blur.
+```text
+Edit this image. Keep the background, pixel size, camera angle and facing direction EXACTLY the same. Turn the wolf into the pack leader: about 20 percent bigger and heavier, with a thick neck ruff, very dark grey almost black fur with silver-grey on the muzzle, a torn left ear, an old pale scar across the muzzle, bared teeth, head lowered, ready to leap. Hard pixel edges, no anti-aliasing, no blur.
+```
 
 ### W3. Wadera
 **Dołącz do Gemini:** `wilk_szary` · **Zapisz jako:** `wilk_wadera`
 
-> Edit this image. Keep the background, pixel size, camera angle and facing direction EXACTLY the same. Turn the wolf into a smaller, slimmer she-wolf: about 10 percent smaller, pale sandy-grey fur with a cream belly, narrower muzzle, ears flat back, tail tucked low. Hard pixel edges, no anti-aliasing, no blur.
+```text
+Edit this image. Keep the background, pixel size, camera angle and facing direction EXACTLY the same. Turn the wolf into a smaller, slimmer she-wolf: about 10 percent smaller, pale sandy-grey fur with a cream belly, narrower muzzle, ears flat back, tail tucked low. Hard pixel edges, no anti-aliasing, no blur.
+```
 
 ### T3. Tło kupca
 **Dołącz do Gemini:** `tlo_drzewo` · **Zapisz jako:** `tlo_kupiec`
 
-> Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the flat gray sky, the camera angle and the height of the ground line EXACTLY the same. Replace the big tree with the edge of a forest road: in the back right, a small four-wheeled wooden merchant wagon with a torn off-white canvas cover, tilted to one side with its rear wheel sunk in a muddy ditch, the wooden shaft lying on the ground, no horse, a cut leather harness hanging loose; two broken wooden crates, a spilled sack of grain and a small barrel lying on the grass next to it. Birch and pine trunks at the edges. Keep the left and middle part of the foreground open, because a character will stand there later. No people, no animals. Hard pixel edges, no anti-aliasing, no blur.
+```text
+Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the flat gray sky, the camera angle and the height of the ground line EXACTLY the same. Replace the big tree with the edge of a forest road: in the back right, a small four-wheeled wooden merchant wagon with a torn off-white canvas cover, tilted to one side with its rear wheel sunk in a muddy ditch, the wooden shaft lying on the ground, no horse, a cut leather harness hanging loose; two broken wooden crates, a spilled sack of grain and a small barrel lying on the grass next to it. Birch and pine trunks at the edges. Keep the left and middle part of the foreground open, because a character will stand there later. No people, no animals. Hard pixel edges, no anti-aliasing, no blur.
+```
 
 ### K1. Kupiec Wojciech
 **Dołącz do Gemini:** `tlo_kupiec`, `giermek_na_drzewie` · **Zapisz jako:** `kupiec_karta`
 
-> Edit the first image. Keep the background EXACTLY as it is. Place one character standing on the road in the left-middle part of the image, in the same pixel-art style, pixel size, camera angle (full body, front view, slightly turned) and position as the squire in the second image, with his feet on the same ground line. The character is a travelling merchant of about fifty: short and round, well-fed, ruddy cheeks, a short brown beard going grey, a worried and tired look. Plain 13th-century Central European (Polish) clothes: a long red wool tunic down to the calves with a brown fur-trimmed collar, a brown wool hood lowered onto the shoulders, a wide brown leather belt with a leather purse, brown trousers and brown leather boots, all dusty and muddy at the hem. In his right hand he holds a short coachman's whip, hanging down. No armor, no weapon, no jewelry, no gold. He is about as tall as the squire but much wider. The character and the sword or tool have a clear, darker 1-pixel outline, like the figures in the style sheet. Hard pixel edges, no anti-aliasing, no blur.
+```text
+Edit the first image. Keep the background EXACTLY as it is. Place one character standing on the road in the left-middle part of the image, in the same pixel-art style, pixel size, camera angle (full body, front view, slightly turned) and position as the squire in the second image, with his feet on the same ground line. The character is a travelling merchant of about fifty: short and round, well-fed, ruddy cheeks, a short brown beard going grey, a worried and tired look. Plain 13th-century Central European (Polish) clothes: a long red wool tunic down to the calves with a brown fur-trimmed collar, a brown wool hood lowered onto the shoulders, a wide brown leather belt with a leather purse, brown trousers and brown leather boots, all dusty and muddy at the hem. In his right hand he holds a short coachman's whip, hanging down. No armor, no weapon, no jewelry, no gold. He is about as tall as the squire but much wider. The character and the sword or tool have a clear, darker 1-pixel outline, like the figures in the style sheet. Hard pixel edges, no anti-aliasing, no blur.
+```
 
 ## 6. Co dalej (Claude)
 
