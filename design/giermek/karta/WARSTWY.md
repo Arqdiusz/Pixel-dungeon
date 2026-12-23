@@ -59,6 +59,8 @@ sama rzecz (`EQ_`) nie nadaje się na warstwę: ma dorysowane wnętrze kołnierz
 osobną warstwę „przód”: rzecz, która musi leżeć **nad** głową, twarzą albo nakryciem, np. kołnierz kolczy
 zakrywający brodę albo wysoki kołnierz na pelerynce kaptura. Takie rzeczy dodamy, gdy się pojawią.
 
+**Rozcięcia i prześwity (Arek, 23.12).** Ciemne wnętrze rzeczy widoczne w rozcięciu poły (tył przeszywanicy między połami) usuwamy z warstwy, żeby przez rozcięcie było widać warstwę spod spodu (gacie, portki).
+
 ## 3. Jedna rzecz = dwa obrazy
 
 1. **Na giermku** (`giermek_<rzecz>`): rzecz założona na bazę. Z niego Arek wycina element (PNG z
