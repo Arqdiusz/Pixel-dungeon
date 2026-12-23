@@ -276,9 +276,9 @@
   const s2 = (d, k, t) => say(d, N2[k], k === 'mateusz' ? 8 : 9, t);
   const pl = n => n === 1 ? 'sztabę' : n < 5 ? 'sztaby' : 'sztab';
 
-  // Napierśnik dopasowany: jak oryginał, bez kary za rozmiar (regeneracja −1 znika, Siła 6 zamiast 7). Liczby tymczasowe.
-  Object.assign(Items40.UNIQ, { napiersnik: { slot: 'armor', draw: 'plate', name: 'Napierśnik dopasowany', weight: 'Ciężka', stats: { hp: 12, parry: 2 }, lvl: 5, str: 6, src: 'Napierśnik Pana Dobromira, przekuty przez Gniewosza',
-    desc: 'Stal mistrza przekuta na Twoje ramiona. Z tyłu zostało wgniecenie od młota Brunona.' } });
+  // Zbroja dopasowana: jak oryginał, bez kary za rozmiar (regeneracja −1 znika, Siła 6 zamiast 7). Liczby tymczasowe.
+  Object.assign(Items40.UNIQ, { napiersnik: { slot: 'armor', draw: 'plate', name: 'Zbroja dopasowana', weight: 'Ciężka', stats: { hp: 12, parry: 2 }, lvl: 5, str: 6, src: 'Zbroja Pana Dobromira, przekuta przez Gniewosza',
+    desc: 'Kolczuga i tunika mistrza, przerobione na Twoje ramiona. Z tyłu został ślad po młocie Brunona.' } });
 
   /* ── 4a. Mateusz odczytuje imiona ──────────────────────────────── */
   const _priest = priestDialog;
@@ -383,7 +383,7 @@
     s(d, 'bogna', n.text || 'Łaźnia jest moja. Kto płaci, ten się grzeje, a kto rozrabia, wylatuje za próg.');
     const o = [];
     if (r.wpisBogna && !r.bognaWpis && r.zaufanieBogny >= 2) o.push({ text: 'Dobromir zostawił księgę. Jest w niej twoje imię.', fn: krok4d });
-    if (r.zbroja === 1 && r.bognaSkier && !r.bognaDolozyla) o.push({ text: 'Gniewosz przekuje napierśnik twojego ojca. Brakuje mi monet.', fn: krok5a });
+    if (r.zbroja === 1 && r.bognaSkier && !r.bognaDolozyla) o.push({ text: 'Gniewosz przekuje zbroję twojego ojca. Brakuje mi monet.', fn: krok5a });
     if (r.grob === 'bogna' && !r.grobEtap && dd > r.grobDzien) o.push({ text: 'Pochowałem go pod starym dębem przy trakcie.', fn: krok6a });
     o.push(optKapiel(), optBye);
     choices(d, o);
@@ -423,18 +423,18 @@
   }
   function gniewoszOpcje() {
     const r = R(), o = [];
-    if (r.krok >= 3 && !r.zbroja && gdzieNapiersnik()) o.push({ text: 'Napierśnik Dobromira jest na mnie za duży.', fn: krok5 });
+    if (r.krok >= 3 && !r.zbroja && gdzieNapiersnik()) o.push({ text: 'Zbroja Dobromira jest na mnie za duża.', fn: krok5 });
     if (r.zbroja === 1) o.push({ text: 'Mam żelazo, skóry i monety.', meta: 'Żelazo ' + Math.min(3, r.zelazo) + '/3, skóry ' + Math.min(2, ileSkor()) + '/2, monety ' + S.p.gold + '/' + ROBOTA + '.', disabled: !gotowe5() || !gdzieNapiersnik(), fn: krok5b });
     return o;
   }
   function krok5() {
     const d = open(N.gniewosz);
     s(d, 'gniewosz', 'Jest. Dobromir miał ramiona jak drzwi od stodoły. Ale stal dobra, stary kowal znał się na rzeczy.');
-    s(d, 'gniewosz', 'Przekuję go na ciebie. Potrzebuję trzech sztab żelaza i dwóch dobrych skór na podszewkę. Skóry weźmiesz u Bartosza w lesie.');
+    s(d, 'gniewosz', 'Przekuję ją na ciebie. Potrzebuję trzech sztab żelaza i dwóch dobrych skór na podszewkę. Skóry weźmiesz u Bartosza w lesie.');
     s(d, 'gniewosz', 'Za robotę biorę dwadzieścia monet.');
-    s(d, 'gniewosz', 'Z tyłu jest wgniecenie od młota. Zostawię je. To pamiątka po Brunonie, a on sam pewnie jej nie zapomni.');
+    s(d, 'gniewosz', 'Z tyłu jest ślad po młocie. Zostawię go. To pamiątka po Brunonie, a on sam pewnie jej nie zapomni.');
     const zlec = (t, skier) => () => {
-      const r = R(); if (!r.zbroja) { r.zbroja = 1; wpis('Zbroja po dziadku: Gniewosz przekuje napierśnik Dobromira. Potrzebuje trzech sztab żelaza, dwóch skór od Bartosza i dwudziestu monet.'); }
+      const r = R(); if (!r.zbroja) { r.zbroja = 1; wpis('Zbroja po dziadku: Gniewosz przekuje zbroję Dobromira. Potrzebuje trzech sztab żelaza, dwóch skór od Bartosza i dwudziestu monet.'); }
       if (skier) r.bognaSkier = 1; save();
       const d2 = open(N.gniewosz); s(d2, 'gniewosz', t); fin();
     };
@@ -444,7 +444,7 @@
     const r = R(), d = open(N.bogna);
     if (r.zaufanieBogny >= 4) {
       r.bognaDolozyla = 1; r.zaufanieBogny += 1; S.p.gold += DOLOZY; save();
-      log('Bogna dokłada się do przekucia napierśnika: +' + DOLOZY + ' monet.', 'heal');
+      log('Bogna dokłada się do przekucia zbroi: +' + DOLOZY + ' monet.', 'heal');
       s(d, 'bogna', 'Mój ojciec nie zostawił mi nic poza imieniem i tym, co mam w sercu. Ale zbroję mu przekują.');
       para(d, 'Bogna wyjmuje z fartucha mieszek i, odliczając monety, nie patrzy Ci w oczy.');
       s(d, 'bogna', 'Masz piętnaście monet. Nie mów nikomu, że to ode mnie.');
@@ -461,11 +461,11 @@
     r.zelazo -= 3; S.p.gold -= ROBOTA; r.zbroja = 2;
     const it = Items40.makeUnique('napiersnik');
     if (at[0] === 'eq') S.p.eq.armor = it; else S.p[at[0]][at[1]] = it;
-    addTime(360); Zadania.slawa(3, 'Gniewosz przekuł napierśnik Dobromira');
-    wpis('Zbroja po dziadku: napierśnik Dobromira został przekuty na Ciebie.'); save();
+    addTime(360); Zadania.slawa(3, 'Gniewosz przekuł zbroję Dobromira');
+    wpis('Zbroja po dziadku: zbroja Dobromira została przekuta na Ciebie.'); save();
     const d = open(N.gniewosz);
     s(d, 'gniewosz', 'Dobrze. Siadaj, popatrz. To zajmie pół dnia.');
-    para(d, 'Gniewosz rozgrzewa żar, a Ty patrzysz, jak stary napierśnik zmienia kształt pod młotem.');
+    para(d, 'Gniewosz rozgrzewa żar, a Ty patrzysz, jak stara zbroja zmienia kształt pod młotem.');
     s(d, 'gniewosz', 'Gotowe. Przymierz.');
     g(d, 'Leży jak ulał.');
     s(d, 'gniewosz', 'Bo to dobra robota. Dobromir byłby z ciebie dumny. Pewnie by tego nie powiedział.');
@@ -616,8 +616,8 @@
       if (!r.bognaWpis && r.zaufanieBogny >= 2) o.push('Możesz powiedzieć Bognie o wpisie w księdze.');
     }
     if (r.krok >= 3) {
-      if (r.zbroja === 1) o.push('Gniewosz przekuje napierśnik: żelazo ' + Math.min(3, r.zelazo) + '/3 (kupiec Wojciech), skóry ' + Math.min(2, r.skory + ((st.hunt && st.hunt.skins) || 0)) + '/2 (Bartosz albo własne z polowań), 20 monet.');
-      else if (!r.zbroja) o.push('Gniewosz może przekuć na Ciebie napierśnik Dobromira.');
+      if (r.zbroja === 1) o.push('Gniewosz przekuje zbroję: żelazo ' + Math.min(3, r.zelazo) + '/3 (kupiec Wojciech), skóry ' + Math.min(2, r.skory + ((st.hunt && st.hunt.skins) || 0)) + '/2 (Bartosz albo własne z polowań), 20 monet.');
+      else if (!r.zbroja) o.push('Gniewosz może przekuć na Ciebie zbroję Dobromira.');
       if (!r.grob) o.push('Odwiedź kopiec Dobromira pod dębem przy trakcie (zachodni skraj wsi, wyjście „Trakt”).');
       else if (r.grob === 'bogna' && r.grobEtap < 2) o.push(r.grobEtap ? 'Porozmawiaj z Bogną przy łaźni.' : 'Powiedz Bognie, gdzie leży jej ojciec.');
       else if (r.grob === 'jagna' && !r.grobEtap) o.push('Powiedz Jagnie, gdzie leży jej dziadek.');

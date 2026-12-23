@@ -140,7 +140,7 @@
           `<div class="c39Bar"><b>${Card38.help(b.tip, b.label)}</b><span><i style="width:${Math.round((Math.max(0, b.v) / b.max) * 100)}%;background:${b.col}"></i></span><em>${Math.max(0, b.v)}/${b.max}</em></div>`,
       )
       .join('');
-    const fig = window.Chars39 ? Chars39.svgFor(isHero ? 'hero' : ent, 'full') : '';
+    const fig = window.Chars39 ? Chars39.svgFor(isHero ? 'hero' : ent, 'karta') : '';
     const tiles = o.tiles
       .map(
         (t) =>
