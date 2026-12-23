@@ -102,6 +102,12 @@ body.v40 dialog#dialog .mp64 :is(.mp64QDroga,.mp64QKto){font-size:13px!important
 .mp64QSz>button{margin:4px 0 0!important;width:100%}
 body.v40 dialog#dialog .mp64 .mp64Uk{font-size:14px;font-weight:700;padding:4px 2px;text-align:left}
 
+/* zakładka Zadania: pełna lista, bez panelu */
+.mp64Lista.pelna{position:static;max-height:none;box-shadow:none;border:1px solid var(--zk-ln2);background:transparent}
+.mp64Lista.pelna .mp64ListaTresc{overflow:visible}
+/* w pionie panel zadań leży na dole mapy, więc legenda przechodzi do górnego rogu */
+html:not(.poziom) .mp64Mapa:has(>.mp64Lista) .mp64Leg{bottom:auto;top:5px}
+
 /* poziom: mapa po lewej na wysokość ekranu, kolumna po prawej */
 html.poziom body.v40 #dialogBody>.mp64{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;height:100%}
 html.poziom .mp64L{min-height:0}
@@ -109,3 +115,4 @@ html.poziom .mp64L .mp64Mapa{height:calc(100vh - 104px);width:auto;max-width:58v
 html.poziom .mp64Bok{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 html.poziom .mp64Lista{position:static;max-height:none;box-shadow:none;border:1px solid var(--zk-ln2);background:transparent}
 html.poziom .mp64ListaTresc{overflow:visible}
+html.poziom body.v40 #dialogBody>.mp64.zad{display:flex;flex-direction:column;overflow-y:auto}

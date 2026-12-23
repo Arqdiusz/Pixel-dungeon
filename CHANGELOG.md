@@ -1,6 +1,12 @@
 # CHANGELOG — Giermek / Ostatnia droga
 
-Format: `## vXX — opis (data lub status)`
+Format: `## v64.1 — Mapa: trzy zakładki i przejścia między nimi
+- Okno Mapa ma trzy zakładki: Mapa lokalna, Świat, Zadania.
+- Zadania: lista wszystkich zadań (zwinięte, Sława, ukończone), przy zadaniu „Pokaż na mapie świata” i „Pokaż na mapie lokalnej”.
+- Świat: zwijana lista zadań zostaje; przy zadaniu „Pokaż na mapie lokalnej” działa dla każdej znanej krainy.
+- Mapa lokalna: panel „Zadania w tej krainie” włączony od razu; podgląd innej krainy z przyciskiem „Wróć tam, gdzie jesteś”.
+
+## vXX — opis (data lub status)`
 Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie wgrane; 🔧 = w toku
 
 ---

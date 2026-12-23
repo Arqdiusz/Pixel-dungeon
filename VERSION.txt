@@ -1,4 +1,4 @@
-v64.0 — Nowa mapa: prawdziwy teren, mgła, wyspy krain i zadania na mapie
+v64.1 — Mapa: trzy zakładki (Mapa lokalna, Świat, Zadania) i przejścia między nimi
 v63.0 — Nowe ludziki, zwierzęta i krainy, ładniejsza gra łowiecka
 v61.6 — Zbieranie roślin z dwóch pól, znacznik nad każdą rośliną
 v61.5 — Okno rozmowy z dużymi portretami

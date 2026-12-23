@@ -110,16 +110,16 @@
   const nazwaKrainy = id => (REGIONS[id] && REGIONS[id].name) || (S.maps[id] && S.maps[id].name) || id;
 
   /* ── Stan okna ─────────────────────────────────────────────────────── */
-  const ST = { wybor: null, otwarte: null, wyspa: null, zwiniete: false, ukonczone: false, ukryte: {}, kotwica: null };
+  const ST = { wybor: null, otwarte: null, wyspa: null, lok: null, zw: { world: false, local: false }, ukonczone: false, ukryte: {}, kotwica: null };
   let korzen = null, kartaEl = null;
 
   function zakladki(root) {
     const nav = el('nav', 'tabs40 mp64Tabs');
-    for (const [id, t] of [['local', 'Mapa lokalna'], ['world', 'Świat']]) {
+    for (const [id, t] of [['local', 'Mapa lokalna'], ['world', 'Świat'], ['zadania', 'Zadania']]) {
       const b = el('button', mapTab === id ? 'on' : '', t);
       b.type = 'button';
       b.setAttribute('aria-pressed', mapTab === id ? 'true' : 'false');
-      b.onclick = () => { mapTab = id; ST.wybor = null; rysuj(); };
+      b.onclick = () => { mapTab = id; ST.wybor = null; if (id === 'local') ST.lok = null; rysuj(); };
       nav.append(b);
     }
     root.append(nav);
@@ -133,15 +133,16 @@
 
   /* ── Mapa lokalna ───────────────────────────────────────────────────── */
   function lokalna(root, bok) {
-    const m = map(), id = S.map, img = obrazy(id);
-    const info = el('div', 'mp64Info', `<span><b>${esc(m.name || nazwaKrainy(id))}</b> · ${esc(timeText())}</span>`);
+    const id = ST.lok && S.maps[ST.lok] && ST.lok !== S.map ? ST.lok : S.map, tu = id === S.map, m = S.maps[id], img = obrazy(id);
+    const info = el('div', 'mp64Info', `<span><b>${esc(tu ? m.name || nazwaKrainy(id) : nazwaKrainy(id))}</b> · ${tu ? esc(timeText()) : 'podgląd'}</span>`);
     const akt = aktywne();
-    const zl = el('button', 'zkLink mp64Zad', 'Zadania (' + akt.length + ')');
-    zl.type = 'button'; zl.onclick = () => { mapTab = 'world'; ST.zwiniete = false; rysuj(); };
-    info.append(zl); root.append(info);
+    if (!tu) { const w = el('button', 'zkLink mp64Zad', 'Wróć tam, gdzie jesteś'); w.type = 'button'; w.onclick = () => { ST.lok = null; ST.wybor = null; rysuj(); }; info.append(w); }
+    root.append(info);
     const box = el('div', 'mp64Mapa'); box.style.aspectRatio = m.w + ' / ' + m.h;
-    if (!img) { // obóz i mapy bez obrazu terenu: dawna mapa
-      const stara = el('div', 'mp64Stara'); root.append(stara); localMapPanel(stara); return;
+    if (!img) { // obóz i mapy bez obrazu terenu: dawna mapa (tylko tam, gdzie jesteś)
+      if (tu) { const stara = el('div', 'mp64Stara'); root.append(stara); localMapPanel(stara); }
+      else root.append(el('p', 'mp64Hint', 'Tej krainy nie da się jeszcze pokazać na mapie.'));
+      return;
     }
     const cv = el('canvas', 'mp64Teren'); cv.width = img.lok.width; cv.height = img.lok.height;
     cv.getContext('2d').drawImage(img.lok, 0, 0); cv.setAttribute('aria-hidden', 'true');
@@ -163,6 +164,7 @@
       const p = znak(kl, glif, opis); p.style.left = proc(x, m.w); p.style.top = proc(y, m.h);
       p.onclick = () => { ST.wybor = karta; pokazKarte(); warstwa.querySelectorAll('.sel').forEach(s => s.classList.remove('sel')); p.classList.add('sel'); };
       if (ST.wybor && ST.wybor.klucz === karta.klucz) p.classList.add('sel');
+      if (karta.zad) p.dataset.zad = karta.zad;
       warstwa.append(p); return p;
     };
     // podpisy budynków (wieś)
@@ -176,7 +178,7 @@
       const d = droga(id, q.cel.region); if (d && d[1]) (doCelu[d[1]] = doCelu[d[1]] || []).push(q);
     }
     if (!ST.ukryte.wyj) for (const e of m.exits || []) {
-      const ps = exitCells33(e), cx = ps.reduce((s, p) => s + p.x, 0) / ps.length, cy = ps.reduce((s, p) => s + p.y, 0) / ps.length;
+      const ps = exitCells33(e, m), cx = ps.reduce((s, p) => s + p.x, 0) / ps.length, cy = ps.reduce((s, p) => s + p.y, 0) / ps.length;
       const kier = cx <= 2 ? 'w' : cx >= m.w - 3 ? 'e' : cy <= 2 ? 'n' : 's';
       const zamk = REGIONS[e.to] && REGIONS[e.to].locked, cel = doCelu[e.to];
       const opis = cel ? 'Tędy do celu: ' + cel.map(q => q.def.tytul).join(', ') + '.' : zamk ? 'Brama zamknięta. Stolica będzie dalszym etapem.' : 'Wyjście. Wejdź na brzeg mapy, aby przejść.';
@@ -206,16 +208,20 @@
       pin(c.x, c.y, 'toku', q.nr, q.def.tytul, { klucz: 'q:' + q.id, n: q.def.tytul, tag: odkryte(id, c.x, c.y) ? 'Cel zadania' : 'Cel w nieodkrytym terenie', kol: '--mp-toku', t: Zadania.tekst(q.e), zad: q.id });
     }
     // wrogowie w zasięgu wzroku i Chaber
-    for (const e of m.enemies || []) if (!(e.hp <= 0) && typeof seenNow32 === 'function' && seenNow32(e)) {
+    for (const e of tu ? m.enemies || [] : []) if (!(e.hp <= 0) && typeof seenNow32 === 'function' && seenNow32(e)) {
       const p = el('span', 'mp64Kropka wrog' + (e.boss ? ' boss' : '')); p.title = e.name; p.style.left = proc(e.x, m.w); p.style.top = proc(e.y, m.h); warstwa.append(p);
     }
     const kon = S.p.horse;
     if (kon && kon.map === id && !mounted()) { const p = el('span', 'mp64Kropka kon'); p.title = 'Chaber'; p.style.left = proc(kon.x, m.w); p.style.top = proc(kon.y, m.h); warstwa.append(p); }
-    const a = hero(), ty = el('span', 'mp64Ty'); ty.title = 'Ty'; ty.style.left = proc(a.x, m.w); ty.style.top = proc(a.y, m.h); warstwa.append(ty);
+    if (tu) { const a = hero(), ty = el('span', 'mp64Ty'); ty.title = 'Ty'; ty.style.left = proc(a.x, m.w); ty.style.top = proc(a.y, m.h); warstwa.append(ty); }
     box.append(legenda([['nowe', 'Nowe'], ['toku', 'W toku'], ['usl', 'Usługi'], ['lud', 'Ludzie'], ['wyj', 'Wyjścia'], ['nazwy', 'Nazwy']]));
+    if (ST.otwarte) warstwa.querySelectorAll('.mp64Pin').forEach(p => { if (p.dataset.zad === ST.otwarte) p.classList.add('sel'); });
     root.append(box);
     kartaEl = el('div', 'mp64Karta'); bok.append(kartaEl);
     pokazKarte();
+    const tutaj = akt.filter(q => q.cel && q.cel.region === id);
+    const lista = listaZadan(tutaj, 'Zadania w tej krainie', 'local');
+    if (poziomo()) bok.append(lista); else box.append(lista);
   }
   function legenda(lista) {
     const l = el('div', 'mp64Leg');
@@ -235,7 +241,7 @@
     k.append(el('div', 'mp64KartaTop', `<b>${esc(w.n)}</b><span style="color:var(${w.kol})">${esc(w.tag)}</span>`));
     k.append(el('p', '', esc(w.t)));
     const rz = el('div', 'mp64Btns');
-    if (w.zad) { const b = el('button', 'b40 p', 'Pokaż zadanie'); b.type = 'button'; b.onclick = () => { mapTab = 'world'; ST.otwarte = w.zad; ST.kotwica = w.zad; ST.zwiniete = false; ST.wybor = null; rysuj(); }; rz.append(b); }
+    if (w.zad) { const b = el('button', 'b40 p', 'Pokaż zadanie'); b.type = 'button'; b.onclick = () => { ST.otwarte = w.zad; ST.kotwica = w.zad; ST.zw.local = false; ST.wybor = null; rysuj(); }; rz.append(b); }
     if (w.wyjscie) { const b = el('button', 'b40', 'Pokaż na mapie świata'); b.type = 'button'; b.onclick = () => { mapTab = 'world'; ST.wyspa = w.wyjscie; ST.wybor = null; rysuj(); }; rz.append(b); }
     if (rz.children.length) k.append(rz);
   }
@@ -301,7 +307,7 @@
       const p = znak('toku', q.nr, q.def.tytul);
       p.style.left = ((cx + fx * w) / SW * 100) + '%'; p.style.top = ((cy + fy * h) / SH * 100) + '%';
       if (ST.otwarte === q.id) p.classList.add('sel'); else if (ST.otwarte) p.classList.add('przyg');
-      p.onclick = () => { ST.otwarte = q.id; ST.kotwica = q.id; ST.zwiniete = false; rysuj(); };
+      p.onclick = () => { ST.otwarte = q.id; ST.kotwica = q.id; ST.zw[mapTab === 'local' ? 'local' : 'world'] = false; rysuj(); };
       warstwa.append(p);
     }
     root.append(box);
@@ -312,39 +318,42 @@
       k.append(el('p', '', esc(r.desc)));
       for (const q of akt.filter(q => q.cel && q.cel.region === ST.wyspa)) {
         const b = el('button', 'zkLink mp64KZad', esc(q.nr + '. ' + q.def.tytul)); b.type = 'button';
-        b.onclick = () => { ST.otwarte = q.id; ST.kotwica = q.id; ST.zwiniete = false; ST.wyspa = null; rysuj(); };
+        b.onclick = () => { ST.otwarte = q.id; ST.kotwica = q.id; ST.zw[mapTab === 'local' ? 'local' : 'world'] = false; ST.wyspa = null; rysuj(); };
         k.append(b);
       }
       bok.append(k);
     }
     // lista zadań: w pionie panel na mapie, w poziomie kolumna obok
-    const lista = listaZadan(akt);
+    const lista = listaZadan(akt, 'Zadania', 'world');
     if (poziomo()) bok.append(lista); else box.append(lista);
   }
-  function listaZadan(akt) {
-    const L = el('section', 'mp64Lista' + (ST.zwiniete && !poziomo() ? ' zw' : ''));
-    const gl = el('button', 'mp64ListaGl', `<span>Zadania (${akt.length})</span><em>${poziomo() ? '' : ST.zwiniete ? 'Rozwiń ▴' : 'Zwiń ▾'}</em>`);
-    gl.type = 'button'; gl.setAttribute('aria-expanded', ST.zwiniete ? 'false' : 'true');
-    gl.onclick = () => { if (poziomo()) return; ST.zwiniete = !ST.zwiniete; rysuj(); };
+  // Lista zadań: tryb 'world' i 'local' = panel na mapie (w pionie zwijany), 'zadania' = pełna zakładka.
+  function listaZadan(akt, tytul, tryb) {
+    const panel = tryb !== 'zadania' && !poziomo(), zw = panel && ST.zw[tryb];
+    const L = el('section', 'mp64Lista' + (tryb === 'zadania' ? ' pelna' : '') + (zw ? ' zw' : ''));
+    const gl = el('button', 'mp64ListaGl', `<span>${esc(tytul)} (${akt.length})</span><em>${panel ? (zw ? 'Rozwiń ▴' : 'Zwiń ▾') : ''}</em>`);
+    gl.type = 'button'; gl.setAttribute('aria-expanded', zw ? 'false' : 'true');
+    gl.onclick = () => { if (!panel) return; ST.zw[tryb] = !ST.zw[tryb]; rysuj(); };
     L.append(gl);
-    if (ST.zwiniete && !poziomo()) return L;
+    if (zw) return L;
     const tresc = el('div', 'mp64ListaTresc'); L.append(tresc);
-    if (window.Zadania && S.slawa) {
+    if (tryb !== 'local' && window.Zadania && S.slawa) {
       const s = S.slawa.pkt, nx = Zadania.PROGI.find(([p]) => p > s);
       tresc.append(el('div', 'mp64Slawa', `<b>Sława</b> ${esc(Zadania.tytul(s))} <em>${s}${nx ? ' / ' + nx[0] : ''}</em>`));
     }
-    if (!akt.length) tresc.append(el('p', 'mp64Hint', 'Nie masz zadań w toku. Rozmawiaj z ludźmi, zielony znacznik nad głową oznacza coś nowego.'));
-    for (const q of akt) tresc.append(wiersz(q, true));
+    if (!akt.length) tresc.append(el('p', 'mp64Hint', tryb === 'local' ? 'Żadne z Twoich zadań nie prowadzi do tej krainy.' : 'Nie masz zadań w toku. Rozmawiaj z ludźmi, zielony znacznik nad głową oznacza coś nowego.'));
+    for (const q of akt) tresc.append(wiersz(q, true, tryb));
+    if (tryb === 'local') return L;
     const uk = window.Zadania ? Zadania.lista().filter(q => q.e && q.e.koniec) : [];
     if (uk.length) {
       const b = el('button', 'zkLink mp64Uk', 'Ukończone (' + uk.length + ') ' + (ST.ukonczone ? '▾' : '▸')); b.type = 'button';
       b.onclick = () => { ST.ukonczone = !ST.ukonczone; rysuj(); };
       tresc.append(b);
-      if (ST.ukonczone) for (const q of uk) tresc.append(wiersz(q, false));
+      if (ST.ukonczone) for (const q of uk) tresc.append(wiersz(q, false, tryb));
     }
     return L;
   }
-  function wiersz(q, aktywne) {
+  function wiersz(q, aktywne, tryb) {
     const otw = ST.otwarte === q.id;
     const w = el('div', 'mp64Q' + (otw ? ' otw' : '') + (aktywne ? '' : ' done'));
     w.dataset.q = q.id;
@@ -362,11 +371,11 @@
       s.append(el('p', 'mp64QKto', `Zleca: ${esc(q.def.kto)} · ${esc(q.def.gdzie)}`));
       const h = (q.z && q.z.hist) || [];
       if (h.length) { const ul = el('ul', 'mp64QHist'); for (const x of h.slice(-4)) ul.append(el('li', '', (x.d ? '<b>Dzień ' + x.d + '.</b> ' : '') + esc(x.t))); s.append(ul); }
-      if (aktywne && q.cel && q.cel.region === S.map) {
-        const b = el('button', 'b40 p', 'Pokaż na mapie lokalnej'); b.type = 'button';
-        b.onclick = () => { mapTab = 'local'; ST.wybor = null; rysuj(); };
-        s.append(b);
-      }
+      const rz = el('div', 'mp64Btns');
+      const idz = (tab, lok) => { mapTab = tab; ST.lok = lok || null; ST.otwarte = q.id; ST.kotwica = q.id; ST.wybor = null; if (tab === 'world') ST.wyspa = null; ST.zw[tab === 'local' ? 'local' : 'world'] = false; rysuj(); };
+      if (aktywne && q.cel && tryb !== 'world') { const b = el('button', 'b40 p', 'Pokaż na mapie świata'); b.type = 'button'; b.onclick = () => idz('world'); rz.append(b); }
+      if (aktywne && q.cel && tryb !== 'local' && S.maps[q.cel.region]) { const b = el('button', 'b40' + (tryb === 'world' ? ' p' : ''), 'Pokaż na mapie lokalnej'); b.type = 'button'; b.onclick = () => idz('local', q.cel.region); rz.append(b); }
+      if (rz.children.length) s.append(rz);
       w.append(s);
     }
     return w;
@@ -378,9 +387,12 @@
     const przew = korzen.querySelector('.mp64ListaTresc'), sc = przew ? przew.scrollTop : 0;
     korzen.replaceChildren();
     korzen.classList.toggle('swiat', mapTab === 'world');
+    korzen.classList.toggle('zad', mapTab === 'zadania');
     const lewa = el('div', 'mp64L'), bok = el('div', 'mp64Bok');
-    zakladki(poziomo() ? bok : lewa);
-    if (mapTab === 'world') swiat(lewa, bok); else lokalna(lewa, bok);
+    zakladki(poziomo() && mapTab !== 'zadania' ? bok : lewa);
+    if (mapTab === 'world') swiat(lewa, bok);
+    else if (mapTab === 'zadania') { const akt = aktywne(); lewa.append(listaZadan(akt, 'W toku', 'zadania')); }
+    else lokalna(lewa, bok);
     korzen.append(lewa, bok);
     const t = korzen.querySelector('.mp64ListaTresc');
     if (t) {
@@ -392,7 +404,7 @@
   mapPanel = function (d) {
     korzen = el('div', 'mp64'); korzen.dataset.kol = 'l';
     d.append(korzen);
-    if (mapTab !== 'world') mapTab = 'local';
+    if (mapTab !== 'world' && mapTab !== 'zadania') mapTab = 'local';
     rysuj();
   };
   // Obrót ekranu albo zmiana motywu przy otwartym oknie: układ od nowa.
@@ -401,10 +413,10 @@
   Hooks.wrap('panel', function (next, type, opt) {
     if (type === 'quest') { // dziennik = lista zadań na mapie świata
       if (busy || !S) return;
-      mapTab = 'world'; ST.zwiniete = false; ST.otwarte = null;
+      mapTab = 'zadania'; ST.otwarte = null;
       return next('map', opt);
     }
-    if (type === 'map') { ST.wybor = null; ST.wyspa = null; ST.otwarte = null; ST.ukonczone = false; }
+    if (type === 'map') { ST.wybor = null; ST.wyspa = null; ST.otwarte = null; ST.lok = null; ST.ukonczone = false; }
     const r = next(type, opt);
     if (type === 'map' && $('dialogTitle')) $('dialogTitle').textContent = 'Mapa';
     return r;
