@@ -140,3 +140,5 @@ Przeszywanica: `EQ_przeszywanica` (Gemini usuwa postać z `giermek_przeszywanica
 **Kaptur, szyja (Arek, 23.12, 14:04):** Arek woli widoczną szyję. Z warstwy `EQ_kaptur_przod` zdjęte ciemne wnętrze tam, gdzie na `giermek_kaptur_1` widać skórę szyi i żuchwy (y 60–140), poszarpane brzegi wygładzone.
 
 **Kaptur, wersja Arka (23.12, 14:10):** `warstwy/glowa-kaptur.png` poprawiona ręcznie przez Arka (szyja widoczna, czyste brzegi). Ostateczna.
+
+**Czepiec (23.12, 15:30, sposób Arka):** jeden obraz z dwiema wersjami obok siebie: ikona z wnętrzem (lewa) i „przód” z pustym otworem (prawa). Prawą przesunąłem na głowę łysego (dx −36, dy +1, dopasowanie do obrysu głowy). Działa bez obrazu na giermku, bo Gemini trzymał rozmiar głowy. `warstwy/glowa-czepiec.png`, `eq/czepiec.png`, `podglad/karta-czepiec.png`.
