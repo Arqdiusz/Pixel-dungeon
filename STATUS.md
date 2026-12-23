@@ -2,8 +2,9 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v63.0)
+## Status (v65.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
+v65.0 (`karta-v65.js`, `karta-v65.css`, projekt `design/eq-karty/`): karta przedmiotu „C Szuflada” (mała karta od dołu Ekwipunku, „Więcej” = pełna karta z dużym obrazem, cechami i porównaniem, przy założonym „Lepsze w sakwie i jukach”), pasek cech, ▲ na slotach, „Zamień na…”, filtr sakwy, przedmiot fabularny → zakładka Zadania na mapie i powrót, okna z zakładkami bez dużego tytułu. Gra docelowo tylko w pionie (decyzja Arka 24.12). Stara karta `itemCard()` z `eq-v40.js` zostaje dla worka z łupem i innych miejsc poza Ekwipunkiem.
 Znane błędy i braki: Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
 Znane braki v43: ikony punktów są małe przy oddalonym widoku, skóry tylko do sprzedaży, łuk jeszcze nie działa w walce.
@@ -59,6 +60,8 @@ Krainy prologu i nowa wieś (v58.0, 22.12, wdrożone): `kraina-v58.js` (Wilczy t
 Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na zegarze losowymi ścieżkami koło domu (NPC z usługami 2 pola, przechodnie 4, wrogowie 4, Brunon 2), krok gracza nie przesuwa już świata. Przez NPC można przejść (`heroBlocked`). Kropki nad NPC z usługami i zadaniami (lista `AKTYWNI`): zielona = coś nowego, żółta = usługi albo przypomnienie zadania (pamięć `S.npc59`). Do oceny Arka: tempo (stałe `NPC`, `WROG` na górze pliku) i lista osób z kropkami.
 
 ## Do zrobienia
+
+**Karta przedmiotu C** (v65.0, `karta-v65.js`): przenieść tę samą pełną kartę do worka z łupem, obozu i juk przy Chabrze (tam nadal stara `itemCard()`); grupa „Materiały” w filtrze sakwy, gdy wejdą materiały na ulepszenia; zestaw w pełnej karcie ma ciasny nagłówek.
 **Prolog na nowych krainach** (po v58.0): sceny według `design/PROLOG.md` (ucieczka Basiora do jamy, wypadek kupca, przysięga, wybór sprzętu i kopiec przy zasadzce), szybka podróż od kamieni milowych.
 
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.

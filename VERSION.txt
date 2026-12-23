@@ -1,3 +1,4 @@
+v65.0 — Nowa karta przedmiotu i wygodniejszy Ekwipunek
 v64.1 — Mapa: trzy zakładki (Mapa lokalna, Świat, Zadania) i przejścia między nimi
 v63.0 — Nowe ludziki, zwierzęta i krainy, ładniejsza gra łowiecka
 v61.6 — Zbieranie roślin z dwóch pól, znacznik nad każdą rośliną

@@ -11,6 +11,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v65.0 — Nowa karta przedmiotu i wygodniejszy Ekwipunek ✅
+
+**Data:** 2026-12-24
+
+- Karta przedmiotu „C Szuflada” (projekt `design/eq-karty/`, wybór Arka): mała karta wysuwa się od dołu Ekwipunku, a giermek, sloty i pasek cech zostają widoczne. Slot, w który trafi rzecz, mruga, a pasek cech pokazuje zmianę (np. Siła 6 → 7). Dotknięcie innej rzeczy od razu podmienia kartę.
+- „Więcej” otwiera pełną kartę pod zakładkami: duży obraz (broń po skosie), nazwa, rodzaj i rzadkość, wymagania i waga, cechy z różnicą do założonej rzeczy, „Po założeniu”, opis i zestaw. Przy założonej rzeczy jest „Lepsze w sakwie i jukach”: przy każdej cesze widać rzecz, która ją podniesie. Ten sam układ ma broń, strój, jadło, mikstury i przedmioty fabularne.
+- Ekwipunek: pasek cech pod zakładkami, zielona strzałka na slocie, gdy w sakwie albo jukach leży coś lepszego, lista „Zamień na…” z „Załóż” jednym dotknięciem, filtr sakwy i juk (Wszystko, Oręż i strój, Mikstury, Jadło), większe sloty i ikony.
+- Przedmiot fabularny: przycisk „Pokaż zadanie” otwiera zakładkę Zadania na mapie z rozwiniętym zadaniem, a przycisk „Wróć do ekwipunku” prowadzi z powrotem.
+- Okna z zakładkami (Postać, Ekwipunek, Chaber, Mapa) bez dużego tytułu: zakładki stoją na górze obok krzyżyka i zostają widoczne przy przewijaniu.
+- Pliki: `assets/js/inventory/karta-v65.js`, `assets/css/karta-v65.css` (ładowane po `eq-v40.js` i `mapa-v64.js`). Logika przedmiotów bez zmian.
+
 ## v64.0 — Nowa mapa i zadania na mapie ✅
 
 **Data:** 2026-12-23
