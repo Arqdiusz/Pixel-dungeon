@@ -5,6 +5,107 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v60.6 — Kronika bez zaznaczania, łagodne przewijanie okien, jedna oprawa przycisków ✅
+
+**Data:** 2026-12-23
+
+Prośby Arka (zrzuty z telefonu).
+- Przytrzymanie strzałki na telefonie potrafiło zaznaczyć tekst kroniki i zablokować grę. Cały HUD ma teraz `user-select:none` i wyłączone menu długiego dotknięcia (`zlota-v57.css`).
+- Przewinięte okno (np. Ekwipunek): treść znika łagodnie pod nagłówkiem (ok. 60 px przejścia) zamiast ostrego cięcia. Maska CSS na `#dialogBody` z płynnym wejściem (`--zkf`), włączana klasą `zkPrzew` przy przewinięciu (`zlota-v57.js`); suwak przewijania zostaje w pełni widoczny. Bez zmian w rozmowie i w szerokich oknach poziomu.
+- Krzyżyk zamykania wszędzie ten sam: ośmiokąt ze złotą linią z okien także na kartach (`.c39 .x39`, karty wroga i postaci).
+- Strzałki ruchu i przyciski akcji pod oknem gry w oprawie krzyżyka: ścięte rogi i cienka złota linia (`clip-path`), wciśnięcie przyciemnia tło. Jasny i ciemny motyw, pion i poziom sprawdzone zrzutami. Test `tools/test-gra.py`: 30/30.
+
+## v60.5 — Przybliżenie tylko ×1 i ×2 ✅
+
+**Data:** 2026-12-22
+
+- Decyzja Arka: zostają dwa poziomy przybliżenia. Nowy ×1 (domyślny) = dawne ×2 (18 pól w szerokości okna gry), nowy ×2 = dawne ×3 (12 pól). Dawny najdalszy widok (26 pól) usunięty.
+- Zapis ustawienia: numery 0 i 1 bez zmian, więc dawne ×3 i ×2 zostają tym samym widokiem; zapisany dawny ×1 przechodzi na nowy ×1 (`layout-v38.js`). Licznik na ikonie z `Zoom38` (`ui-v39.js`), klawisz [Z] przełącza ×1 ↔ ×2.
+
+## v60.4 — Galop nie staje przy mijanych NPC ✅
+
+**Data:** 2026-12-22
+
+- Pomiar jazdy konno po wsi (stęp i galop, przytrzymana strzałka, procesor spowolniony 6×): wydajność jak pieszo po v60.1–v60.2 (klatka ~18 ms, bez klatek >100 ms), bo poprawki z `wydajnosc-v61.js` obejmują też ruch konno.
+- Znaleziony błąd: w galopie każde przejście obok NPC (`important()` w `travel-v36.js`) zrzucało do stępa i przerywało trzymaną strzałkę. Od v59 NPC chodzą po wsi i da się przez nich przejechać, więc galop stawał co chwilę. Teraz NPC galopu nie przerywają; nadal zatrzymują go łup na ziemi i wyjście z mapy.
+- Wynik: galop przez wieś 6 pól na 0,5 s bez zatrzymań (wcześniej stawał po 1–3 polach). Test `tools/test-gra.py`: 30/30.
+
+## v60.3 — Numer wersji na ekranie startowym aktualizuje się sam ✅
+
+**Data:** 2026-12-22
+
+- Ekran startowy pokazywał na sztywno „Wersja 40”. Teraz `tools/bump-version.py` czyta pierwszą linię `VERSION.txt` („vXX.Y — opis”) i wpisuje ją do `<meta name="wersja">` w `game.html` oraz do tytułu karty (`game.html`, `index.html`). `eq-v40.js` pokazuje „Wersja XX.Y” i „Nowość w wersji XX.Y: opis”. Napis „Etap 2 · Brunon i kielich” usunięty (nieaktualny po Prologu v2).
+- Przy wdrożeniu: najpierw `VERSION.txt`, potem `python3 tools/bump-version.py`.
+
+## v60.2 — Kamera bez przeliczania układu, wieś rysowana tylko w oknie gry ✅
+
+**Data:** 2026-12-22
+
+Dalsza optymalizacja po v60.1 (prośba Arka).
+- Kamera (`ui-v39.js`, `layout-v38.js`): w każdej klatce czytała położenie 3–5 elementów strony (`getBoundingClientRect`), co wymuszało przeliczenie układu; połowa czasu rysowania planszy szła na kamerę. Teraz skala z `camScale38()`, wysokość okna gry z pamięci (`VH()` + obramowanie liczone raz), oś tury czytana tylko w walce. Położenie kamery bez zmian (sprawdzone).
+- Wieś (`village-v41.js`): zwierzęta, przechodnie, pranie, dym z kominów, poświata okien i błyski wody rysowane tylko w oknie gry (+2 kafle zapasu), dotąd na całej mapie 48×48. Ruch zwierząt liczony jak dawniej.
+- Wynik (procesor spowolniony 6×, marsz po wsi): czas rysowania planszy −40% (3,1 s → 1,85 s na 12 s marszu), czas kroku −45%. Test `tools/test-gra.py`: 30/30.
+
+## v60.1 — Płynny chód i mniejsze zużycie procesora ✅
+
+**Data:** 2026-12-22
+
+Zgłoszenie Arka: gra się zacina, a przy trzymanej strzałce bohater potrafi stanąć. Pomiar (Playwright, wieś, przytrzymana strzałka, procesor spowolniony 6×, jak słabszy telefon): jeden krok wywoływał 4–5 przerysowań paneli, 2 zapisy do localStorage (stan i 5 kopii do cofania), po 2 rysowania planszy na każde przerysowanie i wymuszone przeliczanie układu strony przy każdym odczycie rozmiaru okna gry. Krok kosztował ok. 300 ms przy rytmie 155 ms. Do tego spacer NPC (v59) rysował planszę w każdej klatce, także gdy bohater stoi.
+- Nowy plik `assets/js/core/wydajnosc-v61.js` (ładowany ostatni):
+  - jeden krok = jedno przerysowanie paneli i jedno rysowanie planszy (wywołania w trakcie `move()` zbierane i wykonywane raz na końcu, rysowania wewnątrz `render()` łączone w jedno);
+  - zapis w marszu odkładany o 0,7 s (każdy kolejny krok przesuwa termin), każdy inny zapis od razu dopisuje odłożony, przy zamknięciu, przeładowaniu i schowaniu karty zapis leci natychmiast;
+  - `VW()`/`VH()` z pamięci (`ResizeObserver`), bez wymuszania układu strony;
+  - sam spacer NPC rysowany ok. 30 razy na sekundę (chód bohatera nadal w każdej klatce).
+- Klawisze (`init-02.js`): puszczenie innej strzałki niż ta, w którą idziesz, już nie zatrzymuje marszu (wcześniej np. strzałka w dół wciśnięta przed puszczeniem prawej zatrzymywała chód). Po puszczeniu bieżącej idziesz w poprzednio wciśniętą. Klawisz wciąż trzymany po scenie, oknie albo zdarzeniu rusza dalej sam. Utrata fokusu okna zatrzymuje marsz.
+- `render-1.js`: `matchMedia` w pętli postaci sprawdzane tylko przy trafieniu.
+- Wynik (to samo spowolnienie 6×): średnia klatka 129 ms → 20 ms, klatek powyżej 100 ms 36 → 0, kroków wolniejszych niż 250 ms 31 z 33 → 1 z 42; bezczynnie (sam spacer NPC) rysowań planszy 252 → 100 na 5 s. Test `tools/test-gra.py`: 30/30.
+
+## v60.0 — Prolog v2, kraina 1: Basior, krwawienie, wóz kupca, nóż i tarcza u Brunona ✅
+
+**Data:** 2026-12-22
+
+Pierwszy krok wdrożenia Prologu v2 (`design/PROLOG.md`, sceny 3–5). Nowy plik `assets/js/story/prolog-v60.js`.
+- **Wataha**: obok trzech wilków stoi Basior, szef watahy (nowy typ wroga, większy i siwy wilk). Stoi dwa pola dalej, więc szeroki zamach Dobromira go nie sięga. Jego pierwszy cios zawsze trafia i nakłada na Dobromira **krwawienie**. Rundę później Basior ucieka do wilczej jamy (nie ginie; wróci w zadaniu kupca). Stan: `S.prologue.basior` (`walka` → `jama`).
+- **Krwawienie**: efekt w `a.effects` (`krwawi60`). W walce −2 HP na rundę, poza walką −1 HP co 6 kroków (nie niżej niż 40). Przed napadem Brunona rana „znów się otwiera” zamiast dawnego bełtu (Dobromir nadal ma najwyżej 35 HP).
+- **Po walce**: Basior znika w jamie, „Herszt bez psów to już tylko pies.” Giermek widzi krew, Dobromir odmawia flaszki i tłumaczy pas: z pasa pije się w walce bez utraty tury.
+- **Wóz za mostkiem**: woźnica to Kupiec Wojciech z Brzezin (na mapie przy wozie). Wóz rozbiła banda Brunona (młot, zez, czterech ludzi). Pomoc kosztuje 10 STA giermka i 20 minut, daje miksturę staminy i **ukrytą** flagę `S.flags.kupiec60`. Przy wyborze gracz nie wie o nagrodzie.
+- **Brzeziny**: przy pierwszej rozmowie kupiec poznaje giermka. Kto pomógł, ten ma u niego stałą zniżkę 20% (żelazo dla Gniewosza, wstążka dla Jagny); kto nie pomógł, słyszy „A, to ty. Pamiętam.”
+- **Nowy zestaw startowy** (decyzja Arka 22.12: kij wypada): miecz treningowy, łatana tunika, portki, trzewiki, pas z dwiema flaszkami i **nóż jako broń podręczna**. Nowe miejsce „Podręczna” w ekwipunku (pod pierścieniem), ikona noża (`--pg-noz-…` w `theme.css`). Stare zapisy dostają nóż (`S.flags.noz60`). Okazja w walce dojdzie w następnym kroku.
+- **Tarcza Dobromira u Brunona** (decyzja Arka 22.12): Dobromir rani Brunona, ale ten ucieka z tarczą mistrza. Do juków jadą miecz, hełm i napierśnik; Tarcza Rodu leży przy Brunonie w jego obozie, obok kielicha. Nowe kwestie w pożegnaniu („Tarczę ten pies zabrał… Odbierz mu ją kiedyś.”) i w starcie z pominiętym samouczkiem. Scena Mateusza z tarczą pojawi się więc dopiero, gdy giermek ją odbije (do dopracowania).
+- Rysunek wroga: typ z polem `beast` i wygląd z wroga (`e.bestia`) w `personOf` (`chars-v39.js`, `chars-cialo.js`).
+- Test: `tools/test-gra.py` 30/30, scena prologu `.scratch/p60/test.js`, zero błędów w konsoli.
+
+## v59.0 — spokojny ruch postaci, przenikanie przez NPC, kropki statusu ✅
+
+**Data:** 2026-12-22
+
+- Nowy `assets/js/world/ruch-v59.js`: NPC i wrogowie chodzą cały czas, także gdy stoisz (wraca ruch na zegarze, który v38 zastąpił ruchem „krok za krok”). Każda postać ma własny rytm: wybiera losowe pole koło domu, idzie do niego spacerem (krok co 1,3–2 s, wolna animacja kroku), staje na kilka sekund i czasem się rozgląda. Gdy stoisz obok NPC, NPC czeka na rozmowę.
+- Kupiec, kowal, zielarka, łowczy, ksiądz, Bogna i Jagna kręcą się przy swoich domach (2 pola od domu), przechodnie chodzą szerzej (4 pola). Wrogowie patrolują losowe ścieżki koło swojego miejsca (Brunon 2 pola, reszta 4), trochę żwawiej, i po każdym kroku sprawdzają, czy Cię widzą.
+- Świat stoi w walce, w rozmowie, w oknach i scenach. Krok gracza już nie przesuwa NPC i wrogów.
+- Przez NPC można przejść na wylot (pieszo i konno). Blokują tylko przeszkody i wrogowie. Rozmowa działa też, gdy stoisz na polu NPC; przy kilku osobach obok najpierw ta na Twoim polu, potem ta, na którą patrzysz.
+- Kropki nad głowami NPC z usługami i zadaniami: zielona (pulsuje) = coś nowego (jeszcze nie rozmawiałeś albo zadanie przy tej osobie ruszyło od ostatniej rozmowy), żółta = zwykłe usługi albo przypomnienie bieżącego kroku zadania. Pamięć rozmów w zapisie: `S.npc59`. Kolory `--npc-kropka-…` w `theme.css`.
+
+## v58.0 — krainy prologu i nowa wieś Brzeziny w grze ✅
+
+**Data:** 2026-12-22
+
+- Nowy `assets/js/world/kraina-v58.js`: dwie krainy prologu ze szkicu `design/kraina-prologu/` jako mapy tekstowe w stylu B (teren pikselem 4 px, ściana ziemi nad przepaścią, ciepły filtr). **Wilczy trakt** (`road1`, 56×30): polana z jamą wilków na północy, strumień z mostkiem, wóz kupca przed granicą. **Kamienny zakręt** (`road3`, 48×34): zakręt z głazami, stary dąb i kopiec przy zasadzce, ścieżka na północ do obozu Brunona (Las zbójców), na wschodzie Brzeziny. Na każdej kamień milowy (pod późniejszą szybką podróż).
+- Stara środkowa droga `road2` znika. Kolejność prologu: wilki → kupiec z wozem → przejście do krainy 2 → zbóje Brunona. Wilki i zbóje stają na wolnych polach obok bohatera.
+- Wieś Brzeziny w nowym układzie ze szkicu E0 (wyspa w pustce) i stylu B: domy w rzucie ¾ z kreską, cienie, ciepły filtr. Wejście z traktu od zachodu, młyn na wschodzie, łąki na południu, stolica na północy.
+- Mapa świata: Wilczy trakt, Kamienny zakręt, Brzeziny w jednym rzędzie; las na północ od Kamiennego zakrętu, młyn na wschód od wsi.
+- Migracja zapisów (`upgradeState58`, `m.v41rev=58`): drogi przebudowane, bohater i koń przeniesieni na nowe pola, postacie, sady i ogródki wsi przesunięte razem z budynkami (`V41.przenies`), nowe wyjścia wsi, młyna i lasu. Kolory krain jako `--kr-…` w `theme.css` (grafika świata ta sama w obu motywach).
+- Sceny prologu na nowych mapach (wóz po wilkach, ucieczka Basiora, przysięga przy dębie) i grafiki postaci: osobno.
+
+## v57.1 — styl UI „Złota kuta” ✅
+
+**Data:** 2026-12-22
+
+- Nowa warstwa `assets/css/zlota-v57.css` (ładowana ostatnia) i `assets/js/ui/zlota-v57.js`: okna i karta walki w ramce SVG (ścięte rogi, podwójna złota linia, romby, ozdoba u góry), ośmiokątny krzyżyk zamykania.
+- Przyciski prostokątne; wybrany przycisk złoty zamiast czerwonego. Zakładki jako złote podkreślenie z rombem. Nagłówki krojem Cinzel.
+- Sloty i kafle ekwipunku: jedyną ramką jest delikatna kolorowa poświata poziomu. Paski na karcie postaci z ostrymi końcami. Klikalne napisy z kropkowym podkreśleniem.
+- Dymek podpowiedzi czytelny w jasnym motywie. Kolory `--zk-…` w `theme.css` (jasny i ciemny). Przyciski na planszy (HUD) bez zmian.
+- Projekt i podgląd: `design/ui-zlota-kuta/`, `design/KARTA-POSTACI.md`.
+
 ## v56.2 — jeden moduł ustawień i zapisu (localStorage) ✅
 
 **Data:** 2026-12-11

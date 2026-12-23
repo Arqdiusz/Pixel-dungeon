@@ -198,6 +198,8 @@ Edit this image. Keep the knight, his face, helmet, mail, surcoat, shield, sword
 
 **Skala (Arek 23.12):** giermek to też wielki chłop. Dorośli NPC mają mniej więcej jego wzrost (Dobromir: 165×330 natywnie wobec 107×319 giermka, wyższy tylko o hełm). Skalę ustala skrypt przy zejściu do siatki (`natyw(..., P=…)`), nie prompt. Wilk: wysokość do czubka uszu ok. 0,42 wzrostu Dobromira (jak w arkuszu stylu), czyli ok. 139 px (wilk szary 196×139).
 
+**Miny (okno rozmowy):** arkusz 3×2 z promptu ogólnego (`design/dialog-portrety/`) z załącznikami `<karta postaci>`, `portrety_brunon` (tylko wzór układu); wynik `portrety_<nazwa>`, cięcie `tnij.py` → `portrety/<nazwa>/`.
+
 ## 4. Co robi Claude po każdym obrazie
 
 1. Zapis w `zrodla/<nazwa>.png`, zejście do natywnej siatki pikseli (`design/wrogowie/skrypty/natyw.py`), odbicie w lewo.

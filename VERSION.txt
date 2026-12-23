@@ -1,1 +1,1 @@
-v56.2 — jeden moduł ustawień (localStorage)
+v60.6 — Kronika bez zaznaczania, łagodne przewijanie okien, jedna oprawa przycisków

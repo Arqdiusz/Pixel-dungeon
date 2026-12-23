@@ -2,12 +2,19 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v56.1)
+## Status (v60.6)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
 Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego w starym stylu lasu, skóry tylko do sprzedaży, łuk jeszcze nie działa w walce.
 v44 (`meals-v44.js`, `design/OBOZ.md`): posiłki z bonusem z ostatniego (do snu), przejedzenie od 3. posiłku dnia, 7 przepisów (część od Marty i Bartosza), gotowanie w panelu obozu, głód po dobie bez posiłku. Sakwa 8 i juki 16 miejsc (`S.p.juki`), stosy po 5, juki mieszczą broń. Walka: łyk z pasa bez tury, sakwa i zmiana broni za turę, juki tylko z siodła za turę. Mikstury bez zmian poza kosztem tury.
+v60.6: HUD bez zaznaczania tekstu, łagodne przejście pod nagłówkiem przewiniętego okna (`zkPrzew`), krzyżyk-ośmiokąt także na kartach, strzałki i przyciski akcji w oprawie krzyżyka (`zlota-v57.css`).
+v60.5: przybliżenie tylko ×1 (18 pól, domyślne) i ×2 (12 pól), `Zoom38` w `layout-v38.js`.
+v60.4: galop nie staje przy mijanych NPC (`important()` w `travel-v36.js` bez NPC).
+v60.3: numer i opis wersji na ekranie startowym z `VERSION.txt` (wpisuje `bump-version.py` do `<meta name="wersja">`).
+v60.2: kamera bez `getBoundingClientRect` w każdej klatce (`camScale38`), wieś rysuje ozdoby tylko w oknie gry (`V.okno`, `wOknie` w `village-v41.js`).
+v60.1 (`wydajnosc-v61.js`): płynny chód i mniej pracy procesora: jedno przerysowanie i jedno rysowanie planszy na krok, zapis w marszu odkładany o 0,7 s, rozmiar okna gry z pamięci, spacer NPC ~30 klatek/s; strzałki pamiętają kolejność wciśnięcia (puszczenie innej nie zatrzymuje marszu, trzymany klawisz rusza dalej po scenie).
+v60.0 (`prolog-v60.js`): Prolog v2 w krainie 1. Wataha z Basiorem (rani Dobromira, krwawienie, ucieka do jamy), rozmowa o pasie z flaszkami, wóz Kupca Wojciecha z ukrytą zniżką w Brzezinach. Start: miecz treningowy i nóż (nowe miejsce „Podręczna”). Tarcza Dobromira u Brunona (odzyskiwana w jego obozie); do juków miecz, hełm, napierśnik. Do poprawy: scena Mateusza z tarczą (dziś przy pierwszej rozmowie). Dalej: napad Brunona (podręczna i okazja), wybór broni i zbroi po zbirach, juki, zadanie „Stare graty” (plan w `design/PROLOG.md`, sekcja 7).
 v44.1: nowe dialogi prologu (cel podróży Dobromira, dzieci w księdze, kopiec pod dębem), także w wariancie z pominiętym tutorialem. Grób na mapie od v48.0 (trakt prologu).
 v45 (`dialog-v45.js`, `design/DIALOG.md`): okno rozmowy jako stały kadr na dole kolumny, kwestie jedna po drugiej (Dalej/Wstecz), lista odpowiedzi; przechwytuje `say/para/choices/progress`, więc obejmuje wszystkie sceny i NPC. Wybór odpowiedzi w pożegnaniu Dobromira (bez skutków).
 v46 (posiłki 2, `meals-v44.js`, `design/OBOZ.md`): nowe przepisy i składniki, bonus 24 h z obozu / 12 h na drogę (sen go nie kasuje), sytość z karami od 3 (−2/−3 odnawiania STA, −25%/−50% maks. STA, przy 5 brak odnawiania), przekąski z owoców i warzyw do 50% życia, dzikie zbiory co 3 dni, głodny nie leczy się przy żadnym odpoczynku. Suszone owoce usunięte (migracja).
@@ -39,10 +46,23 @@ v46.1 (test): układ poziomy na stronie `poziom.html` (`poziom.css`, `poziom.js`
 
 Spis postaci (19.12, dokument, bez zmian w grze): `docs/POSTACIE.md` opisuje wszystkie postacie, typy wrogów, losowanie wyglądu zbójów (`bandit(seed)`) i miejsca zapisu ustawień wyglądu. Znalezione przy okazji: wszyscy losowi zbóje i wilki mają to samo ziarno (`hash()` dostaje tekstowe id), a NPC typu 9 mają w rozmowie portret Kupca (szczegóły w rozdz. 12). Twarze w rozmowach będą później generowane na nowo z edytora lub generatora postaci (decyzja Arka), więc obu spraw nie poprawiamy bez osobnej prośby.
 
+Styl UI „Złota kuta” w grze (v57.1, 22.12, wdrożone): `assets/css/zlota-v57.css` (ładowany ostatni) + `assets/js/ui/zlota-v57.js` (ramki SVG okna, karty walki i krzyżyka, odświeżane przy zmianie rozmiaru i treści). Kolory `--zk-…` w `theme.css` (jasny i ciemny). Okna: ścięte rogi, podwójna złota linia, romby; przyciski prostokątne jak sztabki złota (aktywny = złoty zamiast wosku); zakładki jako złote podkreślenie z rombem; sloty i kafle: sama kolorowa poświata poziomu; paski karty z ostrymi końcami; nagłówki Cinzel; klikalne napisy z kropkowym podkreśleniem; dymek podpowiedzi czytelny w jasnym motywie. HUD (przyciski na planszy) bez zmian. Test 30/30. Projekt i podgląd: `design/ui-zlota-kuta/`.
+
+Krainy prologu i nowa wieś (v58.0, 22.12, wdrożone): `kraina-v58.js` (Wilczy trakt `road1` 56×30, Kamienny zakręt `road3` 48×34, mapy tekstowe ze szkicu `design/kraina-prologu/`, `road2` usunięta, `upgradeState58`), wieś Brzeziny w układzie ze szkicu E0 i stylu B (`village-v41.js`, `V41.przenies` przenosi stare współrzędne, `m.v41rev=58`). Wejście do wsi z zachodu z Kamiennego zakrętu, młyn na wschodzie, las (obóz Brunona) na północ od Kamiennego zakrętu. Po mapach da się chodzić; sceny prologu jeszcze w starej kolejności tylko tam, gdzie się zgadzała (wilki, wóz po wilkach, zbóje), dąb i kopiec stoją przy zasadzce.
+
+Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na zegarze losowymi ścieżkami koło domu (NPC z usługami 2 pola, przechodnie 4, wrogowie 4, Brunon 2), krok gracza nie przesuwa już świata. Przez NPC można przejść (`heroBlocked`). Kropki nad NPC z usługami i zadaniami (lista `AKTYWNI`): zielona = coś nowego, żółta = usługi albo przypomnienie zadania (pamięć `S.npc59`). Do oceny Arka: tempo (stałe `NPC`, `WROG` na górze pliku) i lista osób z kropkami.
+
 ## Do zrobienia
+**Prolog na nowych krainach** (po v58.0): sceny według `design/PROLOG.md` (ucieczka Basiora do jamy, wypadek kupca, przysięga, wybór sprzętu i kopiec przy zasadzce), las, młyn i łąki w stylu B, szybka podróż od kamieni milowych.
+
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
-**Grafiki prologu** (`design/prolog-grafiki/PLAN.md`, 22.12): Dobromir w prostym stroju (karta, ranny, szeroki zamach), wilki z Basiorem, Kupiec Wojciech z wozem. Prompty gotowe, czekają na obrazy Arka i 3 odpowiedzi (sekcja 6).
+**Grafiki prologu** (`design/prolog-grafiki/PLAN.md`, 23.12): gotowe Dobromir, wilk szary, Basior, Kupiec Wojciech (karta i 6 min). Czekają: miny Dobromira, Dobromir ranny, Wadera, Siwy, tła, szeroki zamach, rzeczy Dobromira do EQ, Chaber (C1–C2), mini chibi i wóz na mapie.
+**Prolog v2 jako samouczek** (`design/PROLOG.md`): kraina 1 w grze (v60.0). Następne: napad Brunona z bronią podręczną i okazją, wybór startowy, juki, „Stare graty” (kroki z sekcji 7); grafiki w osobnych wątkach (sekcja 6); plansze krain prologu: `design/kraina-prologu/`.
+
+**Karta postaci: format obrazów** (22.12, projekt bez zmian w grze): `design/KARTA-POSTACI.md`, artefakt [Karta postaci: format i prototyp](https://claude.ai/artifact/D3wzwzq6hDj2vEVLvnegL7). Propozycja: wszystkie karty 9:16, siatka 216×384, stopy y = 370, giermek 264 px, górne 24 px do ucięcia, popiersie 96×112 i twarz 36×36 z tej samej karty. Czeka na decyzję Arka (sekcja 8); potem dopasować prompty w PR #73, #74, #75.
+
+**Portrety do rozmów z mimiką** (23.12, projekt bez zmian w grze): `design/dialog-portrety/`, artefakt [Rozmowy: portrety z mimiką i okno dialogu](https://claude.ai/artifact/KcRaXKBCqRT4Hs8VN2cMJV). Brunon ma 6 min (arkusz Gemini pocięty na popiersia 96×112 i 144×168), prompt ogólny dla NPC z akapitem CHARACTER, Wybrane okno C (Arek 23.12): duże popiersia, Zbyszko po lewej (9 min, bazowa tunika), rozmówca po prawej, po wyborze odpowiedzi kwestia Zbyszka z pasującą miną. Następne: arkusze kolejnych NPC, potem wdrożenie w `dialog-v45`.
 
 **UI** (kroki w `design/KOLEJKA.md`, plan w `design/UKLAD.md`)
 - Zaakceptowane na telefonie: ciemny motyw (v46.3), układ automatyczny (v46.4), wyśrodkowanie kolumny (v46.6), ekrany poziome i zmiana układu (v46.7–v46.10).
@@ -61,7 +81,7 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 - Polowanie i zbieractwo (v43): przetestować i dostroić liczby.
 
 **Fabuła i zadania**
-- Bękarty Dobromira, romans (dziennik i sława od v49.0, rodzina z łaźni kroki 1–6 od v51.0, romans z Jagną i obiad u Bogny od v52.0, przysługi dla Jagny od v54.0, Jagna zostaje w Brzezinach od v55.0). Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) w `design/PROLOG.md`. Rzeczy po rycerzu wdrożone (v47.0). Następny krok: `design/KOLEJKA.md`.
+- Bękarty Dobromira, romans (dziennik i sława od v49.0, rodzina z łaźni kroki 1–6 od v51.0, romans z Jagną i obiad u Bogny od v52.0, przysługi dla Jagny od v54.0, Jagna zostaje w Brzezinach od v55.0). Ustalenia i kolejność prac w `design/ZARYS.md`, propozycje zadań w `design/ZADANIA.md`, dialogi prologu (wdrożone w v44.1) oraz projekt Prologu v2 jako samouczka (22.12, plan kroków 0–8) w `design/PROLOG.md`. Rzeczy po rycerzu wdrożone (v47.0). Następny krok: `design/KOLEJKA.md`.
 - Zadania: Miecz i Tarcza Dobromira, Skóra Alfy (wilk alfa), Trzewiki Gońca (eskorta Kupca).
 
 **Mechaniki**

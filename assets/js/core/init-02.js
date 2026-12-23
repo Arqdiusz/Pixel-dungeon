@@ -180,9 +180,13 @@ document.addEventListener('keydown', (e) => {
   if (DIRS[k]) {
     e.preventDefault();
     if (!e.repeat) {
+      wcisniete = wcisniete.filter((x) => x !== k).concat(k);
       lastStep = performance.now();
       heldDirection = fighting() ? null : DIRS[k];
       move(...DIRS[k]);
+    } else if (!heldDirection && !fighting() && canAct() && wcisniete.at(-1) === k) {
+      // v60.1: klawisz wciąż trzymany po scenie, oknie albo puszczeniu innej strzałki: idziemy dalej
+      heldDirection = DIRS[k];
     }
     return;
   }
@@ -203,8 +207,22 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// v60.1: kolejność wciśniętych strzałek. Puszczenie innej strzałki niż ta, w którą idziesz,
+// nie zatrzymuje marszu; po puszczeniu bieżącej idziesz w poprzednio wciśniętą, jeśli wciąż trzymana.
+let wcisniete = [];
+const tenSamKierunek = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1];
 document.addEventListener('keyup', (e) => {
-  if (DIRS[e.key.toLowerCase()]) stopHold();
+  let k = e.key.toLowerCase();
+  if (!DIRS[k]) return;
+  wcisniete = wcisniete.filter((x) => x !== k);
+  if (!heldDirection || !tenSamKierunek(heldDirection, DIRS[k])) return;
+  let dalej = wcisniete.at(-1);
+  if (dalej && !tenSamKierunek(DIRS[dalej], DIRS[k]) && !fighting()) heldDirection = DIRS[dalej];
+  else if (!dalej) stopHold();
+});
+window.addEventListener('blur', () => {
+  wcisniete = [];
+  stopHold();
 });
 
 window.addEventListener('resize', () => {

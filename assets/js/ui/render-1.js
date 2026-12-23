@@ -249,6 +249,7 @@ function draw() {
     ymin = Math.floor(cam.y / T) - 1,
     ymax = Math.ceil((cam.y + VH() / cam.scale) / T) + 1;
   if (m.v41) V41.ground(c, xmin, ymin, xmax, ymax);
+  else if (m.kr) KR.ground(c, xmin, ymin, xmax, ymax);
   else
     for (let y = ymin; y <= ymax; y++)
       for (let x = xmin; x <= xmax; x++) {
@@ -361,8 +362,8 @@ function draw() {
       py = v.y,
       dx = 0;
     if (
-      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
       fx?.frame.kind === 'hit' &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
       fx.progress > 0.34 &&
       fx.progress < 0.7 &&
       fx.frame.targets.some((t) => t.x === a.x && t.y === a.y && !t.miss && !t.parry)
@@ -391,8 +392,10 @@ function draw() {
       miniBar(c, px * T + 3, y, 26, a.hp, a.max, a.boss ? '#eb6b48' : '#e2524c');
       if (visualCombat) miniBar(c, px * T + 3, y + 5, 26, a.sta, a.maxSta, '#e3c26b');
       hits.push({ x: a.x * T, y: a.y * T, e: a, text: edesc(a) });
-    } else if (a.id && npcs.some((n) => n.id === a.id))
+    } else if (a.id && npcs.some((n) => n.id === a.id)) {
+      if (window.Ruch59 && !replay) Ruch59.kropka(c, px * T + 16 + dx, py * T - 3, a);
       hits.push({ x: a.x * T, y: a.y * T, npc: a, text: a.name + '\nPodejdź obok.' });
+    }
     if (a.controlled && visualCombat) {
       /* v38: paski bohatera są w panelu stanu — na mapie zasłaniały wroga nad nim */ if (a.guard) {
         c.strokeStyle = '#c6d9bb';

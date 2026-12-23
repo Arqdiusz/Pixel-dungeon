@@ -469,6 +469,7 @@
     ['juki', -123, 240, 76, 56],
     ['left', 123, 96, 76, 124],
     ['ring', 123, 193, 46, 46],
+    ['podreczna', 123, 252, 46, 46], // v60: broń podręczna (nóż), prolog-v60.js
   ];
   function frame([slot, dx, cy, w, h]) {
     const pos = `left:calc(50% + ${dx - w / 2}px);top:${cy - h / 2}px;width:${w}px;height:${h}px`;
@@ -1166,8 +1167,10 @@
     c.fillRect(0, 0, cv.width, cv.height);
     for (let y = 0; y < m.h; y++)
       for (let x = 0; x < m.w; x++) {
+        const z = m.kr ? KR.zona(m.kr, x, y) : null; // v58: krainy prologu mają własny układ
+        if (z === 'void') continue;
         const b = blocked(x, y),
-          road = y >= 10 && y <= 14;
+          road = z ? z === 'road' || z === 'bridge' || z === 'path' : y >= 10 && y <= 14;
         if (b) {
           c.fillStyle = K('--mapa-las');
           c.fillRect(x * Z, y * Z, Z, Z);
@@ -1258,11 +1261,14 @@
 
   /* ── Ekran startowy ───────────────────────────────────────────── */
   const eb = document.querySelector('#titlePanel .eyebrow');
-  if (eb) eb.textContent = 'Etap 2 · Brunon i kielich · Wersja 40';
+  // Numer i opis wersji z <meta name="wersja"> (wpisuje tools/bump-version.py z VERSION.txt).
+  const wm = document.querySelector('meta[name="wersja"]'),
+    wNum = ((wm && wm.content) || 'v40').replace(/^v/, ''),
+    wOpis = (wm && wm.dataset.opis) || '';
+  if (eb) eb.textContent = 'Wersja ' + wNum;
   const tn = $('titleNote');
-  if (tn)
-    tn.textContent =
-      'Wersja 40: nowy arsenał, pas z miksturami, juki przy siodle i worki z łupem. Stary zapis działa: ekwipunek przechodzi na nowy arsenał przy wczytaniu.';
+  const male = (t) => (/^\p{Lu}\p{Ll}/u.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+  if (tn) tn.textContent = wOpis ? 'Nowość w wersji ' + wNum + ': ' + male(wOpis) + '.' : '';
   for (const [id, k] of [
     ['continueButton', 'undo'],
     ['newGameButton', 'person'],

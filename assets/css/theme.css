@@ -673,10 +673,14 @@ html.ciemny{color-scheme:dark;
 --mik-sila:#8a3a2a;--mik-wytrw:#5f8a3a;--mik-skup:#3f6fb8;
 /* v54: wstążka dla Jagny (ikona, jak --pg-…) */
 --pg-wstazka:#b8433a;--pg-wstazka-c:#8e2b20;
+/* v60: nóż giermka (ikona broni podręcznej, jak --pg-…) */
+--pg-noz-ostrze:#b9b4aa;--pg-noz-rek:#6b4a2e;
 /* v55: Bogna z edytora postaci (włosy z odrobiną siwizny) */
 --pg-bogna-wlosy-a:#594132;
 /* v56.1: Giermek z edytora postaci */
 --pg-giermek-skora:#e8bb92;--pg-giermek-wlosy:#6b4528;
+/* v57: styl UI Złota kuta (zlota-v57.css/js): złote linie, przyciski, tła okien, poświata */
+--zk-ln:#8a6a32;--zk-ln2:#b8995e;--zk-pan:#efe4cb;--zk-pan2:#e6d8b8;--zk-pan3:#d8c7a3;--zk-b1:#f3e2b8;--zk-b2:#c9a364;--zk-btx:#2a1d12;--zk-glow:#fff6dc;--zk-sh:#5a4020;--zk-tx:#2a1d12;--zk-mut:#6a553a;--zk-ic:#7a5a26;--zk-hi:rgba(255,255,255,.35);--zk-lo:rgba(0,0,0,.25);
 --mapa-wyjscie:#d9b55a;--mapa-worek:#a8844f;--mapa-kontur:#2a1d12;--mapa-npc:#24518a;--mapa-wrog:#9a2c22;--mapa-boss:#8a5d0c;--mapa-kon:#5f4a33;--mapa-ty:#8e2b20;--mapa-ty-kontur:#fbf1dc;
 /* v48: grafiki z kroku 2 (postacie-v48.js, Kolor('--pg-…')). Grafika świata nie zmienia się z motywem, więc ciemny motyw ich nie nadpisuje (wartość ciemna = jasna). */
 --pg-atrament:#3b2a1e;--pg-bogna-a-gorset:#3e2018;--pg-bogna-a-pas:#2a1d14;--pg-bogna-a-suknia:#7a3a2c;--pg-bogna-skora:#e3b48e;--pg-bogna-wlosy:#4a3020;--pg-but-czerwien:#9a3b2f;--pg-chlop-skora:#c99470;
@@ -686,16 +690,36 @@ html.ciemny{color-scheme:dark;
 --pg-olek-skora:#e8bb92;--pg-perg:#eadcb9;--pg-pieczec:#9a2c22;--pg-rod-oczy:#5b6e78;--pg-rzemien:#6b4426;--pg-skora-braz:#7a4d2a;--pg-skorzany:#6b4a2e;--pg-slomka:#d9b964;
 --pg-stach-a-odzienie:#d8ccab;--pg-stach-a-wlosy:#8a8478;--pg-stal:#b9c2c6;--pg-stal-j:#e4eaec;--pg-trawa-j:#648d47;--pg-usta:#a9534a;--pg-usta2:#c0605a;--pg-wilk:#8f8c86;
 --pg-wilk-d:#5e5b57;--pg-wilk-j:#c9c5bb;--pg-zelazo:#8b8f8a;--pg-zelazo-d:#5d625f;--pg-ziemia:#6b4f33;--pg-ziemia-j:#93744e;--pg-ziemia2:#7d5e3e;--pg-zloto:#d2b25c;
+/* v58: krainy prologu (kraina-v58.js, Kolor('--kr-…')): teren w stylu B. Grafika świata nie zmienia się z motywem (wartość ciemna = jasna). */
+--kr-trawa1:#5b962c;--kr-trawa2:#679f31;--kr-trawa3:#73ad38;--kr-trawa4:#80b93f;--kr-trawa5:#8dc447;--kr-trawa6:#9bce52;
+--kr-ziemia1:#b3955c;--kr-ziemia2:#bea064;--kr-ziemia3:#c9ab6f;--kr-ziemia4:#d3b77c;--kr-ziemia5:#dcc188;
+--kr-woda1:#33719a;--kr-woda2:#3a7ca6;--kr-woda3:#4387b0;--kr-woda4:#4f93bb;
+--kr-pole1:#e6bf3e;--kr-pole2:#efcc52;--kr-pole3:#c99a2c;--kr-pole4:#d8ab34;--kr-pole5:#f4d868;
+--kr-sciana1:#8a7048;--kr-sciana2:#7b6240;--kr-sciana3:#6c5538;--kr-sciana4:#5d4830;--kr-sciana5:#4f3d29;--kr-sciana6:#42331f;--kr-sciana7:#3a2d1c;
+--kr-dab1:#123d2b;--kr-dab2:#184c35;--kr-dab3:#205d40;--kr-dab4:#2a704b;--kr-dab5:#3b8756;--kr-dab6:#55a362;
+--kr-brzoza1:#2f6a2a;--kr-brzoza2:#3c7d31;--kr-brzoza3:#4c913a;--kr-brzoza4:#61a646;--kr-brzoza5:#7bbb52;--kr-brzoza6:#9dd066;
+--kr-sosna1:#0f3a2e;--kr-sosna2:#144636;--kr-sosna3:#1b5540;--kr-sosna4:#22654a;--kr-sosna5:#2d7755;
+--kr-kwiat1:#f2a0b8;--kr-kwiat2:#fff2d8;--kr-kwiat3:#f6d55c;--kr-kwiat4:#e8706a;--kr-kwiat5:#b9a0e8;--kr-kwiat6:#ffffff;
+--kr-skala1:#5d6152;--kr-skala2:#69705c;--kr-skala3:#7a8169;--kr-skala4:#8f957b;--kr-skala5:#a7ab8f;--kr-skala6:#bfc2a6;
+--kr-deska1:#4a3322;--kr-deska2:#5b3f27;--kr-deska3:#6b4a2e;--kr-deska4:#7d5835;--kr-deska5:#8f6a40;
+--kr-plotno1:#a89a7c;--kr-plotno2:#c2b593;--kr-plotno3:#d8cdb0;--kr-plotno4:#e9e1cb;--kr-plotno5:#f3eedf;
+--kr-kopiec1:#5d4830;--kr-kopiec2:#6c5538;--kr-kopiec3:#7b6240;--kr-kopiec4:#8a7048;--kr-kopiec5:#9a8058;
+/* v59: kropki statusu nad NPC (ruch-v59.js): zielona = coś nowego, żółta = usługi albo przypomnienie zadania. Grafika świata: wartość ciemna = jasna. */
+--npc-kropka-nowe:#5fd35a;--npc-kropka-usluga:#f2c63c;--npc-kropka-obrys:#2a1f16;--npc-kropka-blask:#fffbe6;
+--kr-trawa-jasna:#a9d860;--kr-trawa-ciemna:#4d8526;--kr-woda-blysk:#8cc3dd;--kr-woda-jasna:#6fb0d2;--kr-piana:#cfe6ef;--kr-brzeg-piasek:#d9c48a;--kr-brzeg-ziel:#5f9a8a;--kr-pustka:#343849;--kr-pien:#5b3f27;--kr-pien-brzozy:#e9e3d0;--kr-brzoza-pasek:#3a3028;--kr-pien-sosny:#4a3322;--kr-skala-rysa:#4a4e40;--kr-os:#3e2b1c;--kr-ciecie:#c49a62;--kr-plotno-rysa:#7d705a;--kr-towar1:#d9534a;--kr-towar2:#e8c87c;--kr-towar3:#8fc46a;--kr-kon:#7a4e2c;--kr-kon-ciemny:#5b3a20;--kr-kon-jasny:#8f6038;--kr-czern:#2a1f16;--kr-jama:#1d1a17;--kr-kosc1:#e9e3d0;--kr-kosc2:#d8cfb8;--kr-mech1:#5a8b3d;--kr-mech2:#73ad38;
 }
 html.ciemny{
 --leather2:#24180f;
 --zaslona:#050302;
 --mik-sila:#8a3a2a;--mik-wytrw:#5f8a3a;--mik-skup:#3f6fb8;
 --pg-wstazka:#b8433a;--pg-wstazka-c:#8e2b20;
+/* v60: nóż giermka (ikona broni podręcznej, jak --pg-…) */
+--pg-noz-ostrze:#b9b4aa;--pg-noz-rek:#6b4a2e;
 --rar0:#a69f90;--rar1:#6fbf68;--rar2:#6ea0e0;--rar3:#b08ae0;--rar4:#e0a83a;
 --mapa-las:#4b5236;--mapa-las2:#384030;--mapa-droga:#5d4a33;--mapa-obrys:#b49a72;--mapa-kontur:#0e0906;
 --mapa-npc:#6ea0e0;--mapa-wrog:#e0685d;--mapa-boss:#e0a83a;--mapa-kon:#cdb48a;--mapa-ty:#c23a2a;
 --k-6b5236-sh:#6b5236;
+--zk-ln:#c9a463;--zk-ln2:#6f5839;--zk-pan:#1b1410;--zk-pan2:#231a14;--zk-pan3:#2d2219;--zk-b1:#e9cf98;--zk-b2:#9a7440;--zk-btx:#1b130c;--zk-glow:#5a3f22;--zk-sh:#000;--zk-tx:#efe3c6;--zk-mut:#b9a27c;--zk-ic:#d1b072;
 }
 /* ciemny motyw: wyłączone elementy mają jasny tekst, więc przezroczystość .5 jest za słaba (kontrast < 4,5:1) */
 html.ciemny body.v40 dialog button:disabled,html.ciemny body.v40 .b40:disabled,html.ciemny .lr40:disabled{opacity:.8}

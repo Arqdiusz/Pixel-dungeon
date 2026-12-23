@@ -1,4 +1,5 @@
 /* turnbased-v38.js — prawdziwie turowy ruch w eksploracji
+ * v59: ruch NPC i wrogów znów idzie na zegarze, spokojnie (ruch-v59.js nadpisuje worldTick i loop).
  * Ładowany jako ostatni moduł w game.html.
  *
  * Problem: `loop()` w render-2.js wywoływał `worldTick()` co 850ms na żywym

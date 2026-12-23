@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Złota kuta: trzy warianty</title>
+<meta name="claude:search" content="Trzy warianty ciemnego interfejsu ze złotymi ramkami dla pikselowej gry RPG: karta postaci z imieniem i sławą, ekwipunek ze slotami po bokach postaci, kwadratowe ramki i przyciski rysowane w SVG. Pion i poziom, jasny i ciemny motyw.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0f0b08;color:#efe3c6;font:14px 'Alegreya Sans',system-ui,sans-serif}
+#bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 12px;background:#120d09;border-bottom:1px solid #4a3220}
+#bar .grp{display:flex;gap:4px;align-items:center}#bar .grp span{font-size:11px;color:#c9b48f;margin-right:2px}
+#bar button{font:14px 'Alegreya Sans';padding:6px 10px;border:1px solid #6a5038;background:#2a1c12;color:#efe3c6;border-radius:2px;cursor:pointer;min-height:34px}
+#bar button[aria-pressed=true]{background:#8e2b20;border-color:#b4473a}
+#main{position:absolute;top:var(--barh,52px);left:0;right:0;bottom:0;overflow:auto}
+#stageWrap{padding:14px}
+#frame{position:relative;overflow:hidden;transform-origin:top left;font-family:'Alegreya Sans',system-ui,sans-serif;background:var(--u-bg);color:var(--u-tx)}
+#frame.pion{width:420px;height:860px}#frame.poziom{width:900px;height:420px}
+#frame{--u-bg:#d9c9a6;--u-pan:#efe4cb;--u-pan2:#e6d8b8;--u-pan3:#d8c7a3;--u-ln:#8a6a32;--u-ln2:#b8995e;--u-tx:#2a1d12;--u-mut:#6a553a;--u-b1:#f3e2b8;--u-b2:#c9a364;--u-btx:#2a1d12;--u-glow:#fff6dc;--u-sh:#5a4020;--u-ic:#7a5a26;--u-hp:#a93a2b;--u-sta:#b5851f;--u-ch:#2f5f8a;--r0:#6d685c;--r1:#3f7a35;--r2:#2b5f9a;--r3:#a8791a;--rU:#6a3a96;--dimbg:grayscale(1) sepia(.7) contrast(.85) opacity(.6);--treec:saturate(.8) brightness(.95);--dimtree:grayscale(1) sepia(.8) contrast(.8) opacity(.35);--hero:brightness(.93) saturate(.88);--dimorez:saturate(.6) brightness(.85);--dimdoll:grayscale(.55) contrast(.85) opacity(.55)}
+#frame.ciemny{--u-bg:#0e0a07;--u-pan:#1b1410;--u-pan2:#231a14;--u-pan3:#2d2219;--u-ln:#c9a463;--u-ln2:#6f5839;--u-tx:#efe3c6;--u-mut:#b9a27c;--u-b1:#e9cf98;--u-b2:#9a7440;--u-btx:#1b130c;--u-glow:#5a3f22;--u-sh:#000;--u-ic:#d1b072;--u-hp:#c0473a;--u-sta:#d29d2e;--u-ch:#4d8ccc;--r0:#9d968a;--r1:#6fbf68;--r2:#6ea0e0;--r3:#e0b23a;--rU:#b08ae0;--dimbg:grayscale(1) sepia(.75) brightness(1.15) contrast(.8) opacity(.6);--treec:saturate(.75) brightness(.8);--dimtree:grayscale(1) sepia(.8) brightness(1.1) contrast(.8) opacity(.3);--hero:brightness(.88) saturate(.85);--dimorez:saturate(.55) brightness(.62);--dimdoll:grayscale(.55) brightness(1.15) contrast(.8) opacity(.5)}
+[data-fr]{position:relative}
+[data-fr]>svg.fr{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+:where([data-fr])>:where(:not(svg.fr)){position:relative;z-index:1}
+.win{position:absolute;inset:6px;display:flex;flex-direction:column;padding:16px 16px 14px;gap:9px}
+.poziom .win{padding:10px 14px;gap:7px}
+.ttl{font:700 20px 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase;margin:0;flex:1}
+.whead{display:flex;align-items:center;gap:10px}
+.x{width:36px;height:36px;border:0;background:none;color:var(--u-tx);padding:7px;cursor:pointer}
+.x svg.i{width:100%;height:100%}
+.tabs{display:flex;gap:2px}
+.tabs button{flex:1;border:0;background:none;color:var(--u-mut);font:700 12px 'Cinzel';letter-spacing:.1em;text-transform:uppercase;padding:8px 4px 11px;min-height:40px;cursor:pointer}
+.tabs button.on{color:var(--u-tx)}.tabs button:disabled{opacity:.45}
+.poziom .whead .tabs{flex:1.7}
+.btn{border:0;background:none;color:var(--u-btx);font:700 12px 'Cinzel';letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:0 22px;cursor:pointer}
+.btn.alt{color:var(--u-tx)}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.sec h3{margin:0;font:700 13px 'Cinzel';letter-spacing:.1em;text-transform:uppercase;color:var(--u-tx)}
+.sec small{font-size:11px;color:var(--u-mut)}
+.mut{color:var(--u-mut);font-size:12px}
+.meter{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center}
+.meter .ic{width:20px;height:20px;color:var(--u-ic)}
+.meter b{font:700 13px 'Alegreya Sans'}
+.meter label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--u-mut)}
+.br{height:12px;width:100%}
+.stat{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:1px 8px;padding:6px 10px;min-height:44px}
+.stat .ic{grid-row:span 2;width:22px;height:22px;color:var(--u-ic)}
+.stat b{font:700 17px 'Alegreya Sans';line-height:1}
+.stat small{font-size:10px;color:var(--u-mut);text-transform:uppercase;letter-spacing:.05em}
+.atk{display:grid;grid-template-columns:42px 1fr;gap:2px 10px;align-items:center;padding:7px 10px}
+.atk .ib{grid-row:span 2;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:var(--u-ic)}
+.atk .ib svg.i{width:24px;height:24px}
+.atk b{font:700 14px 'Alegreya Sans'}.atk span{font-size:11px;color:var(--u-mut)}
+.ct{width:100%;border-collapse:collapse;font-size:12px}
+.ct th,.ct td{padding:5px 4px;text-align:right;border-bottom:1px solid var(--u-ln2);font-weight:400;color:var(--u-tx)}
+.ct th{text-align:left;font-weight:700}.ct td.up{color:var(--r1);font-weight:700}
+.bieg{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font-size:12px}
+.bieg div{display:flex;justify-content:space-between;align-items:center}
+.pips{display:flex;gap:3px}.pips i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--u-ln);background:var(--u-pan2)}.pips i.on{background:var(--u-ln)}
+.v2 .pips i{transform:none;width:10px;height:5px}.v3 .pips i{transform:none}
+/* karta postaci */
+.stage{overflow:hidden;flex:0 0 auto}
+.stage .bg,.stage .hero,.stage .orez{position:absolute;image-rendering:pixelated;background-repeat:no-repeat}
+.stage .bg{inset:0;filter:var(--dimbg);--m:radial-gradient(ellipse 58% 54% at 48% 54%,#000 35%,transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}.stage .bg.kol{filter:var(--treec);--m:radial-gradient(ellipse 34% 32% at 48% 56%,#000 15%,transparent 100%)}.stage{background:var(--u-pan2)}.stage .orez{filter:var(--hero)}.stage .hero{filter:var(--hero)}
+.stage .glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 45% 58%,var(--u-glow),transparent 75%);opacity:.9}
+.vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 36px 6px var(--u-sh);opacity:.35}
+.name{display:flex;flex-direction:column;gap:4px;padding:2px 0 4px}
+.name h2{margin:0;font:700 22px 'Cinzel';letter-spacing:.06em;line-height:1.05}
+.chip{align-self:flex-start;display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--u-ln);font:700 11px 'Cinzel';letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;min-height:30px;cursor:pointer}
+.link{border:0;background:none;padding:0;color:var(--u-tx);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline dotted var(--u-ln);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.chip span{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.chip svg.i{width:14px;height:14px}
+.pop{position:absolute;z-index:8;width:240px;padding:14px;font-size:12px;color:var(--u-tx)}
+.pop h4{margin:0 0 6px;font:700 13px 'Cinzel';letter-spacing:.1em;text-transform:uppercase}
+.pop p{margin:4px 0;color:var(--u-mut)}
+.pop .br{height:10px;margin:6px 0}
+/* ekwipunek */
+.eqg{display:grid;align-items:start;justify-content:center}
+.col{display:flex;flex-direction:column}
+.slotw{display:flex;flex-direction:column;align-items:center;gap:3px}
+.slotw .lab{font:700 9px 'Cinzel';letter-spacing:.08em;text-transform:uppercase;color:var(--u-mut);white-space:nowrap}
+.slot{border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.slot img{max-width:84%;max-height:84%;image-rendering:pixelated;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.slot.lit{box-shadow:0 0 6px 0 color-mix(in srgb,var(--g) 28%,transparent),inset 0 0 7px -3px color-mix(in srgb,var(--g) 25%,transparent)}
+.slot .crop{position:relative;width:calc(100% - 6px);height:calc(100% + 4px);margin-top:-9px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));background-repeat:no-repeat;background-size:auto 235%;background-position:50% 0;image-rendering:pixelated}
+.slot img.crop{max-width:none;max-height:none;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover;filter:none}
+.slotw .slot[data-slot] img{max-width:none;max-height:none;width:104%;height:104%;object-fit:contain;transform:translate(-6%,9%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.slot .emp{font:700 9px 'Alegreya Sans';color:var(--u-mut);text-transform:uppercase}
+.doll{position:relative;flex:0 0 auto}
+.doll .spot{position:absolute;inset:4% -6% 0;background:radial-gradient(ellipse 50% 48% at 45% 52%,var(--u-glow),transparent 72%);opacity:.7}
+.doll .ground{position:absolute;left:12%;right:6%;bottom:1%;height:7%;border-radius:50%;background:radial-gradient(ellipse at center,var(--u-sh),transparent 70%);opacity:.45}
+.doll .tree{position:absolute;background-size:100% 100%;image-rendering:pixelated;filter:var(--dimtree);--m:radial-gradient(ellipse 40% 42% at 50% 55%,#000 30%,transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.doll .hero,.doll .orez{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;inset:0}
+.doll .hero,.doll .orez{filter:var(--dimdoll)}
+.row{display:flex;gap:11px;align-items:flex-start;justify-content:center}
+.sep{width:1px;align-self:stretch;background:var(--u-ln2);margin:0 2px}
+.grid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.grid6 .slot{aspect-ratio:1;width:100%}
+.poziom .grid6{grid-template-columns:repeat(6,minmax(0,54px))}
+.sw{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:7px}
+.scroll{overflow-y:scroll;scrollbar-width:none;display:flex;flex-direction:column;gap:8px;min-height:0}
+.scroll::-webkit-scrollbar{display:none}.scroll>:last-child{margin-bottom:8px}
+.rail{position:relative;cursor:pointer;touch-action:none}.rail .th{position:absolute;left:0;right:0;top:0;cursor:grab}.rail.none{visibility:hidden}
+.sheet{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;display:flex;gap:12px;padding:14px}
+.sheet .big{width:88px;height:88px;flex:0 0 88px;display:flex;align-items:center;justify-content:center}
+.sheet h4{margin:0 0 3px;font:700 14px 'Cinzel';letter-spacing:.08em;text-transform:uppercase}
+.sheet p{margin:3px 0;font-size:12px;color:var(--u-mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips .btn{min-height:34px;padding:0 12px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#about{max-width:1100px;margin:0 auto;padding:6px 16px 30px;color:#e3d6bb;line-height:1.5}
+#about h2{font:700 18px 'Cinzel',serif;color:#e6c98e;margin:14px 0 4px;letter-spacing:.06em}
+#about p,#about li{margin:4px 0;max-width:900px}
+</style></head><body>
+<div id="bar">
+ 
+ <div class="grp" id="gScr"><span>Ekran</span><button data-v="postac">Postać</button><button data-v="ekw">Ekwipunek</button></div>
+ <div class="grp" id="gOr"><span>Układ</span><button data-v="pion">Pion</button><button data-v="poziom">Poziom</button></div>
+ <div class="grp" id="gTh"><span>Motyw</span><button data-v="jasny">Jasny</button><button data-v="ciemny">Ciemny</button></div>
+ <div class="grp" id="gW"><span>Broń</span><button data-v="mt">Miecz + tarcza</button><button data-v="top">Topór</button></div>
+</div>
+<div id="main"><div id="stageWrap"><div id="frame"></div></div><div id="about"></div></div>
+<script src="assets.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const st={v:'1',scr:'postac',or:'pion',th:'ciemny',weapon:'mt',sel:null,pop:false,lv:{tors:1,buty:1,bron:2,tarcza:0,topor:2}};
+const qs=new URLSearchParams(location.search);for(const k of ['scr','or','th','weapon','sel'])if(qs.get(k))st[k]=qs.get(k);if(qs.get('pop'))st.pop=true;
+const IP={miecz:'<path d="M5 19 18 6l1-3-3 1L3 17"/><path d="M7 13l4 4M4 20l2-2"/>',tarcza:'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M12 7v10M8 11h8"/>',serce:'<path d="M12 20C5 15 3 11 3 8.2a4.2 4.2 0 0 1 9-1.6 4.2 4.2 0 0 1 9 1.6C21 11 19 15 12 20z"/>',sta:'<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>',podkowa:'<path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M4.5 4h3M16.5 4h3M8.6 8.5h.01M15.4 8.5h.01M10 14.6h.01M14 14.6h.01"/>',sila:'<path d="M4 5h10v6H4z"/><path d="M9 11v10M14 8h5"/>',oko:'<path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0z"/><circle cx="12" cy="12" r="3"/>',parowanie:'<path d="M4 4l16 16M20 4 4 20"/><path d="M4 16l4 4M16 20l4-4"/>',regen:'<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',helm:'<path d="M5 15c0-6 3-11 7-11s7 5 7 11v3H5z"/><path d="M12 9v9M5 13h14"/>',moneta:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>',zamach:'<path d="M4 18C6 9 13 4 21 4"/><path d="M15 3l6 1-2 5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',fiolka:'<path d="M10 3h4v5l4 6a5 5 0 1 1-12 0l4-6z"/><path d="M7 15h10"/>',talizman:'<path d="M12 3v4"/><circle cx="12" cy="14" r="6"/><path d="M12 11v6M9 14h6"/>',ucho:'<path d="M10 21c-3-6-3-14 0-18 3 3 3 12 2 18M14 21c0-7 2-14 5-17 2 5 0 13-3 17"/>',kon:'<path d="M6 21v-6l3-6-3-3 5-2 6 3 3 6-2 2-3-3-2 4v5"/>',laur:'<path d="M12 21V9"/><path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5zM12 12c3 0 5-2 5-5-3 0-5 2-5 5zM12 17c-3 0-5-2-5-5 3 0 5 2 5 5zM12 17c3 0 5-2 5-5-3 0-5 2-5 5z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',glowa:'<circle cx="12" cy="9" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/>'};
+const I=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24">${IP[n]}</svg>`;
+const R=Math.round,poly=p=>p.map(q=>q.join(',')).join(' ');
+const dia=(x,y,r,f)=>`<path d="M${x},${y-r}L${x+r},${y}L${x},${y+r}L${x-r},${y}Z" fill="${f}"/>`;
+const sq=(x,y,r,f)=>`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${f}"/>`;
+const dots=(x0,x1,y,n,f)=>Array.from({length:n},(_,i)=>`<rect x="${R(x0+(x1-x0)*(i+.5)/n)-1}" y="${y-1}" width="2" height="2" fill="${f}"/>`).join('');
+let gid=0;const G=()=>'g'+(++gid);
+function grad(id,a,b,c){return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c||a}"/></linearGradient>`}
+/* ===== trzy warianty, wszystkie z prostymi rogami ===== */
+const FR={
+ 1:{ // Klasyczna: podwójna linia, romby w rogach
+  panel(w,h){const g=G();return `<defs>${grad(g,'var(--u-pan2)','var(--u-pan)','var(--u-pan)')}</defs><rect x="1" y="1" width="${w-2}" height="${h-2}" fill="url(#${g})" stroke="var(--u-ln)" stroke-width="1.4"/><rect x="6" y="6" width="${w-12}" height="${h-12}" fill="none" stroke="var(--u-ln2)"/>${[[6,6],[w-6,6],[6,h-6],[w-6,h-6]].map(([x,y])=>dia(x,y,4.5,'var(--u-ln)')).join('')}<path d="M${w/2-44},1.5H${w/2-8}M${w/2+8},1.5H${w/2+44}" stroke="var(--u-ln)" stroke-width="3"/>${dia(w/2,2,6,'var(--u-ln)')}${dia(w/2,2,2.4,'var(--u-pan)')}`},
+  box(w,h){return `<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="var(--u-pan3)" fill-opacity=".5" stroke="var(--u-ln2)"/><path d="M.5,8V.5H8M${w-8},.5H${w-.5}V8M${w-.5},${h-8}V${h-.5}H${w-8}M8,${h-.5}H.5V${h-8}" fill="none" stroke="var(--u-ln)" stroke-width="1.6"/>`},
+  slot(w,h,o){const g=G(),c=o.col||'var(--u-ln)';return `<defs><radialGradient id="${g}" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="var(--u-pan2)"/><stop offset="1" stop-color="var(--u-pan3)"/></radialGradient></defs><rect x="1" y="1" width="${w-2}" height="${h-2}" fill="${o.empty?'var(--u-pan2)':'url(#'+g+')'}" fill-opacity="${o.empty?.4:1}" stroke="${o.empty?'var(--u-ln2)':c}" stroke-opacity="${o.empty?1:.5}" stroke-width="${o.empty?1:1.1}"/>${o.empty?`<path d="M${w/2-5},${h/2}h10M${w/2},${h/2-5}v10" stroke="var(--u-ln2)"/>`:''}${o.lv!=null?`<path d="M${w-19},-1h16v13l-8,5l-8-5z" fill="${c}" fill-opacity=".7" stroke="var(--u-pan)"/><text x="${w-11}" y="10" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="10" fill="var(--u-pan)">${o.lv}</text>`:''}`},
+  btn(w,h,o){const g=G();return `<defs>${grad(g,'var(--u-b1)','var(--u-b2)')}</defs><rect x="1" y="1" width="${w-2}" height="${h-2}" fill="${o.alt?'var(--u-pan2)':'url(#'+g+')'}" stroke="var(--u-ln)" stroke-width="1.3"/><rect x="4.5" y="4.5" width="${w-9}" height="${h-9}" fill="none" stroke="${o.alt?'var(--u-ln2)':'var(--u-pan)'}" stroke-opacity=".6"/>${o.alt?'':[[4.5,h/2],[w-4.5,h/2]].map(([x,y])=>dia(x,y,3,'var(--u-pan)')).join('')}`},
+  tabs(w,h,o){return `<path d="M0,${h-1.5}H${w}" stroke="var(--u-ln2)"/>${o.on>=0?`<path d="M${o.x+6},${h-1.5}H${o.x+o.w-6}" stroke="var(--u-ln)" stroke-width="2.5"/><path d="M${o.x+o.w/2-6},${h-1}l6,-6l6,6z" fill="var(--u-ln)"/>`:''}`},
+  bar(w,h,o){const v=Math.max(0,Math.min(1,o.v)),g=G();return `<defs>${grad(g,o.c,o.c,o.c)}</defs><rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="var(--u-pan3)" stroke="var(--u-ln)"/><rect x="2.5" y="2.5" width="${Math.max(0,(w-5)*v)}" height="${h-5}" fill="${o.c}"/><rect x="2.5" y="2.5" width="${Math.max(0,(w-5)*v)}" height="2" fill="#fff" fill-opacity=".25"/>`},
+  stage(w,h){return `<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="none" stroke="var(--u-ln2)"/>${[[0,0,1,1],[w,0,-1,1],[0,h,1,-1],[w,h,-1,-1]].map(([x,y,a,b])=>`<path d="M${x+a},${y+b*22}V${y+b}H${x+a*22}" fill="none" stroke="var(--u-ln)" stroke-width="2.2"/>${dia(x+a*6,y+b*6,3,'var(--u-ln)')}`).join('')}`},
+  chip(w,h){return `<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="var(--u-pan3)" fill-opacity=".6" stroke="var(--u-ln)"/>${dia(.5,h/2,3,'var(--u-ln)')}${dia(w-.5,h/2,3,'var(--u-ln)')}`},
+  rail(w,h){return `<path d="M${w/2},4V${h-4}" stroke="var(--u-ln2)"/>${dia(w/2,3,3,'var(--u-ln)')}${dia(w/2,h-3,3,'var(--u-ln)')}`},
+  thumb(w,h){return `<rect x="${w/2-3}" y="0" width="6" height="${h}" fill="var(--u-ln)"/>`},
+  x(w,h){return `<rect x="1" y="1" width="${w-2}" height="${h-2}" fill="none" stroke="var(--u-ln)" stroke-width="1.2"/>`}
+ },
+ 2:{ // Lekka: jedna cienka linia, narożniki w kształcie L, kropki na krawędziach (jak na wzorze)
+  panel(w,h){return `<rect x="1" y="1" width="${w-2}" height="${h-2}" fill="var(--u-pan)" stroke="var(--u-ln2)"/>${[[1,1,1,1],[w-1,1,-1,1],[1,h-1,1,-1],[w-1,h-1,-1,-1]].map(([x,y,a,b])=>`<path d="M${x},${y+b*16}V${y}H${x+a*16}" fill="none" stroke="var(--u-ln)" stroke-width="2"/>${sq(x+a*1,y+b*1,2.5,'var(--u-ln)')}`).join('')}${dots(30,w-30,h-1,Math.floor(w/36),'var(--u-ln)')}`},
+  box(w,h){return `<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="var(--u-pan2)" fill-opacity=".6" stroke="var(--u-ln2)" stroke-opacity=".7"/>${dots(8,w-8,h-.5,Math.max(3,Math.floor(w/28)),'var(--u-ln)')}`},
+  slot(w,h,o){const c=o.col||'var(--u-ln)';const L=Math.min(12,w/4);return `<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="var(--u-pan2)" fill-opacity="${o.empty?.3:.85}" stroke="var(--u-ln2)" stroke-opacity="${o.empty?.6:.8}" ${o.empty?'stroke-dasharray="2 3"':''}/>${o.empty?'':[[.5,.5,1,1],[w-.5,.5,-1,1],[.5,h-.5,1,-1],[w-.5,h-.5,-1,-1]].map(([x,y,a,b])=>`<path d="M${x},${y+b*L}V${y}H${x+a*L}" fill="none" stroke="var(--u-ln)" stroke-width="1.6"/>`).join('')+dots(8,w-8,h-.5,Math.max(3,Math.floor(w/12)),'var(--u-ln)')}${o.lv!=null?`<rect x="3" y="${h-6}" width="${w-6}" height="3" fill="${c}"/><text x="${w-5}" y="13" text-anchor="end" font-family="Cinzel" font-weight="700" font-size="11" fill="${c}">${o.lv}</text>`:''}`},
+  btn(w,h,o){return `<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="${o.alt?'none':'var(--u-b2)'}" fill-opacity="${o.alt?0:.9}" stroke="var(--u-ln)"/>${[[.5,.5],[w-.5,.5],[.5,h-.5],[w-.5,h-.5]].map(([x,y])=>sq(x,y,2,'var(--u-ln)')).join('')}`},
+  tabs(w,h,o){return `<path d="M0,${h-1}H${w}" stroke="var(--u-ln2)" stroke-opacity=".7"/>${o.on>=0?`<rect x="${o.x+10}" y="${h-3}" width="${o.w-20}" height="3" fill="var(--u-ln)"/>`:''}`},
+  bar(w,h,o){const v=Math.max(0,Math.min(1,o.v));return `<rect x="0" y="${h/2-3}" width="${w}" height="6" fill="var(--u-pan3)"/><rect x="0" y="${h/2-3}" width="${w*v}" height="6" fill="${o.c}"/><rect x="${w*v-1}" y="${h/2-5}" width="2" height="10" fill="var(--u-ln)"/>`},
+  stage(w,h){return `${[[.5,.5,1,1],[w-.5,.5,-1,1],[.5,h-.5,1,-1],[w-.5,h-.5,-1,-1]].map(([x,y,a,b])=>`<path d="M${x},${y+b*18}V${y}H${x+a*18}" fill="none" stroke="var(--u-ln)" stroke-width="1.6"/>`).join('')}${dots(20,w-20,h-.5,Math.floor(w/14),'var(--u-ln)')}`},
+  chip(w,h){return `<path d="M0,${h-.5}H${w}" stroke="var(--u-ln)"/>`},
+  rail(w,h){return `<rect x="${w/2-.5}" y="0" width="1" height="${h}" fill="var(--u-ln2)"/>`},
+  thumb(w,h){return `<rect x="${w/2-2}" y="0" width="4" height="${h}" fill="var(--u-ln)"/>`},
+  x(w,h){return ''}
+ },
+ 3:{ // Okuta: gruba złota rama z fazą, ozdoba u góry, sloty z podwójną ramą i ikoną rodzaju
+  panel(w,h){const g=G(),g2=G();return `<defs>${grad(g,'var(--u-pan2)','var(--u-pan)')}<linearGradient id="${g2}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--u-b1)"/><stop offset=".5" stop-color="var(--u-b2)"/><stop offset="1" stop-color="var(--u-b1)"/></linearGradient></defs><rect x="0" y="0" width="${w}" height="${h}" fill="url(#${g2})"/><rect x="2" y="2" width="${w-4}" height="${h-4}" fill="var(--u-sh)" fill-opacity=".55"/><rect x="4" y="4" width="${w-8}" height="${h-8}" fill="url(#${g})" stroke="var(--u-ln)" stroke-width="1"/><rect x="8" y="8" width="${w-16}" height="${h-16}" fill="none" stroke="var(--u-ln2)"/>${[[4,4],[w-4,4],[4,h-4],[w-4,h-4]].map(([x,y])=>sq(x,y,5,`url(#${g2})`)+sq(x,y,2,'var(--u-sh)')).join('')}<path d="M${w/2-60},4.5H${w/2+60}" stroke="var(--u-b1)" stroke-width="3"/>${dia(w/2,4,9,`url(#${g2})`)}${dia(w/2,4,4,'var(--u-sh)')}`},
+  box(w,h){return `<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="var(--u-pan3)" fill-opacity=".6" stroke="var(--u-ln)"/><rect x="3" y="3" width="${w-6}" height="${h-6}" fill="none" stroke="var(--u-ln2)"/>`},
+  slot(w,h,o){const c=o.col||'var(--u-ln)',g=G(),g2=G();return `<defs><radialGradient id="${g}" cx=".5" cy=".35" r=".85"><stop offset="0" stop-color="var(--u-pan2)"/><stop offset="1" stop-color="var(--u-sh)" stop-opacity=".6"/></radialGradient><linearGradient id="${g2}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--u-b1)"/><stop offset="1" stop-color="var(--u-b2)"/></linearGradient></defs>${o.empty?`<rect x="1" y="1" width="${w-2}" height="${h-2}" fill="var(--u-pan2)" fill-opacity=".35" stroke="var(--u-ln2)"/><rect x="4" y="4" width="${w-8}" height="${h-8}" fill="none" stroke="var(--u-ln2)" stroke-dasharray="2 2"/>`:`<rect x="0" y="0" width="${w}" height="${h}" fill="url(#${g2})"/><rect x="2" y="2" width="${w-4}" height="${h-4}" fill="url(#${g})"/><rect x="2" y="2" width="${w-4}" height="${h-4}" fill="none" stroke="var(--u-sh)" stroke-opacity=".7"/>`}${o.lv!=null?`<path d="M${w-22},0H${w}V22Z" fill="${c}"/><path d="M${w-22},0H${w}V22Z" fill="none" stroke="var(--u-sh)" stroke-opacity=".5"/><text x="${w-6}" y="10" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="9" fill="var(--u-pan)">${o.lv}</text>`:''}`},
+  btn(w,h,o){const g=G();return `<defs>${grad(g,'var(--u-b1)','var(--u-b2)','var(--u-b2)')}</defs><rect x="0" y="0" width="${w}" height="${h}" fill="${o.alt?'var(--u-ln2)':'url(#'+g+')'}"/><rect x="2" y="2" width="${w-4}" height="${h-4}" fill="${o.alt?'var(--u-pan2)':'none'}" stroke="${o.alt?'none':'var(--u-pan)'}" stroke-opacity=".5"/><rect x="2" y="2" width="${w-4}" height="2" fill="#fff" fill-opacity="${o.alt?.06:.35}"/><rect x="2" y="${h-4}" width="${w-4}" height="2" fill="#000" fill-opacity=".25"/>`},
+  tabs(w,h,o){const g=G();return `<defs>${grad(g,'var(--u-b1)','var(--u-b2)')}</defs><rect x="0" y="${h-3}" width="${w}" height="3" fill="var(--u-ln2)"/>${o.on>=0?`<rect x="${o.x}" y="0" width="${o.w}" height="${h}" fill="var(--u-pan3)" fill-opacity=".7"/><rect x="${o.x}" y="${h-3}" width="${o.w}" height="3" fill="url(#${g})"/>${dia(o.x+o.w/2,h-1.5,4,'var(--u-b1)')}`:''}`},
+  bar(w,h,o){const v=Math.max(0,Math.min(1,o.v)),g=G();return `<defs>${grad(g,'var(--u-b1)','var(--u-b2)')}</defs><rect x="0" y="0" width="${w}" height="${h}" fill="url(#${g})"/><rect x="2" y="2" width="${w-4}" height="${h-4}" fill="var(--u-sh)" fill-opacity=".7"/><rect x="2" y="2" width="${(w-4)*v}" height="${h-4}" fill="${o.c}"/><rect x="2" y="2" width="${(w-4)*v}" height="2" fill="#fff" fill-opacity=".3"/>`},
+  stage(w,h){const g=G();return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--u-b1)"/><stop offset=".5" stop-color="var(--u-b2)"/><stop offset="1" stop-color="var(--u-b1)"/></linearGradient></defs><rect x="1.5" y="1.5" width="${w-3}" height="${h-3}" fill="none" stroke="url(#${g})" stroke-width="3"/><rect x="5" y="5" width="${w-10}" height="${h-10}" fill="none" stroke="var(--u-sh)" stroke-opacity=".6"/>${[[2,2],[w-2,2],[2,h-2],[w-2,h-2]].map(([x,y])=>sq(x,y,4,`url(#${g})`)).join('')}`},
+  chip(w,h){const g=G();return `<defs>${grad(g,'var(--u-b1)','var(--u-b2)')}</defs><rect x="0" y="0" width="${w}" height="${h}" fill="url(#${g})"/><rect x="2" y="2" width="${w-4}" height="${h-4}" fill="var(--u-pan)"/>`},
+  rail(w,h){return `<rect x="${w/2-3}" y="0" width="6" height="${h}" fill="var(--u-sh)" fill-opacity=".5" stroke="var(--u-ln2)"/>`},
+  thumb(w,h){const g=G();return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--u-b1)"/><stop offset="1" stop-color="var(--u-b2)"/></linearGradient></defs><rect x="${w/2-4}" y="0" width="8" height="${h}" fill="url(#${g})"/>`},
+  x(w,h){return FR[3].btn(w,h,{alt:1})}
+ }};
+FR[1].btn=FR[3].btn;
+function notch(x,y,w,h,c){return poly([[x+c,y],[x+w-c,y],[x+w,y+c],[x+w,y+h-c],[x+w-c,y+h],[x+c,y+h],[x,y+h-c],[x,y+c]])}
+FR[1].panel=function(w,h){const g=G();return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--u-pan2)"/><stop offset="1" stop-color="var(--u-pan)"/></linearGradient></defs>
+   <polygon points="${notch(1,1,w-2,h-2,12)}" fill="url(#${g})" stroke="var(--u-ln)" stroke-width="1.4"/>
+   <polygon points="${notch(6,6,w-12,h-12,9)}" fill="none" stroke="var(--u-ln2)" stroke-width="1"/>
+   ${[[7,7],[w-7,7],[7,h-7],[w-7,h-7]].map(([x,y])=>dia(x,y,4.5,'var(--u-ln)')).join('')}
+   <path d="M${w/2-40},1.5H${w/2-8}M${w/2+8},1.5H${w/2+40}" stroke="var(--u-ln)" stroke-width="3"/>${dia(w/2,2,6,'var(--u-ln)')}${dia(w/2,2,2.5,'var(--u-pan)')}`};
+FR[1].bar=function(w,h,o){const v=Math.max(0,Math.min(1,o.v)),f=(w-10)*v;const g=G();return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.c}" stop-opacity=".75"/><stop offset=".5" stop-color="${o.c}"/><stop offset="1" stop-color="${o.c}" stop-opacity=".6"/></linearGradient></defs>
+   <polygon points="${poly([[5,1],[w-5,1],[w-1,h/2],[w-5,h-1],[5,h-1],[1,h/2]])}" fill="var(--u-pan3)" stroke="var(--u-ln)" stroke-width="1"/>
+   <polygon points="${poly([[6,3],[5+f,3],[5+f+(v>.98?3:0),h/2],[5+f,h-3],[6,h-3],[3,h/2]])}" fill="url(#${g})"/>`};
+FR[1].thumb=function(w,h){return `<polygon points="${poly([[w/2,0],[w-1,6],[w-1,h-6],[w/2,h],[1,h-6],[1,6]])}" fill="var(--u-ln)"/>`};
+FR[1].x=function(w,h){return `<polygon points="${notch(2,2,w-4,h-4,6)}" fill="none" stroke="var(--u-ln)" stroke-width="1.2"/>`};
+FR[1].rail=function(w,h){return `<path d="M${w/2},2V${h-2}" stroke="var(--u-ln2)"/>${dia(w/2,3,3,'var(--u-ln)')}${dia(w/2,h-3,3,'var(--u-ln)')}`};
+
+function decorate(root){root.querySelectorAll('[data-fr]').forEach(el=>{el.querySelector(':scope>svg.fr')?.remove();const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+ const kind=el.dataset.fr,o=el.dataset.o?JSON.parse(el.dataset.o):{};if(kind==='tabs'){const bs=[...el.querySelectorAll('button')];const k=bs.findIndex(b=>b.classList.contains('on'));o.on=k;if(k>=0){o.x=bs[k].offsetLeft;o.w=bs[k].offsetWidth}}
+ el.insertAdjacentHTML('afterbegin',`<svg class="fr" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${FR[st.v][kind](w,h,o)}</svg>`)})}
+/* ===== dane ===== */
+const LV={0:['--r0','0','cudzy: −20% bonusów, prosto z łupu'],1:['--r1','1','na miarę: pełne bonusy'],2:['--r2','2','ulepszony u rzemieślnika'],3:['--r3','3','mistrzowska robota'],U:['--rU','U','unikat, bez poziomów']};
+const oj=o=>`data-o='${JSON.stringify(o)}'`;
+function slots(){const top=st.weapon==='top';return{
+ bron:top?{lab:'Broń',name:'Topór dwuręczny',ic:IMG.ic_topor,lvk:'topor',d:'Dwuręczny: tarcza zostaje w jukach.',t:'miecz'}:{lab:'Broń',name:'Miecz treningowy',ic:IMG.w_miecz,crop:1,full:IMG.w_miecz,d:'Na karcie oparty o pień obok tarczy.',t:'miecz'},
+ tarcza:top?{lab:'Tarcza',emp:'zajęta',t:'tarcza'}:{lab:'Tarcza',name:'Tarcza z krzyżami',ic:IMG.w_tarcza,d:'Zdobyta po zbirze, jeszcze niedopasowana.',t:'tarcza'},
+ podreczna:{lab:'Podręczna',t:'miecz'},
+ glowa:{lab:'Głowa',t:'helm'},
+ tors:{lab:'Tors',name:'Stara tunika',ic:IMG.ic_tunika,d:'Klatka i ręce. Przedmiot fabularny z prologu.',t:'glowa'},
+ rekawice:{lab:'Rękawice',t:'parowanie'},
+ buty:{lab:'Buty',name:'Znoszone trzewiki',ic:IMG.ic_buty,d:'Buty decydują też o spodniach.',t:'kon'}}}
+function slotW(k,o,z){const l=o.lvk?st.lv[o.lvk]:st.lv[k];const lv=LV[l??1];const empty=!o.name;
+ const op=empty?{empty:1}:{col:`var(${lv[0]})`,lv:lv[1]};const lit=empty?'':' lit';
+ return `<div class="slotw"><span class="lab">${o.lab}</span><button class="slot${lit}" data-slot="${k}" data-fr="slot" ${oj(op)} style="width:${z}px;height:${z}px;${empty?'':'--g:var('+lv[0]+')'}">${empty?`<span class="emp">${o.emp||''}</span>`:(o.crop?`<span class="crop" role="img" aria-label="${o.name}" style="background-image:url(${o.ic})"></span>`:`<img src="${o.ic}" alt="${o.name}">`)}</button></div>`}
+const pas=z=>`<div class="row">${[['f1','Życie','fiolka','--r1','--u-hp'],['f2','Stamina','fiolka','--r1','--u-sta'],['f3','Fiolka'],0,['t1','Ucho','ucho','--r1'],['t2','Od matki','talizman','--rU'],['t3','Talizman']].map(s=>s===0?'<span class="sep"></span>':`<div class="slotw"><button class="slot${s[2]?' lit':''}" data-fr="slot" ${oj(s[2]?{col:`var(${s[3]})`}:{empty:1})} style="width:${z}px;height:${z}px;${s[2]?'--g:var('+s[3]+')':''}">${s[2]?`<span style="width:58%;height:58%;color:var(${s[4]||'--u-ic'})">${I(s[2]).replace('class="i"','class="i" style="width:100%;height:100%"')}</span>`:''}</button><span class="lab">${s[1]}</span></div>`).join('')}</div>`;
+function head(title){const p=st.or==='pion';const tabs=`<div class="tabs" data-fr="tabs"><button data-scr="postac" class="${st.scr==='postac'?'on':''}">Postać</button><button data-scr="ekw" class="${st.scr==='ekw'?'on':''}">Ekwipunek</button><button disabled>Chaber</button></div>`;
+ const x=`<button class="x" data-fr="x" aria-label="Zamknij">${I('x')}</button>`;
+ return p?`<div class="whead"><h2 class="ttl">${title}</h2>${x}</div>${tabs}`:`<div class="whead"><h2 class="ttl" style="flex:0 0 auto;margin-right:14px">${title}</h2>${tabs}${x}</div>`}
+const meter=(ic,lab,v,max,c)=>`<div class="meter">${I(ic,'i ic')}<label><span>${lab}</span><div class="br" data-fr="bar" ${oj({v:v/max,c:`var(${c})`})}></div></label><b>${v}/${max}</b></div>`;
+const OFF=[-41,78];
+function stageHtml(sc,crop){ // karta: przygaszone tło z orężem, giermek w pełnych barwach
+ const [cx,cy,cw,ch]=crop;const w=R(cw*sc),h=R(ch*sc);const bp=`${-cx*sc}px ${-cy*sc}px`;
+ return `<div class="stage" data-fr="stage" style="width:${w}px;height:${h}px"><div class="glow"></div><div class="bg" style="background-image:url(${IMG.drzewo});background-size:${216*sc}px ${384*sc}px;background-position:${bp}"></div><div class="bg kol" style="background-image:url(${IMG.drzewo});background-size:${216*sc}px ${384*sc}px;background-position:${bp}"></div><div class="orez" style="left:${-cx*sc}px;top:${-cy*sc}px;width:${216*sc}px;height:${384*sc}px;background-image:url(${st.weapon==='top'?IMG.orez_top:IMG.orez_karta});background-size:100% 100%"></div><div class="hero" style="left:${(OFF[0]-cx)*sc}px;top:${(OFF[1]-cy)*sc}px;width:${240*sc}px;height:${320*sc}px;background-image:url(${IMG.lalka2});background-size:100% 100%"></div><div class="vig"></div></div>`}
+function nameHtml(){return `<div class="name"><h2>Zbyszko</h2><button class="chip" data-fr="chip" data-pop>${I('laur')}<span>Giermek</span>${I('info')}</button></div>`}
+function popHtml(){if(!st.pop)return '';const p=st.or==='pion';
+ return `<div class="pop" data-fr="panel" style="${p?'left:150px;top:150px':'left:330px;top:90px'}"><h4>Sława: Giermek</h4><div class="br" data-fr="bar" ${oj({v:.0,c:'var(--r3)'})}></div><p><b style="color:var(--u-tx)">0 / 10</b> do tytułu „Zbrojny”, potem „Rycerz z Brzezin” (25).</p><p>Sławę dają ukończone zadania i dobre imię. Zła sława ją odbiera.</p><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn alt" data-fr="btn" ${oj({alt:1})} data-pop style="min-height:34px;padding:0 14px"><span>Zamknij</span></button></div></div>`}
+function postac(){const p=st.or==='pion';
+ const stats=[['sila','5','Siła'],['oko','4','Koncentracja'],['parowanie','17%','Parowanie'],['regen','+4','Regen. staminy'],['helm','8%','Pancerz']].map(s=>`<div class="stat" data-fr="box">${I(s[0],'i ic')}<b>${s[1]}</b><small>${s[2]}</small></div>`).join('');
+ const meters=meter('serce','Życie',32,35,'--u-hp')+meter('sta','Stamina',31,36,'--u-sta')+meter('podkowa','Chaber',30,30,'--u-ch');
+ const atk=`<div class="sec"><h3>Ataki</h3><small>Broń główna: <button class="link" data-wpn>${st.weapon==='top'?'Topór dwuręczny':'Miecz treningowy'}</button></small></div>`+[['miecz','Cios z siodła','Zasięg 1 pole · 5 STA +4 KOŃ · obrażenia 10–14'],['kon','Szarża','Zasięg 2–3 pola · 15 KOŃ +6 STA'],['zamach','Zamach','Zasięg 2 pola · 12 STA · obrażenia 5–8'],['tarcza','Obrona','+6 STA · obrażenia −50%']].map(a=>`<div class="atk" data-fr="box"><span class="ib" data-fr="slot" ${oj({col:'var(--u-ln)'})}>${I(a[0])}</span><b>${a[1]}</b><span>${a[2]}</span></div>`).join('');
+ const cechy=`<div class="sec"><h3>Cechy</h3><small>baza · ekw. · chwil. · razem</small></div><table class="ct">${[['Życie',32,'+2','—',34],['Stamina',31,'+5','—',36],['Siła',4,'+1','—',5],['Koncentracja',4,'—','—',4],['Parowanie','15%','+2%','—','17%']].map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map((c,i)=>`<td class="${i==1&&c!=='—'?'up':''}">${c}</td>`).join('')}</tr>`).join('')}</table>`;
+ const bieg=`<div class="sec"><h3>Biegłość</h3><small>rośnie w walce</small></div><div class="bieg">${[['Miecze',2],['Topory',0],['Krótkie',1],['Obuchowe',0],['Drzewcowe',0],['Łuk',0]].map(b=>`<div><span>${b[0]}</span><span class="pips">${[1,2,3,4,5].map(n=>`<i class="${n<=b[1]?'on':''}"></i>`).join('')}</span></div>`).join('')}</div>`;
+ const body=p?`<div class="scroll"><div style="display:grid;grid-template-columns:auto 1fr;gap:12px">${stageHtml(.92,[0,24,216,354])}<div style="display:flex;flex-direction:column;gap:6px">${nameHtml()}${stats}</div></div>${meters}${atk}${cechy}${bieg}</div>`
+ :`<div style="display:grid;grid-template-columns:auto 150px 1fr;gap:12px;flex:1;min-height:0">${stageHtml(.82,[0,24,216,354])}<div style="display:flex;flex-direction:column;gap:5px">${nameHtml()}${stats}</div><div class="scroll">${meters}${atk}${cechy}${bieg}</div></div>`;
+ return `<div class="win" data-fr="panel">${head('Postać')}${body}${popHtml()}${sheet()}</div>`}
+function ekw(){const S=slots(),p=st.or==='pion';
+ const crop=[18,100,200,274];const s=p?1.1:0.98;const zl=p?64:50,zr=p?56:42;
+ const [cx,cy,cw,ch]=crop;const w=R(cw*s),h=R(ch*s);
+ const doll=`<div class="doll" style="width:${w}px;height:${h}px"><div class="spot"></div><div class="ground"></div><div class="orez" style="left:${-cx*s}px;top:${-cy*s}px;width:${216*s}px;height:${384*s}px;background-image:url(${st.weapon==='top'?IMG.orez_top:IMG.orez_eq});background-size:100% 100%"></div><div class="hero" style="left:${(OFF[0]-cx)*s}px;top:${(OFF[1]-cy)*s}px;width:${240*s}px;height:${320*s}px;background-image:url(${IMG.lalka2});background-size:100% 100%"></div></div>`;
+ const left=`<div class="col" style="gap:${p?36:8}px;padding-top:${p?30:4}px">${['bron','tarcza','podreczna'].map(k=>slotW(k,S[k],zl)).join('')}</div>`;
+ const right=`<div class="col" style="gap:${p?20:4}px;padding-top:${p?6:0}px">${['glowa','tors','rekawice','buty'].map(k=>slotW(k,S[k],zr)).join('')}</div>`;
+ const grid=`<div class="eqg" style="grid-template-columns:${zl}px ${w}px ${zr}px;gap:${p?6:10}px">${left}${doll}${right}</div>`;
+ const rest=`<div class="sec"><h3>Pas</h3><small>3 fiolki · 3 talizmany</small></div>${pas(p?42:38)}<div class="sec"><h3>Sakwa</h3><small>2 / 8</small></div><div class="grid6">${Array.from({length:6},()=>`<button class="slot" data-fr="slot" ${oj({empty:1})}></button>`).join('')}</div><div style="display:flex;gap:10px;justify-content:center;margin-top:8px"><button class="btn" data-fr="btn" ${oj({})}><span>Załóż</span></button><button class="btn alt" data-fr="btn" ${oj({alt:1})}><span>Do juków</span></button></div>`;
+ const coins=`<div class="mut" style="display:flex;align-items:center;gap:5px"><span style="width:16px;height:16px;color:var(--u-ic)">${I('moneta').replace('class="i"','class="i" style="width:16px;height:16px"')}</span>0 monet · poziom 1</div>`;
+ const body=p?`${coins}<div class="scroll">${grid}${rest}</div>`:`<div style="display:grid;grid-template-columns:auto 1fr;gap:18px;flex:1;min-height:0">${grid}<div class="scroll">${coins}${rest}</div></div>`;
+ return `<div class="win" data-fr="panel">${head('Ekwipunek')}${body}${sheet()}</div>`}
+function sheet(){if(!st.sel)return '';const o=slots()[st.sel];if(!o||!o.name)return '';const l=st.lv[o.lvk||st.sel]??1;
+ return `<div class="sheet" data-fr="panel"><div class="big" data-fr="slot" ${oj({col:`var(${LV[l][0]})`,lv:LV[l][1]})} style="${o.full?`height:${st.or==='pion'?170:124}px;width:72px;flex-basis:72px`:''}"><img src="${o.full||o.ic}" style="${o.full?`height:${st.or==='pion'?150:108}px`:'max-width:66px;max-height:66px'};image-rendering:pixelated"></div><div style="flex:1"><h4>${o.name}</h4><p>${o.d}</p><p>Poziom ${l}: ${LV[l][2]}.</p><div class="chips">${[0,1,2,3].map(i=>`<button class="btn ${l==i?'':'alt'}" data-fr="btn" ${oj(l==i?{}:{alt:1})} data-lv="${i}"><span>${i}</span></button>`).join('')}</div></div><button class="x" data-fr="x" data-close>${I('x')}</button></div>`}
+function rails(){document.querySelectorAll('#frame .scroll').forEach(sc=>{const w=document.createElement('div');w.className='sw';sc.before(w);w.append(sc);
+ const r=document.createElement('div');r.className='rail';r.dataset.fr='rail';const th=document.createElement('div');th.className='th';th.dataset.fr='thumb';r.append(th);w.append(r);
+ const upd=()=>{const H=sc.scrollHeight,h=sc.clientHeight,Rr=r.clientHeight;r.classList.toggle('none',H<=h+1);const t=Math.max(30,Rr*h/H);if(Math.abs(th.offsetHeight-t)>1){th.style.height=t+'px';decorate(r)}th.style.top=((Rr-t)*sc.scrollTop/Math.max(1,H-h))+'px'};
+ sc.addEventListener('scroll',upd);new ResizeObserver(upd).observe(sc);th.style.height='30px';upd();
+ let drag=null;th.addEventListener('pointerdown',e=>{drag={y:e.clientY,s:sc.scrollTop};th.setPointerCapture(e.pointerId);e.stopPropagation()});
+ th.addEventListener('pointermove',e=>{if(!drag)return;const F=$('#frame'),z=F.getBoundingClientRect().height/F.offsetHeight;const k=(sc.scrollHeight-sc.clientHeight)/Math.max(1,r.clientHeight-th.offsetHeight);sc.scrollTop=drag.s+(e.clientY-drag.y)/z*k});
+ th.addEventListener('pointerup',()=>drag=null);
+ r.addEventListener('pointerdown',e=>{if(e.target!==r)return;const b=th.getBoundingClientRect();sc.scrollBy({top:(e.clientY<b.top?-1:1)*sc.clientHeight*.9,behavior:'smooth'})})})}
+const ABOUT={1:'<h2>A1 Klasyczna z poprawkami</h2><p>Przyciski z A3. Poziom rzeczy to złota rama z delikatną kolorową poświatą (o połowę słabszą niż w pierwszej karcie) i chorągiewka z numerem. Ekwipunek: giermek i oręż wygaszone jak w pierwszej wersji, sloty po bokach. Miecz w slocie jest przycięty, a po dotknięciu pokazuje się cały. Tarcza i buty są w slocie w całości. Karta: giermek lekko zgaszony, drzewo przygaszone.</p>',
+ 2:'<h2>A2 · Lekka</h2><p>Jedna cienka linia, złote narożniki w kształcie litery L i rząd kropek na dolnej krawędzi, jak sloty na Twoim drugim wzorze. Poziom rzeczy to cienki kolorowy pasek u dołu slotu i cyfra w rogu. Najwięcej powietrza, postać najbardziej na pierwszym planie.</p>',
+ 3:'<h2>A3 · Okuta</h2><p>Gruba złota rama z fazą, okucia w narożnikach, sloty w złotej oprawie, poziom jako kolorowy róg. Przyciski jak sztabki złota. Najbogatsza i najcięższa.</p>'};
+function render(){const F=$('#frame');F.className=`${st.or} v${st.v}${st.th==='ciemny'?' ciemny':''}`;
+ F.innerHTML=st.scr==='postac'?postac():ekw();rails();decorate(F);
+ for(const [g,k] of [['#gV','v'],['#gScr','scr'],['#gOr','or'],['#gTh','th'],['#gW','weapon']])document.querySelectorAll(g+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st[k]));
+ $('#about').innerHTML=ABOUT[st.v]+'<p hidden>: proste rogi i prostokątne przyciski; imię Zbyszko i tytuł nad cechami (dotknij tytułu, żeby zobaczyć sławę); na karcie przygaszone drzewo i oręż, a giermek w pełnych barwach; w Ekwipunku giermek w ubraniu z orężem obok, sloty w kolumnach po bokach z podpisem nad slotem. Oręż w Ekwipunku to na razie wycinek z karty (docelowo osobny rysunek).</p>';
+ fit()}
+function fit(){const F=$('#frame'),W=$('#stageWrap');document.documentElement.style.setProperty('--barh',$('#bar').offsetHeight+'px');
+ const fw=st.or==='pion'?420:900,fh=st.or==='pion'?860:420;const aw=innerWidth-28,ah=innerHeight-$('#bar').offsetHeight-28;
+ const s=Math.min(aw/fw,ah/fh,2);F.style.transform=`scale(${s})`;W.style.height=(fh*s+28)+'px';W.style.paddingLeft=Math.max(14,(innerWidth-fw*s)/2)+'px'}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.closest('#gV'))st.v=d.v;else if(t.closest('#gScr')){st.scr=d.v;st.sel=null;st.pop=false}else if(t.closest('#gOr'))st.or=d.v;else if(t.closest('#gTh'))st.th=d.v;else if(t.closest('#gW')){st.weapon=d.v;if(st.sel==='tarcza')st.sel=null}
+ else if('pop' in d){st.pop=!st.pop;st.sel=null}else if('wpn' in d){st.sel='bron';st.pop=false}else if(d.scr){st.scr=d.scr;st.sel=null;st.pop=false}else if(d.slot){const o=slots()[d.slot];st.sel=o&&o.name?d.slot:null}else if(d.lv!==undefined){const o=slots()[st.sel];st.lv[o.lvk||st.sel]=+d.lv}
+ else if('close' in d)st.sel=null;else return;render()});
+addEventListener('resize',fit);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(render);render();
+}
+</script></body></html>
