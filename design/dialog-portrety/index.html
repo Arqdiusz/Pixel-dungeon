@@ -108,14 +108,17 @@ th{font:700 13px var(--cin);letter-spacing:.05em;color:var(--gold)}
 .poz .B .tresc{padding:22px 140px 14px}
 /* C: duże popiersie nad ramą */
 .C .wielkie{position:absolute;right:8px;bottom:186px;width:168px;height:196px;image-rendering:pixelated;z-index:0;transition:filter .25s,opacity .25s;filter:drop-shadow(0 0 1px var(--zk-ln))}
+.C .wielkie.zb{right:auto;left:8px}
 .C .wielkie.cicho{filter:grayscale(1) brightness(.8);opacity:.55}
 .C .okno{min-height:210px;z-index:1}
+.C .wst.pr{left:auto;right:18px}
 .C .wst{position:absolute;left:18px;top:-15px;display:flex;align-items:center;gap:8px;padding:3px 20px;font:700 15px var(--cin);letter-spacing:.06em;color:var(--zk-btx);background:linear-gradient(var(--zk-b1),var(--zk-b2));clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
 .C .tresc{padding-top:26px}
 .C .rzad{display:flex;gap:10px;align-items:flex-start}
 .poz .C .wielkie{right:26px;bottom:150px;width:144px;height:168px}
+.poz .C .wielkie.zb{right:auto;left:26px}
 .poz .C .okno{min-height:190px}
-.poz .C .tresc{padding-right:190px}
+.poz .C .tresc{padding:26px 40px 14px}
 .poz .C .odp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 /* galeria min */
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -208,15 +211,16 @@ Flat plain gray background (#9A9A9A) in every cell, no gradient, no frame, no te
 
 <section id="okno"><div class="wrap">
 <h2>3. Trzy propozycje okna rozmowy</h2>
-<p>Klikalne makiety na prawdziwym zrzucie gry (v60.6). Kolory, przyciski i ramki z Złotej kutej (v57.1). Klikaj „Dalej” i odpowiedzi. Brunon ma już prawdziwe miny z Twojego arkusza, pocięte skryptem na popiersia 96×112 (w C 144×168); znacznik nad kwestią mówi, która mina jest wstawiona. Zbyszko ma tymczasowe popiersie z obrazu w tunice.</p>
+<p>Klikalne makiety na prawdziwym zrzucie gry (v60.6). Kolory, przyciski i ramki z Złotej kutej (v57.1). Klikaj „Dalej” i odpowiedzi. Brunon ma już prawdziwe miny z Twojego arkusza, pocięte skryptem na popiersia 96×112 (w C 144×168); znacznik nad kwestią mówi, która mina jest wstawiona. Popiersie Zbyszka jest złożone z warstw karty (ciało, tors, włosy, twarz), więc pokazuje strój wybrany przełącznikiem; miny wejdą jako sama warstwa twarzy.</p>
 <div class="ster" role="group" aria-label="Widok makiet">
 <button type="button" data-u="pion" class="on">Pion</button><button type="button" data-u="poz">Poziom</button>
 <span style="width:12px"></span>
 <button type="button" data-m="jasny" class="on">Jasny</button><button type="button" data-m="ciemny">Ciemny</button>
+<span style="width:12px"></span><span style="color:var(--mut);font-size:15px">Strój Zbyszka:</span><button type="button" data-s="tunika" class="on">Tunika</button><button type="button" data-s="przeszywanica">Przeszywanica</button><button type="button" data-s="kaftan">Kaftan</button><button type="button" data-s="kozuszek">Kożuszek</button><button type="button" data-s="kaptur">Kaptur</button>
 </div>
 <div class="warianty" id="warianty"></div>
 <h3 style="margin-top:28px">Rekomendacja</h3>
-<p><b>C, duże popiersie nad ramą.</b> Dla min, o które chodzi, to najlepsza scena: twarz jest półtora raza większa niż dziś, a tekst dostaje całą szerokość okna, więc okno nie rośnie. Kwestie giermka idą z małą twarzą 36×36 z karty, więc na start wystarczą miny NPC. Jeśli później dojdą miny Zbyszka, z C łatwo przejść do B. A jest bezpiecznym wyborem na teraz, bo to prawie dzisiejsze okno.</p>
+<p><b>Wybrane: C, duże popiersie nad ramą, ze Zbyszkiem po lewej</b> (decyzja Arka 23.12). Twarz jest półtora raza większa niż dziś, tekst ma całą szerokość okna, a jaśniej świeci ten, kto mówi. Popiersie Zbyszka składa się z warstw karty, więc pokazuje aktualny strój; jego miny wejdą jako warstwa twarzy.</p>
 </div></section>
 
 <section id="gra"><div class="wrap">
@@ -277,18 +281,18 @@ const W=[
   plus:['Widać obie strony i obie reakcje naraz; rozmowa wygląda jak scena.','NPC i wrogowie są już zwróceni w lewo, więc patrzą na giermka.','Tabliczka z imieniem wskazuje strzałką, kto mówi.'],
   minus:['Potrzebny też arkusz min Zbyszka i najlepiej w każdym ubiorze (EQ zmienia wygląd).','Okno jest najwyższe albo popiersia wchodzą na mapę.','Podobny układ odrzuciłeś w v45 (wariant B), choć wtedy bez min.']},
  {id:'C',naz:'C. Popiersie nad ramą',pod:'duża twarz rozmówcy',rek:1,
-  plus:['Mina 1,5 raza większa niż dziś, dobrze czytelna na telefonie.','Tekst ma całą szerokość okna, więc okno nie rośnie.','Kwestie giermka z małą twarzą z karty: na start wystarczą miny NPC.'],
+  plus:['Mina 1,5 raza większa niż dziś, dobrze czytelna na telefonie.','Tekst ma całą szerokość okna, więc okno nie rośnie.','Zbyszko po lewej, rozmówca po prawej; jaśniejszy jest ten, kto mówi.','Popiersie Zbyszka składa się z warstw karty, więc strój zmienia się sam (przełącznik nad makietami).'],
   minus:['Popiersie zasłania prawy dół mapy (przyciski przybliżenia i kompasu są i tak wygaszone w rozmowie).','Potrzebny kadr 144×168, większy niż w planie karty (wciąż ok. 2,6 px obrazu na piksel gry).','W poziomie popiersie stoi nad prawym krańcem okna, trzeba pilnować, by nie weszło na HUD.']}];
-let uklad='pion',motyw='jasny';const stan={A:0,B:0,C:0},wyb={};
+let uklad='pion',motyw='jasny',stroj='tunika';const zbI=()=>`img/zb-${stroj}.png`;const stan={A:0,B:0,C:0},wyb={};
 function html(w){const s=KROKI[stan[w.id]],ost=stan[w.id]===KROKI.length-1,odp=s.odp&&!wyb[w.id]?s.odp:null;
  const mina=s.k===B?`<span class="mina" title="wstawiona mina Brunona">mina: ${E(s.mina)}</span>`:'';
  const kw=`<p class="kw">${E(s.t)}</p>`;
  const lista=odp?`<div class="odp">${odp.map((o,i)=>`<button type="button" data-o="${i}"><i>${i+1}</i><span>${E(o[0])}<small>${E(o[1])}</small></span></button>`).join('')}</div>`:'';
  const nav=`<div class="nav"><button type="button" data-n="-1" ${stan[w.id]?'':'disabled'}>‹ Wstecz</button><span>${stan[w.id]+1} / ${KROKI.length}</span>${odp?'<button disabled>Dalej ›</button>':`<button type="button" class="dalej" data-n="1">${ost?'Zakończ':'Dalej ›'}</button>`}</div>`;
- if(w.id==='A')return `<div class="okno" data-fr="panel"><div class="tresc"><div class="port" data-fr="port"><img alt="${E(s.k.imie)}" src="${s.k===B?brI(stan[w.id]):s.k.img}"></div><div class="kol"><div class="imie">${E(s.k.imie)}${mina}</div>${kw}</div></div><div style="padding:0 20px 14px">${lista}${nav}</div></div>`;
- if(w.id==='B'){const gm=s.k===G;return `<div class="okno" data-fr="panel"><div class="glowy"><div class="port ${gm?'':'cicho'}" data-fr="port"><img alt="Zbyszko" src="${G.img}" style="transform:scaleX(1)"></div><div class="port ${gm?'cicho':''}" data-fr="port"><img alt="Brunon" src="${brI(stan[w.id])}"></div></div><div class="tresc"><div class="kto"><span class="tabl">${gm?'‹ ':''}${E(s.k.imie)}${gm?'':' ›'}</span>${mina}</div>${kw}${lista}${nav}</div></div>`}
+ if(w.id==='A')return `<div class="okno" data-fr="panel"><div class="tresc"><div class="port" data-fr="port"><img alt="${E(s.k.imie)}" src="${s.k===B?brI(stan[w.id]):zbI()}"></div><div class="kol"><div class="imie">${E(s.k.imie)}${mina}</div>${kw}</div></div><div style="padding:0 20px 14px">${lista}${nav}</div></div>`;
+ if(w.id==='B'){const gm=s.k===G;return `<div class="okno" data-fr="panel"><div class="glowy"><div class="port ${gm?'':'cicho'}" data-fr="port"><img alt="Zbyszko" src="${zbI()}" style="transform:scaleX(1)"></div><div class="port ${gm?'cicho':''}" data-fr="port"><img alt="Brunon" src="${brI(stan[w.id])}"></div></div><div class="tresc"><div class="kto"><span class="tabl">${gm?'‹ ':''}${E(s.k.imie)}${gm?'':' ›'}</span>${mina}</div>${kw}${lista}${nav}</div></div>`}
  const gm=s.k===G;
- return `<img class="wielkie ${gm?'cicho':''}" alt="Brunon" src="${brI(stan[w.id],1)}"><div class="okno" data-fr="panel"><div class="wst">${E(s.k.imie)}</div><div class="tresc"><div class="rzad">${gm?`<img class="twarz" alt="" src="${G.img}">`:''}<div style="flex:1">${mina}${kw}</div></div>${lista}${nav}</div></div>`;
+ return `<img class="wielkie zb ${gm?'':'cicho'}" alt="Zbyszko" src="${zbI()}"><img class="wielkie ${gm?'cicho':''}" alt="Brunon" src="${brI(stan[w.id],1)}"><div class="okno" data-fr="panel"><div class="wst ${gm?'':'pr'}">${E(s.k.imie)}</div><div class="tresc">${mina}${kw}${lista}${nav}</div></div>`;
 }
 function rysujWar(){
  document.body.classList.toggle('poz',uklad==='poz');document.body.classList.toggle('ciemny',motyw==='ciemny');
@@ -303,7 +307,7 @@ function odswiez(id){const w=W.find(x=>x.id===id);const d=document.querySelector
 document.getElementById('warianty').addEventListener('click',e=>{const r=e.target.closest('.ramka');if(!r)return;const id=r.dataset.w;const n=e.target.closest('[data-n]'),o=e.target.closest('[data-o]');
  if(n){const v=+n.dataset.n;if(v>0&&stan[id]===KROKI.length-1){stan[id]=0;wyb[id]=0}else{stan[id]=Math.max(0,Math.min(KROKI.length-1,stan[id]+v));if(v<0&&stan[id]<3)wyb[id]=0}odswiez(id)}
  else if(o){wyb[id]=1;stan[id]=KROKI.length-1;odswiez(id)}});
-document.querySelector('.ster').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u){uklad=b.dataset.u;document.querySelectorAll('[data-u]').forEach(x=>x.classList.toggle('on',x===b))}if(b.dataset.m){motyw=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))}rysujWar()});
+document.querySelector('.ster').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u){uklad=b.dataset.u;document.querySelectorAll('[data-u]').forEach(x=>x.classList.toggle('on',x===b))}if(b.dataset.s){stroj=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b))}if(b.dataset.m){motyw=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))}rysujWar()});
 rysujWar();
 }
 </script>
