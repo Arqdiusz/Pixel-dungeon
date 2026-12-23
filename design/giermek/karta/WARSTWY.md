@@ -128,3 +128,5 @@ Przeszywanica: `EQ_przeszywanica` (Gemini usuwa postać z `giermek_przeszywanica
 **Kożuszek (23.12, 07:55):** z `EQ_kozuszek_przod` Gemini zostawił tylny brzeg kołnierza na szyi; usunięty tam, gdzie na `giermek_kozuszek` widać skórę szyi (tylko y<120). Warstwa `warstwy/kozuszek.png`, ikona `eq/kozuszek.png`, podgląd trzech torsów `podglad/karta-trzy-torsy.png`.
 
 **Buty zbója (23.12, 08:00):** warstwa = `EQ_buty_zboja` (trafia 0,0) bez wnętrza pasa (usunięte tam, gdzie na obrazie noszonym widać skórę brzucha). `warstwy/buty-zboja.png`, `eq/buty-zboja.png`, podgląd `podglad/karta-zboj-kozuszek.png`.
+
+**Kaptur (23.12, 08:10):** z `giermek_kaptur` (wersja bez włosów spod kaptura; druga próba Gemini dorysowała grzywkę). Warstwa = różnica z łysym ciałem, bez skóry i obrysu ciała, wnętrze kaptura wokół twarzy zostaje (to przód). Kolejność: ... tors, dłonie, nakrycie głowy, twarz; włosy wyłączone. `warstwy/glowa-kaptur.png`, podgląd `podglad/karta-kaptur-kaftan.png`. Ikona czeka na `EQ_kaptur`.
