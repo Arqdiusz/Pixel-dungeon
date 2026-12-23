@@ -185,7 +185,7 @@ function resumeScene() {
             d,
             'Pan Dobromir',
             10,
-            'Cztery kopyta, a ty i tak zostajesz w tyle. Co zrobisz, kiedy przyjdzie ci prowadzić?', 'kpina',
+            'Znowu zostajesz w tyle. Co cię bardziej męczy: droga czy tobół?', 'kpina',
           );
         } else
           para(
