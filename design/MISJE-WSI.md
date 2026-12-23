@@ -1,6 +1,6 @@
 # Misje Brzezin i okolic, materiały, EXP i karmienie Chabra (projekt, 23.12.2026)
 
-Projekt do oceny Arka. Kod gry bez zmian. Liczby wstępne, do dostrojenia po pierwszych testach.
+Projekt zatwierdzony przez Arka 23.12 (sekcja 10). Kod gry bez zmian. Liczby wstępne, do dostrojenia po pierwszych testach.
 
 Prośba Arka (23.12): nowe zadania od NPC w Brzezinach i poza wsią (rolnik, młynarz, strażnik wieży z zupą i gulaszem jako wprowadzenie do gotowania), logiczne związki i skutki, materiały do ulepszania (tkanina, skóra, różne metale), EXP tak, żeby po kilku zadaniach wsi wpadły 2–3 poziomy i dało się ulepszyć broń do poziomu 2 (na poziomie 3 wybór specjalizacji), karmienie Chabra owocami z powolnym odnawianiem energii. **Bez dodatkowych mechanik.**
 
@@ -404,6 +404,8 @@ W grze ikony przejdą przez `tools/grafiki.py` jak reszta, a kolory tła karty i
 ---
 
 ## 10. Pytania do Arka
+
+**Decyzja Arka (23.12, 22:34): „Wszystko tak.”** Wszystkie 8 punktów przyjęte według rekomendacji: poziom sprzętu zależy od poziomu postaci (2 od 3., 3 od 5. i tylko gród), specjalizacja jako dwie drogi liczbowe, progi EXP +100, pięć materiałów bez drewna, Anna krawcową i Bartosz kuśnierzem (bez szewca i krawca), wartości karmienia Chabra, imiona Radosz, Siemek, Wróbel, wybór „Zabić” przy Wróblu zostaje.
 
 1. **Poziom sprzętu a poziom postaci** (3.4): poziom 2 od 3. poziomu postaci, poziom 3 od 5. i tylko w grodzie. Tak?
 2. **Specjalizacja na poziomie 3** (3.6): dwie drogi liczbowe na rodzinę, czy wolisz inny pomysł (np. inna nazwa i wygląd)?
