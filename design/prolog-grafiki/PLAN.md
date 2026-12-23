@@ -28,8 +28,17 @@ Wersja 3 dostosowuje plan do metody z wątków giermka (`design/giermek/karta/`,
 | `tlo_drzewo` | tło karty giermka bez tła (wzór kadru tła) | `wzory/tlo_drzewo.png` |
 | `dobromir`, `dobromir_ranny`, `dobromir_zamach` | wyniki D1–D3 | `zrodla/` |
 | `wilk_szary`, `wilk_basior`, `wilk_wadera`, `wilk_siwy` | wyniki W1–W4 | `zrodla/` |
-| `kupiec` | wynik K1 | `zrodla/` |
+| `kupiec_wojciech` | wynik K1 | `zrodla/` |
 | `tlo_trakt`, `tlo_polana`, `tlo_woz` | wyniki T1–T3 | `zrodla/` |
+
+### 1.2. Nazwy postaci w całej grze (Arek 23.12)
+
+Będzie wiele wsi i miast, więc nazwa pliku mówi, **kim jest postać i jak ma na imię**, bez numerów:
+- **NPC z zawodem**: `<rola>_<imię>`, np. `kupiec_wojciech`, `kowal_gniewosz`, `ksiadz_mateusz`, `karczmarz_bogdan`, `zielarka_marta`. Kupiec w innym mieście to po prostu inne imię (`kupiec_zbigniew`).
+- **Postacie fabularne bez zawodu**: samo imię, np. `dobromir`, `brunon`, `zbyszko`, `jagna`, `bogna`.
+- **Zwierzęta i losowi wrogowie**: `<gatunek albo banda>_<przezwisko>`, np. `wilk_basior`, `zboj_kolek`.
+- **Pochodne** dokładają przyrostek albo przedrostek: `dobromir_ranny`, `portrety_kupiec_wojciech` (miny), `tlo_<miejsce>`, `EQ_<rzecz>`.
+- Imiona się nie powtarzają w całym świecie; spis jest w `docs/POSTACIE.md`. Gdzie postać mieszka, mówi spis, nie nazwa pliku.
 
 ## 2. Lista obrazów i kolejność
 
@@ -140,7 +149,7 @@ Edit this image. Keep the pixel-art style, the pixel size, the canvas, the flat 
 ```
 
 ### K1. Kupiec Wojciech
-Dołącz do Gemini: `giermek_tunika`, `arkusz_stylu` · Zapisz jako: `kupiec`
+Dołącz do Gemini: `giermek_tunika`, `arkusz_stylu` · Zapisz jako: `kupiec_wojciech`
 ```text
 Draw one new full-body character on a portrait 3:4 canvas with a flat, solid, uniform medium-grey background and nothing else on it. Use the first image (a young man in a blue tunic) as the reference for the pixel size, the shading, the dark outline, the scale, the pose and the position on the canvas: the new character stands the same way, body turned slightly to the right (three-quarter view), feet slightly apart, at the same scale. Use the second image (a row of six characters) as the reference for the overall art style. The character is Wojciech, a travelling merchant of about fifty from a small village in Central Europe in the 13th century: short and round, well-fed, with ruddy cheeks, small clever eyes and a short brown beard going grey. His expression is friendly and shrewd: a slight, polite merchant's smile, eyes a little narrowed, as if he were already counting what you could buy from him. He wears a long red wool robe down to the calves with a brown fur-trimmed collar, a brown wool hood lowered onto his shoulders, a wide brown leather belt, brown trousers and brown leather boots, a little dusty from the road. In his right hand, held at the height of his belly, he clutches a fat brown leather money pouch tied with a cord, the way a merchant holds his savings. No armor, no weapon, no jewelry, no gold. He is about as tall as the young man but much wider. Every part of him and the pouch has a clear, continuous, dark outline (dark brown or near-black, one pixel thick) that separates it from the grey background; no part of him is the same color as the background. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
 ```
