@@ -190,7 +190,7 @@ function resumeScene() {
         } else
           para(
             d,
-            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, hełm i zbroja jadą w jukach. Tarczę zabrał Brunon, kiedy uciekał ranny. Docierasz do Brzezin. Przydziel dwie lekcje.',
+            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, sztylet, hełm i zbroja jadą w jukach. Tarczę zabrał Brunon, kiedy uciekał ranny. Docierasz do Brzezin. Przydziel dwie lekcje.',
           );
         choices(d, [
           {
@@ -206,7 +206,7 @@ function resumeScene() {
         ]);
       } else if (sc.step === 1) {
         if (sc.kind === 'intro')
-          say(d, 'Pan Dobromir', 10, 'A jak zachowasz siły, kiedy droga zrobi się niebezpieczna?');
+          say(d, 'Pan Dobromir', 10, 'A kiedy droga zrobi się niebezpieczna? Na czym wolisz polegać: na oddechu czy na twardej skórze?');
         else para(d, 'Wybierz drugą lekcję.');
         choices(d, [
           {
@@ -372,7 +372,7 @@ function resumeScene() {
         (krew
           ? 'Rana od Basiora znów się otwiera: Dobromir ma najwyżej 35 HP i dalej krwawi.'
           : 'Dobromir został ranny bełtem: ma najwyżej 35 HP.') +
-          ' Starcie jest grywalne, ale ma ustalony tragiczny finał: po 3 odpowiedziach wrogów albo wcześniejszym upadku mistrza Brunon zakończy napad podstępem. Możesz pokonać pomocników i zranić Brunona — wpłynie to na jego późniejsze zdrowie. W tej scenie Brunon nie ginie.',
+          ' Brunon jest silniejszy, ale każda zadana mu rana zostanie z nim na później.',
         'fine',
       );
       // v60.8: lekcja parowania i okazji (okazja-v60.js)
@@ -392,11 +392,13 @@ function resumeScene() {
         say(d, 'Brunon Żelazny', 5, 'Jeszcze się spotkamy, szczeniaku.', 'bol');
         progress('Podejdź do mistrza', () => nextScene(1));
       } else if (sc.step === 1) {
+        say(d, 'Pan Dobromir', 10, 'Klęknij jako giermek. Powstań jako rycerz.', 'bol');
+        para(d, 'Dobromir dotyka klingą twojego ramienia.');
         say(
           d,
           'Pan Dobromir',
           10,
-          'Klęknij jako giermek. Powstań jako rycerz. Strzeż słabszych. Weź księgę. Miecz, hełm i napierśnik też. Za wcześnie ci na nie, ale dorośniesz. Tarczę ten pies zabrał… Odbierz mu ją kiedyś.', 'bol',
+          'Strzeż słabszych. Weź księgę. Miecz, sztylet, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz. Tarczę ten pies zabrał… Odbierz mu ją kiedyś.', 'bol',
         );
         say(
           d,
@@ -702,6 +704,7 @@ function priestDialog() {
   }
   if (S.quest.stage === 'notStarted') {
     say(d, 'Giermek', -1, 'Dobromir zostawił księgę. Zabił go przywódca zbójców, Brunon Żelazny.');
+    say(d, 'Ksiądz Mateusz', 8, 'Dobromir nie żyje? Wiele mu zawdzięczałem. Niech mu ziemia lekką będzie.');
     say(
       d,
       'Ksiądz Mateusz',

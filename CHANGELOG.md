@@ -5,6 +5,12 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v61.2 — Prolog: poprawki fabularne po audycie ✅
+
+**Data:** 2026-12-23
+
+Sztylet Pana Dobromira jedzie w jukach z resztą spuścizny (broń podręczna od 5. poziomu; starsze zapisy dostają go przy wczytaniu). Po „Powstań jako rycerz” Dobromir dotyka klingą ramienia giermka. Mateusz reaguje na wieść o śmierci Dobromira. Kupiec nie wie o śmierci pana „skądś”, tylko widzi giermka samego na jego koniu. Nowe drugie pytanie przed lekcją. Podpowiedź przed napadem nie zdradza finału. Poprawka do v61.1: w przysiędze jest znów „zbroję” (od v61.0 rzecz nazywa się Zbroja Pana Dobromira).
+
 ## v61.1 — Korekta językowa prologu ✅
 
 **Data:** 2026-12-23

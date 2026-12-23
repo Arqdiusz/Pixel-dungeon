@@ -1,1 +1,1 @@
-v61.1 — Korekta językowa prologu: samouczek, zaimki, kielich, cudzysłowy
+v61.2 — Prolog: sztylet po mistrzu, pasowanie klingą, reakcja Mateusza

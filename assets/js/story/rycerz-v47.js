@@ -15,10 +15,15 @@
     armor_d: { slot: 'armor', draw: 'plate', name: 'Zbroja Pana Dobromira', weight: 'Ciężka', stats: { hp: 12, parry: 2, regen: -1 }, lvl: 5, str: 7, src: SRC,
       desc: 'Kolczuga z kapturem i spłowiała błękitna tunika z herbem. Pod pachą świeże rozdarcie po ciosie Brunona.' }
   });
+  // v61.2: sztylet mistrza też idzie do spadku (broń podręczna; draw: 'sztylet' daje mocniejszą okazję niż nóż).
+  Object.assign(I.UNIQ, {
+    sztylet_d: { slot: 'podreczna', draw: 'sztylet', name: 'Sztylet Pana Dobromira', weight: 'Lekka', stats: { str: 1, parry: 3 }, lvl: 5, str: 0, src: SRC,
+      desc: 'Sztylet z prostym jelcem, który mistrz nosił przy pasie. Na odsłonięty bok, nie na tarczę.' }
+  });
   I.UNIQ.sword_d.src = SRC;
   I.UNIQ.shield_d.src = SRC;
   // v60: Tarcza Rodu nie jedzie w jukach: Brunon uciekł z nią z traktu (prolog-v60.js, odzyskasz ją w jego obozie).
-  const MASTER = ['sword_d', 'helm_d', 'armor_d'];
+  const MASTER = ['sword_d', 'sztylet_d', 'helm_d', 'armor_d'];
 
   const pick = a => a[Math.floor(Math.random() * a.length)];
   // Czy gracz ma już dany unikat (na sobie, w sakwie, w jukach albo na ziemi na którejś mapie).
@@ -36,6 +41,7 @@
       if (!I.put('juki', it) && !I.put('bag', it)) { (map().drops || (map().drops = [])).push({ x: S.p.x, y: S.p.y, item: it, dropped: true }); lost.push(it.name); }
     }
     S.flags.rycerz47 = 1;
+    S.flags.sztylet61 = 1;
     return lost;
   }
   // Broń i jedna część rynsztunku po zbirze. Broń od razu w ręce, część zakładana, jeśli to miejsce jest wolne.
@@ -56,7 +62,7 @@
     if (window.Wybor60) Wybor60.przygotuj();
     else zbirLoot();
     const lost = giveMaster();
-    log('Miecz, hełm i zbroja mistrza jadą w jukach (od 5. poziomu). Tarczę zabrał Brunon.', 'heal');
+    log('Miecz, sztylet, hełm i zbroja mistrza jadą w jukach (od 5. poziomu). Tarczę zabrał Brunon.', 'heal');
     if (lost.length) log('Nie zmieściło się i leży obok: ' + lost.join(', ') + '.', 'miss');
   }
 
@@ -82,9 +88,18 @@
     const r = _up(st);
     if (st === S && st.flags && st.flags.rycerz47 === undefined && st.prologue && st.prologue.done && st.p) {
       const lost = giveMaster();
-      log('W jukach odnajdujesz rzeczy mistrza: miecz, tarczę, hełm i zbroję. Za wcześnie ci na nie, ale dorośniesz.', 'heal');
+      log('W jukach odnajdujesz rzeczy mistrza: miecz, sztylet, hełm i zbroję. Za wcześnie ci na nie, ale dorośniesz.', 'heal');
       if (lost.length) log('Nie zmieściło się i leży obok: ' + lost.join(', ') + '.', 'miss');
     } else if (st && st.flags && st.flags.rycerz47 === undefined && st.prologue && !st.prologue.done) st.flags.rycerz47 = 0;
+    // v61.2: zapis z rzeczami mistrza sprzed sztyletu. Dokładamy sam sztylet (reszta mogła już zmienić właściciela).
+    if (st === S && st.p && st.flags && st.flags.rycerz47 === 1 && !st.flags.sztylet61) {
+      st.flags.sztylet61 = 1;
+      if (!owned('sztylet_d')) {
+        const it = I.makeUnique('sztylet_d');
+        if (!I.put('juki', it) && !I.put('bag', it)) (map().drops || (map().drops = [])).push({ x: st.p.x, y: st.p.y, item: it, dropped: true });
+        log('W jukach odnajdujesz sztylet mistrza.', 'heal');
+      }
+    }
     return r;
   });
   window.Rycerz47 = { owned, giveMaster, MASTER };
