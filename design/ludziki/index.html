@@ -186,7 +186,7 @@ const POSW=[
 /* znacznik NPC: nowe (podskakuje), zadanie, usluga */
 const ZNAK={nowe:['#5fd35a','#1f4a1c'],zadanie:['#ffd65a','#7a4a12'],usluga:['#c9c6bd','#4b4843']};
 const npcPod=(q,o)=>elipsa(q,o.x,o.y-2,6,3,'rgba(255,246,195,.32)');
-function npcNad(q,o,t){const [k,ob]=ZNAK[o.znak],y=o.y-34+(o.znak==='nowe'?(Math.floor(t*3)%2)*2:0),x=o.x;q.fillStyle=ob;q.fillRect(x-6,y-2,14,4);q.fillRect(x-4,y+2,10,2);q.fillRect(x-2,y+4,6,2);q.fillRect(x,y+6,2,2);q.fillStyle=k;q.fillRect(x-4,y,10,2);q.fillRect(x-2,y+2,6,2);q.fillRect(x,y+4,2,2)}
+function npcNad(q,o,t){const [k,ob]=ZNAK[o.znak],y=o.y-34+(o.znak==='nowe'?(Math.floor(t*3)%2)*2:0),x=o.x;const w=[7,7,5,3,1],px=(v,h,n,c)=>{q.fillStyle=c;q.fillRect(x+1-(n>>1),y+v,n,h)};px(0,1,9,ob);w.forEach((n,i)=>px(i+1,1,n+2,ob));px(6,1,1,ob);w.forEach((n,i)=>px(i+1,1,n,k))}
 const HL={...L.giermek};
 const pat=(t,a,b,sp,ph)=>{const L=b-a,d=(t*sp+ph)%(2*L);return{x:2*Math.round((d<L?a+d:b-(d-L))/2),flip:d>=L}};
 const fr=(t,h)=>Math.floor(t*h)%4;

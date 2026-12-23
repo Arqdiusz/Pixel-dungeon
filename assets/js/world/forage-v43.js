@@ -318,15 +318,37 @@
     const a = hero();
     return map().npcs.find((n) => Math.abs(n.x - a.x) + Math.abs(n.y - a.y) <= 1);
   }
+  // Zasięg zbierania i polowania: pole obok albo dwa pola dalej, jeśli między nimi jest wolne przejście.
+  const ZASIEG = 2;
+  function wZasiegu(p, a = hero()) {
+    const d = cheb(p, a);
+    if (d <= 1) return true;
+    if (d > ZASIEG) return false;
+    for (let x = a.x - 1; x <= a.x + 1; x++)
+      for (let y = a.y - 1; y <= a.y + 1; y++)
+        if (cheb({ x, y }, p) <= 1 && !blocked(x, y)) return true;
+    return false;
+  }
+  // Czy jest tu dziś coś do wzięcia.
+  const doWziecia = (n) =>
+    !shroomGone(n) && (n.owner ? n.stock !== 0 || n.day !== day() : n.used == null || day() > n.used);
+  // Rośliny ze znacznikiem: wszystkie do wzięcia w zasięgu, najbliższa pierwsza.
+  function rosliny() {
+    const a = hero();
+    return nodesOf(map())
+      .filter((n) => doWziecia(n) && wZasiegu(n, a))
+      .sort((p, q) => cheb(p, a) - cheb(q, a));
+  }
   function targetNear() {
     if (!S || asMaster() || fighting()) return null;
     const a = hero(),
       m = map();
-    const g = groundsOf(m).find((g) => cheb(g, a) <= 1);
-    if (g) return { g };
-    const n = nodesOf(m)
-      .filter((n) => cheb(n, a) <= 1 && !shroomGone(n))
+    const g = groundsOf(m)
+      .filter((g) => wZasiegu(g, a))
       .sort((p, q) => cheb(p, a) - cheb(q, a))[0];
+    if (g) return { g };
+    // Obrane krzaki tylko z sąsiedniego pola (przypomną, kiedy odrosną).
+    const n = rosliny()[0] || nodesOf(m).find((n) => cheb(n, a) <= 1 && !shroomGone(n));
     if (n) return { n };
     return null;
   }
@@ -445,10 +467,10 @@
     R(c, ax + 8, ay - 6, 2, 3, '#e8d9b0');
     c.globalAlpha = 1;
   }
-  // Ikona akcji nad punktem obok bohatera: „kliknij tu”.
-  function drawPrompt(c, p, t, hunt) {
+  // Ikona akcji nad każdą rośliną i łowiskiem w zasięgu; ta, którą weźmie przycisk (cel), podskakuje.
+  function drawPrompt(c, p, t, hunt, cel = true) {
     const x = p.x * T32 + 8,
-      y = p.y * T32 - 22 + Math.round(Math.sin(t / 180) * 2);
+      y = p.y * T32 - 22 + (cel ? Math.round(Math.sin(t / 180) * 2) : 0);
     R(c, x - 1, y - 1, 18, 18, '#4a3220');
     R(c, x, y, 16, 16, '#f4ead2');
     R(c, x + 6, y + 17, 4, 3, '#4a3220');
@@ -492,7 +514,10 @@
         drawGround(c, g, t);
         hits.push({ x: g.x * T32, y: g.y * T32, npc: { ground: g }, text: 'Łowisko' });
       }
-      if (tg && !npcNear()) drawPrompt(c, tg.g || tg.n, t, !!tg.g);
+      if (tg && !npcNear()) {
+        for (const g of groundsOf(m)) if (wZasiegu(g)) drawPrompt(c, g, t, true, g === tg.g);
+        for (const n of rosliny()) drawPrompt(c, n, t, false, n === tg.n);
+      }
     } catch (e) {
       console.error(e);
     }
@@ -730,7 +755,7 @@
       const a = hero(),
         p = n.forage || n.ground;
       if (fighting()) return _talk(null);
-      if (cheb(p, a) > 1) {
+      if (!wZasiegu(p, a)) {
         const d = open(n.forage ? KIND[n.forage.k].name : 'Łowisko');
         para(
           d,
