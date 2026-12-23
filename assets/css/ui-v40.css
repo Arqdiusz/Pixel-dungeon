@@ -77,32 +77,18 @@ body.v40 .bad40{color:var(--bad)}
 body.v40 .dot40{width:9px;height:9px;border-radius:50%;background:var(--k-a89a80-bg);box-shadow:0 0 0 1.5px var(--ink-sh);display:inline-block}
 body.v40 .dot40.on{background:var(--k-5fae4f-bg)}
 
-/* Ekwipunek: górny pasek, plansza z ramkami */
+/* Ekwipunek: górny pasek, ramki slotów (układ i kolory: zlota-v57.css) */
 body.v40 .eqTop40{display:flex;align-items:center;gap:10px;font:14px var(--body);color:var(--mut)}
 body.v40 .gold40{display:flex;align-items:center;gap:5px;color:var(--ink)}
 body.v40 .gold40 svg{width:22px;height:22px}
 body.v40 .gold40 b{font-size:17px}
 body.v40 .lvl40{margin-left:auto}
-body.v40 .board40{position:relative;height:360px;flex:none;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,var(--parch2),var(--k-e2d2ad-bg));border:2px solid var(--frame);border-radius:3px;box-shadow:inset 0 0 0 3px var(--parch-sh),inset 0 0 0 4px var(--edge)}
-body.v40 .board40::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;border-left:1px dashed var(--k-rgba-74-50-32-p22-ln)}
-body.v40 .ghost40{position:absolute;left:50%;top:-151px;width:337px;height:545px;transform:translateX(-50%);opacity:.26;pointer-events:none;filter:grayscale(.15)}
-body.v40 .ghost40 svg{width:100%;height:100%;display:block}
-body.v40 .boardLbl40{position:absolute;left:12px;top:10px;font:700 13px var(--body);font-variant:small-caps;letter-spacing:.06em;color:var(--mut)}
-body.v40 .fr40{position:absolute;box-sizing:border-box;padding:4px!important;min-height:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:visible;
+body.v40 .fr40{position:relative;box-sizing:border-box;padding:4px!important;min-height:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:visible;
   background:radial-gradient(circle at 50% 40%,var(--k-7a5d3e-bg),var(--k-3d2918-bg) 80%)!important;border:2px solid var(--k-9a7a45-ln)!important;border-radius:3px!important;
   box-shadow:inset 0 0 0 1px var(--k-1a100a-sh),inset 0 -3px 0 var(--r,var(--k-6b5236-sh)),0 1px 0 var(--k-rgba-255-240-200-p35-sh)!important}
 body.v40 .fr40>svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 0 var(--k-rgba-0-0-0-p5-sh))}
-body.v40 .fr40.empty .gh40{flex:1;min-height:0;width:100%;display:flex;opacity:.32;filter:grayscale(1) brightness(1.6)}
-body.v40 .fr40.empty .gh40 svg{width:100%;height:100%}
-body.v40 .fr40.empty small{font:700 10px var(--body);font-variant:small-caps;letter-spacing:.05em;color:var(--onbgmut);line-height:1}
 body.v40 .fr40.two{opacity:.55}
-body.v40 .fr40[data-slot="ring"].empty small{display:none}
-body.v40 .fr40.juki{--r:var(--k-6b5236-sh)}  /* bez tego --r = 43px (rozmiar przycisków z game.css) i kafel zalewał się kolorem tekstu */
-body.v40 .fr40.juki>svg{width:78%;height:78%}
-body.v40 .fr40.juki.away{opacity:.5}
 body.v40 .bd40{position:absolute;right:-6px;bottom:-7px;padding:1px 5px 2px;font:800 11px/1.2 var(--body);color:var(--onwax);background:var(--ink-bg);border:1px solid var(--k-9a7a45-ln);border-radius:2px}
-body.v40 .fr40[data-slot="belt"]{padding:2px 6px!important}
-body.v40 .fr40[data-slot="belt"].empty small{display:none}
 body.v40 .sw40{position:absolute;left:-6px;top:-7px;width:17px;height:17px;display:grid;place-items:center;font:900 12px/1 var(--body);font-style:normal;color:var(--onwax);background:var(--bad-bg);border:1px solid var(--ink-ln);border-radius:50%}
 body.v40 .stats40{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;text-align:center}
 body.v40 .stats40.four{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -325,4 +311,3 @@ html.poziom .wyb60grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .c39Fig:has(>.karta61){height:302px}
 .karta61 .tlo61{opacity:.6;filter:saturate(.55)}
 html.poziom .c39Fig:has(>.karta61){height:220px}
-body.v40 .ghost40:has(>.g61){top:14px;width:120px;height:338px;opacity:.38;filter:grayscale(.6)}

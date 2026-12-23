@@ -64,14 +64,30 @@
     else l.push('wlosy');
     return l;
   }
+  const wstaw = (rys, x, y, w, h) => rys.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" `).replace('xMidYMid', 'xMidYMax');
   const giermek = (x, y) => warstwy((S && S.p && S.p.eq) || {}).map((n) => obraz('giermek/' + n, x, y, GW, GH)).join('');
+
+  // Drzewo za bohaterem: w środku kolor, dalej sepia, przy krawędziach karty znika (design/ui-zlota-kuta/).
+  let nr = 0;
+  function drzewo(W, H) {
+    const id = 'm61-' + ++nr;
+    const maska = (n, rx, ry, od) => `<radialGradient id="${id}${n}g" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(${W * 0.48} ${H * 0.56}) scale(${W * rx} ${H * ry})"><stop offset="${od}" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="${id}${n}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${id}${n}g)"/></mask>`;
+    return `<defs>${maska('a', 0.58, 0.54, 0.35)}${maska('b', 0.34, 0.32, 0.15)}</defs><g mask="url(#${id}a)">${obraz('tlo_drzewo', 0, 0, W, H, 'sepia61')}</g><g mask="url(#${id}b)">${obraz('tlo_drzewo', 0, 0, W, H, 'kolor61')}</g>`;
+  }
+  // Miecz oparty o pień lekko w skos, tarcza przed nim na korzeniach; tylko rzeczy, które mają już obrazy.
+  function orezPrzyDrzewie(q) {
+    const czesc = (it, x, y, w, h) => (danePliku(it) ? wstaw(C.itemSVG(it, 'slot'), x, y, w, h) : '');
+    const b = czesc(q.weapon, 134, 286, 50, 168);
+    return (b && `<g transform="rotate(7 159 370)">${b}</g>`) + czesc(q.left, b ? 168 : 150, 342, 80, 114);
+  }
 
   function karta(kto) {
     const W = 270, H = 480, grunt = H - 6;
-    let t = obraz('tlo_drzewo', 0, 0, W, H, 'tlo61');
+    let t = kto === 'giermek' || /^dobromir/.test(kto) ? drzewo(W, H) : obraz('tlo_drzewo', 0, 0, W, H, 'tlo61');
     if (kto === 'giermek') {
       const q = S.p.eq || {};
       if (q.weapon && q.weapon.uniq === 'sword_d' && q.left && q.left.uniq === 'shield_d') t += obraz('eq/drzewo_orez_dobromira', 0, 0, W, H);
+      else t += orezPrzyDrzewie(q);
       t += giermek(22 - G_X, grunt - G_STOPY);
     } else {
       const [w0, h0, s] = POSTAC[kto], w = w0 * s, h = h0 * s;
@@ -122,6 +138,10 @@
     napiersnik: ['zbroja_dobromira', 178, 339],
   };
   const RZECZ = {
+    'weapon:short': ['miecz', 53, 199], // miecz i tarcza Arka z design/ui-zlota-kuta/
+    'weapon:sword': ['miecz', 53, 199],
+    'left:kite': ['tarcza', 94, 131],
+    'left:heater': ['tarcza', 94, 131],
     'armor:tunic': ['tunika', 106, 161],
     'armor:leather': ['kaftan', 105, 118],
     'armor:gambeson': ['przeszywanica', 110, 167],
@@ -133,15 +153,29 @@
   };
   const GRAF = { kozuszek: ['kozuszek', 106, 126] };
   const _itemSVG = C.itemSVG;
+  const danePliku = (it) => it && it.kind === 'gear' && (it.uniq ? UNIKAT[it.uniq] : GRAF[it.graf] || (it.look ? null : RZECZ[it.slot + ':' + it.base]));
   C.itemSVG = function (it, mode) {
-    const d = it && it.kind === 'gear' && (it.uniq ? UNIKAT[it.uniq] : GRAF[it.graf] || RZECZ[it.slot + ':' + it.base]);
-    if (!d) return _itemSVG.call(this, it, mode);
+    const d = danePliku(it);
+    if (!d) return _itemSVG.call(this, it, mode === 'kadr' ? 'tile' : mode);
     const [plik, w, h, kadr] = d;
     const o = obraz('eq/' + plik, 0, 0, w, h);
-    // Miecz jest narysowany ukośnie; w wysokiej ramce broni stoi pionowo.
-    if (it.slot === 'weapon' && mode === 'slot') return svg(`${w / 2 - 28} ${h / 2 - 98} 56 196`, `<g transform="rotate(53 ${w / 2} ${h / 2})">${o}</g>`);
+    // Miecz pionowo (rysunek Dobromira jest ukośny): 'slot' cały, 'kadr' tylko głowica, rękojeść, jelec i początek ostrza.
+    if (it.slot === 'weapon' && (mode === 'slot' || mode === 'kadr')) {
+      const skos = w > h, W = skos ? 56 : w, H = skos ? 196 : h, x = (w - W) / 2, y = (h - H) / 2, b = H / 2.35;
+      return svg(mode === 'slot' ? `${x} ${y} ${W} ${H}` : `${w / 2 - b / 2} ${y} ${b} ${b}`, skos ? `<g transform="rotate(53 ${w / 2} ${h / 2})">${o}</g>` : o, mode === 'kadr' ? 'kadr61' : '');
+    }
     return svg(kadr || `0 0 ${w} ${h}`, o);
   };
+
+  // Lalka w Ekwipunku: ubrany giermek, obok oręż z ręki (miecz stoi, tarcza przed nim). Kadr 200×274 z design/ui-zlota-kuta/.
+  function lalka() {
+    const q = (S.p && S.p.eq) || {};
+    const w = wstaw;
+    const dluga = q.weapon && (q.weapon.hands === 2 || q.weapon.base === 'spear' || q.weapon.base === 'staff') ? 215 : 145;
+    return svg('0 0 200 274', w(svg('80 30 118 332', giermek(0, 0)), 14, 4, 95, 267) +
+      (q.weapon ? w(C.itemSVG(q.weapon, 'slot'), 104, 268 - dluga, 48, dluga) : '') +
+      (q.left ? w(C.itemSVG(q.left, 'slot'), q.weapon ? 126 : 116, 176, 70, 94) : ''), 'lal61');
+  }
 
   /* ── Zapisy sprzed v61: nowe nazwy rzeczy ─────────────────────── */
   function nazwy(it) {
@@ -162,5 +196,5 @@
     for (const p of l) { const i = new Image(); i.src = IMG + p + '.png'; trzymaj.push(i); }
   });
 
-  window.Grafiki61 = { ktoTo, warstwy, MINY };
+  window.Grafiki61 = { ktoTo, warstwy, lalka, MINY };
 })();
