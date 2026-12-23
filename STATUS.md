@@ -62,7 +62,7 @@ Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na z
 
 ## Do zrobienia
 
-**Bandy i okazje** (v66.0, `design/MISJE-WSI.md` sekcja 12): grafiki drugiej piątki zbójów z Nano Banana (pierwsza gotowa, prompty w `design/wrogowie/BANDA-LESNA.md`), potem podmiana `graf` i ludziki na mapę; Trakt zamkowy z przejezdnymi kupcami; drugie zadania tych samych osób; przeliczyć `BUDZET` bandy, gdy EXP da statystyki.
+**Bandy i okazje** (v66.0, `design/MISJE-WSI.md` sekcja 12): Trakt zamkowy z przejezdnymi kupcami; drugie zadania tych samych osób; przeliczyć `BUDZET` bandy, gdy EXP da statystyki.
 
 **Karta przedmiotu C** (v65.0, `karta-v65.js`): przenieść tę samą pełną kartę do worka z łupem, obozu i juk przy Chabrze (tam nadal stara `itemCard()`); zestaw w pełnej karcie ma ciasny nagłówek.
 **Prolog na nowych krainach** (po v58.0): sceny według `design/PROLOG.md` (ucieczka Basiora do jamy, wypadek kupca, przysięga, wybór sprzętu i kopiec przy zasadzce), szybka podróż od kamieni milowych.
