@@ -24,6 +24,7 @@ Kolejność według Arka (22.12): prolog idzie przez **dwie krainy** (układ: `d
 | 2 | Mistrz i uczeń | kraina 1 | Dobromir, giermek | lekcje (stałe bonusy), karta postaci | 2 lekcje po 2 do wyboru |
 | 3 | Wataha | kraina 1, polana pod wilczą jamą | Dobromir, 3 wilki + **Basior, szef watahy** (ucieka) | walka turowa, zsiadanie, **szeroki zamach**, **krwawienie** | walka; zamach wymuszony |
 | 4 | Po walce | kraina 1 | Dobromir, giermek | **pas z flaszkami** (łyk bez tury), księga | — |
+| 4a | Opatrunek z juk Chabra (nowe, 23.12) | kraina 1, polana | Dobromir, giermek, Chaber | **karta postaci**, **juki przy koniu**, użycie przedmiotu, **efekty** (krwawienie) | gracz sam zatrzymuje krwawienie |
 | 5 | Rozbity wóz (przed przejściem do krainy 2) | kraina 1, za mostkiem | **Kupiec Wojciech**, Dobromir, giermek | wybór z konsekwencją, czas i stamina | pomóc albo jechać dalej (ukryta zniżka) |
 | 6 | Napad Brunona | kraina 2 „Kamienny zakręt” (`road3`) | Dobromir (krwawi), Brunon, **4 zbirów** | **parowanie**, **broń podręczna i okazja** | walka, najwyżej 3 rundy, finał ustalony |
 | 7 | Ostatnia przysięga (pasowanie) | kraina 2, ten sam zakręt | Dobromir, giermek | — (pasowanie w tekście) | wybór odpowiedzi bez skutków |
@@ -67,6 +68,25 @@ Dziś (`spawnWolves()` w `world/world-1.js`, scena `wolfAmbush` w `story/story.j
 - Podpowiedź (drobny druk): „Flaszki z pasa pijesz w walce bez utraty tury. Pas ma miejsca na flaszki, reszta czeka w sakwie.”
 - Dobromir zaciska rzemień nad raną, otwiera księgę, wodzi palcem po stronie i ją zamyka: „Stare długi.” (jak dziś)
 - Krwawienie trwa przez scenę z wozem aż do sceny 6. **Zastępuje dzisiejszy bełt z zasadzki** jako powód, dla którego Dobromir wchodzi w walkę z Brunonem osłabiony (pytanie 4).
+
+### 2.4a. Opatrunek z juk Chabra (samouczek: karta postaci, juki, efekty)
+Pomysł Arka z 23.12: gdy gramy Dobromirem, jego karta postaci ma być dostępna i ma mieć swój samouczek. Leczenie po walce z wilkami gracz bierze sam, najlepiej prosto z juk Chabra.
+
+**Chaber to koń Dobromira**: siwy wierzchowiec z siodłem, derką w barwach, jukami, zwiniętym kocem i liną (wzór: grafika Arka z 23.12, opis w `design/prolog-grafiki/PLAN.md`, sekcja 3b, PR #73). W prologu Dobromir na nim jedzie, giermek idzie pieszo. Juki wiszą przy siodle; po śmierci mistrza koń z jukami przechodzi na giermka (jak dziś, `S.p.horse`, `S.p.juki`).
+
+Przebieg (po rozmowie 2.4, zanim gracz ruszy dalej):
+1. Giermek: „Panie, chociaż płótnem to owiń. W jukach są opatrunki.” Dobromir: „Uparty jesteś. Dobrze, przynieś.”
+2. Podpowiedź w kronice i podświetlona ikona karty postaci w nagłówku: „Otwórz kartę Dobromira.” Karta pokazuje Dobromira: życie, staminę, ekwipunek i **efekty**, w tym „Krwawienie: −2 HP na rundę, poza walką powoli”. Jedno zdanie objaśnienia: „Efekty widać w karcie. Część mija sama, część trzeba opatrzyć.”
+3. Podpowiedź: „Podejdź do Chabra i otwórz juki.” Juki otwierają się tylko, gdy Chaber stoi obok albo gdy siedzi się w siodle (zasada z v44). Dobromir zsiadł do walki, więc trzeba podejść do konia: to uczy, że juki są przy koniu, a nie przy postaci.
+4. W jukach: **Opatrunek ×2** (nowy przedmiot: zatrzymuje krwawienie, +5 HP; poza walką za darmo, w walce za turę), prowiant, derka. Gracz klika „Użyj” na opatrunku.
+5. Kronika: „Dobromir zaciska płótno nad raną. Krwawienie ustało.” Dobromir: „Starczy. Na resztę przyjdzie czas w Brzezinach.”
+6. Drugi opatrunek zostaje w jukach i przechodzi na giermka razem z koniem.
+
+Skutek dla fabuły: opatrunek zatrzymuje krwawienie, ale życie Dobromira zostaje niskie (rana jest, tylko nie krwawi). W napadzie Brunona rana **znów się otwiera** (już tak jest w v60), więc Dobromir i tak walczy osłabiony.
+
+Jeśli gracz pominie opatrunek i pojedzie dalej, krwawienie trwa (jak dziś: poza walką powoli, nie niżej niż 40 HP), a przy wozie kupiec mówi „Krwawicie, panie” (już jest). Samouczek nie blokuje drogi.
+
+W kodzie dziś: karta postaci pokazuje w prologu Dobromira (`characterPanel40` w `eq-v40.js` czyta `hero()`), ale zakładka Ekwipunek pokazuje rzeczy giermka, a juki w prologu są zamknięte („Juki są przy koniu giermka.”, `jukiAccess()` w `items-v40.js`). Do zmiany: w prologu ekwipunek i juki należą do Dobromira, sięga się do nich przy Chabrze, efekty widać w karcie.
 
 ### 2.5. Rozbity wóz (Kupiec Wojciech)
 To ten sam kupiec, który potem handluje w Brzezinach (`merchant`, „Kupiec Wojciech”, `docs/POSTACIE.md`).
@@ -155,6 +175,8 @@ Propozycja:
 | Szeroki zamach | scena 3 | wymuszony (jak dziś) |
 | Krwawienie (efekty w czasie) | sceny 3–6 | Basior |
 | Pas z flaszkami, łyk bez tury | scena 4 | Dobromir odmawia flaszki i tłumaczy |
+| Karta postaci, efekty | scena 4a | karta Dobromira z krwawieniem |
+| Juki przy koniu, użycie przedmiotu | scena 4a | opatrunek z juk Chabra |
 | Parowanie | scena 6 | podpowiedź przy pierwszym ciosie |
 | Broń podręczna i okazja | scena 6 | sztylet Dobromira po parowaniu |
 | Wybór startowy, cudzy sprzęt | scena 8 | ekran wyboru |
@@ -193,7 +215,9 @@ Dla osobnych wątków graficznych. Wszystko według `design/STYL.md` i wymagań 
 - G4. Chibi na mapę: start (tunika, miecz treningowy) i po wyborze (każda broń, każda zbroja).
 
 **Wątek: Dobromir, wilki i kupiec**
-- D1. Dobromir: karta, portret do rozmów, chibi na mapie konno i pieszo. Strój z 3.2 (łatana kolczuga, tunika w barwach, hełm z nosalem, tarcza z herbem, miecz, sztylet). Arek ma już grafikę Dobromira.
+- D1. Dobromir: karta, portret do rozmów, chibi na mapie konno i pieszo. Wzór: grafika Arka z 23.12 (kolczuga, granatowa tunika ze złotym znakiem, hełm z nosalem i kolczym czepcem, siwa broda, okrągła tarcza w granat i złoto z umbem, miecz). Prompty: `design/prolog-grafiki/PLAN.md` (PR #73).
+- D1a. Chaber z jukami i Dobromir konno (PLAN.md grafik, sekcja 3b).
+- D1b. Ikona opatrunku (płótno) do juków.
 - D2. Dobromir ranny: krew na nogawce (warstwa albo wariant), leżący w scenie śmierci (kadr do przysięgi, opcjonalnie).
 - D3. Ikony: miecz Dobromira, tarcza z herbem, sztylet, księga.
 - W1. Wilki: trzy różne (Szary, Wadera, Siwy) i Basior, szef watahy (większy, siwy pysk, rozerwane ucho). Mapa i karta wroga. Trofeum Basiora jako ikona talizmanu.
@@ -217,7 +241,8 @@ Każdy krok to osobna wersja (bump, CHANGELOG, testy, zero błędów w konsoli, 
 | 0 | Odpowiedzi Arka na pytania z sekcji 9 | — | — |
 | 1 | Poziomy 0–3 i „cudzy” (−20%, szara poświata) dla całego sprzętu; nowe bronie startowe (nóż, kord, pałka, siekiera, włócznia) i zbroje-szmaty; przedmioty fabularne (nie do sprzedania) | `items-v40.js`, `eq-v40.js`, `theme.css` (`--rar0…4`) | 0 |
 | 2 | Broń podręczna: miejsce w EQ, przycisk w walce, **okazja** (odsłona po parowaniu, monit, raz na walkę) | `combat.js`, `turnbased-v38.js`, `eq-v40.js` | 1 |
-| 3 | Efekt krwawienia, Basior i jego ucieczka; przepisana scena wilków (2.3–2.4) na nowej mapie krainy 1 (mapy robi osobny wątek wg `design/kraina-prologu/`) | `world-1.js`, `story.js`, `init-01.js` (`TYPES`), `combat.js` | — |
+| 3 | Efekt krwawienia, Basior i jego ucieczka; przepisana scena wilków (2.3–2.4) na nowej mapie krainy 1 (zrobione w v60.0) | `world-1.js`, `story.js`, `init-01.js` (`TYPES`), `combat.js` | — |
+| 3a | Samouczek 2.4a: karta Dobromira z efektami, jego ekwipunek i juki przy Chabrze w prologu, przedmiot Opatrunek | `eq-v40.js`, `items-v40.js` (`jukiAccess`, `horseNear`), `prolog-v60.js` | 3 |
 | 4 | Kupiec Wojciech na trakcie, wóz, ukryta flaga i zniżka w Brzezinach (2.5) | `story.js`, `world-1.js`, `rodzina-v50.js` (ceny kupca) | grafiki K1–K2 (zastępstwa na start) |
 | 5 | Napad Brunona: czterech zbirów z bronią do wyboru, sztylet Dobromira, podpowiedzi parowania i okazji, krwawienie zamiast bełtu (2.6) | `world-1.js`, `story.js`, `combat.js` | 2, 3 |
 | 6 | Nowy start giermka i strój Dobromira (3.1–3.2); ekran wyboru broni i zbroi; miecz treningowy i tunika do juków; do juków tylko miecz i tarcza pana; wariant „Pomiń samouczek” (2.7–2.10). Zastępuje `rycerz-v47.js` | `ui.js` (`freshState`), `story.js`, nowy plik zamiast `rycerz-v47.js` | 1, 5 |
@@ -247,6 +272,13 @@ Rozstrzygnięte przez Claude (22.12, wg rekomendacji; Arek może zmienić):
 Decyzje Arka (22.12, 20:19), wdrożone w v60.0:
 1. **Kij wypada.** Zestaw startowy: miecz treningowy, łatana tunika, portki, trzewiki, pas z dwiema flaszkami i nóż jako broń podręczna (nowe miejsce „Podręczna” w ekwipunku).
 2. **Do juków wszystko po Dobromirze poza tarczą**: miecz, hełm i napierśnik. Dobromir ciężko rani Brunona, ale ten **ucieka z tarczą mistrza**. Tarcza Rodu leży przy Brunonie w jego obozie, obok kielicha. Propozycja z 3.2 (kolczuga i hełm w grobie) odpada; krok 5 linii rodziny (napierśnik u Gniewosza) zostaje.
+
+Decyzje Arka z 23.12 (samouczek 2.4a), wszystkie trzy rekomendacje przyjęte („3× tak”):
+3. **Opatrunek zatrzymuje krwawienie, ale życie zostaje niskie, a rana otwiera się znów przy Brunonie.** **Tak.** Inaczej leczenie po wilkach zniosłoby osłabienie przed napadem.
+4. **Czy w karcie Dobromira można zmieniać jego ekwipunek?** **Nie.** Karta pokazuje jego rzeczy i efekty, a z juk można tylko brać przedmioty (opatrunek, prowiant). Przebieranie zostaje dla giermka.
+5. **Co jeszcze wiozą juki Chabra na start?** **2 opatrunki, prowiant na dwa dni, derka.** Księga jest przy Dobromirze, a po jego śmierci w sakwie giermka (jak dziś).
+
+Uwaga: grafika Arka z 23.12 ma okrągłą tarczę, a w kodzie i w `OREZ.md` Tarcza Rodu jest trójkątna (herbowa). Wątek grafik prologu (PR #73) przyjął okrągłą; przy wdrażaniu poprawić kod i `OREZ.md`.
 
 Do dopracowania: scena Mateusza z tarczą (`mateusz-v48.js`) dziś odpala się przy pierwszej rozmowie, jeśli giermek ma tarczę. Teraz tarcza wraca dopiero z obozu Brunona, więc Mateusz powinien ją rozpoznać przy oddaniu kielicha.
 
