@@ -171,7 +171,11 @@ Bottom row, left to right:
 Flat plain gray background (#9A9A9A) in every cell, no gradient, no frame, no text, no labels, no numbers. A clear, continuous dark outline around the head and shoulders. The same pixel-art style and pixel size as the style sheet, hard pixel edges, no anti-aliasing, no blur.</pre></div>
 </div>
 <h3>Wynik: sześć min pociętych na popiersia 96×112</h3>
-<div class="gal"><figure><img src="brunon/brunon-neutralna.png" alt="Brunon: neutralna"><figcaption>neutralna</figcaption></figure><figure><img src="brunon/brunon-gniew.png" alt="Brunon: gniew"><figcaption>gniew</figcaption></figure><figure><img src="brunon/brunon-kpina.png" alt="Brunon: kpina"><figcaption>kpina</figcaption></figure><figure><img src="brunon/brunon-bol.png" alt="Brunon: ból"><figcaption>ból</figcaption></figure><figure><img src="brunon/brunon-smiech.png" alt="Brunon: śmiech"><figcaption>śmiech</figcaption></figure><figure><img src="brunon/brunon-zaskoczenie.png" alt="Brunon: zaskoczenie"><figcaption>zaskoczenie</figcaption></figure></div>
+<div class="gal"><figure><img src="brunon/brunon-neutralna.png" alt="Brunon: neutralna"><figcaption>neutralna</figcaption></figure><figure><img src="brunon/brunon-gniew.png" alt="Brunon: gniew"><figcaption>gniew</figcaption></figure><figure><img src="brunon/brunon-kpina.png" alt="Brunon: kpina"><figcaption>kpina</figcaption></figure><figure><img src="brunon/brunon-bol.png" alt="Brunon: ból"><figcaption>ból</figcaption></figure><figure><img src="brunon/brunon-smiech.png" alt="Brunon: śmiech"><figcaption>śmiech</figcaption></figure><figure><img src="brunon/brunon-zaskoczenie.png" alt="Brunon: zaskoczenie"><figcaption>zaskoczenie</figcaption></figure>
+<h3>Zbyszko: dziewięć min jako warstwa twarzy (tu w przeszywanicy)</h3>
+<p style="font-size:15px">Z arkusza biorę tylko owal twarzy i wkładam go w miejsce warstwy twarzy na karcie. Tors, włosy i nakrycie zostają z warstw, więc mina działa w każdym stroju, także w kapturze (przełącznik w punkcie 3).</p>
+<div class="gal"><figure><img src="img/zb-przeszywanica-neutralna.png" alt="Zbyszko: neutralna"><figcaption>neutralna</figcaption></figure><figure><img src="img/zb-przeszywanica-usmiech.png" alt="Zbyszko: uśmiech"><figcaption>uśmiech</figcaption></figure><figure><img src="img/zb-przeszywanica-smiech.png" alt="Zbyszko: śmiech"><figcaption>śmiech</figcaption></figure><figure><img src="img/zb-przeszywanica-gniew.png" alt="Zbyszko: gniew"><figcaption>gniew</figcaption></figure><figure><img src="img/zb-przeszywanica-zadziorny.png" alt="Zbyszko: zadziorny"><figcaption>zadziorny</figcaption></figure><figure><img src="img/zb-przeszywanica-zaskoczenie.png" alt="Zbyszko: zaskoczenie"><figcaption>zaskoczenie</figcaption></figure><figure><img src="img/zb-przeszywanica-bol.png" alt="Zbyszko: ból"><figcaption>ból</figcaption></figure><figure><img src="img/zb-przeszywanica-smutek.png" alt="Zbyszko: smutek"><figcaption>smutek</figcaption></figure><figure><img src="img/zb-przeszywanica-zawstydzenie.png" alt="Zbyszko: zawstydzenie"><figcaption>zawstydzenie</figcaption></figure></div>
+</div>
 </div></section>
 
 <section id="npc"><div class="wrap">
@@ -268,11 +272,11 @@ const brM=i=>{for(let j=i;j>=0;j--)if(KROKI[j].k===B)return KROKI[j].mina;return
 const brI=(i,d)=>`brunon/brunon-${MP[brM(i)]}${d?'-duze':''}.png`;
 const B={imie:'Brunon Żelazny',img:''},G={imie:'Zbyszko',img:'img/giermek_bust.png'};
 const KROKI=[
- {k:B,mina:'kpina',t:'Patrzcie no, chłopaczek z mieczem pana. A gdzie sam pan? Zgubił się w lesie?'},
+ {k:B,mina:'kpina',zb:'neutralna',t:'Patrzcie no, chłopaczek z mieczem pana. A gdzie sam pan? Zgubił się w lesie?'},
  {k:G,mina:'gniew',t:'Dobromir jest niedaleko. Zejdź z drogi, Brunonie.'},
- {k:B,mina:'śmiech',t:'Niedaleko! Słyszeliście, chłopy? Niedaleko!'},
- {k:B,mina:'gniew',t:'Dość gadania. Rzucaj sakwę albo rozpłaszczę cię jak żabę.',odp:[['Rzuć sakwę i odejdź.','Tracisz 12 monet'],['„Spróbuj, jeśli się odważysz.”','Walka z Brunonem'],['„Kto ci zapłacił za tę zasadzkę?”','Koncentracja 3']]},
- {k:B,mina:'zaskoczenie i strach',t:'Ty… skąd o tym wiesz? Gadaj, kto ci powiedział!'}];
+ {k:B,mina:'śmiech',zb:'gniew',t:'Niedaleko! Słyszeliście, chłopy? Niedaleko!'},
+ {k:B,mina:'gniew',zb:'zaskoczenie',t:'Dość gadania. Rzucaj sakwę albo rozpłaszczę cię jak żabę.',odp:[['Rzuć sakwę i odejdź.','Tracisz 12 monet'],['„Spróbuj, jeśli się odważysz.”','Walka z Brunonem'],['„Kto ci zapłacił za tę zasadzkę?”','Koncentracja 3']]},
+ {k:B,mina:'zaskoczenie i strach',zb:'zadziorny',t:'Ty… skąd o tym wiesz? Gadaj, kto ci powiedział!'}];
 const W=[
  {id:'A',naz:'A. Kuta tablica',pod:'ewolucja dzisiejszego okna',
   plus:['Najmniejsza zmiana: logika v45 (jedna kwestia, lista odpowiedzi, Wstecz i Dalej) zostaje.','Popiersie mówiącego, także Zbyszka, w złotej oprawie jak slot.','Najmniej zasłania mapę.'],
@@ -283,9 +287,9 @@ const W=[
  {id:'C',naz:'C. Popiersie nad ramą',pod:'duża twarz rozmówcy',rek:1,
   plus:['Mina 1,5 raza większa niż dziś, dobrze czytelna na telefonie.','Tekst ma całą szerokość okna, więc okno nie rośnie.','Zbyszko po lewej, rozmówca po prawej; jaśniejszy jest ten, kto mówi.','Popiersie Zbyszka składa się z warstw karty, więc strój zmienia się sam (przełącznik nad makietami).'],
   minus:['Popiersie zasłania prawy dół mapy (przyciski przybliżenia i kompasu są i tak wygaszone w rozmowie).','Potrzebny kadr 144×168, większy niż w planie karty (wciąż ok. 2,6 px obrazu na piksel gry).','W poziomie popiersie stoi nad prawym krańcem okna, trzeba pilnować, by nie weszło na HUD.']}];
-let uklad='pion',motyw='jasny',stroj='tunika';const zbI=()=>`img/zb-${stroj}.png`;const stan={A:0,B:0,C:0},wyb={};
-function html(w){const s=KROKI[stan[w.id]],ost=stan[w.id]===KROKI.length-1,odp=s.odp&&!wyb[w.id]?s.odp:null;
- const mina=s.k===B?`<span class="mina" title="wstawiona mina Brunona">mina: ${E(s.mina)}</span>`:'';
+let uklad='pion',motyw='jasny',stroj='tunika';const ZM={'neutralna':'neutralna','uśmiech':'usmiech','śmiech':'smiech','gniew':'gniew','zadziorny':'zadziorny','zaskoczenie':'zaskoczenie','ból':'bol','smutek':'smutek','zawstydzenie':'zawstydzenie'};const zbI=()=>{const k=KROKI[stan.cur]||KROKI[0];return `img/zb-${stroj}-${ZM[k.k===G?k.mina:k.zb]}.png`};const stan={A:0,B:0,C:0},wyb={};
+function html(w){stan.cur=stan[w.id];const s=KROKI[stan[w.id]],ost=stan[w.id]===KROKI.length-1,odp=s.odp&&!wyb[w.id]?s.odp:null;
+ const mina=`<span class="mina" title="wstawione miny">${s.k===B?'Brunon: '+E(s.mina)+' · Zbyszko: '+E(s.zb):'Zbyszko: '+E(s.mina)}</span>`;
  const kw=`<p class="kw">${E(s.t)}</p>`;
  const lista=odp?`<div class="odp">${odp.map((o,i)=>`<button type="button" data-o="${i}"><i>${i+1}</i><span>${E(o[0])}<small>${E(o[1])}</small></span></button>`).join('')}</div>`:'';
  const nav=`<div class="nav"><button type="button" data-n="-1" ${stan[w.id]?'':'disabled'}>‹ Wstecz</button><span>${stan[w.id]+1} / ${KROKI.length}</span>${odp?'<button disabled>Dalej ›</button>':`<button type="button" class="dalej" data-n="1">${ost?'Zakończ':'Dalej ›'}</button>`}</div>`;
@@ -297,7 +301,7 @@ function html(w){const s=KROKI[stan[w.id]],ost=stan[w.id]===KROKI.length-1,odp=s
 function rysujWar(){
  document.body.classList.toggle('poz',uklad==='poz');document.body.classList.toggle('ciemny',motyw==='ciemny');
  const tlo=`img/g-${uklad==='poz'?'poz':'pion'}-${motyw==='ciemny'?'c':'j'}.jpg`;
- document.getElementById('warianty').innerHTML=W.map(w=>`<article class="wariant"><h2>${E(w.naz)}<small>${E(w.pod)}</small>${w.rek?'<span class="rek">Polecam</span>':''}</h2><div class="ramka" data-w="${w.id}"><div class="dev gra ${w.id}" style="background-image:url(${tlo})">${html(w)}</div></div><div class="zalety"><div class="plus"><b>Zalety</b><ul>${w.plus.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div><div class="minus"><b>Wady</b><ul>${w.minus.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div></div></article>`).join('');
+ document.getElementById('warianty').innerHTML=W.map(w=>`<article class="wariant"><h2>${E(w.naz)}<small>${E(w.pod)}</small>${w.rek?'<span class="rek">Wybrane</span>':''}</h2><div class="ramka" data-w="${w.id}"><div class="dev gra ${w.id}" style="background-image:url(${tlo})">${html(w)}</div></div><div class="zalety"><div class="plus"><b>Zalety</b><ul>${w.plus.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div><div class="minus"><b>Wady</b><ul>${w.minus.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div></div></article>`).join('');
  skaluj();ramki();
 }
 function ramki(){document.querySelectorAll('[data-fr]').forEach(el=>{ro.observe(el);rysuj(el)})}
