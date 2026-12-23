@@ -187,14 +187,12 @@ Pixel-art character sheet on a flat, solid, uniform medium-grey background (the 
 - **Oryginalny plik** z generatora (pobrany, nie zrzut ekranu), w pełnej wielkości. Nazwa dowolna, w wiadomości napisz, który to krok (np. „G1”).
 - Jeśli coś się nie udało (zła broń, ktoś odwrócony, postacie się stykają), wygeneruj ponownie przed wgraniem albo wgraj z dopiskiem, którą postać odrzucić.
 
-**Claude tnie** (skrypt `design/wrogowie/skrypty/` powstanie na pierwszym prawdziwym obrazie, wzorowany na `design/giermek/skrypty/wytnij_bron.py`):
-1. Szare tło → przezroczystość: **wypełnianie od brzegów obrazu** pikselami bliskimi szarości tła (z tolerancją), które **zatrzymuje się na ciemnym obrysie**. Dzięki temu szare elementy wewnątrz postaci (żelazo, szara wełna) zostają, a szare przebicia na krawędzi znikają w każdym tle. Szare dziury zamknięte w postaci (np. między ręką a tułowiem) wycinamy osobno, jeśli są duże i mają kolor tła.
-2. Podział na postacie po spójnych plamach (broń i włócznia należą do najbliższej postaci).
-3. Wykrycie siatki pikseli w arkuszu i zejście do natywnej rozdzielczości (jeden piksel gry = jeden piksel PNG).
-4. Każda postać do komórki **160×200 px natywnie**, stopy na linii y = 192, wyśrodkowana po tułowiu (nie po broni). Brunon może wystawać ponad przeciętnego zbója, ale mieści się w tej samej komórce.
-   Na karcie wroga postać stoi na wspólnym tle (np. leśny trakt), osobnym obrazie, tak jak NPC mają swoje tła. Tło karty wroga to osobny krok po akceptacji czwórki.
-5. Wyniki: `design/wrogowie/<paczka>/<nr>.png` (np. `p1a/01.png`), arkusz podglądu `<paczka>/podglad.png` w powiększeniu ×2 i oryginały w `design/wrogowie/zrodla/`.
-6. Ocena: podgląd w artefakcie, Arek odrzuca nieudane, dogenerowujemy braki.
+**Podział pracy (Arek, 23.12): tło wycina Arek** i oddaje PNG z przezroczystością (w pełnym rozmiarze, może już odbite w lewo). Claude (`design/wrogowie/skrypty/podziel.py`):
+1. Schodzi do natywnej siatki pikseli (dla bandy Brunona 4 px obrazu = 1 px gry, `natyw.py` z wątku giermka).
+2. Dzieli na postacie po spójnych plamach i zapisuje każdą osobno (`design/wrogowie/banda/<imię>.png`) z podglądem ×2 (`banda/podglad.png`).
+3. Sprawdza resztki tła i krawędzie.
+
+Banda Brunona (23.12): postacie mają ok. 225–250 px natywnie, giermek z karty ok. 320 px. Przy stawianiu obok siebie (okno walki) trzeba je skalować do wspólnej wysokości.
 
 Do gry wchodzi to dopiero po akceptacji paczki (zasada z `AGENTS.md`); wtedy osobno: losowanie z paczki zamiast `bandit(seed)` i naprawa ziarna (`POSTACIE.md` rozdz. 12, pkt 1).
 
