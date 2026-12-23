@@ -110,3 +110,11 @@ Wszystko niżej zrobione na pierwszym, dziecięcym giermku; pliki przeniesione d
 ## 7. Warstwa z ikony EQ (próba Arka, 23.12)
 
 Przeszywanica: `EQ_przeszywanica` (Gemini usuwa postać z `giermek_przeszywanica`) → `EQ_przeszywanica_przod` (Gemini usuwa wnętrze/tył w rozcięciach, kołnierzu i mankietach, Arek wycina tło). Gemini zachował położenie: po zgarnięciu do siatki warstwa trafia w ciało z przesunięciem 0,0 (zgodność obrysu 96%). Wynik jest czystszy niż moje wycięcie z obrazu noszonego, więc to jest obecna warstwa `warstwy/przeszywanica.png`. Wzór na kolejne torsy: giermek_<rzecz> → EQ_<rzecz> → EQ_<rzecz>_przod.
+
+**Decyzja 23.12, 06:17 (Arek):** zostajemy przy wycinaniu z obrazu noszonego (`giermek_<rzecz>`), a Arek poprawia w razie potrzeby. Obecna `warstwy/przeszywanica.png` to moje wycięcie poprawione przez Arka (porównanie: `podglad/porownanie-przeszywanica.png`, lewa = wybrana). Sposób `_przod` zostaje jako zapasowy.
+
+**Lista kontrolna przy każdym wycięciu torsu (przed oddaniem Arkowi):**
+1. Rozcięcia pół, kołnierz, mankiety, dziury: ciemne wnętrze lub tył rzeczy usunięte, przez otwór widać warstwę spod spodu.
+2. Szare tło pod pachami i między ramieniem a tułowiem usunięte.
+3. Skóra ciała przy dole, przy szyi i na nadgarstkach nie weszła do warstwy.
+4. Złożenie na ciele z obiema dłońmi na wierzchu obejrzane w powiększeniu ×4, zwłaszcza mankiety i dół.
