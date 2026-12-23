@@ -130,16 +130,30 @@
   }
   const podpowiedz = () => !maPas() ? 'Nie masz pasa: w walce pijesz tylko z sakwy, za turę.'
     : 'Łyk z pasa w walce nie kosztuje tury, najwyżej jeden na turę. Sen w obozie napełnia flaszki, krótki obóz dodaje łyk. ' + (maBoost() ? (P().boost ? 'Wzmocnienie działa tylko w walce, jedno naraz.' : 'Slot wzmocnienia jest pusty: wywary sprzedaje Marta.') : 'Lepszy pas ma slot na wzmocnienie.') + ' Miksturą z sakwy dolejesz łyk poza walką („Do pasa”).';
-  function pasEkwipunek() {
-    const sec = document.getElementById('pas40'); if (!sec || sec.dataset.v53) return;
-    sec.dataset.v53 = '1';
-    const m = sloty().reduce((n, [k, f]) => n + maxL(k, f.q), 0);
-    sec.innerHTML = `<header><h3>Pas</h3><span>${maPas() ? lykow() + ' / ' + lyk(m) : 'brak'}</span></header>` +
-      (maPas() ? `<div class="pot39List">${przyciski(fighting())}</div>` : '') + `<p class="hint40">${podpowiedz()}</p>`;
-    sec.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const why = pij(b.dataset.k); if (why) log(why, 'miss'); if ($('dialog').open) panel('gear'); });
-    const bd = document.querySelector('.fr40[data-slot="belt"] .bd40'); if (bd) bd.textContent = lykow() + '/' + m;
+  // v61.1: Pas w Ekwipunku jako rząd slotów (design/ui-zlota-kuta/): flaszki | pas i pierścień. Dotknięcie flaszki otwiera kartę z „Wypij”.
+  const PODPIS = { hp: 'Życie', sta: 'Stamina', str: 'Siła', stam: 'Wytrwał.', parry: 'Skupienie' };
+  function kartaFlaszki(k) {
+    const f = k ? sloty().find(([n]) => n === k)[1] : null, m = f && maxL(k, f.q);
+    const box = Card39.show((f ? `<div class="ic40Head"><div class="ic40Icon">${ikona(k)}</div><div class="ic40Name"><span class="c39Kicker">Flaszka przy pasie</span><h3 class="c39Title">${esc(NAZWA[k])}</h3><p class="c39Sub">${jak(k, f.q)} · ${f.l} z ${lyk(m)}</p></div></div><div class="chips40"><span class="ch40">${dzialanie(k, f.q)}</span></div>`
+      : '<span class="c39Kicker">Puste miejsce</span><h3 class="c39Title">Wzmocnienie</h3>') +
+      `<p class="desc40">${podpowiedz()}</p><p class="err40" role="alert" hidden></p>${f ? '<div class="acts40"><button class="b40 p">Wypij łyk</button></div>' : ''}`, 'item40');
+    const b = box.querySelector('.b40'); if (!b) return;
+    b.onclick = () => {
+      const why = pij(k), err = box.querySelector('.err40');
+      if (why) { err.textContent = why; err.hidden = false; return; }
+      Card39.close(); if ($('dialog').open) panel('gear');
+    };
   }
-  Hooks.wrap('panel', function (_panel, ...__a) { const [type] = __a; const r = _panel.apply(this, __a); try { if (S && S.p) pasEkwipunek(); } catch (e) { console.warn('[mikstury53]', e); } return r; });
+  function pokazPas(sec, ramka) {
+    const m = sloty().reduce((n, [k, f]) => n + maxL(k, f.q), 0);
+    const flaszka = ([k, f]) => `<div class="sw61"><button class="fr40 fl61" data-flaszka="${k}" style="--r:var(--rar${f.q})" aria-label="${esc(NAZWA[k])}, ${f.l} z ${lyk(maxL(k, f.q))}">${ikona(k)}<b class="bd40">${f.l}/${maxL(k, f.q)}</b></button><span>${PODPIS[k]}</span></div>`;
+    const puste = '<div class="sw61"><button class="fr40 empty" data-flaszka="" aria-label="Wzmocnienie: pusto"></button><span>Fiolka</span></div>';
+    const l = maPas() ? sloty().map(flaszka) : [];
+    if (l.length < 3) l.push(puste);
+    sec.innerHTML = `<header><h3>Pas</h3><span>${maPas() ? lykow() + ' / ' + lyk(m) : 'brak'}</span></header><div class="pas61">${l.join('')}<i class="sep61"></i>${ramka('belt')}${ramka('ring')}</div>`;
+    sec.querySelectorAll('[data-flaszka]').forEach(b => b.onclick = () => kartaFlaszki(b.dataset.flaszka));
+  }
+  window.Pas53 = { pokaz: pokazPas };
 
   function dymek() {
     const pop = document.getElementById('pot39'); if (!pop) return;

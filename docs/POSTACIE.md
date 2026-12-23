@@ -105,7 +105,7 @@ Kolory nowych postaci (od v48) są zmiennymi `--pg-…` w `assets/css/theme.css`
 - **Rola**: bohater, giermek Pana Dobromira. Po prologu dostaje konia, księgę i rzeczy mistrza.
 - **Statystyki startowe** (`freshState`, `S.p`): poziom 1, życie 32, stamina 28, siła 4, regeneracja 3, parowanie 15. Ekwipunek: Miecz treningowy, Łatany kaftan, Znoszone spodnie, 2 mikstury życia i 2 staminy. Po prologu (`rycerz-v47.js`): losowa broń i część rynsztunku po zbirze, a miecz, tarcza, hełm i zbroja Dobromira w jukach (od 5. poziomu).
 - **Wygląd**: `HEROES.giermek` w `chars-v39.js` (ok. l. 98), `cialo: true`. Szczupły, kanciasta szczęka z dołkiem, rzymski nos, półuśmiech, krótkie włosy, piegi, zarost wzdłuż żuchwy. Skóra i włosy ze zmiennych `--pg-giermek-skora`, `--pg-giermek-wlosy` (nadpisuje `postacie-v48.js`). Rysowany strój zależy od założonego ekwipunku (`heroLook()`, wygląd przedmiotu wybiera `appearance % 3`).
-- **Sława i przydomek**: `S.slawa` (`zadania-v49.js`), progi: Gołowąs, Zbrojny (10), Rycerz z Brzezin (25).
+- **Sława i przydomek**: `S.slawa` (`zadania-v49.js`), progi: Giermek, Zbrojny (10), Rycerz z Brzezin (25).
 
 ### Pan Dobromir
 

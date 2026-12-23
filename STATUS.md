@@ -2,12 +2,14 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v61.0)
+## Status (v61.1)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
 Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego w starym stylu lasu, skóry tylko do sprzedaży, łuk jeszcze nie działa w walce.
 v44 (`meals-v44.js`, `design/OBOZ.md`): posiłki z bonusem z ostatniego (do snu), przejedzenie od 3. posiłku dnia, 7 przepisów (część od Marty i Bartosza), gotowanie w panelu obozu, głód po dobie bez posiłku. Sakwa 8 i juki 16 miejsc (`S.p.juki`), stosy po 5, juki mieszczą broń. Walka: łyk z pasa bez tury, sakwa i zmiana broni za turę, juki tylko z siodła za turę. Mikstury bez zmian poza kosztem tury.
+v61.1 (`eq-v40.js`, `zlota-v57.css`, `mikstury-v53.js`): zakładki Postać i Ekwipunek według `design/ui-zlota-kuta/` (A1). Ze wzoru brakuje rzeczy, których nie ma w grze: rękawice, talizmany, Koncentracja, Pancerz.
+
 v61.0 (`grafiki-v61.js`, `tools/grafiki.py`): grafiki pikselowe na kartach, w rozmowach (miny), w ikonach i jako warstwy ubioru giermka. Brakuje: broni i tarcz, ciężkich zbroi i hełmów na giermku, portretów reszty NPC, przedmiotów czepiec i rękawice (grafiki są), okna rozmowy C. Znany błąd: ekran wyboru broni w poziomie nie mieści czterech kolumn.
 v60.8: Mateusz rozpoznaje tarczę przy kielichu, napad Brunona z czterema zbirami, okazja bronią podręczną (`okazja-v60.js`), wybór broni i zbroi po zbirach z karą „cudzy” −20% (`wybor-v60.js`).
 v60.7 (`prolog-v60.js`): samouczek 2.4a. Po watasze opatrunek z juk Chabra: karta Dobromira z efektami i jego rzeczami, juki dostępne przy koniu w prologu, przedmiot Opatrunek (`window.PrzedmiotAkcje` w `eq-v40.js`), juki na start: 2 opatrunki, prowiant, derka; rana otwiera się w napadzie Brunona.

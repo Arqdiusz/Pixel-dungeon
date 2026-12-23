@@ -473,34 +473,20 @@
   }
 
   /* ── Ekwipunek ────────────────────────────────────────────────── */
-  // Ramki: [slot, przesunięcie od osi, środek Y, szer., wys.]
-  const FRAMES = [
-    ['helm', 0, 44, 64, 64],
-    ['armor', 0, 132, 88, 96],
-    ['belt', 0, 203, 112, 30],
-    ['pants', 0, 257, 64, 62],
-    ['boots', 0, 321, 64, 50],
-    ['weapon', -123, 118, 76, 168],
-    ['juki', -123, 240, 76, 56],
-    ['left', 123, 96, 76, 124],
-    ['ring', 123, 193, 46, 46],
-    ['podreczna', 123, 252, 46, 46], // v60: broń podręczna (nóż), prolog-v60.js
+  // v61.1: układ z design/ui-zlota-kuta/ (A1): kolumny slotów po bokach wygaszonego giermka z orężem.
+  // Pas i pierścień leżą w sekcji Pas (mikstury-v53.js), juki mają własną sekcję.
+  const KOLUMNY = [
+    ['weapon', 'left', 'podreczna'],
+    ['helm', 'armor', 'pants', 'boots'],
   ];
-  function frame([slot, dx, cy, w, h]) {
-    const pos = `left:calc(50% + ${dx - w / 2}px);top:${cy - h / 2}px;width:${w}px;height:${h}px`;
-    if (slot === 'juki') {
-      const near = I.horseNear();
-      return `<button class="fr40 juki${near ? '' : ' away'}" data-slot="juki" style="${pos}" aria-label="Juki przy siodle Chabra: ${I.jukiUsed()} z ${I.JUKI_SLOTS}${near ? '' : ', Chaber daleko'}">${C.miscSVG('juki')}<b class="bd40">${I.jukiUsed()}/${I.JUKI_SLOTS}</b></button>`;
-    }
+  function frame(slot) {
     const it = S.p.eq[slot];
     const two = slot === 'left' && !it && S.p.eq.weapon && S.p.eq.weapon.hands === 2;
-    const inner = it
-      ? C.itemSVG(it, 'slot')
-      : `<span class="gh40">${C.itemSVG(slot, 'slot')}</span><small>${I.SLOTNAME[slot]}</small>`;
-    const badge =
-      slot === 'belt' && it ? `<b class="bd40">${S.p.belt.length}/${I.beltCap()}</b>` : '';
+    const inner = it ? C.itemSVG(it, slot === 'weapon' ? 'kadr' : 'slot') : two ? '<small>zajęta</small>' : '';
     const warn = it && I.missStr(it) ? '<i class="sw40" title="Za mało Siły">!</i>' : '';
-    return `<button class="fr40${it ? ' r' + (it.rarity || 0) : ' empty'}${two ? ' two' : ''}" data-slot="${slot}" style="${pos};--r:${it ? RC(it.rarity) : 'var(--k-6b5236-sh)'}" aria-label="${I.SLOTNAME[slot]}: ${it ? esc(it.name) : two ? 'zajęte przez broń dwuręczną' : 'pusto'}">${inner}${badge}${warn}</button>`;
+    const flaga = it ? `<b class="lv40" aria-hidden="true">${it.rarity || 0}</b>` : '';
+    const opis = it ? esc(it.name) + ', ' + I.RAR5[it.rarity || 0].toLowerCase() : two ? 'zajęte przez broń dwuręczną' : 'pusto';
+    return `<div class="sw61"><span>${I.SLOTNAME[slot]}</span><button class="fr40${it ? '' : ' empty'}${two ? ' two' : ''}" data-slot="${slot}"${it ? ` style="--r:${RC(it.rarity)}"` : ''} aria-label="${I.SLOTNAME[slot]}: ${opis}">${inner}${flaga}${warn}</button></div>`;
   }
   function gearPanel() {
     const d = open('Ekwipunek', 'equipment32');
@@ -508,32 +494,16 @@
     tabs(d, 'gear');
     const p = S.p,
       near = I.horseNear();
-    const head = el(
-      'div',
-      'eqTop40',
-      `<span class="gold40">${C.miscSVG('coin')}<b>${p.gold}</b> monet</span><span class="lvl40">Poziom ${p.level} · Siła bazowa ${I.baseStr()}</span>`,
+    const [lewa, prawa] = KOLUMNY.map((k) => '<div class="kol61">' + k.map(frame).join('') + '</div>');
+    const board = el(
+      'section',
+      'board40',
+      lewa + `<div class="lalka61" aria-hidden="true">${window.Grafiki61.lalka()}</div>` + prawa,
     );
-    d.append(head);
-    const board = el('section', 'board40');
     board.setAttribute('aria-label', 'Założone przedmioty');
-    board.innerHTML =
-      `<div class="ghost40" aria-hidden="true">${C.svgFor('giermek', 'full')}</div><span class="boardLbl40">Założone</span>` +
-      FRAMES.map(frame).join('');
-    d.append(board);
-    // Cechy po ekwipunku
-    const chips = [
-      ['hp', 'Życie', total('hp', p)],
-      ['sta', 'Stamina', total('sta', p)],
-      ['str', 'Siła', total('str', p)],
-      ['parry', 'Parowanie', parryChance(p) + '%'],
-      ['regen', 'Regen.', '+' + total('regen', p)],
-    ];
     d.append(
-      el(
-        'div',
-        'stats40',
-        chips.map(([k, l, v]) => `<div><b>${v}</b><small>${l}</small></div>`).join(''),
-      ),
+      el('div', 'eqTop40', `<span class="gold40">${C.miscSVG('coin')}<b>${p.gold}</b> monet · poziom ${p.level}</span>`),
+      board,
     );
     const sets = I.activeSets();
     if (sets.length)
@@ -554,42 +524,33 @@
             .join('<br>'),
         ),
       );
+    // Pas: treść wstawia mikstury-v53.js (flaszki), obok pas jako rzecz i pierścień
+    let s = '<section class="sec40" id="pas40"></section>';
     // Sakwa
     const bag = p.bag.map((it, i) => [it, i]).filter(([it]) => it.kind !== 'quest');
     const free = Math.max(0, cap() - bag.length);
-    let s = `<section class="sec40" id="sakwa40"><header><h3>Sakwa</h3><span>${bag.length} / ${cap()}</span></header><div class="grid40">`;
+    s += `<section class="sec40" id="sakwa40"><header><h3>Sakwa</h3><span>${bag.length} / ${cap()}</span></header><div class="grid40">`;
     s +=
       bag.map(([it, i]) => tile(it, 'bag:' + i)).join('') +
-      Array.from({ length: free }, () => tile(null, '', { free: 'wolne' })).join('');
-    s += `</div><p class="hint40">Jedzenie i mikstury w stosach po ${I.STACK}. W walce sięgasz do sakwy za turę. ▲ ▼ lepszy lub gorszy od tego, co masz na sobie. Kłódka: za niski poziom. Wykrzyknik: za mało Siły.</p></section>`;
-    // Pas
-    const bc = I.beltCap();
-    s += `<section class="sec40" id="pas40"><header><h3>Pas</h3><span>${p.belt.length} / ${bc}</span></header>`;
-    s += bc
-      ? `<div class="grid40 row">${p.belt.map((k, j) => tile({ kind: 'potion', potion: k, name: I.POTNAME[k], rarity: 0 }, 'belt:' + j, { noCmp: true })).join('')}${Array.from({ length: Math.max(0, bc - p.belt.length) }, () => tile(null, '', { free: 'wolne' })).join('')}</div><p class="hint40">Łyk z pasa w walce nie kosztuje tury. Miksturę z sakwy przełożysz tu poza walką.</p>`
-      : '<p class="hint40">Nie masz pasa: w walce nie sięgniesz po mikstury.</p>';
-    s += '</section>';
+      Array.from({ length: free }, () => tile(null, '')).join('');
+    s += `</div><p class="hint40">▲ ▼ lepszy lub gorszy od tego, co masz na sobie. Kłódka: za niski poziom. Wykrzyknik: za mało Siły.</p></section>`;
     // Juki
     const jk = I.jukiList()
       .map((it, i) => [it, i])
       .filter(([it]) => it.kind !== 'quest');
     s += `<section class="sec40${near ? '' : ' away'}" id="juki40"><header><h3>Juki przy siodle</h3><span><i class="dot40 ${near ? 'on' : ''}"></i>${near ? 'Chaber obok' : 'Chaber daleko'} · ${I.jukiUsed()} / ${I.JUKI_SLOTS}</span></header>`;
-    s += `<div class="grid40">${jk.map(([it, i]) => tile(it, 'juki:' + i, { noCmp: it.kind !== 'gear' })).join('')}${Array.from({ length: Math.max(0, I.JUKI_SLOTS - I.jukiUsed()) }, () => tile(null, '', { free: 'wolne' })).join('')}</div>`;
+    s += `<div class="grid40">${jk.map(([it, i]) => tile(it, 'juki:' + i, { noCmp: it.kind !== 'gear' })).join('')}${Array.from({ length: Math.max(0, I.JUKI_SLOTS - I.jukiUsed()) }, () => tile(null, '')).join('')}</div>`;
     s += `<p class="hint40">${near ? 'Prowiant, składniki, mikstury i zapasowa broń. W walce sięgniesz tu tylko z siodła, za turę.' : 'Gdy Chabra nie ma obok, juki są niedostępne.'}</p></section>`;
     // Fabularne
     const q = p.bag.map((it, i) => [it, i]).filter(([it]) => it.kind === 'quest');
     s += `<section class="sec40" id="fab40"><header><h3>Przedmioty fabularne</h3><span>nie zajmują miejsca</span></header>${q.length ? `<div class="grid40 row">${q.map(([it, i]) => tile(it, 'bag:' + i, { noCmp: true })).join('')}</div>` : '<p class="hint40">Na razie nic.</p>'}</section>`;
     d.insertAdjacentHTML('beforeend', s);
-    d.querySelectorAll('.fr40').forEach(
+    if (window.Pas53) window.Pas53.pokaz(document.getElementById('pas40'), frame);
+    for (const k of d.children) if (k !== board && !k.classList.contains('tabs40')) k.dataset.kol = 'p';
+    d.querySelectorAll('.fr40[data-slot]').forEach(
       (b) =>
         (b.onclick = () => {
           const sl = b.dataset.slot;
-          if (sl === 'juki') {
-            document
-              .getElementById('juki40')
-              .scrollIntoView({ block: 'start', behavior: 'smooth' });
-            return;
-          }
           const it = S.p.eq[sl];
           if (it) itemCard(it, { from: 'eq', slot: sl, back: () => refresh('gear') });
           else slotCard(sl);
@@ -620,15 +581,44 @@
   }
 
   /* ── Postać ───────────────────────────────────────────────────── */
+  // v61.1: układ zakładki z design/ui-zlota-kuta/ (A1): karta przed drzewem, obok imię, tytuł i cechy, niżej paski i ataki.
+  const ZN = {
+    'Życie': '<path d="M12 20C5 15 3 11 3 8.2a4.2 4.2 0 0 1 9-1.6 4.2 4.2 0 0 1 9 1.6C21 11 19 15 12 20z"/>',
+    Stamina: '<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>',
+    Moc: '<path d="M4 18C6 9 13 4 21 4"/><path d="M15 3l6 1-2 5"/>',
+    Chaber: '<path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M4.5 4h3M16.5 4h3M8.6 8.5h.01M15.4 8.5h.01M10 14.6h.01M14 14.6h.01"/>',
+    'SIŁA': '<path d="M4 5h10v6H4z"/><path d="M9 11v10M14 8h5"/>',
+    PAROWANIE: '<path d="M4 4l16 16M20 4 4 20"/><path d="M4 16l4 4M16 20l4-4"/>',
+    'REGEN. STA': '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
+    tytul: '<path d="M12 21V9"/><path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5zM12 12c3 0 5-2 5-5-3 0-5 2-5 5zM12 17c-3 0-5-2-5-5 3 0 5 2 5 5zM12 17c3 0 5-2 5-5-3 0-5 2-5 5z"/>',
+    cel: '<path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0z"/><circle cx="12" cy="12" r="3"/>',
+  };
+  const zn = (k) => `<svg class="zn61" viewBox="0 0 24 24" aria-hidden="true">${ZN[k] || ZN.cel}</svg>`;
+  function kartaPostaci(d) {
+    const o = Card38.hero(), a = hero(), m = asMaster(), H = Card38.help, bron = a.eq && a.eq.weapon;
+    const tytul = m ? 'Rycerz' : Zadania.tytul(S.slawa ? S.slawa.pkt : 0);
+    const karta = el('div', 'c39 card inpanel hero post61', `<div class="c39Fig">${C.svgFor('hero', 'karta')}</div>
+<div class="cechy61"><h3 class="imie61">${m ? 'Dobromir' : 'Zbyszko'}</h3><${m ? 'span' : 'button'} class="tytul61">${zn('tytul')}<span>${esc(tytul)}</span></${m ? 'span' : 'button'}>
+${o.tiles.map((t) => `<div class="c39Tile">${zn(t.label)}<b>${t.v}</b><small>${H(t.tip, t.label)}</small></div>`).join('')}</div>`);
+    const walka = el('div', 'c39 inpanel walka61', `<div class="paski61">${o.bars.filter((b) => b.max > 0).map((b) => `<div class="pasek61">${zn(b.label)}<div class="c39Bar"><b>${H(b.tip, b.label)}</b><span><i style="width:${Math.round((Math.max(0, b.v) / b.max) * 100)}%;background:${b.col}"></i></span></div><em>${Math.max(0, b.v)}/${b.max}</em></div>`).join('')}</div>
+<header class="atakiH61"><h3>Ataki</h3>${bron ? `<small>Broń główna: <button class="zkLink">${esc(bron.name)}</button></small>` : ''}</header>
+${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span class="c39AtkIc">${icon(r.name === 'Szarża' ? 'charge' : { normal: 'weapon', special: 'strong', power: 'special', react: 'shield' }[r.dot] || 'weapon')}</span><div><b>${H(r.tip, r.name)}</b><small>${[r.range !== '—' && 'Zasięg ' + r.range, `<span class="${r.short ? 'bad40' : ''}">${r.cost}</span>`, r.dmg !== '—' && 'obrażenia ' + r.dmg].filter(Boolean).join(' · ')}</small>${r.sub ? `<small>${r.sub}</small>` : ''}</div></div>`).join('')}`);
+    d.append(karta, walka);
+    const t = karta.querySelector('button.tytul61');
+    if (t)
+      t.onclick = () => {
+        const box = Card39.show(`<h3 class="c39Title">Sława</h3><div class="sl61"></div><p class="hint40">Sławę dają ukończone zadania i dobre imię. Zła sława ją odbiera. Szczegóły są w dzienniku zadań na mapie świata.</p>`, 'info');
+        Zadania.slawaBox(box.querySelector('.sl61'));
+      };
+    const w = walka.querySelector('.zkLink');
+    if (w) w.onclick = () => itemCard(bron, { from: m ? 'none' : 'eq', slot: 'weapon', back: () => refresh('character') });
+  }
   function characterPanel40() {
     const d = open('Postać', 'character');
     if (!d) return;
     tabs(d, 'character');
     const a = hero();
-    d.insertAdjacentHTML(
-      'beforeend',
-      '<div class="c39 card inpanel hero">' + Card39.build(Card38.hero(), 'hero') + '</div>',
-    );
+    kartaPostaci(d);
     const rows = [
       ['hp', 'Życie'],
       ['sta', 'Stamina'],
@@ -713,6 +703,7 @@
         'beforeend',
         `<section class="sec40"><header><h3>Lekcje mistrza</h3></header><ul class="list40">${ls.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`,
       );
+    for (const k of d.children) if (!k.matches('.post61,.tabs40')) k.dataset.kol = 'p';
     restoreScroll();
     scheduleScroll();
   }

@@ -38,11 +38,10 @@ body.v40 dialog#dialog .tabs40 .icon{color:var(--zk-ic)}
 
 /* — sloty i kafle: jedyną ramką jest kolorowa poświata poziomu — */
 body.v40 .fr40{--zg:var(--r,var(--rar0));background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)!important;border:1px solid color-mix(in srgb,var(--zg) 50%,transparent)!important;border-radius:0!important;box-shadow:0 0 6px 0 color-mix(in srgb,var(--zg) 28%,transparent),inset 0 0 7px -3px color-mix(in srgb,var(--zg) 25%,transparent)!important}
-body.v40 .fr40.empty{--zg:var(--zk-ln2);border-style:dashed!important;box-shadow:none!important;background:color-mix(in srgb,var(--zk-pan2) 40%,transparent)!important}
+body.v40 .fr40.empty{--zg:var(--zk-ln2);box-shadow:none!important;background:color-mix(in srgb,var(--zk-pan2) 40%,transparent)!important}
 body.v40 .t40,.lr40 .t40{--zg:var(--rc,var(--zk-ln2));background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)!important;border:1px solid color-mix(in srgb,var(--zg) 50%,transparent)!important;border-radius:0!important;box-shadow:0 0 6px 0 color-mix(in srgb,var(--zg) 28%,transparent)!important}
-body.v40 .t40.free,body.v40 .t40.empty{--zg:var(--zk-ln2);border-style:dashed!important;box-shadow:none!important;background:color-mix(in srgb,var(--zk-pan2) 40%,transparent)!important}
+body.v40 .t40.free,body.v40 .t40.empty{--zg:var(--zk-ln2);border-style:solid!important;box-shadow:none!important;background:color-mix(in srgb,var(--zk-pan2) 40%,transparent)!important}
 .ic40Icon{background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%);border:1px solid color-mix(in srgb,var(--rc,var(--zk-ln2)) 50%,transparent);border-radius:0;box-shadow:0 0 6px 0 color-mix(in srgb,var(--rc,var(--zk-ln2)) 28%,transparent)}
-body.v40 .board40{border-radius:0!important;border:1px solid var(--zk-ln2)!important;box-shadow:none!important;background:radial-gradient(60% 55% at 50% 45%,var(--zk-glow),transparent 75%),var(--zk-pan)!important}
 
 /* — sekcje i kafle cech: złote narożniki — */
 .c39Tile,body.v40 .tbl40{border-radius:0!important}
@@ -98,3 +97,80 @@ html body.v39 #hud #pad .round:active,html body.v39 #act39 .a39:active{--zf:var(
 html body.v39 #act39 .a39.primary{--zf:linear-gradient(var(--zk-b1),var(--zk-b2));color:var(--zk-btx)!important;--knock:var(--zk-b2)}
 html body.v39 #act39 .a39:has(.lock39){--zf:color-mix(in srgb,var(--zk-pan3) 60%,transparent)}
 html body.v39 #hud #pad .round .icon,html body.v39 #act39 .a39 .icon{color:var(--zk-ic,var(--zk-tx))}
+
+/* ═══ v61.1: Ekwipunek według design/ui-zlota-kuta/ (A1 Klasyczna) ═══ */
+/* — wygaszony giermek z orężem na poświacie, sloty w kolumnach po bokach, podpis nad slotem — */
+body.v40 .board40{display:grid;grid-template-columns:64px minmax(0,220px) 56px;gap:6px;justify-content:center;align-items:start}
+.kol61{display:flex;flex-direction:column;gap:20px;padding-top:6px}
+.kol61:first-child{gap:36px;padding-top:30px}
+.sw61{display:flex;flex-direction:column;align-items:center;gap:3px}
+.sw61>span{font:700 9.5px/1.3 'Cinzel',var(--s);letter-spacing:.06em;text-transform:uppercase;color:var(--zk-mut);white-space:nowrap}
+body.v40 .sw61 .fr40{width:56px;height:56px;margin:0;padding:0!important}
+body.v40 .kol61:first-child .fr40{width:64px;height:64px}
+.lalka61{position:relative;aspect-ratio:200/274}
+.lalka61::before{content:"";position:absolute;inset:4% -6% 0;background:radial-gradient(ellipse 50% 48% at 45% 52%,var(--zk-glow),transparent 72%);opacity:.7}
+.lalka61::after{content:"";position:absolute;left:12%;right:6%;bottom:0;height:7%;background:radial-gradient(ellipse at center,var(--zk-sh),transparent 70%);opacity:.3}
+.lalka61>.lal61{position:relative;z-index:1;display:block;width:100%;height:100%;filter:grayscale(.55) contrast(.85) opacity(.55)}
+html.ciemny .lalka61>.lal61{filter:grayscale(.55) brightness(1.15) contrast(.8) opacity(.5)}
+/* — rzecz leży na ramce i lekko z niej wystaje; głowica miecza nad górną krawędzią — */
+body.v40 .kol61 .fr40>svg{position:absolute;left:-4px;top:4px;width:104%;height:104%;filter:drop-shadow(0 2px 2px var(--k-rgba-0-0-0-p5-sh))}
+body.v40 .kol61 .fr40>svg.kadr61{left:0;top:-8px;width:100%;height:calc(100% + 7px)}
+/* — chorągiewka z poziomem rzeczy — */
+.lv40{position:absolute;z-index:1;right:2px;top:-1px;width:16px;height:18px;padding-top:2px;box-sizing:border-box;text-align:center;font:700 10px/1 'Cinzel',var(--s);color:var(--zk-pan);background:color-mix(in srgb,var(--zg) 78%,var(--zk-pan));clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%)}
+/* — pusty slot: cienka ramka z plusem — */
+body.v40 .fr40.empty:not(.two)::before,body.v40 .t40.free::before{content:"";width:11px;height:11px;background:linear-gradient(var(--zk-ln2),var(--zk-ln2)) center/11px 1px no-repeat,linear-gradient(var(--zk-ln2),var(--zk-ln2)) center/1px 11px no-repeat}
+body.v40 .fr40.two small{font:700 10px var(--body);color:var(--zk-mut)}
+/* — Pas: flaszki, kreska, pas i pierścień — */
+.pas61{display:flex;gap:11px;align-items:flex-start;justify-content:center;padding-top:2px}
+body.v40 .pas61 .fr40{width:44px;height:44px}
+body.v40 .pas61 .fr40>svg{width:80%;height:80%}
+body.v40 .pas61 .bd40{right:-5px;bottom:auto;top:-5px}
+.pas61 .sw61:has(>[data-slot]){flex-direction:column-reverse}
+.sep61{width:1px;align-self:stretch;background:var(--zk-ln2)}
+/* — sekcje jak we wzorze: bez linii pod nagłówkiem, Sakwa i Juki po 6 — */
+body.v40 #dialog[data-view="equipment32"] .sec40>header{border-bottom:0;padding-bottom:0}
+body.v40 #dialog[data-view="equipment32"] .grid40:not(.row){grid-template-columns:repeat(6,minmax(0,1fr))}
+body.v40 .gold40{font-size:14px;color:var(--zk-mut)}
+body.v40 .gold40 b{font-size:14px}
+body.v40 .gold40 svg{width:18px;height:18px}
+html.poziom body.v40 .board40{grid-template-columns:50px 180px 44px;gap:10px}
+html.poziom .kol61{gap:3px;padding-top:0}
+html.poziom .kol61:first-child{gap:10px;padding-top:4px}
+html.poziom body.v40 .kol61:first-child .fr40{width:50px;height:50px}
+html.poziom body.v40 .kol61 .fr40{width:44px;height:44px}
+
+/* ═══ v61.1: Postać według design/ui-zlota-kuta/ (A1 Klasyczna) ═══ */
+body.v40 .tabs40 .icon{display:none}
+.zn61{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px;flex:none;color:var(--zk-ic)}
+body.v40 #dialogBody .c39.post61{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:0;overflow:visible}
+body.v40 #dialogBody .c39.walka61{padding:0;gap:8px}
+.post61 .c39Fig{position:relative;width:199px;height:326px;border:1px solid var(--zk-ln2);background:radial-gradient(ellipse 55% 50% at 45% 58%,var(--zk-glow),transparent 75%),var(--zk-pan2)}
+.post61 .c39Fig::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 36px 2px color-mix(in srgb,var(--zk-sh) 30%,transparent);--n:var(--zk-ln);background:linear-gradient(var(--n),var(--n)) 0 0/22px 2px,linear-gradient(var(--n),var(--n)) 0 0/2px 22px,linear-gradient(var(--n),var(--n)) 100% 0/22px 2px,linear-gradient(var(--n),var(--n)) 100% 0/2px 22px,linear-gradient(var(--n),var(--n)) 0 100%/22px 2px,linear-gradient(var(--n),var(--n)) 0 100%/2px 22px,linear-gradient(var(--n),var(--n)) 100% 100%/22px 2px,linear-gradient(var(--n),var(--n)) 100% 100%/2px 22px;background-repeat:no-repeat}
+.karta61 .sepia61{filter:grayscale(1) sepia(.7) contrast(.85) opacity(.6)}
+.karta61 .kolor61{filter:saturate(.8) brightness(.95)}
+html.ciemny .karta61 .sepia61{filter:grayscale(1) sepia(.75) brightness(1.15) contrast(.8) opacity(.6)}
+html.ciemny .karta61 .kolor61{filter:saturate(.75) brightness(.8)}
+.cechy61{display:flex;flex-direction:column;gap:6px;min-width:0}
+body.v40 #dialogBody .imie61{font-size:22px!important;letter-spacing:.06em!important;line-height:1.05;text-transform:none!important}
+body.v40 dialog#dialog .tytul61{align-self:flex-start;display:flex;align-items:center;gap:6px;min-height:30px;margin:0 0 4px;padding:4px 10px!important;font:700 11px 'Cinzel',var(--s)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--zk-ln)!important;background:color-mix(in srgb,var(--zk-pan3) 60%,transparent)!important;border:1px solid var(--zk-ln)!important;box-shadow:none!important}
+.tytul61 .zn61{width:14px;height:14px;color:inherit}
+button.tytul61>span{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.post61 .c39Tile{display:grid;grid-template-columns:24px minmax(0,1fr);gap:1px 8px;align-items:center;text-align:left;padding:7px 10px;min-height:50px}
+.post61 .c39Tile .zn61{grid-row:span 2}
+.post61 .c39Tile b{font-size:17px;line-height:1}
+.post61 .c39Tile small{font-size:11px;letter-spacing:.03em}
+.paski61{display:flex;flex-direction:column;gap:6px}
+.pasek61{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center}
+.pasek61 .c39Bar{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0}
+.pasek61 .c39Bar b{font-weight:400;font-size:12px;color:var(--zk-mut)}
+.pasek61 .c39Bar span:has(>i){flex:none;height:11px!important}
+.pasek61 em{font:700 13px 'Alegreya Sans',sans-serif;align-self:end}
+.atakiH61{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px}
+.atakiH61 h3{margin:0}
+.atakiH61 small{font-size:12.5px;color:var(--zk-mut)}
+body.v40 dialog#dialog .atakiH61 .zkLink{display:inline;min-height:0;margin:0;padding:0!important;font:inherit;font-weight:700;color:var(--zk-tx)!important;background:none!important;border:0!important;box-shadow:none!important}
+.walka61 .c39Atk{align-items:center;padding:7px 10px;border:1px solid var(--zk-ln2);background:color-mix(in srgb,var(--zk-pan3) 50%,transparent);box-shadow:inset 6px 6px 0 -5px var(--zk-ln),inset -6px -6px 0 -5px var(--zk-ln)}
+.walka61 .c39Atk small{font-size:12.5px;margin-top:1px}
+html.poziom .post61 .c39Fig{width:174px;height:270px}
+html.poziom .post61 .c39Tile{min-height:44px;padding:4px 10px}
+html.poziom .cechy61{gap:5px}
