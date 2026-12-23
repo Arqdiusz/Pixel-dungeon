@@ -96,7 +96,7 @@ Using the knight's helmet from this image as the design reference, draw only tha
 ### E4. Zbroja Dobromira
 Dołącz do Gemini: `dobromir` · Zapisz jako: `EQ_zbroja_dobromira`
 ```text
-Using the knight's armor from this image as the design reference, draw only that armor as a single large game item, laid out as if it stood empty on an invisible stand, seen from the front, turned very slightly to the RIGHT. It is: the mail shirt with long mail sleeves, the mail collar lying open around the neck opening, the faded dark-blue sleeveless surcoat over it with the gold trim, the same gold emblem on the chest and the same sewn patches, and the brown leather belt with its buckle. Keep the same design, colors and proportions as in the source image. No head, no hood over a head, no helmet, no hands, no gauntlets, no bracers, no legs, no boots, no sword, no shield. Inside the neck opening and the sleeve ends show only dark shades of the armor's own colors. Keep the same pixel-art style, palette and pixel size as in the source image. The armor is centred and fills most of the canvas height. Flat plain medium-grey background. A clear, continuous, dark outline (near-black, one pixel thick). Hard pixel edges, no anti-aliasing, no blur, no shadow.
+Using the knight's armor from this image as the design reference, draw only that armor as a single large game item, as if it stood empty on an invisible stand, seen from the front, turned very slightly to the RIGHT. Most important: the MAIL COIF, the chainmail hood that covers the knight's head under the helmet, is RAISED and stands upright on top of the armor in the shape of an empty head-covering hood: rounded chainmail dome on top, sides covering where the cheeks and neck would be, and an oval face opening that shows only dark inside. Its lower edge spreads over the shoulders, exactly as on the knight in the source image. Below it: the mail shirt with long mail sleeves, the faded dark-blue sleeveless surcoat with the gold trim, the same gold emblem on the chest and the same sewn patches, and the brown leather belt with its buckle. Keep the same design, colors and proportions as in the source image. No head, no face, no beard, no helmet, no hands, no gauntlets, no bracers, no legs, no boots, no sword, no shield. Keep the same pixel-art style, palette and pixel size as in the source image. The armor is centred and fills most of the canvas height. Flat plain medium-grey background. A clear, continuous, dark outline (near-black, one pixel thick). Hard pixel edges, no anti-aliasing, no blur, no shadow.
 ```
 
 ## 3b. Chaber, koń Dobromira (Arek 23.12)
@@ -209,3 +209,7 @@ Edit this image. Keep the knight, his face, helmet, mail, surcoat, shield, sword
 2. Podgląd: postać na swoim tle, obok giermka w tej samej skali. Ocena Arka.
 3. Po D1, W1 i K1: chibi i mini wilki kodem (broda w `chibi.js`, Basior większy), wóz na mapie w dwóch stanach według T3.
 4. Po akceptacji: opis wyglądu w `docs/POSTACIE.md`. Do gry dopiero osobnym krokiem.
+
+## Wycinanie tła (Arek 23.12)
+
+`skrypty/tlo.py źródło wynik.png [P]`: zgrywa do siatki, usuwa szare tło, zdejmuje do dwóch szarawych pikseli przed ciemnym konturem i samotne piksele. Sprawdzone na zbroi Dobromira. Nowsze niż `czysc.py`.
