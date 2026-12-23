@@ -2,12 +2,13 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v60.7)
+## Status (v60.8)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
 Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego w starym stylu lasu, skóry tylko do sprzedaży, łuk jeszcze nie działa w walce.
 v44 (`meals-v44.js`, `design/OBOZ.md`): posiłki z bonusem z ostatniego (do snu), przejedzenie od 3. posiłku dnia, 7 przepisów (część od Marty i Bartosza), gotowanie w panelu obozu, głód po dobie bez posiłku. Sakwa 8 i juki 16 miejsc (`S.p.juki`), stosy po 5, juki mieszczą broń. Walka: łyk z pasa bez tury, sakwa i zmiana broni za turę, juki tylko z siodła za turę. Mikstury bez zmian poza kosztem tury.
+v60.8: Mateusz rozpoznaje tarczę przy kielichu, napad Brunona z czterema zbirami, okazja bronią podręczną (`okazja-v60.js`), wybór broni i zbroi po zbirach z karą „cudzy” −20% (`wybor-v60.js`).
 v60.7 (`prolog-v60.js`): samouczek 2.4a. Po watasze opatrunek z juk Chabra: karta Dobromira z efektami i jego rzeczami, juki dostępne przy koniu w prologu, przedmiot Opatrunek (`window.PrzedmiotAkcje` w `eq-v40.js`), juki na start: 2 opatrunki, prowiant, derka; rana otwiera się w napadzie Brunona.
 v60.6: HUD bez zaznaczania tekstu, łagodne przejście pod nagłówkiem przewiniętego okna (`zkPrzew`), krzyżyk-ośmiokąt także na kartach, strzałki i przyciski akcji w oprawie krzyżyka (`zlota-v57.css`).
 v60.5: przybliżenie tylko ×1 (18 pól, domyślne) i ×2 (12 pól), `Zoom38` w `layout-v38.js`.
@@ -58,7 +59,7 @@ Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na z
 
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
-**Prolog v2 jako samouczek** (`design/PROLOG.md`): kraina 1 w grze (v60.0), samouczek z opatrunkiem (v60.7). Następne: scena Mateusza z tarczą przy oddaniu kielicha, napad Brunona z bronią podręczną i okazją, wybór startowy, juki, „Stare graty” (kroki z sekcji 7); grafiki w osobnych wątkach (sekcja 6); plansze krain prologu: `design/kraina-prologu/`.
+**Prolog v2 jako samouczek** (`design/PROLOG.md`): kraina 1 w grze (v60.0), samouczek z opatrunkiem (v60.7), tarcza u Mateusza, okazja i wybór sprzętu (v60.8). Następne: zadanie „Stare graty” u Gniewosza, strój Dobromira i grafiki broni, okazje „unik” i „dobicie” (kroki z sekcji 7); grafiki w osobnych wątkach (sekcja 6); plansze krain prologu: `design/kraina-prologu/`.
 
 **Karta postaci: format obrazów** (22.12, projekt bez zmian w grze): `design/KARTA-POSTACI.md`, artefakt [Karta postaci: format i prototyp](https://claude.ai/artifact/D3wzwzq6hDj2vEVLvnegL7). Propozycja: wszystkie karty 9:16, siatka 216×384, stopy y = 370, giermek 264 px, górne 24 px do ucięcia, popiersie 96×112 i twarz 36×36 z tej samej karty. Czeka na decyzję Arka (sekcja 8); potem dopasować prompty w PR #73, #74, #75.
 

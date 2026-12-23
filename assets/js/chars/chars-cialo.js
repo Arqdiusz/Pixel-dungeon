@@ -3156,7 +3156,7 @@
       return { C: H, eq: { ...H.eq } };
     }
     const B = bandit(hash(e.id)),
-      eq = { ...B.eq, weapon: m.weapon, left: 'none' };
+      eq = { ...B.eq, weapon: e.bron || m.weapon, left: 'none' };
     return { C: B, eq };
   }
   // mode: 'full' (cała postać z bronią), 'bare' (cała bez broni), 'portrait' (popiersie bez broni), 'face'

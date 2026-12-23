@@ -432,13 +432,22 @@ function spawnBandits() {
   S.story.banditsStarted = true;
   S.story.bossSeen = true;
   S.story.bossRound = 0;
-  const [pa, pb, pc] = spawnSpots([{ x: a.x + 1, y: a.y }, { x: a.x, y: a.y + 1 }, { x: a.x + 3, y: a.y }], a, false);
+  // v60.8: czterech zbirów, każdy z inną bronią (pałka, kord, siekiera, włócznia: te same do wyboru po prologu, design/PROLOG.md 2.6)
+  const [pa, pb, pc, pd, pe] = spawnSpots(
+    [{ x: a.x + 1, y: a.y }, { x: a.x, y: a.y + 1 }, { x: a.x, y: a.y - 1 }, { x: a.x - 1, y: a.y }, { x: a.x + 3, y: a.y }],
+    a,
+    false,
+  );
   map().enemies = [
     enemy('escortA', 4, pa.x, pa.y, true),
-    enemy('escortB', 4, pb.x, pb.y, true),
-    enemy('brunonPrologue', 5, pc.x, pc.y, true),
+    enemy('escortB', 1, pb.x, pb.y, true),
+    enemy('escortC', 0, pc.x, pc.y, true),
+    enemy('escortD', 2, pd.x, pd.y, true),
+    enemy('brunonPrologue', 5, pe.x, pe.y, true),
   ];
-  let b = map().enemies[2];
+  map().enemies[0].bron = 'club';
+  map().enemies[2].bron = 'hatchet';
+  let b = map().enemies[4];
   b.hp = b.max = 80;
   b.level = 4;
   b.armor = 0.45;

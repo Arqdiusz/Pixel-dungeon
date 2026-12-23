@@ -213,3 +213,7 @@ body.v39 #view #recent:not(:has(.line)){display:none!important}
 #face39.puls60{outline:3px solid var(--gold);outline-offset:2px;animation:puls60 1.2s ease-in-out infinite}
 @keyframes puls60{50%{outline-color:transparent}}
 @media (prefers-reduced-motion:reduce){#face39.puls60{animation:none}}
+/* v60.8: okazja dla broni podręcznej (okazja-v60.js) */
+html body.v39 #act39 .a39.okazja60{animation:puls60b 1s ease-in-out infinite}
+@keyframes puls60b{50%{filter:brightness(1.25)}}
+@media (prefers-reduced-motion:reduce){html body.v39 #act39 .a39.okazja60{animation:none}}

@@ -52,9 +52,11 @@
   }
   const lower1 = s => s[0].toLowerCase() + s.slice(1);
   function equipNew() {
-    const [w, part] = zbirLoot();
+    // v60.8: zamiast losowego łupu wybór broni i zbroi po zbirach (wybor-v60.js); zbirLoot zostaje dla porządku.
+    if (window.Wybor60) Wybor60.przygotuj();
+    else zbirLoot();
     const lost = giveMaster();
-    log('Po zbirze: ' + lower1(w.name) + ' i ' + lower1(part.name) + '. Miecz, hełm i napierśnik mistrza jadą w jukach (od 5. poziomu). Tarczę zabrał Brunon.', 'heal');
+    log('Miecz, hełm i napierśnik mistrza jadą w jukach (od 5. poziomu). Tarczę zabrał Brunon.', 'heal');
     if (lost.length) log('Nie zmieściło się i leży obok: ' + lost.join(', ') + '.', 'miss');
   }
 
