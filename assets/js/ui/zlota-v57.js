@@ -21,7 +21,7 @@
       return `<polygon points="${notch(2, 2, w - 4, h - 4, 6)}" fill="var(--zk-pan2)" stroke="var(--zk-ln)" stroke-width="1.2"/>`;
     },
   };
-  const TARGETS = [['dialog#dialog', 'panel'], ['.c39:not(.inpanel)', 'panel'], ['dialog#dialog .x40', 'x']];
+  const TARGETS = [['dialog#dialog', 'panel'], ['.c39:not(.inpanel)', 'panel'], ['dialog#dialog .x40', 'x'], ['.c39 .x39', 'x']];
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver((es) => es.forEach((e) => draw(e.target))) : null;
   function draw(el) {
     const kind = el.dataset.zk;
@@ -42,7 +42,14 @@
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     svg.innerHTML = FR[kind](w, h);
   }
+  // v60.6: przewinięte okno dostaje klasę zkPrzew (łagodne przejście pod nagłówkiem w zlota-v57.css)
+  function przewiniete() {
+    const b = document.getElementById('dialogBody');
+    if (b) b.classList.toggle('zkPrzew', b.scrollTop > 2);
+  }
+  document.addEventListener('scroll', (e) => { if (e.target && e.target.id === 'dialogBody') przewiniete(); }, true);
   function scan() {
+    przewiniete();
     for (const [sel, kind] of TARGETS) {
       document.querySelectorAll(sel).forEach((el) => {
         if (!el.dataset.zk) {

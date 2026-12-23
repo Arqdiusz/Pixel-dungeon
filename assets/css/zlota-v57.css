@@ -76,3 +76,25 @@ body.v40 dialog#dialog .choiceNo{background:linear-gradient(var(--zk-b1),var(--z
 #tip{background:var(--zk-pan)!important;color:var(--zk-tx)!important;border:1px solid var(--zk-ln)!important;border-radius:0!important;box-shadow:inset 0 0 0 3px var(--zk-pan),inset 0 0 0 4px var(--zk-ln2),0 6px 20px var(--k-0005-sh)!important}
 #tip *{color:inherit!important}
 #tip .tiptitle{font-family:'Cinzel',var(--s)!important;font-weight:700;color:var(--zk-ln)!important}
+
+/* ═══ v60.6 (prośby Arka 23.12) ═══ */
+/* — HUD bez zaznaczania tekstu: przytrzymanie strzałki nie zaznacza kroniki i nie blokuje gry — */
+#hud,#hud *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* — okno przewinięte: treść łagodnie znika pod nagłówkiem zamiast ostrej krawędzi — */
+@property --zkf{syntax:'<length>';inherits:false;initial-value:0px}
+body.v40 dialog#dialog:not(.cv45):not(.pz-wide) #dialogBody{--zkf:0px;transition:--zkf .2s ease-out;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.35) calc(var(--zkf) * .45),#000 var(--zkf)),linear-gradient(#000,#000) right/12px 100% no-repeat;mask:linear-gradient(transparent,rgba(0,0,0,.35) calc(var(--zkf) * .45),#000 var(--zkf)),linear-gradient(#000,#000) right/12px 100% no-repeat}
+body.v40 dialog#dialog:not(.cv45):not(.pz-wide) #dialogBody.zkPrzew{--zkf:60px}
+
+/* — krzyżyk zamykania jak w oknach także na kartach postaci i wroga (ośmiokąt z SVG) — */
+.c39 .x39{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;isolation:isolate;color:var(--zk-ln)!important}
+.x39>svg.zkfr{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;overflow:visible}
+
+/* — strzałki i przyciski akcji w oprawie krzyżyka: ścięte rogi, cienka złota linia — */
+html body.v39 #hud #pad .round,html body.v39 #act39 .a39{--zc:7px;--zf:var(--zk-pan2);position:relative;isolation:isolate;background:var(--zk-ln)!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--zk-tx)!important;--knock:var(--zk-pan2);clip-path:polygon(var(--zc) 0,calc(100% - var(--zc)) 0,100% var(--zc),100% calc(100% - var(--zc)),calc(100% - var(--zc)) 100%,var(--zc) 100%,0 calc(100% - var(--zc)),0 var(--zc))}
+html body.v39 #hud #pad .round::before,html body.v39 #act39 .a39::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--zf);clip-path:polygon(calc(var(--zc) - .6px) 0,calc(100% - var(--zc) + .6px) 0,100% calc(var(--zc) - .6px),100% calc(100% - var(--zc) + .6px),calc(100% - var(--zc) + .6px) 100%,calc(var(--zc) - .6px) 100%,0 calc(100% - var(--zc) + .6px),0 calc(var(--zc) - .6px))}
+html body.v39 #hud #pad .round:hover,html body.v39 #act39 .a39:hover{--zf:var(--zk-pan3)}
+html body.v39 #hud #pad .round:active,html body.v39 #act39 .a39:active{--zf:var(--zk-pan3);transform:translate(1px,1px)}
+html body.v39 #act39 .a39.primary{--zf:linear-gradient(var(--zk-b1),var(--zk-b2));color:var(--zk-btx)!important;--knock:var(--zk-b2)}
+html body.v39 #act39 .a39:has(.lock39){--zf:color-mix(in srgb,var(--zk-pan3) 60%,transparent)}
+html body.v39 #hud #pad .round .icon,html body.v39 #act39 .a39 .icon{color:var(--zk-ic,var(--zk-tx))}
