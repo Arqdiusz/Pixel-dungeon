@@ -107,7 +107,7 @@ th{font:700 13px var(--cin);letter-spacing:.05em;color:var(--gold)}
 .poz .B .glowy{top:14px;left:16px;right:16px}
 .poz .B .tresc{padding:22px 140px 14px}
 /* C: duże popiersie nad ramą */
-.C .wielkie{position:absolute;right:8px;bottom:186px;width:168px;height:196px;image-rendering:pixelated;z-index:0;transition:filter .25s,opacity .25s;filter:drop-shadow(0 0 1px var(--zk-ln))}
+.C .wielkie{position:absolute;right:8px;bottom:calc(100% - 24px);width:168px;height:196px;image-rendering:pixelated;z-index:-2;transition:filter .25s,opacity .25s;filter:drop-shadow(0 0 1px var(--zk-ln))}
 .C .wielkie.zb{right:auto;left:8px}
 .C .wielkie.cicho{filter:grayscale(1) brightness(.8);opacity:.55}
 .C .okno{min-height:210px;z-index:1}
@@ -115,7 +115,7 @@ th{font:700 13px var(--cin);letter-spacing:.05em;color:var(--gold)}
 .C .wst{position:absolute;left:18px;top:-15px;display:flex;align-items:center;gap:8px;padding:3px 20px;font:700 15px var(--cin);letter-spacing:.06em;color:var(--zk-btx);background:linear-gradient(var(--zk-b1),var(--zk-b2));clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
 .C .tresc{padding-top:26px}
 .C .rzad{display:flex;gap:10px;align-items:flex-start}
-.poz .C .wielkie{right:26px;bottom:150px;width:144px;height:168px}
+.poz .C .wielkie{right:26px;width:144px;height:168px}
 .poz .C .wielkie.zb{right:auto;left:26px}
 .poz .C .okno{min-height:190px}
 .poz .C .tresc{padding:26px 40px 14px}
@@ -270,12 +270,17 @@ const MP={'neutralna':'neutralna','gniew':'gniew','kpina':'kpina','ból':'bol','
 const brM=i=>{for(let j=i;j>=0;j--)if(KROKI[j].k===B)return KROKI[j].mina;return 'neutralna'};
 const brI=(i,d)=>`brunon/brunon-${MP[brM(i)]}${d?'-duze':''}.png`;
 const B={imie:'Brunon Żelazny',img:''},G={imie:'Zbyszko',img:'img/giermek_bust.png'};
-const KROKI=[
+const BAZA=[
  {k:B,mina:'kpina',zb:'neutralna',t:'Patrzcie no, chłopaczek z mieczem pana. A gdzie sam pan? Zgubił się w lesie?'},
  {k:G,mina:'gniew',t:'Dobromir jest niedaleko. Zejdź z drogi, Brunonie.'},
  {k:B,mina:'śmiech',zb:'gniew',t:'Niedaleko! Słyszeliście, chłopy? Niedaleko!'},
- {k:B,mina:'gniew',zb:'zaskoczenie',t:'Dość gadania. Rzucaj sakwę albo rozpłaszczę cię jak żabę.',odp:[['Rzuć sakwę i odejdź.','Tracisz 12 monet'],['„Spróbuj, jeśli się odważysz.”','Walka z Brunonem'],['„Kto ci zapłacił za tę zasadzkę?”','Koncentracja 3']]},
- {k:B,mina:'zaskoczenie i strach',zb:'zadziorny',t:'Ty… skąd o tym wiesz? Gadaj, kto ci powiedział!'}];
+ {k:B,mina:'gniew',zb:'zaskoczenie',t:'Dość gadania. Rzucaj sakwę albo rozpłaszczę cię jak żabę.',odp:[['„Masz, bierz sakwę i daj mi przejść.”','Tracisz 12 monet'],['„Spróbuj, jeśli się odważysz.”','Walka z Brunonem'],['„Kto ci zapłacił za tę zasadzkę?”','Koncentracja 3']]}];
+/* po wyborze: kwestia Zbyszka z miną pasującą do odpowiedzi, potem reakcja rozmówcy */
+const DALEJ=[
+ [{k:G,mina:'smutek',t:'Masz, bierz sakwę i daj mi przejść.'},{k:B,mina:'śmiech',zb:'smutek',t:'Mądry chłopak. Zmykaj, zanim się rozmyślę.'}],
+ [{k:G,mina:'gniew',t:'Spróbuj, jeśli się odważysz.'},{k:B,mina:'gniew',zb:'gniew',t:'Sam tego chciałeś. Chłopy, brać go!'}],
+ [{k:G,mina:'zadziorny',t:'Kto ci zapłacił za tę zasadzkę?'},{k:B,mina:'zaskoczenie i strach',zb:'zadziorny',t:'Ty… skąd o tym wiesz? Gadaj, kto ci powiedział!'}]];
+let KROKI=BAZA.concat(DALEJ[2]);
 const W=[
  {id:'A',naz:'A. Kuta tablica',pod:'ewolucja dzisiejszego okna',
   plus:['Najmniejsza zmiana: logika v45 (jedna kwestia, lista odpowiedzi, Wstecz i Dalej) zostaje.','Popiersie mówiącego, także Zbyszka, w złotej oprawie jak slot.','Najmniej zasłania mapę.'],
@@ -287,7 +292,7 @@ const W=[
   plus:['Mina 1,5 raza większa niż dziś, dobrze czytelna na telefonie.','Tekst ma całą szerokość okna, więc okno nie rośnie.','Zbyszko po lewej, rozmówca po prawej; jaśniejszy jest ten, kto mówi.','Zbyszko ma 9 min, rozmówca 6; obaj reagują w każdej kwestii.'],
   minus:['Popiersie zasłania prawy dół mapy (przyciski przybliżenia i kompasu są i tak wygaszone w rozmowie).','Potrzebny kadr 144×168, większy niż w planie karty (wciąż ok. 2,6 px obrazu na piksel gry).','W poziomie popiersie stoi nad prawym krańcem okna, trzeba pilnować, by nie weszło na HUD.']}];
 let uklad='pion',motyw='jasny',stroj='tunika';const ZM={'neutralna':'neutralna','uśmiech':'usmiech','śmiech':'smiech','gniew':'gniew','zadziorny':'zadziorny','zaskoczenie':'zaskoczenie','ból':'bol','smutek':'smutek','zawstydzenie':'zawstydzenie'};const zbI=()=>{const k=KROKI[stan.cur]||KROKI[0];return `zbyszko/zbyszko-${ZM[k.k===G?k.mina:k.zb]}${zbD?'-duze':''}.png`};let zbD=0;;const stan={A:0,B:0,C:0},wyb={};
-function html(w){stan.cur=stan[w.id];const s=KROKI[stan[w.id]],ost=stan[w.id]===KROKI.length-1,odp=s.odp&&!wyb[w.id]?s.odp:null;
+function html(w){KROKI=BAZA.concat(DALEJ[wyb[w.id]?wyb[w.id]-1:2]);stan.cur=stan[w.id];const s=KROKI[stan[w.id]],ost=stan[w.id]===KROKI.length-1,odp=s.odp&&!wyb[w.id]?s.odp:null;
  const mina=`<span class="mina" title="wstawione miny">${s.k===B?'Brunon: '+E(s.mina)+' · Zbyszko: '+E(s.zb):'Zbyszko: '+E(s.mina)}</span>`;
  const kw=`<p class="kw">${E(s.t)}</p>`;
  const lista=odp?`<div class="odp">${odp.map((o,i)=>`<button type="button" data-o="${i}"><i>${i+1}</i><span>${E(o[0])}<small>${E(o[1])}</small></span></button>`).join('')}</div>`:'';
@@ -295,7 +300,7 @@ function html(w){stan.cur=stan[w.id];const s=KROKI[stan[w.id]],ost=stan[w.id]===
  if(w.id==='A')return `<div class="okno" data-fr="panel"><div class="tresc"><div class="port" data-fr="port"><img alt="${E(s.k.imie)}" src="${s.k===B?brI(stan[w.id]):zbI()}"></div><div class="kol"><div class="imie">${E(s.k.imie)}${mina}</div>${kw}</div></div><div style="padding:0 20px 14px">${lista}${nav}</div></div>`;
  if(w.id==='B'){const gm=s.k===G;return `<div class="okno" data-fr="panel"><div class="glowy"><div class="port ${gm?'':'cicho'}" data-fr="port"><img alt="Zbyszko" src="${zbI()}" style="transform:scaleX(1)"></div><div class="port ${gm?'cicho':''}" data-fr="port"><img alt="Brunon" src="${brI(stan[w.id])}"></div></div><div class="tresc"><div class="kto"><span class="tabl">${gm?'‹ ':''}${E(s.k.imie)}${gm?'':' ›'}</span>${mina}</div>${kw}${lista}${nav}</div></div>`}
  const gm=s.k===G;
- return `${(zbD=1,'')}<img class="wielkie zb ${gm?'':'cicho'}" alt="Zbyszko" src="${zbI()}">${(zbD=0,'')}<img class="wielkie ${gm?'cicho':''}" alt="Brunon" src="${brI(stan[w.id],1)}"><div class="okno" data-fr="panel"><div class="wst ${gm?'':'pr'}">${E(s.k.imie)}</div><div class="tresc">${mina}${kw}${lista}${nav}</div></div>`;
+ return `<div class="okno" data-fr="panel">${(zbD=1,'')}<img class="wielkie zb ${gm?'':'cicho'}" alt="Zbyszko" src="${zbI()}">${(zbD=0,'')}<img class="wielkie ${gm?'cicho':''}" alt="Brunon" src="${brI(stan[w.id],1)}"><div class="wst ${gm?'':'pr'}">${E(s.k.imie)}</div><div class="tresc">${mina}${kw}${lista}${nav}</div></div>`;
 }
 function rysujWar(){
  document.body.classList.toggle('poz',uklad==='poz');document.body.classList.toggle('ciemny',motyw==='ciemny');
@@ -308,8 +313,8 @@ function skaluj(){const dw=uklad==='poz'?900:420,dh=uklad==='poz'?420:840;docume
 const rr=new ResizeObserver(skaluj);rr.observe(document.getElementById('warianty'));
 function odswiez(id){const w=W.find(x=>x.id===id);const d=document.querySelector(`.ramka[data-w="${id}"] .dev`);d.innerHTML=html(w);ramki()}
 document.getElementById('warianty').addEventListener('click',e=>{const r=e.target.closest('.ramka');if(!r)return;const id=r.dataset.w;const n=e.target.closest('[data-n]'),o=e.target.closest('[data-o]');
- if(n){const v=+n.dataset.n;if(v>0&&stan[id]===KROKI.length-1){stan[id]=0;wyb[id]=0}else{stan[id]=Math.max(0,Math.min(KROKI.length-1,stan[id]+v));if(v<0&&stan[id]<3)wyb[id]=0}odswiez(id)}
- else if(o){wyb[id]=1;stan[id]=KROKI.length-1;odswiez(id)}});
+ if(n){const v=+n.dataset.n;if(v>0&&stan[id]===KROKI.length-1){stan[id]=0;wyb[id]=0}else{stan[id]=Math.max(0,Math.min(KROKI.length-1,stan[id]+v));if(v<0&&stan[id]<BAZA.length)wyb[id]=0}odswiez(id)}
+ else if(o){wyb[id]=+o.dataset.o+1;stan[id]=BAZA.length;odswiez(id)}});
 document.querySelector('.ster').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u){uklad=b.dataset.u;document.querySelectorAll('[data-u]').forEach(x=>x.classList.toggle('on',x===b))}if(b.dataset.s){stroj=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b))}if(b.dataset.m){motyw=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))}rysujWar()});
 rysujWar();
 }

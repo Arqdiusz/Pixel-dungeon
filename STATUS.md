@@ -61,7 +61,7 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 
 **Karta postaci: format obrazów** (22.12, projekt bez zmian w grze): `design/KARTA-POSTACI.md`, artefakt [Karta postaci: format i prototyp](https://claude.ai/artifact/D3wzwzq6hDj2vEVLvnegL7). Propozycja: wszystkie karty 9:16, siatka 216×384, stopy y = 370, giermek 264 px, górne 24 px do ucięcia, popiersie 96×112 i twarz 36×36 z tej samej karty. Czeka na decyzję Arka (sekcja 8); potem dopasować prompty w PR #73, #74, #75.
 
-**Portrety do rozmów z mimiką** (23.12, projekt bez zmian w grze): `design/dialog-portrety/`, artefakt [Rozmowy: portrety z mimiką i okno dialogu](https://claude.ai/artifact/KcRaXKBCqRT4Hs8VN2cMJV). Brunon ma 6 min (arkusz Gemini pocięty na popiersia 96×112 i 144×168), prompt ogólny dla NPC z akapitem CHARACTER, 3 propozycje okna rozmowy (rekomendacja C: popiersie nad ramą). Czeka na wybór okna i arkusze kolejnych NPC.
+**Portrety do rozmów z mimiką** (23.12, projekt bez zmian w grze): `design/dialog-portrety/`, artefakt [Rozmowy: portrety z mimiką i okno dialogu](https://claude.ai/artifact/KcRaXKBCqRT4Hs8VN2cMJV). Brunon ma 6 min (arkusz Gemini pocięty na popiersia 96×112 i 144×168), prompt ogólny dla NPC z akapitem CHARACTER, Wybrane okno C (Arek 23.12): duże popiersia, Zbyszko po lewej (9 min, bazowa tunika), rozmówca po prawej, po wyborze odpowiedzi kwestia Zbyszka z pasującą miną. Następne: arkusze kolejnych NPC, potem wdrożenie w `dialog-v45`.
 
 **UI** (kroki w `design/KOLEJKA.md`, plan w `design/UKLAD.md`)
 - Zaakceptowane na telefonie: ciemny motyw (v46.3), układ automatyczny (v46.4), wyśrodkowanie kolumny (v46.6), ekrany poziome i zmiana układu (v46.7–v46.10).

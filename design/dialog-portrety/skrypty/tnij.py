@@ -3,7 +3,10 @@
 Arkusz 3x2 (6 min, szare tło, ciemne linie siatki; np. Brunon) albo 3x3 (9 min, tło już wycięte
 do przezroczystości, szare linie siatki; np. Zbyszko). Liczbę wierszy i rodzaj tła rozpoznaje sam.
 
-Użycie: python3 tnij.py <arkusz> <folder_wyjścia> <imię>
+Użycie: python3 tnij.py <arkusz> <folder_wyjścia> <imię> [pomniejszenie]
+
+pomniejszenie < 1 zmniejsza postać w kadrze (np. 0.82 dla Zbyszka, żeby głowa nie była większa niż u Brunona):
+czubek głowy zostaje ok. 14 px od góry, a brakujący dół popiersia dopełnia ostatni wiersz pola (i tak chowa się pod ramą).
 Wynik: <imię>-<mina>.png w 96x112 (popiersie z karty) i <imię>-<mina>-duze.png w 144x168 (wariant C okna),
 oraz podglad.png. Tło: wypełnianie od górnej i bocznych krawędzi pola, zatrzymane na obrysie.
 """
@@ -67,7 +70,8 @@ def bez_tla(c):
     return rgba, ~maska
 
 
-def main(src, out, imie):
+def main(src, out, imie, pomn=1.0):
+    pomn = float(pomn)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     src_im = Image.open(src)
@@ -88,9 +92,20 @@ def main(src, out, imie):
         gora = wiersze[0]
         glowa = cialo[gora:gora + h // 4]
         cx = int(np.mean(np.where(glowa)[1]))
-        cw = int(h * 96 / 112)
-        cx0 = min(max(cx - cw // 2, 0), w - cw)
-        img = Image.fromarray(rgba[:, cx0:cx0 + cw])
+        if pomn >= 1:
+            cw = int(h * 96 / 112)
+            cx0 = min(max(cx - cw // 2, 0), w - cw)
+            img = Image.fromarray(rgba[:, cx0:cx0 + cw])
+        else:
+            wh = int(h / pomn)
+            ww = int(wh * 96 / 112)
+            y0 = gora - int(wh * 14 / 112)  # czubek głowy 14 px od góry kadru
+            dol = max(0, y0 + wh - h)
+            pad = np.pad(rgba, ((0, dol), (0, 0), (0, 0)), mode="edge")  # dół: powtórzony ostatni wiersz
+            pad = np.pad(pad, ((max(0, -y0), 0), (ww, ww), (0, 0)))  # góra i boki: przezroczyste
+            y0 = max(0, y0)
+            x0 = cx + ww - ww // 2
+            img = Image.fromarray(pad[y0:y0 + wh, x0:x0 + ww])
         for rozm, lista, nazwa in (((96, 112), male, f"{imie}-{mina}.png"), ((144, 168), duze, f"{imie}-{mina}-duze.png")):
             m = img.resize(rozm, Image.LANCZOS)
             al = np.asarray(m)[:, :, 3]
@@ -104,4 +119,4 @@ def main(src, out, imie):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])
