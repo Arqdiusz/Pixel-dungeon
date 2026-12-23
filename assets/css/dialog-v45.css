@@ -20,3 +20,12 @@ body.v40 .cv45choices .choices button{min-height:52px}
 body.v40 dialog#dialog.cv45 button.cv45next{color:var(--onwax)!important;background:var(--wax)!important;border-color:var(--waxdk)!important;box-shadow:inset 0 0 0 2px var(--wax2-sh)!important;font-size:17px}
 body.v40 dialog#dialog.cv45 button.cv45back:disabled{visibility:hidden}
 .cv45root:focus{outline:none}
+
+/* Wariant C: duże popiersia nad ramą (Zbyszko po lewej, rozmówca po prawej) */
+body.v40 dialog#dialog.cv45{overflow:visible!important}
+.cv45head{position:absolute;bottom:calc(100% - 22px);width:144px;height:168px;z-index:-1;pointer-events:none;image-rendering:pixelated;transition:filter .25s,opacity .25s;filter:drop-shadow(0 0 1px var(--k-8b6a3e-ln))}
+.cv45head.zb{left:12px}.cv45head.pr{right:12px}
+.cv45head svg{width:100%;height:100%;display:block}
+.cv45head.stary{width:112px;height:112px;bottom:calc(100% - 14px);background:var(--parch);border:2px solid var(--k-8b6a3e-ln);overflow:hidden}
+.cv45head.cicho{filter:grayscale(1) brightness(.8);opacity:.55}
+.cv45head.zb.stary{left:12px}

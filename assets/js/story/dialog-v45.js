@@ -15,7 +15,7 @@
     cv = on ? { items: [], i: 0, final: null, queued: false } : null;
     const d = dlg(); if (!d) return;
     d.classList.toggle('cv45', !!on);
-    if (!on) d.style.removeProperty('--cv45-top');
+    if (!on) { d.style.removeProperty('--cv45-top'); d.querySelectorAll('.cv45head').forEach(e => e.remove()); }
   }
   function mine(d) { return cv && d && d === body(); }
   function queue() { if (cv && !cv.queued) { cv.queued = true; queueMicrotask(() => { if (cv) { cv.queued = false; show(); } }); } }
@@ -58,6 +58,29 @@
     d.style.setProperty('--cv45-max', Math.max(300, h.height - 70) + 'px');
   }
 
+  /* Wariant C: duże popiersia nad ramą. Zbyszko po lewej, rozmówca po prawej, jaśniej ten, kto mówi. */
+  function heads(cur) {
+    const d = dlg();
+    d.querySelectorAll('.cv45head').forEach(e => e.remove());
+    const it = cv.items;
+    const kwestie = it.filter(x => !x.narr);
+    const obcy = (it.slice(0, cv.i + 1).reverse().find(x => !x.narr && x.type !== -1)) || kwestie.find(x => x.type !== -1);
+    const zb = (it.slice(0, cv.i + 1).reverse().find(x => !x.narr && x.type === -1)) || kwestie.find(x => x.type === -1);
+    const mowi = cur && !cur.narr ? cur : null;
+    const dodaj = (x, strona, domyslna) => {
+      if (!x && strona === 'l') x = { type: -1, name: 'Giermek' };
+      if (!x) return;
+      const aktywny = mowi && ((x.type === -1) === (mowi.type === -1));
+      const mina = aktywny ? mowi.mina : 'neutralna';
+      let h = C && C.bust ? C.bust(x.type, x.name, mina) : null, stary = false;
+      if (!h && C) { h = C.speaker(x.type, x.name, mina); stary = true; }
+      if (!h) return;
+      const e = el('div', 'cv45head ' + (strona === 'l' ? 'zb' : 'pr') + (stary ? ' stary' : '') + (mowi && !aktywny ? ' cicho' : ''));
+      e.innerHTML = h; d.append(e);
+    };
+    dodaj(zb, 'l'); dodaj(obcy, 'p');
+  }
+
   function show() {
     if (!cv || !dlg().open) return;
     place();
@@ -65,9 +88,7 @@
     if (cv.i > Math.max(0, n - 1)) cv.i = Math.max(0, n - 1);
     const cur = it[cv.i], last = cv.i >= n - 1, f = cv.final;
     const root = el('div', 'cv45root'), main = el('div', 'cv45main');
-    if (cur && !cur.narr) {
-      const pic = el('div', 'face40 cv45face'); pic.innerHTML = C ? C.speaker(cur.type, cur.name, cur.mina) : ''; main.append(pic);
-    }
+    heads(cur);
     const col = el('div', 'cv45col');
     if (cur) {
       if (!cur.narr) col.append(el('div', 'cv45name', cur.name));
@@ -103,7 +124,7 @@
     else if (!f) { locked = false; closeDialog(); }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
     const d = dlg(); if (!d) return;
     d.addEventListener('close', () => { if (!d.open) reset(false); });
     addEventListener('resize', () => { if (cv && d.open) place(); });
