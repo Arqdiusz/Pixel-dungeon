@@ -51,7 +51,7 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 
 **Ekwipunek i cechy giermka** (projekt 21.12, bez zmian w grze)
 - `design/EQ-GIERMEK.md`: audyt, cechy Siła i Koncentracja, broń przekuwana u kowala z biegłością, ubiór jako jeden slot, pas (3 talizmany, 1–2 pierścienie, 3 mikstury bez tury, po 3 sztuki, 3 jakości), uzupełnianie mikstur, lista grafik. Czeka na decyzje Arka (sekcja 8).
-- Karta postaci (22–23.12, nowy doroślejszy wzór giermka, PR #74): giermek przed drzewem, `design/giermek/karta/` (PLAN.md, WARSTWY.md). Gotowe warstwy 295×394 i ikony EQ: ciało łyse, włosy, twarz, dłonie, portki z trzewikami, przeszywanica, kaftan. Torsy metodą `EQ_<rzecz>_przod`. Wstrzymane do czasu projektu zbójów: kożuszek (niezatwierdzony), nakrycia głowy, buty zbója, rękawice.
+- Karta postaci (22–23.12, nowy doroślejszy wzór giermka, PR #74): giermek przed drzewem, `design/giermek/karta/` (PLAN.md, WARSTWY.md). Komplet warstw 295×394 i ikon EQ: ciało łyse, włosy (przycinane do otworu nakrycia), dłonie, portki z trzewikami, buty zbója, przeszywanica, kaftan, kożuszek, kaptur, czepiec, kołpak, rękawice bez palców. Następny krok: podłączenie warstw w kodzie karty i EQ.
 
 **Do oceny przez użytkownika na telefonie**
 - Okno rozmowy v45 (wysokość kadru, długie listy odpowiedzi w sklepach NPC).
