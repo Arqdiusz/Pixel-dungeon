@@ -1,7 +1,7 @@
 # Zbóje z Kruczego Jaru: leśna banda (24.12.2026)
 
 Prośba Arka (24.12): nowa banda, która losowo pojawia się w lasach, 8–10 zaprojektowanych zbójów, z których gra wybiera od 2 do 5. Grafiki zrobi Nano Banana.
-W grze od v66.0 (`assets/js/world/bandy-v66.js`, stała `JAR`): typy, liczby, łup i losowanie. **Rysunki są na razie pożyczone** od bandy Brunona (pole `graf` i `ludzik`), do podmiany po tych grafikach.
+W grze od v66.0 (`assets/js/world/bandy-v66.js`, stała `JAR`): typy, liczby, łup i losowanie. Pierwsza piątka ma własne karty (pole `graf`). **Druga piątka i wszystkie ludziki na mapie są na razie pożyczone** od bandy Brunona (`graf`, `ludzik`).
 Nazwa bandy jest robocza. W grze widać tylko nazwy typów.
 
 ## 1. Dziesiątka
@@ -43,6 +43,8 @@ Od 3. poziomu wynik takiego gracza spada (banda 5 osób: 43% na 3., 23% na 5. po
 Dwa obrazy po 5 postaci, każdy w **nowej rozmowie**, format **16:9** (jak udany obraz bandy Brunona). Zasady jak przy bandzie Brunona: szare tło, ciemny obrys, broń w ręku, generowane w prawo (w grze odbite w lewo). Do gry wchodzą po Twojej akceptacji. Po wycięciu tła PNG tnie `podziel.py`, a w grze zmienia się tylko `graf`.
 
 **Próba 1 (24.12) odrzucona przez Arka** („dziwnie wygląda”). Wyszli przestraszeni wieśniacy: opisy miały „frightened”, „homeless woman”, „good-natured”, gołe nogi i broń opuszczoną przy biodrze. Wersja 2 poniżej: groźne miny, postawa do bójki, ciemne stroje i czarna chusta albo kaptur jako znak bandy, Przybłęda jako mężczyzna, trzeci załącznik `banda_brunona` jako wzór nastroju.
+
+**Obraz 1 (24.12, wersja 2): udany.** Źródło `banda-lesna/zrodlo-1.jpg`, wycięte postacie `banda-lesna/zboj_*.png`, cięcie: `skrypty/wytnij_szare.py` z `--zostaw=157,385;173,395;187,399;133,609;146,527;243,72;240,78`. Podłączone w PR #98 (karta i portret); ludziki na mapie dalej pożyczone.
 
 ### Obraz 1: Wyrostek, Przybłęda, Procarz, Złodziejka, Drwal
 

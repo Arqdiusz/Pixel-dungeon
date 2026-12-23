@@ -6,7 +6,7 @@
  * Stan: S.bandy66 = { kraina: { dzien, ids } }. Wieś, młyn i strażnica są bezpieczne. */
 (() => {
   /* Nowe typy wrogów. Kolejność jest zapisana w stanie gry (enemy.type), więc nowe dopisuj tylko na końcu.
-   * graf, ludzik: rysunek na karcie i na mapie (na razie pożyczony od czwórki Brunona, własne grafiki
+   * graf, ludzik: rysunek na karcie i na mapie (bez przedrostka zboj_: pożyczony od czwórki Brunona; własne grafiki
    * według design/wrogowie/BANDA-LESNA.md), opis: podpowiedź ciosu, lup: jak LOOT w items-v40.js. */
   const nowy = (t) => TYPES.push({ range: 1, color: '#7a5a3a', ...t }) - 1;
   const NIEDZWIEDZ = nowy({
@@ -16,15 +16,15 @@
   const lup = (gold, gear, pool, mat, food = ['roast', 20]) => ({ gold, gear, pool, potion: 20, food, mat });
   /* Zbóje z Kruczego Jaru: dziesięć typów. cena = ile typ „waży” przy składaniu bandy. */
   const JAR = [
-    { cena: 1, name: 'Wyrostek', level: 1, hp: 9, sta: 20, cost: 5, d: [1, 3], graf: 'szczurek', ludzik: 'szczurek', special: 'Dźgnięcie', opis: 'Zamyka oczy i dźga nożem przed siebie.',
+    { cena: 1, name: 'Wyrostek', level: 1, hp: 9, sta: 20, cost: 5, d: [1, 3], graf: 'zboj_wyrostek', ludzik: 'szczurek', special: 'Dźgnięcie', opis: 'Zamyka oczy i dźga nożem przed siebie.',
       lup: lup([1, 3], 30, ['weapon:dagger', 'helm:hood', 'pants:worn', 'boots:lapcie'], [['plotno', 50, 1]]) },
-    { cena: 1, name: 'Przybłęda', level: 1, hp: 11, sta: 18, cost: 6, d: [1, 3], graf: 'dlugi', ludzik: 'dlugi', special: 'Zamach kijem', opis: 'Kręci kijem nad głową, żeby dodać mu pędu.',
+    { cena: 1, name: 'Przybłęda', level: 1, hp: 11, sta: 18, cost: 6, d: [1, 3], graf: 'zboj_przybleda', ludzik: 'dlugi', special: 'Zamach kijem', opis: 'Kręci kijem nad głową, żeby dodać mu pędu.',
       lup: lup([1, 3], 30, ['weapon:staff', 'helm:cap', 'armor:shirt', 'boots:lapcie'], [['plotno', 60, 1]]) },
-    { cena: 1, name: 'Procarz', level: 1, hp: 8, sta: 22, cost: 6, d: [1, 2], range: 3, graf: 'szczurek', ludzik: 'szczurek', special: 'Kamień w skroń', opis: 'Mierzy dłużej i celuje w głowę.',
+    { cena: 1, name: 'Procarz', level: 1, hp: 8, sta: 22, cost: 6, d: [1, 2], range: 3, graf: 'zboj_procarz', ludzik: 'szczurek', special: 'Kamień w skroń', opis: 'Mierzy dłużej i celuje w głowę.',
       lup: lup([1, 4], 25, ['weapon:dagger', 'helm:cap', 'belt:leather', 'boots:shoes'], [['skora', 45, 1]]) },
-    { cena: 2, name: 'Złodziejka', level: 2, hp: 13, sta: 26, cost: 5, d: [2, 4], graf: 'szczurek', ludzik: 'szczurek', special: 'Cięcie z doskoku', opis: 'Wpada, tnie i już jej nie ma.',
+    { cena: 2, name: 'Złodziejka', level: 2, hp: 13, sta: 26, cost: 5, d: [2, 4], graf: 'zboj_zlodziejka', ludzik: 'szczurek', special: 'Cięcie z doskoku', opis: 'Wpada, tnie i już jej nie ma.',
       lup: lup([4, 9], 40, ['weapon:short', 'helm:hood', 'armor:tunic', 'boots:shoes'], [['plotno', 50, 1], ['mosiadz', 12, 1]], ['ration', 20]) },
-    { cena: 2, name: 'Drwal', level: 2, hp: 17, sta: 24, cost: 7, d: [2, 5], graf: 'pniak', ludzik: 'pniak', special: 'Rąbnięcie', opis: 'Bierze zamach jak na suchy pień.',
+    { cena: 2, name: 'Drwal', level: 2, hp: 17, sta: 24, cost: 7, d: [2, 5], graf: 'zboj_drwal', ludzik: 'pniak', special: 'Rąbnięcie', opis: 'Bierze zamach jak na suchy pień.',
       lup: lup([2, 5], 45, ['weapon:hatchet', 'armor:shirt', 'pants:linen', 'boots:boots'], [['zelazo', 35, 1], ['plotno', 30, 1]]) },
     { cena: 2, name: 'Młocarz', level: 2, hp: 15, sta: 24, cost: 7, d: [1, 5], graf: 'kolek', ludzik: 'kolek', special: 'Młócka', opis: 'Bije cepem raz za razem, jak w snop.',
       lup: lup([2, 4], 35, ['weapon:club', 'armor:tunic', 'pants:worn', 'helm:cap'], [['plotno', 60, 2]]) },

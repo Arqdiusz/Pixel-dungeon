@@ -80,6 +80,8 @@ def main():
     for p in sorted((D / 'wrogowie/banda').glob('*.png')):
         if p.stem != 'podglad':
             zapisz(czytaj(p), f'postacie/{p.name}')
+    for p in sorted((D / 'wrogowie/banda-lesna').glob('zboj_*.png')):
+        zapisz(czytaj(p), f'postacie/{p.name}')
     for folder in [PRO / 'portrety/dobromir', PRO / 'portrety/kupiec_wojciech', D / 'dialog-portrety/brunon', D / 'dialog-portrety/zbyszko']:
         for p in sorted(folder.glob('*-duze.png')):
             zapisz(czytaj(p), f'portrety/{p.name.replace("-duze", "")}')
