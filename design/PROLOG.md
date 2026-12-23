@@ -86,7 +86,7 @@ Skutek dla fabuły: opatrunek zatrzymuje krwawienie, ale życie Dobromira zostaj
 
 Jeśli gracz pominie opatrunek i pojedzie dalej, krwawienie trwa (jak dziś: poza walką powoli, nie niżej niż 40 HP), a przy wozie kupiec mówi „Krwawicie, panie” (już jest). Samouczek nie blokuje drogi.
 
-W kodzie dziś: karta postaci pokazuje w prologu Dobromira (`characterPanel40` w `eq-v40.js` czyta `hero()`), ale zakładka Ekwipunek pokazuje rzeczy giermka, a juki w prologu są zamknięte („Juki są przy koniu giermka.”, `jukiAccess()` w `items-v40.js`). Do zmiany: w prologu ekwipunek i juki należą do Dobromira, sięga się do nich przy Chabrze, efekty widać w karcie.
+W grze od v62.0: w prologu Postać, Ekwipunek i juki należą do Dobromira (`dobromir-v62.js`, `eq-v40.js`), efekty widać w karcie, sakwa giermka stoi niżej jako „Niesie Zbyszko”.
 
 ### 2.5. Rozbity wóz (Kupiec Wojciech)
 To ten sam kupiec, który potem handluje w Brzezinach (`merchant`, „Kupiec Wojciech”, `docs/POSTACIE.md`).

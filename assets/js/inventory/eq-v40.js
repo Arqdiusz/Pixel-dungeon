@@ -78,7 +78,7 @@
   const SCORE = { str: 2, hp: 0.5, sta: 0.5, regen: 1.5, parry: 0.7 };
   function better(it) {
     // ▲/▼ względem tego, co masz na sobie
-    if (!it || it.kind !== 'gear') return '';
+    if (!it || it.kind !== 'gear' || asMaster()) return ''; // v62: w prologu nie porównujemy z rzeczami giermka
     if (I.lockedLvl(it)) return 'lock';
     const t = I.totalsWith(it);
     let s = 0;
@@ -98,14 +98,14 @@
             ? '<i class="ar40 down" title="Gorszy">▼</i>'
             : '';
     const warn =
-      it.kind === 'gear' && !I.lockedLvl(it) && I.missStr(it)
+      it.kind === 'gear' && !asMaster() && !I.lockedLvl(it) && I.missStr(it)
         ? '<i class="sw40" title="Za mało Siły">!</i>'
         : '';
     return `<button class="t40 r${it.rarity || 0}" data-k="${key}" aria-label="${esc(it.name)}${it.qty > 1 ? ', ' + it.qty + ' sztuk' : ''}">${C.itemSVG(it)}${qty}${mark}${warn}</button>`;
   }
   function statChips(it) {
     const f = I.factor(it),
-      e = I.lockedLvl(it) ? it.stats : I.eff(it);
+      e = I.lockedLvl(it) || asMaster() ? it.stats : I.eff(it);
     return (
       I.STAT_ORDER.filter((k) => it.stats && it.stats[k])
         .map((k) => {
@@ -122,7 +122,7 @@
   function summary(it) {
     if (!it) return '';
     if (it.kind === 'gear') {
-      const e = I.eff(it);
+      const e = asMaster() ? it.stats : I.eff(it);
       const s = I.STAT_ORDER.filter((k) => e[k]).map(
         (k) => sgn(e[k]) + (k === 'parry' ? '%' : '') + ' ' + I.STAT[k],
       );
@@ -140,12 +140,15 @@
   }
 
   /* ── Karta przedmiotu ─────────────────────────────────────────── */
-  // ctx: {from:'bag'|'eq'|'belt'|'juki'|'drop', idx, slot, drop, food, back}
+  // ctx: {from:'bag'|'eq'|'mistrz'|'belt'|'juki'|'drop', idx, slot, drop, food, back}
+  // 'mistrz' (v62): rzecz, którą nosi Dobromir w prologu, tylko do oglądania
   function itemCard(it, ctx) {
     if (!it) return;
     const r = it.rarity || 0,
       gear = it.kind === 'gear';
-    const inf = gear ? I.info(it) : null;
+    const mistrz = ctx.from === 'mistrz',
+      inf = gear ? I.info(it) : null;
+    if (mistrz && inf) Object.assign(inf, { desc: Dobromir62.opis(it) || inf.desc, src: '' });
     let kicker = gear
       ? I.RAR5[r] + ' · ' + I.KINDNAME[it.slot]
       : it.kind === 'potion'
@@ -157,6 +160,7 @@
             : it.kicker || 'Przedmiot';
     let sub = gear ? [inf.weight, inf.hands].filter(Boolean).join(' · ') : '';
     if (ctx.from === 'eq') sub = (sub ? sub + ' · ' : '') + 'założone';
+    if (mistrz && gear) sub = (sub ? sub + ' · ' : '') + 'nosi Dobromir';
     if (ctx.from === 'belt') sub = 'w pasie';
     if (ctx.from === 'juki') sub = 'w jukach przy siodle';
     if (ctx.from === 'drop') sub = (sub ? sub + ' · ' : '') + 'w worku';
@@ -184,9 +188,9 @@
                 ').',
             ]
           : ['ok', 'Możesz nosić z pełnymi bonusami.'];
-      h += `<div class="req40 ${st[0]}"><b>Wymaga: poziom ${it.lvl || 1}${it.str ? ' · Siła ' + it.str : ''}</b><span>${st[1]}</span></div>`;
+      if (!asMaster()) h += `<div class="req40 ${st[0]}"><b>Wymaga: poziom ${it.lvl || 1}${it.str ? ' · Siła ' + it.str : ''}</b><span>${st[1]}</span></div>`;
       h += `<div class="chips40">${statChips(it) || '<span class="ch40 dim">Bez premii do cech</span>'}</div>`;
-      if (ctx.from !== 'eq' && !lk) {
+      if (ctx.from !== 'eq' && !lk && !asMaster()) {
         const t = I.totalsWith(it),
           rows = [
             ['hp', 'Życie'],
@@ -234,7 +238,7 @@
     } else if (it.kind === 'food') {
       h += `<p class="desc40">${esc(I.FOOD[it.food][1])}</p><p class="roll40">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : '')}</p><p class="roll40">${S.survival && S.survival.hunger === 'hungry' ? '<b>Jesteś głodny.</b> ' : ''}Stos do ${I.STACK} sztuk · Sakwa ${I.bagCount()}/${cap()} · Juki ${I.jukiUsed()}/${I.JUKI_SLOTS}</p>`;
     } else if (it.kind === 'quest') {
-      h += `<p class="desc40">${it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinach. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || '')}</p><p class="roll40">Nie zajmuje miejsca w sakwie i nie da się jej wyrzucić.</p>`;
+      h += `<p class="desc40">${mistrz ? esc(Dobromir62.KSIEGA) : it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinach. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || '')}</p><p class="roll40">Nie zajmuje miejsca w sakwie i nie da się jej wyrzucić.</p>`;
     } else if (it.desc) {
       // v60.1: inne przedmioty (np. opatrunek z prolog-v60.js) mają własny opis
       h += `<p class="desc40">${esc(it.desc)}</p>`;
@@ -270,7 +274,7 @@
       }
     };
     // v51: czynności przy przedmiotach fabularnych (np. czytanie księgi), dostarcza window.QuestAkcje(it) → [[etykieta, fn]]
-    if (it.kind === 'quest' && window.QuestAkcje)
+    if (it.kind === 'quest' && !mistrz && window.QuestAkcje)
       for (const [l, fn] of window.QuestAkcje(it))
         add(
           l,
@@ -291,7 +295,7 @@
           },
           true,
         );
-    if (gear) {
+    if (gear && !mistrz) {
       const lkL = I.lockedLvl(it);
       const turn = fighting() && it.slot === 'weapon' ? ' (tura)' : '';
       if (ctx.from === 'bag' || ctx.from === 'juki') {
@@ -480,10 +484,11 @@
     ['helm', 'armor', 'pants', 'boots'],
   ];
   function frame(slot) {
-    const it = S.p.eq[slot];
-    const two = slot === 'left' && !it && S.p.eq.weapon && S.p.eq.weapon.hands === 2;
+    const a = hero(), // v62: w prologu rzeczy Dobromira
+      it = a.eq[slot];
+    const two = slot === 'left' && !it && a.eq.weapon && a.eq.weapon.hands === 2;
     const inner = it ? C.itemSVG(it, slot === 'weapon' ? 'kadr' : 'slot') : two ? '<small>zajęta</small>' : '';
-    const warn = it && I.missStr(it) ? '<i class="sw40" title="Za mało Siły">!</i>' : '';
+    const warn = it && !asMaster() && I.missStr(it) ? '<i class="sw40" title="Za mało Siły">!</i>' : '';
     const flaga = it ? `<b class="lv40" aria-hidden="true">${it.rarity || 0}</b>` : '';
     const opis = it ? esc(it.name) + ', ' + I.RAR5[it.rarity || 0].toLowerCase() : two ? 'zajęte przez broń dwuręczną' : 'pusto';
     return `<div class="sw61"><span>${I.SLOTNAME[slot]}</span><button class="fr40${it ? '' : ' empty'}${two ? ' two' : ''}" data-slot="${slot}"${it ? ` style="--r:${RC(it.rarity)}"` : ''} aria-label="${I.SLOTNAME[slot]}: ${opis}">${inner}${flaga}${warn}</button></div>`;
@@ -493,6 +498,7 @@
     if (!d) return;
     tabs(d, 'gear');
     const p = S.p,
+      m = asMaster(), // v62: w prologu okno pokazuje Dobromira, giermek ma tylko „Niesie Zbyszko”
       near = I.horseNear();
     const [lewa, prawa] = KOLUMNY.map((k) => '<div class="kol61">' + k.map(frame).join('') + '</div>');
     const board = el(
@@ -502,10 +508,10 @@
     );
     board.setAttribute('aria-label', 'Założone przedmioty');
     d.append(
-      el('div', 'eqTop40', `<span class="gold40">${C.miscSVG('coin')}<b>${p.gold}</b> monet · poziom ${p.level}</span>`),
+      el('div', 'eqTop40', m ? `<span class="gold40">Pan Dobromir · poziom ${hero().level}</span>` : `<span class="gold40">${C.miscSVG('coin')}<b>${p.gold}</b> monet · poziom ${p.level}</span>`),
       board,
     );
-    const sets = I.activeSets();
+    const sets = m ? [] : I.activeSets();
     if (sets.length)
       d.append(
         el(
@@ -525,15 +531,16 @@
         ),
       );
     // Pas: treść wstawia mikstury-v53.js (flaszki), obok pas jako rzecz i pierścień
-    let s = '<section class="sec40" id="pas40"></section>';
+    let s = m ? '' : '<section class="sec40" id="pas40"></section>';
     // Sakwa
     const bag = p.bag.map((it, i) => [it, i]).filter(([it]) => it.kind !== 'quest');
     const free = Math.max(0, cap() - bag.length);
-    s += `<section class="sec40" id="sakwa40"><header><h3>Sakwa</h3><span>${bag.length} / ${cap()}</span></header><div class="grid40">`;
-    s +=
+    let sakwa = `<section class="sec40" id="sakwa40"><header><h3>${m ? 'Niesie Zbyszko' : 'Sakwa'}</h3><span>${bag.length} / ${cap()}</span></header><div class="grid40">`;
+    sakwa +=
       bag.map(([it, i]) => tile(it, 'bag:' + i)).join('') +
       Array.from({ length: free }, () => tile(null, '')).join('');
-    s += `</div><p class="hint40">▲ ▼ lepszy lub gorszy od tego, co masz na sobie. Kłódka: za niski poziom. Wykrzyknik: za mało Siły.</p></section>`;
+    sakwa += `</div><p class="hint40">${m ? 'Sakwę, sakiewkę i pas z flaszkami nosi giermek. Z sakwy poda Dobromirowi miksturę.' : '▲ ▼ lepszy lub gorszy od tego, co masz na sobie. Kłódka: za niski poziom. Wykrzyknik: za mało Siły.'}</p></section>`;
+    if (!m) s += sakwa;
     // Juki
     const jk = I.jukiList()
       .map((it, i) => [it, i])
@@ -543,17 +550,19 @@
     s += `<p class="hint40">${near ? 'Prowiant, składniki, mikstury i zapasowa broń. W walce sięgniesz tu tylko z siodła, za turę.' : 'Gdy Chabra nie ma obok, juki są niedostępne.'}</p></section>`;
     // Fabularne
     const q = p.bag.map((it, i) => [it, i]).filter(([it]) => it.kind === 'quest');
+    if (m) q.unshift([book(), 'ksiega']);
     s += `<section class="sec40" id="fab40"><header><h3>Przedmioty fabularne</h3><span>nie zajmują miejsca</span></header>${q.length ? `<div class="grid40 row">${q.map(([it, i]) => tile(it, 'bag:' + i, { noCmp: true })).join('')}</div>` : '<p class="hint40">Na razie nic.</p>'}</section>`;
+    if (m) s += sakwa;
     d.insertAdjacentHTML('beforeend', s);
-    if (window.Pas53) window.Pas53.pokaz(document.getElementById('pas40'), frame);
+    if (window.Pas53 && !m) window.Pas53.pokaz(document.getElementById('pas40'), frame);
     for (const k of d.children) if (k !== board && !k.classList.contains('tabs40')) k.dataset.kol = 'p';
     d.querySelectorAll('.fr40[data-slot]').forEach(
       (b) =>
         (b.onclick = () => {
           const sl = b.dataset.slot;
-          const it = S.p.eq[sl];
-          if (it) itemCard(it, { from: 'eq', slot: sl, back: () => refresh('gear') });
-          else slotCard(sl);
+          const it = hero().eq[sl];
+          if (it) itemCard(it, { from: m ? 'mistrz' : 'eq', slot: sl, back: () => refresh('gear') });
+          else if (!m) slotCard(sl);
         }),
     );
     d.querySelectorAll('.t40[data-k]').forEach(
@@ -561,6 +570,7 @@
         (b.onclick = () => {
           const [src, k] = b.dataset.k.split(':'),
             back = () => refresh('gear');
+          if (k === 'ksiega') return itemCard(book(), { from: 'mistrz', back });
           if (src === 'bag') {
             const it = S.p.bag[+k];
             itemCard(it, { from: 'bag', idx: +k, back });
@@ -611,7 +621,7 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
         Zadania.slawaBox(box.querySelector('.sl61'));
       };
     const w = walka.querySelector('.zkLink');
-    if (w) w.onclick = () => itemCard(bron, { from: m ? 'none' : 'eq', slot: 'weapon', back: () => refresh('character') });
+    if (w) w.onclick = () => itemCard(bron, { from: m ? 'mistrz' : 'eq', slot: 'weapon', back: () => refresh('character') });
   }
   function characterPanel40() {
     const d = open('Postać', 'character');
@@ -676,11 +686,10 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
         `<section class="sec40" id="efekty40"><header><h3>Efekty</h3><span>${ef.length}</span></header><ul class="list40">${ef.map((e) => `<li><b>${esc(e.name)}</b>${e.opis ? ': ' + esc(e.opis) : ''}</li>`).join('')}</ul><p class="hint40">Efekty widać w karcie. Część mija sama, część trzeba opatrzyć.</p></section>`,
       );
     if (asMaster()) {
-      const rz = Object.values(a.eq || {}).filter(Boolean);
       const sec = el(
         'section',
         'sec40',
-        `<header><h3>Rzeczy Dobromira</h3></header><ul class="list40">${rz.map((x) => `<li>${esc(x.name)}</li>`).join('')}</ul><p class="hint40">Swoich rzeczy Dobromir nie zmienia. Juki wiszą przy siodle Chabra: sięgniesz do nich, gdy koń stoi obok.</p>`,
+        `<header><h3>Rzeczy Dobromira</h3></header><p class="hint40">Miecz, tarczę i zbroję obejrzysz w zakładce Ekwipunek. Swoich rzeczy Dobromir nie zmienia. Juki wiszą przy siodle Chabra: sięgniesz do nich, gdy koń stoi obok.</p>`,
       );
       d.append(sec);
       choices(sec, [

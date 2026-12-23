@@ -1094,7 +1094,7 @@
       }
     }
     const st = $('survivalStatus');
-    if (st && !/Zbieractwo/.test(st.textContent)) {
+    if (st && !asMaster() && !/Zbieractwo/.test(st.textContent)) {
       const f = fs();
       st.textContent +=
         ' · Zbieractwo P' +

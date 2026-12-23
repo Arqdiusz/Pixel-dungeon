@@ -159,7 +159,12 @@
     'boots:shoes': ['portki-trzewiki', 91, 177, '0 126 91 51'],
     'boots:boots': ['buty-zboja', 92, 178, '0 104 92 74'],
   };
-  const GRAF = { kozuszek: ['kozuszek', 106, 126] };
+  const GRAF = {
+    kozuszek: ['kozuszek', 106, 126],
+    // v62: nogi Dobromira to wycinki z jego karty, osobnych obrazów nie ma
+    nogawice_d: ['../postacie/dobromir', 165, 330, '56 259 74 48'],
+    trzewiki_d: ['../postacie/dobromir', 165, 330, '36 300 98 30'],
+  };
   const _itemSVG = C.itemSVG;
   const danePliku = (it) => it && it.kind === 'gear' && (it.uniq ? UNIKAT[it.uniq] : GRAF[it.graf] || (it.look ? null : RZECZ[it.slot + ':' + it.base]));
   C.itemSVG = function (it, mode) {
@@ -177,6 +182,11 @@
 
   // Lalka w Ekwipunku: ubrany giermek, obok oręż z ręki (miecz stoi, tarcza przed nim). Kadr 200×274 z design/ui-zlota-kuta/.
   function lalka() {
+    // v62: w prologu Dobromir (po wilkach ranny), miecz i tarczę ma już na obrazie
+    if (mistrz()) {
+      const kto = ktoTo('hero'), [w0, h0] = POSTAC[kto], h = 264, sz = (w0 * h) / h0;
+      return svg('0 0 200 274', obraz('postacie/' + kto, 100 - sz / 2, 270 - h, sz, h), 'lal61');
+    }
     const q = (S.p && S.p.eq) || {};
     const w = wstaw;
     const dluga = q.weapon && (q.weapon.hands === 2 || q.weapon.base === 'spear' || q.weapon.base === 'staff') ? 215 : 145;

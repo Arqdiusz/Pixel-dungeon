@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v62.0 — Karta Dobromira w prologu, smukłe okna 🔧
+
+**Data:** 2026-12-23
+
+Do śmierci Dobromira Ekwipunek pokazuje jego sylwetkę (po wilkach ranną) i rzeczy: miecz, Tarczę Rodu, sztylet, hełm, zbroję, nogawice kolcze i trzewiki, a także juki i księgę. Rzeczy mają te same premie co później u giermka, ale baza Dobromira jest o tyle niższa, więc razem ma dokładnie tyle co wcześniej. Sakwa giermka stoi niżej jako „Niesie Zbyszko”; pas z flaszkami w prologu jest nieczynny. Prowiant zjedzony w prologu leczy Dobromira, nie giermka. Po śmierci mistrza wraca Zbyszko ze swoimi rzeczami. W starszych zapisach z prologu Dobromir dostaje te rzeczy przy wczytaniu.
+
+Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szerokości), zakładki w wierszu tytułu, krótsze i niższe wiersze ataków. Przyciski na szerokość napisu. W pionie niższe kafle cech i ataków.
+
+---
+
 ## v61.5 — Okno rozmowy C z dużymi portretami ✅
 
 **Data:** 2026-12-23

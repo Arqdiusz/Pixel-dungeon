@@ -190,6 +190,47 @@ def run():
                 f"Start prologu ({prolog})",
             )
 
+            # 5b. Karta Dobromira w prologu i powrót do giermka po jego śmierci (dobromir-v62.js)
+            karta = frame2.evaluate(
+                """(() => {
+                  const cechy = () => [total('hp'), total('sta'), total('str'), total('regen'), parryChance(hero())].join();
+                  const nowe = cechy(), eqGiermka = JSON.stringify(S.p.eq);
+                  // zapis z prologu sprzed v62: bez rzeczy i premii Dobromira
+                  const m = S.master;
+                  delete m.rzeczy62; m.base = { hp: 110, sta: 90, power: 0, str: 18, regen: 8 }; m.parryBase = 35; m.hp = 61;
+                  m.eq = { weapon: { kind: 'gear', slot: 'weapon', name: 'Miecz Dobromira', rarity: 2, stats: {} } };
+                  upgradeState33(S); upgradeState33(S);
+                  const stary = cechy() + '/' + m.hp;
+                  S.scene = null; closeDialog(); panel('gear');
+                  const opisy = () => [...document.querySelectorAll('#dialogBody .board40 .fr40')].map(b => b.getAttribute('aria-label')).join('; ');
+                  const prolog = opisy(), pusty = document.querySelectorAll('#dialogBody .board40 .fr40.empty').length;
+                  const lalka = document.querySelector('.lalka61').innerHTML.includes('postacie/dobromir');
+                  closeDialog();
+                  S.scene = { kind: 'farewell', step: 1 };
+                  const bezZmian = JSON.stringify(S.p.eq) === eqGiermka;
+                  applyFarewell(); S.scene = null; S.flags.wybor60 = 1; closeDialog(); panel('gear');
+                  const po = opisy(), lalkaPo = document.querySelector('.lalka61').innerHTML.includes('giermek/');
+                  closeDialog(); panel('character');
+                  const imie = document.querySelector('.imie61').textContent;
+                  closeDialog();
+                  return { nowe, stary, prolog, pusty, lalka, bezZmian, po, lalkaPo, imie };
+                })()"""
+            )
+            check(
+                karta["nowe"] == "110,90,18,8,35" and karta["stary"] == "110,90,18,8,35/61",
+                f"Prolog: cechy Dobromira bez zmian, także w starym zapisie ({karta['nowe']}; {karta['stary']})",
+            )
+            check(
+                karta["lalka"] and karta["pusty"] == 0 and "Miecz Pana Dobromira" in karta["prolog"]
+                and "Tarcza Rodu Dobromira" in karta["prolog"],
+                "Prolog: Ekwipunek pokazuje rzeczy Dobromira",
+            )
+            check(
+                karta["bezZmian"] and karta["lalkaPo"] and karta["imie"] == "Zbyszko"
+                and "Dobromira" not in karta["po"] and "Nóż" in karta["po"],
+                f"Po śmierci Dobromira wraca Zbyszko ze swoimi rzeczami ({karta['po']})",
+            )
+
             # Nowa gra we wsi do testów walki, rozmowy, obozu i ekwipunku.
             frame2.evaluate("start(true)")
             page.wait_for_timeout(400)
