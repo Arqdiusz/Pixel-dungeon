@@ -200,7 +200,7 @@
     const d = open(N.bogna);
     s(d, 'bogna', 'Nie rób takiej miny. Wiem, gdzie była moja córka.');
     if (r.bognaNoc === 1 && !r.tajWygasla) return r4Wybor(d);
-    s(d, 'bogna', 'Jagna jest dorosła, ale jest też moja. Skrzywdzisz ją, a zostanie po tobie tylko ten wgnieciony napierśnik.');
+    s(d, 'bogna', 'Jagna jest dorosła, ale jest też moja. Skrzywdzisz ją, a zostanie po tobie tylko ta wgnieciona zbroja.');
     if (r.zaufanieBogny >= 5) s(d, 'bogna', 'Ale nie jesteś taki jak on. Ojciec odjechał, ty jeszcze tu stoisz.');
     else { s(d, 'bogna', 'Masz tydzień, żeby mnie przekonać, że nie jesteś kolejnym, który odjedzie.'); r.r4Niskie = 1; r.r4DzienB = dzien(); }
     r.rEtap = 4; r.rDzien = dzien();

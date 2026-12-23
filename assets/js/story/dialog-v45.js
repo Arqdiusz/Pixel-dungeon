@@ -25,10 +25,10 @@
     if (d) reset(v === 'scene');
     return d;
   };
-  say = function (d, name, type, text) {
+  say = function (d, name, type, text, mina) {
     if (!cv && d && d === body() && !view) reset(true);
-    if (!mine(d)) return _say(d, name, type, text);
-    cv.items.push({ name, type, text }); queue();
+    if (!mine(d)) return _say(d, name, type, text, mina);
+    cv.items.push({ name, type, text, mina }); queue();
   };
   para = function (d, t, cls = '') {
     if (!mine(d)) return _para(d, t, cls);
@@ -66,7 +66,7 @@
     const cur = it[cv.i], last = cv.i >= n - 1, f = cv.final;
     const root = el('div', 'cv45root'), main = el('div', 'cv45main');
     if (cur && !cur.narr) {
-      const pic = el('div', 'face40 cv45face'); pic.innerHTML = C ? C.speaker(cur.type, cur.name) : ''; main.append(pic);
+      const pic = el('div', 'face40 cv45face'); pic.innerHTML = C ? C.speaker(cur.type, cur.name, cur.mina) : ''; main.append(pic);
     }
     const col = el('div', 'cv45col');
     if (cur) {

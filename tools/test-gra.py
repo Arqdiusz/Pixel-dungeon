@@ -374,6 +374,30 @@ def run():
                 check(eq2 == item0, f"Ekwipunek: „{item0}” założony z powrotem ({eq2})")
                 f.evaluate("try { closeDialog(); } catch (e) {}")
 
+            # 9b. Grafiki (grafiki-v61.js): kolejność warstw giermka, migracja nazw, wszystkie obrazy się wczytują
+            graf = f.evaluate(
+                """(async () => {
+                  const eq = { armor: { base: 'gambeson' }, boots: { base: 'boots' }, helm: { base: 'hood' } };
+                  const l = Grafiki61.warstwy(eq).join(' ');
+                  const st = JSON.parse(JSON.stringify(S));
+                  st.p.bag.push({ kind: 'gear', slot: 'armor', uniq: 'armor_d', name: 'Napierśnik Pana Dobromira', stats: {}, v40: 1 });
+                  upgradeState33(st);
+                  const nazwa = st.p.bag.find(i => i.uniq === 'armor_d').name;
+                  const html = [Chars39.svgFor('hero', 'karta'), Chars39.svgFor('chaber', 'full')]
+                    .concat(TYPES.map((t, i) => Chars39.svgFor({ id: 'g' + i, type: i }, 'karta')))
+                    .concat(...Object.entries(Grafiki61.MINY).map(([k, m]) => m.map(x => `href="assets/images/portrety/${k}-${x}.png"`)))
+                    .concat(['sword_d', 'shield_d', 'helm_d', 'armor_d'].map(u => Chars39.itemSVG(Items40.makeUnique(u)))).join('');
+                  const src = [...new Set([...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]))];
+                  const zle = (await Promise.all(src.map(u => fetch(u).then(r => r.ok ? null : u)))).filter(Boolean);
+                  return { l, nazwa, ile: src.length, zle };
+                })()"""
+            )
+            check(
+                graf["l"] == "cialo-lysy buty-zboja przeszywanica dlon-tylna dlon-przednia glowa-kaptur wlosy-kaptur"
+                and graf["nazwa"] == "Zbroja Pana Dobromira" and graf["ile"] > 40 and not graf["zle"],
+                f"Grafiki: warstwy giermka, nazwa zbroi w starym zapisie, obrazy ({graf['ile']}, brak: {graf['zle']})",
+            )
+
             # 10. Motyw jasny/ciemny z panelu Opcje i zapis ustawienia
             def theme_state(fr):
                 return fr.evaluate(

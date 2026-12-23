@@ -48,7 +48,7 @@
     },
     helm: {
       hood: ['Kaptur', 'm', 0, 'Lekka', '', { sta: 2 }, 'Ciepły, wełniany.', 1, 0],
-      cap: ['Czapka skórzana', 'f', 0, 'Lekka', '', { hp: 2 }, 'Miękka, trochę chroni głowę.', 1, 0],
+      cap: ['Kołpak filcowy', 'm', 0, 'Lekka', '', { hp: 2 }, 'Miękki, trochę chroni głowę.', 1, 0],
       coif: ['Kolczy kaptur', 'm', 2, 'Średnia', '', { hp: 4, regen: 1 }, 'Kolczy, otula głowę i boki twarzy.', 3, 4],
       nasal: ['Hełm z nosalem', 'm', 2, 'Średnia', '', { hp: 5 }, 'Stożkowy, z osłoną nosa.', 3, 4],
       kettle: ['Kapalin', 'm', 3, 'Ciężka', '', { hp: 7, regen: -1 }, 'Szerokie rondo zasłania ramiona przed cięciem.', 5, 6],
@@ -95,7 +95,7 @@
     maul: { slot: 'weapon', draw: 'maul', name: 'Maul Brunona', weight: 'Ciężka', hands: 2, stats: { str: 10, hp: 5, sta: -4 }, lvl: 7, str: 9, src: 'Brunon Żelazny',
       desc: 'Ogromny maul z czarnego żelaza. Wygląda, jakby dźwigał go ktoś, kto nigdy nie nauczył się zwalniać.' },
     sword_d: { slot: 'weapon', draw: 'sword_d', name: 'Miecz Pana Dobromira', weight: 'Średnia', stats: { str: 6, parry: 5, sta: 3 }, lvl: 5, str: 7, src: 'Pan Dobromir, zadanie',
-      desc: 'Miecz starego rycerza z błękitnym klejnotem w głowicy.' },
+      desc: 'Długi miecz starego rycerza: prosty jelec, okrągła głowica, rękojeść owinięta skórą.' },
     mace_g: { slot: 'weapon', draw: 'mace_g', name: 'Buzdygan Proboszcza', weight: 'Ciężka', stats: { str: 5, hp: 8, regen: 2 }, lvl: 4, str: 6, src: 'Ksiądz Mateusz, zadanie',
       desc: 'Poświęcony złoty buzdygan z krzyżem. Ksiądz Mateusz nie bije nim ludzi, chyba że bardzo trzeba.' },
     shield_d: { slot: 'left', draw: 'heater', name: 'Tarcza Rodu Dobromira', weight: 'Ciężka', stats: { parry: 10, hp: 8 }, lvl: 5, str: 6, src: 'Pan Dobromir, zadanie', look: 'dobromir',

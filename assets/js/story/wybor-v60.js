@@ -4,7 +4,7 @@
  * dopóki rzemieślnik nie dopasuje (it.cudzy, factor() w items-v40.js). Miecz treningowy i stara tunika
  * stają się przedmiotami fabularnymi (do zadania „Stare graty” u kowala), nóż zostaje przy pasie.
  * Ekran otwiera się po zakończeniu sceny pożegnania albo pominięcia (S.flags.wybor60: 'czeka' → 1).
- * Zastępuje losowy łup z rycerz-v47.js (zbirLoot). Grafiki: na razie ikony z Chars39.itemSVG. */
+ * Zastępuje losowy łup z rycerz-v47.js (zbirLoot). Ikony z Chars39.itemSVG, zbroje z grafiki-v61.js, bronie jeszcze rysowane. */
 (() => {
   'use strict';
   const I = window.Items40;
@@ -17,10 +17,12 @@
   const ZBROJE = [
     { k: 'przeszywanica', slot: 'armor', base: 'gambeson', name: 'Przeszywanica z dziurami', stats: { hp: 4 }, str: 0, opis: 'Pikowana, pocięta w kilku miejscach. Więcej życia.' },
     { k: 'kubrak', slot: 'armor', base: 'leather', name: 'Skórzany kubrak', stats: { sta: 3, hp: 1 }, str: 0, opis: 'Twarda skóra na grzbiet. Więcej staminy.' },
-    { k: 'kapota', slot: 'armor', base: 'tunic', name: 'Zgrzebna kapota z kapturem', stats: { hp: 2, regen: 1 }, str: 0, opis: 'Gruba i ciepła. Lepiej odpoczywasz.' },
+    { k: 'kozuszek', slot: 'armor', base: 'tunic', graf: 'kozuszek', name: 'Wyliniały kożuszek', stats: { hp: 2, regen: 1 }, str: 0, opis: 'Baranica bez rękawów, gruba i ciepła. Lepiej odpoczywasz.' },
   ];
+  const opis = (o) => o.opis + ' Po zbirze z bandy Brunona.';
   const zrob = (o) => {
-    const it = I.make(o.slot, o.base, { name: o.name, lvl: 1, str: o.str, rarity: 0, desc: o.opis + ' Cudza, po zbirze z bandy Brunona.' });
+    const it = I.make(o.slot, o.base, { name: o.name, lvl: 1, str: o.str, rarity: 0, desc: opis(o) });
+    if (o.graf) it.graf = o.graf; // własny wygląd (grafiki-v61.js)
     it.stats = { ...o.stats };
     it.cudzy = 1;
     return it;
@@ -68,7 +70,7 @@
     $('closeDialog').hidden = true;
     const C = window.Chars39;
     const karta = (o) =>
-      `<button class="wyb60" data-slot="${o.slot}" data-k="${o.k}" aria-pressed="${wyb[o.slot] === o.k}"><span class="wyb60ic">${C ? C.itemSVG({ kind: 'gear', slot: o.slot, base: o.base, rarity: 0, stats: o.stats }, 'tile') : ''}</span><b>${esc(o.name)}</b><small>${esc(o.opis)}</small><span class="chips40">${chips(o)}</span></button>`;
+      `<button class="wyb60" data-slot="${o.slot}" data-k="${o.k}" aria-pressed="${wyb[o.slot] === o.k}"><span class="wyb60ic">${C ? C.itemSVG({ kind: 'gear', slot: o.slot, base: o.base, graf: o.graf, rarity: 0, stats: o.stats }, 'tile') : ''}</span><b>${esc(o.name)}</b><small>${esc(o.opis)}</small><span class="chips40">${chips(o)}</span></button>`;
     d.insertAdjacentHTML(
       'beforeend',
       `<p class="desc40">Zbóje uciekli za Brunonem i zostawili na trakcie, co im wypadło z rąk. Weź jedną broń i jedną zbroję. Twój stary miecz treningowy i tunika pojadą w jukach.</p>
@@ -115,5 +117,5 @@
     biore();
     return true;
   }
-  window.Wybor60 = { przygotuj, ekran, wybierz, BRONIE, ZBROJE };
+  window.Wybor60 = { przygotuj, ekran, wybierz, opis, BRONIE, ZBROJE };
 })();

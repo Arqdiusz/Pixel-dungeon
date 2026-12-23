@@ -1,5 +1,5 @@
 /* rycerz-v47.js — rzeczy po rycerzu (v47.0, design/PROLOG.md, „Rzeczy po rycerzu”).
- * Po śmierci Dobromira giermek zabiera wszystko: miecz, tarczę, hełm i napierśnik mistrza jadą w jukach
+ * Po śmierci Dobromira giermek zabiera rzeczy mistrza: miecz, hełm i zbroja jadą w jukach
  * (od 5. poziomu, zajmują miejsce). Na start zamiast „Wysłużonego miecza” broń i jedna część rynsztunku
  * po zbirze, losowane. To samo w wariancie z pominiętym tutorialem.
  * Stare zapisy (prolog za sobą, bez rzeczy mistrza): rzeczy mistrza dochodzą do juków przy wczytaniu.
@@ -11,9 +11,9 @@
   const SRC = 'Spuścizna po Panu Dobromirze';
   Object.assign(I.UNIQ, {
     helm_d: { slot: 'helm', draw: 'great', name: 'Hełm Pana Dobromira', weight: 'Ciężka', stats: { hp: 8, parry: 3 }, lvl: 5, str: 6, src: SRC,
-      desc: 'Zamknięty hełm z mosiężnym krzyżem na przyłbicy. Mistrz nosił go w każdej bitwie.' },
-    armor_d: { slot: 'armor', draw: 'plate', name: 'Napierśnik Pana Dobromira', weight: 'Ciężka', stats: { hp: 12, parry: 2, regen: -1 }, lvl: 5, str: 7, src: SRC,
-      desc: 'Stalowa płyta na błękitnym kaftanie. Pod pachą świeże wgniecenie po ciosie Brunona.' }
+      desc: 'Otwarty hełm z nosalem, pogięty i nadgryziony rdzą. Mistrz nosił go w każdej bitwie.' },
+    armor_d: { slot: 'armor', draw: 'plate', name: 'Zbroja Pana Dobromira', weight: 'Ciężka', stats: { hp: 12, parry: 2, regen: -1 }, lvl: 5, str: 7, src: SRC,
+      desc: 'Kolczuga z kapturem i spłowiała błękitna tunika z herbem. Pod pachą świeże rozdarcie po ciosie Brunona.' }
   });
   I.UNIQ.sword_d.src = SRC;
   I.UNIQ.shield_d.src = SRC;
@@ -56,7 +56,7 @@
     if (window.Wybor60) Wybor60.przygotuj();
     else zbirLoot();
     const lost = giveMaster();
-    log('Miecz, hełm i napierśnik mistrza jadą w jukach (od 5. poziomu). Tarczę zabrał Brunon.', 'heal');
+    log('Miecz, hełm i zbroja mistrza jadą w jukach (od 5. poziomu). Tarczę zabrał Brunon.', 'heal');
     if (lost.length) log('Nie zmieściło się i leży obok: ' + lost.join(', ') + '.', 'miss');
   }
 
@@ -82,7 +82,7 @@
     const r = _up(st);
     if (st === S && st.flags && st.flags.rycerz47 === undefined && st.prologue && st.prologue.done && st.p) {
       const lost = giveMaster();
-      log('W jukach odnajdujesz rzeczy mistrza: miecz, tarczę, hełm i napierśnik. Za wcześnie ci na nie, ale dorośniesz.', 'heal');
+      log('W jukach odnajdujesz rzeczy mistrza: miecz, tarczę, hełm i zbroję. Za wcześnie ci na nie, ale dorośniesz.', 'heal');
       if (lost.length) log('Nie zmieściło się i leży obok: ' + lost.join(', ') + '.', 'miss');
     } else if (st && st.flags && st.flags.rycerz47 === undefined && st.prologue && !st.prologue.done) st.flags.rycerz47 = 0;
     return r;

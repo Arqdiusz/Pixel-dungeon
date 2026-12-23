@@ -2,6 +2,7 @@
 
 | Funkcja | Plik |
 |---|---|
+| `Grafiki61` (karty postaci, portrety z minami, ikony i warstwy giermka z obrazów) | `assets/js/chars/grafiki-v61.js` |
 | `acceptQuest` | `assets/js/story/story.js` |
 | `action` | `assets/js/ui/ui.js` |
 | `active` | `assets/js/core/core.js` |

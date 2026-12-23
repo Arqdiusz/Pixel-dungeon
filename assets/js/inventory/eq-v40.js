@@ -517,7 +517,7 @@
     const board = el('section', 'board40');
     board.setAttribute('aria-label', 'Założone przedmioty');
     board.innerHTML =
-      `<div class="ghost40" aria-hidden="true">${C.svgFor('hero', 'full')}</div><span class="boardLbl40">Założone</span>` +
+      `<div class="ghost40" aria-hidden="true">${C.svgFor('giermek', 'full')}</div><span class="boardLbl40">Założone</span>` +
       FRAMES.map(frame).join('');
     d.append(board);
     // Cechy po ekwipunku
@@ -727,19 +727,10 @@
     const card = el('div', 'c39 card inpanel horse40');
     card.innerHTML = `<div class="c39Head"><div><h3 class="c39Title">${esc(h.name || 'Chaber')}</h3><p class="c39Sub">Koń bojowy · poziom ${h.level} · wprawa ${h.training}/3 · ${mounted() ? 'w siodle' : near ? 'stoi obok' : 'daleko'}</p></div></div>
 <div class="c39Bars"><div class="c39Bar"><b>Energia</b><span><i style="width:${Math.round((h.power / h.maxPower) * 100)}%;background:var(--horse)"></i></span><em>${Math.round(h.power)}/${h.maxPower}</em></div></div>
-<div class="c39Body"><div class="c39Fig horseFig40"></div><div class="c39Side">
+<div class="c39Body"><div class="c39Fig horseFig40">${C.svgFor('chaber', 'full')}</div><div class="c39Side">
 <div class="c39Tile"><b>${22 + 2 * h.level}–${30 + 2 * h.level}</b><small>Szarża</small></div>
 <div class="c39Tile"><b>2</b><small>Ruchy w siodle</small></div>
 <div class="c39Tile"><b>${I.jukiUsed()}/${I.JUKI_SLOTS}</b><small>Juki</small></div></div></div>`;
-    const cv = document.createElement('canvas');
-    cv.width = 64;
-    cv.height = 70;
-    {
-      const g = cv.getContext('2d');
-      g.imageSmoothingEnabled = false;
-      horseDraw(g, 30, 38, 1.6);
-    }
-    card.querySelector('.horseFig40').append(cv);
     d.append(card);
     d.insertAdjacentHTML(
       'beforeend',
@@ -1187,9 +1178,9 @@
   };
 
   /* ── Rozmowy: portrety SVG ───────────────────────────────────── */
-  say = function (d, name, type, text) {
+  say = function (d, name, type, text, mina) {
     const row = el('div', 'speaker speaker40');
-    const pic = el('div', 'face40', C.speaker(type, name));
+    const pic = el('div', 'face40', C.speaker(type, name, mina));
     const body = el('div', 'said40');
     body.append(el('div', 'name', esc(name)));
     para(body, text);
