@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rozmowy: portrety z mimiką i okno dialogu</title>
+<meta name="claude:search" content="Projekt portretów do rozmów w pikselowej grze RPG: gotowe prompty do generatora obrazów na arkusz sześciu min postaci oraz trzy klikalne makiety okna dialogu w ciemno-złotym stylu, w pionie i w poziomie, w jasnym i ciemnym motywie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16100b;--bg2:#211810;--ink:#efe3c6;--mut:#b9a27c;--gold:#c9a463;--gold2:#6f5839;
+--disp:'Cormorant Garamond',Georgia,serif;--body:'Alegreya Sans',system-ui,sans-serif;--cin:'Cinzel',Georgia,serif}
+/* paleta Złotej kutej z theme.css: jasny i ciemny motyw gry */
+.gra{--zk-ln:#8a6a32;--zk-ln2:#b8995e;--zk-pan:#efe4cb;--zk-pan2:#e6d8b8;--zk-pan3:#d8c7a3;--zk-b1:#f3e2b8;--zk-b2:#c9a364;--zk-btx:#2a1d12;--zk-tx:#2a1d12;--zk-mut:#6a553a;--zk-hi:rgba(255,255,255,.35);--zk-lo:rgba(0,0,0,.25);--wosk:#8a2e1e}
+.ciemny .gra{--zk-ln:#c9a463;--zk-ln2:#6f5839;--zk-pan:#1b1410;--zk-pan2:#231a14;--zk-pan3:#2d2219;--zk-b1:#e9cf98;--zk-b2:#9a7440;--zk-btx:#1b130c;--zk-tx:#efe3c6;--zk-mut:#b9a27c;--zk-hi:rgba(255,255,255,.12);--zk-lo:rgba(0,0,0,.35);--wosk:#e08171}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+a{color:var(--gold)}
+.wrap{max-width:1300px;margin:0 auto;padding:0 18px}
+header{background:radial-gradient(80% 120% at 20% 0,#3a2a18,var(--bg) 70%);border-bottom:1px solid var(--gold2);padding:36px 0 28px}
+h1{font:700 clamp(32px,5vw,50px)/1.05 var(--disp);margin:0 0 12px;color:var(--ink)}
+h2{font:700 30px/1.1 var(--disp);margin:0 0 10px;color:var(--ink)}
+h3{font:700 15px/1.2 var(--cin);letter-spacing:.06em;margin:18px 0 8px;color:var(--gold)}
+.lead{max-width:860px;color:var(--ink);margin:0}
+.lead b{color:var(--gold)}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:14px 0 0;font:600 15px var(--body)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}
+nav.scroll a:hover{color:var(--gold)}
+section{padding:34px 0;border-bottom:1px solid #2e2216}
+p{max-width:900px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.dol{background:var(--bg2);border:1px solid var(--gold2);padding:12px 16px;margin:10px 0}
+.dol b{color:var(--gold)}
+.dol ol{margin:6px 0 0;padding-left:22px}
+.code{position:relative;margin:10px 0}
+pre{background:#0f0b07;border:1px solid var(--gold2);padding:16px;margin:0;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#e8dcc0;max-height:460px;overflow:auto}
+pre mark{background:#4a3517;color:#ffe9b8;padding:0 2px}
+.kop{position:absolute;right:10px;top:10px;min-height:36px;padding:6px 14px;font:700 14px var(--body);color:#1b130c;background:linear-gradient(#e9cf98,#9a7440);border:1px solid #c9a463;cursor:pointer}
+.kop:focus-visible,button:focus-visible{outline:2px solid #fff3cf;outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #2e2216;vertical-align:top}
+th{font:700 13px var(--cin);letter-spacing:.05em;color:var(--gold)}
+.opis{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.opis .code pre{max-height:none;font-size:13px;padding-top:44px}
+.opis .code span{position:absolute;left:12px;top:12px;font:700 14px var(--cin);color:var(--gold)}
+.ster{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
+.ster button{min-height:44px;padding:8px 18px;font:700 15px var(--body);color:var(--ink);background:var(--bg2);border:2px solid var(--gold2);cursor:pointer}
+.ster button.on{color:#1b130c;background:linear-gradient(#e9cf98,#9a7440);border-color:#c9a463}
+.warianty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.poz .warianty{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1000px){.warianty{grid-template-columns:minmax(0,1fr)}}
+.wariant h2{font-size:26px;min-height:66px}
+.poz .wariant h2{min-height:0}
+.poz .ramka{max-width:900px}
+.wariant h2 small{font:600 14px var(--body);color:var(--mut);margin-left:6px}
+.zalety{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;font-size:15px;margin-top:12px}
+.poz .zalety{max-width:900px}
+.zalety ul{margin:4px 0 0;padding-left:18px}
+.zalety b{font:700 13px var(--cin);letter-spacing:.05em}
+.plus b{color:#8fcf86}.minus b{color:#e08171}
+.rek{display:inline-block;margin-left:6px;padding:2px 8px;font:700 12px var(--cin);letter-spacing:.05em;color:#1b130c;background:linear-gradient(#e9cf98,#9a7440)}
+/* — urządzenie: pion 420×840, poziom 900×420, skalowane do kolumny — */
+.ramka{position:relative;width:100%;overflow:hidden;border:1px solid #3a2a18}
+.dev{position:absolute;left:0;top:0;width:420px;height:840px;transform-origin:0 0;overflow:hidden;background:#1b130c center/cover no-repeat;font-family:var(--body)}
+.poz .dev{width:900px;height:420px}
+.dev::before{content:"";position:absolute;inset:0;background:rgba(14,9,4,.38);pointer-events:none}
+/* — okno rozmowy (wspólne) — */
+.okno{position:absolute;left:0;right:0;bottom:0;color:var(--zk-tx);isolation:isolate}
+.okno>svg.fr{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;overflow:visible}
+.tresc{padding:22px 20px 14px}
+.imie{font:700 24px/1 var(--disp);color:var(--wosk)}
+.mina{display:inline-block;vertical-align:3px;margin-left:8px;padding:1px 7px;font:700 11px var(--body);letter-spacing:.04em;color:var(--zk-mut);border:1px dotted var(--zk-ln)}
+.kw{font:400 18px/1.4 var(--body);margin:6px 0 0}
+.odp{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.poz .odp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.odp button{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;text-align:left;font:700 16px/1.2 var(--body);color:var(--zk-tx);cursor:pointer;
+  background:linear-gradient(var(--zk-pan2),var(--zk-pan2)) padding-box,linear-gradient(var(--zk-ln2),var(--zk-ln2)) border-box;border:2px solid transparent;border-left:4px solid var(--zk-ln);box-shadow:inset 0 2px 0 var(--zk-hi)}
+.odp button:hover{background:linear-gradient(var(--zk-pan3),var(--zk-pan3)) padding-box,linear-gradient(var(--zk-ln),var(--zk-ln)) border-box}
+.odp i{flex:none;width:26px;height:26px;display:grid;place-items:center;font:800 13px var(--body);font-style:normal;color:var(--zk-btx);background:linear-gradient(var(--zk-b1),var(--zk-b2));border:1px solid var(--zk-ln);border-radius:50%}
+.odp small{display:block;font:500 13px var(--body);color:var(--zk-mut)}
+.nav{display:flex;align-items:center;gap:8px;margin-top:12px}
+.nav span{flex:1;text-align:center;font:500 13px var(--body);color:var(--zk-mut)}
+.nav button{min-height:44px;min-width:96px;padding:6px 14px;font:700 16px var(--body);cursor:pointer;color:var(--zk-tx);
+  background:linear-gradient(var(--zk-pan2),var(--zk-pan2)) padding-box,linear-gradient(var(--zk-ln2),var(--zk-ln2)) border-box;border:2px solid transparent}
+.nav button.dalej{color:var(--zk-btx);background:linear-gradient(var(--zk-b1),var(--zk-b2) 55%) padding-box,linear-gradient(135deg,var(--zk-b1),var(--zk-b2) 50%,var(--zk-b1)) border-box;box-shadow:inset 0 2px 0 var(--zk-hi),inset 0 -2px 0 var(--zk-lo)}
+.nav button:disabled{visibility:hidden}
+/* okienko portretu: ścięte rogi, podwójna złota linia, tło jak slot */
+.port{position:relative;flex:none;width:108px;height:124px;isolation:isolate;display:grid;place-items:end center}
+.port>svg.fr{position:absolute;inset:0;z-index:-1;overflow:visible}
+.port img{width:96px;height:112px;image-rendering:pixelated;margin-bottom:6px;transition:filter .25s,opacity .25s}
+.port.cicho img{filter:grayscale(1);opacity:.4}
+.twarz{width:36px;height:36px;flex:none;object-fit:cover;object-position:50% 18%;image-rendering:pixelated;border:1px solid var(--zk-ln);background:var(--zk-pan3)}
+/* A: tablica z popiersiem mówiącego */
+.A .tresc{display:flex;gap:14px;align-items:flex-start}
+.A .kol{flex:1}
+.A .okno{min-height:232px}
+.poz .A .okno{min-height:205px}
+/* B: popiersia naprzeciw */
+.B .okno{min-height:250px}
+.B .glowy{position:absolute;left:14px;right:14px;top:-62px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.B .tabl{display:inline-block;margin-right:6px;padding:3px 18px;white-space:nowrap;font:700 15px var(--cin);letter-spacing:.06em;color:var(--zk-btx);background:linear-gradient(var(--zk-b1),var(--zk-b2));clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.B .tresc{padding-top:70px}
+.B .kw{text-align:center}
+.B .kto{text-align:center}
+.poz .B .okno{min-height:210px}
+.poz .B .glowy{top:14px;left:16px;right:16px}
+.poz .B .tresc{padding:22px 140px 14px}
+/* C: duże popiersie nad ramą */
+.C .wielkie{position:absolute;right:8px;bottom:186px;width:168px;height:196px;image-rendering:pixelated;z-index:0;transition:filter .25s,opacity .25s;filter:drop-shadow(0 0 1px var(--zk-ln))}
+.C .wielkie.cicho{filter:grayscale(1) brightness(.8);opacity:.55}
+.C .okno{min-height:210px;z-index:1}
+.C .wst{position:absolute;left:18px;top:-15px;display:flex;align-items:center;gap:8px;padding:3px 20px;font:700 15px var(--cin);letter-spacing:.06em;color:var(--zk-btx);background:linear-gradient(var(--zk-b1),var(--zk-b2));clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.C .tresc{padding-top:26px}
+.C .rzad{display:flex;gap:10px;align-items:flex-start}
+.poz .C .wielkie{right:26px;bottom:150px;width:144px;height:168px}
+.poz .C .okno{min-height:190px}
+.poz .C .tresc{padding-right:190px}
+.poz .C .odp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+/* galeria min */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gal figure{margin:0;background:radial-gradient(circle at 50% 40%,#3a2a1a,#231a12);border:1px solid var(--gold2);padding:10px 0 6px;text-align:center}
+.gal img{width:144px;height:168px;image-rendering:pixelated}
+.gal figcaption{font:700 13px var(--cin);color:var(--gold);letter-spacing:.05em}
+footer{padding:26px 0 50px;color:var(--mut);font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Rozmowy: twarze z mimiką i nowe okno dialogu</h1>
+<p class="lead">Każdy rozmówca dostaje jeden obraz z <b>sześcioma minami</b> (siatka 3×2), z którego gra wytnie popiersia 96×112. Zaczynamy od Brunona, potem ten sam prompt ogólny dla reszty NPC. Do tego trzy propozycje okna rozmowy w stylu Złotej kutej. <b>Rekomendacja: C, duże popiersie nad ramą</b>, bo mimika jest tam największa, a okno nie rośnie.</p>
+<nav class="scroll"><a href="#brunon">1. Prompt: Brunon</a><a href="#npc">2. Prompt ogólny dla NPC</a><a href="#okno">3. Trzy okna rozmowy</a><a href="#gra">4. Jak to wejdzie do gry</a></nav>
+</div></header>
+
+<main>
+<section id="brunon"><div class="wrap">
+<h2>1. Brunon z sześcioma minami</h2>
+<p>Jeden obraz, żeby łysina, nos i napierśnik wyszły wszędzie tak samo. Broni nie ma celowo: w popiersiu raz by była, a raz nie, i kadry by się rozjechały. Każde popiersie ma ok. 4 px obrazu na piksel gry, czyli dość na kadr 96×112 (karta 9:16 daje ok. 3,5).</p>
+<div class="cols">
+<div>
+<div class="dol"><b>Dołącz do Gemini:</b><ol><li><code>banda_brunona</code> (Brunon pierwszy z lewej)</li><li><code>wzor_brunon</code></li><li><code>arkusz_stylu</code></li></ol><b>Ustawienia:</b> format 3:2 poziomy, jakość 1K. Wynik zapisz jako <code>portrety_brunon</code>.</div>
+<table><thead><tr><th>Pole</th><th>Mina</th><th>Kiedy w rozmowie</th></tr></thead><tbody>
+<tr><td>1</td><td>neutralna</td><td>domyślna, zwykłe kwestie</td></tr>
+<tr><td>2</td><td>gniew</td><td>groźba, odmowa, przed walką</td></tr>
+<tr><td>3</td><td>kpina</td><td>drwina z giermka, targowanie</td></tr>
+<tr><td>4</td><td>ból</td><td>po przegranej walce, rana, upokorzenie</td></tr>
+<tr><td>5</td><td>śmiech</td><td>żart, triumf</td></tr>
+<tr><td>6</td><td>zaskoczenie i strach</td><td>zwrot akcji, Dobromir się pojawia</td></tr>
+</tbody></table>
+</div>
+<div class="code"><button class="kop" type="button">Kopiuj</button><pre id="pBrunon">Use the first attached image (the band of six) for the character: Brunon is the first man on the left, the bald brute. Use the second image as an extra close-up of the same man, and the third image (style sheet) for the pixel-art style, pixel size, outline and palette.
+
+Create a dialogue portrait sheet of Brunon: six head-and-shoulders portraits arranged in a 3 x 2 grid, each in its own equal cell, with even gray gaps between the cells. In every cell the same framing: the head is large, seen from the top of the head down to the middle of the chest, shoulders fully visible, head turned three-quarters toward the viewer's left exactly like in the first image, eyes on the same height in all six cells. No weapon, no hands in the frame.
+
+Keep Brunon identical in all six: a bald, heavy, thick-necked brute in his forties, a large fleshy nose, a heavy brow ridge, small deep-set eyes, a few days of dark stubble, a broad square jaw, weathered reddish skin; a dull blue-gray steel breastplate over a sleeveless dark leather jerkin, brown leather shoulder straps, bare muscular shoulders. Same colors, same light from the upper left, same proportions in every cell.
+
+Only the facial expression changes, strong and readable even at a small size:
+Top row, left to right:
+1. Neutral: calm, heavy-lidded, mouth closed, a grim default look.
+2. Anger: brows pulled down hard, eyes narrowed, teeth bared in a snarl, veins on the temple.
+3. Mockery: one corner of the mouth raised in a crooked sneer, one brow up, chin lifted, looking down his nose.
+Bottom row, left to right:
+4. Pain: eyes squeezed shut, brows pulled up and together, teeth clenched, head slightly tucked, a small bruise on the cheek.
+5. Laughter: mouth wide open in a coarse belly laugh, eyes squinting, head tilted slightly back.
+6. Surprise and fear: eyes wide open, brows high, mouth slightly open, head pulled back a little.
+
+Flat plain gray background (#9A9A9A) in every cell, no gradient, no frame, no text, no labels, no numbers. A clear, continuous dark outline around the head and shoulders. The same pixel-art style and pixel size as the style sheet, hard pixel edges, no anti-aliasing, no blur.</pre></div>
+</div>
+<h3>Wynik: sześć min pociętych na popiersia 96×112</h3>
+<div class="gal"><figure><img src="brunon/brunon-neutralna.png" alt="Brunon: neutralna"><figcaption>neutralna</figcaption></figure><figure><img src="brunon/brunon-gniew.png" alt="Brunon: gniew"><figcaption>gniew</figcaption></figure><figure><img src="brunon/brunon-kpina.png" alt="Brunon: kpina"><figcaption>kpina</figcaption></figure><figure><img src="brunon/brunon-bol.png" alt="Brunon: ból"><figcaption>ból</figcaption></figure><figure><img src="brunon/brunon-smiech.png" alt="Brunon: śmiech"><figcaption>śmiech</figcaption></figure><figure><img src="brunon/brunon-zaskoczenie.png" alt="Brunon: zaskoczenie"><figcaption>zaskoczenie</figcaption></figure></div>
+</div></section>
+
+<section id="npc"><div class="wrap">
+<h2>2. Prompt ogólny dla reszty NPC</h2>
+<p>Ten sam układ i te same miny. Jedyne miejsce do zmiany to akapit <b>CHARACTER</b> (podświetlony); prompt sam to mówi, więc Gemini nie pomyli go z resztą. W bloku jest już wpisany kowal Gniewosz, więc da się go skopiować i użyć od razu. Gotowe akapity dla innych postaci są niżej: kopiujesz akapit i wklejasz w miejsce akapitu CHARACTER. Opisy wziąłem ze spisu postaci (<code>docs/POSTACIE.md</code>) i kolorów z gry; tam, gdzie gra ma dziś tylko portret Kupca (Gniewosz, Marta, Bogdan), wygląd jest moją propozycją.</p>
+<div class="cols">
+<div>
+<div class="dol"><b>Dołącz do Gemini:</b><ol><li><code>arkusz_stylu</code></li><li><code>portrety_brunon</code> (gotowy arkusz z punktu 1, tylko jako wzór układu)</li><li>karta tej postaci, jeśli już istnieje (bez niej też działa)</li></ol><b>Ustawienia:</b> format 3:2 poziomy, jakość 1K. Wynik: <code>portrety_&lt;imię&gt;</code>, np. <code>portrety_gniewosz</code>.</div>
+<h3>Uwagi</h3>
+<p style="font-size:15px">Miny są te same co u Brunona, ale prompt każe je zagrać zgodnie z charakterem: u księdza „kpina” wyjdzie jako przekorny półuśmiech, a nie szyderstwo. Kobiety: suknia zakryta pod szyję, kadr do pół piersi, jak w arkuszu stylu. Zwrot ¾ w lewo, tak jak banda Brunona, żeby rozmówca patrzył w stronę giermka.</p>
+</div>
+<div class="code"><button class="kop" type="button">Kopiuj</button><pre id="pNpc">The first attached image is the style sheet: copy its pixel-art style, pixel size, outline and palette. The second image is a finished dialogue portrait sheet of a different man: copy only its layout, grid, framing, gray background and the idea of the six expressions, not the man himself. If a third image is attached, it shows the character to draw: keep that face, hair, clothes and colors exactly.
+
+Create a dialogue portrait sheet of the character described in the CHARACTER paragraph below. The CHARACTER paragraph is the only part of this prompt that changes from one character to another; everything else stays the same for every character.
+
+<mark>CHARACTER: Gniewosz, the village blacksmith, a broad, heavy-armed man of about fifty, a short black beard with gray streaks, singed bushy eyebrows, soot on the cheeks and forehead, a broken nose, a leather cap, a heavy leather apron over a coarse linen shirt with rolled-up sleeves. Gruff but honest.</mark>
+
+Six head-and-shoulders portraits arranged in a 3 x 2 grid, each in its own equal cell, with even gray gaps between the cells. In every cell the same framing: the head is large, seen from the top of the head down to the middle of the chest, shoulders fully visible, head turned three-quarters toward the viewer's left like in the second image, eyes on the same height in all six cells. No weapons, no tools, no hands in the frame.
+
+Keep the character identical in all six cells: the same face, hair, clothes, colors, light from the upper left and proportions.
+
+Only the facial expression changes, strong and readable even at a small size, but played the way this particular character would show it:
+Top row, left to right:
+1. Neutral: calm, at rest, mouth closed, the character's everyday look.
+2. Anger: brows pulled down hard, eyes narrowed, mouth tight or teeth showing.
+3. Mockery: a crooked, knowing half-smile, one brow raised, chin slightly lifted (scornful or teasing, as fits the character).
+Bottom row, left to right:
+4. Pain: eyes squeezed shut, brows pulled up and together, teeth clenched, head slightly tucked.
+5. Laughter: mouth open in a hearty laugh, eyes squinting, head tilted slightly back.
+6. Surprise and fear: eyes wide open, brows high, mouth slightly open, head pulled back a little.
+
+Flat plain gray background (#9A9A9A) in every cell, no gradient, no frame, no text, no labels, no numbers. A clear, continuous dark outline around the head and shoulders. The same pixel-art style and pixel size as the style sheet, hard pixel edges, no anti-aliasing, no blur.</pre></div>
+</div>
+<h3>Gotowe akapity CHARACTER</h3>
+<div class="opis" id="opisy"></div>
+</div></section>
+
+<section id="okno"><div class="wrap">
+<h2>3. Trzy propozycje okna rozmowy</h2>
+<p>Klikalne makiety na prawdziwym zrzucie gry (v60.6). Kolory, przyciski i ramki z Złotej kutej (v57.1). Klikaj „Dalej” i odpowiedzi. Brunon ma już prawdziwe miny z Twojego arkusza, pocięte skryptem na popiersia 96×112 (w C 144×168); znacznik nad kwestią mówi, która mina jest wstawiona. Zbyszko ma tymczasowe popiersie z obrazu w tunice.</p>
+<div class="ster" role="group" aria-label="Widok makiet">
+<button type="button" data-u="pion" class="on">Pion</button><button type="button" data-u="poz">Poziom</button>
+<span style="width:12px"></span>
+<button type="button" data-m="jasny" class="on">Jasny</button><button type="button" data-m="ciemny">Ciemny</button>
+</div>
+<div class="warianty" id="warianty"></div>
+<h3 style="margin-top:28px">Rekomendacja</h3>
+<p><b>C, duże popiersie nad ramą.</b> Dla min, o które chodzi, to najlepsza scena: twarz jest półtora raza większa niż dziś, a tekst dostaje całą szerokość okna, więc okno nie rośnie. Kwestie giermka idą z małą twarzą 36×36 z karty, więc na start wystarczą miny NPC. Jeśli później dojdą miny Zbyszka, z C łatwo przejść do B. A jest bezpiecznym wyborem na teraz, bo to prawie dzisiejsze okno.</p>
+</div></section>
+
+<section id="gra"><div class="wrap">
+<h2>4. Jak to wejdzie do gry (później, po wyborze)</h2>
+<table><tbody>
+<tr><td style="width:180px"><b>Cięcie</b></td><td>Skrypt dzieli obraz 3×2 na 6 pól, wyrównuje do siatki pikseli gry i zapisuje popiersia 96×112 (w C także 144×168): <code>brunon-neutralna</code>, <code>brunon-gniew</code>, … Tło szare wycina od brzegów do obrysu, jak przy bandzie.</td></tr>
+<tr><td><b>W rozmowie</b></td><td>Kwestia dostaje minę jako dodatkowe pole, np. <code>say(d, 'Brunon', 'Rzucaj sakwę…', {mina: 'gniew'})</code>. Bez miny jest neutralna, więc stare rozmowy działają bez zmian.</td></tr>
+<tr><td><b>Kto nie ma arkusza</b></td><td>Zostaje dzisiejszy portret z <code>speaker()</code>, dopóki nie powstanie jego obraz.</td></tr>
+<tr><td><b>Pion i poziom, motywy</b></td><td>Wszystkie trzy okna sprawdzone w makiecie w obu układach i w obu motywach, kolory tylko ze zmiennych <code>--zk-*</code>.</td></tr>
+</tbody></table>
+</div></section>
+</main>
+<footer><div class="wrap">Projekt bez zmian w kodzie gry. Tekst rozmowy w makietach jest przykładowy.</div></footer>
+
+<script>
+{
+const OPISY=[
+['Ksiądz Mateusz','CHARACTER: Father Mateusz, the village priest, an old, thin man of about seventy, a tonsure: a ring of short gray hair around a bald crown, a long narrow face with deep wrinkles, kind but tired eyes, clean-shaven, a black cassock buttoned to the neck, a plain wooden cross on a cord. Gentle, stubborn, a little sly.'],
+['Kupiec Wojciech','CHARACTER: Wojciech, a wealthy travelling merchant, round and well-fed, about fifty, rosy cheeks, small clever eyes, a neat short brown beard, a red wool gown with a brown fur collar, a red hood pushed back on his shoulders, a thin gold chain on his chest. Talkative and calculating.'],
+['Marta, zielarka','CHARACTER: Marta, the village herbalist, a lean woman of about forty-five, sharp attentive eyes, thin lips, dark hair going gray tied under a linen headscarf with a sprig of dried herbs tucked in it, a gray-green wool dress closed up to the neck, a worn apron. Dry humour, impatient.'],
+['Bogdan, karczmarz','CHARACTER: Bogdan, the innkeeper of the tavern Pod Brzozą, a stout man of about fifty, bald on top with a ring of brown hair, a thick drooping mustache, red cheeks, a linen shirt with rolled-up sleeves, a stained apron, a cloth thrown over one shoulder. Jovial, loves gossip.'],
+['Jagna','CHARACTER: Jagna, a young woman of about nineteen, slender, long wavy dark brown hair over her shoulders, narrowed smiling eyes, rosy cheeks, a straight Greek nose, a moss-green dress with a dark green laced bodice closed up to the collarbone and a golden-brown belt. Cheerful, teasing, proud.'],
+['Bogna','CHARACTER: Bogna, the keeper of the village bathhouse, a mature, full-figured woman of about forty-five, dark brown hair pinned up high in a bun under a headscarf, narrowed shrewd eyes, a broad warm face, a rust-red dress with a dark bodice closed up to the neck, a work apron. Strict, motherly, sharp-tongued.'],
+['Stach, rolnik','CHARACTER: Stach, a farmer, a broad-shouldered man of about fifty, a full gray beard, gray hair, a weathered sunburnt face, a wide straw hat, a coarse undyed linen shirt open at the neck. Slow-spoken and good-natured.'],
+['Pan Dobromir','CHARACTER: Sir Dobromir, an old knight, broad-shouldered with a slight belly, about sixty, a short gray beard, narrowed eyes, a big nose, a nasal helmet on his head, a mail coif and a steel plate gorget, a blue surcoat over the armour. Proud, tired, kind to his squire.']];
+const E=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+document.getElementById('opisy').innerHTML=OPISY.map(([n,t])=>`<div class="code"><span>${E(n)}</span><button class="kop" type="button">Kopiuj</button><pre>${E(t)}</pre></div>`).join('');
+document.addEventListener('click',async e=>{const b=e.target.closest('.kop');if(!b)return;const t=b.parentNode.querySelector('pre').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Skopiowano';setTimeout(()=>b.textContent='Kopiuj',1500)}catch(_){const r=document.createRange();r.selectNodeContents(b.parentNode.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Zaznaczono, Ctrl+C'}});
+
+/* ramki SVG jak w zlota-v57.js */
+const poly=p=>p.map(q=>q.join(',')).join(' ');
+const notch=(x,y,w,h,c)=>poly([[x+c,y],[x+w-c,y],[x+w,y+c],[x+w,y+h-c],[x+w-c,y+h],[x+c,y+h],[x,y+h-c],[x,y+c]]);
+const dia=(x,y,r,f)=>`<path d="M${x},${y-r}L${x+r},${y}L${x},${y+r}L${x-r},${y}Z" fill="${f}"/>`;
+let gid=0;
+const FR={
+ panel(w,h){const g='zk'+ ++gid;return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--zk-pan2)"/><stop offset="1" stop-color="var(--zk-pan)"/></linearGradient></defs><polygon points="${notch(1,1,w-2,h-2,12)}" fill="url(#${g})" stroke="var(--zk-ln)" stroke-width="1.4"/><polygon points="${notch(6,6,w-12,h-12,9)}" fill="none" stroke="var(--zk-ln2)" stroke-width="1"/>`+[[7,7],[w-7,7],[7,h-7],[w-7,h-7]].map(([x,y])=>dia(x,y,4.5,'var(--zk-ln)')).join('')+`<path d="M${w/2-40},1.5H${w/2-8}M${w/2+8},1.5H${w/2+40}" stroke="var(--zk-ln)" stroke-width="3"/>${dia(w/2,2,6,'var(--zk-ln)')}${dia(w/2,2,2.5,'var(--zk-pan)')}`},
+ port(w,h){const g='zp'+ ++gid;return `<defs><radialGradient id="${g}" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="var(--zk-pan2)"/><stop offset="1" stop-color="var(--zk-pan3)"/></radialGradient></defs><polygon points="${notch(1,1,w-2,h-2,7)}" fill="url(#${g})" stroke="var(--zk-ln)" stroke-width="1.4"/><polygon points="${notch(4,4,w-8,h-8,5)}" fill="none" stroke="var(--zk-ln2)" stroke-width="1"/>`}
+};
+const ro=new ResizeObserver(es=>es.forEach(e=>rysuj(e.target)));
+function rysuj(el){const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;let s=el.querySelector(':scope>svg.fr');if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','fr');el.prepend(s)}s.setAttribute('width',w);s.setAttribute('height',h);s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=FR[el.dataset.fr](w,h)}
+
+/* rozmowa przykładowa */
+const MP={'neutralna':'neutralna','gniew':'gniew','kpina':'kpina','ból':'bol','śmiech':'smiech','zaskoczenie i strach':'zaskoczenie'};
+const brM=i=>{for(let j=i;j>=0;j--)if(KROKI[j].k===B)return KROKI[j].mina;return 'neutralna'};
+const brI=(i,d)=>`brunon/brunon-${MP[brM(i)]}${d?'-duze':''}.png`;
+const B={imie:'Brunon Żelazny',img:''},G={imie:'Zbyszko',img:'img/giermek_bust.png'};
+const KROKI=[
+ {k:B,mina:'kpina',t:'Patrzcie no, chłopaczek z mieczem pana. A gdzie sam pan? Zgubił się w lesie?'},
+ {k:G,mina:'gniew',t:'Dobromir jest niedaleko. Zejdź z drogi, Brunonie.'},
+ {k:B,mina:'śmiech',t:'Niedaleko! Słyszeliście, chłopy? Niedaleko!'},
+ {k:B,mina:'gniew',t:'Dość gadania. Rzucaj sakwę albo rozpłaszczę cię jak żabę.',odp:[['Rzuć sakwę i odejdź.','Tracisz 12 monet'],['„Spróbuj, jeśli się odważysz.”','Walka z Brunonem'],['„Kto ci zapłacił za tę zasadzkę?”','Koncentracja 3']]},
+ {k:B,mina:'zaskoczenie i strach',t:'Ty… skąd o tym wiesz? Gadaj, kto ci powiedział!'}];
+const W=[
+ {id:'A',naz:'A. Kuta tablica',pod:'ewolucja dzisiejszego okna',
+  plus:['Najmniejsza zmiana: logika v45 (jedna kwestia, lista odpowiedzi, Wstecz i Dalej) zostaje.','Popiersie mówiącego, także Zbyszka, w złotej oprawie jak slot.','Najmniej zasłania mapę.'],
+  minus:['Popiersie 96×112 obok tekstu zabiera szerokość, więc długie kwestie łamią się w wiele linii.','Mina jest mała; na telefonie różnica między neutralną a kpiną może ginąć.','Nie widać, z kim się rozmawia, gdy mówi giermek.']},
+ {id:'B',naz:'B. Naprzeciw',pod:'obie twarze, mówi ta jasna',
+  plus:['Widać obie strony i obie reakcje naraz; rozmowa wygląda jak scena.','NPC i wrogowie są już zwróceni w lewo, więc patrzą na giermka.','Tabliczka z imieniem wskazuje strzałką, kto mówi.'],
+  minus:['Potrzebny też arkusz min Zbyszka i najlepiej w każdym ubiorze (EQ zmienia wygląd).','Okno jest najwyższe albo popiersia wchodzą na mapę.','Podobny układ odrzuciłeś w v45 (wariant B), choć wtedy bez min.']},
+ {id:'C',naz:'C. Popiersie nad ramą',pod:'duża twarz rozmówcy',rek:1,
+  plus:['Mina 1,5 raza większa niż dziś, dobrze czytelna na telefonie.','Tekst ma całą szerokość okna, więc okno nie rośnie.','Kwestie giermka z małą twarzą z karty: na start wystarczą miny NPC.'],
+  minus:['Popiersie zasłania prawy dół mapy (przyciski przybliżenia i kompasu są i tak wygaszone w rozmowie).','Potrzebny kadr 144×168, większy niż w planie karty (wciąż ok. 2,6 px obrazu na piksel gry).','W poziomie popiersie stoi nad prawym krańcem okna, trzeba pilnować, by nie weszło na HUD.']}];
+let uklad='pion',motyw='jasny';const stan={A:0,B:0,C:0},wyb={};
+function html(w){const s=KROKI[stan[w.id]],ost=stan[w.id]===KROKI.length-1,odp=s.odp&&!wyb[w.id]?s.odp:null;
+ const mina=s.k===B?`<span class="mina" title="wstawiona mina Brunona">mina: ${E(s.mina)}</span>`:'';
+ const kw=`<p class="kw">${E(s.t)}</p>`;
+ const lista=odp?`<div class="odp">${odp.map((o,i)=>`<button type="button" data-o="${i}"><i>${i+1}</i><span>${E(o[0])}<small>${E(o[1])}</small></span></button>`).join('')}</div>`:'';
+ const nav=`<div class="nav"><button type="button" data-n="-1" ${stan[w.id]?'':'disabled'}>‹ Wstecz</button><span>${stan[w.id]+1} / ${KROKI.length}</span>${odp?'<button disabled>Dalej ›</button>':`<button type="button" class="dalej" data-n="1">${ost?'Zakończ':'Dalej ›'}</button>`}</div>`;
+ if(w.id==='A')return `<div class="okno" data-fr="panel"><div class="tresc"><div class="port" data-fr="port"><img alt="${E(s.k.imie)}" src="${s.k===B?brI(stan[w.id]):s.k.img}"></div><div class="kol"><div class="imie">${E(s.k.imie)}${mina}</div>${kw}</div></div><div style="padding:0 20px 14px">${lista}${nav}</div></div>`;
+ if(w.id==='B'){const gm=s.k===G;return `<div class="okno" data-fr="panel"><div class="glowy"><div class="port ${gm?'':'cicho'}" data-fr="port"><img alt="Zbyszko" src="${G.img}" style="transform:scaleX(1)"></div><div class="port ${gm?'cicho':''}" data-fr="port"><img alt="Brunon" src="${brI(stan[w.id])}"></div></div><div class="tresc"><div class="kto"><span class="tabl">${gm?'‹ ':''}${E(s.k.imie)}${gm?'':' ›'}</span>${mina}</div>${kw}${lista}${nav}</div></div>`}
+ const gm=s.k===G;
+ return `<img class="wielkie ${gm?'cicho':''}" alt="Brunon" src="${brI(stan[w.id],1)}"><div class="okno" data-fr="panel"><div class="wst">${E(s.k.imie)}</div><div class="tresc"><div class="rzad">${gm?`<img class="twarz" alt="" src="${G.img}">`:''}<div style="flex:1">${mina}${kw}</div></div>${lista}${nav}</div></div>`;
+}
+function rysujWar(){
+ document.body.classList.toggle('poz',uklad==='poz');document.body.classList.toggle('ciemny',motyw==='ciemny');
+ const tlo=`img/g-${uklad==='poz'?'poz':'pion'}-${motyw==='ciemny'?'c':'j'}.jpg`;
+ document.getElementById('warianty').innerHTML=W.map(w=>`<article class="wariant"><h2>${E(w.naz)}<small>${E(w.pod)}</small>${w.rek?'<span class="rek">Polecam</span>':''}</h2><div class="ramka" data-w="${w.id}"><div class="dev gra ${w.id}" style="background-image:url(${tlo})">${html(w)}</div></div><div class="zalety"><div class="plus"><b>Zalety</b><ul>${w.plus.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div><div class="minus"><b>Wady</b><ul>${w.minus.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div></div></article>`).join('');
+ skaluj();ramki();
+}
+function ramki(){document.querySelectorAll('[data-fr]').forEach(el=>{ro.observe(el);rysuj(el)})}
+function skaluj(){const dw=uklad==='poz'?900:420,dh=uklad==='poz'?420:840;document.querySelectorAll('.ramka').forEach(r=>{const s=Math.min(1,r.clientWidth/dw);r.style.height=dh*s+'px';r.firstElementChild.style.transform=`scale(${s})`})}
+const rr=new ResizeObserver(skaluj);rr.observe(document.getElementById('warianty'));
+function odswiez(id){const w=W.find(x=>x.id===id);const d=document.querySelector(`.ramka[data-w="${id}"] .dev`);d.innerHTML=html(w);ramki()}
+document.getElementById('warianty').addEventListener('click',e=>{const r=e.target.closest('.ramka');if(!r)return;const id=r.dataset.w;const n=e.target.closest('[data-n]'),o=e.target.closest('[data-o]');
+ if(n){const v=+n.dataset.n;if(v>0&&stan[id]===KROKI.length-1){stan[id]=0;wyb[id]=0}else{stan[id]=Math.max(0,Math.min(KROKI.length-1,stan[id]+v));if(v<0&&stan[id]<3)wyb[id]=0}odswiez(id)}
+ else if(o){wyb[id]=1;stan[id]=KROKI.length-1;odswiez(id)}});
+document.querySelector('.ster').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u){uklad=b.dataset.u;document.querySelectorAll('[data-u]').forEach(x=>x.classList.toggle('on',x===b))}if(b.dataset.m){motyw=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))}rysujWar()});
+rysujWar();
+}
+</script>
+</body>
+</html>
