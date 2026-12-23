@@ -273,10 +273,10 @@ Decyzje Arka (22.12, 20:19), wdrożone w v60.0:
 1. **Kij wypada.** Zestaw startowy: miecz treningowy, łatana tunika, portki, trzewiki, pas z dwiema flaszkami i nóż jako broń podręczna (nowe miejsce „Podręczna” w ekwipunku).
 2. **Do juków wszystko po Dobromirze poza tarczą**: miecz, hełm i napierśnik. Dobromir ciężko rani Brunona, ale ten **ucieka z tarczą mistrza**. Tarcza Rodu leży przy Brunonie w jego obozie, obok kielicha. Propozycja z 3.2 (kolczuga i hełm w grobie) odpada; krok 5 linii rodziny (napierśnik u Gniewosza) zostaje.
 
-Pytania z 23.12 (samouczek 2.4a), z rekomendacją:
-3. **Opatrunek zatrzymuje krwawienie, ale życie zostaje niskie, a rana otwiera się znów przy Brunonie.** Rekomendacja: tak. Inaczej leczenie po wilkach zniosłoby osłabienie przed napadem.
-4. **Czy w karcie Dobromira można zmieniać jego ekwipunek?** Rekomendacja: nie. Karta pokazuje jego rzeczy i efekty, a z juk można tylko brać przedmioty (opatrunek, prowiant). Przebieranie zostaje dla giermka.
-5. **Co jeszcze wiozą juki Chabra na start?** Rekomendacja: 2 opatrunki, prowiant na dwa dni, derka. Księga jest przy Dobromirze, a po jego śmierci w sakwie giermka (jak dziś).
+Decyzje Arka z 23.12 (samouczek 2.4a), wszystkie trzy rekomendacje przyjęte („3× tak”):
+3. **Opatrunek zatrzymuje krwawienie, ale życie zostaje niskie, a rana otwiera się znów przy Brunonie.** **Tak.** Inaczej leczenie po wilkach zniosłoby osłabienie przed napadem.
+4. **Czy w karcie Dobromira można zmieniać jego ekwipunek?** **Nie.** Karta pokazuje jego rzeczy i efekty, a z juk można tylko brać przedmioty (opatrunek, prowiant). Przebieranie zostaje dla giermka.
+5. **Co jeszcze wiozą juki Chabra na start?** **2 opatrunki, prowiant na dwa dni, derka.** Księga jest przy Dobromirze, a po jego śmierci w sakwie giermka (jak dziś).
 
 Uwaga: grafika Arka z 23.12 ma okrągłą tarczę, a w kodzie i w `OREZ.md` Tarcza Rodu jest trójkątna (herbowa). Wątek grafik prologu (PR #73) przyjął okrągłą; przy wdrażaniu poprawić kod i `OREZ.md`.
 
