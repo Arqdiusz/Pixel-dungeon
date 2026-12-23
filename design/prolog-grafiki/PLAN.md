@@ -36,6 +36,7 @@ Wersja 3 dostosowuje plan do metody z wątków giermka (`design/giermek/karta/`,
 | Krok | Obraz | Format | Wejścia | Uwagi |
 |---|---|---|---|---|
 | **D1** | Dobromir | pion 3:4 | `wzor_dobromir`, `giermek_tunika` | poza jak giermek: miecz w dłoni opuszczony, tarcza w drugiej dłoni (Arek 23.12) |
+| E1–E4 | Rzeczy Dobromira jako EQ (sekcja 3a) | różne | `dobromir` | po K1 albo kiedy wygodnie |
 | **W1** | Wilk szary | poziom 4:3 | `wzor_wilk` | baza dla W2–W4 |
 | **W2** | Basior | poziom 4:3 | `wilk_szary` | szef watahy |
 | **K1** | Kupiec Wojciech | pion 3:4 | `giermek_tunika`, `arkusz_stylu` | ten sam w prologu i w Brzezinach |
@@ -49,6 +50,44 @@ Wersja 3 dostosowuje plan do metody z wątków giermka (`design/giermek/karta/`,
 | kod | chibi Dobromira, kupca; mini wilki i Basior; wóz na mapie (na boku i postawiony, z koniem) | | | po D1, W1, K1 |
 
 Później (P3): ikony miecza Dobromira, tarczy z herbem, sztyletu, księgi i trofeum Basiora (talizman); Dobromir konno; ksiądz Mateusz (osobny wątek, gdy przyjdzie kolej na Brzeziny).
+
+## 3a. Rzeczy Dobromira jako EQ (Arek 23.12)
+
+Po śmierci Dobromira do juków jadą **miecz, hełm i zbroja**, a **tarcza** wraca później z obozu Brunona. Wszystkie cztery to przedmioty w EQ giermka, więc każda potrzebuje grafiki samej rzeczy (`EQ_<rzecz>`: ikona i karta przedmiotu), wyjętej z obrazu `dobromir`, żeby wyglądała dokładnie jak na mistrzu.
+Na giermku (warstwa karty, `giermek_<rzecz>`) pojawiają się dopiero **po przekuciu u Gniewosza**, bo są na niego za duże. Te warstwy robi wątek giermka (`design/giermek/karta/`) według tamtej metody, ze wzorem `EQ_<rzecz>` stąd.
+
+**Zbroja = to, co widać na Dobromirze:** kolczuga z kapturem kolczym i spłowiała niebieska tunika z herbem. W kodzie nazywa się dziś „Napierśnik Pana Dobromira” (`armor_d`); propozycja: zmienić nazwę na „Zbroja Pana Dobromira”, bo napierśnika na grafice nie ma.
+
+| Krok | Rzecz | Wejście | Zapisz jako |
+|---|---|---|---|
+| E1 | miecz | `dobromir` | `EQ_miecz_dobromira` |
+| E2 | tarcza z herbem | `dobromir` | `EQ_tarcza_dobromira` |
+| E3 | hełm z nosalem | `dobromir` | `EQ_helm_dobromira` |
+| E4 | zbroja (kolczuga + tunika z herbem) | `dobromir` | `EQ_zbroja_dobromira` |
+
+### E1. Miecz Dobromira
+Dołącz do Gemini: `dobromir` · Zapisz jako: `EQ_miecz_dobromira`
+```text
+Remove the knight completely: his head, beard, helmet, mail, surcoat, belt, legs, boots, hands and the shield. Keep only his long sword exactly as it is: the same pixels, the same blade, crossguard, grip and round pommel, the same size and the same angle. Where his gloved hand was holding the grip, draw the rest of the leather-wrapped grip so the whole sword is complete. Flat plain medium-grey background everywhere else. The whole sword has a clear, continuous, dark outline (near-black, one pixel thick) so the steel never blends into the grey. Hard pixel edges, no anti-aliasing, no blur, no shadow.
+```
+
+### E2. Tarcza Dobromira
+Dołącz do Gemini: `dobromir` · Zapisz jako: `EQ_tarcza_dobromira`
+```text
+Remove the knight completely: his head, beard, helmet, mail, surcoat, belt, legs, boots, hands and the sword. Keep only his round blue-and-gold shield exactly as it is: the same pixels, the same pattern, iron rim, rivets, iron boss and scratches, the same size and the same angle. Where his arm and the sword covered the shield, complete the blue-and-gold pattern and the rim. Flat plain medium-grey background everywhere else. The whole shield has a clear, continuous, dark outline (near-black, one pixel thick). Hard pixel edges, no anti-aliasing, no blur, no shadow.
+```
+
+### E3. Hełm Dobromira
+Dołącz do Gemini: `dobromir` · Zapisz jako: `EQ_helm_dobromira`
+```text
+Remove the knight completely: his face, beard, mail coif, surcoat, mail, belt, legs, boots, hands, the sword and the shield. Keep only his conical iron helmet with the nose guard and the rivets exactly as it is: the same pixels, the same size and the same angle. Where his face and head were visible under the helmet, draw the dark inside of the helmet in darker shades of its own iron color. Flat plain medium-grey background everywhere else. The whole helmet has a clear, continuous, dark outline (near-black, one pixel thick) so the iron never blends into the grey. Hard pixel edges, no anti-aliasing, no blur, no shadow.
+```
+
+### E4. Zbroja Dobromira
+Dołącz do Gemini: `dobromir` · Zapisz jako: `EQ_zbroja_dobromira`
+```text
+Remove the knight's body completely: his head, face, beard, helmet, hands, legs, boots, and also the sword and the shield. Keep only his armor exactly as it is: the mail coif lying open around the neck opening, the mail shirt with the mail sleeves, the faded dark-blue surcoat with the gold trim, the gold emblem and the patches, and the brown leather belt, all with the same pixels, the same position, the same size and the same shape, as if the armor stood empty on its own. Where his body was visible through the openings (the neck and face opening, the ends of the sleeves, the hem), draw the inside of the armor in darker shades of its own colors. Where the sword and the shield covered the armor, complete the mail and the surcoat. Flat plain medium-grey background everywhere else. The whole armor has a clear, continuous, dark outline (near-black, one pixel thick) so the mail never blends into the grey. Hard pixel edges, no anti-aliasing, no blur, no shadow.
+```
 
 ## 3. Prompty
 
