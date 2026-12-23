@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ustawia nowy znacznik ?v=RRRRMMDDGGMM na wszystkich plikach JS/CSS w game.html.
+"""Ustawia nowy znacznik ?v=RRRRMMDDGGMM na wszystkich plikach JS/CSS w game.html i index.html.
 
 Uruchom przed każdym wdrożeniem (commit + push), żeby przeglądarki graczy
 pobrały świeże pliki zamiast trzymać stare w pamięci podręcznej.
@@ -30,5 +30,6 @@ text = re.sub(title_re, lambda m: '<title>Ostatnia droga — ' + num + '</title>
 page.write_text(text, encoding='utf-8')
 idx = root / 'index.html'
 it = idx.read_text(encoding='utf-8')
+it = re.sub(r'((?:src|href)="assets/(?:js|css)/[^"?]+)(\?v=[^"]*)?"', lambda m: m.group(1) + '?v=' + stamp + '"', it)
 idx.write_text(re.sub(title_re, lambda m: '<title>Ostatnia droga — ' + num + '</title>', it), encoding='utf-8')
 print(f'game.html: {n} plików oznaczonych ?v={stamp}, wersja {num}')

@@ -50,5 +50,6 @@
   });
   fit();
   // Adres gry z właściwym układem od pierwszej klatki (bez błysku pionu przy starcie w poziomie).
-  frame.src = 'game.html' + (cur ? '?poziom=1' : '');
+  // ?t=… : bez tego przeglądarka potrafi trzymać stary game.html (a w nim starą wersję), nawet po twardym odświeżeniu strony.
+  frame.src = 'game.html?t=' + Date.now() + (cur ? '&poziom=1' : '');
 })();

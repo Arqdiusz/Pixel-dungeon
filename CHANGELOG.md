@@ -5,13 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v61.4 — Okno rozmowy C z dużymi portretami ✅
+## v61.5 — Okno rozmowy C z dużymi portretami ✅
 
 **Data:** 2026-12-23
 
 Okno rozmowy ma duże popiersia nad ramą: giermek po lewej, rozmówca po prawej, mówiący jaśniej, drugi przygaszony. Miny działają dla giermka, Dobromira, Brunona i kupca Wojciecha; reszta postaci ma na razie stary mały rysunek w tym samym miejscu, aż dojdą ich portrety.
 
 ---
+
+## v61.4 — Świeża wersja po wdrożeniu ✅
+
+**Data:** 2026-12-23
+
+`viewport.js` otwierał ramkę gry pod stałym adresem `game.html`, więc przeglądarka mogła pokazywać starą wersję z pamięci. Teraz adres ma znacznik czasu, a `bump-version.py` stempluje też pliki w `index.html`.
 
 ## v61.3 — Prolog: poprawki fabularne po audycie ✅
 
