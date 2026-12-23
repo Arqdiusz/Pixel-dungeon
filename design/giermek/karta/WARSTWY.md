@@ -124,3 +124,5 @@ Przeszywanica: `EQ_przeszywanica` (Gemini usuwa postać z `giermek_przeszywanica
 **Decyzja 23.12, 07:40 (Arek): torsy robimy metodą `_przod`.** `giermek_<rzecz>` (tylko źródło) → `EQ_<rzecz>` (ikona) → `EQ_<rzecz>_przod` (warstwa; Arek wycina tło, ja zgarniam do siatki i sprawdzam). Gemini bywa nadgorliwy: w kaftanie usunął też koszulę widoczną między połami pod pasem, choć to przód. Takie miejsca uzupełniam pikselami z `EQ_<rzecz>` (obie wersje trafiają w siebie 0,0). Kaftan: `warstwy/kaftan.png`, `eq/kaftan.png`, podgląd `podglad/karta-kaftan.png`.
 
 **Zmiana wyglądu postaci:** twarz, włosy, zarost = osobne warstwy, ubiór zostaje; kolor skóry = przemalowanie paletą; zmiana sylwetki lub pozy = wszystkie warstwy ubioru od nowa. Obecna sylwetka ma być ostateczna.
+
+**Kożuszek (23.12, 07:55):** z `EQ_kozuszek_przod` Gemini zostawił tylny brzeg kołnierza na szyi; usunięty tam, gdzie na `giermek_kozuszek` widać skórę szyi (tylko y<120). Warstwa `warstwy/kozuszek.png`, ikona `eq/kozuszek.png`, podgląd trzech torsów `podglad/karta-trzy-torsy.png`.
