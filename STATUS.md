@@ -57,7 +57,7 @@ Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na z
 
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
-**Grafiki prologu** (`design/prolog-grafiki/PLAN.md`, 23.12): gotowe Dobromir, wilk szary, Basior, Kupiec Wojciech (karta i 6 min). Gotowe też miny Dobromira i Dobromir ranny. Czekają: Wadera, Siwy, tła, szeroki zamach, rzeczy Dobromira do EQ, Chaber (C1–C2), mini chibi i wóz na mapie.
+**Grafiki prologu** (`design/prolog-grafiki/PLAN.md`, 23.12): gotowe Dobromir, wilk szary, Basior, Kupiec Wojciech (karta i 6 min). Gotowe też miny Dobromira i Dobromir ranny. Gotowa też Wadera. Czekają: Siwy, tła, szeroki zamach, rzeczy Dobromira do EQ, Chaber (C1–C2), mini chibi i wóz na mapie.
 **Prolog v2 jako samouczek** (`design/PROLOG.md`): kraina 1 w grze (v60.0). Następne: napad Brunona z bronią podręczną i okazją, wybór startowy, juki, „Stare graty” (kroki z sekcji 7); grafiki w osobnych wątkach (sekcja 6); plansze krain prologu: `design/kraina-prologu/`.
 
 **Karta postaci: format obrazów** (22.12, projekt bez zmian w grze): `design/KARTA-POSTACI.md`, artefakt [Karta postaci: format i prototyp](https://claude.ai/artifact/D3wzwzq6hDj2vEVLvnegL7). Propozycja: wszystkie karty 9:16, siatka 216×384, stopy y = 370, giermek 264 px, górne 24 px do ucięcia, popiersie 96×112 i twarz 36×36 z tej samej karty. Czeka na decyzję Arka (sekcja 8); potem dopasować prompty w PR #73, #74, #75.
