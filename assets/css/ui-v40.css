@@ -308,3 +308,14 @@ body.v40 #fsNote button{flex:none;margin-left:auto;min-height:32px;padding:4px 1
 @keyframes hold40{from{--p:0}to{--p:100}}
 @media (prefers-reduced-motion:reduce){.hold40{animation:none;--p:100;opacity:.6}}
 body.v39 .ax39.pressing{transform:scale(.94);transition:transform .45s}
+/* v60.8: wybór broni i zbroi po zbirach (wybor-v60.js); poświata szara = cudzy sprzęt */
+.wyb60grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html.poziom .wyb60grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wyb60{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto auto;column-gap:8px;row-gap:2px;align-items:start;text-align:left;padding:8px!important;background:var(--parch2)!important;border:1px solid var(--line)!important;border-radius:2px;color:var(--ink)!important;min-height:0!important;height:auto!important;font:inherit}
+.wyb60ic{grid-row:1/4;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);box-shadow:0 0 8px 1px color-mix(in srgb,var(--mut) 45%,transparent);background:var(--onbg-bg)}
+.wyb60ic svg{width:46px;height:46px}
+.wyb60 b{font:700 15px 'Alegreya Sans',sans-serif}
+.wyb60 small{font:400 13px/1.25 'Alegreya Sans',sans-serif;color:var(--mut)}
+.wyb60 .chips40{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.wyb60 .ch40{font-size:12px;padding:1px 5px}
+.wyb60[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:-1px;background:color-mix(in srgb,var(--gold) 14%,var(--parch2))!important}

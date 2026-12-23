@@ -5,6 +5,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v60.8 — Prolog: tarcza u Mateusza, okazja w napadzie Brunona, wybór broni po zbirach ✅
+
+**Data:** 2026-12-23
+
+Kroki 2, 5 i część 1 i 6 z `design/PROLOG.md` (sekcja 7).
+- **Mateusz i tarcza** (`mateusz-v48.js`): tarcza wraca dopiero z obozu Brunona, więc ksiądz rozpoznaje ją przy oddaniu kielicha („Stój. Kielich… i ta tarcza. Skąd ją masz?”), wybór bez skutków, potem zwykłe oddanie. Pierwsza rozmowa zapowiada: Brunon wrócił do obozu „z cudzą tarczą”.
+- **Napad Brunona** (`world-1.js`): czterech zbirów z różną bronią: pałka, kord, siekiera, włócznia (te same do wyboru po prologu). Wygląd broni z `e.bron` (`personOf()` w `chars-v39.js` i `chars-cialo.js`).
+- **Broń podręczna i okazja** (`okazja-v60.js`, `design/OREZ.md` 1.5): po udanym parowaniu wróg jest odsłonięty, przycisk noża lub sztyletu świeci, kronika podpowiada. Pchnięcie bez utraty tury, za STA (nóż 3, sztylet 4), raz na walkę, gaśnie z końcem tury. Obrażenia tymczasowo 50% (nóż) i 60% (sztylet) zwykłego ataku. Dobromir ma sztylet; w napadzie pierwsze trafienie w jego gardę jest zawsze sparowane (lekcja). Przycisk także w siodle. Ten sam mechanizm działa dla noża giermka po prologu.
+- **Wybór broni i zbroi po zbirach** (`wybor-v60.js`): zamiast losowego łupu z `rycerz-v47.js` ekran z czterema broniami i trzema zbrojami-szmatami (przeszywanica z dziurami, skórzany kubrak, zgrzebna kapota z kapturem), także po „Pomiń samouczek”. Wszystko **cudze**: −20% do statystyk (`it.cudzy`, `factor()` w `items-v40.js`), w karcie przedmiotu „cudzy: −20%, dopasuje rzemieślnik”. Miecz treningowy i stara tunika jadą jako przedmioty fabularne, nóż zostaje. Po wyborze otwiera się Ekwipunek z podpowiedzią. Ikony broni na razie z `Chars39.itemSVG` (kord rysowany jak krótki miecz), na grafiki z PR #73–#75 jest miejsce.
+- `tools/test-gra.py` wybiera sprzęt po pominięciu samouczka (`Wybor60.wybierz()`): 30/30. Zrzuty pion/poziom, jasny/ciemny, zero błędów w konsoli.
+
 ## v60.7 — Samouczek w prologu: karta Dobromira, juki Chabra i opatrunek ✅
 
 **Data:** 2026-12-23

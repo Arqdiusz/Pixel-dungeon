@@ -183,10 +183,11 @@
   const baseStr = (a = S.p) => (a.base.str || 0) + sum2(effects('str', a));
   const lockedLvl = (it, a = S.p) => (it.lvl || 1) > (a.level || 1);
   const missStr = (it, a = S.p) => Math.max(0, (it.str || 0) - baseStr(a));
-  const factor = (it, a = S.p) => Math.max(0, 1 - .25 * missStr(it, a));
+  // v60.8: cudzy sprzęt (łup po zbirach, design/OREZ.md 1.4) działa o 20% słabiej, dopóki rzemieślnik go nie dopasuje.
+  const factor = (it, a = S.p) => Math.max(0, 1 - .25 * missStr(it, a)) * (it && it.cudzy ? 0.8 : 1);
   function eff(it, a = S.p) {
     const f = a === S.p ? factor(it, a) : 1, out = {};
-    for (const [k, v] of Object.entries(it.stats || {})) out[k] = v > 0 ? Math.floor(v * f) : v;
+    for (const [k, v] of Object.entries(it.stats || {})) out[k] = v > 0 ? Math.max(it.cudzy ? 1 : 0, Math.floor(v * f)) : v;
     return out;
   }
   function activeSets(a = S.p, eq = a.eq) {

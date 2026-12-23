@@ -50,6 +50,8 @@ def skip_intro(page, frame):
         btn.click()
         page.wait_for_timeout(150)
     frame.evaluate("try { closeDialog(); } catch (e) {}")
+    # v60.8: po pominięciu samouczka wybór broni i zbroi po zbirach (wybor-v60.js)
+    frame.evaluate("try { S.scene = null; if (window.Wybor60) Wybor60.wybierz(); closeDialog(); } catch (e) {}")
     page.wait_for_timeout(300)
 
 

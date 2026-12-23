@@ -160,6 +160,7 @@
     if (ctx.from === 'belt') sub = 'w pasie';
     if (ctx.from === 'juki') sub = 'w jukach przy siodle';
     if (ctx.from === 'drop') sub = (sub ? sub + ' · ' : '') + 'w worku';
+    if (gear && it.cudzy) sub = (sub ? sub + ' · ' : '') + 'cudzy: −20%, dopasuje rzemieślnik';
     let h = `<div class="ic40Head"><div class="ic40Icon r${r}">${C.itemSVG(it, gear && it.slot === 'weapon' ? 'slot' : 'tile')}</div><div class="ic40Name"><span class="c39Kicker" style="color:${RC(r)}">${kicker}</span><h3 class="c39Title" style="color:${r >= 1 ? RC(r) : '#2b1d12'}">${esc(it.name)}${it.qty > 1 ? ' <small>×' + it.qty + '</small>' : ''}</h3>${sub ? `<p class="c39Sub">${esc(sub)}</p>` : ''}</div></div>`;
     if (gear) {
       const lk = I.lockedLvl(it),

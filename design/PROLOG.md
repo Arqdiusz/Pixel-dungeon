@@ -239,13 +239,13 @@ Każdy krok to osobna wersja (bump, CHANGELOG, testy, zero błędów w konsoli, 
 | Krok | Co | Pliki (dziś) | Zależy od |
 |---|---|---|---|
 | 0 | Odpowiedzi Arka na pytania z sekcji 9 | — | — |
-| 1 | Poziomy 0–3 i „cudzy” (−20%, szara poświata) dla całego sprzętu; nowe bronie startowe (nóż, kord, pałka, siekiera, włócznia) i zbroje-szmaty; przedmioty fabularne (nie do sprzedania) | `items-v40.js`, `eq-v40.js`, `theme.css` (`--rar0…4`) | 0 |
-| 2 | Broń podręczna: miejsce w EQ, przycisk w walce, **okazja** (odsłona po parowaniu, monit, raz na walkę) | `combat.js`, `turnbased-v38.js`, `eq-v40.js` | 1 |
+| 1 | Częściowo v60.8: „cudzy” (−20%, `it.cudzy`) dla łupu po zbirach i zbroje-szmaty; dalej: poziomy 0–3 i poświata dla całego sprzętu. Poziomy 0–3 i „cudzy” (−20%, szara poświata) dla całego sprzętu; nowe bronie startowe (nóż, kord, pałka, siekiera, włócznia) i zbroje-szmaty; przedmioty fabularne (nie do sprzedania) | `items-v40.js`, `eq-v40.js`, `theme.css` (`--rar0…4`) | 0 |
+| 2 | ✅ v60.8 (`okazja-v60.js`; użycie za turę, „unik” i „dobicie” później). Broń podręczna: miejsce w EQ, przycisk w walce, **okazja** (odsłona po parowaniu, monit, raz na walkę) | `combat.js`, `turnbased-v38.js`, `eq-v40.js` | 1 |
 | 3 | Efekt krwawienia, Basior i jego ucieczka; przepisana scena wilków (2.3–2.4) na nowej mapie krainy 1 (zrobione w v60.0) | `world-1.js`, `story.js`, `init-01.js` (`TYPES`), `combat.js` | — |
 | 3a | ✅ v60.7. Samouczek 2.4a: karta Dobromira z efektami, jego ekwipunek i juki przy Chabrze w prologu, przedmiot Opatrunek | `eq-v40.js`, `items-v40.js` (`jukiAccess`, `horseNear`), `prolog-v60.js` | 3 |
 | 4 | Kupiec Wojciech na trakcie, wóz, ukryta flaga i zniżka w Brzezinach (2.5) | `story.js`, `world-1.js`, `rodzina-v50.js` (ceny kupca) | grafiki K1–K2 (zastępstwa na start) |
-| 5 | Napad Brunona: czterech zbirów z bronią do wyboru, sztylet Dobromira, podpowiedzi parowania i okazji, krwawienie zamiast bełtu (2.6) | `world-1.js`, `story.js`, `combat.js` | 2, 3 |
-| 6 | Nowy start giermka i strój Dobromira (3.1–3.2); ekran wyboru broni i zbroi; miecz treningowy i tunika do juków; do juków tylko miecz i tarcza pana; wariant „Pomiń samouczek” (2.7–2.10). Zastępuje `rycerz-v47.js` | `ui.js` (`freshState`), `story.js`, nowy plik zamiast `rycerz-v47.js` | 1, 5 |
+| 5 | ✅ v60.8. Napad Brunona: czterech zbirów z bronią do wyboru, sztylet Dobromira, podpowiedzi parowania i okazji, krwawienie zamiast bełtu (2.6) | `world-1.js`, `story.js`, `combat.js` | 2, 3 |
+| 6 | Częściowo v60.8 (`wybor-v60.js`: ekran wyboru, miecz treningowy i tunika jako fabularne, wariant „Pomiń”; strój Dobromira i grafiki broni czekają). Nowy start giermka i strój Dobromira (3.1–3.2); ekran wyboru broni i zbroi; miecz treningowy i tunika do juków; do juków tylko miecz i tarcza pana; wariant „Pomiń samouczek” (2.7–2.10). Zastępuje `rycerz-v47.js` | `ui.js` (`freshState`), `story.js`, nowy plik zamiast `rycerz-v47.js` | 1, 5 |
 | 7 | Zadanie „Stare graty” u Gniewosza: rozbieranie i dopasowanie (4.1) | `rodzina-v50.js` albo nowy plik | 1, 6 |
 | 8 | Teksty (korekta), przeniesienie starych zapisów (jak `upgradeState41`), test prologu w `tools/test-gra.py` (sprzęt po wyborze, flaga kupca, krwawienie) | wszystkie powyżej | 1–7 |
 
@@ -280,7 +280,7 @@ Decyzje Arka z 23.12 (samouczek 2.4a), wszystkie trzy rekomendacje przyjęte (�
 
 Uwaga: grafika Arka z 23.12 ma okrągłą tarczę, a w kodzie i w `OREZ.md` Tarcza Rodu jest trójkątna (herbowa). Wątek grafik prologu (PR #73) przyjął okrągłą; przy wdrażaniu poprawić kod i `OREZ.md`.
 
-Do dopracowania: scena Mateusza z tarczą (`mateusz-v48.js`) dziś odpala się przy pierwszej rozmowie, jeśli giermek ma tarczę. Teraz tarcza wraca dopiero z obozu Brunona, więc Mateusz powinien ją rozpoznać przy oddaniu kielicha.
+Zrobione w v60.8: Mateusz rozpoznaje tarczę przy oddaniu kielicha (`mateusz-v48.js`), nie przy pierwszej rozmowie.
 
 ---
 

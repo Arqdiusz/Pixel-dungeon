@@ -228,7 +228,7 @@ function resumeScene() {
             10,
             'Rycerza nie robi tytuł. Robi go to, co zrobi, kiedy nikt mu nie każe. Prowadź.',
           );
-        else para(d, 'Masz konia, miecz treningowy, nóż i nieodczytaną księgę. Misje poznasz w rozmowach.');
+        else para(d, 'Masz konia, nóż i nieodczytaną księgę. Zaraz wybierzesz broń i zbroję po zbirach. Misje poznasz w rozmowach.');
         progress(sc.kind === 'skip' ? 'Zacznij w wiosce' : 'Jedź dalej', () => finishScene(true));
       }
     }
@@ -451,7 +451,7 @@ function resumeScene() {
       } else {
         para(
           d,
-          'Mistrz umiera. Zawijasz rzeczy mistrza w derkę i troczysz do juków. Przy jednym ze zbirów znajdujesz broń i kawałek rynsztunku. Na początek musi wystarczyć. Dosiadasz Chabra.',
+          'Mistrz umiera. Zawijasz jego rzeczy w derkę i troczysz do juków. Na trakcie zostało, co zbójom wypadło z rąk.',
         );
         para(d, 'Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.');
         para(
