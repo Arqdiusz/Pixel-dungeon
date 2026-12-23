@@ -84,13 +84,13 @@ Remove the knight completely: his head, beard, helmet, mail, surcoat, belt, legs
 ### E2. Tarcza Dobromira
 Dołącz do Gemini: `dobromir` · Zapisz jako: `EQ_tarcza_dobromira`
 ```text
-Remove the knight completely: his head, beard, helmet, mail, surcoat, belt, legs, boots, hands and the sword. Keep only his round blue-and-gold shield exactly as it is: the same pixels, the same pattern, iron rim, rivets, iron boss and scratches, the same size and the same angle. Where his arm and the sword covered the shield, complete the blue-and-gold pattern and the rim. Flat plain medium-grey background everywhere else. The whole shield has a clear, continuous, dark outline (near-black, one pixel thick). Hard pixel edges, no anti-aliasing, no blur, no shadow.
+Using the knight's shield from this image as the design reference, draw only that round shield as a single large game item. Show it ALMOST from the front, turned only very slightly (about 10 degrees), so it reads as a round circle: its width must be at least 90 percent of its height, not a narrow ellipse. Keep the same design: the blue-and-gold quartered pattern, the gold inner ring, the iron rim with rivets, the round iron boss in the exact centre, and the scratches. Only a thin sliver of the rim's thickness is visible on one side. Keep the same pixel-art style, palette and pixel size as in the source image. The shield is centred and fills most of the canvas height. Nothing else: no knight, no arm, no sword. Flat plain medium-grey background. A clear, continuous, dark outline (near-black, one pixel thick). Hard pixel edges, no anti-aliasing, no blur, no shadow.
 ```
 
 ### E3. Hełm Dobromira
 Dołącz do Gemini: `dobromir` · Zapisz jako: `EQ_helm_dobromira`
 ```text
-Remove the knight completely: his face, beard, mail coif, surcoat, mail, belt, legs, boots, hands, the sword and the shield. Keep only his conical iron helmet with the nose guard and the rivets exactly as it is: the same pixels, the same size and the same angle. Where his face and head were visible under the helmet, draw the dark inside of the helmet in darker shades of its own iron color. Flat plain medium-grey background everywhere else. The whole helmet has a clear, continuous, dark outline (near-black, one pixel thick) so the iron never blends into the grey. Hard pixel edges, no anti-aliasing, no blur, no shadow.
+Using the knight's helmet from this image as the design reference, draw only that helmet as a single large game item. Keep the same design: the conical iron helmet with the nose guard, the brow band, the ridge strips, the rivets, the dents and rust spots. Show it in a slight three-quarter view, turned to the RIGHT like in the source image. No head and no mail coif; inside the helmet, under the rim, only the dark inside of the iron. Keep the same pixel-art style, palette and pixel size as in the source image. The helmet is centred and fills most of the canvas. Nothing else: no knight, no sword, no shield. Flat plain medium-grey background. A clear, continuous, dark outline (near-black, one pixel thick). Hard pixel edges, no anti-aliasing, no blur, no shadow.
 ```
 
 ### E4. Zbroja Dobromira
