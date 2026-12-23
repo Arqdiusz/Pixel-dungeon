@@ -142,3 +142,5 @@ Przeszywanica: `EQ_przeszywanica` (Gemini usuwa postać z `giermek_przeszywanica
 **Kaptur, wersja Arka (23.12, 14:10):** `warstwy/glowa-kaptur.png` poprawiona ręcznie przez Arka (szyja widoczna, czyste brzegi). Ostateczna.
 
 **Czepiec (23.12, 15:30, sposób Arka):** jeden obraz z dwiema wersjami obok siebie: ikona z wnętrzem (lewa) i „przód” z pustym otworem (prawa). Prawą przesunąłem na głowę łysego (dx −36, dy +1, dopasowanie do obrysu głowy). Działa bez obrazu na giermku, bo Gemini trzymał rozmiar głowy. `warstwy/glowa-czepiec.png`, `eq/czepiec.png`, `podglad/karta-czepiec.png`.
+
+**Kołpak, jeden obraz (Arek, 23.12, 15:40):** `kolpak_komplet` = łysy giermek w kołpaku + po prawej kołpak jako rzecz (ikona) + kołpak „przód” (paper doll). Postać trafia 0,0; „przód” dopasowany do kołpaka na głowie (dx −110, zgodność 95%) = warstwa `warstwy/glowa-kolpak.png`, ikona `eq/kolpak.png`. Włosy widoczne pod kołpakiem poniżej jego dolnej krawędzi. **To jest obecny sposób na każdą rzecz:** jeden prompt z łysego giermka, ja tnę na trzy części.
