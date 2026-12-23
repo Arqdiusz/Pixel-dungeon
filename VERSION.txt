@@ -1,3 +1,4 @@
+v61.6 — Zbieranie roślin z dwóch pól, znacznik nad każdą rośliną
 v61.5 — Okno rozmowy z dużymi portretami
 v61.4 — Nowa wersja gry ładuje się od razu, bez starej z pamięci przeglądarki
 v61.3 — Prolog: korekta językowa, sztylet po mistrzu, pasowanie klingą

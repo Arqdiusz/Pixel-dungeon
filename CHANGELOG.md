@@ -5,6 +5,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v61.6 — Zbieranie z dwóch pól ✅
+
+**Data:** 2026-12-23
+
+Znacznik z listkiem pojawia się nad każdą rośliną, którą można dziś zebrać lub kupić, już z odległości dwóch pól: w lesie, na łąkach i we wsi. Z tej samej odległości działa przycisk „zbierz” i dotknięcie rośliny; łowiska działają tak samo. Podskakuje znacznik tej rośliny, którą weźmie przycisk. Obrane krzaki nie mają znacznika. Przez ścianę ani płot sięgnąć się nie da. Projekt nowych ludzików, zwierząt i znaczników NPC: `design/ludziki/` (jeszcze nie w grze).
+
+---
+
 ## v61.5 — Okno rozmowy C z dużymi portretami ✅
 
 **Data:** 2026-12-23
