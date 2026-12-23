@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v60.6 — Kronika bez zaznaczania, łagodne przewijanie okien, jedna oprawa przycisków ✅
+
+**Data:** 2026-12-23
+
+Prośby Arka (zrzuty z telefonu).
+- Przytrzymanie strzałki na telefonie potrafiło zaznaczyć tekst kroniki i zablokować grę. Cały HUD ma teraz `user-select:none` i wyłączone menu długiego dotknięcia (`zlota-v57.css`).
+- Przewinięte okno (np. Ekwipunek): treść znika łagodnie pod nagłówkiem (ok. 60 px przejścia) zamiast ostrego cięcia. Maska CSS na `#dialogBody` z płynnym wejściem (`--zkf`), włączana klasą `zkPrzew` przy przewinięciu (`zlota-v57.js`); suwak przewijania zostaje w pełni widoczny. Bez zmian w rozmowie i w szerokich oknach poziomu.
+- Krzyżyk zamykania wszędzie ten sam: ośmiokąt ze złotą linią z okien także na kartach (`.c39 .x39`, karty wroga i postaci).
+- Strzałki ruchu i przyciski akcji pod oknem gry w oprawie krzyżyka: ścięte rogi i cienka złota linia (`clip-path`), wciśnięcie przyciemnia tło. Jasny i ciemny motyw, pion i poziom sprawdzone zrzutami. Test `tools/test-gra.py`: 30/30.
+
 ## v60.5 — Przybliżenie tylko ×1 i ×2 ✅
 
 **Data:** 2026-12-22
