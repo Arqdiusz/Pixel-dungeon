@@ -375,6 +375,12 @@ function resumeScene() {
           ' Starcie jest grywalne, ale ma ustalony tragiczny finał: po 3 odpowiedziach wrogów albo wcześniejszym upadku mistrza Brunon zakończy napad podstępem. Możesz pokonać pomocników i zranić Brunona — wpłynie to na jego późniejsze zdrowie. W tej scenie Brunon nie ginie.',
         'fine',
       );
+      // v60.8: lekcja parowania i okazji (okazja-v60.js)
+      para(
+        d,
+        'Obrona [E] zmniejsza obrażenia o połowę i daje szansę na parowanie. Zbir, który trafi w sparowaną klingę, odsłania bok: wtedy zaświeci przycisk sztyletu. Pchnięcie nie kosztuje tury, tylko 4 STA, i działa raz na walkę.',
+        'fine',
+      );
       progress('Osłaniaj giermka', () => finishScene());
     }
     if (sc.kind === 'farewell') {
