@@ -46,7 +46,7 @@ def linie(prof, n):
 def pola(a, przezr, wiersze):
     h, w = a.shape[:2]
     # linie siatki: ciemne (szare tło) albo nieprzezroczyste przez całą długość (tło wycięte)
-    prof = (lambda o: np.where((przezr > 0).mean(axis=o) > 0.97, 0, 255)) if przezr is not None else (lambda o: a.mean(axis=2).mean(axis=o))
+    prof = (lambda o: np.where((przezr > 0).mean(axis=o) > 0.97, 0, 255)) if przezr is not None else (lambda o: np.where((a.mean(axis=2) < 80).mean(axis=o) > 0.97, 0, 255))  # tylko linia na całej długości, nie ciemny strój
     kx = linie(prof(0), 3)
     ky = linie(prof(1), wiersze)
     xs = [(0, kx[0][0]), (kx[0][1] + 1, kx[1][0]), (kx[1][1] + 1, w)]
