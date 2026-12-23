@@ -172,6 +172,8 @@ Dołącz do Gemini: `wilk_szary` · Zapisz jako: `wilk_siwy`
 Edit this image. Keep the pixel-art style, the pixel size, the canvas, the flat medium-grey background, the side view and the facing direction (to the RIGHT) EXACTLY the same. Turn the wolf into an old, lean wolf: the same size, but bonier, with light silver-white fur, a darker grey stripe along the back, a few bare patches on the flanks, one cloudy blind eye, a slightly hunched back, head held low. Keep the whole wolf inside the canvas with a small margin. The wolf has a clear, continuous, dark outline (dark grey or near-black, one pixel thick) that separates it from the grey background, so the pale fur never blends into it; no part of the wolf is the same color as the background. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
 ```
 
+> **Arek 23.12:** osobne tła na razie odpadają. Każda karta (giermek, NPC, wrogowie) dostaje to samo drzewo (`tlo_drzewo`). T2 i T3 pominięte, `tlo_trakt` zostaje w zapasie; D3 (szeroki zamach) odłożony jako opcjonalny. Wóz na mapie powstanie z kodu.
+
 ### T1. Tło Dobromira: trakt
 Dołącz do Gemini: `tlo_drzewo` · Zapisz jako: `tlo_trakt`
 ```text
