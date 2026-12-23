@@ -117,6 +117,7 @@
   const UNIKAT = {
     sword_d: ['miecz_dobromira', 147, 113],
     shield_d: ['tarcza_dobromira', 140, 164],
+    sztylet_d: ['sztylet_dobromira', 96, 94],
     helm_d: ['helm_dobromira', 146, 154],
     armor_d: ['zbroja_dobromira', 178, 339],
     napiersnik: ['zbroja_dobromira', 178, 339],
