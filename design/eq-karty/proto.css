@@ -151,7 +151,7 @@ html.poziom .pkc{max-height:none;bottom:10px}
 html.poziom dialog#dialog.pk-zszuf #dialogBody{padding-bottom:10px!important}
 
 /* — Ekwipunek: pasek cech, ▲ na slotach, filtr, cel i wybór — */
-.pk-pasek{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:6px 0 4px;padding:5px 4px;border-top:1px solid var(--zk-ln2);border-bottom:1px solid var(--zk-ln2);background:var(--zk-pan2);position:sticky;top:0;z-index:3}
+.pk-pasek{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:6px 0 4px;padding:5px 4px;border-top:1px solid var(--zk-ln2);border-bottom:1px solid var(--zk-ln2);background:var(--zk-pan2);position:sticky;top:0;z-index:5}
 .pk-pasek span{display:flex;flex-direction:column;align-items:center;gap:0;color:var(--zk-ic);text-align:center}
 .pk-pasek small{font:700 10px 'Alegreya Sans',sans-serif;color:var(--zk-mut);text-transform:uppercase;letter-spacing:.04em}
 .pk-pasek b{font:700 15px 'Alegreya Sans',sans-serif;color:var(--zk-tx);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -190,13 +190,13 @@ body.v40 dialog#dialog.pk-eq .t40>svg{transform:scale(1.18)}
 .pkp{position:absolute;left:10px;right:10px;bottom:10px;z-index:7;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h w" "a a" "s s" "e e" "x x";gap:6px 12px;padding:14px 14px 0;background:radial-gradient(120% 70% at 50% 34%,color-mix(in srgb,var(--zk-pan2) 70%,var(--zk-pan)),var(--zk-pan) 70%);border:1px solid var(--zk-ln);box-shadow:0 0 0 3px var(--zk-pan) inset,0 0 0 4px var(--zk-ln2) inset,0 8px 30px var(--zk-lo);animation:pkc .16s ease-out}
 @media (prefers-reduced-motion:reduce){.pkp{animation:none}}
 .pkp>.pkc-x{z-index:3}
-.pkp-h{grid-area:h;padding-right:36px}
+.pkp-h{grid-area:h}
 .pkp-h h2{margin:0 0 4px;font:700 25px/1.05 'Cinzel',serif!important;letter-spacing:.02em;text-transform:none!important}
 .pkp-h h2 small{font:700 15px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
 .pkp-lin{display:flex;align-items:center;gap:8px;margin:2px 0;font:600 15px 'Alegreya Sans',sans-serif;color:var(--zk-tx)}
 .pkp-lin i{flex:1;max-width:120px;height:1px;background:linear-gradient(90deg,var(--zk-ln),transparent);position:relative}
 .pkp-lin i::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;transform:rotate(45deg);background:var(--zk-ln)}
-.pkp-wym{grid-area:w;text-align:right;font:14px 'Alegreya Sans',sans-serif;margin-top:34px}
+.pkp-wym{grid-area:w;text-align:right;font:14px 'Alegreya Sans',sans-serif}
 .pkp-wym h4,.pkp-sek h4{margin:0 0 2px;font:700 11px 'Cinzel',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--zk-mut)}
 .pkp-wym h4+*{margin-bottom:6px}
 .pkp-wym p{margin:0;font-weight:700}
@@ -233,5 +233,9 @@ html.poziom .pkp{left:10px!important;width:auto!important;grid-template-columns:
 html.poziom .pkp-art{height:100%;min-height:170px;margin:0}
 html.poziom .pkp-obr{width:120px;height:120px}
 html.poziom .pkp-art.skos .pkp-obr{width:46px;height:176px}
-html.poziom .pkp-wym{margin-top:0;padding-right:40px}
+html.poziom .pkp-wym{margin-top:0}
 html.poziom .pkp-sek{align-self:start}
+
+/* — 24.12 (Arek): bez dużego tytułu nad zakładkami; zakładka mówi, gdzie jesteśmy. Krzyżyk w rzędzie zakładek. — */
+body.v40 #dialog:is([data-view="equipment32"],[data-view="character"],[data-view="horse"]) #dialogTitle{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0!important}
+body.v40 #dialog:is([data-view="equipment32"],[data-view="character"],[data-view="horse"]) .tabs40{margin-right:52px;margin-top:0}
