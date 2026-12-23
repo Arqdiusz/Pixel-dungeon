@@ -343,7 +343,15 @@ function resumeScene() {
           'Flaszki z pasa pijesz w walce bez utraty tury. Pas ma kilka miejsc na flaszki, reszta czeka w sakwie.',
           'fine',
         );
-        para(d, 'Dobromir zaciska rzemień nad raną i otwiera księgę. Wodzi palcem po jednej stronie i szybko ją zamyka.');
+        // v60.1: samouczek 2.4a (opatrunek z juk Chabra), logika w prolog-v60.js
+        say(d, 'Giermek', -1, 'Panie, chociaż płótnem to owiń. W jukach są opatrunki.');
+        say(d, 'Pan Dobromir', 10, 'Uparty jesteś. Dobrze, przynieś.');
+        para(
+          d,
+          'Otwórz kartę Dobromira: zobaczysz w niej krwawienie. Opatrunki leżą w jukach Chabra, sięgniesz do nich, gdy koń stoi obok.',
+          'fine',
+        );
+        para(d, 'Dobromir siada na kamieniu i otwiera księgę. Wodzi palcem po jednej stronie i szybko ją zamyka.');
       } else
         para(d, 'Dobromir otwiera księgę, wodzi palcem po jednej stronie i szybko ją zamyka.');
       say(d, 'Giermek', -1, 'Co tam jest, panie?');

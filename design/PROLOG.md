@@ -242,7 +242,7 @@ Każdy krok to osobna wersja (bump, CHANGELOG, testy, zero błędów w konsoli, 
 | 1 | Poziomy 0–3 i „cudzy” (−20%, szara poświata) dla całego sprzętu; nowe bronie startowe (nóż, kord, pałka, siekiera, włócznia) i zbroje-szmaty; przedmioty fabularne (nie do sprzedania) | `items-v40.js`, `eq-v40.js`, `theme.css` (`--rar0…4`) | 0 |
 | 2 | Broń podręczna: miejsce w EQ, przycisk w walce, **okazja** (odsłona po parowaniu, monit, raz na walkę) | `combat.js`, `turnbased-v38.js`, `eq-v40.js` | 1 |
 | 3 | Efekt krwawienia, Basior i jego ucieczka; przepisana scena wilków (2.3–2.4) na nowej mapie krainy 1 (zrobione w v60.0) | `world-1.js`, `story.js`, `init-01.js` (`TYPES`), `combat.js` | — |
-| 3a | Samouczek 2.4a: karta Dobromira z efektami, jego ekwipunek i juki przy Chabrze w prologu, przedmiot Opatrunek | `eq-v40.js`, `items-v40.js` (`jukiAccess`, `horseNear`), `prolog-v60.js` | 3 |
+| 3a | ✅ v60.7. Samouczek 2.4a: karta Dobromira z efektami, jego ekwipunek i juki przy Chabrze w prologu, przedmiot Opatrunek | `eq-v40.js`, `items-v40.js` (`jukiAccess`, `horseNear`), `prolog-v60.js` | 3 |
 | 4 | Kupiec Wojciech na trakcie, wóz, ukryta flaga i zniżka w Brzezinach (2.5) | `story.js`, `world-1.js`, `rodzina-v50.js` (ceny kupca) | grafiki K1–K2 (zastępstwa na start) |
 | 5 | Napad Brunona: czterech zbirów z bronią do wyboru, sztylet Dobromira, podpowiedzi parowania i okazji, krwawienie zamiast bełtu (2.6) | `world-1.js`, `story.js`, `combat.js` | 2, 3 |
 | 6 | Nowy start giermka i strój Dobromira (3.1–3.2); ekran wyboru broni i zbroi; miecz treningowy i tunika do juków; do juków tylko miecz i tarcza pana; wariant „Pomiń samouczek” (2.7–2.10). Zastępuje `rycerz-v47.js` | `ui.js` (`freshState`), `story.js`, nowy plik zamiast `rycerz-v47.js` | 1, 5 |
