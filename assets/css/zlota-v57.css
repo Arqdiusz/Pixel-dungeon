@@ -174,3 +174,5 @@ body.v40 dialog#dialog .atakiH61 .zkLink{display:inline;min-height:0;margin:0;pa
 html.poziom .post61 .c39Fig{width:174px;height:270px}
 html.poziom .post61 .c39Tile{min-height:44px;padding:4px 10px}
 html.poziom .cechy61{gap:5px}
+/* — w poziomie sloty stoją ciasno: rzecz nie zachodzi na podpis pod spodem — */
+html.poziom body.v40 .kol61 .fr40>svg:not(.kadr61){left:0;top:0;width:100%;height:100%}
