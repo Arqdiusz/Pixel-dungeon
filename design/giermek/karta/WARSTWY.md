@@ -138,3 +138,5 @@ Przeszywanica: `EQ_przeszywanica` (Gemini usuwa postać z `giermek_przeszywanica
 **Nakrycie głowy bez osobnej twarzy (Arek, 23.12, 14:03):** nakrycie kładziemy wprost na łysą głowę z `cialo-lysy.png` (twarz jest już w ciele), bez warstwy `twarz.png` na wierzchu, bo jej owal zostawiał szarpane piksele przy żuchwie i uchu. Kolejność z nakryciem: ciało łyse → buty → tors → dłonie → nakrycie → włosy przycięte do otworu. `twarz.png` zostaje tylko na wypadek nakrycia, które musi leżeć pod twarzą (na razie żadne). Podgląd `podglad/kaptur-na-glowie.png`.
 
 **Kaptur, szyja (Arek, 23.12, 14:04):** Arek woli widoczną szyję. Z warstwy `EQ_kaptur_przod` zdjęte ciemne wnętrze tam, gdzie na `giermek_kaptur_1` widać skórę szyi i żuchwy (y 60–140), poszarpane brzegi wygładzone.
+
+**Kaptur, wersja Arka (23.12, 14:10):** `warstwy/glowa-kaptur.png` poprawiona ręcznie przez Arka (szyja widoczna, czyste brzegi). Ostateczna.
