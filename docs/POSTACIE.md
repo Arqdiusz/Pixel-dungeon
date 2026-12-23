@@ -103,7 +103,7 @@ Kolory nowych postaci (od v48) są zmiennymi `--pg-…` w `assets/css/theme.css`
 ### Giermek (postać gracza)
 
 - **Rola**: bohater, giermek Pana Dobromira. Po prologu dostaje konia, księgę i rzeczy mistrza.
-- **Statystyki startowe** (`freshState`, `S.p`): poziom 1, życie 32, stamina 28, siła 4, regeneracja 3, parowanie 15. Ekwipunek: Miecz treningowy, Łatany kaftan, Znoszone spodnie, 2 mikstury życia i 2 staminy. Po prologu (`rycerz-v47.js`): losowa broń i część rynsztunku po zbirze, a miecz, tarcza, hełm i napierśnik Dobromira w jukach (od 5. poziomu).
+- **Statystyki startowe** (`freshState`, `S.p`): poziom 1, życie 32, stamina 28, siła 4, regeneracja 3, parowanie 15. Ekwipunek: Miecz treningowy, Łatany kaftan, Znoszone spodnie, 2 mikstury życia i 2 staminy. Po prologu (`rycerz-v47.js`): losowa broń i część rynsztunku po zbirze, a miecz, tarcza, hełm i zbroja Dobromira w jukach (od 5. poziomu).
 - **Wygląd**: `HEROES.giermek` w `chars-v39.js` (ok. l. 98), `cialo: true`. Szczupły, kanciasta szczęka z dołkiem, rzymski nos, półuśmiech, krótkie włosy, piegi, zarost wzdłuż żuchwy. Skóra i włosy ze zmiennych `--pg-giermek-skora`, `--pg-giermek-wlosy` (nadpisuje `postacie-v48.js`). Rysowany strój zależy od założonego ekwipunku (`heroLook()`, wygląd przedmiotu wybiera `appearance % 3`).
 - **Sława i przydomek**: `S.slawa` (`zadania-v49.js`), progi: Gołowąs, Zbrojny (10), Rycerz z Brzezin (25).
 
@@ -230,7 +230,7 @@ Wieś: lista `V.NPCS` w `village-v41.js` (pozycje na mapie 48×48) plus `NPC` w 
 |---|---|---|---|---|
 | Ksiądz Mateusz (`priest`) | wieś, kościół | 8 | `HEROES.mateusz`: starszy, chudy, tonsura, sutanna, księga | Zadanie „Kielich i księga” (`priestDialog`): pokonaj Brunona, oddaj kielich → umiejętność piesza, awans, mikstury mocy, sława +5. Rozpoznaje tarczę Dobromira (`mateusz-v48.js`). Po kielichu 4a: odczytuje imiona z księgi (otwiera krok 2 rodziny). |
 | Kupiec Wojciech (`merchant`) | wieś | 9 | `HEROES.kupiec`: okrągły, czerwona suknia z futrem, kaptur | Okradany przez złodzieja w scenie `thief`. Sprzedaje wstążkę dla Jagny i żelazo do zbroi (krok 5). |
-| Gniewosz, kowal (`gniewosz`) | wieś | 9 | portret Kupca na razie (rozdz. 12) | Krok 1 rodziny: poznaje miecz Dobromira, sława +1. Krok 5: przekuwa napierśnik (3 żelaza, 2 skóry, 20 monet; Bogna może dołożyć 15). |
+| Gniewosz, kowal (`gniewosz`) | wieś | 9 | portret Kupca na razie (rozdz. 12) | Krok 1 rodziny: poznaje miecz Dobromira, sława +1. Krok 5: przekuwa zbroję (3 żelaza, 2 skóry, 20 monet; Bogna może dołożyć 15). |
 | Marta, zielarka (`c0`) | wieś | 9 | portret Kupca (rozdz. 12) | Zbieractwo i nauka ziół, odtrutka, przegląd grzybów, przepisy (`herbDialog` w `forage-v43.js`, `Meals44.npcOptions('herb')`). W kroku 3 rodziny: kupno ziół (12 monet), zbieranie albo pogodzenie z Bogną. |
 | Marysia, uczennica zielarki (`marysia`) | wieś | 4 | `GIRLS.marysia`: ruda, piegi, zielona suknia, koszyk | Kwestia domyślna. |
 | Bogdan, karczmarz (`bogdan`) | wieś, karczma „Pod Brzozą” | 9 | portret Kupca | Kwestia domyślna, jabłonie za karczmą (`forage-v43.js`). |

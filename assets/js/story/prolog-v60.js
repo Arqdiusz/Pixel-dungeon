@@ -158,13 +158,13 @@
     save();
     const d = open(who.name);
     if (S.flags.kupiec60 === 1) {
-      say(d, 'Kupiec Wojciech', 9, 'To ty! Postawiłeś mi wóz na trakcie.');
+      say(d, 'Kupiec Wojciech', 9, 'To ty! Postawiłeś mi wóz na trakcie.', 'smiech');
       say(d, 'Kupiec Wojciech', 9, 'Słyszałem, co spotkało twojego pana. Niech mu ziemia lekką będzie.');
       say(d, 'Kupiec Wojciech', 9, 'Dla ciebie u mnie zawsze taniej. Wojciech nie zapomina.');
       para(d, 'Kupiec Wojciech sprzedaje ci taniej.', 'fine');
       log('Kupiec Wojciech pamięta pomoc przy wozie: u niego taniej.', 'heal');
     } else {
-      say(d, 'Kupiec Wojciech', 9, 'A, to ty. Pamiętam.');
+      say(d, 'Kupiec Wojciech', 9, 'A, to ty. Pamiętam.', 'kpina');
       say(d, 'Kupiec Wojciech', 9, 'Towar z miasta, uczciwa cena. Dla wszystkich taka sama.');
     }
     progress('Dalej', () => { closeDialog(); next(who); });

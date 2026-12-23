@@ -185,7 +185,7 @@ function resumeScene() {
             d,
             'Pan Dobromir',
             10,
-            'Cztery kopyta, a ty i tak zostajesz w tyle. Co zrobisz, kiedy przyjdzie ci prowadzić?',
+            'Cztery kopyta, a ty i tak zostajesz w tyle. Co zrobisz, kiedy przyjdzie ci prowadzić?', 'kpina',
           );
         } else
           para(
@@ -243,10 +243,10 @@ function resumeScene() {
         d,
         'Kupiec Wojciech',
         9,
-        'Zbóje, panie rycerzu! Pół godziny temu. Herszt z młotem i zezem, a z nim czterech. Brali tylko to, co się świeci, resztę porozbijali.',
+        'Zbóje, panie rycerzu! Pół godziny temu. Herszt z młotem i zezem, a z nim czterech. Brali tylko to, co się świeci, resztę porozbijali.', 'bol',
       );
       if (krew) {
-        say(d, 'Kupiec Wojciech', 9, 'Krwawicie, panie.');
+        say(d, 'Kupiec Wojciech', 9, 'Krwawicie, panie.', 'zaskoczenie');
         say(d, 'Pan Dobromir', 10, 'Nie moja krew tu ważna. Dokąd pojechali?');
         say(d, 'Kupiec Wojciech', 9, 'Traktem, na Brzeziny.');
       }
@@ -254,7 +254,7 @@ function resumeScene() {
         d,
         'Pan Dobromir',
         10,
-        'Uciekali z łupem, skoro nie zostali, żeby go dobić. Zapamiętaj ten młot, młody.',
+        'Uciekali z łupem, skoro nie zostali, żeby go dobić. Zapamiętaj ten młot, młody.', 'gniew',
       );
       say(d, 'Kupiec Wojciech', 9, 'Pomożecie postawić wóz? Sam go nie podniosę.');
       choices(d, [
@@ -298,7 +298,7 @@ function resumeScene() {
           d,
           'Pan Dobromir',
           10,
-          'Na kilku przeciwników nie macha się trzy razy. Pokażę ci szeroki zamach — do tego muszę zsiąść.',
+          'Na kilku przeciwników nie macha się trzy razy. Pokażę ci szeroki zamach — do tego muszę zsiąść.', 'kpina',
         );
         para(
           d,
@@ -317,11 +317,11 @@ function resumeScene() {
       // v60: Basior uciekł do jamy, Dobromir krwawi i odmawia flaszki (pas z flaszkami, design/PROLOG.md, 2.3–2.4).
       if (S.prologue.basior === 'jama') {
         para(d, 'Basior skowyczy i znika w jamie pod korzeniami.');
-        say(d, 'Pan Dobromir', 10, 'Niech leci. Herszt bez psów to już tylko pies.');
+        say(d, 'Pan Dobromir', 10, 'Niech leci. Herszt bez psów to już tylko pies.', 'kpina');
         say(d, 'Giermek', -1, 'Wróci, panie?');
         say(d, 'Pan Dobromir', 10, 'Wróci. Takie zawsze wracają.');
       }
-      say(d, 'Giermek', -1, 'Jednym zamachem… Jak pan to zrobił?');
+      say(d, 'Giermek', -1, 'Jednym zamachem… Jak pan to zrobił?', 'zaskoczenie');
       say(
         d,
         'Pan Dobromir',
@@ -329,14 +329,14 @@ function resumeScene() {
         'Stopa, biodro, ostrze. Mam to w księdze. Chaber będzie szedł za nami, możesz go znów dosiąść.',
       );
       if (Prolog60.krwawi(S.master)) {
-        say(d, 'Giermek', -1, 'Panie, krwawi pan. Nogawka cała mokra.');
-        say(d, 'Pan Dobromir', 10, 'Pies mnie liznął. Gorzej mnie w życiu gryzło.');
-        say(d, 'Giermek', -1, 'Niech pan łyknie choć z flaszki.');
+        say(d, 'Giermek', -1, 'Panie, krwawi pan. Nogawka cała mokra.', 'zaskoczenie');
+        say(d, 'Pan Dobromir', 10, 'Pies mnie liznął. Gorzej mnie w życiu gryzło.', 'kpina');
+        say(d, 'Giermek', -1, 'Niech pan łyknie choć z flaszki.', 'smutek');
         say(
           d,
           'Pan Dobromir',
           10,
-          'Schowaj. Tobie się bardziej przyda. I zapamiętaj: z pasa pije się w biegu, nawet w walce. Z sakwy nie zdążysz.',
+          'Schowaj. Tobie się bardziej przyda. I zapamiętaj: z pasa pije się w biegu, nawet w walce. Z sakwy nie zdążysz.', 'bol',
         );
         para(
           d,
@@ -345,7 +345,7 @@ function resumeScene() {
         );
         // v60.1: samouczek 2.4a (opatrunek z juk Chabra), logika w prolog-v60.js
         say(d, 'Giermek', -1, 'Panie, chociaż płótnem to owiń. W jukach są opatrunki.');
-        say(d, 'Pan Dobromir', 10, 'Uparty jesteś. Dobrze, przynieś.');
+        say(d, 'Pan Dobromir', 10, 'Uparty jesteś. Dobrze, przynieś.', 'kpina');
         para(
           d,
           'Otwórz kartę Dobromira: zobaczysz w niej krwawienie. Opatrunki leżą w jukach Chabra, sięgniesz do nich, gdy koń stoi obok.',
@@ -364,9 +364,9 @@ function resumeScene() {
         d,
         'Brunon Żelazny',
         5,
-        krew ? 'Stary wilk i jego szczenię. I to krwawiący. Zostaw sakwy, rycerzu.' : 'Stary wilk i jego szczenię. Zostaw sakwy, rycerzu.',
+        krew ? 'Stary wilk i jego szczenię. I to krwawiący. Zostaw sakwy, rycerzu.' : 'Stary wilk i jego szczenię. Zostaw sakwy, rycerzu.', 'kpina',
       );
-      say(d, 'Pan Dobromir', 10, 'Za mnie, młody. Zapamiętaj jego twarz.');
+      say(d, 'Pan Dobromir', 10, 'Za mnie, młody. Zapamiętaj jego twarz.', 'gniew');
       para(
         d,
         (krew
@@ -387,34 +387,34 @@ function resumeScene() {
       if (sc.step === 0) {
         para(
           d,
-          'Brunon korzysta z chwili zamieszania. Cios trafia pod uszkodzony napierśnik Dobromira. Rycerz upada, ale zdąży jeszcze ciąć Brunona przez bok. Zbójca, ciężko ranny, wyrywa mu z ręki tarczę i ucieka z resztą bandy w las. Giermek ocala konia i księgę.',
+          'Brunon korzysta z chwili zamieszania. Cios trafia pod uszkodzoną zbroję Dobromira. Rycerz upada, ale zdąży jeszcze ciąć Brunona przez bok. Zbójca, ciężko ranny, wyrywa mu z ręki tarczę i ucieka z resztą bandy w las. Giermek ocala konia i księgę.',
         );
-        say(d, 'Brunon Żelazny', 5, 'Jeszcze się spotkamy, szczeniaku.');
+        say(d, 'Brunon Żelazny', 5, 'Jeszcze się spotkamy, szczeniaku.', 'bol');
         progress('Podejdź do mistrza', () => nextScene(1));
       } else if (sc.step === 1) {
         say(
           d,
           'Pan Dobromir',
           10,
-          'Klęknij jako giermek. Powstań jako rycerz. Strzeż słabszych. Weź księgę. Miecz, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz. Tarczę ten pies zabrał… Odbierz mu ją kiedyś.',
+          'Klęknij jako giermek. Powstań jako rycerz. Strzeż słabszych. Weź księgę. Miecz, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz. Tarczę ten pies zabrał… Odbierz mu ją kiedyś.', 'bol',
         );
         say(
           d,
           'Pan Dobromir',
           10,
-          'Pytałeś, dokąd jedziemy. Nie na służbę, młody. Jechałem przeprosić.',
+          'Pytałeś, dokąd jedziemy. Nie na służbę, młody. Jechałem przeprosić.', 'bol',
         );
         say(
           d,
           'Pan Dobromir',
           10,
-          'Mam w tych stronach dzieci. Nie wszystkie nawet widziałem. Zapisałem je w księdze.',
+          'Mam w tych stronach dzieci. Nie wszystkie nawet widziałem. Zapisałem je w księdze.', 'bol',
         );
         say(
           d,
           'Pan Dobromir',
           10,
-          'Nic im nie musisz. Ale gdybyś kiedy chciał… powiedz któremuś, gdzie leżę.',
+          'Nic im nie musisz. Ale gdybyś kiedy chciał… powiedz któremuś, gdzie leżę.', 'bol',
         );
         choices(d, [
           {
@@ -434,18 +434,18 @@ function resumeScene() {
         ]);
       } else if (sc.step === 3) {
         if (sc.answer === 'read') {
-          say(d, 'Giermek', -1, 'Przyrzekam strzec słabszych. Ale ja nie umiem czytać.');
-          say(d, 'Pan Dobromir', 10, 'Wiem, młody. To się naucz.');
-          say(d, 'Pan Dobromir', 10, 'W Brzezinach jest kościół. Znajdź kogoś, kto zna litery.');
+          say(d, 'Giermek', -1, 'Przyrzekam strzec słabszych. Ale ja nie umiem czytać.', 'smutek');
+          say(d, 'Pan Dobromir', 10, 'Wiem, młody. To się naucz.', 'bol');
+          say(d, 'Pan Dobromir', 10, 'W Brzezinach jest kościół. Znajdź kogoś, kto zna litery.', 'bol');
         } else {
-          say(d, 'Giermek', -1, 'Tak, oczywiście, panie. Przyrzekam.');
+          say(d, 'Giermek', -1, 'Tak, oczywiście, panie. Przyrzekam.', 'smutek');
           say(
             d,
             'Pan Dobromir',
             10,
-            'Wiedziałem, że mogę na ciebie liczyć. Tylko najpierw naucz się liter, bo imion nie przeczytasz.',
+            'Wiedziałem, że mogę na ciebie liczyć. Tylko najpierw naucz się liter, bo imion nie przeczytasz.', 'bol',
           );
-          say(d, 'Pan Dobromir', 10, 'W Brzezinach jest kościół. Ksiądz cię nauczy.');
+          say(d, 'Pan Dobromir', 10, 'W Brzezinach jest kościół. Ksiądz cię nauczy.', 'bol');
         }
         progress('Zostań z nim', applyFarewell);
       } else {

@@ -2,12 +2,13 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v60.8)
+## Status (v61.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 Znane błędy i braki: Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
 Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego w starym stylu lasu, skóry tylko do sprzedaży, łuk jeszcze nie działa w walce.
 v44 (`meals-v44.js`, `design/OBOZ.md`): posiłki z bonusem z ostatniego (do snu), przejedzenie od 3. posiłku dnia, 7 przepisów (część od Marty i Bartosza), gotowanie w panelu obozu, głód po dobie bez posiłku. Sakwa 8 i juki 16 miejsc (`S.p.juki`), stosy po 5, juki mieszczą broń. Walka: łyk z pasa bez tury, sakwa i zmiana broni za turę, juki tylko z siodła za turę. Mikstury bez zmian poza kosztem tury.
+v61.0 (`grafiki-v61.js`, `tools/grafiki.py`): grafiki pikselowe na kartach, w rozmowach (miny), w ikonach i jako warstwy ubioru giermka. Brakuje: broni i tarcz, ciężkich zbroi i hełmów na giermku, portretów reszty NPC, przedmiotów czepiec i rękawice (grafiki są), okna rozmowy C. Znany błąd: ekran wyboru broni w poziomie nie mieści czterech kolumn.
 v60.8: Mateusz rozpoznaje tarczę przy kielichu, napad Brunona z czterema zbirami, okazja bronią podręczną (`okazja-v60.js`), wybór broni i zbroi po zbirach z karą „cudzy” −20% (`wybor-v60.js`).
 v60.7 (`prolog-v60.js`): samouczek 2.4a. Po watasze opatrunek z juk Chabra: karta Dobromira z efektami i jego rzeczami, juki dostępne przy koniu w prologu, przedmiot Opatrunek (`window.PrzedmiotAkcje` w `eq-v40.js`), juki na start: 2 opatrunki, prowiant, derka; rana otwiera się w napadzie Brunona.
 v60.6: HUD bez zaznaczania tekstu, łagodne przejście pod nagłówkiem przewiniętego okna (`zkPrzew`), krzyżyk-ośmiokąt także na kartach, strzałki i przyciski akcji w oprawie krzyżyka (`zlota-v57.css`).
@@ -59,6 +60,7 @@ Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na z
 
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
+**Grafiki prologu** (`design/prolog-grafiki/PLAN.md`, 23.12): gotowe Dobromir, wilk szary, Basior, Kupiec Wojciech (karta i 6 min). Gotowe też miny Dobromira i Dobromir ranny. Cała wataha gotowa. Tło wszystkich kart = drzewo (decyzja Arka 23.12; `tlo_trakt` w zapasie, szeroki zamach odłożony). Gotowe 4 rzeczy Dobromira do EQ. Gotowy Chaber (C1; C2 konno odłożone). Gotowa też warstwa miecza i tarczy opartych o drzewo (karta giermka po prologu, `eq/drzewo_orez_dobromira.png`). Czekają: mini chibi i wóz na mapie.
 **Prolog v2 jako samouczek** (`design/PROLOG.md`): kraina 1 w grze (v60.0), samouczek z opatrunkiem (v60.7), tarcza u Mateusza, okazja i wybór sprzętu (v60.8). Następne: zadanie „Stare graty” u Gniewosza, strój Dobromira i grafiki broni, okazje „unik” i „dobicie” (kroki z sekcji 7); grafiki w osobnych wątkach (sekcja 6); plansze krain prologu: `design/kraina-prologu/`.
 
 **Audyt dialogów prologu** (23.12): paczka tekstów dla Perplexity w `design/perplexity-prolog/` (3 części + instrukcja). Czeka na wynik audytu od Arka; poprawki językowe i fabularne wdrożyć jako osobną wersję po jego decyzji.
@@ -76,6 +78,7 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 
 **Ekwipunek i cechy giermka** (projekt 21.12, bez zmian w grze)
 - `design/EQ-GIERMEK.md`: audyt, cechy Siła i Koncentracja, broń przekuwana u kowala z biegłością, ubiór jako jeden slot, pas (3 talizmany, 1–2 pierścienie, 3 mikstury bez tury, po 3 sztuki, 3 jakości), uzupełnianie mikstur, lista grafik. Czeka na decyzje Arka (sekcja 8).
+- Karta postaci (22–23.12, nowy doroślejszy wzór giermka, PR #74): giermek przed drzewem, `design/giermek/karta/` (PLAN.md, WARSTWY.md). Komplet warstw 295×394 i ikon EQ: ciało łyse, włosy (przycinane do otworu nakrycia), dłonie, portki z trzewikami, buty zbója, przeszywanica, kaftan, kożuszek, kaptur, czepiec, kołpak, rękawice bez palców. Następny krok: podłączenie warstw w kodzie karty i EQ.
 
 **Do oceny przez użytkownika na telefonie**
 - Okno rozmowy v45 (wysokość kadru, długie listy odpowiedzi w sklepach NPC).

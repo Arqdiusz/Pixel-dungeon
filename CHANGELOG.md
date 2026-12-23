@@ -5,6 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v61.0 — Grafiki w grze: karty postaci, portrety z minami, ubiór giermka ✅
+
+**Data:** 2026-12-23
+
+Gotowe obrazy z `design/` (PR #73–#75, #86) zastępują rysunki SVG. Mapa i mini ludziki bez zmian.
+- **Karty postaci** (`grafiki-v61.js`, tryb `svgFor(ent, 'karta')`): postać przed drzewem. Dobromir (po ugryzieniu Basiora z opatrzonym udem), wilki (trzy maści) i Basior, Brunon, zbóje według broni: Kołek (pałka), Pniak (siekiera), Szczurek (kord), Długi (włócznia), Zbójca kościelny. Chaber w swojej zakładce.
+- **Portrety**: Dobromir, Brunon, Kupiec Wojciech i giermek (zawsze niebieska tunika) w rozmowach, nagłówku i kolejce walki. `say()` ma piąty argument: minę (np. `'gniew'`), ustawioną w scenach prologu.
+- **Ubiór giermka z warstw**: ciało łyse, nogi, tors, dłonie, nakrycie, włosy przycięte do otworu. Widać go na karcie i jako sylwetkę w Ekwipunku. Buty decydują o spodniach.
+- **Ikony**: miecz, tarcza, hełm i zbroja Dobromira, tunika, kubrak, przeszywanica, kożuszek, kaptur, kołpak, wełniane portki, trzewiki, buty z cholewą.
+- **Nazwy pod grafiki**: „Napierśnik Pana Dobromira” to teraz „Zbroja Pana Dobromira” (po przekuciu „Zbroja dopasowana”), także w dialogach i starych zapisach. „Zgrzebna kapota z kapturem” to „Wyliniały kożuszek”, „Czapka skórzana” to „Kołpak filcowy”. Statystyki bez zmian.
+- `tools/grafiki.py` składa `assets/images/` z `design/`. Test w `tools/test-gra.py`: warstwy, migracja nazwy, komplet obrazów.
+- **Czeka na grafiki**: broń i tarcze (poza rzeczami Dobromira), kolczuga, płyta i skóra Alfy na giermku (tymczasowo najbliższy strój), hełmy na giermku (głowa zostaje odkryta), pozostali NPC. Czepiec i rękawice mają grafiki, ale nie ma ich jeszcze jako przedmiotów.
+
 ## v60.8 — Prolog: tarcza u Mateusza, okazja w napadzie Brunona, wybór broni po zbirach ✅
 
 **Data:** 2026-12-23

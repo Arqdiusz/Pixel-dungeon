@@ -30,6 +30,7 @@ Jak to się łączy:
 | `zlozenia/` | Wynik nałożenia: 3 bazy × 2 bronie + `podglad-9.png` (wszystkie razem, 2×). |
 | `skrypty/` | `wytnij_bron.py` = gotowe narzędzie (róż → warstwy i złożenia, sekcja 8); reszta to archiwum łańcucha roboczego. Opis w `skrypty/README.md`. |
 | `chibi-wzory/` | 3 przykłady Arka mini ludzika chibi do chodu po mapie (oryginały). |
+| `karta/` | Karta postaci przed drzewem (22.12): `PLAN.md` = lista obrazów giermka, priorytety i prompty; `zrodla/` = wzory Arka z drzewem. |
 | `chibi/` | Generator mini ludzików: `chibi.js` (silnik, `rysujChibi(ctx, opcje, kierunek, tryb, klatka, x, y, skala)`), `chibi-v1-profil.js` (poprzednia wersja boku), `szablon.html` + `zloz.py` (skleja `index.html` z wzorami). Podgląd: artefakt „Mini ludziki chibi” (4qjir5czANVXQKMSeDMciw). |
 
 Kolejność warstw przy składaniu: **ciało/ubiór → broń → palce**.
