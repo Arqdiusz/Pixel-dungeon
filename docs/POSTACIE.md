@@ -151,7 +151,7 @@ W kodzie nazywają się **rozbójnicy** albo **zbójcy** (`bandit`, komentarz �
 | Miejsce | Kto | Kod |
 |---|---|---|
 | Prolog, Wilcza polana (`road2`) | 3 wilki (lekcja walki) | `spawnWolves()` w `world-1.js` |
-| Prolog, Napad Brunona (`road3`) | 2 Zbójców kościelnych (`escortA/B`) + Brunon | `spawnBandits()` |
+| Prolog, Napad Brunona (`road3`) | od v60.8 czterech zbirów: Zbójca kościelny z pałką (`escortA`), Oskrzydlający z kordem (`escortB`), Leśny napastnik z siekierą (`escortC`), Włócznik (`escortD`) + Brunon; broń z `e.bron` | `spawnBandits()` |
 | Las, obóz Brunona (`forest`) | 2 Zbójców kościelnych (`church1/2`) + Brunon (`brunonCamp`) | `makeMaps()` |
 | Napad na obóz gracza | wilk + Leśny napastnik, osłabieni (`weak`), jeśli obóz był bezpieczniejszy | `makeCampMap(weak)` |
 | Tryb deweloperski | dowolny typ i liczba | `dev-v38.js` |

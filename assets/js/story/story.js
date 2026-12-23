@@ -228,7 +228,7 @@ function resumeScene() {
             10,
             'Rycerza nie robi tytuł. Robi go to, co zrobi, kiedy nikt mu nie każe. Prowadź.',
           );
-        else para(d, 'Masz konia, miecz treningowy, nóż i nieodczytaną księgę. Misje poznasz w rozmowach.');
+        else para(d, 'Masz konia, nóż i nieodczytaną księgę. Zaraz wybierzesz broń i zbroję po zbirach. Misje poznasz w rozmowach.');
         progress(sc.kind === 'skip' ? 'Zacznij w wiosce' : 'Jedź dalej', () => finishScene(true));
       }
     }
@@ -343,7 +343,15 @@ function resumeScene() {
           'Flaszki z pasa pijesz w walce bez utraty tury. Pas ma kilka miejsc na flaszki, reszta czeka w sakwie.',
           'fine',
         );
-        para(d, 'Dobromir zaciska rzemień nad raną i otwiera księgę. Wodzi palcem po jednej stronie i szybko ją zamyka.');
+        // v60.1: samouczek 2.4a (opatrunek z juk Chabra), logika w prolog-v60.js
+        say(d, 'Giermek', -1, 'Panie, chociaż płótnem to owiń. W jukach są opatrunki.');
+        say(d, 'Pan Dobromir', 10, 'Uparty jesteś. Dobrze, przynieś.');
+        para(
+          d,
+          'Otwórz kartę Dobromira: zobaczysz w niej krwawienie. Opatrunki leżą w jukach Chabra, sięgniesz do nich, gdy koń stoi obok.',
+          'fine',
+        );
+        para(d, 'Dobromir siada na kamieniu i otwiera księgę. Wodzi palcem po jednej stronie i szybko ją zamyka.');
       } else
         para(d, 'Dobromir otwiera księgę, wodzi palcem po jednej stronie i szybko ją zamyka.');
       say(d, 'Giermek', -1, 'Co tam jest, panie?');
@@ -365,6 +373,12 @@ function resumeScene() {
           ? 'Rana od Basiora znów się otwiera: Dobromir ma najwyżej 35 HP i dalej krwawi.'
           : 'Dobromir został ranny bełtem: ma najwyżej 35 HP.') +
           ' Starcie jest grywalne, ale ma ustalony tragiczny finał: po 3 odpowiedziach wrogów albo wcześniejszym upadku mistrza Brunon zakończy napad podstępem. Możesz pokonać pomocników i zranić Brunona — wpłynie to na jego późniejsze zdrowie. W tej scenie Brunon nie ginie.',
+        'fine',
+      );
+      // v60.8: lekcja parowania i okazji (okazja-v60.js)
+      para(
+        d,
+        'Obrona [E] zmniejsza obrażenia o połowę i daje szansę na parowanie. Zbir, który trafi w sparowaną klingę, odsłania bok: wtedy zaświeci przycisk sztyletu. Pchnięcie nie kosztuje tury, tylko 4 STA, i działa raz na walkę.',
         'fine',
       );
       progress('Osłaniaj giermka', () => finishScene());
@@ -437,7 +451,7 @@ function resumeScene() {
       } else {
         para(
           d,
-          'Mistrz umiera. Zawijasz rzeczy mistrza w derkę i troczysz do juków. Przy jednym ze zbirów znajdujesz broń i kawałek rynsztunku. Na początek musi wystarczyć. Dosiadasz Chabra.',
+          'Mistrz umiera. Zawijasz jego rzeczy w derkę i troczysz do juków. Na trakcie zostało, co zbójom wypadło z rąk.',
         );
         para(d, 'Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.');
         para(
@@ -692,7 +706,7 @@ function priestDialog() {
       d,
       'Ksiądz Mateusz',
       8,
-      'Ten sam Brunon ograbił nasz kościół. Trzyma kielich w obozie na wschód stąd. Wrócił ranny, bez ciężkiego napierśnika. Odzyskaj kielich, a pokażę Ci naukę mistrza.',
+      'Ten sam Brunon ograbił nasz kościół. Trzyma kielich w obozie na wschód stąd. Mówią, że wrócił tam ciężko ranny, z cudzą tarczą. Odzyskaj kielich, a pokażę ci naukę mistrza.',
     );
     choices(d, [
       {

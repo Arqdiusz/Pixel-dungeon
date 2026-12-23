@@ -154,12 +154,13 @@
           ? 'Prowiant'
           : it.kind === 'quest'
             ? 'Przedmiot fabularny'
-            : 'Przedmiot';
+            : it.kicker || 'Przedmiot';
     let sub = gear ? [inf.weight, inf.hands].filter(Boolean).join(' · ') : '';
     if (ctx.from === 'eq') sub = (sub ? sub + ' · ' : '') + 'założone';
     if (ctx.from === 'belt') sub = 'w pasie';
     if (ctx.from === 'juki') sub = 'w jukach przy siodle';
     if (ctx.from === 'drop') sub = (sub ? sub + ' · ' : '') + 'w worku';
+    if (gear && it.cudzy) sub = (sub ? sub + ' · ' : '') + 'cudzy: −20%, dopasuje rzemieślnik';
     let h = `<div class="ic40Head"><div class="ic40Icon r${r}">${C.itemSVG(it, gear && it.slot === 'weapon' ? 'slot' : 'tile')}</div><div class="ic40Name"><span class="c39Kicker" style="color:${RC(r)}">${kicker}</span><h3 class="c39Title" style="color:${r >= 1 ? RC(r) : '#2b1d12'}">${esc(it.name)}${it.qty > 1 ? ' <small>×' + it.qty + '</small>' : ''}</h3>${sub ? `<p class="c39Sub">${esc(sub)}</p>` : ''}</div></div>`;
     if (gear) {
       const lk = I.lockedLvl(it),
@@ -234,6 +235,9 @@
       h += `<p class="desc40">${esc(I.FOOD[it.food][1])}</p><p class="roll40">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : '')}</p><p class="roll40">${S.survival && S.survival.hunger === 'hungry' ? '<b>Jesteś głodny.</b> ' : ''}Stos do ${I.STACK} sztuk · Sakwa ${I.bagCount()}/${cap()} · Juki ${I.jukiUsed()}/${I.JUKI_SLOTS}</p>`;
     } else if (it.kind === 'quest') {
       h += `<p class="desc40">${it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinach. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || '')}</p><p class="roll40">Nie zajmuje miejsca w sakwie i nie da się jej wyrzucić.</p>`;
+    } else if (it.desc) {
+      // v60.1: inne przedmioty (np. opatrunek z prolog-v60.js) mają własny opis
+      h += `<p class="desc40">${esc(it.desc)}</p>`;
     }
     h += '<p class="err40" role="alert" hidden></p><div class="acts40"></div>';
     const box = Card39.show(h, 'item40');
@@ -273,6 +277,17 @@
           () => {
             Card39.close();
             fn();
+          },
+          true,
+        );
+    // v60.1: czynności przy innych przedmiotach (np. „Opatrz ranę”), dostarcza window.PrzedmiotAkcje(it, ctx) → [[etykieta, fn]]
+    if (!gear && it.kind !== 'quest' && window.PrzedmiotAkcje)
+      for (const [l, fn] of window.PrzedmiotAkcje(it, ctx))
+        add(
+          l,
+          () => {
+            const m = fn();
+            if (!fail(m)) done();
           },
           true,
         );
@@ -660,6 +675,35 @@
           meta: 'Koszt: 1 punkt. +4 pp. Limit 50%.',
           disabled: fighting() || parryChance(S.p) >= 50,
           fn: () => spendPoint('parry'),
+        },
+      ]);
+    }
+    // v60.1: efekty (np. krwawienie) i rzeczy Dobromira w prologu (samouczek 2.4a, design/PROLOG.md)
+    const ef = (a.effects || []).filter((e) => e.turns > 0 && !e.boost53);
+    if (ef.length)
+      d.insertAdjacentHTML(
+        'beforeend',
+        `<section class="sec40" id="efekty40"><header><h3>Efekty</h3><span>${ef.length}</span></header><ul class="list40">${ef.map((e) => `<li><b>${esc(e.name)}</b>${e.opis ? ': ' + esc(e.opis) : ''}</li>`).join('')}</ul><p class="hint40">Efekty widać w karcie. Część mija sama, część trzeba opatrzyć.</p></section>`,
+      );
+    if (asMaster()) {
+      const rz = Object.values(a.eq || {}).filter(Boolean);
+      const sec = el(
+        'section',
+        'sec40',
+        `<header><h3>Rzeczy Dobromira</h3></header><ul class="list40">${rz.map((x) => `<li>${esc(x.name)}</li>`).join('')}</ul><p class="hint40">Swoich rzeczy Dobromir nie zmienia. Juki wiszą przy siodle Chabra: sięgniesz do nich, gdy koń stoi obok.</p>`,
+      );
+      d.append(sec);
+      choices(sec, [
+        {
+          text: 'Juki Chabra.',
+          meta: I.horseNear() ? 'Chaber stoi obok.' : 'Chabra nie ma obok: podejdź do konia.',
+          fn: () => {
+            panel('gear');
+            requestAnimationFrame(() => {
+              const j = document.getElementById('juki40');
+              if (j) j.scrollIntoView({ block: 'start' });
+            });
+          },
         },
       ]);
     }

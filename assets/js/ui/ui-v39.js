@@ -426,6 +426,7 @@
           sub: 'zsiądź',
           run: () => toggleMount(),
         });
+        if (window.AkcjeWalki) list.push(...window.AkcjeWalki());
         list.push(potSpec, undoSpec);
       } else {
         list.push({
@@ -450,6 +451,8 @@
           help: tool('shield')?.dataset.help,
           run: clickOld(tool('shield')),
         });
+        // v60.8: dodatkowe akcje walki (broń podręczna i okazja, okazja-v60.js; też w siodle)
+        if (window.AkcjeWalki) list.push(...window.AkcjeWalki());
         list.push(potSpec, undoSpec);
         if (S.p.horse && !S.p.horse.fled)
           list.push({

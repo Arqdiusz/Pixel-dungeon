@@ -5,6 +5,30 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v60.8 — Prolog: tarcza u Mateusza, okazja w napadzie Brunona, wybór broni po zbirach ✅
+
+**Data:** 2026-12-23
+
+Kroki 2, 5 i część 1 i 6 z `design/PROLOG.md` (sekcja 7).
+- **Mateusz i tarcza** (`mateusz-v48.js`): tarcza wraca dopiero z obozu Brunona, więc ksiądz rozpoznaje ją przy oddaniu kielicha („Stój. Kielich… i ta tarcza. Skąd ją masz?”), wybór bez skutków, potem zwykłe oddanie. Pierwsza rozmowa zapowiada: Brunon wrócił do obozu „z cudzą tarczą”.
+- **Napad Brunona** (`world-1.js`): czterech zbirów z różną bronią: pałka, kord, siekiera, włócznia (te same do wyboru po prologu). Wygląd broni z `e.bron` (`personOf()` w `chars-v39.js` i `chars-cialo.js`).
+- **Broń podręczna i okazja** (`okazja-v60.js`, `design/OREZ.md` 1.5): po udanym parowaniu wróg jest odsłonięty, przycisk noża lub sztyletu świeci, kronika podpowiada. Pchnięcie bez utraty tury, za STA (nóż 3, sztylet 4), raz na walkę, gaśnie z końcem tury. Obrażenia tymczasowo 50% (nóż) i 60% (sztylet) zwykłego ataku. Dobromir ma sztylet; w napadzie pierwsze trafienie w jego gardę jest zawsze sparowane (lekcja). Przycisk także w siodle. Ten sam mechanizm działa dla noża giermka po prologu.
+- **Wybór broni i zbroi po zbirach** (`wybor-v60.js`): zamiast losowego łupu z `rycerz-v47.js` ekran z czterema broniami i trzema zbrojami-szmatami (przeszywanica z dziurami, skórzany kubrak, zgrzebna kapota z kapturem), także po „Pomiń samouczek”. Wszystko **cudze**: −20% do statystyk (`it.cudzy`, `factor()` w `items-v40.js`), w karcie przedmiotu „cudzy: −20%, dopasuje rzemieślnik”. Miecz treningowy i stara tunika jadą jako przedmioty fabularne, nóż zostaje. Po wyborze otwiera się Ekwipunek z podpowiedzią. Ikony broni na razie z `Chars39.itemSVG` (kord rysowany jak krótki miecz), na grafiki z PR #73–#75 jest miejsce.
+- `tools/test-gra.py` wybiera sprzęt po pominięciu samouczka (`Wybor60.wybierz()`): 30/30. Zrzuty pion/poziom, jasny/ciemny, zero błędów w konsoli.
+
+## v60.7 — Samouczek w prologu: karta Dobromira, juki Chabra i opatrunek ✅
+
+**Data:** 2026-12-23
+
+Scena 2.4a z `design/PROLOG.md` (pomysł i decyzje Arka z 23.12: Chaber to koń Dobromira, opatrunek tylko zatrzymuje krwawienie, karta Dobromira do oglądania i brania z juk).
+- Po rozmowie po watasze giermek prosi: „Panie, chociaż płótnem to owiń. W jukach są opatrunki.” Dobromir się zgadza. Samouczek w kronice prowadzi dalej: portret pulsuje (otwórz kartę Dobromira), potem „podejdź do Chabra i otwórz juki”. Drogi nie blokuje: kto pojedzie dalej, krwawi jak w v60.0.
+- Karta postaci pokazuje sekcję **Efekty** (krwawienie z opisem), a w prologu także **Rzeczy Dobromira** (tylko do oglądania) i przycisk do juk Chabra.
+- Juki w prologu: Dobromir sięga do nich, gdy stoi przy Chabrze albo na nim siedzi (`horseNear()` w `items-v40.js` liczy odległość mistrza od konia). Wcześniej juki były w prologu zamknięte.
+- Nowy przedmiot **Opatrunek**: „Opatrz ranę” zdejmuje krwawienie i daje +5 HP, poza walką za darmo, w walce za turę. Juki na start: 2 opatrunki, prowiant na dwa dni (4 porcje pieczonego mięsa), derka. Stare zapisy w prologu dostają to samo (`S.flags.juki60`).
+- W napadzie Brunona rana opatrzonego Dobromira otwiera się znowu (`spawnBandits`), więc walczy osłabiony.
+- Nowe czynności przy zwykłych przedmiotach w karcie przedmiotu: `window.PrzedmiotAkcje(it, ctx)` w `eq-v40.js` (jak `QuestAkcje` dla fabularnych), własny opis `it.desc` i nagłówek `it.kicker`.
+- Kolory ikon opatrunku i derki: `--pg-plotno`, `--pg-plotno-cien`, `--pg-derka`, `--pg-derka-pas` (jasny i ciemny motyw). Test `tools/test-gra.py`: 30/30, zrzuty pion/poziom, jasny/ciemny, zero błędów w konsoli.
+
 ## v60.6 — Kronika bez zaznaczania, łagodne przewijanie okien, jedna oprawa przycisków ✅
 
 **Data:** 2026-12-23

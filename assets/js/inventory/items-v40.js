@@ -183,10 +183,11 @@
   const baseStr = (a = S.p) => (a.base.str || 0) + sum2(effects('str', a));
   const lockedLvl = (it, a = S.p) => (it.lvl || 1) > (a.level || 1);
   const missStr = (it, a = S.p) => Math.max(0, (it.str || 0) - baseStr(a));
-  const factor = (it, a = S.p) => Math.max(0, 1 - .25 * missStr(it, a));
+  // v60.8: cudzy sprzęt (łup po zbirach, design/OREZ.md 1.4) działa o 20% słabiej, dopóki rzemieślnik go nie dopasuje.
+  const factor = (it, a = S.p) => Math.max(0, 1 - .25 * missStr(it, a)) * (it && it.cudzy ? 0.8 : 1);
   function eff(it, a = S.p) {
     const f = a === S.p ? factor(it, a) : 1, out = {};
-    for (const [k, v] of Object.entries(it.stats || {})) out[k] = v > 0 ? Math.floor(v * f) : v;
+    for (const [k, v] of Object.entries(it.stats || {})) out[k] = v > 0 ? Math.max(it.cudzy ? 1 : 0, Math.floor(v * f)) : v;
     return out;
   }
   function activeSets(a = S.p, eq = a.eq) {
@@ -264,13 +265,13 @@
     return qty - left;
   }
   function horseNear() {
-    if (asMaster()) return false;
+    // v60.1: w prologu Chaber jest koniem Dobromira, więc liczy się odległość mistrza od konia (samouczek 2.4a)
+    if (asMaster()) { const m = S.master, h = S.p.horse; if (!h) return false; if (h.rider === 'master' || m.mounted) return true; return h.map === S.map && Math.max(Math.abs(h.x - m.x), Math.abs(h.y - m.y)) <= 3; }
     const a = S.p, h = a.horse;
     if (a.mounted) return true;
     return !!h && h.map === S.map && Math.max(Math.abs(h.x - a.x), Math.abs(h.y - a.y)) <= 3;
   }
   function jukiAccess() {
-    if (asMaster()) return 'Juki są przy koniu giermka.';
     if (fighting()) return mounted() ? '' : 'W walce pieszo sięgasz tylko do sakwy. Do juk sięgniesz z siodła.';
     return horseNear() ? '' : 'Chabra nie ma obok. Juki są przy siodle.';
   }
