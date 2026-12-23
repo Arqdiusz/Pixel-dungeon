@@ -36,6 +36,7 @@ Wersja 3 dostosowuje plan do metody z wątków giermka (`design/giermek/karta/`,
 | Krok | Obraz | Format | Wejścia | Uwagi |
 |---|---|---|---|---|
 | **D1** | Dobromir | pion 3:4 | `wzor_dobromir`, `giermek_tunika` | poza jak giermek: miecz w dłoni opuszczony, tarcza w drugiej dłoni (Arek 23.12) |
+| C1–C2 | Chaber z jukami, Dobromir konno (sekcja 3b) | poziom 4:3 | `wzor_chaber` | po K1 |
 | E1–E4 | Rzeczy Dobromira jako EQ (sekcja 3a) | różne | `dobromir` | po K1 albo kiedy wygodnie |
 | **W1** | Wilk szary | poziom 4:3 | `wzor_wilk` | baza dla W2–W4 |
 | **W2** | Basior | poziom 4:3 | `wilk_szary` | szef watahy |
@@ -87,6 +88,29 @@ Remove the knight completely: his face, beard, mail coif, surcoat, mail, belt, l
 Dołącz do Gemini: `dobromir` · Zapisz jako: `EQ_zbroja_dobromira`
 ```text
 Remove the knight's body completely: his head, face, beard, helmet, hands, legs, boots, and also the sword and the shield. Keep only his armor exactly as it is: the mail coif lying open around the neck opening, the mail shirt with the mail sleeves, the faded dark-blue surcoat with the gold trim, the gold emblem and the patches, and the brown leather belt, all with the same pixels, the same position, the same size and the same shape, as if the armor stood empty on its own. Where his body was visible through the openings (the neck and face opening, the ends of the sleeves, the hem), draw the inside of the armor in darker shades of its own colors. Where the sword and the shield covered the armor, complete the mail and the surcoat. Flat plain medium-grey background everywhere else. The whole armor has a clear, continuous, dark outline (near-black, one pixel thick) so the mail never blends into the grey. Hard pixel edges, no anti-aliasing, no blur, no shadow.
+```
+
+## 3b. Chaber, koń Dobromira (Arek 23.12)
+
+Wzór Arka: `wzory/dobromir_z_koniem.jpg` (Dobromir, osiodłany koń z jukami, Dobromir konno). Koń wycięty jako `wzor_chaber` (też w plikach projektu `prolog-grafiki/`).
+Chaber ma swoją kartę (karta konia jest w grze, `ui.js`), a jego **juki** są w prologu źródłem rzeczy: po watasze Dobromir bierze opatrunek z juków Chabra (tutorial leczenia z EQ, opis w wątku prologu). Po śmierci mistrza na Chabrze jadą jego miecz, hełm i zbroja.
+Skala: koń do czubka uszu ok. 0,8 wzrostu Dobromira (ok. 265 px natywnie), jak na wzorze.
+
+| Krok | Obraz | Format | Wejścia | Zapisz jako |
+|---|---|---|---|---|
+| C1 | Chaber osiodłany, z jukami | poziom 4:3 | `wzor_chaber` | `chaber` |
+| C2 | Dobromir na Chabrze | poziom 4:3 | `chaber`, `dobromir` | `dobromir_konno` |
+
+### C1. Chaber
+Dołącz do Gemini: `wzor_chaber` · Zapisz jako: `chaber`
+```text
+Redraw the horse from this image as a single, larger animal on a landscape 4:3 canvas with a flat, solid, uniform medium-grey background and nothing else on it. Keep it EXACTLY the same horse: the same dun-grey coat with a dark grey mane and tail, the same bridle and reins, the same brown leather saddle with stirrups, the same blue saddle cloth, the same rolled blanket, leather saddlebags and coiled rope behind the saddle, the same pixel-art style and shading, seen from the side, facing RIGHT, standing calmly. Remove the shadow under the horse. The horse fills about three quarters of the canvas width, the whole animal inside the canvas with a small margin. The horse and all its tack have a clear, continuous, dark outline (dark brown or near-black, one pixel thick) that separates them from the grey background; the grey coat must never blend into the background, and no part of the horse is the same color as the background. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
+```
+
+### C2. Dobromir na Chabrze
+Dołącz do Gemini: `chaber`, `dobromir` · Zapisz jako: `dobromir_konno`
+```text
+Edit the first image. Keep the horse, its tack, the pixel-art style, the pixel size, the canvas, the flat medium-grey background, the side view and the facing direction (to the RIGHT) EXACTLY the same. Seat the knight from the second image in the saddle: the same face, beard, helmet, mail, faded blue surcoat with the gold emblem, mail chausses and shoes, his foot in the stirrup, the reins in his left hand, the round blue-and-gold shield on his left arm, the sword in its scabbard at his hip. He is at the correct scale for this horse, as a real man on a real horse. The whole rider and horse stay inside the canvas with a small margin. Everything has a clear, continuous, dark outline (near-black, one pixel thick) that separates it from the grey background. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
 ```
 
 ## 3. Prompty
