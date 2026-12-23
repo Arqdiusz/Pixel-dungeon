@@ -163,7 +163,7 @@ Dołącz do Gemini: `dobromir` · Zapisz jako: `dobromir_zamach`
 Edit this image. Keep the knight, his face, helmet, mail, surcoat, shield, sword, the pixel size, the canvas and the flat medium-grey background EXACTLY the same. Change only the pose into a wide horizontal sword sweep: the shield on his left arm held close to the body, the long sword in his right hand swung at waist height to the side, the blade fully extended, the torso twisted, feet planted wide apart, knees bent, the surcoat flaring. Add a thin pale arc of 2 to 3 pixel lines behind the blade to show the motion. The whole figure, the shield and the whole sword stay inside the canvas with a small margin. Everything keeps the clear dark outline. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
 ```
 
-**Skala (Arek 23.12):** giermek to też wielki chłop. Dorośli NPC mają mniej więcej jego wzrost (Dobromir: 165×330 natywnie wobec 107×319 giermka, wyższy tylko o hełm). Skalę ustala skrypt przy zejściu do siatki (`natyw(..., P=…)`), nie prompt.
+**Skala (Arek 23.12):** giermek to też wielki chłop. Dorośli NPC mają mniej więcej jego wzrost (Dobromir: 165×330 natywnie wobec 107×319 giermka, wyższy tylko o hełm). Skalę ustala skrypt przy zejściu do siatki (`natyw(..., P=…)`), nie prompt. Wilk: wysokość do czubka uszu ok. 0,42 wzrostu Dobromira (jak w arkuszu stylu), czyli ok. 139 px (wilk szary 196×139).
 
 ## 4. Co robi Claude po każdym obrazie
 
