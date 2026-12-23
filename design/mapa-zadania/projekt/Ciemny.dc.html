@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Ciemny motyw</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1340px; height: 860px; display: flex; gap: 40px; background: #070504">
+<dc-import name="Main" ciemny="{{ true }}" hint-size="420px,860px"></dc-import>
+<dc-import name="Swiat" ciemny="{{ true }}" hint-size="420px,860px"></dc-import>
+<dc-import name="ZadaniaB" ciemny="{{ true }}" hint-size="420px,860px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1340,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

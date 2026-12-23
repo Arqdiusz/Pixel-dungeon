@@ -108,7 +108,7 @@
 | `loop` | `assets/js/ui/render-2.js` |
 | `makeCampMap` | `assets/js/world/world-1.js` |
 | `makeMaps` | `assets/js/world/world-1.js` |
-| `mapPanel` | `assets/js/ui/ui.js` |
+| `mapPanel` | `assets/js/ui/ui.js` (podmieniony w `assets/js/ui/mapa-v64.js`) |
 | `menuChoice` | `assets/js/ui/ui.js` |
 | `miniBar` | `assets/js/ui/render-1.js` |
 | `mounted` | `assets/js/core/core.js` |
