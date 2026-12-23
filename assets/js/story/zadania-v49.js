@@ -22,8 +22,8 @@
       sciezka: ['notStarted', 'accepted', 'return', 'completed'],
       etapy: {
         notStarted: { t: 'Porozmawiaj z księdzem o propozycji.', wpis: 'Ksiądz Mateusz z Brzezin chce odzyskać kielich skradziony z kościoła.', znak: 'village' },
-        accepted: { t: 'Pokonaj Brunona Żelaznego w obozie, podnieś jego kielich i wróć.', wpis: 'Obiecałeś księdzu, że odzyskasz kielich od Brunona Żelaznego.', znak: 'forest' },
-        foundBeforeQuest: { t: 'Masz kielich Brunona. Zanieś go księdzu.', wpis: 'Przy Brunonie znalazłeś srebrny kielich.', znak: 'village' },
+        accepted: { t: 'Pokonaj Brunona Żelaznego w obozie, podnieś kielich z kościoła i wróć.', wpis: 'Obiecałeś księdzu, że odzyskasz kielich od Brunona Żelaznego.', znak: 'forest' },
+        foundBeforeQuest: { t: 'Masz kielich z kościoła. Zanieś go księdzu.', wpis: 'Przy Brunonie znalazłeś srebrny kielich.', znak: 'village' },
         return: { t: 'Kielich w sakwie. Zwróć go księdzu.', wpis: 'Kielich odzyskany. Trzeba go zanieść do kościoła.', znak: 'village' },
         completed: { t: 'Kielich zwrócony. Nauka mistrza objaśniona.', wpis: 'Oddałeś kielich. Mateusz objaśnił Ci księgę mistrza.', koniec: true }
       }

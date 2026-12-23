@@ -5,6 +5,12 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v61.1 — Korekta językowa prologu ✅
+
+**Data:** 2026-12-23
+
+Poprawki z audytu tekstów (design/perplexity-prolog/TRIAZ-AUDYTU-PERPLEXITY.md, sekcja 1), bez zmian fabuły: „samouczek” zamiast „tutorial”; „tobą”, „ci” małą literą; „Osłaniaj giermka”; „napierśnik” w przysiędze; zwykły zapis zamiast zagnieżdżonych cudzysłowów przy wozie; jasne zdanie Dobromira o kupcu (F6); „sparujesz” zamiast „trafi w sparowaną klingę”; kielich z kościoła, nie „Brunona”; wpis o wyborze sprzętu w bierniku; kronika finału bez wielkich liter.
+
 ## v61.0 — Grafiki w grze: karty postaci, portrety z minami, ubiór giermka ✅
 
 **Data:** 2026-12-23

@@ -180,7 +180,7 @@ function refreshSaveSummary() {
   $('continueButton').disabled = !d;
   $('saveSummary').textContent = d
     ? 'Zapis: ' + d.S.maps[d.S.map].name + ' · ' + (d.S.combat.active ? 'walka' : 'eksploracja')
-    : 'Brak zapisu v29. Wybierz tutorial albo wioskę.';
+    : 'Brak zapisu v29. Wybierz samouczek albo wioskę.';
   updateTitleFullscreen();
 }
 
@@ -261,7 +261,7 @@ function requestNewGame() {
       },
     },
     {
-      text: 'Pomiń tutorial — start w Brzezinach.',
+      text: 'Pomiń samouczek — start w Brzezinach',
       meta: 'Koszt: brak. Wybierzesz dwie lekcje. Mistrz zginął z ręki Brunona; misję odkryjesz w rozmowie.',
       fn: () => {
         locked = false;

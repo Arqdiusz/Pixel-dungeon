@@ -9,15 +9,15 @@
   'use strict';
   const I = window.Items40;
   const BRONIE = [
-    { k: 'palka', slot: 'weapon', base: 'club', name: 'Pałka', stats: { str: 3 }, str: 0, opis: 'Okuty kawał drewna. Prosta, miażdży, nie wymaga wprawy.' },
-    { k: 'kord', slot: 'weapon', base: 'short', name: 'Kord', stats: { str: 2, parry: 2 }, str: 0, opis: 'Jednosieczny, broń sług rycerskich. Lekki i dobrze paruje.' },
-    { k: 'siekiera', slot: 'weapon', base: 'hatchet', name: 'Siekiera', stats: { str: 4, regen: -1 }, str: 4, opis: 'Drwalska. Ciężko bije, ale szybko męczy.' },
-    { k: 'wlocznia', slot: 'weapon', base: 'spear', name: 'Włócznia', stats: { str: 2, parry: 2, regen: -1 }, str: 4, opis: 'Długie drzewce: pieszo sięgasz wroga dwa pola dalej.' },
+    { k: 'palka', slot: 'weapon', base: 'club', name: 'Pałka', bier: 'pałkę', stats: { str: 3 }, str: 0, opis: 'Okuty kawał drewna. Prosta, miażdży, nie wymaga wprawy.' },
+    { k: 'kord', slot: 'weapon', base: 'short', name: 'Kord', bier: 'kord', stats: { str: 2, parry: 2 }, str: 0, opis: 'Jednosieczny, broń sług rycerskich. Lekki i dobrze paruje.' },
+    { k: 'siekiera', slot: 'weapon', base: 'hatchet', name: 'Siekiera', bier: 'siekierę', stats: { str: 4, regen: -1 }, str: 4, opis: 'Drwalska. Ciężko bije, ale szybko męczy.' },
+    { k: 'wlocznia', slot: 'weapon', base: 'spear', name: 'Włócznia', bier: 'włócznię', stats: { str: 2, parry: 2, regen: -1 }, str: 4, opis: 'Długie drzewce: pieszo sięgasz wroga dwa pola dalej.' },
   ];
   const ZBROJE = [
-    { k: 'przeszywanica', slot: 'armor', base: 'gambeson', name: 'Przeszywanica z dziurami', stats: { hp: 4 }, str: 0, opis: 'Pikowana, pocięta w kilku miejscach. Więcej życia.' },
-    { k: 'kubrak', slot: 'armor', base: 'leather', name: 'Skórzany kubrak', stats: { sta: 3, hp: 1 }, str: 0, opis: 'Twarda skóra na grzbiet. Więcej staminy.' },
-    { k: 'kozuszek', slot: 'armor', base: 'tunic', graf: 'kozuszek', name: 'Wyliniały kożuszek', stats: { hp: 2, regen: 1 }, str: 0, opis: 'Baranica bez rękawów, gruba i ciepła. Lepiej odpoczywasz.' },
+    { k: 'przeszywanica', slot: 'armor', base: 'gambeson', name: 'Przeszywanica z dziurami', bier: 'przeszywanicę z dziurami', stats: { hp: 4 }, str: 0, opis: 'Pikowana, pocięta w kilku miejscach. Więcej życia.' },
+    { k: 'kubrak', slot: 'armor', base: 'leather', name: 'Skórzany kubrak', bier: 'skórzany kubrak', stats: { sta: 3, hp: 1 }, str: 0, opis: 'Twarda skóra na grzbiet. Więcej staminy.' },
+    { k: 'kozuszek', slot: 'armor', base: 'tunic', graf: 'kozuszek', name: 'Wyliniały kożuszek', bier: 'wyliniały kożuszek', stats: { hp: 2, regen: 1 }, str: 0, opis: 'Baranica bez rękawów, gruba i ciepła. Lepiej odpoczywasz.' },
   ];
   const opis = (o) => o.opis + ' Po zbirze z bandy Brunona.';
   const zrob = (o) => {
@@ -102,7 +102,7 @@
     S.flags.wybor60 = 1;
     S.flags.start60 = { bron: w.k, zbroja: z.k };
     $('progressButton').disabled = false;
-    log('Bierzesz po zbirach: ' + w.name.toLowerCase() + ' i ' + z.name.charAt(0).toLowerCase() + z.name.slice(1) + '. Cudze, więc działają słabiej, dopóki rzemieślnik ich nie dopasuje.', 'heal');
+    log('Bierzesz po zbirach: ' + w.bier + ' i ' + z.bier + '. Oba są cudze, więc działają słabiej, dopóki rzemieślnik ich nie dopasuje.', 'heal');
     log('Samouczek: w Ekwipunku widzisz, co masz na sobie, co w sakwie, a co w jukach Chabra. Stary miecz i tunika są wśród przedmiotów fabularnych.', 'scene');
     wyb = { weapon: null, armor: null };
     closeDialog();
