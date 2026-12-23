@@ -26,7 +26,7 @@ Karta: giermek wchodzi 1:1 (ok. 320 px), drzewo skalowane do tej samej wielkośc
 |---|---|---|---|
 | 1 | **Ciało łyse** | `giermek_lysy` (prompt S1) | skóra, gacie, uszy, twarz; bez włosów |
 | 2 | **Buty ze spodniami** (slot „buty”) | `giermek_<buty>` na `giermek_bazowy` | buty decydują o spodniach; spodnie zawsze od pasa |
-| 2b | **Dłoń tylna** albo tylna rękawica | `giermek_dlonie` (prompt S2), część po prawej stronie obrazu | **pod torsem**: brzeg rękawa i poła tułowia ją nakrywają, jak na obrazie z Gemini (poprawka 22.12 po uwadze Arka) |
+| 2b | **Dłoń tylna** albo tylna rękawica | `giermek_dlonie` (prompt S2), część po prawej stronie obrazu | **nad torsem** w nowym wzorze (23.12: przy warstwie „przód” mankiet jest otwarty, więc dłoń tylna musi go zakryć; w starym wzorze była pod torsem) |
 | 3 | **Tors** (slot „tors”) | `giermek_<tors>` na `giermek_bazowy` | klatka, ręce do nadgarstka, pas razem z torsem |
 | 4 | **Dłoń przednia** albo przednia rękawica (slot „rękawice”) | `giermek_dlonie` (lewa strona obrazu) albo `giermek_<rekawice>` | nad torsem, więc rękaw nigdy nie ucina dłoni |
 | 5 | **Włosy** | `giermek_bazowy` minus `giermek_lysy` (wycina Claude) | tylko gdy nakrycie ich nie chowa (goła głowa, kołpak, czapka) |
