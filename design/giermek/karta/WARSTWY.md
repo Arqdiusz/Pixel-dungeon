@@ -120,3 +120,7 @@ Przeszywanica: `EQ_przeszywanica` (Gemini usuwa postać z `giermek_przeszywanica
 4. Złożenie na ciele z obiema dłońmi na wierzchu obejrzane w powiększeniu ×4, zwłaszcza mankiety i dół.
 
 **Portki z trzewikami (23.12, 06:35):** `giermek_portki_trzewiki` trafia w bazę 0,0. Warstwa `warstwy/portki-trzewiki.png` = różnica z gołą bazą od pasa w dół, bez szarego tła i skóry, z obrysem nogawek; tam, gdzie w kroczu prześwitywał obrys nóg bazy, piksele w kolorze obrysu portek. Pod dłońmi warstwa ma dziury (zasłania je dłoń). Z przeszywanicy usunięte 20 pikseli skóry przy dolnym brzegu. Podgląd `podglad/karta-portki.png`.
+
+**Decyzja 23.12, 07:40 (Arek): torsy robimy metodą `_przod`.** `giermek_<rzecz>` (tylko źródło) → `EQ_<rzecz>` (ikona) → `EQ_<rzecz>_przod` (warstwa; Arek wycina tło, ja zgarniam do siatki i sprawdzam). Gemini bywa nadgorliwy: w kaftanie usunął też koszulę widoczną między połami pod pasem, choć to przód. Takie miejsca uzupełniam pikselami z `EQ_<rzecz>` (obie wersje trafiają w siebie 0,0). Kaftan: `warstwy/kaftan.png`, `eq/kaftan.png`, podgląd `podglad/karta-kaftan.png`.
+
+**Zmiana wyglądu postaci:** twarz, włosy, zarost = osobne warstwy, ubiór zostaje; kolor skóry = przemalowanie paletą; zmiana sylwetki lub pozy = wszystkie warstwy ubioru od nowa. Obecna sylwetka ma być ostateczna.
