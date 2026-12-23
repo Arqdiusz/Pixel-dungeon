@@ -283,7 +283,7 @@ function draw() {
         if (x <= 0 || x >= m.w - 1 || y <= 0 || y >= m.h - 1) tree(c, x * T, y * T);
       }
   for (let o of m.obstacles) {
-    if (o.type && o.type.startsWith('v41')) continue;
+    if (m.kr || (o.type && o.type.startsWith('v41'))) continue; // krainy: wszystko jest już w obrazie tła
     if (window.NPC48 && NPC48.obstacle(c, o, T)) continue;
     if (o.type === 'tree') tree(c, o.x * T, o.y * T);
     else if (o.type === 'rock') {
@@ -316,6 +316,7 @@ function draw() {
     }
   }
   if (m.v41) V41.ambient(c);
+  else if (m.kr && KR.zycie) KR.zycie(c, visualCombat);
   if (showVision)
     for (let e of enemies)
       for (let y = e.y - 4; y <= e.y + 4; y++)
@@ -345,7 +346,10 @@ function draw() {
     hits.push({ x: d.x * T, y: d.y * T, text: ds.map((d) => desc(d.item)).join('\n\n') });
   }
   let h = replay?.horse || S.p.horse;
-  if (!actor.mounted && h.map === S.map) horseDraw(c, h.x * T + 16, h.y * T + 17, 1, 'right');
+  if (!actor.mounted && h.map === S.map) {
+    Ludziki.cien(c, h.x * T + 16, h.y * T + 27, 16);
+    Ludziki.kon(c, h.x * T + 16, h.y * T + 27, 'chaber');
+  }
   let actors = [...enemies, ...npcs];
   actors.push({ ...actor, type: (replay?.master ?? asMaster()) ? 10 : -1, controlled: true });
   if (replay?.master ?? asMaster()) {
@@ -369,13 +373,16 @@ function draw() {
       fx.frame.targets.some((t) => t.x === a.x && t.y === a.y && !t.miss && !t.parry)
     )
       dx = Math.sin(fx.progress * 70) * 1.7;
-    if (a.controlled || (a.id === target && visualCombat)) {
-      c.strokeStyle = a.controlled ? '#edf0be' : '#ffe2a0';
+    const stopy = py * T + 27,
+      znak = a.id && !a.controlled && !replay && window.Ruch59 && npcs.some((n) => n.id === a.id) ? Ruch59.status(a) : null;
+    if (a.controlled) Ludziki.poswiata(c, px * T + 16, stopy, a.mounted);
+    else if (znak) Ludziki.znakPod(c, px * T + 16, stopy);
+    if (!a.controlled && a.id === target && visualCombat) {
+      c.strokeStyle = '#ffe2a0';
       c.lineWidth = 1.5;
       c.strokeRect(px * T + 3, py * T + 3, 26, 27);
     }
-    if (!(window.NPC48 && NPC48.draw(c, px * T + 16 + dx, py * T + 17, a, v.phase)))
-      little(c, px * T + 16 + dx, py * T + 17, a.type, a.mounted, a.dir || 'down', v.phase);
+    Ludziki.postac(c, px * T + 16 + dx, stopy, a, v.phase);
     if (m.v41 && a.controlled)
       V41.hero = [
         px * T + 16 + dx,
@@ -393,7 +400,7 @@ function draw() {
       if (visualCombat) miniBar(c, px * T + 3, y + 5, 26, a.sta, a.maxSta, '#e3c26b');
       hits.push({ x: a.x * T, y: a.y * T, e: a, text: edesc(a) });
     } else if (a.id && npcs.some((n) => n.id === a.id)) {
-      if (window.Ruch59 && !replay) Ruch59.kropka(c, px * T + 16 + dx, py * T - 3, a);
+      if (znak) Ludziki.znacznik(c, px * T + 16 + dx, stopy, znak);
       hits.push({ x: a.x * T, y: a.y * T, npc: a, text: a.name + '\nPodejdź obok.' });
     }
     if (a.controlled && visualCombat) {

@@ -182,23 +182,15 @@ function reedBank(g,x,y){for(let i=0;i<6;i++){R(g,x-8+i*3,y-10-hsh(i,x,3)%8,1,12
 function rock(g,x,y,k=1){R(g,x-12*k,y-1,24*k,4,'rgba(0,0,0,.22)');R(g,x-12*k,y-17*k,24*k,17*k,'#69765f');R(g,x-8*k,y-22*k,15*k,10*k,'#9b9f82')}
 function laundry(g,x,y,w){R(g,x,y-34,3,34,'#4a3322');R(g,x+w,y-34,3,34,'#4a3322');R(g,x+2,y-32,w,1,'#3a2a1c')}
 function cart(g,x,y){R(g,x-26,y-2,56,3,'rgba(0,0,0,.22)');R(g,x-22,y-20,44,14,'#9c6b43');R(g,x-22,y-20,44,2,'#b7845a');for(let i=0;i<4;i++)R(g,x-22+i*11,y-18,1,12,'#6b4a2e');for(const wx of [x-12,x+12]){R(g,wx-7,y-13,14,14,'#3a2a1c');R(g,wx-5,y-11,10,10,'#6b4a2e');R(g,wx-1,y-7,3,3,'#3a2a1c')}R(g,x+22,y-12,16,3,'#6b4a2e');for(let i=0;i<4;i++)R(g,x-14+i*9,y-26,8,7,['#d4b24a','#c9a24a','#d9c36a','#bfa040'][i])}
-// ---------- zwierzęta: małe, płaskie, zwrócone w prawo ----------
-function drawAnimal(g,a,t){
- g.save();g.translate(Math.round(a.x),Math.round(a.y));g.scale(a.dir||1,1);
- const wk=a.moving?Math.floor(t*6+a.ph)%2:0;
- R(g,-10,-1,22,3,'rgba(0,0,0,.2)');
- switch(a.type){
- case 'chicken':{const peck=a.state==='peck'&&Math.floor(t*6+a.ph)%2,c1=a.col||'#f2ecde',c2=a.col2||'#d8d0bc';R(g,-5,-10,3,4,c2);R(g,-4,-8,8,6,c1);R(g,-2,-6,4,3,c2);const hy=peck?-5:-12;R(g,2,hy,4,5,c1);R(g,3,hy-2,2,2,'#c9302c');R(g,6,hy+1,2,1,'#e0a030');R(g,4,hy+1,1,1,INK);R(g,-1,-2,1,2+wk,'#d08a30');R(g,2,-2,1,2+(1-wk),'#d08a30');break}
- case 'pig':R(g,-8,-10,16,8,'#d9a89a');R(g,-8,-4,16,2,'#c48a7e');R(g,7,-10,6,7,'#d9a89a');R(g,12,-7,2,4,'#d98b86');R(g,8,-12,3,3,'#d98b86');R(g,9,-8,1,1,INK);R(g,-6,-2,3,2+wk,'#d98b86');R(g,-1,-2,3,2+(1-wk),'#d98b86');R(g,3,-2,3,2+wk,'#d98b86');R(g,6,-2,3,2+(1-wk),'#d98b86');R(g,-10,-9,2,2,'#d98b86');break;
- case 'cow':{const cl=a.col||'#ddd5c0';R(g,-11,-19,22,11,cl);for(const [px,py,pw,ph] of (a.patch||[[-9,-19,8,6],[2,-15,7,6],[-2,-11,5,4]]))R(g,px,py,pw,ph,'#2b2622');R(g,10,-22,9,9,cl);R(g,17,-17,3,5,'#e8a9a3');R(g,10,-25,2,3,'#d9cfae');R(g,17,-25,2,3,'#d9cfae');R(g,15,-19,1,1,INK);R(g,10,-16,5,3,'#2b2622');R(g,-10,-8,3,8+wk,'#3a3430');R(g,-5,-8,3,8+(1-wk),'#3a3430');R(g,4,-8,3,8+wk,'#3a3430');R(g,8,-8,3,8+(1-wk),'#3a3430');R(g,-3,-8,5,3,'#e8a9a3');R(g,-13,-18,2,9,'#2b2622');break}
- case 'horse':g.restore();horseDraw(g,Math.round(a.x),Math.round(a.y)-14,1,(a.dir||1)>0?'right':'left',a.moving?t*8+a.ph:0);return;
- case 'sheep':R(g,-8,-12,16,9,'#ddd5c0');R(g,-5,-14,10,3,'#e8e2d0');R(g,7,-12,6,6,'#3b3330');R(g,11,-10,1,1,'#f2ecde');R(g,-6,-3,2,3+wk,'#3b3330');R(g,4,-3,2,3+(1-wk),'#3b3330');R(g,-2,-9,3,2,'#d9d2c0');break;
- case 'cat':{const tail=Math.round(Math.sin(t*3+a.ph)*2);R(g,-5,-7,9,7,a.col||'#c9783a');R(g,-5,-4,9,2,shade(a.col||'#c9783a',.8));R(g,2,-12,6,6,a.col||'#c9783a');R(g,2,-14,2,3,a.col||'#c9783a');R(g,6,-14,2,3,a.col||'#c9783a');R(g,3,-10,1,1,'#7ab55a');R(g,6,-10,1,1,'#7ab55a');R(g,-8,-9+tail,3,2,a.col||'#c9783a');R(g,-7,-8,2,6,a.col||'#c9783a');break}
- case 'dog':{const tw=Math.round(Math.sin(t*10+a.ph)*2),dc=a.col||'#8a5a35';R(g,-8,-10,16,7,dc);R(g,7,-15,7,7,dc);R(g,12,-12,4,3,shade(dc,.7));R(g,8,-18,2,5,shade(dc,.6));R(g,10,-13,1,1,INK);R(g,-10,-13+tw,3,2,dc);R(g,-8,-3,3,3+wk,'#6b4528');R(g,5,-3,3,3+(1-wk),'#6b4528');break}
- }
- g.restore()}
-const WALKTYPE={'#5c7a45':7,'#8a3b2e':9,'#4f6f9a':6,'#2e2b33':8};
-function drawWalker(g,w,t){const x=Math.round(w.x),y=Math.round(w.y);R(g,x-8,y-1,16,3,'rgba(0,0,0,.2)');little(g,x,y-10,WALKTYPE[w.col]??7,false,w.d4||'right',t*7+w.ph)}
+// ---------- zwierzęta i przechodnie: rysuje ludziki-v63.js ----------
+const ZW={chicken:['kura',5],pig:['swinia',9],cow:['krowa',13],sheep:['owca',10],cat:['kot',7],dog:['pies',9]};
+function drawAnimal(g,a,t){const x=Math.round(a.x),y=Math.round(a.y),lewo=(a.dir||1)<0,f=a.moving?Math.floor(t*6+a.ph)%4:null;
+ if(a.type==='horse'){Ludziki.cien(g,x,y,16);Ludziki.kon(g,x,y,a.masc||'gniady',lewo?'left':'right',f,null,true);return}
+ const [n,w]=ZW[a.type];Ludziki.cien(g,x,y,w);
+ const dziob=a.type==='chicken'&&a.state==='peck'&&Math.floor(t*6+a.ph)%2;
+ Ludziki.zwierz(g,x,y+(dziob?2:0),a.odm||n,f,lewo)}
+const WALKTYPE={'#5c7a45':'chlop','#8a3b2e':'mieszczanin','#4f6f9a':'janek'};
+function drawWalker(g,w,t){const x=Math.round(w.x),y=Math.round(w.y);Ludziki.cien(g,x,y,6);Ludziki.czlowiek(g,x,y,WALKTYPE[w.col]||'chlop',w.d4||'right',Math.floor(t*5+w.ph)%4)}
 
 const MW=48,MH=48;
 const zone=Array.from({length:MH},()=>Array(MW).fill('')),occ=Array.from({length:MH},()=>Array(MW).fill(false));
@@ -545,8 +537,8 @@ const animals=[];
 const mkA=(type,pen,o={})=>{const p=pens[pen];animals.push({type,pen:p,x:rnd(p[0],p[2]),y:rnd(p[1],p[3]),dir:Math.random()<.5?1:-1,state:'idle',timer:rnd(.5,4),ph:Math.random()*9,moving:false,tx:0,ty:0,speed:o.speed||18,...o})};
 for(let i=0;i<5;i++)mkA('chicken','ch',{speed:26,col:i===2?'#c9783a':'#f2ecde',col2:i===2?'#a8602c':'#d8d0bc'});
 for(let i=0;i<3;i++)mkA('pig','pig',{speed:14});
-mkA('cow','cow',{speed:10,patch:[[-9,-20,8,6],[2,-16,7,6],[-2,-12,5,4]]});mkA('cow','cow',{speed:10,col:'#8a5a38',patch:[[-4,-20,10,6]]});mkA('cow','cow',{speed:10,patch:[[3,-20,8,6],[-11,-15,6,6]]});
-mkA('horse','hor',{speed:16});mkA('horse','hor',{speed:16});
+mkA('cow','cow',{speed:10,patch:[[-9,-20,8,6],[2,-16,7,6],[-2,-12,5,4]]});mkA('cow','cow',{speed:10,odm:'krowa2',col:'#8a5a38',patch:[[-4,-20,10,6]]});mkA('cow','cow',{speed:10,patch:[[3,-20,8,6],[-11,-15,6,6]]});
+mkA('horse','hor',{speed:16});mkA('horse','hor',{speed:16,masc:'kary'});
 for(let i=0;i<4;i++)mkA('sheep','shp',{speed:10});
 mkA('dog','dog',{speed:20});
 [[8*T+10,30*T-2,'#c9783a'],[26*T+6,21*T-4,'#6b6b6b'],[30*T+2,8*T+6,'#2f2a26']].forEach(([x,y,col],i)=>animals.push({type:'cat',x,y,dir:i?-1:1,col,ph:i*2,state:'idle',timer:5,moving:false,static:true}));
@@ -571,6 +563,8 @@ let lastT=0,bi=0,liveT=0;
 const sorted=BL.slice().sort((a,b)=>a.bottom-b.bottom);
 const V={
  MW,MH,
+ // dom w stylu wsi dla innych krain (krainy-v63.js); bez ciepłego filtra, bo nakłada go malarz krainy
+ dom(o){const s=B_house(o),k=B_kreska(s);return {c:k.c,ox:k.ox,oy:k.oy,h:s.h,w:s.w}},
  ground(c,xmin,ymin,xmax,ymax){V.okno=[(xmin-2)*T,(ymin-2)*T,(xmax+3)*T,(ymax+3)*T];const g=bake()[0];if(!V.tlo){const d=g.getContext('2d').getImageData(2,2,1,1).data;V.tlo='rgb('+d[0]+','+d[1]+','+d[2]+')'}c.fillStyle=V.tlo;c.fillRect(xmin*T,ymin*T,(xmax-xmin+1)*T,(ymax-ymin+1)*T);const x0=Math.max(0,xmin*T),y0=Math.max(0,ymin*T),x1=Math.min(MW*T,(xmax+1)*T),y1=Math.min(MH*T,(ymax+1)*T);if(x1>x0&&y1>y0)c.drawImage(g,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0)},
  ambient(c){const now=performance.now()/1000,dt=Math.min(.1,now-lastT||.016);lastT=now;bi=0;V.hero=null;stepLife(dt);
   const all=[...animals.filter(widac).map(a=>({y:a.y,d:()=>drawAnimal(c,a,now)})),...walkers.filter(w=>!w.hide&&widac(w)).map(w=>({y:w.y,d:()=>drawWalker(c,w,now)}))];

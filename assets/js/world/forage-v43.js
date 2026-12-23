@@ -725,7 +725,7 @@
     }
     para(
       d,
-      'Świeże tropy. Zwierzęta będą się wychylać zza krzaków, kamieni i kłody. Dotknij, żeby strzelić. ' +
+      'Świeże tropy. Zwierzęta będą się wychylać zza krzaków, kamieni i kłody albo przebiegać przez polanę. Dotknij, żeby strzelić. ' +
         (hlvl() >= 3 ? 'Masz 4 strzały.' : 'Masz 3 strzały.') +
         ' Polowanie zajmie około godziny.',
     );
@@ -1134,187 +1134,17 @@
   const Hunt = (() => {
     const W = 210,
       H = 250;
+    // Zwierzęta z ludziki-v63.js (te same co na mapie). h i x0…x1: wymiary trafienia przy skali 1.
     const SPR = {
-      zajac: {
-        h: 18,
-        x0: -9,
-        x1: 9,
-        name: 'Zając',
-        real: 1,
-        stay: 650,
-        p: [
-          [-8, -7, 5, 6, '#7d6649'],
-          [-7, -8, 12, 7, '#8d7656'],
-          [-5, -3, 9, 2, '#b9a47c'],
-          [-9, -7, 2, 2, '#e8dcc0'],
-          [4, -2, 2, 2, '#7d6649'],
-          [3, -11, 6, 5, '#8d7656'],
-          [6, -10, 1, 1, '#1a1410'],
-          [8, -9, 1, 1, '#c98a7a'],
-          [3, -18, 2, 8, '#8d7656'],
-          [5, -17, 2, 7, '#7d6649'],
-          [3, -17, 1, 5, '#c99a88'],
-        ],
-      },
-      jelen: {
-        h: 40,
-        x0: -12,
-        x1: 19,
-        name: 'Jeleń',
-        real: 1,
-        stay: 1100,
-        p: [
-          [-9, -8, 2, 8, '#6e4626'],
-          [-6, -8, 2, 8, '#6e4626'],
-          [6, -8, 2, 8, '#6e4626'],
-          [9, -8, 2, 8, '#6e4626'],
-          [-11, -18, 22, 11, '#8a5a34'],
-          [-9, -9, 18, 2, '#a8784c'],
-          [-12, -17, 3, 6, '#e6d6b0'],
-          [7, -25, 6, 9, '#8a5a34'],
-          [10, -28, 8, 5, '#8a5a34'],
-          [16, -26, 3, 3, '#5a3a22'],
-          [13, -27, 1, 1, '#1a1410'],
-          [8, -30, 3, 2, '#7a4c2a'],
-          [11, -38, 2, 10, '#d8c9a0'],
-          [8, -36, 3, 1, '#d8c9a0'],
-          [13, -34, 3, 1, '#d8c9a0'],
-          [14, -40, 2, 6, '#d8c9a0'],
-          [16, -38, 3, 1, '#d8c9a0'],
-        ],
-      },
-      dzik: {
-        h: 18,
-        x0: -12,
-        x1: 18,
-        name: 'Dzik',
-        real: 1,
-        stay: 1000,
-        p: [
-          [-9, -5, 3, 5, '#2e241b'],
-          [5, -5, 3, 5, '#2e241b'],
-          [-11, -15, 22, 11, '#4a3a2c'],
-          [-8, -17, 14, 2, '#33281e'],
-          [-12, -14, 1, 4, '#33281e'],
-          [9, -13, 7, 8, '#4a3a2c'],
-          [15, -10, 3, 4, '#6b5444'],
-          [15, -11, 1, 2, '#efe6cf'],
-          [12, -12, 1, 1, '#c9a040'],
-          [9, -16, 3, 3, '#33281e'],
-        ],
-      },
-      lis: {
-        h: 16,
-        x0: -15,
-        x1: 14,
-        name: 'Lis',
-        real: 1,
-        stay: 750,
-        p: [
-          [-6, -4, 2, 4, '#3a2a20'],
-          [4, -4, 2, 4, '#3a2a20'],
-          [-7, -10, 14, 6, '#c4602a'],
-          [-14, -10, 8, 4, '#c4602a'],
-          [-15, -9, 2, 2, '#efe6d6'],
-          [6, -13, 6, 5, '#c4602a'],
-          [11, -11, 3, 2, '#e8dcc8'],
-          [6, -16, 2, 3, '#c4602a'],
-          [9, -16, 2, 3, '#c4602a'],
-          [9, -12, 1, 1, '#111'],
-        ],
-      },
-      wiewiorka: {
-        h: 14,
-        x0: -7,
-        x1: 6,
-        name: 'Wiewiórka',
-        real: 0,
-        stay: 900,
-        p: [
-          [-6, -14, 4, 10, '#c4683a'],
-          [-7, -12, 2, 6, '#a24a22'],
-          [-2, -8, 5, 7, '#b5582a'],
-          [1, -6, 2, 4, '#e2c49a'],
-          [2, -11, 4, 4, '#b5582a'],
-          [3, -13, 1, 2, '#b5582a'],
-          [4, -10, 1, 1, '#111'],
-        ],
-      },
-      sojka: {
-        h: 10,
-        x0: -7,
-        x1: 9,
-        name: 'Sójka',
-        real: 0,
-        stay: 900,
-        p: [
-          [-7, -6, 3, 2, '#222'],
-          [-4, -7, 8, 5, '#b79a84'],
-          [-3, -6, 5, 2, '#4f7fc0'],
-          [-1, -6, 1, 2, '#fff'],
-          [3, -9, 4, 4, '#c9ad96'],
-          [7, -8, 2, 1, '#3a3028'],
-          [5, -8, 1, 1, '#111'],
-          [4, -7, 2, 1, '#222'],
-        ],
-      },
+      zajac: { h: 14, x0: -8, x1: 8, name: 'Zając', real: 1, stay: 650, v: 78 },
+      jelen: { h: 40, x0: -16, x1: 18, name: 'Jeleń', real: 1, stay: 1100, v: 62 },
+      dzik: { h: 20, x0: -14, x1: 14, name: 'Dzik', real: 1, stay: 1000, v: 52 },
+      lis: { h: 18, x0: -16, x1: 16, name: 'Lis', real: 1, stay: 750, v: 74 },
+      wiewiorka: { h: 18, x0: -8, x1: 8, name: 'Wiewiórka', real: 0, stay: 900 },
+      sojka: { h: 12, x0: -10, x1: 10, name: 'Sójka', real: 0, stay: 900 },
     };
-    const grass = [[-22, -6, 44, 6, '#466d30']];
-    for (let i = 0; i < 14; i++) {
-      const h = 12 + (hash(i, 7) % 10);
-      grass.push([
-        -21 + i * 3,
-        -h,
-        2,
-        h,
-        ['#527939', '#466d30', '#648d47', '#375f2c'][hash(i, 3) % 4],
-      ]);
-    }
-    const COV = {
-      krzak: {
-        h: 24,
-        peek: 10,
-        p: [
-          [-20, -12, 40, 12, '#2f5a2a'],
-          [-17, -19, 34, 9, '#3a6a30'],
-          [-12, -24, 24, 7, '#477d39'],
-          [-6, -22, 6, 3, '#5a8d45'],
-          [8, -16, 5, 2, '#5a8d45'],
-          [-15, -9, 4, 2, '#24482a'],
-          [10, -6, 5, 2, '#24482a'],
-          [12, -18, 2, 2, '#7a2a4a'],
-          [-9, -14, 2, 2, '#7a2a4a'],
-        ],
-      },
-      kamien: {
-        h: 22,
-        peek: 12,
-        p: [
-          [-18, -14, 36, 14, '#69765f'],
-          [-14, -20, 26, 7, '#7f8a72'],
-          [-9, -22, 14, 3, '#9b9f82'],
-          [-16, -3, 32, 3, '#4f5a48'],
-          [4, -12, 3, 2, '#9b9f82'],
-          [-10, -8, 2, 1, '#55604c'],
-          [-14, -20, 6, 2, '#527939'],
-        ],
-      },
-      kloda: {
-        h: 12,
-        peek: 6,
-        p: [
-          [-28, -11, 56, 11, '#6b4a2e'],
-          [-28, -11, 56, 3, '#8a5f3a'],
-          [-28, -2, 56, 2, '#4a3322'],
-          [22, -12, 7, 12, '#b08a5a'],
-          [24, -9, 3, 6, '#8a5f3a'],
-          [-10, -13, 3, 2, '#527939'],
-          [-20, -6, 6, 1, '#4a3322'],
-          [5, -7, 8, 1, '#4a3322'],
-        ],
-      },
-      trawa: { h: 20, peek: 8, p: grass },
-    };
+    // Zasłony: h = wysokość, peek = ile zasłony zostaje przed zwierzęciem, które się wychyliło.
+    const COV = { krzak: { h: 24, peek: 10 }, kamien: { h: 22, peek: 12 }, kloda: { h: 12, peek: 6 }, trawa: { h: 20, peek: 8 } };
     const COVERS = [
       { t: 'krzak', x: 42, y: 146, k: 1 },
       { t: 'kamien', x: 156, y: 140, k: 1 },
@@ -1323,55 +1153,71 @@
       { t: 'trawa', x: 164, y: 232, k: 2 },
     ];
     const COVNAME = { krzak: 'krzakiem', kamien: 'kamieniem', kloda: 'kłodą', trawa: 'trawą' };
-    const sprite = (g, t, x, y, k, dir) => {
-      for (const [a, b, w, h, col] of SPR[t].p)
-        R(
-          g,
-          x + (dir > 0 ? a : -(a + w)) * k,
-          y + b * k,
-          Math.max(1, w * k),
-          Math.max(1, h * k),
-          col,
-        );
-    };
+    const sprite = (g, t, x, y, k, dir, f = null) => Ludziki.zwierz(g, Math.round(x), Math.round(y), t, f, dir < 0, k);
+    // Zasłony i tło malowane tym samym pędzlem co krainy (kraina-v58.js), raz do płótna.
+    function malujZaslone(g, o) {
+      const { kepa, kamien, rr, C } = KR.kraina('forest').mal,
+        { x, y, k } = o;
+      if (o.t === 'krzak') {
+        kepa(g, x - 11 * k, y - 8 * k, 11 * k, 9 * k, C.dab, 3);
+        kepa(g, x + 11 * k, y - 8 * k, 11 * k, 9 * k, C.dab, 4);
+        kepa(g, x, y - 13 * k, 15 * k, 12 * k, C.brzoza, 5);
+        for (let i = 0; i < 9; i++) R(g, x - 16 * k + rr(i, 1, 7) * 32 * k, y - 4 * k - rr(i, 2, 7) * 14 * k, 2 * k, 2 * k, C.kwiat[3]);
+      } else if (o.t === 'kamien') {
+        kamien(g, x + 10 * k, y - 7 * k, 11 * k, 7 * k, 12);
+        kamien(g, x - 3 * k, y - 11 * k, 16 * k, 11 * k, 11);
+        R(g, x - 14 * k, y - 5 * k, 8 * k, 4 * k, C.mech1);
+        R(g, x - 10 * k, y - 8 * k, 6 * k, 4 * k, C.mech2);
+      } else if (o.t === 'kloda') {
+        R(g, x - 26 * k, y - 1, 56 * k, 4, 'rgba(40,30,24,.28)');
+        for (let i = 0; i < 14; i++) for (let j = 0; j < 3; j++) R(g, x - 28 * k + i * 4 * k, y - (12 - j * 4) * k, 4 * k, 4 * k, C.deska[Math.max(0, 3 - j + (rr(i, j, 21) < 0.3 ? 1 : 0))]);
+        R(g, x + 22 * k, y - 12 * k, 7 * k, 12 * k, C.deska[1]);
+        R(g, x + 23 * k, y - 11 * k, 5 * k, 10 * k, C['pien-sloj']);
+        R(g, x + 25 * k, y - 8 * k, 2 * k, 4 * k, C.pien);
+        for (let i = 0; i < 4; i++) R(g, x - 22 * k + i * 6 * k, y - 13 * k, 4 * k, 2 * k, C.mech1);
+      } else
+        for (let i = 0; i < 24; i++) {
+          const h = (12 + Math.floor(rr(i, 1, 31) * 5) * 2) * k;
+          R(g, x - 23 * k + i * 2 * k, y - h, 2 * k, h, C.trawa[Math.floor(rr(i, 2, 31) * 4)]);
+          if (i % 4 === 1) R(g, x - 23 * k + i * 2 * k, y - h - 3 * k, 2 * k, 4 * k, C.snop[1]);
+        }
+    }
     const cover = (g, o) => {
-      for (const [a, b, w, h, col] of COV[o.t].p)
-        R(g, o.x + a * o.k, o.y + b * o.k, w * o.k, h * o.k, col);
+      if (!o.cv) {
+        o.cv = document.createElement('canvas');
+        o.cv.width = W + 80;
+        o.cv.height = H + 40;
+        const q = o.cv.getContext('2d');
+        q.translate(40, 20);
+        malujZaslone(q, o);
+      }
+      g.drawImage(o.cv, -40, -20);
     };
     let bg = null;
     function background() {
       bg = document.createElement('canvas');
       bg.width = W;
       bg.height = H;
-      const g = bg.getContext('2d');
-      const night = timePhase() === 'Noc',
-        eve = timePhase() === 'Wieczór';
-      R(g, 0, 0, W, 72, night ? '#3a4a5e' : eve ? '#c9a97a' : '#a9bfa3');
-      R(g, 0, 0, W, 26, night ? '#2c3a4e' : eve ? '#b98f66' : '#9cb39a');
-      R(g, 166, 14, 10, 10, night ? '#e8e4c8' : '#e9cc8f');
+      const g = bg.getContext('2d'),
+        { drzewo, sosna, szum, pick: zPalety, rr, C } = KR.kraina('forest').mal,
+        pora = timePhase() === 'Noc' ? 'noc' : timePhase() === 'Wieczór' ? 'wieczor' : 'dzien';
+      R(g, 0, 0, W, 90, Kolor('--low-niebo-' + pora));
+      R(g, 0, 0, W, 24, Kolor('--low-niebo-gora-' + pora));
+      R(g, 166, 12, 12, 12, Kolor('--low-slonce-' + pora));
       for (let x = 0; x < W; x += 6) {
-        const h = 16 + (hash(x, 1) % 10);
-        R(g, x, 72 - h, 6, h, '#7f986d');
+        const h = 18 + Math.floor(rr(x, 1, 41) * 12);
+        R(g, x, 80 - h, 6, h, Kolor('--low-dal'));
       }
-      const tr = (x, y) => {
-        R(g, x + 13, y + 18, 7, 14, '#67482b');
-        R(g, x + 2, y + 27, 29, 5, '#314d25');
-        R(g, x + 4, y + 6, 25, 20, '#1e4828');
-        R(g, x + 1, y + 11, 31, 12, '#24552b');
-        R(g, x + 8, y + 2, 18, 23, '#326933');
-        R(g, x + 9, y + 4, 13, 6, '#477d39');
-      };
-      for (let x = -14; x < W; x += 24) tr(x, 52 + (hash(x, 2) % 6));
-      for (let x = -2; x < W; x += 26) tr(x, 70 + (hash(x, 4) % 6));
-      for (let y = 100; y < H; y += 16)
-        for (let x = 0; x < W; x += 16) {
-          R(g, x, y, 16, 16, ['#487233', '#466d30', '#527939'][hash(x, y) % 3]);
-          for (let j = 0; j < 3; j++) {
-            const v = hash(x, y, j);
-            R(g, x + (v % 15), y + ((v >>> 8) % 15), 1 + (v % 2), 1, v % 2 ? '#648d47' : '#375f2c');
-          }
-        }
-      R(g, 0, 100, W, 3, '#2f5a2a');
+      for (let y = 76; y < H; y += 4) for (let x = 0; x < W; x += 4) R(g, x, y, 4, 4, zPalety(C.trawa, szum(x / 4, y / 4, 1)));
+      for (let x = -6; x < W + 10; x += 15) sosna(g, x, 84 + Math.floor(rr(x, 2, 42) * 6), 1 + rr(x, 3, 42) * 0.5);
+      for (let x = 4; x < W + 10; x += 31) drzewo(g, x, 98 + Math.floor(rr(x, 4, 42) * 6), 1.1, rr(x, 5, 42) < 0.4);
+      for (let i = 0; i < 90; i++) {
+        const x = Math.floor(rr(i, 6, 43) * W),
+          y = 108 + Math.floor(rr(i, 7, 43) * (H - 112));
+        R(g, x, y, 1, 4, C['trawa-jasna']);
+        R(g, x + 1, y + 1, 1, 3, C['trawa-ciemna']);
+        if (i % 5 === 0) R(g, x + 4, y, 3, 3, C.kwiat[i % 6]);
+      }
     }
     let st = null,
       phase = 'off',
@@ -1404,7 +1250,7 @@
       el.hidden = true;
       el.innerHTML = `<div class="box"><div class="hud"><div><h2>Łowisko</h2><small class="sub"></small></div><div class="shots"></div><div class="time"><b></b></div></div>
 <div class="stage"><canvas width="${W}" height="${H}"></canvas><button class="dodge" hidden>UNIK!</button>
-<div class="ov intro"><h3>Polowanie</h3><p>Zwierzęta wychylają się zza krzaków, kamieni i kłody. Dotknij, żeby strzelić. Wiewiórki i sójki to fałszywe alarmy, a dzik po pudle szarżuje.</p><button class="go">Zaczynamy</button></div>
+<div class="ov intro"><h3>Polowanie</h3><p>Zwierzęta wychylają się zza krzaków, kamieni i kłody albo przebiegają przez polanę. Dotknij, żeby strzelić; w biegu celuj w tułów. Wiewiórki i sójki to fałszywe alarmy, a dzik po pudle szarżuje.</p><button class="go">Zaczynamy</button></div>
 <div class="ov end" hidden><h3 class="endT"></h3><div class="endB"></div><button class="close">Wracam na szlak</button></div></div><div class="log"></div></div>`;
       document.body.append(el);
       c = q('canvas').getContext('2d');
@@ -1493,7 +1339,8 @@
       const free = COVERS.filter((o) => !st.peeks.some((p) => p.o === o));
       if (!free.length) return;
       const o = pick(free),
-        lv = hlvl();
+        lv = hlvl(),
+        bieg = !force && Math.random() < 0.35 && !st.peeks.some((p) => p.bieg);
       let t;
       if (force) t = Math.random() < 0.5 ? 'zajac' : 'jelen';
       else {
@@ -1507,6 +1354,15 @@
         if (lv >= 4) w.push(['lis', 7]);
         let s = Math.random() * w.reduce((a, b) => a + b[1], 0);
         t = w.find(([, v]) => (s -= v) < 0)[0];
+      }
+      if (bieg && SPR[t].v) {
+        const pas = pick(PASY),
+          dir = Math.random() < 0.5 ? 1 : -1,
+          v = SPR[t].v * pas.k,
+          szer = 40 * pas.k;
+        // o: punkt startu jak przy zasłonie, żeby szarża dzika działała tak samo
+        st.peeks.push({ o: { x: W / 2, y: pas.y, k: pas.k }, bieg: { x: dir > 0 ? -szer : W + szer, v }, t, dir, age: 0, up: 0, stay: (W + 2 * szer) / v, down: 0, dead: 0, gone: 0 });
+        return;
       }
       const stay = SPR[t].stay * (1 + 0.12 * (lv - 1)) * (force ? 1.9 : 1);
       st.peeks.push({
@@ -1528,7 +1384,17 @@
       if (p.age < p.up + p.stay) return 1;
       return Math.max(0, 1 - (p.age - p.up - p.stay) / p.down);
     }
+    const PASY = [
+      { y: 158, k: 1 },
+      { y: 206, k: 1.5 },
+    ];
     function geo(p) {
+      if (p.bieg) {
+        const k = p.o.k,
+          Sp = SPR[p.t],
+          x = p.bieg.x + p.dir * p.bieg.v * (p.dead ? p.age - p.dead : p.age);
+        return { x, base: p.o.y, x0: x + (p.dir > 0 ? Sp.x0 : -Sp.x1) * k, x1: x + (p.dir > 0 ? Sp.x1 : -Sp.x0) * k, y0: p.o.y - Sp.h * k, yCut: H, v: p.dead ? 0 : 1 };
+      }
       const o = p.o,
         C = COV[o.t],
         Sp = SPR[p.t],
@@ -1633,7 +1499,7 @@
       phase = 'charge';
       p.gone = 1;
       hlog('Pudło! Dzik ryknął i szarżuje prosto na ciebie!');
-      st.charge = { o: p.o, dir: p.dir, a: 0 };
+      st.charge = { o: p.bieg ? { ...p.o, x: Math.max(20, Math.min(W - 20, geo(p).x)) } : p.o, dir: p.dir, a: 0 };
       const b = q('.dodge');
       b.className = 'dodge ' + (Math.random() < 0.5 ? 'l' : 'r');
       b.hidden = false;
@@ -1754,7 +1620,18 @@
     }
     function paint() {
       c.drawImage(bg, 0, 0);
+      const biegna = st.peeks.filter((p) => p.bieg);
+      const rysujBieg = (p) => {
+        const g = geo(p);
+        c.globalAlpha = p.dead ? Math.max(0, 1 - p.dead * 3) : 1;
+        Ludziki.cien(c, Math.round(g.x), p.o.y, 11 * p.o.k);
+        sprite(c, p.t, g.x, g.base, p.o.k, p.dir, Math.floor(p.age * 9) % 4);
+        c.globalAlpha = 1;
+      };
+      let nr = -1e9;
       for (const o of [...COVERS].sort((a, b) => a.y - b.y)) {
+        for (const p of biegna) if (p.o.y > nr && p.o.y <= o.y) rysujBieg(p);
+        nr = o.y;
         const p = st.peeks.find((qq) => qq.o === o);
         if (p) {
           const g = geo(p);
@@ -1771,7 +1648,7 @@
         const ch = st.charge,
           qq = Math.min(1, ch.a / 1.3),
           k = ch.o.k + qq * qq * 5;
-        sprite(c, 'dzik', ch.o.x + (105 - ch.o.x) * qq, ch.o.y + (262 - ch.o.y) * qq, k, ch.dir);
+        sprite(c, 'dzik', ch.o.x + (105 - ch.o.x) * qq, ch.o.y + (262 - ch.o.y) * qq, k, ch.dir, Math.floor(ch.a * 12) % 4);
         c.fillStyle = '#ff968722';
         c.fillRect(0, 0, W, H);
       }

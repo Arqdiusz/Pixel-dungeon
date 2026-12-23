@@ -1,4 +1,4 @@
-/* ruch-v59.js — spokojny ruch NPC i wrogów na żywo, przenikanie przez NPC, kropki statusu (v59.0).
+/* ruch-v59.js — spokojny ruch NPC i wrogów na żywo, przenikanie przez NPC, znaczniki NPC (v59.0, v63.0).
  *
  * 1) Ruch na zegarze (zamiast „jeden krok świata na krok gracza” z turnbased-v38.js):
  *    każda postać ma własny rytm. NPC wybiera losowe pole koło domu (home), idzie do niego
@@ -11,9 +11,9 @@
  * 2) worldTick() po kroku gracza już nie rusza NPC ani wrogów, zostaje wykrywanie wrogów.
  * 3) Przenikanie: bohatera blokują tylko przeszkody i wrogowie (heroBlocked w world-1.js),
  *    NPC można przejść na wylot. Rozmowa działa także, gdy stoisz na polu NPC.
- * 4) Kropki nad głowami AKTYWNYCH NPC (rysuje render-1.js przez Ruch59.kropka):
- *    zielona = coś nowego (jeszcze nie rozmawiałeś albo zadanie przy nim ruszyło od ostatniej rozmowy),
- *    żółta = zwykłe usługi albo przypomnienie bieżącego kroku zadania.
+ * 4) Znaczniki nad głowami AKTYWNYCH NPC (stan daje status(), rysuje Ludziki.znacznik z ludziki-v63.js):
+ *    zielony 'nowe' = coś nowego (jeszcze nie rozmawiałeś albo zadanie przy nim ruszyło od ostatniej rozmowy),
+ *    żółty 'zadanie' = zadanie trwa, NPC powtarza wskazówki; szary 'usluga' = same usługi.
  *    Pamięć rozmów: S.npc59 = { id: podpis zadań przy ostatniej rozmowie }.
  */
 (() => {
@@ -180,7 +180,7 @@
     render();
   };
 
-  /* ── Kropki statusu ────────────────────────────────────────────────── */
+  /* ── Znaczniki NPC ────────────────────────────────────────────────── */
   function zadaniaPrzy(id) {
     const def = AKTYWNI[id];
     if (!def || !window.Zadania) return '';
@@ -202,30 +202,11 @@
       z = zadaniaPrzy(n.id);
     if (!(n.id in pam)) return 'nowe';
     if (z && pam[n.id] !== z) return 'nowe';
-    if (z || def[1]) return 'usluga';
+    if (z) return 'zadanie';
+    if (def[1]) return 'usluga';
     return null;
   }
-  function kropka(c, x, y, a) {
-    const s = status(a);
-    if (!s) return;
-    const puls = s === 'nowe' ? Math.sin(performance.now() / 380) * 0.8 : 0,
-      r = 3 + puls * 0.4;
-    c.save();
-    c.beginPath();
-    c.arc(x, y, r + 1.2, 0, Math.PI * 2);
-    c.fillStyle = Kolor('--npc-kropka-obrys');
-    c.fill();
-    c.beginPath();
-    c.arc(x, y, r, 0, Math.PI * 2);
-    c.fillStyle = Kolor(s === 'nowe' ? '--npc-kropka-nowe' : '--npc-kropka-usluga');
-    c.fill();
-    c.beginPath();
-    c.arc(x - 1, y - 1, 1, 0, Math.PI * 2);
-    c.fillStyle = Kolor('--npc-kropka-blask');
-    c.fill();
-    c.restore();
-  }
-  // Zielona kropka pulsuje: rysujemy co klatkę tylko wtedy, gdy jakaś jest na mapie.
+  // Zielony znacznik podskakuje: rysujemy co klatkę tylko wtedy, gdy jakiś jest na mapie.
   const _loop2 = loop;
   let ostatniaKlatka = 0;
   loop = function (now) {
@@ -266,5 +247,5 @@
   }
   $('dialog').addEventListener('close', () => setTimeout(zapamietaj, 0));
 
-  window.Ruch59 = { status, kropka, zadaniaPrzy, AKTYWNI, NPC, WROG, stan };
+  window.Ruch59 = { status, zadaniaPrzy, AKTYWNI, NPC, WROG, stan };
 })();

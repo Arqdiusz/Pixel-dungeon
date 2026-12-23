@@ -1196,7 +1196,7 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
         const z = m.kr ? KR.zona(m.kr, x, y) : null; // v58: krainy prologu mają własny układ
         if (z === 'void') continue;
         const b = blocked(x, y),
-          road = z ? z === 'road' || z === 'bridge' || z === 'path' : y >= 10 && y <= 14;
+          road = m.kr ? z === 'road' || z === 'bridge' || z === 'path' : y >= 10 && y <= 14;
         if (b) {
           c.fillStyle = K('--mapa-las');
           c.fillRect(x * Z, y * Z, Z, Z);
