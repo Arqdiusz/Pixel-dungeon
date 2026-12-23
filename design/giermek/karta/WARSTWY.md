@@ -105,3 +105,8 @@ Wszystko niżej zrobione na pierwszym, dziecięcym giermku; pliki przeniesione d
 - Przeszywanica: warstwa `warstwy/przeszywanica.png` zgodna z modelem (rękawy do nadgarstka, dłonie z bazy).
 - Stara tunika: `../warstwy/baza-tunika.png`, do rozdzielenia na tors oraz portki z trzewikami (portki
   będą z promptu 12, bo w tunice ich góra jest zakryta).
+
+
+## 7. Warstwa z ikony EQ (próba Arka, 23.12)
+
+Przeszywanica: `EQ_przeszywanica` (Gemini usuwa postać z `giermek_przeszywanica`) → `EQ_przeszywanica_przod` (Gemini usuwa wnętrze/tył w rozcięciach, kołnierzu i mankietach, Arek wycina tło). Gemini zachował położenie: po zgarnięciu do siatki warstwa trafia w ciało z przesunięciem 0,0 (zgodność obrysu 96%). Wynik jest czystszy niż moje wycięcie z obrazu noszonego, więc to jest obecna warstwa `warstwy/przeszywanica.png`. Wzór na kolejne torsy: giermek_<rzecz> → EQ_<rzecz> → EQ_<rzecz>_przod.
