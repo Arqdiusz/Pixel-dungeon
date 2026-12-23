@@ -3,6 +3,21 @@
 Projekt z 22.12.2026 na prośbę Arka: z jednej bazy robimy elementy nakładane warstwami, a każda rzecz od razu
 daje też grafikę do EQ (ikona i karta przedmiotu). Kod gry bez zmian. Plan obrazów i prompty: [`PLAN.md`](PLAN.md).
 
+## 0. Nowy wzór giermka (23.12)
+
+Arek zmienił giermka na doroślejszego (twarz dorosła, krótkie brązowe włosy, lekki zarost). Wzór:
+`zrodla/giermek_tunika.png` (1728×2304, tło przezroczyste, siatka ok. 5,8 px, czyli ok. 298×397 natywnie,
+postać ok. 320 px wysokości). Poza jest inna niż u starego giermka, więc **wszystkie szablony i warstwy
+powstają od nowa** z tego obrazu, w tej kolejności:
+
+1. `giermek_bazowy` (nowy) = goły w gaciach, z `giermek_tunika` (prompt B0 w `PLAN.md`).
+2. `giermek_lysy` z nowego `giermek_bazowy` (S1), `giermek_dlonie` (S2).
+3. Rzeczy na nowym `giermek_bazowy` (przeszywanica, portki z trzewikami, kaftan…) i do każdej `EQ_<rzecz>`.
+4. Sama tunika z wzoru to startowa „stara szmata”: tors wycinany z `giermek_tunika` (różnica z nowym golasem),
+   portki pod nią z osobnego obrazu (tunika zakrywa ich górę).
+
+Karta: giermek wchodzi 1:1 (ok. 320 px), drzewo skalowane do tej samej wielkości piksela, karta natywnie ok. 270×480.
+
 ## 1. Warstwy od spodu
 
 | # | Warstwa | Skąd | Uwagi |
@@ -64,7 +79,9 @@ Każda rzecz dostaje wpis, np.:
 `wlosy` mówi, czy przy tym nakryciu rysować warstwę włosów; `przod` to opcjonalna warstwa 8. Poziom 0–3
 nie zmienia pliku, tylko poświatę w EQ.
 
-## 6. Co już jest
+## 6. Stary wzór (22.12, archiwum)
+
+Wszystko niżej zrobione na pierwszym, dziecięcym giermku; pliki przeniesione do `stary-wzor/` (ścieżki `warstwy/`, `eq/`, `podglad/` znaczą tam `stary-wzor/warstwy/` itd.). Metoda się sprawdziła, warstwy trzeba zrobić od nowa na nowym wzorze.
 
 - Portki z trzewikami (22.12, 14:03): `warstwy/buty-portki_trzewiki.png` i `eq/EQ_portki_trzewiki.png`. Obraz EQ od razu
   pasuje do bazy co do piksela, więc przy butach **obraz EQ = warstwa** (wnętrze pasa i tak przykrywa tors).

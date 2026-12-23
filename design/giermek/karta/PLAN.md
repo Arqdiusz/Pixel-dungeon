@@ -129,6 +129,10 @@ priorytetu 2 dopiszę, gdy przyjdzie na nie kolej.
 Model warstw, kolejność i umowa dla obrazów: [`WARSTWY.md`](WARSTWY.md). Każda rzecz to dwa obrazy:
 na giermku (`giermek_<rzecz>`) i sama rzecz (`EQ_<rzecz>`, ikona i karta przedmiotu).
 
+### B0: nowy goły giermek (23.12)
+**Dołącz do Gemini: `giermek_tunika`**. Zapisz jako `giermek_bazowy` (zastąp starego na Dysku).
+> Edit this image. Keep the man's head, face, hair, stubble, pose, the position of his arms, hands, legs and feet, his body proportions, the pixel size, the canvas size and the flat plain gray background EXACTLY the same, pixel for pixel. Only remove all of his clothes: no tunic, no sleeves, no belt, no trousers, no boots. Show a slim, fit young male body with a bare chest, bare arms, bare legs and bare feet, wearing only short plain off-white linen underpants at the hips. Skin tone the same as his face and hands. The body stays inside the outline the clothes had. A clear dark outline around the whole body, like his current outline. No accessories, no shadow. Hard pixel edges, no anti-aliasing, no blur.
+
 ### S1: łysy giermek
 **Dołącz do Gemini: `giermek_bazowy`**. Zapisz jako `giermek_lysy`.
 > Edit this image. Keep the boy, his face, eyebrows, ears, body, pose, the position of his arms, hands, legs and feet, his proportions, the pixel size, the canvas size and the flat plain gray background EXACTLY the same, pixel for pixel. Only remove all of his hair: make him completely bald, with a smooth natural bald head in the same skin tone as his face, the skull a little smaller than the outline his hair had (no hair volume). The eyebrows stay. A clear dark outline around the head like the rest of his body. Hard pixel edges, no anti-aliasing, no blur, no shadow on the background.
