@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karta przedmiotu i ekwipunek</title>
+<meta name="claude:search" content="Trzy propozycje karty przedmiotu i wygodniejszego ekwipunku w pikselowej grze RPG po polsku, osadzone w prawdziwej grze. Przełączniki propozycji, pionu i poziomu oraz jasnego i ciemnego motywu; złote ramki na ciemnym tle. Porównywanie broni, zamiana jednym dotknięciem, filtr sakwy i przejście z przedmiotu do zadania.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120d09;--pan:#1b1410;--pan2:#241a13;--ln:#c9a463;--ln2:#6f5839;--tx:#efe3c6;--mut:#bba57f;--acc:#8e2b20}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cinzel',Georgia,serif;font-weight:700;margin:0;line-height:1.1}
+h1{font-size:clamp(26px,4vw,40px)}
+h2{font-size:22px;margin-bottom:10px}
+h3{font-size:16px}
+header.top{padding:18px clamp(14px,3vw,32px) 8px;max-width:1240px;margin:auto}
+header.top p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+#bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px clamp(14px,3vw,32px);background:#0d0907;border-top:1px solid var(--ln2);border-bottom:1px solid var(--ln2)}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.grp>span{font-size:13px;color:var(--mut);margin-right:4px}
+#bar button{font:700 15px 'Alegreya Sans',sans-serif;min-height:44px;padding:6px 14px;border:2px solid var(--ln2);background:var(--pan2);color:var(--tx);cursor:pointer}
+#bar button[aria-pressed=true]{background:linear-gradient(#e9cf98,#9a7440);color:#1b130c;border-color:#e9cf98}
+#bar button:focus-visible{outline:2px solid var(--ln);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,auto) minmax(280px,1fr);gap:24px;padding:16px clamp(14px,3vw,32px);max-width:1240px;margin:auto;align-items:start}
+main.poz{grid-template-columns:1fr}
+#scena{position:relative}
+#ramka{position:relative;overflow:hidden;border:2px solid var(--ln2);box-shadow:0 10px 40px #000a;background:#000}
+#ramka iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#1b1410}
+#wait[hidden]{display:none}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px;pointer-events:none}
+.opis{background:var(--pan);border:1px solid var(--ln2);padding:16px 18px}
+.opis .lit{font:700 13px 'Alegreya Sans';color:var(--ln);letter-spacing:.06em;text-transform:uppercase}
+.opis p{margin:8px 0}
+.opis ul{margin:6px 0 10px;padding-left:20px}
+.opis li{margin:3px 0}
+.plus{color:#8fd18a}.minus{color:#e59a8f}
+.sprobuj{border-left:3px solid var(--ln);padding:6px 10px;background:var(--pan2);margin-top:12px}
+.sprobuj ol{margin:4px 0;padding-left:20px}
+section.dol{max-width:1240px;margin:auto;padding:8px clamp(14px,3vw,32px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+section.dol article{background:var(--pan);border:1px solid var(--ln2);padding:16px 18px}
+section.dol ol,section.dol ul{padding-left:20px;margin:6px 0}
+section.dol li{margin:5px 0}
+b.z{color:var(--ln)}
+small.note{display:block;color:var(--mut);font-size:13px;margin-top:8px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+#scena{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--kw,260px),1fr));gap:14px}
+main.poz #scena{--kw:440px}
+figure{margin:0;background:var(--pan);border:1px solid var(--ln2)}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:8px 10px;font-size:14px;color:var(--mut)}
+figcaption b{color:var(--tx)}
+main{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)}
+main.poz{grid-template-columns:1fr}
+</style></head><body>
+<header class="top">
+<h1>Karta przedmiotu i ekwipunek</h1>
+<p>Trzy propozycje karty przedmiotu i wspólne udogodnienia ekwipunku, wpięte w prawdziwą grę (v63.0, styl Złota kuta). Zrzuty z gry z wpiętym prototypem: giermek na poziomie 3 z kilkoma rzeczami do porównania. Przełączaj propozycję, układ i motyw.</p>
+</header>
+<div id="bar">
+ <div class="grp" role="group" aria-label="Propozycja"><span>Karta</span><button data-k="A" aria-pressed="true">A Arkusz</button><button data-k="B" aria-pressed="false">B Obok siebie</button><button data-k="C" aria-pressed="false">C Szuflada</button><button data-k="W" aria-pressed="false">Udogodnienia</button></div>
+ <div class="grp" role="group" aria-label="Układ"><span>Układ</span><button data-u="pion" aria-pressed="true">Pion</button><button data-u="poziom" aria-pressed="false">Poziom</button></div>
+ <div class="grp" role="group" aria-label="Motyw"><span>Motyw</span><button data-m="0" aria-pressed="true">Jasny</button><button data-m="1" aria-pressed="false">Ciemny</button></div>
+ </div>
+<main id="main">
+ <div id="scena"></div>
+ <div class="opis" id="opis"></div>
+</main>
+<section class="dol">
+ <article>
+  <h2>We wszystkich trzech</h2>
+  <ol>
+   <li><b class="z">Pasek cech</b> pod zakładkami: Życie, Stamina, Siła, Parowanie, Regeneracja. Zawsze widać, co daje cały strój.</li>
+   <li><b class="z">Zielona strzałka na slocie</b>, gdy w sakwie albo jukach leży coś lepszego na to miejsce (z liczbą, gdy więcej).</li>
+   <li><b class="z">Zamiana jednym dotknięciem</b>: dotknij założonej rzeczy albo pustego slotu, a karta pokaże listę „Zamień na…” z sakwy i juk, najlepsze na górze, z różnicami cech. Przycisk „Załóż” w wierszu zakłada od razu.</li>
+   <li><b class="z">Filtr sakwy i juk</b>: Wszystko, Oręż i strój, Mikstury, Jadło (z liczbą sztuk).</li>
+   <li><b class="z">Przedmiot fabularny → zadanie</b>: znaczek zwoju na kafelku, w karcie przycisk „Pokaż zadanie”. Dziennik otwiera się na tym zadaniu, a u góry jest „Wróć do ekwipunku”.</li>
+   <li><b class="z">Wymagania jako ✓ i ✗</b> („Siła 5 ✗, masz 4”) zamiast zdania, ostrzeżenie tylko, gdy coś brakuje.</li>
+   <li><b class="z">Akcje zawsze na dole karty</b>, przyklejone przy przewijaniu. „Wyrzuć” pyta raz, na miejscu.</li>
+   <li><b class="z">Klawisze w poziomie</b> (komputer): E zakłada, użyj albo zdejmij, C porównuje, Esc zamyka. Podpowiedź na dole karty.</li>
+  </ol>
+ </article>
+ <article>
+  <h2>Skąd pomysły</h2>
+  <ul>
+   <li>Twój zrzut: wstążka „Założone” na górnej ramie, poziom w tarczce przy nazwie, tagi rodzaju i rzadkości, jedna duża liczba, wymagania w tabelce, stopka z wagą, podpowiedzi klawiszy.</li>
+   <li>Diablo i Path of Exile: porównanie z założoną rzeczą obok siebie i różnice w kolorze.</li>
+   <li>Zelda: Breath of the Wild i wiele gier na telefon: zielona strzałka na kafelku i slocie, gdy coś jest lepsze.</li>
+   <li>Gry i aplikacje na telefon: szuflada od dołu, która nie zasłania całego ekranu i podmienia treść po dotknięciu innej rzeczy.</li>
+  </ul>
+  <small class="note">Żadnej nowej mechaniki: te same cechy, wymagania, zestawy, sakwa, juki i pas co w grze. Zmienia się tylko to, jak je widać i ile dotknięć trzeba.</small>
+ </article>
+ <article>
+  <h2>Do wyboru</h2>
+  <ol>
+   <li>Która karta: A, B, C, czy połączenie (np. C na telefonie, A w poziomie)?</li>
+   <li>Czy wszystkie udogodnienia z listy obok wchodzą do gry?</li>
+   <li>Czy grupy filtra pasują (Oręż i strój, Mikstury, Jadło)? Gdy dojdą materiały na ulepszenia, dojdzie grupa „Materiały”.</li>
+  </ol>
+  <small class="note">Kod gry bez zmian. Prototyp do przeklikania lokalnie: design/eq-karty/ (README, zbuduj.sh).</small>
+ </article>
+</section>
+<script>
+{
+const OP = {
+ A: { t: 'A Arkusz', lit: 'Najbliżej Twojego zrzutu',
+  o: 'Pełna karta jak w dużych RPG. Na górnej ramie wstążka (Założone, W sakwie, W jukach), obok nazwy tarczka z wymaganym poziomem, pod nią tagi rodzaju i rzadkości. W ramce obrazek i jedna wielka liczba głównej cechy (broń: Siła, tarcza: Parowanie, zbroja i hełm: Życie, buty: Stamina), pod nią reszta cech. Przy każdej liczbie zielona albo czerwona różnica względem tego, co masz na sobie. „Porównaj” dokłada kartę założonej rzeczy: w poziomie obok, w pionie nad nową.',
+  p: ['Najwięcej informacji w jednym miejscu, czytelna hierarchia (najpierw liczba, potem reszta).', 'Porównanie tylko na żądanie, więc karta nie jest przeładowana.'],
+  m: ['W pionie karta jest długa, zestaw i opis trzeba przewinąć.', 'Zasłania ekwipunek.'] },
+ B: { t: 'B Obok siebie', lit: 'Porównanie zawsze widoczne',
+  o: 'Na górze dwie rzeczy obok siebie: „Na sobie” i nowa, między nimi strzałka zamiany. Pod spodem każda cecha w jednym wierszu z dwoma paskami: w lewo stara wartość, w prawo nowa, nowy pasek zielony, gdy lepiej, czerwony, gdy gorzej. Niżej „Po założeniu” pokazuje tylko te sumy, które się zmienią (np. Siła 6 → 7). Opis i zestaw są zwinięte pod „Opis i zestaw”.',
+  p: ['Od razu widać, czy warto zmieniać, bez czytania liczb.', 'Najkrótsza karta w pionie.'],
+  m: ['Mniej miejsca na klimat (opis schowany).', 'Dla rzeczy bez odpowiednika (mikstury, jadło) zostaje karta A.'] },
+ C: { t: 'C Szuflada', lit: 'Najszybsza na telefonie',
+  o: 'Karta wysuwa się od dołu Ekwipunku i nie zasłania wszystkiego: widać giermka, sloty i pasek cech. Slot, w który trafi rzecz, mruga złotą ramką, a pasek cech na górze pokazuje zmianę (np. Siła 6 → 7 na zielono). Dotknięcie innej rzeczy podmienia treść szuflady bez zamykania, więc szybko przeglądasz całą sakwę. „Więcej” rozwija opis, wymagania i zestaw. W poziomie szuflada stoi z prawej strony.',
+  p: ['Najmniej dotknięć: przeglądanie sakwy jedną ręką.', 'Zmiana widoczna na całym ekwipunku, nie tylko w karcie.'],
+  m: ['Mało miejsca na szczegóły, bez „Więcej” nie widać opisu.', 'W pionie szuflada zakrywa sakwę, trzeba ją przewinąć.'] }
+};
+OP.W={t:'Udogodnienia',lit:'We wszystkich trzech',o:'Pasek cech pod zakładkami, zielona strzałka na slocie, gdy w sakwie albo jukach jest coś lepszego, filtr sakwy i juk, znaczek zwoju na przedmiocie fabularnym. Z karty kielicha „Pokaż zadanie” otwiera dziennik na tym zadaniu, z przyciskiem „Wróć do ekwipunku”.',p:['Mniej szukania i mniej dotknięć w każdej z kart.'],m:[]};
+const ZR={A:[['sword','Miecz z sakwy','duża liczba Siły, różnice względem Pałki, ✓/✗ wymagań'],['cmp','Porównaj','karta założonej Pałki dołożona do nowej'],['slot','Dotknięty slot Broń','lista „Zamień na…”, najlepsze na górze'],['lock','Za wysoki poziom','wymagania na czerwono, przycisk „Od poziomu 5”']],
+B:[['sword','Miecz z sakwy','paski: stara wartość w lewo, nowa w prawo'],['helm','Pusty slot Głowa','porównanie z pustym miejscem'],['slot','Dotknięty slot Broń','założona rzecz i lista „Zamień na…”']],
+C:[['sword','Miecz z sakwy','szuflada, slot Broń mruga, pasek cech: Siła 6 → 7'],['slot','Dotknięty slot Broń','„Zamień na…” od razu w szufladzie'],['food','Owoce z juk','jadło: Przekąś, Do sakwy, Wyrzuć']],
+W:[['eq','Ekwipunek','pasek cech, strzałki na slotach, filtr sakwy'],['questcard','Kielich (fabularny)','przycisk „Pokaż zadanie”'],['quest','Dziennik zadań','otwarty na zadaniu, „Wróć do ekwipunku” u góry']]};
+let st={k:'A',u:'pion',m:0};const main=document.getElementById('main');
+function rys(){main.classList.toggle('poz',st.u==='poziom');document.getElementById('scena').innerHTML=ZR[st.k].map(([a,t,o])=>`<figure><img loading="lazy" src="img/${st.k}-${st.u}-${st.m}-${a}.jpg" alt="${t}: ${o}"><figcaption><b>${t}</b> · ${o}</figcaption></figure>`).join('');opis();}
+function opis(){const o=OP[st.k];document.getElementById('opis').innerHTML=`<span class="lit">${o.lit}</span><h2>${o.t}</h2><p>${o.o}</p><ul>${o.p.map(x=>`<li class="plus">${x}</li>`).join('')}${o.m.map(x=>`<li class="minus">${x}</li>`).join('')}</ul>`;}
+function przyciski(){document.querySelectorAll('#bar [data-k],#bar [data-u],#bar [data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===st.k||b.dataset.u===st.u||(b.dataset.m!=null&&+b.dataset.m===st.m))));}
+document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>{if(b.dataset.k)st.k=b.dataset.k;if(b.dataset.u)st.u=b.dataset.u;if(b.dataset.m!=null)st.m=+b.dataset.m;przyciski();rys();});
+przyciski();rys();
+}
+</script>
+</body></html>
