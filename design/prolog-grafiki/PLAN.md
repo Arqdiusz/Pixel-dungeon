@@ -157,7 +157,7 @@ Draw one new full-body character on a portrait 3:4 canvas with a flat, solid, un
 ### D2. Dobromir ranny
 Dołącz do Gemini: `dobromir` · Zapisz jako: `dobromir_ranny`
 ```text
-Edit this image. Keep the knight, his face, helmet, mail, surcoat, shield, sword, pose, proportions, the pixel size, the canvas and the flat medium-grey background EXACTLY the same. Only add a fresh wolf bite on his left thigh (the leg on the RIGHT side of the image): the trouser leg below the surcoat is torn and soaked with dark red blood down to the knee, a dirty strip of linen tied tightly above the wound, a few drops of blood on the boot. His face is slightly paler, but his expression stays calm and stern. Everything keeps the clear dark outline. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
+Edit this image. Keep the knight, his face, helmet, mail, surcoat, shield, sword, pose, proportions, the pixel size, the canvas and the flat medium-grey background EXACTLY the same. Only add a fresh wolf bite on his left thigh (the leg on the RIGHT side of the image): the mail chausses just below the surcoat are torn open, the broken rings and the leg below soaked with dark red blood down to the knee, a dirty strip of linen tied tightly above the wound, a few drops of blood on the boot. His face is slightly paler, but his expression stays calm and stern. Everything keeps the clear dark outline. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
 ```
 
 ### W3. Wadera
