@@ -5,17 +5,29 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v61.2 — Prolog: poprawki fabularne po audycie ✅
+## v61.3 — Prolog: poprawki fabularne po audycie ✅
 
 **Data:** 2026-12-23
 
-Sztylet Pana Dobromira jedzie w jukach z resztą spuścizny (broń podręczna od 5. poziomu; starsze zapisy dostają go przy wczytaniu) i ma własną grafikę. Po „Powstań jako rycerz” Dobromir dotyka klingą ramienia giermka. Mateusz reaguje na wieść o śmierci Dobromira. Kupiec nie wie o śmierci pana „skądś”, tylko widzi giermka samego na jego koniu. Nowe oba pytania przed lekcjami. Podpowiedź przed napadem nie zdradza finału. Poprawka do v61.1: w przysiędze jest znów „zbroję” (od v61.0 rzecz nazywa się Zbroja Pana Dobromira).
+Sztylet Pana Dobromira jedzie w jukach z resztą spuścizny (broń podręczna od 5. poziomu; starsze zapisy dostają go przy wczytaniu) i ma własną grafikę. Po „Powstań jako rycerz” Dobromir dotyka klingą ramienia giermka. Mateusz reaguje na wieść o śmierci Dobromira. Kupiec nie wie o śmierci pana „skądś”, tylko widzi giermka samego na jego koniu. Nowe oba pytania przed lekcjami. Podpowiedź przed napadem nie zdradza finału. Poprawka do v61.2: w przysiędze jest znów „zbroję” (od v61.0 rzecz nazywa się Zbroja Pana Dobromira).
 
-## v61.1 — Korekta językowa prologu ✅
+## v61.2 — Korekta językowa prologu ✅
 
 **Data:** 2026-12-23
 
 Poprawki z audytu tekstów (design/perplexity-prolog/TRIAZ-AUDYTU-PERPLEXITY.md, sekcja 1), bez zmian fabuły: „samouczek” zamiast „tutorial”; „tobą”, „ci” małą literą; „Osłaniaj giermka”; „napierśnik” w przysiędze; zwykły zapis zamiast zagnieżdżonych cudzysłowów przy wozie; jasne zdanie Dobromira o kupcu (F6); „sparujesz” zamiast „trafi w sparowaną klingę”; kielich z kościoła, nie „Brunona”; wpis o wyborze sprzętu w bierniku; kronika finału bez wielkich liter.
+
+## v61.1 — Karta postaci i ekwipunek według wzoru „Złota kuta” ✅
+
+**Data:** 2026-12-23
+
+Zakładki Postać i Ekwipunek odtwarzają zatwierdzony projekt `design/ui-zlota-kuta/` (A1 Klasyczna).
+- **Ekwipunek:** sloty w kolumnach po bokach wygaszonego giermka, obok jego oręż; podpis nad slotem, poświata i chorągiewka z poziomem rzeczy, pusty slot z plusem, broń przycięta do rękojeści. Pas jako rząd slotów (flaszki, pas, pierścień); dotknięcie flaszki otwiera kartę z „Wypij łyk”. Sakwa i juki po 6 w rzędzie.
+- **Postać:** karta przed drzewem (kolor w środku, sepia, zanik przy krawędziach), obok imię, tytuł i cechy, pod spodem paski i ataki. Dotknięcie tytułu pokazuje sławę, dotknięcie nazwy broni jej kartę.
+- Miecz i tarcza z PNG Arka jako ikony i oręż przy drzewie (krótki miecz, kord, miecz rycerski; tarcza wędrowna i herbowa).
+- Pierwszy tytuł sławy to „Giermek” (był „Gołowąs”). W slocie Rękawice ze wzoru są Nogi, bo rękawic jeszcze nie ma w grze; Koncentracji, Pancerza i talizmanów też nie.
+
+---
 
 ## v61.0 — Grafiki w grze: karty postaci, portrety z minami, ubiór giermka ✅
 

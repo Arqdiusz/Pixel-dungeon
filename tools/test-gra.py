@@ -398,6 +398,26 @@ def run():
                 f"Grafiki: warstwy giermka, nazwa zbroi w starym zapisie, obrazy ({graf['ile']}, brak: {graf['zle']})",
             )
 
+            # 9c. Zakładki Postać i Ekwipunek (design/ui-zlota-kuta/): kolumny slotów, lalka, karta flaszki, karta sławy
+            f.evaluate("panel('gear')")
+            page.wait_for_timeout(200)
+            eqt = f.evaluate(
+                """({ kol: [...document.querySelectorAll('.kol61')].map(k => [...k.querySelectorAll('.fr40')].map(b => b.dataset.slot).join(' ')),
+                     lalka: document.querySelectorAll('.lalka61 image').length, pas: document.querySelectorAll('#pas40 .fr40').length })"""
+            )
+            f.click("[data-flaszka='hp']")
+            flaszka = f.evaluate("Card39.isOpen()")
+            f.evaluate("Card39.close(); panel('character')")
+            page.wait_for_timeout(200)
+            f.click("button.tytul61")
+            slawa = f.evaluate("!!document.querySelector('#card39 .slawa49')")
+            f.evaluate("Card39.close(); closeDialog()")
+            check(
+                eqt["kol"] == ["weapon left podreczna", "helm armor pants boots"] and eqt["lalka"] > 3
+                and eqt["pas"] == 5 and flaszka and slawa,
+                f"Karta postaci: sloty po bokach, pas, flaszka i sława ({eqt}, {flaszka}, {slawa})",
+            )
+
             # 10. Motyw jasny/ciemny z panelu Opcje i zapis ustawienia
             def theme_state(fr):
                 return fr.evaluate(

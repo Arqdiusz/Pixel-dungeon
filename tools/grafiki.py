@@ -97,6 +97,8 @@ def main():
     for n in ['miecz', 'sztylet', 'tarcza', 'helm', 'zbroja']:
         zapisz(czytaj(PRO / f'eq/EQ_{n}_dobromira.png'), f'eq/{n}_dobromira.png')
     zapisz(czytaj(PRO / 'eq/drzewo_orez_dobromira.png'), 'eq/drzewo_orez_dobromira.png')
+    for n in ['miecz', 'tarcza']:  # z PNG Arka do karty Ekwipunek
+        zapisz(czytaj(D / f'ui-zlota-kuta/grafiki/{n}.png'), f'eq/{n}.png')
     for p in sorted((KAR / 'eq').glob('*.png')):
         zapisz(czytaj(p), f'eq/{p.name}')
     t = tunika_ikona(t)

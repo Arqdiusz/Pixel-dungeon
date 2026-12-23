@@ -12,7 +12,7 @@
  * S.flags.zadania49: 1 = dziennik założony (stare zapisy: odtworzenie historii i sława za oddany kielich). */
 (() => {
   'use strict';
-  const PROGI = [[0, 'Gołowąs'], [10, 'Zbrojny'], [25, 'Rycerz z Brzezin']];
+  const PROGI = [[0, 'Giermek'], [10, 'Zbrojny'], [25, 'Rycerz z Brzezin']];
   const SPRZEDAZ_DOBROMIRA = -3; // liczba tymczasowa, do ustalenia razem z handlem
 
   const DEF = {
@@ -189,18 +189,8 @@
       scheduleScroll();
       return;
     }
-    const r = _panel(type, opt);
-    if (type === 'character' && S && !asMaster()) {
-      const body = $('dialogBody'), hero = body && body.querySelector('.c39.card.hero');
-      if (hero && !body.querySelector('.slawa49sec')) {
-        init(S);
-        const pkt = S.slawa.pkt, nx = nastepny(pkt);
-        const sec = el('section', 'sec40 slawa49sec', `<header><h3>Sława</h3><span>${esc(tytul(pkt))} · ${pkt}</span></header><p class="hint40">${nx ? 'Do tytułu „' + esc(nx[1]) + '” brakuje ' + (nx[0] - pkt) + '. ' : ''}Sławę dają ukończone zadania i dobre imię. Szczegóły w dzienniku zadań na mapie świata.</p>`);
-        hero.after(sec);
-      }
-    }
-    return r;
+    return _panel(type, opt);
   });
 
-  window.Zadania = { DEF, PROGI, sync, dopisz, tekst, slawa, przydomek, sprzedazDobromira, tytul, lista, dziennik };
+  window.Zadania = { slawaBox, DEF, PROGI, sync, dopisz, tekst, slawa, przydomek, sprzedazDobromira, tytul, lista, dziennik };
 })();
