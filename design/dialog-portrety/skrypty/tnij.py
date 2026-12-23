@@ -1,6 +1,9 @@
-"""Tnie arkusz min 3x2 (Gemini, szare tło, ciemne linie siatki) na popiersia do rozmowy.
+"""Tnie arkusz min (Gemini) na popiersia do rozmowy.
 
-Użycie: python3 tnij.py <arkusz.jpg> <folder_wyjścia> <imię>
+Arkusz 3x2 (6 min, szare tło, ciemne linie siatki; np. Brunon) albo 3x3 (9 min, tło już wycięte
+do przezroczystości, szare linie siatki; np. Zbyszko). Liczbę wierszy i rodzaj tła rozpoznaje sam.
+
+Użycie: python3 tnij.py <arkusz> <folder_wyjścia> <imię>
 Wynik: <imię>-<mina>.png w 96x112 (popiersie z karty) i <imię>-<mina>-duze.png w 144x168 (wariant C okna),
 oraz podglad.png. Tło: wypełnianie od górnej i bocznych krawędzi pola, zatrzymane na obrysie.
 """
@@ -11,7 +14,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-MINY = ["neutralna", "gniew", "kpina", "bol", "smiech", "zaskoczenie"]
+MINY6 = ["neutralna", "gniew", "kpina", "bol", "smiech", "zaskoczenie"]
+MINY9 = ["neutralna", "usmiech", "smiech", "gniew", "zadziorny", "zaskoczenie", "bol", "smutek", "zawstydzenie"]
 TOL = 40  # odległość od koloru tła (suma |dr|+|dg|+|db|)
 
 
@@ -36,13 +40,15 @@ def linie(prof, n):
     return out
 
 
-def pola(a):
+def pola(a, przezr, wiersze):
     h, w = a.shape[:2]
-    jas = a.mean(axis=2)
-    kx = linie(jas.mean(axis=0), 3)
-    ky = linie(jas.mean(axis=1), 2)
+    # linie siatki: ciemne (szare tło) albo nieprzezroczyste przez całą długość (tło wycięte)
+    prof = (lambda o: np.where((przezr > 0).mean(axis=o) > 0.97, 0, 255)) if przezr is not None else (lambda o: a.mean(axis=2).mean(axis=o))
+    kx = linie(prof(0), 3)
+    ky = linie(prof(1), wiersze)
     xs = [(0, kx[0][0]), (kx[0][1] + 1, kx[1][0]), (kx[1][1] + 1, w)]
-    ys = [(0, ky[0][0]), (ky[0][1] + 1, h)]
+    gr = [0] + [v for g in ky for v in (g[0], g[1] + 1)] + [h]
+    ys = [(gr[i], gr[i + 1]) for i in range(0, len(gr), 2)]
     return [(x0, y0, x1, y1) for (y0, y1) in ys for (x0, x1) in xs]
 
 
@@ -64,10 +70,19 @@ def bez_tla(c):
 def main(src, out, imie):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    a = np.asarray(Image.open(src).convert("RGB"))
+    src_im = Image.open(src)
+    rgba_all = np.asarray(src_im.convert("RGBA"))
+    a = rgba_all[:, :, :3]
+    przezr = rgba_all[:, :, 3] if (rgba_all[:, :, 3] == 0).mean() > 0.2 else None
+    wiersze = 3 if abs(a.shape[0] - a.shape[1]) < 50 else 2
+    miny = MINY9 if wiersze == 3 else MINY6
     male, duze = [], []
-    for mina, (x0, y0, x1, y1) in zip(MINY, pola(a)):
-        rgba, cialo = bez_tla(a[y0:y1, x0:x1])
+    for mina, (x0, y0, x1, y1) in zip(miny, pola(a, przezr, wiersze)):
+        if przezr is not None:
+            rgba = rgba_all[y0:y1, x0:x1].copy()
+            cialo = rgba[:, :, 3] > 0
+        else:
+            rgba, cialo = bez_tla(a[y0:y1, x0:x1])
         h, w = cialo.shape
         wiersze = np.where(cialo.any(axis=1))[0]
         gora = wiersze[0]
@@ -82,7 +97,7 @@ def main(src, out, imie):
             m.putalpha(Image.fromarray(np.where(al > 127, 255, 0).astype(np.uint8)))
             m.save(out / nazwa)
             lista.append(m)
-    pod = Image.new("RGBA", (6 * 200, 240), (60, 46, 32, 255))
+    pod = Image.new("RGBA", (len(male) * 200, 240), (60, 46, 32, 255))
     for i, m in enumerate(male):
         pod.alpha_composite(m.resize((192, 224), Image.NEAREST), (i * 200 + 4, 8))
     pod.save(out / "podglad.png")
