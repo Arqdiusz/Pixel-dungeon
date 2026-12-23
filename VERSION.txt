@@ -1,3 +1,4 @@
+v64.0 — Nowa mapa: prawdziwy teren, mgła, wyspy krain i zadania na mapie
 v63.0 — Nowe ludziki, zwierzęta i krainy, ładniejsza gra łowiecka
 v61.6 — Zbieranie roślin z dwóch pól, znacznik nad każdą rośliną
 v61.5 — Okno rozmowy z dużymi portretami

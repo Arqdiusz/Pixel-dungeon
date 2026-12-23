@@ -102,13 +102,13 @@ class Component extends DCLogic {
       { id: 'przysiega', st: 'kon', k: 'usl', g: '', t: 'Ostatnia przysięga', kto: 'Dobromir', cel: 'Kamienny zakręt', img: B + 'da20b266f482e0ad2d2b5f7eb39ea7ab', px: 40, py: 40, mapa: 'Swiat.dc.html', krok: 'Ukończone. Dobromir spoczywa pod dębem.', droga: 'Kopiec przy starym dębie.', nag: 'pasowanie, oręż Dobromira', sl: 'Śledź', hist: [[1, 'Dobromir pasował Cię na rycerza przed śmiercią.']] }
     ];
     const f = this.state.f || 'toku';
-    const sel = this.state.sel || 'kielich';
+    const sel = this.state.sel || null;
     const F = [['toku', 'W toku'], ['nowe', 'Nowe'], ['kon', 'Ukończone']];
     const ciem = !!this.props.ciemny;
     const n = k => Q.filter(q => q.st === k).length;
     return {
       tema: ciem ? 'ciemny' : '',
-      filtry: F.map(([k, t]) => ({ t: t + ' (' + n(k) + ')', on: k === f ? 'on' : '', pr: k === f ? 'true' : 'false', pick: () => this.setState({ f: k, sel: (Q.find(q => q.st === k) || {}).id }) })),
+      filtry: F.map(([k, t]) => ({ t: t + ' (' + n(k) + ')', on: k === f ? 'on' : '', pr: k === f ? 'true' : 'false', pick: () => this.setState({ f: k, sel: null }) })),
       lista: Q.filter(q => q.st === f).map(q => ({ ...q, prz: !!q.prz, open: q.id === sel, ram: q.id === sel ? 'var(--ln)' : 'var(--ln2)', imf: ciem ? 'brightness(.8)' : 'none', hist: q.hist.map(([d, t]) => ({ d, t })), pick: () => this.setState({ sel: q.id === sel ? null : q.id }) }))
     };
   }

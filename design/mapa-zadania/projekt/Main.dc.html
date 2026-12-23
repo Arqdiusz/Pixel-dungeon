@@ -23,6 +23,8 @@ body{margin:0}
 .pin.sel i{outline:2px solid var(--ln);outline-offset:3px}
 .hero{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff6dc;border:3px solid #a93a2b;box-shadow:0 0 0 6px rgba(255,240,190,.45)}
 .lbl{position:absolute;transform:translate(-50%,-50%);font:700 10px/1 'Cinzel',serif;letter-spacing:.06em;color:#2a1d12;background:rgba(243,232,205,.86);padding:2px 4px;white-space:nowrap;pointer-events:none}
+.leg{display:flex;align-items:center;gap:6px;border:0;background:none;padding:2px 0;font:500 11px/1.1 'Alegreya Sans',sans-serif;color:var(--tx);cursor:pointer;text-align:left}.leg.off{opacity:.38}
+.sym{width:9px;height:9px;flex:none}.sym.nowe{background:var(--nowe);border-radius:50%}.sym.toku{background:var(--toku);transform:rotate(45deg) scale(.85)}.sym.usl{background:var(--usl)}.sym.wyj{background:var(--wyj);clip-path:polygon(50% 0,100% 100%,0 100%)}.sym.nazwy{border:1px solid var(--ln);background:var(--pan)}
 .chip{font:700 11px/1 'Alegreya Sans',sans-serif;padding:0 10px;height:30px;border:1px solid var(--ln2);background:var(--pan2);color:var(--mut);cursor:pointer;display:flex;align-items:center;gap:6px}
 .chip.on{background:linear-gradient(var(--b1),var(--b2));color:var(--btx);border-color:var(--ln)}
 .btn{font:700 13px/1 'Alegreya Sans',sans-serif;height:40px;padding:0 14px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--tx);background:var(--pan2);border:2px solid var(--ln2);cursor:pointer}
@@ -63,11 +65,11 @@ body{margin:0}
 <sc-for list="{{pins}}" as="p" hint-placeholder-count="10">
 <button class="pin {{p.k}} {{p.s}}" style="left: {{p.x}}px; top: {{p.y}}px" aria-label="{{p.n}}" onClick="{{p.pick}}"><i><b style="font-weight: 800">{{p.g}}</b></i></button>
 </sc-for>
+<div style="position: absolute; right: 6px; bottom: 6px; background: color-mix(in srgb, var(--pan) 85%, transparent); border: 1px solid var(--ln2); padding: 4px 8px; display: flex; flex-direction: column">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button class="leg {{c.on}}" onClick="{{c.tog}}" aria-pressed="{{c.pr}}"><span class="sym {{c.k}}"></span>{{c.t}}</button></sc-for>
+</div>
 <div class="hero" style="left: 164px; top: 196px"></div>
 <div style="position: absolute; left: 6px; top: 150px; display: flex; align-items: center; gap: 4px; background: var(--toku); color: #2a1d12; font: 800 11px/1 'Alegreya Sans', sans-serif; padding: 4px 7px 4px 4px; clip-path: polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)"><span style="padding-left: 8px">Do celu: zachód</span></div>
-</div>
-<div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: center">
-<sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button class="chip {{c.on}}" onClick="{{c.tog}}" aria-pressed="{{c.pr}}"><span style="width: 9px; height: 9px; background: {{c.col}}; display: inline-block"></span>{{c.t}}</button></sc-for>
 </div>
 <div style="border: 1px solid var(--ln2); background: color-mix(in srgb, var(--pan3) 45%, transparent); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
@@ -102,13 +104,12 @@ class Component extends DCLogic {
       { id: 'w4', k: 'wyj', g: '', x: 9, y: 1, n: 'Droga do stolicy', tag: 'Zamknięte', d: 'Brama zamknięta. Stolica będzie dalszym etapem.', wyj: true }
     ];
     const off = this.state.off || {};
-    const grp = { nowe: 'zad', toku: 'zad', usl: 'usl', wyj: 'wyj' };
     const selId = this.state.sel || 'bogdan';
     const col = { nowe: 'var(--nowe)', toku: 'var(--toku)', usl: 'var(--usl)', wyj: 'var(--wyj)' };
-    const pins = P.filter(p => !off[grp[p.k]]).map(p => ({ ...p, x: p.x * 8 + 4, y: p.y * 8 + 4, s: (p.id === selId ? 'sel ' : '') + (p.r || ''), pick: () => this.setState({ sel: p.id }) }));
+    const pins = P.filter(p => !off[p.k]).map(p => ({ ...p, x: p.x * 8 + 4, y: p.y * 8 + 4, s: (p.id === selId ? 'sel ' : '') + (p.r || ''), pick: () => this.setState({ sel: p.id }) }));
     const s = P.find(p => p.id === selId);
     const tog = k => () => this.setState({ off: { ...off, [k]: !off[k] } });
-    const chips = [['zad', 'Zadania', 'var(--toku)'], ['usl', 'Usługi', 'var(--usl)'], ['wyj', 'Wyjścia', 'var(--wyj)'], ['nazwy', 'Nazwy', 'var(--ln)']].map(([k, t, c]) => ({ t, col: c, on: off[k] ? '' : 'on', pr: off[k] ? 'false' : 'true', tog: tog(k) }));
+    const chips = [['nowe', 'Nowe'], ['toku', 'W toku'], ['usl', 'Usługi'], ['wyj', 'Wyjścia'], ['nazwy', 'Nazwy']].map(([k, t]) => ({ k, t, on: off[k] ? 'off' : '', pr: off[k] ? 'false' : 'true', tog: tog(k) }));
     const L = [['Kościół', 22, 7], ['Zielarka', 12, 12], ['Karczma', 19, 19], ['Kuźnia', 30, 19], ['Łaźnia', 32, 25], ['Stajnia', 16, 30], ['Plac', 22, 26]];
     return {
       tema: this.props.ciemny ? 'ciemny' : '',

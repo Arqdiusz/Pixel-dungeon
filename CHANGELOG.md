@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v64.0 — Nowa mapa i zadania na mapie ✅
+
+**Data:** 2026-12-23
+
+- Okno Mapa od nowa (projekt `design/mapa-zadania/`, wybór Arka: wariant B w pionie, C w poziomie). Plik `assets/js/ui/mapa-v64.js`, style `assets/css/mapa-v64.css`, kolory `--mp-…` w `theme.css`.
+- Mapa lokalna pokazuje prawdziwy teren krainy pomniejszony 4 razy, z mgłą nad nieodkrytym terenem (dawne odkrycia `S.world.explored`), podpisami budynków i znacznikami jak nad NPC: zielony = coś nowego, żółty = zadanie w toku, szary = usługi. Wyjście prowadzące do celu zadania w innej krainie ma żółty znak „Do celu”. Delikatna legenda w rogu mapy ukrywa i pokazuje grupy.
+- Świat: krainy jako wyspy z ich terenu połączone drogami. Odwiedzone są w kolorze, znane tylko z rozmów w sepii, a stolica ma zarys „Zamknięte”. Cele zadań mają numerowane znaczniki, a wybrane zadanie pokazuje trasę.
+- Zadania na mapie świata: w pionie zwijany panel na mapie, w poziomie kolumna obok. Wszystkie wiersze są zwinięte i rozwija się tylko dotknięty albo ten, do którego przeszło się ze znacznika. Dziennik zadań otwiera to samo okno.
+- Cel zadania jako punkt: NPC pasujący do treści etapu na mapie z `znak`, Brunon dla kielicha albo nowe opcjonalne pole etapu `cel: { map, x, y }`.
+
 ## v63.0 — Nowe ludziki, zwierzęta i krainy ✅
 
 **Data:** 2026-12-23

@@ -39,42 +39,44 @@ body{margin:0}
 <div style="position: relative; flex: none; width: 352px; height: 352px; align-self: center; outline: 1px solid var(--ln2); outline-offset: 2px; overflow: hidden; background: var(--pan3)">
 <img src="/_blob/12c27d82467bd9ed5229800865654b19" alt="Teren Brzezin" style="position: absolute; inset: 0; width: 352px; height: 352px; filter: var(--teren)">
 <div class="fog" style="position: absolute; inset: 0; background: repeating-linear-gradient(135deg, var(--pan2) 0 6px, var(--pan3) 6px 7px)"></div>
-<sc-for list="{{lbls}}" as="l" hint-placeholder-count="6"><span class="lbl" style="left: {{l.x}}px; top: {{l.y}}px">{{l.t}}</span></sc-for>
+<sc-for list="{{lbls}}" as="l" hint-placeholder-count="6"><span class="lbl" style="left: {{l.x}}px; top: {{l.y}}px; font-size: 14px; letter-spacing: 0px">{{l.t}}</span></sc-for>
 <div style="position: absolute; left: 106px; top: 297px; width: 58px; height: 58px; margin: -29px 0 0 -29px; border: 2px dashed var(--toku); border-radius: 50%; background: rgba(224,178,58,.12); opacity: {{mgOp}}"></div>
 <span class="hero" style="left: 150px; top: 180px"></span>
 <sc-for list="{{pins}}" as="p" hint-placeholder-count="3"><button class="pin {{p.k}} {{p.s}}" style="left: {{p.x}}px; top: {{p.y}}px; opacity: {{p.op}}" aria-label="{{p.t}}" onClick="{{p.pick}}"><i><b>{{p.nr}}</b></i></button></sc-for>
-<sc-if value="{{kraw}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 6px; top: 192px; display: flex; align-items: center; background: var(--toku); color: #2a1d12; font: 800 11px/1 'Alegreya Sans', sans-serif; padding: 5px 8px 5px 16px; clip-path: polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)">{{kraw}}</div></sc-if>
+<sc-if value="{{kraw}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 6px; top: 192px; display: flex; align-items: center; background: var(--toku); color: #2a1d12; font: 800 11px/1 'Alegreya Sans', sans-serif; padding: 5px 8px 5px 16px; clip-path: polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%); font-size: 14px; letter-spacing: 0px">{{kraw}}</div></sc-if>
 </div>
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; align-items: center; gap: 12px">
-<h1 style="margin: 0; font: 700 22px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase">Mapa</h1>
+<h1 style="margin: 0; font: 700 22px/1 'Cinzel', serif; letter-spacing: 0px; text-transform: uppercase; font-size: 14px">Mapa</h1>
 <div style="flex: 1; display: flex; border-bottom: 1px solid var(--ln2)">
-<span style="flex: 1; text-align: center; padding: 8px 0; font: 700 11px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; border-bottom: 3px solid var(--ln); margin-bottom: -1px">Mapa lokalna</span>
-<a href="Swiat.dc.html" style="flex: 1; text-align: center; padding: 8px 0; font: 700 11px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); text-decoration: none">Świat</a>
+<span style="flex: 1; text-align: center; padding: 8px 0; font: 700 11px/1 'Cinzel', serif; letter-spacing: 0px; text-transform: uppercase; border-bottom: 3px solid var(--ln); margin-bottom: -1px; font-size: 14px">Mapa lokalna</span>
+<a href="Swiat.dc.html" style="flex: 1; text-align: center; padding: 8px 0; font: 700 11px/1 'Cinzel', serif; letter-spacing: 0px; text-transform: uppercase; color: var(--mut); text-decoration: none; font-size: 14px">Świat</a>
 </div>
-<button aria-label="Zamknij" class="notch" style="width: 36px; height: 36px; border: 0; background: var(--ln); padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span class="notch" style="width: 33px; height: 33px; background: var(--pan2); display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="var(--ln)" stroke-width="2.2"/></svg></span></button>
+<button aria-label="Zamknij" class="notch" style="width: 36px; height: 36px; border: 0; background: var(--ln); padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span class="notch" style="width: 33px; height: 33px; background: var(--pan2); display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="var(--ln)" stroke-width="2.2"></path></svg></span></button>
 </div>
-<div style="font-size: 12px; color: var(--mut)"><b style="color: var(--tx); font-size: 14px">Brzeziny</b> · Dzień 1 · 08:00, poranek</div>
+<div style="font-size: 14px; color: var(--mut); letter-spacing: 0px"><b style="color: var(--tx)">Brzeziny</b> · Dzień 1 · 08:00, poranek</div>
 <div style="display: flex; gap: 10px; flex: 1; min-height: 0">
 <div style="width: 190px; flex: none; display: flex; flex-direction: column; gap: 6px">
-<span style="font: 700 11px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mut)">Zadania (3)</span>
+<span style="font: 700 11px/1 'Cinzel', serif; letter-spacing: 0px; text-transform: uppercase; color: var(--mut); font-size: 14px">Zadania (3)</span>
 <sc-for list="{{lista}}" as="q" hint-placeholder-count="3">
 <button onClick="{{q.pick}}" style="display: flex; align-items: center; gap: 8px; padding: 7px 8px; border: 1px solid {{q.ram}}; background: {{q.tlo}}; cursor: pointer; text-align: left; color: var(--tx); font-family: inherit">
 <span class="pin {{q.k}}" style="position: static; margin: 0; width: 22px; height: 22px; flex: none"><i style="width: 14px; height: 14px; font-size: 10px"><b>{{q.nr}}</b></i></span>
-<span style="min-width: 0"><b style="font: 700 12px/1.2 'Cinzel', serif; display: block">{{q.t}}</b><span style="font-size: 11px; color: var(--mut)">{{q.cel}}</span></span>
+<span style="min-width: 0; font-size: 14px; letter-spacing: 0px"><b style="font: 700 12px/1.2 'Cinzel', serif; display: block; font-size: inherit; font-family: inherit">{{q.t}}</b><span style="color: var(--mut)">{{q.cel}}</span></span>
 </button>
 </sc-for>
-<a href="ZadaniaA.dc.html" style="font-size: 12px; font-weight: 700; color: var(--tx); text-decoration: underline dotted var(--ln); text-underline-offset: 3px; margin-top: 2px">Ukończone (1)</a>
+<a href="ZadaniaA.dc.html" style="font-size: 14px; font-weight: 700; color: var(--tx); text-decoration: underline dotted var(--ln); text-underline-offset: 3px; margin-top: 2px; letter-spacing: 0px">Ukończone (1)</a>
 </div>
-<div style="flex: 1; min-width: 0; border: 1px solid var(--ln2); background: color-mix(in srgb, var(--pan3) 45%, transparent); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
-<span style="font: 700 15px/1.2 'Cinzel', serif">{{s.t}}</span>
-<span style="font-size: 12px; color: var(--mut)">Zleca: {{s.kto}} · Nagroda: {{s.nag}}</span>
-<span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); margin-top: 4px">Teraz</span>
-<span style="font-size: 14px; line-height: 1.35; font-weight: 700">{{s.krok}}</span>
-<span style="font-size: 12px; line-height: 1.35; color: var(--mut)">{{s.droga}}</span>
-<span style="font-size: 12px; line-height: 1.35; border-top: 1px solid var(--ln2); padding-top: 6px">{{s.hist}}</span>
-<div style="display: flex; gap: 8px; margin-top: auto"><a class="btn p" href="Swiat.dc.html" style="flex: 1; height: 36px; font-size: 12px">Pokaż na świecie</a><button class="btn" style="flex: 1; height: 36px; font-size: 12px">Śledź</button></div>
+<sc-if value="{{brak}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-width: 0; border: 1px dashed var(--ln2); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; font-size: 14px; color: var(--mut)">Dotknij zadania na liście albo znacznika na mapie, by zobaczyć szczegóły.</div></sc-if>
+<sc-if value="{{wyb}}" hint-placeholder-val="{{ true }}"><div style="flex: 1; min-width: 0; border: 1px solid var(--ln2); background: color-mix(in srgb, var(--pan3) 45%, transparent); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font: 700 15px/1.2 'Cinzel', serif; font-size: 14px; letter-spacing: 0px">{{s.t}}</span>
+<span style="font-size: 14px; color: var(--mut); letter-spacing: 0px">Zleca: {{s.kto}} · Nagroda: {{s.nag}}</span>
+<span style="font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0px; color: var(--mut); margin-top: 4px">Teraz</span>
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0px">{{s.krok}}</span>
+<span style="font-size: 14px; color: var(--mut); letter-spacing: 0px">{{s.droga}}</span>
+<span style="font-size: 14px; border-top: 1px solid var(--ln2); padding-top: 6px; letter-spacing: 0px">{{s.hist}}</span>
+<div style="display: flex; gap: 8px; margin-top: auto"><a class="btn p" href="Swiat.dc.html" style="flex: 1; height: 36px; font-size: 14px; letter-spacing: 0px">Pokaż na świecie</a><button class="btn" style="flex: 1; height: 36px; font-size: 14px; letter-spacing: 0px">Śledź</button></div>
 </div>
+</sc-if>
 </div>
 </div>
 </div>
@@ -82,7 +84,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"ciemny":{"editor":"boolean","default":false},"$preview":{"width":900,"height":420}}'>
+<script type="text/x-dc" data-dc-script data-props="{&quot;ciemny&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false},&quot;$preview&quot;:{&quot;width&quot;:900,&quot;height&quot;:420}}">
 class Component extends DCLogic {
   renderVals() {
     const k = 352 / 48, c = v => Math.round(v * k + k / 2);
@@ -91,15 +93,15 @@ class Component extends DCLogic {
       { id: 'dziki', nr: 2, k: 'toku', t: 'Dziki w zbożu', cel: 'Brzeziny, pola', kto: 'Stach, rolnik', nag: 'skóra dzika', x: 14, y: 40, mg: 1, krok: 'Znajdź, którędy dziki wchodzą na pole Stacha.', droga: 'Pola na południu wsi, w nieodkrytej części. Kółko pokazuje przybliżone miejsce.', hist: 'Dzień 1. Stach skarży się, że dziki ryją mu zboże.' },
       { id: 'gulasz', nr: 3, k: 'nowe', t: 'Gulasz dla strażnika', cel: 'Karczma', kto: 'Bogdan, karczmarz', nag: 'nauka gotowania', x: 18, y: 23, krok: 'Porozmawiaj z Bogdanem w karczmie.', droga: 'Karczma stoi przy placu, kilka kroków od Ciebie.', hist: 'Dzień 1. Bogdan wspomniał o głodnym strażniku na wieży.' }
     ];
-    const sel = this.state.sel || 'kielich';
-    const s = Q.find(q => q.id === sel);
+    const sel = this.state.sel || null;
+    const s = Q.find(q => q.id === sel) || {};
     const L = [['Kościół', 22, 7], ['Karczma', 19, 19], ['Kuźnia', 30, 19], ['Łaźnia', 32, 25], ['Stajnia', 16, 30]];
     return {
       tema: this.props.ciemny ? 'ciemny' : '',
       lbls: L.map(([t, x, y]) => ({ t, x: c(x), y: c(y) })),
-      pins: Q.map(q => ({ ...q, x: c(q.x), y: c(q.y), s: q.id === sel ? 'sel' : '', op: q.id === sel ? 1 : .55, pick: () => this.setState({ sel: q.id }) })),
-      lista: Q.map(q => ({ ...q, ram: q.id === sel ? 'var(--ln)' : 'var(--ln2)', tlo: q.id === sel ? 'color-mix(in srgb, var(--b1) 55%, var(--pan))' : 'var(--pan2)', pick: () => this.setState({ sel: q.id }) })),
-      s, kraw: s.kraw || '', mgOp: s.mg ? 1 : .35
+      pins: Q.map(q => ({ ...q, x: c(q.x), y: c(q.y), s: q.id === sel ? 'sel' : '', op: !sel || q.id === sel ? 1 : .55, pick: () => this.setState({ sel: q.id }) })),
+      lista: Q.map(q => ({ ...q, ram: q.id === sel ? 'var(--ln)' : 'var(--ln2)', tlo: q.id === sel ? 'color-mix(in srgb, var(--b1) 55%, var(--pan))' : 'var(--pan2)', pick: () => this.setState({ sel: q.id === sel ? null : q.id }) })),
+      s, wyb: !!sel, brak: !sel, kraw: s.kraw || '', mgOp: s.mg ? 1 : .35
     };
   }
 }
