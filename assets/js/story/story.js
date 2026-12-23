@@ -700,7 +700,7 @@ function priestDialog() {
       d,
       'Ksiądz Mateusz',
       8,
-      'Ten sam Brunon ograbił nasz kościół. Trzyma kielich w obozie na wschód stąd. Wrócił ranny, bez ciężkiego napierśnika. Odzyskaj kielich, a pokażę Ci naukę mistrza.',
+      'Ten sam Brunon ograbił nasz kościół. Trzyma kielich w obozie na wschód stąd. Mówią, że wrócił tam ciężko ranny, z cudzą tarczą. Odzyskaj kielich, a pokażę ci naukę mistrza.',
     );
     choices(d, [
       {
