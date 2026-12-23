@@ -107,7 +107,7 @@ dochodzi razem ze zbroją, buty i rękawice to dodatkowy łup.
 |---|---|---|---|---|
 | 4 | Przetarta przeszywanica | tors | zbój-osiłek, włócznik | obrona (Siła) |
 | 5 | Łatany skórzany kaftan na koszuli | tors | leśny napastnik | unik, parowanie (Koncentracja) |
-| 6 | Wyliniały kożuszek bez rękawów na koszuli | tors | leśny napastnik | wytrzymałość, chłód w obozie |
+| 6 | Wyliniały kożuszek bez rękawów na koszuli | tors | leśny napastnik | wytrzymałość (więcej staminy) |
 | 7 | Wełniany kaptur z kołnierzem | głowa | leśny napastnik, zbójca kościelny | do kaftana |
 | 8 | Pikowany czepiec | głowa | włócznik, zbój-osiłek | do przeszywanicy |
 | 9 | Filcowy kołpak | głowa | leśny napastnik | do kożuszka |
