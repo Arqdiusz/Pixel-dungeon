@@ -264,13 +264,13 @@
     return qty - left;
   }
   function horseNear() {
-    if (asMaster()) return false;
+    // v60.1: w prologu Chaber jest koniem Dobromira, więc liczy się odległość mistrza od konia (samouczek 2.4a)
+    if (asMaster()) { const m = S.master, h = S.p.horse; if (!h) return false; if (h.rider === 'master' || m.mounted) return true; return h.map === S.map && Math.max(Math.abs(h.x - m.x), Math.abs(h.y - m.y)) <= 3; }
     const a = S.p, h = a.horse;
     if (a.mounted) return true;
     return !!h && h.map === S.map && Math.max(Math.abs(h.x - a.x), Math.abs(h.y - a.y)) <= 3;
   }
   function jukiAccess() {
-    if (asMaster()) return 'Juki są przy koniu giermka.';
     if (fighting()) return mounted() ? '' : 'W walce pieszo sięgasz tylko do sakwy. Do juk sięgniesz z siodła.';
     return horseNear() ? '' : 'Chabra nie ma obok. Juki są przy siodle.';
   }

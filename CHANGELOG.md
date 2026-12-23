@@ -5,6 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v60.7 — Samouczek w prologu: karta Dobromira, juki Chabra i opatrunek ✅
+
+**Data:** 2026-12-23
+
+Scena 2.4a z `design/PROLOG.md` (pomysł i decyzje Arka z 23.12: Chaber to koń Dobromira, opatrunek tylko zatrzymuje krwawienie, karta Dobromira do oglądania i brania z juk).
+- Po rozmowie po watasze giermek prosi: „Panie, chociaż płótnem to owiń. W jukach są opatrunki.” Dobromir się zgadza. Samouczek w kronice prowadzi dalej: portret pulsuje (otwórz kartę Dobromira), potem „podejdź do Chabra i otwórz juki”. Drogi nie blokuje: kto pojedzie dalej, krwawi jak w v60.0.
+- Karta postaci pokazuje sekcję **Efekty** (krwawienie z opisem), a w prologu także **Rzeczy Dobromira** (tylko do oglądania) i przycisk do juk Chabra.
+- Juki w prologu: Dobromir sięga do nich, gdy stoi przy Chabrze albo na nim siedzi (`horseNear()` w `items-v40.js` liczy odległość mistrza od konia). Wcześniej juki były w prologu zamknięte.
+- Nowy przedmiot **Opatrunek**: „Opatrz ranę” zdejmuje krwawienie i daje +5 HP, poza walką za darmo, w walce za turę. Juki na start: 2 opatrunki, prowiant na dwa dni (4 porcje pieczonego mięsa), derka. Stare zapisy w prologu dostają to samo (`S.flags.juki60`).
+- W napadzie Brunona rana opatrzonego Dobromira otwiera się znowu (`spawnBandits`), więc walczy osłabiony.
+- Nowe czynności przy zwykłych przedmiotach w karcie przedmiotu: `window.PrzedmiotAkcje(it, ctx)` w `eq-v40.js` (jak `QuestAkcje` dla fabularnych), własny opis `it.desc` i nagłówek `it.kicker`.
+- Kolory ikon opatrunku i derki: `--pg-plotno`, `--pg-plotno-cien`, `--pg-derka`, `--pg-derka-pas` (jasny i ciemny motyw). Test `tools/test-gra.py`: 30/30, zrzuty pion/poziom, jasny/ciemny, zero błędów w konsoli.
+
 ## v60.6 — Kronika bez zaznaczania, łagodne przewijanie okien, jedna oprawa przycisków ✅
 
 **Data:** 2026-12-23

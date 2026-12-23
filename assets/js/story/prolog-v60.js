@@ -29,7 +29,7 @@
   function zran(a) {
     if (krwawi(a)) return;
     a.effects = a.effects || [];
-    a.effects.push({ name: 'Krwawienie', stats: {}, turns: 9999, krwawi60: true });
+    a.effects.push({ name: 'Krwawienie', opis: '−2 HP na rundę w walce, poza walką powoli', stats: {}, turns: 9999, krwawi60: true });
   }
   const basior = () => map().enemies.find((e) => e.basior);
 
@@ -215,6 +215,103 @@
       log('Przy Brunonie leży Tarcza Rodu Dobromira. Odbierz ją.', 'hit');
     }
     return r;
+  });
+
+  /* ── Samouczek 2.4a: opatrunek z juk Chabra ───────────────────── */
+  // Po wilkach gracz sam opatruje Dobromira: karta postaci (efekty) → juki przy Chabrze → „Opatrz ranę”.
+  // S.prologue.opatrunek: 'karta' (otwórz kartę) → 'juki' (podejdź do Chabra) → 'zrobione'.
+  // Opatrunek zatrzymuje krwawienie i daje +5 HP; w napadzie Brunona rana otwiera się znowu.
+  const OPATRUNEK_HP = 5;
+  if (C && C.MISC && !C.MISC.opatrunek60) {
+    const pl = Kolor('--pg-plotno'), cien = Kolor('--pg-plotno-cien'), de = Kolor('--pg-derka'), pas = Kolor('--pg-derka-pas');
+    C.MISC.opatrunek60 = `<path d="M22 31h18v-7H28" fill="${pl}"/><path d="M33 24v7" stroke="${cien}"/><circle cx="20" cy="21" r="11" fill="${pl}"/><circle cx="20" cy="21" r="6" stroke="${cien}"/><circle cx="20" cy="21" r="2"/>`;
+    C.MISC.derka60 = `<rect x="8" y="12" width="32" height="24" fill="${de}"/><path d="M8 20h32M8 28h32" stroke="${pas}" stroke-width="3"/><path d="M8 12h32v24H8z"/>`;
+  }
+  const opatrunek = () => ({ kind: 'opatrunek', name: 'Opatrunek', rarity: 0, kicker: 'Opatrunek', desc: 'Czyste płótno w rolce. Zatrzymuje krwawienie i daje +' + OPATRUNEK_HP + ' życia. Poza walką za darmo, w walce za turę.' });
+  const derka = () => ({ kind: 'rzecz', name: 'Derka', rarity: 0, kicker: 'Wyposażenie', desc: 'Gruba derka Chabra. Okrywa konia na postoju, w razie potrzeby także człowieka.' });
+  if (C && C.itemSVG) {
+    const _svg2 = C.itemSVG;
+    C.itemSVG = function (it, mode) {
+      if (it && it.kind === 'opatrunek') return C.miscSVG('opatrunek60');
+      if (it && it.kind === 'rzecz' && it.name === 'Derka') return C.miscSVG('derka60');
+      return _svg2.call(this, it, mode);
+    };
+  }
+  function jukiStart(p) {
+    p.juki = p.juki || [];
+    p.juki.push(opatrunek(), opatrunek(), I.foodItem ? I.foodItem('roast', 4) : { kind: 'food', food: 'roast', name: 'Pieczone mięso', qty: 4, rarity: 0 }, derka());
+  }
+  Hooks.wrap('freshState', function (next, ...args) {
+    const r = next(...args);
+    if (S && S.p && !S.flags.juki60) { jukiStart(S.p); S.flags.juki60 = 1; }
+    return r;
+  });
+  Hooks.wrap('upgradeState33', function (next, st) {
+    const r = next(st);
+    // Stary zapis: opatrunki dostaje tylko ten, kto jest jeszcze w prologu (Dobromir żyje).
+    if (st && st.p && st.flags && !st.flags.juki60) {
+      if (st.prologue && !st.prologue.done && st.master && st.master.alive) jukiStart(st.p);
+      st.flags.juki60 = 1;
+    }
+    return r;
+  });
+  const etap = () => S && S.prologue && S.prologue.opatrunek;
+  const podpowiedz = (t) => log(t, 'scene');
+  function opatrz(it) {
+    const a = hero();
+    if (!krwawi(a)) return 'Nikt tu nie krwawi. Zachowaj płótno na później.';
+    const w = I.whereIs ? I.whereIs(it) : (S.p.juki || []).includes(it) ? 'juki' : 'bag';
+    if (w === 'juki') { const why = I.jukiAccess(); if (why) return why; }
+    return I.inTurn(() => {
+      const list = w === 'juki' ? S.p.juki : S.p.bag;
+      list.splice(list.indexOf(it), 1);
+      a.effects = (a.effects || []).filter((e) => !e.krwawi60);
+      a.hp = Math.min(total('hp', a), a.hp + OPATRUNEK_HP);
+      if (a === S.master) {
+        S.flags.opatrzony60 = 1;
+        log((fighting() ? '' : 'Dobromir zaciska płótno nad raną. ') + 'Krwawienie ustało. +' + OPATRUNEK_HP + ' HP.', 'heal');
+        if (etap() && etap() !== 'zrobione') {
+          S.prologue.opatrunek = 'zrobione';
+          log('Pan Dobromir: „Starczy. Na resztę przyjdzie czas w Brzezinach.”', 'scene');
+        }
+      } else log('Zaciskasz płótno nad raną. Krwawienie ustało. +' + OPATRUNEK_HP + ' HP.', 'heal');
+      return '';
+    });
+  }
+  window.PrzedmiotAkcje = (it, ctx) =>
+    it.kind === 'opatrunek' && ctx && (ctx.from === 'juki' || ctx.from === 'bag') ? [[krwawi(hero()) ? 'Opatrz ranę' : 'Opatrz ranę (nikt nie krwawi)', () => opatrz(it)]] : [];
+  // Podpowiedzi: po rozmowie po walce, po otwarciu karty, przy Chabrze.
+  Hooks.wrap('finishScene', function (next, ...args) {
+    const kind = S.scene && S.scene.kind;
+    const r = next(...args);
+    if (kind === 'wolfVictory' && krwawi(S.master) && !etap()) {
+      S.prologue.opatrunek = 'karta';
+      podpowiedz('Samouczek: otwórz kartę Dobromira (portret w lewym górnym rogu).');
+      save();
+      render();
+    }
+    return r;
+  });
+  Hooks.wrap('panel', function (next, type, ...rest) {
+    const r = next(type, ...rest);
+    if (type === 'character' && etap() === 'karta') {
+      S.prologue.opatrunek = 'juki';
+      podpowiedz('Samouczek: podejdź do Chabra i otwórz juki. Opatrunek leży w jukach.');
+      save();
+    }
+    return r;
+  });
+  // Podświetlenie portretu, dopóki karta nie została otwarta.
+  Hooks.wrap('render', function (next, ...args) {
+    const r = next(...args);
+    const f = document.getElementById('face39');
+    if (f) f.classList.toggle('puls60', etap() === 'karta' && !fighting());
+    return r;
+  });
+  // W napadzie Brunona rana otwiera się znowu (scena 2.6).
+  Hooks.wrap('spawnBandits', function (next, ...args) {
+    if (S.flags.opatrzony60 && S.master && S.master.alive) zran(S.master);
+    return next(...args);
   });
 
   window.Prolog60 = { krwawi, basior: () => !!(S && S.prologue && S.prologue.basior), cena, BASIOR };

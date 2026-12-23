@@ -208,3 +208,8 @@ body.v39 #view #log39{width:26px!important;height:26px!important;min-height:26px
 body.v39 #view #log39 .icon{width:15px;height:15px}
 body.v39 #view #recent:not(:has(.line)){display:none!important}
 .menu39{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* v60.1: samouczek opatrunku, podświetlony portret (karta Dobromira) */
+#face39.puls60{outline:3px solid var(--gold);outline-offset:2px;animation:puls60 1.2s ease-in-out infinite}
+@keyframes puls60{50%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){#face39.puls60{animation:none}}
