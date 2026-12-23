@@ -126,7 +126,7 @@
     s(d, 'bogna', 'Dość. Mój ojciec umarł dla mnie czterdzieści lat temu, w dniu, w którym odjechał z Brzezin.');
     s(d, 'bogna', 'Dorota, wyprowadź tego pana na ulicę.');
     s(d, 'dorota', 'Chodź, młody. Nie warto jej teraz drażnić.');
-    para(d, 'Drzwi łaźni zamykają się za Tobą z trzaskiem.');
+    para(d, 'Drzwi łaźni zamykają się za tobą z trzaskiem.');
     para(d, 'Z bocznych drzwi wybiega Jagna.');
     s(d, 'jagna', 'Hej, ty! Zaczekaj!');
     s(d, 'jagna', 'Słyszałam wszystko, ściany w łaźni są cienkie. Znałeś go? Jaki był?');

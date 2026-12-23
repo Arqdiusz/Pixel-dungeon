@@ -74,6 +74,13 @@ Na giermku (warstwa karty, `giermek_<rzecz>`) pojawiają się dopiero **po przek
 | E2 | tarcza z herbem | `dobromir` | `EQ_tarcza_dobromira` |
 | E3 | hełm z nosalem | `dobromir` | `EQ_helm_dobromira` |
 | E4 | zbroja (kolczuga + tunika z herbem) | `dobromir` | `EQ_zbroja_dobromira` |
+| E5 | sztylet (broń podręczna) | `EQ_miecz_dobromira` | `EQ_sztylet_dobromira` |
+
+### E5. Sztylet Dobromira
+Dołącz do Gemini: `EQ_miecz_dobromira` · Zapisz jako: `EQ_sztylet_dobromira`
+```text
+Using the sword from this image as the design reference, draw only one short medieval dagger that clearly belongs to the same set: the same steel, the same straight crossguard shape, the same leather-wrapped grip and the same round pommel, only much smaller. The blade is short, straight, double-edged and pointed, about twice as long as the grip. A few small scratches on the blade. No sheath, no hand, no belt. Keep the same pixel-art style, palette, pixel size and the same angle as the sword in the source image. The dagger is centred. Nothing else. Flat plain medium-grey background. The whole dagger has a clear, continuous, dark outline (near-black, one pixel thick) so the steel never blends into the grey. Hard pixel edges, no anti-aliasing, no blur, no shadow.
+```
 
 ### E1. Miecz Dobromira
 Dołącz do Gemini: `dobromir` · Zapisz jako: `EQ_miecz_dobromira`

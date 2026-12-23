@@ -30,7 +30,7 @@ function start(skip = false) {
     log(
       'Tutorial pominięty. Przydziel dwie lekcje. Brunon zabił mistrza; jego los odgrywasz dalej w misji.',
     );
-  } else log('Prowadzisz Dobromira na Chabrze. Giermek idzie za Tobą.');
+  } else log('Prowadzisz Dobromira na Chabrze. Giermek idzie za tobą.');
   syncHorse();
   cam.follow = true;
   render();
@@ -185,12 +185,12 @@ function resumeScene() {
             d,
             'Pan Dobromir',
             10,
-            'Cztery kopyta, a ty i tak zostajesz w tyle. Co zrobisz, kiedy przyjdzie ci prowadzić?', 'kpina',
+            'Znowu zostajesz w tyle. Co cię bardziej męczy: droga czy tobół?', 'kpina',
           );
         } else
           para(
             d,
-            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, hełm i zbroja jadą w jukach. Tarczę zabrał Brunon, kiedy uciekał ranny. Docierasz do Brzezin. Przydziel dwie lekcje.',
+            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, sztylet, hełm i zbroja jadą w jukach. Tarczę zabrał Brunon, kiedy uciekał ranny. Docierasz do Brzezin. Przydziel dwie lekcje.',
           );
         choices(d, [
           {
@@ -206,7 +206,7 @@ function resumeScene() {
         ]);
       } else if (sc.step === 1) {
         if (sc.kind === 'intro')
-          say(d, 'Pan Dobromir', 10, 'A jak zachowasz siły, kiedy droga zrobi się niebezpieczna?');
+          say(d, 'Pan Dobromir', 10, 'A kiedy droga zrobi się niebezpieczna? Na czym wolisz polegać: na oddechu czy na twardej skórze?');
         else para(d, 'Wybierz drugą lekcję.');
         choices(d, [
           {
@@ -254,7 +254,7 @@ function resumeScene() {
         d,
         'Pan Dobromir',
         10,
-        'Uciekali z łupem, skoro nie zostali, żeby go dobić. Zapamiętaj ten młot, młody.', 'gniew',
+        'Nie dobili cię, kupcze, więc im się spieszyło. Zapamiętaj ten młot, młody.', 'gniew',
       );
       say(d, 'Kupiec Wojciech', 9, 'Pomożecie postawić wóz? Sam go nie podniosę.');
       choices(d, [
@@ -326,7 +326,7 @@ function resumeScene() {
         d,
         'Pan Dobromir',
         10,
-        'Stopa, biodro, ostrze. Mam to w księdze. Chaber będzie szedł za nami, możesz go znów dosiąść.',
+        'Stopa, biodro, ostrze. Mam to w księdze. Chaber będzie szedł za nami, za chwilę znów go dosiądę.',
       );
       if (Prolog60.krwawi(S.master)) {
         say(d, 'Giermek', -1, 'Panie, krwawi pan. Nogawka cała mokra.', 'zaskoczenie');
@@ -345,7 +345,7 @@ function resumeScene() {
         );
         // v60.1: samouczek 2.4a (opatrunek z juk Chabra), logika w prolog-v60.js
         say(d, 'Giermek', -1, 'Panie, chociaż płótnem to owiń. W jukach są opatrunki.');
-        say(d, 'Pan Dobromir', 10, 'Uparty jesteś. Dobrze, przynieś.', 'kpina');
+        say(d, 'Pan Dobromir', 10, 'Uparty jesteś. Dobrze, niech będzie ten opatrunek.', 'kpina');
         para(
           d,
           'Otwórz kartę Dobromira: zobaczysz w niej krwawienie. Opatrunki leżą w jukach Chabra, sięgniesz do nich, gdy koń stoi obok.',
@@ -372,13 +372,13 @@ function resumeScene() {
         (krew
           ? 'Rana od Basiora znów się otwiera: Dobromir ma najwyżej 35 HP i dalej krwawi.'
           : 'Dobromir został ranny bełtem: ma najwyżej 35 HP.') +
-          ' Starcie jest grywalne, ale ma ustalony tragiczny finał: po 3 odpowiedziach wrogów albo wcześniejszym upadku mistrza Brunon zakończy napad podstępem. Możesz pokonać pomocników i zranić Brunona — wpłynie to na jego późniejsze zdrowie. W tej scenie Brunon nie ginie.',
+          ' Brunon jest silniejszy, ale każda zadana mu rana zostanie z nim na później.',
         'fine',
       );
       // v60.8: lekcja parowania i okazji (okazja-v60.js)
       para(
         d,
-        'Obrona [E] zmniejsza obrażenia o połowę i daje szansę na parowanie. Zbir, który trafi w sparowaną klingę, odsłania bok: wtedy zaświeci przycisk sztyletu. Pchnięcie nie kosztuje tury, tylko 4 STA, i działa raz na walkę.',
+        'Obrona [E] zmniejsza obrażenia o połowę i daje szansę na parowanie. Zbir, którego cios sparujesz, odsłania bok: wtedy zaświeci przycisk sztyletu. Pchnięcie nie kosztuje tury, tylko 4 STA, i działa raz na walkę.',
         'fine',
       );
       progress('Osłaniaj giermka', () => finishScene());
@@ -392,11 +392,13 @@ function resumeScene() {
         say(d, 'Brunon Żelazny', 5, 'Jeszcze się spotkamy, szczeniaku.', 'bol');
         progress('Podejdź do mistrza', () => nextScene(1));
       } else if (sc.step === 1) {
+        say(d, 'Pan Dobromir', 10, 'Klęknij jako giermek. Powstań jako rycerz.', 'bol');
+        para(d, 'Dobromir dotyka klingą twojego ramienia.');
         say(
           d,
           'Pan Dobromir',
           10,
-          'Klęknij jako giermek. Powstań jako rycerz. Strzeż słabszych. Weź księgę. Miecz, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz. Tarczę ten pies zabrał… Odbierz mu ją kiedyś.', 'bol',
+          'Strzeż słabszych. Weź księgę. Miecz, sztylet, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz. Tarczę ten pies zabrał… Odbierz mu ją kiedyś.', 'bol',
         );
         say(
           d,
@@ -550,8 +552,8 @@ function resolveTraveller(help) {
   S.outcome = {
     title: 'Wóz kupca',
     story: help
-      ? 'Podważasz wóz drągiem, kupiec ciągnie za lejce. Wóz staje na kołach. „Niech wam Bóg wynagrodzi. Jadę do Brzezin, tam mnie znajdziecie.” Wciska ci do ręki flaszkę.'
-      : 'Dobromir: „Do Brzezin niedaleko. Przyślemy kogoś.” Kupiec spluwa w błoto.',
+      ? 'Podważasz wóz drągiem, kupiec ciągnie za lejce. Wóz staje na kołach. Kupiec dziękuje: „Niech wam Bóg wynagrodzi.” Mówi, że jedzie do Brzezin i że tam go znajdziecie. Na koniec wciska ci do ręki flaszkę.'
+      : 'Dobromir mówi, że do Brzezin niedaleko i że ktoś po kupca wróci. Kupiec spluwa w błoto.',
     changes: [help ? 'Koszt: 10 STA i 20 minut. Dostajesz miksturę staminy.' : 'Koszt: brak.'],
   };
   log(help ? 'Pomagasz postawić wóz Kupca Wojciecha.' : 'Jedziecie dalej bez kupca.');
@@ -647,7 +649,7 @@ function completeQuest() {
   let b = S.p.bag.find((i) => i.questId === 'book');
   if (b) b.read = true;
   addBag(potion('power', 2));
-  log('ZADANIE ukończone: kielich Brunona zwrócony. Krótki zamach odblokowany.', 'heal');
+  log('ZADANIE ukończone: kielich zwrócony do kościoła. Krótki zamach odblokowany.', 'heal');
   history = [];
   pending = null;
   save();
@@ -656,7 +658,7 @@ function completeQuest() {
     d,
     'Ksiądz Mateusz',
     8,
-    'Dobromir zostawił Ci więcej niż ostrze. Objaśnię Ci jego księgę, ale ćwiczyć musisz sam.',
+    'Dobromir zostawił ci więcej niż ostrze. Objaśnię ci jego księgę, ale ćwiczyć musisz sam.',
   );
   para(
     d,
@@ -702,6 +704,7 @@ function priestDialog() {
   }
   if (S.quest.stage === 'notStarted') {
     say(d, 'Giermek', -1, 'Dobromir zostawił księgę. Zabił go przywódca zbójców, Brunon Żelazny.');
+    say(d, 'Ksiądz Mateusz', 8, 'Dobromir nie żyje? Wiele mu zawdzięczałem. Niech mu ziemia lekką będzie.');
     say(
       d,
       'Ksiądz Mateusz',
@@ -760,8 +763,8 @@ function talk(n = null) {
 function questText() {
   return {
     notStarted: 'Porozmawiaj z księdzem o propozycji.',
-    accepted: 'Pokonaj Brunona Żelaznego w obozie, podnieś jego kielich i wróć.',
-    foundBeforeQuest: 'Masz kielich Brunona. Zanieś go księdzu.',
+    accepted: 'Pokonaj Brunona Żelaznego w obozie, podnieś kielich z kościoła i wróć.',
+    foundBeforeQuest: 'Masz kielich z kościoła. Zanieś go księdzu.',
     return: 'Kielich w sakwie. Zwróć go księdzu.',
     completed: 'Kielich zwrócony. Nauka mistrza objaśniona.',
   }[S.quest.stage];

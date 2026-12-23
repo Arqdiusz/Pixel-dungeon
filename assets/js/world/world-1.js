@@ -588,7 +588,7 @@ function useExit(e) {
     return;
   }
   if (S.map === 'road3' && !S.prologue.done) {
-    log('Brunon odcina drogę. Osłaniaj ucznia.');
+    log('Brunon odcina drogę. Osłaniaj giermka.');
     render();
     return;
   }

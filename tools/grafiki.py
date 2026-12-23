@@ -94,7 +94,7 @@ def main():
     t = tunika()
     zapisz(t, 'giermek/tunika.png')
 
-    for n in ['miecz', 'tarcza', 'helm', 'zbroja']:
+    for n in ['miecz', 'sztylet', 'tarcza', 'helm', 'zbroja']:
         zapisz(czytaj(PRO / f'eq/EQ_{n}_dobromira.png'), f'eq/{n}_dobromira.png')
     zapisz(czytaj(PRO / 'eq/drzewo_orez_dobromira.png'), 'eq/drzewo_orez_dobromira.png')
     for n in ['miecz', 'tarcza']:  # z PNG Arka do karty Ekwipunek

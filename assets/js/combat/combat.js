@@ -164,7 +164,7 @@ function prologueFatal() {
       before,
     );
   }
-  log('BRUNON: podstępny cios kończy walkę. Giermek uchodzi z życiem. Finał prologu.', 'enemy');
+  log('Brunon uderza podstępnie. Walka dobiega końca, a giermek uchodzi z życiem.', 'enemy');
   S.combat.active = false;
   S.scene = { kind: 'farewell', step: 0 };
   S.maps.road3.enemies = [];
