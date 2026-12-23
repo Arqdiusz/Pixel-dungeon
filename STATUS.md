@@ -2,12 +2,13 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v61.1)
+## Status (v63.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
-Znane błędy i braki: Las, młyn, łąki i strażnica nadal w starym wyglądzie (kolorowe prostokąty). Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
+Znane błędy i braki: Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
-Znane braki v43: ikony punktów są małe przy oddalonym widoku, chata łowczego w starym stylu lasu, skóry tylko do sprzedaży, łuk jeszcze nie działa w walce.
+Znane braki v43: ikony punktów są małe przy oddalonym widoku, skóry tylko do sprzedaży, łuk jeszcze nie działa w walce.
 v44 (`meals-v44.js`, `design/OBOZ.md`): posiłki z bonusem z ostatniego (do snu), przejedzenie od 3. posiłku dnia, 7 przepisów (część od Marty i Bartosza), gotowanie w panelu obozu, głód po dobie bez posiłku. Sakwa 8 i juki 16 miejsc (`S.p.juki`), stosy po 5, juki mieszczą broń. Walka: łyk z pasa bez tury, sakwa i zmiana broni za turę, juki tylko z siodła za turę. Mikstury bez zmian poza kosztem tury.
+v63.0 (`ludziki-v63.js`, `krainy-v63.js`, `krainy-mapy-v63.js`, `design/krainy/gen.py`): na mapie ludziki, konie i zwierzęta w stylu A (`design/ludziki/`), poświata pod bohaterem, znaczniki nad NPC (zielony nowe, żółty zadanie w toku, szary usługi). Las, strażnica, młyn, łąki i zasadzka w obozie w stylu wsi; stare zapisy przebudowują się same (`KR.rev63`), odkryty teren zostaje. Gra łowiecka z tymi samymi zwierzętami, część przebiega przez polanę. Układ krain wstępny, do poprawek po ocenie Arka.
 v61.1 (`eq-v40.js`, `zlota-v57.css`, `mikstury-v53.js`): zakładki Postać i Ekwipunek według `design/ui-zlota-kuta/` (A1). Ze wzoru brakuje rzeczy, których nie ma w grze: rękawice, talizmany, Koncentracja, Pancerz.
 
 v61.0 (`grafiki-v61.js`, `tools/grafiki.py`): grafiki pikselowe na kartach, w rozmowach (miny), w ikonach i jako warstwy ubioru giermka. Brakuje: broni i tarcz, ciężkich zbroi i hełmów na giermku, portretów reszty NPC, przedmiotów czepiec i rękawice (grafiki są), okna rozmowy C. Znany błąd: ekran wyboru broni w poziomie nie mieści czterech kolumn.
@@ -58,7 +59,7 @@ Krainy prologu i nowa wieś (v58.0, 22.12, wdrożone): `kraina-v58.js` (Wilczy t
 Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na zegarze losowymi ścieżkami koło domu (NPC z usługami 2 pola, przechodnie 4, wrogowie 4, Brunon 2), krok gracza nie przesuwa już świata. Przez NPC można przejść (`heroBlocked`). Kropki nad NPC z usługami i zadaniami (lista `AKTYWNI`): zielona = coś nowego, żółta = usługi albo przypomnienie zadania (pamięć `S.npc59`). Do oceny Arka: tempo (stałe `NPC`, `WROG` na górze pliku) i lista osób z kropkami.
 
 ## Do zrobienia
-**Prolog na nowych krainach** (po v58.0): sceny według `design/PROLOG.md` (ucieczka Basiora do jamy, wypadek kupca, przysięga, wybór sprzętu i kopiec przy zasadzce), las, młyn i łąki w stylu B, szybka podróż od kamieni milowych.
+**Prolog na nowych krainach** (po v58.0): sceny według `design/PROLOG.md` (ucieczka Basiora do jamy, wypadek kupca, przysięga, wybór sprzętu i kopiec przy zasadzce), szybka podróż od kamieni milowych.
 
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 

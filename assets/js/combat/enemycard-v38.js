@@ -107,7 +107,10 @@
     const c = cv.getContext('2d');
     c.imageSmoothingEnabled = false;
     rect(c, 0, 0, 32, 32, t.boss ? '#3a2c24' : '#293d2b');
-    little(c, 16, 23, t.type, false, 'down', 0);
+    // ten sam ludzik co na mapie; szerokie zwierzęta zmniejszone, żeby zmieściły się w kwadracie
+    const k = Ludziki.kto(t);
+    if (Ludziki.wilczy(t.type)) Ludziki.zwierz(c, 14, 24, k, null, false, 0.75);
+    else Ludziki.czlowiek(c, 15, 29, k);
     return cv;
   }
 

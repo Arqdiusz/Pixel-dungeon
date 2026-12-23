@@ -202,7 +202,11 @@
 | `visible` | `assets/js/world/world-1.js` |
 | `wanderNPCs` | `assets/js/world/world-1.js` (nieużywane od v59) |
 | `heroBlocked` | `assets/js/world/world-1.js` |
-| `Ruch59` (ruch NPC i wrogów na zegarze, kropki statusu) | `assets/js/world/ruch-v59.js` |
+| `Ludziki` (ludziki, konie, zwierzęta, poświata, znaczniki NPC; też `little`, `horseDraw`) | `assets/js/ui/ludziki-v63.js` |
+| `KR` (malarz krain z mapy tekstowej, `KR.PLAN`, `KR.apply`) | `assets/js/world/kraina-v58.js` |
+| Las, strażnica, młyn, łąki, zasadzka: budynki, zwierzęta w tle (`KR.zycie`), migracja (`KR.rev63`) | `assets/js/world/krainy-v63.js` |
+| Mapy tekstowe tych krain (nie poprawiać ręcznie, generator `design/krainy/gen.py`) | `assets/js/world/krainy-mapy-v63.js` |
+| `Ruch59` (ruch NPC i wrogów na zegarze, status do znaczników) | `assets/js/world/ruch-v59.js` |
 | `Wydajnosc61` (jeden render/draw na krok, zapis w marszu odkładany, `VW`/`VH` z pamięci, spacer NPC ~30 kl./s) | `assets/js/core/wydajnosc-v61.js` (ładowany ostatni) |
 | `weakArea` | `assets/js/combat/combat.js` |
 | `worldMapPanel` | `assets/js/ui/ui.js` |

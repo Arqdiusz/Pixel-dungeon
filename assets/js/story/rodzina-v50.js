@@ -254,7 +254,7 @@
     const S0 = S; S = st;
     try {
       for (let i = 0; i < 2; i++) { const p = F.randomTile(m, false); if (p) m.forage43.push({ x: p.x, y: p.y, k: 'rumianek', used: null }); }
-      const rocks = m.obstacles.filter(o => o.type === 'rock').sort(() => Math.random() - .5);
+      const rocks = m.obstacles.filter(o => o.type === 'rock' || o.skala).sort(() => Math.random() - .5);
       let n = 0;
       for (const o of rocks) { if (n >= 2) break; const p = F.near(m, o.x, o.y, 2); if (p) { m.forage43.push({ x: p.x, y: p.y, k: 'szarotka', used: null }); n++; } }
       for (; n < 2; n++) { const p = F.randomTile(m, false); if (p) m.forage43.push({ x: p.x, y: p.y, k: 'szarotka', used: null }); }

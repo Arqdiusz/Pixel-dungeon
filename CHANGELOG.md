@@ -5,6 +5,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v63.0 — Nowe ludziki, zwierzęta i krainy ✅
+
+**Data:** 2026-12-23
+
+- Bohater, NPC, wrogowie, konie i zwierzęta na mapie narysowane od nowa: smukłe pikselowe ludziki z chodem w czterech klatkach. Pod bohaterem miękka poświata zamiast kwadratu.
+- Znacznik nad głową NPC, który coś dla gracza ma: zielony to coś nowego, żółty to zadanie w toku, szary to usługi.
+- Las, Leśna strażnica, Stary młyn, Południowe łąki i zasadzka w obozie w wyglądzie wsi: rzeka, jezioro, pola, sad, palisada i namioty, płonące ogniska, obracające się koło młyńskie, zwierzęta w tle. Rozmiar map i przejścia bez zmian, stare zapisy przechodzą same.
+- Gra łowiecka: nowe tło i zasłony, zwierzęta te same co na mapie, a część z nich przebiega przez polanę.
+
+---
+
 ## v61.6 — Zbieranie z dwóch pól ✅
 
 **Data:** 2026-12-23
