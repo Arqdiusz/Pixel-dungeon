@@ -47,6 +47,7 @@
     if (ent.basior) return 'wilk_basior';
     if (t.name === 'Wygłodniały wilk') return WILKI[suma(ent.id) % WILKI.length];
     if (t.name === 'Brunon Żelazny') return 'brunon';
+    if (t.graf) return t.graf;
     return BRON[t.name] ? ZBOJ[ent.bron || BRON[t.name]] || null : null;
   }
 
@@ -163,6 +164,7 @@
   const _itemSVG = C.itemSVG;
   const danePliku = (it) => it && it.kind === 'gear' && (it.uniq ? UNIKAT[it.uniq] : GRAF[it.graf] || (it.look ? null : RZECZ[it.slot + ':' + it.base]));
   C.itemSVG = function (it, mode) {
+    if (it && it.kind === 'mat') return svg('-1 -1 18 18', obraz('eq/mat_' + it.mat, 0, 0, 16, 16), 'mat66');
     const d = danePliku(it);
     if (!d) return _itemSVG.call(this, it, mode === 'kadr' ? 'tile' : mode);
     const [plik, w, h, kadr] = d;

@@ -11,6 +11,29 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v66.0 — Materiały, rozbiórka u rzemieślników i bandy w lasach ✅
+
+**Data:** 2026-12-24
+
+- Pięć materiałów: płótno, skóra, żelazo, mosiądz, stal. Leżą w sakwie i jukach w stosach po 5, mają własne ikony i grupę „Materiały” w filtrze sakwy. Wypadają z wrogów.
+- Rozbiórka po 2 monety za rzecz: Gniewosz (metal), Anna (płótno), Bartosz (skóra). Można rozebrać jedną rzecz albo wszystko naraz. Założonych i unikatowych rzeczy nikt nie rozbierze.
+- Handel materiałami: Anna, Bartosz i Kupiec Wojciech mają zapas na dany dzień. Gniewosz, Anna i Bartosz skupują.
+- „Dopasuj do mnie”: rzemieślnik usuwa karę −20% z cudzej rzeczy (broń i tarcza 5 monet, strój 10 monet i 1 materiał).
+- Skóry z polowania i żelazo od Wojciecha są teraz materiałami (stare skóry przechodzą do juk). Zadanie rodziny z łaźni liczy oba.
+- Zbóje z Kruczego Jaru: 10 nowych typów, banda od 2 do 5 osób, siłą dobrana do samotnego giermka. Pojawiają się losowo w lesie i na traktach, tak jak wilki i niedźwiedź. Komunikat uprzedza, ilu ich jest. Rysunki tymczasowe do czasu grafik (`design/wrogowie/BANDA-LESNA.md`).
+- Poprawka: wilki i niedźwiedź na pasku kolejki walki nie mają już ludzkich twarzy.
+
+## v65.0 — Nowa karta przedmiotu i wygodniejszy Ekwipunek ✅
+
+**Data:** 2026-12-24
+
+- Karta przedmiotu „C Szuflada” (projekt `design/eq-karty/`, wybór Arka): mała karta wysuwa się od dołu Ekwipunku, a giermek, sloty i pasek cech zostają widoczne. Slot, w który trafi rzecz, mruga, a pasek cech pokazuje zmianę (np. Siła 6 → 7). Dotknięcie innej rzeczy od razu podmienia kartę.
+- „Więcej” otwiera pełną kartę pod zakładkami: duży obraz (broń po skosie), nazwa, rodzaj i rzadkość, wymagania i waga, cechy z różnicą do założonej rzeczy, „Po założeniu”, opis i zestaw. Przy założonej rzeczy jest „Lepsze w sakwie i jukach”: przy każdej cesze widać rzecz, która ją podniesie. Ten sam układ ma broń, strój, jadło, mikstury i przedmioty fabularne.
+- Ekwipunek: pasek cech pod zakładkami, zielona strzałka na slocie, gdy w sakwie albo jukach leży coś lepszego, lista „Zamień na…” z „Załóż” jednym dotknięciem, filtr sakwy i juk (Wszystko, Oręż i strój, Mikstury, Jadło), większe sloty i ikony.
+- Przedmiot fabularny: przycisk „Pokaż zadanie” otwiera zakładkę Zadania na mapie z rozwiniętym zadaniem, a przycisk „Wróć do ekwipunku” prowadzi z powrotem.
+- Okna z zakładkami (Postać, Ekwipunek, Chaber, Mapa) bez dużego tytułu: zakładki stoją na górze obok krzyżyka i zostają widoczne przy przewijaniu.
+- Pliki: `assets/js/inventory/karta-v65.js`, `assets/css/karta-v65.css` (ładowane po `eq-v40.js` i `mapa-v64.js`). Logika przedmiotów bez zmian.
+
 ## v64.0 — Nowa mapa i zadania na mapie ✅
 
 **Data:** 2026-12-23

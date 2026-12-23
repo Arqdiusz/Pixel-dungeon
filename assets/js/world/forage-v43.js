@@ -833,15 +833,15 @@
         render();
       },
     });
-    if (h.skins)
+    const skory = Items40.countMat('skora');
+    if (skory)
       o.push({
-        text: 'Sprzedaj skóry (' + h.skins + ').',
+        text: 'Sprzedaj wszystkie skóry (' + skory + ').',
         meta: 'Bartosz płaci 4 monety za sztukę.',
         fn: () => {
-          const g = h.skins * 4;
+          const g = Items40.takeMat('skora', skory) * 4;
           S.p.gold += g;
-          log('Sprzedałeś ' + h.skins + ' skór za ' + g + ' monet.', 'heal');
-          h.skins = 0;
+          log('Sprzedane skóry: ' + skory + ', za ' + g + ' monet.', 'heal');
           save();
           closeDialog();
           render();
@@ -1528,7 +1528,7 @@
         hlog('Pusto. Ale w drodze powrotnej znalazłeś garść jagód.');
       }
       const meat = st.meat ? addFoodN('meat', st.meat) : 0;
-      hs().skins += st.skin;
+      if (st.skin) Items40.addMat('skora', st.skin);
       if (st.bag.length) rows.push('Upolowane: ' + st.bag.join(', '));
       if (st.meat)
         rows.push(
@@ -1540,7 +1540,7 @@
                 ')'
               : ''),
         );
-      if (st.skin) rows.push('Skóry: ' + st.skin + ' (sprzedasz u łowczego)');
+      if (st.skin) rows.push('Skóry: ' + st.skin + ' (materiał, Bartosz też je skupuje)');
       if (!st.hits)
         rows.push(
           fruit

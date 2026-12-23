@@ -242,8 +242,8 @@
   const bagFree = () => cap() - bagCount();
   const jukiUsed = () => used(jukiList());
   const jukiFree = () => JUKI_SLOTS - jukiUsed();
-  const stackable = i => !!i && (i.kind === 'food' || i.kind === 'potion');
-  const sameStack = (a, b) => a.kind === b.kind && (a.kind === 'food' ? a.food === b.food : a.potion === b.potion);
+  const stackable = i => !!i && (i.kind === 'food' || i.kind === 'potion' || i.kind === 'mat');
+  const sameStack = (a, b) => a.kind === b.kind && (a.kind === 'food' ? a.food === b.food : a.kind === 'mat' ? a.mat === b.mat : a.potion === b.potion);
   const listOf = w => w === 'juki' ? jukiList() : S.p.bag;
   const capOf = w => w === 'juki' ? JUKI_SLOTS : cap();
   const whereIs = it => S.p.bag.includes(it) ? 'bag' : jukiList().includes(it) ? 'juki' : '';
@@ -381,6 +381,32 @@
     }
     return n - left;
   }
+  /* ── Materiały do ulepszeń (v66, design/MISJE-WSI.md sekcja 2) ──── */
+  const MAT = {
+    plotno: ['Płótno', 'Na podszewki, tuniki i owijki. Daje je rozebrane ubranie po zbójach, sprzedaje je Anna.'],
+    skora: ['Skóra', 'Na rękojeści, obicia i buty. Z wilków, niedźwiedzia i polowań, sprzedaje ją Bartosz.'],
+    zelazo: ['Żelazo', 'Na ostrza, groty i okucia. Gniewosz odzyska je z broni i hełmów po zbójach.'],
+    mosiadz: ['Mosiądz', 'Na klamry i ozdobne okucia. Rzadki: czasem mają go zbóje, wozi go też Kupiec Wojciech.'],
+    stal: ['Stal', 'Na najlepsze ostrza. W Brzezinach prawie jej nie ma.']
+  };
+  const matItem = (k, qty = 1) => ({ kind: 'mat', mat: k, name: MAT[k][0], qty, rarity: 0, desc: MAT[k][1] });
+  // Ile sztuk masz w sakwie i jukach razem. Rzemieślnik bierze z obu, także gdy Chaber stoi dalej.
+  const countMat = (k, p = S.p) => [...(p.bag || []), ...(p.juki || [])].reduce((n, i) => n + (i && i.kind === 'mat' && i.mat === k ? i.qty : 0), 0);
+  // Wkłada materiał do juk (gdy Chaber obok) i sakwy, nadmiar zostawia na ziemi. Zwraca liczbę zabranych sztuk.
+  function addMat(k, qty = 1, naZiemie = true) {
+    const it = matItem(k, qty); let left = qty;
+    for (const w of horseNear() && !fighting() ? ['juki', 'bag'] : ['bag']) { const n = left > 0 ? room(w, it, left) : 0; if (n) left -= put(w, it, n); }
+    if (left && naZiemie) { map().drops.push({ x: hero().x, y: hero().y, item: matItem(k, left) }); log(MAT[k][0] + ' ×' + left + ' nie mieści się i zostaje na ziemi.', 'miss'); }
+    return qty - left;
+  }
+  function takeMat(k, n) {
+    let left = n;
+    for (const list of [jukiList(), S.p.bag]) for (let i = list.length - 1; i >= 0 && left > 0; i--) {
+      const it = list[i]; if (!it || it.kind !== 'mat' || it.mat !== k) continue;
+      const q = Math.min(left, it.qty); it.qty -= q; left -= q; if (it.qty <= 0) list.splice(i, 1);
+    }
+    return n - left;
+  }
   function eat(src, idx) {
     if (fighting()) return 'Nie w trakcie walki.';
     if (src === 'juki') { const w = jukiAccess(); if (w) return w; }
@@ -457,6 +483,7 @@
     const i = drop.item, q = i.qty || 1;
     if (i.kind === 'potion') { const n = addPotion(i.potion, q); if (!n) return 'Brak miejsca.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
     else if (i.kind === 'food') { const n = addFood(i.food, q); if (!n) return horseNear() ? 'Brak miejsca w jukach i sakwie.' : 'Sakwa jest pełna, a juki są przy Chabrze.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
+    else if (i.kind === 'mat') { const n = addMat(i.mat, q, false); if (!n) return 'Brak miejsca.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
     else if (i.kind === 'gold') S.p.gold += i.qty;
     else if (i.kind === 'quest') S.p.bag.push(i);
     else if (bagFree() > 0) S.p.bag.push(i);
@@ -510,6 +537,7 @@
   addBag = function (i) {
     if (i.kind === 'potion') { const n = addPotion(i.potion, i.qty || 1); if (n < (i.qty || 1)) map().drops.push({ x: hero().x, y: hero().y, item: potion(i.potion, (i.qty || 1) - n) }); return; }
     if (i.kind === 'food') { const n = addFood(i.food, i.qty || 1); if (n < (i.qty || 1)) map().drops.push({ x: hero().x, y: hero().y, item: foodItem(i.food, (i.qty || 1) - n) }); return; }
+    if (i.kind === 'mat') { addMat(i.mat, i.qty || 1); return; }
     if (i.kind === 'quest' || bagFree() > 0) S.p.bag.push(i);
     else if (horseNear() && !fighting() && jukiFree() > 0) jukiList().push(i);
     else map().drops.push({ x: hero().x, y: hero().y, item: i });
@@ -521,20 +549,21 @@
     if (i.kind === 'gold') return 'Monety ' + i.qty;
     if (i.kind === 'potion') return i.name + (i.qty > 1 ? ' ×' + i.qty : '') + '\nPrzywraca ' + POTGAIN[i.potion] + ' ' + { hp: 'życia', sta: 'staminy', power: 'mocy' }[i.potion] + '.';
     if (i.kind === 'food') return i.name + (i.qty > 1 ? ' ×' + i.qty : '') + '\n' + FOOD[i.food][1];
+    if (i.kind === 'mat') return i.name + (i.qty > 1 ? ' ×' + i.qty : '') + '\n' + MAT[i.mat][1];
     const st = Object.entries(i.stats || {}).map(([k, v]) => (STAT[k] || k) + ': ' + (v > 0 ? '+' : '') + v + (k === 'parry' ? '%' : ''));
     return i.name + '\n' + RAR5[i.rarity || 0] + ' · ' + (KINDNAME[i.slot] || '') + (st.length ? '\n' + st.join('\n') : '');
   };
   // Stary generator zwraca teraz przedmiot z arsenału.
   gear = function (slot) { return gear40(SLOTS40.includes(slot) ? slot : 'weapon', 2); };
 
-  // Łup zależny od rodzaju wroga.
+  // Łup zależny od rodzaju wroga. Nowe typy (bandy-v66.js) mają swój łup w polu `lup`.
   const LOOT = {
-    'Leśny napastnik': { gold: [2, 5], gear: 45, pool: ['weapon:club', 'weapon:dagger', 'weapon:hatchet', 'helm:cap', 'helm:hood', 'armor:shirt', 'armor:leather', 'pants:linen', 'pants:leather', 'boots:lapcie', 'boots:boots', 'left:round', 'left:buckler'], potion: 30, food: ['roast', 25] },
-    'Oskrzydlający': { gold: [3, 6], gear: 45, pool: ['weapon:short', 'weapon:dagger', 'weapon:hatchet', 'helm:hood', 'armor:tunic', 'armor:leather', 'pants:worn', 'pants:leather', 'boots:shoes', 'boots:riding', 'left:buckler'], potion: 30, food: ['ration', 20] },
-    'Włócznik': { gold: [4, 8], gear: 50, pool: ['weapon:spear', 'weapon:staff', 'helm:nasal', 'helm:coif', 'armor:gambeson', 'pants:quilt', 'boots:boots', 'boots:fur', 'left:kite'], potion: 30, food: ['ration', 20] },
-    'Zbójca kościelny': { gold: [3, 7], gear: 45, pool: ['weapon:mace', 'weapon:club', 'helm:coif', 'helm:cap', 'armor:gambeson', 'armor:leather', 'pants:leather', 'pants:quilt', 'boots:boots', 'left:round', 'left:kite'], potion: 30, food: ['roast', 25] },
-    'Wygłodniały wilk': { gold: [0, 0], gear: 0, pool: [], potion: 0, food: ['meat', 75] },
-    'Brunon Żelazny': { gold: [15, 25], gear: 100, pool: ['armor:leather', 'helm:nasal', 'boots:boots', 'pants:leather', 'left:round'], potion: 100, food: ['roast', 60], uniq: 'maul' }
+    'Leśny napastnik': { gold: [2, 5], gear: 45, pool: ['weapon:club', 'weapon:dagger', 'weapon:hatchet', 'helm:cap', 'helm:hood', 'armor:shirt', 'armor:leather', 'pants:linen', 'pants:leather', 'boots:lapcie', 'boots:boots', 'left:round', 'left:buckler'], potion: 30, food: ['roast', 25], mat: [['plotno', 45, 1], ['zelazo', 20, 1]] },
+    'Oskrzydlający': { gold: [3, 6], gear: 45, pool: ['weapon:short', 'weapon:dagger', 'weapon:hatchet', 'helm:hood', 'armor:tunic', 'armor:leather', 'pants:worn', 'pants:leather', 'boots:shoes', 'boots:riding', 'left:buckler'], potion: 30, food: ['ration', 20], mat: [['plotno', 45, 1], ['skora', 20, 1], ['mosiadz', 5, 1]] },
+    'Włócznik': { gold: [4, 8], gear: 50, pool: ['weapon:spear', 'weapon:staff', 'helm:nasal', 'helm:coif', 'armor:gambeson', 'pants:quilt', 'boots:boots', 'boots:fur', 'left:kite'], potion: 30, food: ['ration', 20], mat: [['plotno', 45, 1], ['zelazo', 25, 1], ['mosiadz', 8, 1]] },
+    'Zbójca kościelny': { gold: [3, 7], gear: 45, pool: ['weapon:mace', 'weapon:club', 'helm:coif', 'helm:cap', 'armor:gambeson', 'armor:leather', 'pants:leather', 'pants:quilt', 'boots:boots', 'left:round', 'left:kite'], potion: 30, food: ['roast', 25], mat: [['plotno', 45, 1], ['zelazo', 20, 1], ['mosiadz', 5, 1]] },
+    'Wygłodniały wilk': { gold: [0, 0], gear: 0, pool: [], potion: 0, food: ['meat', 75], mat: [['skora', 60, 1]] },
+    'Brunon Żelazny': { gold: [15, 25], gear: 100, pool: ['armor:leather', 'helm:nasal', 'boots:boots', 'pants:leather', 'left:round'], potion: 100, food: ['roast', 60], uniq: 'maul', mat: [['stal', 100, 1], ['mosiadz', 100, 1]] }
   };
   const tierFor = lvl => lvl <= 1 ? 1 : lvl === 2 ? 2 : 3;
   const _defeat = defeat;
@@ -546,16 +575,18 @@
     // Usuń stary łup (złoto + mikstura/losowy przedmiot), zostaw kielich.
     const extra = m.drops.splice(had).filter(d => d.item.kind === 'quest');
     m.drops.push(...extra);
-    const t = TYPES[e.type] || {}, L = LOOT[t.name] || LOOT['Leśny napastnik'];
+    const t = TYPES[e.type] || {}, L = LOOT[t.name] || t.lup || LOOT['Leśny napastnik'];
     const at = it => m.drops.push({ x: e.x, y: e.y, item: it });
     const g = L.gold[1] ? rng(L.gold[0], L.gold[1]) : 0;
     if (g) at({ kind: 'gold', name: 'Monety', qty: g });
     if (L.uniq && !S.flags['uniq_' + L.uniq]) { S.flags['uniq_' + L.uniq] = true; at(makeUnique(L.uniq)); log('Brunon upuszcza swój maul. Leży w worku obok kielicha.', 'hit'); }
     if (L.pool.length && r100() < L.gear) at(roll(L.pool, tierFor(e.level || 1)));
-    if (r100() < 6 && t.name !== 'Wygłodniały wilk') at(roll(['belt:leather', 'belt:soldier', 'belt:rope'], tierFor(e.level || 1)));
-    if (r100() < 5 && t.name !== 'Wygłodniały wilk') at(roll(['ring:copper', 'ring:amber', 'ring:sapphire'], tierFor(e.level || 1)));
+    const zwierz = t.beast || t.name === 'Wygłodniały wilk';
+    if (r100() < 6 && !zwierz) at(roll(['belt:leather', 'belt:soldier', 'belt:rope'], tierFor(e.level || 1)));
+    if (r100() < 5 && !zwierz) at(roll(['ring:copper', 'ring:amber', 'ring:sapphire'], tierFor(e.level || 1)));
     if (r100() < L.potion) at(potion(pick(['hp', 'hp', 'sta']), 1));
-    if (L.food && r100() < L.food[1]) at(foodItem(L.food[0], 1));
+    if (L.food && r100() < L.food[1]) at(foodItem(L.food[0], L.food[2] || 1));
+    for (const [k, szansa, ile] of L.mat || []) if (r100() < szansa) at(matItem(k, ile));
   };
   // Nagroda od księdza: Buzdygan Proboszcza.
   const _complete = completeQuest;
@@ -663,6 +694,7 @@
     beltCap, bagCount, bagFree, addPotion, toBelt, fromBelt, drink,
     horseNear, jukiAccess, jukiList, jukiQty, jukiUsed, jukiFree, room, put, listOf, whereIs, inTurn, moveItem,
     addFood, takeFood, countFood, foodIn, eat, foodItem,
+    MAT, matItem, addMat, takeMat, countMat,
     canWear, wear, unwear, take, discard, gearLock, dropsHere, reach, fix, fixState,
     onGold: null, onLoot: null
   };

@@ -2265,7 +2265,7 @@
     return heroLook(noWeapon).eq;
   }
   function personOf(e) {
-    const t = window.TYPES && TYPES[e.type],
+    const t = typeof TYPES !== 'undefined' && TYPES[e.type],
       m = (t && (TYPE39[t.name] || (t.beast && { beast: t.beast }))) || { weapon: 'club' };
     if (m.beast) return { beast: { ...beastRoll(m.beast, hash(e.id)), ...(e.bestia || {}) } };
     if (m.hero) {

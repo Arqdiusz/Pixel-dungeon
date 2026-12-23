@@ -231,6 +231,8 @@ const suma = s => [...String(s)].reduce((a, b) => (a * 31 + b.charCodeAt(0)) >>>
 const wilczy = t => t === 3 || !!(TYPES[t] && TYPES[t].beast === 'wolf');
 function kto(a) {
   if (a.controlled || a.id === 'squire') return TYP[a.type] || 'giermek';
+  if (TYPES[a.type] && TYPES[a.type].beast === 'bear') return 'niedzwiedz';
+  if (TYPES[a.type] && TYPES[a.type].ludzik) return TYPES[a.type].ludzik;
   if (wilczy(a.type)) return a.type !== 3 ? 'basior' : suma(a.id) % 3 === 0 ? 'wadera' : 'wilk';
   if (a.type >= 0 && a.type <= 5 && a.hp !== undefined) return BRON[a.bron] || TYP[a.type];
   return NPC[a.id] || (dane().L[a.id] ? a.id : TYP[a.type] || 'chlop');
@@ -266,9 +268,10 @@ function znacznik(c, x, y, stan) {
 horseDraw = function (c, x, y, scale = 1, dir = 'right', phase = 0) { kon(c, x, y + 14 * scale, 'chaber', dir, phase ? nrKlatki(phase) : null, null, false, scale) };
 little = function (c, x, y, type = -1, mount = false, dir = 'down', phase = 0) {
   const f = nrKlatki(phase);
+  if (TYPES[type] && TYPES[type].beast === 'bear') return zwierz(c, x, y + 10, 'niedzwiedz', phase ? f : null, dir === 'left');
   if (wilczy(type)) return zwierz(c, x, y + 10, type === 3 ? 'wilk' : 'basior', phase ? f : null, dir === 'left');
   const k = TYP[type] || 'chlop';
   if (mount) kon(c, x, y + 10, 'chaber', dir, phase ? f : null, k); else czlowiek(c, x, y + 10, k, dir, f);
 };
-window.Ludziki = { postac, czlowiek, kon, zwierz, poswiata, znakPod, znacznik, cien, kto, suma, wilczy };
+window.Ludziki = { postac, czlowiek, kon, zwierz, poswiata, znakPod, znacznik, cien, kto, suma, wilczy, jestZwierzem: k => !!dane().Z[k] };
 })();

@@ -1,0 +1,241 @@
+/* proto.css — wygląd prototypu kart przedmiotów (design/eq-karty/proto.js). Kolory tylko ze zmiennych theme.css. */
+.pk-zn{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.pk-zn.flip{transform:rotate(180deg)}
+.pk-mini{font:700 11px 'Cinzel',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--zk-mut)}
+.pk-mini small{font:inherit;color:var(--zk-ic)}
+.up{color:var(--good)!important}.down{color:var(--bad)!important}
+kbd{font:700 10px 'Alegreya Sans',sans-serif;border:1px solid var(--zk-ln2);padding:0 4px;margin-left:6px;color:var(--zk-mut);background:var(--zk-pan)}
+
+/* — wspólne części karty — */
+.c39.pkA,.c39.pkB{gap:8px;padding-top:34px!important}
+.pk-wst{position:absolute;left:50%;top:-1px;transform:translateX(-50%);z-index:2}
+.pk-wst span{display:block;padding:2px 14px;font:700 11px 'Cinzel',serif;letter-spacing:.1em;text-transform:uppercase;color:var(--zk-btx);background:linear-gradient(var(--zk-b1),var(--zk-b2));clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
+.pkc .pk-wst{position:static;transform:none;align-self:center;margin:-4px auto 2px;width:max-content}
+.pk-head{display:flex;align-items:center;gap:10px;padding-right:44px}
+.pk-name{margin:0;font:700 20px/1.12 'Cinzel',serif!important;letter-spacing:.03em;text-transform:none!important}
+.pk-name small{font:700 14px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.pk-lvl{position:relative;flex:none;width:34px;height:38px;display:grid;place-items:center;color:var(--zk-ln)}
+.pk-lvl .pk-zn{position:absolute;inset:0;width:100%;height:100%;stroke-width:1.6;fill:var(--zk-pan2)}
+.pk-lvl b{position:relative;font:700 15px 'Cinzel',serif;color:var(--zk-tx);margin-top:-2px}
+.pk-tagi{display:flex;flex-wrap:wrap;gap:4px}
+.pk-tagi span{font:700 12px 'Alegreya Sans',sans-serif;padding:1px 8px;border:1px solid var(--zk-ln2);color:var(--zk-mut);background:var(--zk-pan2)}
+.pk-tagi .rar{color:var(--rc);border-color:color-mix(in srgb,var(--rc) 60%,transparent)}
+.pk-tagi .zly{color:var(--bad);border-color:var(--bad)}
+.pk-ic{flex:none;width:72px;height:72px;padding:6px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%);border:1px solid color-mix(in srgb,var(--rc,var(--zk-ln2)) 50%,transparent);box-shadow:0 0 8px color-mix(in srgb,var(--rc,var(--zk-ln2)) 28%,transparent)}
+.pk-ic svg{width:100%;height:100%;display:block}
+.pk-ic.pusto{font:700 22px serif;color:var(--zk-mut)}
+.pk-rama{display:flex;gap:12px;align-items:flex-start;padding:10px;background:var(--zk-pan2);border-top:1px solid var(--zk-ln2);border-bottom:1px solid var(--zk-ln2)}
+.pk-ramaL .pk-ic{width:84px;height:84px}
+.pk-ramaR{flex:1}
+.pk-big{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--zk-ic)}
+.pk-big .pk-zn{width:22px;height:22px}
+.pk-big b{font:700 30px/1 'Cinzel',serif;color:var(--zk-tx)}
+.pk-big span{font:700 15px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.pk-big em{font:800 14px 'Alegreya Sans',sans-serif;font-style:normal;display:inline-flex;align-items:center;gap:1px}
+.pk-big em .pk-zn{width:12px;height:12px;fill:currentColor;stroke:none}
+.pk-cechy{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px;font:15px 'Alegreya Sans',sans-serif}
+.pk-cechy li{display:grid;grid-template-columns:1fr auto 38px;gap:6px;align-items:baseline}
+.pk-cechy li span{color:var(--zk-mut)}
+.pk-cechy li b{color:var(--zk-tx);font-variant-numeric:tabular-nums}
+.pk-cechy li em{font-style:normal;font-weight:800;text-align:right;font-size:13px}
+.pk-cechy li.brak span,.pk-cechy li.brak b{opacity:.6}
+.pk-wzgl{margin:6px 0 0;font:italic 12px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.pk-req{display:flex;flex-wrap:wrap;gap:4px 14px;font:700 14px 'Alegreya Sans',sans-serif}
+.pk-req span{display:inline-flex;align-items:center;gap:4px}
+.pk-req .ok{color:var(--zk-mut)}.pk-req .ok .pk-zn{color:var(--good)}
+.pk-req .no{color:var(--bad)}
+.pk-req small{font-weight:500}
+.pk-uw{margin:0;font:600 13px 'Alegreya Sans',sans-serif;padding:5px 8px;border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);color:var(--zk-tx)}
+.pk-op{margin:0;font:italic 15px/1.4 'Alegreya Sans',sans-serif;color:var(--zk-tx)}
+.pk-drob{margin:0;font:13px/1.4 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.pk-zest{border:1px solid var(--zk-ln2);padding:6px 8px;font:13px 'Alegreya Sans',sans-serif;background:var(--zk-pan2)}
+.pk-zest summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.pk-zest summary::after{content:"▾";margin-left:auto;color:var(--zk-ic)}
+.pk-zest[open] summary::after{content:"▴"}
+.pk-zest .pips{display:flex;gap:3px}
+.pk-zest .pips i{width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--zk-ln);display:block}
+.pk-zest .pips i.on{background:var(--zk-ln)}
+.pk-zest ul{margin:6px 0;padding-left:18px;columns:2}
+.pk-zest li,.pk-zest p{color:var(--zk-mut);margin:2px 0}
+.pk-zest li.on,.pk-zest p.on{color:var(--good);font-weight:700}
+.pk-stopka{display:flex;justify-content:space-between;font:700 12px 'Alegreya Sans',sans-serif;color:var(--zk-mut);border-top:1px solid var(--zk-ln2);padding-top:6px}
+.pk-stopka span:empty{display:none}
+.pk-po{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;font:700 13px 'Alegreya Sans',sans-serif;padding:6px 8px;background:var(--zk-pan2);border:1px solid var(--zk-ln2)}
+.pk-po .pk-mini{width:100%}
+.pk-po span{display:inline-flex;gap:4px;align-items:center}
+.pk-err{margin:0;color:var(--bad);font:700 13px 'Alegreya Sans',sans-serif}
+.pk-acts{display:flex;flex-wrap:wrap;gap:6px;position:sticky;bottom:-14px;margin:0 -14px -14px;padding:10px 14px 14px;background:linear-gradient(transparent,var(--zk-pan) 12px)}
+.pk-acts .b40{flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px!important;font-size:15px!important}
+.pk-acts .b40.p{flex:2 1 auto}
+.pk-acts .pk-warn{flex:0 1 auto;padding:6px 8px!important;color:var(--bad)!important}
+.pk-klaw{display:none;margin:0;gap:12px;justify-content:center;font:12px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+html.poziom .pk-klaw{display:flex}
+html:not(.poziom) .pk-acts kbd{display:none}
+.pk-klaw kbd{margin:0 3px 0 0}
+
+/* — lista „Zamień na…” — */
+.pk-zam{display:grid;gap:4px;padding-top:6px;border-top:1px solid var(--zk-ln2)}
+.pk-zr{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center}
+.pk-zr button.pk-zrIc,.pk-zr button.pk-zrTx{all:unset;cursor:pointer;display:block}
+.pk-zr .pk-ic{width:48px;height:48px;padding:4px}
+.pk-zrTx b{display:block;font:700 14px/1.15 'Alegreya Sans',sans-serif}
+.pk-zrTx span{display:flex;flex-wrap:wrap;gap:2px 8px;font:700 12px 'Alegreya Sans',sans-serif}
+.pk-zrTx i{font-style:normal}.pk-zrTx em{font-style:normal;color:var(--zk-mut)}
+.pk-zrB{min-height:40px!important;padding:4px 10px!important;font-size:14px!important;display:inline-flex;align-items:center;gap:4px}
+.pk-zrB .pk-zn{width:11px;height:11px;fill:currentColor;stroke:none}
+.pk-zrLk{font:700 12px 'Alegreya Sans',sans-serif;color:var(--bad)}
+
+/* — A: para kart (porównanie) — */
+.c39.pk2{width:min(760px,100%)!important}
+.pk-para{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.pk-kol{display:flex;flex-direction:column;gap:8px}
+.pk-para .pk-wst{position:static;transform:none;align-self:center;width:max-content;margin-top:-6px}
+.pk-stara{opacity:.85;padding-right:12px;border-right:1px solid var(--zk-ln2)}
+.pk-stara .pk-head{padding-right:0}
+.pk-para>.pk-kol:last-child .pk-head{padding-right:40px}
+html:not(.poziom) .pk-para{grid-template-columns:1fr}
+html:not(.poziom) .pk-stara{border-right:0;border-bottom:1px solid var(--zk-ln2);padding:0 0 8px}
+html:not(.poziom) .pk-stara .pk-rama{padding:6px}
+html:not(.poziom) .pk-stara .pk-ramaL .pk-ic{width:56px;height:56px}
+html:not(.poziom) .pk-stara .pk-big b{font-size:22px}
+
+/* — B: obok siebie — */
+.pkb-gora{display:grid;grid-template-columns:1fr 28px 1fr;align-items:center;gap:4px;text-align:center}
+.pkb-kol{display:flex;flex-direction:column;align-items:center;gap:3px}
+.pkb-kol .pk-ic{width:64px;height:64px}
+.pkb-kol.stary{opacity:.8}
+.pkb-n{font:700 14px/1.15 'Alegreya Sans',sans-serif}
+.pkb-kol small{font:12px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.pkb-str{color:var(--zk-ln)}.pkb-str .pk-zn{width:22px;height:22px}
+.pkb-rz{display:grid;gap:3px;padding:8px 0;border-top:1px solid var(--zk-ln2);border-bottom:1px solid var(--zk-ln2)}
+.pkb-r{display:grid;grid-template-columns:44px 1fr 104px 1fr 70px;gap:6px;align-items:center;font:14px 'Alegreya Sans',sans-serif}
+.pkb-l{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--zk-mut);font-weight:700;font-size:13px}
+.pkb-l .pk-zn{color:var(--zk-ic);width:14px;height:14px}
+.pkb-v{font-variant-numeric:tabular-nums;color:var(--zk-mut)}
+.pkb-r .pkb-v:first-child{text-align:right}
+.pkb-v b{color:var(--zk-tx)}
+.pkb-v em{font-style:normal;font-weight:800;font-size:12px}
+.pkb-bar{height:8px;background:var(--zk-pan3);position:relative;overflow:hidden}
+.pkb-bar i{position:absolute;top:0;bottom:0;background:var(--zk-ln2)}
+.pkb-bar.l i{right:0}.pkb-bar.p i{left:0;background:var(--zk-ln)}
+.pkb-bar.p i.up{background:var(--good)}.pkb-bar.p i.down{background:var(--bad)}
+.pkb-sam{display:flex;gap:10px;align-items:center}
+.pkb-sam .pkb-rz{flex:1;border:0}
+.pkb-sam .pkb-r{grid-template-columns:0 0 104px 1fr 56px}
+.pk-wiecej{border-top:1px solid var(--zk-ln2);padding-top:6px}
+.pk-wiecej summary{cursor:pointer;font:700 13px 'Alegreya Sans',sans-serif;color:var(--zk-ic)}
+.pk-wiecej>*:not(summary){margin-top:6px}
+
+/* — C: szuflada na dole Ekwipunku — */
+dialog#dialog.pk-zszuf #dialogBody{padding-bottom:230px!important}
+.pkc{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;display:flex;flex-direction:column;gap:8px;max-height:58%;overflow:auto;padding:10px 12px 0;background:var(--zk-pan);border:1px solid var(--zk-ln);box-shadow:0 -6px 24px var(--zk-lo),inset 0 0 0 3px var(--zk-pan),inset 0 0 0 4px var(--zk-ln2);animation:pkc .16s ease-out}
+@keyframes pkc{from{transform:translateY(30px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pkc{animation:none}}
+.pkc.duza{max-height:86%}
+.pkc-uchwyt{width:44px;height:4px;background:var(--zk-ln2);margin:-4px auto 0}
+.pkc-x{position:absolute;right:6px;top:6px;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;display:grid;place-items:center;color:var(--zk-ln)!important}
+.pkc-g{display:flex;gap:10px;align-items:center;padding-right:36px}
+.pkc-g .pk-ic{width:60px;height:60px}
+.pkc-t{display:flex;flex-direction:column;gap:3px}
+.pkc .pk-name{font-size:17px!important}
+.pkc-chipy{display:flex;flex-wrap:wrap;gap:4px}
+.pkc-ch{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border:1px solid var(--zk-ln2);font:700 13px 'Alegreya Sans',sans-serif;color:var(--zk-tx);background:var(--zk-pan2)}
+.pkc-ch .pk-zn{width:13px;height:13px;color:var(--zk-ic)}
+.pkc-ch.gl{border-color:var(--zk-ln);font-size:15px}
+.pkc-ch em{font-style:normal;font-size:12px}
+.pkc-wiecej{display:none;flex-direction:column;gap:8px}
+.pkc.duza .pkc-wiecej{display:flex}
+.pkc .pk-acts{margin:0 -12px;padding:8px 12px 10px;bottom:0}
+.pkc .pk-acts .pkc-more{flex:0 1 auto}
+html.poziom .pkc{max-height:none;bottom:10px}
+html.poziom dialog#dialog.pk-zszuf #dialogBody{padding-bottom:10px!important}
+
+/* — Ekwipunek: pasek cech, ▲ na slotach, filtr, cel i wybór — */
+.pk-pasek{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:6px 0 4px;padding:5px 4px;border-top:1px solid var(--zk-ln2);border-bottom:1px solid var(--zk-ln2);background:var(--zk-pan2);position:sticky;top:0;z-index:5}
+.pk-pasek span{display:flex;flex-direction:column;align-items:center;gap:0;color:var(--zk-ic);text-align:center}
+.pk-pasek small{font:700 10px 'Alegreya Sans',sans-serif;color:var(--zk-mut);text-transform:uppercase;letter-spacing:.04em}
+.pk-pasek b{font:700 15px 'Alegreya Sans',sans-serif;color:var(--zk-tx);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pk-pasek b i{font-style:normal;margin:0 2px;color:var(--zk-mut)}
+.pk-pasek .up b{color:var(--good)}.pk-pasek .down b{color:var(--bad)}
+.pk-pasek.podglad{border-color:var(--zk-ln);box-shadow:0 0 0 1px var(--zk-ln) inset}
+.fr40 .pk-lep{position:absolute;left:3px;bottom:3px;display:flex;align-items:center;gap:1px;font:800 11px/1 'Alegreya Sans',sans-serif;font-style:normal;color:var(--good);background:var(--zk-pan);border:1px solid var(--good);padding:1px 3px;z-index:3}
+.fr40 .pk-lep .pk-zn{width:9px;height:9px;fill:currentColor;stroke:none}
+.t40 .pk-zad{position:absolute;right:2px;bottom:2px;color:var(--zk-ic)}
+.t40 .pk-zad .pk-zn{width:14px;height:14px}
+.pk-filtr{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 2px}
+body.v40 dialog#dialog .pk-filtr button{min-height:32px!important;padding:2px 10px!important;font:700 13px 'Alegreya Sans',sans-serif!important;display:inline-flex;gap:5px;align-items:center}
+.pk-filtr button small{font:inherit;color:var(--zk-mut)}
+.pk-filtr button.on small{color:inherit}
+.t40.pk-ukryj{display:none!important}
+.fr40.pk-cel{outline:2px solid var(--zk-ln);outline-offset:2px;animation:pkcel 1.2s ease-in-out infinite}
+@keyframes pkcel{50%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){.fr40.pk-cel{animation:none}}
+.t40.pk-wyb{outline:2px solid var(--zk-ln);outline-offset:1px}
+.pk-wroc{display:inline-flex!important;align-items:center;gap:6px;margin:0 0 8px!important;min-height:40px!important}
+.zad49.pk-swiec{outline:2px solid var(--zk-ln);outline-offset:2px}
+
+/* — 23.12 wieczór (uwagi Arka do C): zakładki zawsze widoczne, większe rzeczy w slotach, pełna karta — */
+body.v40 dialog#dialog.pk-eq .tabs40{position:sticky;top:0;z-index:6;background:var(--zk-pan)}
+body.v40 dialog#dialog.pk-eq .pk-pasek{top:44px}
+/* sloty większe, rzecz wypełnia ramkę i lekko z niej wystaje */
+html:not(.poziom) body.v40 dialog#dialog.pk-eq .kol61 .fr40{width:76px;height:76px}
+html:not(.poziom) body.v40 dialog#dialog.pk-eq .kol61:first-child .fr40{width:84px;height:84px}
+body.v40 dialog#dialog.pk-eq .kol61 .fr40>svg:not(.kadr61){left:-8%!important;top:-6%!important;width:116%!important;height:116%!important}
+body.v40 dialog#dialog.pk-eq .kol61 .fr40>svg.kadr61{left:-6%;top:-14%;width:112%;height:124%}
+html.poziom body.v40 dialog#dialog.pk-eq .kol61 .fr40{width:54px;height:54px}
+html.poziom body.v40 dialog#dialog.pk-eq .kol61:first-child .fr40{width:60px;height:60px}
+body.v40 dialog#dialog.pk-eq .t40>svg{transform:scale(1.18)}
+
+/* pełna karta przedmiotu */
+.pkp{position:absolute;left:10px;right:10px;bottom:10px;z-index:7;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h w" "a a" "s s" "e e" "x x";gap:6px 12px;padding:14px 14px 0;background:radial-gradient(120% 70% at 50% 34%,color-mix(in srgb,var(--zk-pan2) 70%,var(--zk-pan)),var(--zk-pan) 70%);border:1px solid var(--zk-ln);box-shadow:0 0 0 3px var(--zk-pan) inset,0 0 0 4px var(--zk-ln2) inset,0 8px 30px var(--zk-lo);animation:pkc .16s ease-out}
+@media (prefers-reduced-motion:reduce){.pkp{animation:none}}
+.pkp>.pkc-x{z-index:3}
+.pkp-h{grid-area:h}
+.pkp-h h2{margin:0 0 4px;font:700 25px/1.05 'Cinzel',serif!important;letter-spacing:.02em;text-transform:none!important}
+.pkp-h h2 small{font:700 15px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.pkp-lin{display:flex;align-items:center;gap:8px;margin:2px 0;font:600 15px 'Alegreya Sans',sans-serif;color:var(--zk-tx)}
+.pkp-lin i{flex:1;max-width:120px;height:1px;background:linear-gradient(90deg,var(--zk-ln),transparent);position:relative}
+.pkp-lin i::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;transform:rotate(45deg);background:var(--zk-ln)}
+.pkp-wym{grid-area:w;text-align:right;font:14px 'Alegreya Sans',sans-serif}
+.pkp-wym h4,.pkp-sek h4{margin:0 0 2px;font:700 11px 'Cinzel',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--zk-mut)}
+.pkp-wym h4+*{margin-bottom:6px}
+.pkp-wym p{margin:0;font-weight:700}
+.pkp-wym .pk-req{flex-direction:column;align-items:flex-end;gap:0;font-size:14px}
+.pkp-art{grid-area:a;position:relative;height:210px;display:grid;place-items:center;margin:-6px 0}
+.pkp-blask{position:absolute;inset:6% 18%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 30%,transparent),transparent);filter:blur(4px)}
+.pkp-obr{position:relative;width:150px;height:150px;filter:drop-shadow(0 6px 6px var(--zk-lo))}
+.pkp-obr svg{width:100%;height:100%;display:block}
+.pkp-art.skos .pkp-obr{width:64px;height:250px;transform:rotate(-56deg)}
+.pkp-sek{grid-area:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--zk-ln2)}
+.pkp-sek section{padding:8px 10px 10px;border-bottom:1px solid var(--zk-ln2)}
+.pkp-sek section:nth-child(odd){border-right:1px solid var(--zk-ln2);padding-left:0}
+.pkp-sek section:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
+.pkp-sek h4 small{font:italic 12px 'Alegreya Sans',sans-serif;text-transform:none;letter-spacing:0}
+.pkp-dl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:4px 0 0;font:15px 'Alegreya Sans',sans-serif}
+.pkp-dl dt{display:flex;align-items:center;gap:5px;color:var(--zk-mut)}
+.pkp-dl dt .pk-zn{color:var(--zk-ic);width:14px;height:14px}
+.pkp-dl dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pkp-dl dd b{font:700 17px 'Cinzel',serif;color:var(--zk-tx)}
+.pkp-dl dd em{font-style:normal;font-weight:800;font-size:13px;margin-left:6px}
+.pkp-sek .pk-po{background:none;border:0;padding:0;flex-direction:column;align-items:flex-start}
+.pkp-opis .pk-op{font-size:14px}
+.pkp-lep{all:unset;cursor:pointer;display:grid;grid-template-columns:16px 1fr;gap:0 5px;padding:3px 0;font:14px 'Alegreya Sans',sans-serif}
+.pkp-lep .pk-zn{color:var(--zk-ic);width:14px;height:14px;margin-top:2px}
+.pkp-lep small{grid-column:2;font-weight:700;font-size:12px;text-decoration:underline dotted}
+.pkp-zad{margin:4px 0 0;display:flex;flex-direction:column;font:14px 'Alegreya Sans',sans-serif}
+.pkp-zad span{color:var(--zk-mut);font-size:13px}
+.pkp .pk-err{grid-area:e}
+.pkp .pk-acts{grid-area:x;margin:0 -14px;padding:8px 14px 12px;bottom:0}
+.pkp .pk-acts .pkc-more{flex:0 1 auto}
+.pkp .pk-zest{background:none;border:0;padding:0}
+/* poziom: obraz po lewej, opis i cechy po prawej (jak karta na komputerze) */
+html.poziom .pkp{left:10px!important;width:auto!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) auto;grid-template-rows:auto minmax(170px,1fr) auto auto;grid-template-areas:"h h w" "a s s" "e e e" "x x x"}
+html.poziom .pkp-art{height:100%;min-height:170px;margin:0}
+html.poziom .pkp-obr{width:120px;height:120px}
+html.poziom .pkp-art.skos .pkp-obr{width:46px;height:176px}
+html.poziom .pkp-wym{margin-top:0}
+html.poziom .pkp-sek{align-self:start}
+
+/* — 24.12 (Arek): bez dużego tytułu nad zakładkami; zakładka mówi, gdzie jesteśmy. Krzyżyk w rzędzie zakładek. — */
+body.v40 #dialog:is([data-view="equipment32"],[data-view="character"],[data-view="horse"]) #dialogTitle{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0!important}
+body.v40 #dialog:is([data-view="equipment32"],[data-view="character"],[data-view="horse"]) .tabs40{margin-right:52px;margin-top:0}

@@ -262,6 +262,14 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
 
+## Materiały i wędrowne bandy (v66)
+
+| Co | Gdzie |
+|---|---|
+| Stosy materiałów, łup (`MAT`, `matItem`, `addMat`, `takeMat`, `countMat`, `LOOT`) | `items-v40.js` |
+| Rozbiórka, handel, dopasowanie, opcje w rozmowach (`RZEM`, `ROZBIORKA`, `window.Materialy66`) | `materialy-v66.js` |
+| Bandy, wilki, niedźwiedź: szanse, typy, skład, rozstawienie (`KRAINY`, `JAR`, `BUDZET`, `window.Bandy66`) | `bandy-v66.js` |
+
 ## Zbieractwo i polowanie (v43) — `assets/js/world/forage-v43.js`
 
 | Co | Gdzie |
