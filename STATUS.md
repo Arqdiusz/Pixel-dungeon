@@ -65,6 +65,8 @@ Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać
 
 **Ludziki na mapę** (`design/ludziki/index.html`, 23.12): Arek wybrał styl A (minimalizm jak na Amidze). Narysowane ludzie, konie z jeźdźcami, banda Brunona i 13 zwierząt, bohater z miękką poświatą (wybór Arka), znaczniki nad NPC: zielony = coś nowego, żółty = zadanie w toku, szary = usługi (zastąpią kropki z ruch-v59.js), poprawione nogi konia, Brunona i niedźwiedzia. Czeka na „do gry”; gra bez zmian.
 
+**Mapa i dziennik zadań** (`design/mapa-zadania/`, 23.12, projekt bez zmian w grze): mapa lokalna z prawdziwego terenu i mgłą, mapa świata jako wyspy krain, dziennik w trzech wariantach (zakładka, nakładka, poziom), jasny i ciemny. Czeka na wybór Arka.
+
 **Grafiki prologu** (`design/prolog-grafiki/PLAN.md`, 23.12): gotowe Dobromir, wilk szary, Basior, Kupiec Wojciech (karta i 6 min). Gotowe też miny Dobromira i Dobromir ranny. Cała wataha gotowa. Tło wszystkich kart = drzewo (decyzja Arka 23.12; `tlo_trakt` w zapasie, szeroki zamach odłożony). Gotowe 4 rzeczy Dobromira do EQ. Gotowy Chaber (C1; C2 konno odłożone). Gotowa też warstwa miecza i tarczy opartych o drzewo (karta giermka po prologu, `eq/drzewo_orez_dobromira.png`). Czekają: mini chibi i wóz na mapie.
 **Prolog v2 jako samouczek** (`design/PROLOG.md`): kraina 1 w grze (v60.0), samouczek z opatrunkiem (v60.7), tarcza u Mateusza, okazja i wybór sprzętu (v60.8). Następne: zadanie „Stare graty” u Gniewosza, strój Dobromira i grafiki broni, okazje „unik” i „dobicie” (kroki z sekcji 7); grafiki w osobnych wątkach (sekcja 6); plansze krain prologu: `design/kraina-prologu/`.
 
