@@ -50,6 +50,13 @@ Wszystkie obrazy powstają z jednej bazy i mają tę samą pozę co do piksela. 
 - **Rękawice**: zastępują dłonie, sięgają kawałek na rękaw (mankiet).
 - **Wszystko**: wyraźny, ciągły ciemny kontur na styku z szarym tłem (decyzja Arka z 11:25).
 
+**Kołnierz i szyja (pytanie Arka, 23.12).** Osobnej „przedniej” wersji torsu nie robimy, bo warstwa torsu
+już nią jest: wycinamy z obrazu na giermku tylko piksele, które tam widać. Tylna część kołnierza, schowana
+za szyją, w ogóle do warstwy nie trafia, a przednia leży na szyi tak, jak narysował ją generator. Dlatego
+sama rzecz (`EQ_`) nie nadaje się na warstwę: ma dorysowane wnętrze kołnierza. Wyjątek, który dostanie
+osobną warstwę „przód”: rzecz, która musi leżeć **nad** głową, twarzą albo nakryciem, np. kołnierz kolczy
+zakrywający brodę albo wysoki kołnierz na pelerynce kaptura. Takie rzeczy dodamy, gdy się pojawią.
+
 ## 3. Jedna rzecz = dwa obrazy
 
 1. **Na giermku** (`giermek_<rzecz>`): rzecz założona na bazę. Z niego Arek wycina element (PNG z
