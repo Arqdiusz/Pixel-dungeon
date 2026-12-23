@@ -1,5 +1,7 @@
 # Zadania (propozycje, aktualizacja 9.12.2026)
 
+Uwaga (23.12.2026): zadania A–F przerobione w `design/MISJE-WSI.md` (M1–M12, bez nowych mechanik). Tabela niżej zostaje dla historii.
+
 Status: **propozycje do potwierdzenia**, poza sceną Mateusza z tarczą (zatwierdzona, `design/PROLOG.md`). Nic stąd nie jest jeszcze w grze.
 
 ## Rodzina z łaźni (główny wątek w tle)
