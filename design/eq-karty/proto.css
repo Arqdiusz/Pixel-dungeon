@@ -173,3 +173,65 @@ body.v40 dialog#dialog .pk-filtr button{min-height:32px!important;padding:2px 10
 .t40.pk-wyb{outline:2px solid var(--zk-ln);outline-offset:1px}
 .pk-wroc{display:inline-flex!important;align-items:center;gap:6px;margin:0 0 8px!important;min-height:40px!important}
 .zad49.pk-swiec{outline:2px solid var(--zk-ln);outline-offset:2px}
+
+/* — 23.12 wieczór (uwagi Arka do C): zakładki zawsze widoczne, większe rzeczy w slotach, pełna karta — */
+body.v40 dialog#dialog.pk-eq .tabs40{position:sticky;top:0;z-index:6;background:var(--zk-pan)}
+body.v40 dialog#dialog.pk-eq .pk-pasek{top:44px}
+/* sloty większe, rzecz wypełnia ramkę i lekko z niej wystaje */
+html:not(.poziom) body.v40 dialog#dialog.pk-eq .kol61 .fr40{width:76px;height:76px}
+html:not(.poziom) body.v40 dialog#dialog.pk-eq .kol61:first-child .fr40{width:84px;height:84px}
+body.v40 dialog#dialog.pk-eq .kol61 .fr40>svg:not(.kadr61){left:-8%!important;top:-6%!important;width:116%!important;height:116%!important}
+body.v40 dialog#dialog.pk-eq .kol61 .fr40>svg.kadr61{left:-6%;top:-14%;width:112%;height:124%}
+html.poziom body.v40 dialog#dialog.pk-eq .kol61 .fr40{width:54px;height:54px}
+html.poziom body.v40 dialog#dialog.pk-eq .kol61:first-child .fr40{width:60px;height:60px}
+body.v40 dialog#dialog.pk-eq .t40>svg{transform:scale(1.18)}
+
+/* pełna karta przedmiotu */
+.pkp{position:absolute;left:10px;right:10px;bottom:10px;z-index:7;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h w" "a a" "s s" "e e" "x x";gap:6px 12px;padding:14px 14px 0;background:radial-gradient(120% 70% at 50% 34%,color-mix(in srgb,var(--zk-pan2) 70%,var(--zk-pan)),var(--zk-pan) 70%);border:1px solid var(--zk-ln);box-shadow:0 0 0 3px var(--zk-pan) inset,0 0 0 4px var(--zk-ln2) inset,0 8px 30px var(--zk-lo);animation:pkc .16s ease-out}
+@media (prefers-reduced-motion:reduce){.pkp{animation:none}}
+.pkp>.pkc-x{z-index:3}
+.pkp-h{grid-area:h;padding-right:36px}
+.pkp-h h2{margin:0 0 4px;font:700 25px/1.05 'Cinzel',serif!important;letter-spacing:.02em;text-transform:none!important}
+.pkp-h h2 small{font:700 15px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.pkp-lin{display:flex;align-items:center;gap:8px;margin:2px 0;font:600 15px 'Alegreya Sans',sans-serif;color:var(--zk-tx)}
+.pkp-lin i{flex:1;max-width:120px;height:1px;background:linear-gradient(90deg,var(--zk-ln),transparent);position:relative}
+.pkp-lin i::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;transform:rotate(45deg);background:var(--zk-ln)}
+.pkp-wym{grid-area:w;text-align:right;font:14px 'Alegreya Sans',sans-serif;margin-top:34px}
+.pkp-wym h4,.pkp-sek h4{margin:0 0 2px;font:700 11px 'Cinzel',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--zk-mut)}
+.pkp-wym h4+*{margin-bottom:6px}
+.pkp-wym p{margin:0;font-weight:700}
+.pkp-wym .pk-req{flex-direction:column;align-items:flex-end;gap:0;font-size:14px}
+.pkp-art{grid-area:a;position:relative;height:210px;display:grid;place-items:center;margin:-6px 0}
+.pkp-blask{position:absolute;inset:6% 18%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 30%,transparent),transparent);filter:blur(4px)}
+.pkp-obr{position:relative;width:150px;height:150px;filter:drop-shadow(0 6px 6px var(--zk-lo))}
+.pkp-obr svg{width:100%;height:100%;display:block}
+.pkp-art.skos .pkp-obr{width:64px;height:250px;transform:rotate(-56deg)}
+.pkp-sek{grid-area:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--zk-ln2)}
+.pkp-sek section{padding:8px 10px 10px;border-bottom:1px solid var(--zk-ln2)}
+.pkp-sek section:nth-child(odd){border-right:1px solid var(--zk-ln2);padding-left:0}
+.pkp-sek section:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
+.pkp-sek h4 small{font:italic 12px 'Alegreya Sans',sans-serif;text-transform:none;letter-spacing:0}
+.pkp-dl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:4px 0 0;font:15px 'Alegreya Sans',sans-serif}
+.pkp-dl dt{display:flex;align-items:center;gap:5px;color:var(--zk-mut)}
+.pkp-dl dt .pk-zn{color:var(--zk-ic);width:14px;height:14px}
+.pkp-dl dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pkp-dl dd b{font:700 17px 'Cinzel',serif;color:var(--zk-tx)}
+.pkp-dl dd em{font-style:normal;font-weight:800;font-size:13px;margin-left:6px}
+.pkp-sek .pk-po{background:none;border:0;padding:0;flex-direction:column;align-items:flex-start}
+.pkp-opis .pk-op{font-size:14px}
+.pkp-lep{all:unset;cursor:pointer;display:grid;grid-template-columns:16px 1fr;gap:0 5px;padding:3px 0;font:14px 'Alegreya Sans',sans-serif}
+.pkp-lep .pk-zn{color:var(--zk-ic);width:14px;height:14px;margin-top:2px}
+.pkp-lep small{grid-column:2;font-weight:700;font-size:12px;text-decoration:underline dotted}
+.pkp-zad{margin:4px 0 0;display:flex;flex-direction:column;font:14px 'Alegreya Sans',sans-serif}
+.pkp-zad span{color:var(--zk-mut);font-size:13px}
+.pkp .pk-err{grid-area:e}
+.pkp .pk-acts{grid-area:x;margin:0 -14px;padding:8px 14px 12px;bottom:0}
+.pkp .pk-acts .pkc-more{flex:0 1 auto}
+.pkp .pk-zest{background:none;border:0;padding:0}
+/* poziom: obraz po lewej, opis i cechy po prawej (jak karta na komputerze) */
+html.poziom .pkp{left:10px!important;width:auto!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) auto;grid-template-rows:auto minmax(170px,1fr) auto auto;grid-template-areas:"h h w" "a s s" "e e e" "x x x"}
+html.poziom .pkp-art{height:100%;min-height:170px;margin:0}
+html.poziom .pkp-obr{width:120px;height:120px}
+html.poziom .pkp-art.skos .pkp-obr{width:46px;height:176px}
+html.poziom .pkp-wym{margin-top:0;padding-right:40px}
+html.poziom .pkp-sek{align-self:start}

@@ -236,15 +236,15 @@ ${wymagania(it)}${maly ? '' : opis(it) + zestaw(it)}${stopka(it)}`;
     zamknijSzuflade(false);
     const g = gear(it), dl = g ? delta(it) : {}, k = g ? mainKey(it) : null, e = eff(it);
     const chipy = g ? I.STAT_ORDER.filter(x => it.stats[x] || dl[x]).map(x => `<span class="pkc-ch${x === k ? ' gl' : ''}">${zn(x)}<b>${sgn(e[x] || 0)}${UNIT(x)}</b>${ctx.from !== 'eq' && dl[x] ? `<em class="${dl[x] > 0 ? 'up' : 'down'}">${sgn(dl[x])}</em>` : ''}</span>`).join('') : '';
-    sheet = el('section', 'pkc' + (pkcDuza ? ' duza' : ''), `<div class="pkc-uchwyt" aria-hidden="true"></div>
+    sheet = el('section', 'pkc', `<div class="pkc-uchwyt" aria-hidden="true"></div>
 <button class="pkc-x" aria-label="Zamknij">${zn('no')}</button>
 <div class="pkc-g">${ikona(it)}<div class="pkc-t"><span class="pk-mini">${MIEJSCE[ctx.from] || ''} · ${rodzaj(it)}${g ? ' · <b style="color:' + RC(it.rarity) + '">' + I.RAR5[it.rarity || 0] + '</b>' : ''}</span><h3 class="pk-name" style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h3>${g ? `<div class="pkc-chipy">${chipy}</div>` : ''}</div></div>
 ${g && (I.lockedLvl(it) || I.missStr(it)) ? wymagania(it) : ''}
-<div class="pkc-wiecej">${g ? wymagania(it).replace(/pk-uw[^<]*<\/p>/, '') : ''}${opis(it)}${zestaw(it)}${stopka(it)}</div>${ctx.from === 'eq' ? zamien(it.slot) : ''}
-<p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">${pkcDuza ? 'Mniej' : 'Więcej'}</button></div>`);
+${ctx.from === 'eq' ? zamien(it.slot) : ''}
+<p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">Więcej</button></div>`);
     d.append(sheet);
     sheet.querySelector('.pkc-x').onclick = () => zamknijSzuflade();
-    sheet.querySelector('.pkc-more').onclick = ev => { pkcDuza = !pkcDuza; sheet.classList.toggle('duza', pkcDuza); ev.target.textContent = pkcDuza ? 'Mniej' : 'Więcej'; };
+    sheet.querySelector('.pkc-more').onclick = () => pelna(it, ctx);
     podepnij(sheet, it, ctx);
     // podświetl miejsce, w które trafi przedmiot, i pokaż zmianę na pasku cech
     d.querySelectorAll('.fr40.pk-cel').forEach(x => x.classList.remove('pk-cel'));
@@ -255,7 +255,53 @@ ${g && (I.lockedLvl(it) || I.missStr(it)) ? wymagania(it) : ''}
     d.classList.add('pk-zszuf');
     ustawSzuflade(d);
   }
-  let pkcDuza = false;
+  let pkp = null;
+  /* ── C: pełna karta przedmiotu („Więcej”): duży obraz, cechy, porównanie; zakładki zostają widoczne ── */
+  const linia = t => `<p class="pkp-lin"><span>${t}</span><i></i></p>`;
+  function obrazDuzy(it) {
+    const bron = gear(it) && it.slot === 'weapon';
+    return `<div class="pkp-art${bron ? ' skos' : ''}" style="--rc:${RC(it.rarity)}"><div class="pkp-blask"></div><div class="pkp-obr">${C.itemSVG(it, bron ? 'slot' : 'tile')}</div></div>`;
+  }
+  function sekcjaCechy(it, ctx) {
+    if (gear(it)) {
+      const e = eff(it), d = delta(it), cur = S.p.eq[it.slot], por = ctx.from !== 'eq' && cur && cur !== it;
+      const keys = I.STAT_ORDER.filter(k => it.stats[k] || (por && d[k]));
+      return `<section><h4>Cechy${por ? ` <small>względem: ${esc(cur.name)}</small>` : ''}</h4><dl class="pkp-dl">${keys.map(k => `<dt>${zn(k)}${I.STAT[k]}</dt><dd><b>${it.stats[k] ? sgn(e[k] || 0) + UNIT(k) : '—'}</b>${por && d[k] ? `<em class="${d[k] > 0 ? 'up' : 'down'}">${sgn(d[k])}</em>` : ''}</dd>`).join('')}${it.pots ? `<dt>Mikstury</dt><dd><b>${it.pots}</b></dd>` : ''}</dl>${!keys.length ? '<p class="pk-drob">Bez premii do cech.</p>' : ''}</section>`;
+    }
+    if (it.kind === 'potion') return `<section><h4>Działanie</h4><dl class="pkp-dl"><dt>${zn(it.potion === 'sta' ? 'sta' : 'hp')}${it.potion === 'sta' ? 'Stamina' : it.potion === 'hp' ? 'Życie' : 'Moc'}</dt><dd><b>+${I.POTGAIN[it.potion]}</b></dd></dl></section>`;
+    if (it.kind === 'food') return `<section><h4>Działanie</h4><p class="pk-drob">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : I.FOOD[it.food][1])}</p></section>`;
+    if (it.kind === 'quest') { const z = ZADANIE[it.questId], q = z && Zadania.DEF[z], st = z && S.zadania && S.zadania[z]; return q ? `<section><h4>Zadanie</h4><p class="pkp-zad"><b>${esc(q.tytul)}</b><span>${esc(q.kto)} · ${esc(q.gdzie)}</span></p></section>` : ''; void st; }
+    return '';
+  }
+  function sekcjaPor(it, ctx) {
+    if (!gear(it)) return '';
+    if (ctx.from !== 'eq') return poZalozeniu(it) ? `<section><h4>Po założeniu</h4>${poZalozeniu(it).replace('<span class="pk-mini">Po założeniu</span>', '')}</section>` : '';
+    // założone: czy gdzieś leży coś lepszego w danej cesze
+    const e = eff(it), lista = kandydaci(it.slot).filter(([x]) => !I.lockedLvl(x));
+    const wiersze = I.STAT_ORDER.map(k => { let best = null; for (const x of lista) { const v = eff(x[0])[k] || 0; if (v > (e[k] || 0) && (!best || v > best[1])) best = [x, v]; } return best && [k, best]; }).filter(Boolean);
+    return `<section><h4>Lepsze w sakwie i jukach</h4>${wiersze.length ? wiersze.map(([k, [[x, src, i], v]]) => `<button class="pkp-lep" data-pokaz="${src}:${i}">${zn(k)}<span>${I.STAT[k]} <b class="up">${sgn(v - (e[k] || 0))}${UNIT(k)}</b></span><small style="color:${RC(x.rarity)}">${esc(x.name)}${src === 'juki' ? ' · juki' : ''}</small></button>`).join('') : '<p class="pk-drob">Nic lepszego. To najlepsze, co masz na to miejsce.</p>'}</section>`;
+  }
+  function pelna(it, ctx) {
+    const d = document.querySelector('dialog#dialog[open]'); if (!d) return;
+    zamknijPelna();
+    const g = gear(it), inf = g ? I.info(it) : null;
+    const wym = g ? `<div class="pkp-wym"><h4>Wymagania</h4>${wymagania(it).replace(/<p class="pk-uw[\s\S]*$/, '')}<h4>Waga</h4><p>${esc(inf.weight || '—')}${inf.hands ? ' · ' + esc(inf.hands) : ''}</p></div>`
+      : `<div class="pkp-wym"><h4>Ilość</h4><p>${it.qty || 1}${it.kind === 'food' || it.kind === 'potion' ? ' <small>(stos do ' + I.STACK + ')</small>' : ''}</p><h4>Miejsce</h4><p>${MIEJSCE[ctx.from] || '—'}</p></div>`;
+    const ops = g ? `<p class="pk-op">${esc(inf.desc)}</p>${inf.roll ? `<p class="pk-drob">${esc(inf.roll)}.</p>` : ''}${inf.src ? `<p class="pk-drob"><b>Skąd:</b> ${esc(inf.src)}</p>` : ''}` : it.kind === 'food' ? `<p class="pk-op">${esc(I.FOOD[it.food][1])}</p>` : opis(it);
+    pkp = el('section', 'pkp', `<button class="pkc-x" aria-label="Wróć do małej karty">${zn('no')}</button>
+<header class="pkp-h"><h2 style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h2>${linia(rodzaj(it))}${g ? linia(`<b style="color:${RC(it.rarity)}">${I.RAR5[it.rarity || 0]}</b>${it.cudzy ? ' · <b class="down">cudzy −20%</b>' : ''}`) : linia(MIEJSCE[ctx.from] || '')}</header>
+${wym}${obrazDuzy(it)}
+<div class="pkp-sek">${sekcjaCechy(it, ctx)}${sekcjaPor(it, ctx)}<section class="pkp-opis"><h4>Opis</h4>${ops}</section>${g && I.setOf(it).length ? `<section><h4>Zestaw</h4>${zestaw(it)}</section>` : ''}${g && (I.lockedLvl(it) || I.missStr(it)) ? `<section>${(wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0]}</section>` : ''}</div>
+<p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">Mniej</button></div>`);
+    d.append(pkp);
+    const tabs = d.querySelector('.tabs40'), rd = d.getBoundingClientRect();
+    pkp.style.top = ((tabs ? tabs.getBoundingClientRect().bottom : rd.top + 60) - rd.top + 4) + 'px';
+    pkp.querySelector('.pkc-x').onclick = () => zamknijPelna();
+    pkp.querySelector('.pkc-more').onclick = () => zamknijPelna();
+    podepnij(pkp, it, ctx);
+    if (sheet) sheet.hidden = true;
+  }
+  function zamknijPelna() { if (pkp) { pkp.remove(); pkp = null; } if (sheet) sheet.hidden = false; }
   // W poziomie szuflada zajmuje prawą kolumnę pod paskiem cech (pasek i sloty po lewej zostają widoczne).
   function ustawSzuflade(d) {
     if (!sheet || !document.documentElement.classList.contains('poziom')) return;
@@ -264,6 +310,7 @@ ${g && (I.lockedLvl(it) || I.missStr(it)) ? wymagania(it) : ''}
     Object.assign(sheet.style, { left: (rp.left - rd.left) + 'px', width: rp.width + 'px', right: 'auto', top: (rp.bottom - rd.top + 6) + 'px' });
   }
   function zamknijSzuflade(pas = true) {
+    if (pkp) { pkp.remove(); pkp = null; }
     if (sheet) { sheet.remove(); sheet = null; }
     const d = document.querySelector('dialog#dialog');
     if (!d) return;
@@ -285,9 +332,10 @@ ${g && (I.lockedLvl(it) || I.missStr(it)) ? wymagania(it) : ''}
   }
   document.addEventListener('keydown', e => {
     if (!teraz || e.target.closest('input,textarea')) return;
-    const box = WAR === 'C' && sheet ? sheet : Card39.isOpen() ? Card39.el.firstElementChild : null;
+    const box = WAR === 'C' && pkp ? pkp : WAR === 'C' && sheet ? sheet : Card39.isOpen() ? Card39.el.firstElementChild : null;
     if (!box) return;
     const k = e.key.toUpperCase();
+    if (k === 'ESCAPE' && pkp) { e.preventDefault(); zamknijPelna(); return; }
     if (k === 'ESCAPE' && sheet) { zamknijSzuflade(); return; }
     const b = [...box.querySelectorAll('.pk-acts button')].find(b => (b.querySelector('kbd') || {}).textContent === k)
       || (k === 'E' ? box.querySelector('.pk-acts button.p:not(:disabled)') || [...box.querySelectorAll('.pk-acts button')].find(b => /Zdejmij/.test(b.textContent)) : null);
@@ -357,7 +405,7 @@ ${g && (I.lockedLvl(it) || I.missStr(it)) ? wymagania(it) : ''}
     const d = e.target.closest('dialog#dialog[open].pk-eq');
     if (!d) return;
     const t = e.target.closest('.t40[data-k]'), f = e.target.closest('.fr40[data-slot]');
-    if (!t && !f) { if (sheet && !e.target.closest('.pkc') && !e.target.closest('.pk-filtr')) zamknijSzuflade(); return; }
+    if (!t && !f) { if (sheet && !e.target.closest('.pkc,.pkp,.pk-filtr')) zamknijSzuflade(); return; }
     e.stopPropagation(); e.preventDefault();
     if (t) {
       const [src, k] = t.dataset.k.split(':'), it = item(t.dataset.k);

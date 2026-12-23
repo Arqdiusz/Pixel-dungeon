@@ -32,3 +32,12 @@ klawisze w poziomie (E załóż/użyj/zdejmij, C porównaj, Esc zamknij).
 Karta trafia do `itemCard()` i `slotCard()` w `assets/js/inventory/eq-v40.js`, udogodnienia do `gearPanel()`,
 style do `zlota-v57.css`. Mapa przedmiot fabularny → zadanie (`ZADANIE` w proto.js) lepiej jako pole `zadanie`
 w samym przedmiocie albo w `Zadania.DEF`. Ocena „lepsze” (`SCORE`) jest kopią z eq-v40.js.
+
+## Wybór Arka (23.12, 22:21): C, wersja 2
+- Zakładki (Postać, Ekwipunek, Chaber) zawsze na górze, także po przewinięciu i przy otwartej karcie.
+- Większe sloty, rzecz wypełnia ramkę i lekko wystaje; większe ikony w sakwie i jukach.
+- „Więcej” = pełna karta przedmiotu pod zakładkami (wzór: karta miecza z gry na PC): duży obraz (broń po skosie),
+  nazwa z liniami rodzaju i rzadkości, wymagania i waga z prawej, sekcje Cechy (różnica do założonego),
+  Po założeniu, Opis, Zestaw. Dla założonej rzeczy „Lepsze w sakwie i jukach” (przy każdej cesze rzecz, która ją
+  podniesie). Ten sam układ dla każdego rodzaju: jabłko, mikstura, przedmiot fabularny, unikat.
+- Zrzuty: `galeria.html` (artefakt), skrypt zrzutów w `.scratch/eq/pelna.js` (poza repo).
