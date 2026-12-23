@@ -17,8 +17,8 @@ figure{margin:0}button.p{all:unset;cursor:pointer;display:block;border:2px solid
 </style></head><body>
 <h1>Ludziki na mapę: styl A</h1>
 <p>Plansze pokazują postacie w skali gry, obok domów i drzew. Niżej jest zbliżenie.</p>
-<section><h2>Poświata giermka: 5 propozycji</h2><p>Dotknij propozycji, a pojawi się na planszach wsi i traktu niżej.</p><div class="rz sz" id="posw"></div></section>
-<section><h2>Wieś</h2><p id="ktora"></p><canvas id="wies" width="1080" height="680"></canvas></section>
+<section><h2>Znaczniki</h2><p>Giermek ma miękką plamę pod nogami. Mieszkaniec, który coś dla nas ma, dostaje znacznik nad głową i małą poświatę.</p><div class="rz sz" id="znaki"></div></section>
+<section><h2>Wieś</h2><p>Jagna ma coś nowego, ksiądz przypomina o zadaniu, kupiec handluje.</p><canvas id="wies" width="1080" height="680"></canvas></section>
 <section><h2>Trakt</h2><p>Banda Brunona, wataha i leśna zwierzyna.</p><canvas id="trakt" width="1080" height="880"></canvas></section>
 <section><h2>Konie i jeźdźcy</h2><div class="rz sz" id="konie"></div></section>
 <section><h2>Koń z przodu i z tyłu</h2><div class="rz" id="konie2"></div></section>
@@ -182,22 +182,23 @@ function blit(q,g,x,y,s,flip){for(let j=0;j<H;j++)for(let i=0;i<W;i++){const c=g
 let WYBOR=0;
 const elipsa=(q,x,y,rx,ry,c)=>{q.fillStyle=c;for(let j=-ry;j<ry;j++){const w=Math.round(rx*Math.sqrt(1-((j+.5)/ry)**2));q.fillRect(x-w*2,y+j*2,w*4,2)}};
 const POSW=[
- {n:'1. Miękka plama',d:'Sama poświata, bez ramki.',pod(q,o,t){const p=.05*Math.sin(t*3),k=o.kon?5:0;elipsa(q,o.x,o.y-2,8+k,5,`rgba(255,244,180,${.22+p})`);elipsa(q,o.x,o.y-2,6+k,3,`rgba(255,246,195,${.32+p})`);elipsa(q,o.x,o.y-2,4+k,2,`rgba(255,250,215,${.4+p})`)}},
- {n:'2. Mały kwadrat',d:'Tylko pod stopami, bez ramki.',pod(q,o,t){const w=o.kon?32:16;q.fillStyle=`rgba(255,248,200,${.6+.1*Math.sin(t*3)})`;q.fillRect(o.x-w/2,o.y-6,w,10)}},
- {n:'3. Obręcz',d:'Cienki jasny krąg na ziemi.',pod(q,o,t){const k=o.kon?5:0,rx=7+k,ry=4;q.fillStyle=`rgba(255,246,190,${.85+.12*Math.sin(t*3)})`;for(let j=-ry;j<ry;j++){const f=v=>Math.round(rx*Math.sqrt(Math.max(0,1-(v/ry)**2))),w=f(j+.5),u=Math.min(w-1,j<0?f(j-.5):f(j+1.5)),n=Math.max(1,w-Math.max(0,u));q.fillRect(o.x-w*2,o.y-2+j*2,n*2,2);q.fillRect(o.x+(w-n)*2,o.y-2+j*2,n*2,2)}}},
- {n:'4. Jasny kontur',d:'Świeci sama postać, ziemia bez zmian.',pod(q,o){q.fillStyle='rgba(255,246,190,.95)';for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(!o.g[j][i]&&(o.g[j][i-1]||o.g[j][i+1]||o.g[j-1]?.[i]||o.g[j+1]?.[i]))q.fillRect(o.x+(o.flip?CX-i:i-CX)*2,o.y+(j-BASE)*2,2,2)}},
- {n:'5. Znacznik nad głową',d:'Złota strzałka i lekka poświata.',pod(q,o){elipsa(q,o.x,o.y-2,6+(o.kon?5:0),3,'rgba(255,246,195,.3)')},nad(q,o,t){const y=o.y-(o.kon?52:34)+(Math.floor(t*3)%2)*2,x=o.x-(o.kon?2*(o.flip?-1:1):0);q.fillStyle='#7a4a12';q.fillRect(x-6,y-2,14,4);q.fillRect(x-4,y+2,10,2);q.fillRect(x-2,y+4,6,2);q.fillStyle='#ffd65a';q.fillRect(x-4,y,10,2);q.fillRect(x-2,y+2,6,2);q.fillRect(x,y+4,2,2)}}];
+ {n:'1. Miękka plama',d:'Sama poświata, bez ramki.',pod(q,o,t){const p=.05*Math.sin(t*3),k=o.kon?5:0;elipsa(q,o.x,o.y-2,8+k,5,`rgba(255,244,180,${.22+p})`);elipsa(q,o.x,o.y-2,6+k,3,`rgba(255,246,195,${.32+p})`);elipsa(q,o.x,o.y-2,4+k,2,`rgba(255,250,215,${.4+p})`)}}];
+/* znacznik NPC: nowe (podskakuje), zadanie, usluga */
+const ZNAK={nowe:['#5fd35a','#1f4a1c'],zadanie:['#ffd65a','#7a4a12'],usluga:['#c9c6bd','#4b4843']};
+const npcPod=(q,o)=>elipsa(q,o.x,o.y-2,6,3,'rgba(255,246,195,.32)');
+function npcNad(q,o,t){const [k,ob]=ZNAK[o.znak],y=o.y-34+(o.znak==='nowe'?(Math.floor(t*3)%2)*2:0),x=o.x;q.fillStyle=ob;q.fillRect(x-6,y-2,14,4);q.fillRect(x-4,y+2,10,2);q.fillRect(x-2,y+4,6,2);q.fillRect(x,y+6,2,2);q.fillStyle=k;q.fillRect(x-4,y,10,2);q.fillRect(x-2,y+2,6,2);q.fillRect(x,y+4,2,2)}
 const HL={...L.giermek};
 const pat=(t,a,b,sp,ph)=>{const L=b-a,d=(t*sp+ph)%(2*L);return{x:2*Math.round((d<L?a+d:b-(d-L))/2),flip:d>=L}};
 const fr=(t,h)=>Math.floor(t*h)%4;
 function scene(id,bg,list){const c=document.getElementById(id),q=c.getContext('2d');return t=>{q.setTransform(4,0,0,4,0,0);q.imageSmoothingEnabled=false;if(bg.complete)q.drawImage(bg,0,0);
- const a=list(t);const P=POSW[WYBOR],B=a.filter(o=>o.glow);
- a.sort((m,n)=>m.y-n.y).forEach(o=>{q.fillStyle='rgba(20,25,5,.22)';q.fillRect(o.x-(o.s||6),o.y-2,(o.s||6)*2,3);if(o.glow)P.pod(q,o,t);blit(q,o.g,o.x,o.y,2,o.flip)});B.forEach(o=>P.nad&&P.nad(q,o,t))}}
+ const a=list(t);const P=POSW[WYBOR];
+ a.sort((m,n)=>m.y-n.y).forEach(o=>{q.fillStyle='rgba(20,25,5,.22)';q.fillRect(o.x-(o.s||6),o.y-2,(o.s||6)*2,3);if(o.glow)P.pod(q,o,t);if(o.znak)npcPod(q,o);blit(q,o.g,o.x,o.y,2,o.flip)});a.forEach(o=>o.znak&&npcNad(q,o,t))}}
 const mv=(t,a,b,y,sp,ph,fn,s,h)=>{const p=pat(t,a,b,sp,ph);return{...p,y,g:fn(fr(t,h||sp/4)),s}};
+const KSIADZ={top:'#2f2a30',legs:'#1d191e',hair:'#b9b2a6',robe:1,collar:'#efe6d2'};
 const S1=scene('wies',WIES,t=>[
  {...mv(t,40,215,80,20,0,f=>person(HL,'side',f),6,6),glow:1},
- mv(t,30,230,62,30,60,f=>horse('chaber',f,{juki:1,jezdziec:L.dobromir}),16,8),
- mv(t,175,240,97,9,0,f=>person(L.kupiec,'side',f),6,5),mv(t,18,70,97,10,20,f=>person(L.jagna,'side',f),6,5),
+ mv(t,85,230,62,30,60,f=>horse('chaber',f,{juki:1,jezdziec:L.dobromir}),16,8),
+ {...mv(t,175,240,97,9,0,f=>person(L.kupiec,'side',f),6,5),znak:'usluga'},{...mv(t,18,70,97,10,20,f=>person(L.jagna,'side',f),6,5),znak:'nowe'},{x:20,y:64,g:person(KSIADZ,'down',0),s:6,znak:'zadanie'},
  mv(t,95,150,97,14,20,f=>beast('pies',f),9,6),
  {x:44,y:58,g:beast('kura',0,1),s:4},{x:60,y:Math.floor(t*2)%5?60:58,g:beast('kura',0,1),s:4,flip:1},{x:205,y:52,g:beast('swinia',0,1),s:9}]);
 const S2=scene('trakt',TRAKT,t=>[
@@ -216,11 +217,8 @@ K('Konny zbój','kary',{jezdziec:L.szczurek,czaprak:'#5a4632',lam:'#3a2c1e'});K(
 for(const [n,d,o] of [['Dobromir, przód','down',{jezdziec:L.dobromir}],['Dobromir, tył','up',{jezdziec:L.dobromir,bez:1}],['Giermek, przód','down',{jezdziec:L.giermek}],['Giermek, tył','up',{jezdziec:L.giermek}],['Chaber, przód','down',{}],['Chaber, tył','up',{}]])cell('konie2',n,(q,t,c)=>blit(q,horseFB('chaber',d,fr(t,6),o),c.width/2,c.height-24,8),{w:200,h:210});
 for(const [n,k] of [['Brunon','brunon'],['Kołek','kolek'],['Pniak','pniak'],['Szczurek','szczurek'],['Długi','dlugi'],['Zbójca kościelny','koscielny']])cell('zboje',n,(q,t,c)=>{blit(q,person(L[k],'down',fr(t,5)),54,c.height-24,8);blit(q,person(L[k],'side',fr(t,5)),158,c.height-24,8);blit(q,person(L[k],'up',fr(t,5)),262,c.height-24,8)},{w:330,h:210});
 for(const [n,k] of [['Szary wilk','wilk'],['Wadera','wadera'],['Basior','basior'],['Dzik','dzik'],['Jeleń','jelen'],['Łania','lania'],['Niedźwiedź','niedzwiedz'],['Zając','zajac'],['Pies','pies'],['Krowa','krowa'],['Owca','owca'],['Świnia','swinia'],['Kura','kura']])cell('zw',n,(q,t,c)=>blit(q,beast(k,fr(t,k==='zajac'?5:6)),c.width/2+(k==='kura'||k==='zajac'?0:0),c.height-24,8),{w:176,h:190});
-POSW.forEach((P,i)=>{const b=document.createElement('button');b.className='p';b.type='button';const c=document.createElement('canvas');c.width=400;c.height=248;b.append(c);b.insertAdjacentHTML('beforeend',`<b>${P.n}</b><span>${P.d}</span>`);b.onclick=()=>wybierz(i);document.getElementById('posw').append(b);
- cells.push(t=>{const q=c.getContext('2d');q.setTransform(4,0,0,4,0,0);q.imageSmoothingEnabled=false;if(TRAKT.complete)q.drawImage(TRAKT,20,78,100,62,0,0,100,62);const f=fr(t,6);
-  for(const o of [{x:22,y:52,g:person(HL,'down',f)},{x:68,y:52,kon:1,g:horse('chaber',fr(t,8),{juki:1,jezdziec:HL})}]){P.pod(q,o,t);blit(q,o.g,o.x,o.y,2);P.nad&&P.nad(q,o,t)}})});
-function wybierz(i){WYBOR=i;document.querySelectorAll('#posw button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));document.getElementById('ktora').textContent='Giermek z poświatą: '+POSW[i].n+'.'}
-wybierz(0);
+[['Giermek','Miękka plama pod nogami.',{g:'giermek'}],['Zielony','Ma coś nowego. Lekko podskakuje.',{g:'jagna',znak:'nowe'}],['Żółty','Zadanie trwa, NPC powtarza wskazówki.',{g:'ks',znak:'zadanie'}],['Szary','Tylko usługi, na przykład handel.',{g:'kupiec',znak:'usluga'}]].forEach(([n,d,k])=>{const F=document.createElement('figure'),c=document.createElement('canvas');c.width=360;c.height=300;F.append(c);F.insertAdjacentHTML('beforeend',`<figcaption><b>${n}</b><br>${d}</figcaption>`);document.getElementById('znaki').append(F);
+ cells.push(t=>{const q=c.getContext('2d');q.setTransform(6,0,0,6,0,0);q.imageSmoothingEnabled=false;if(TRAKT.complete)q.drawImage(TRAKT,20,92,60,50,0,0,60,50);const o={x:29,y:44,znak:k.znak,g:person(k.g==='giermek'?HL:k.g==='ks'?KSIADZ:L[k.g],'down',0)};k.znak?npcPod(q,o):POSW[0].pod(q,o,t);blit(q,o.g,o.x,o.y,2);k.znak&&npcNad(q,o,t)})});
 let last=0;function loop(ms){if(ms-last>60){last=ms;const t=ms/1000;S1(t);S2(t);cells.forEach(f=>f(t))}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 </script></body></html>
