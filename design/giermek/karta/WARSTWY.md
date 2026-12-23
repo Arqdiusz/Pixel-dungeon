@@ -118,3 +118,5 @@ Przeszywanica: `EQ_przeszywanica` (Gemini usuwa postać z `giermek_przeszywanica
 2. Szare tło pod pachami i między ramieniem a tułowiem usunięte.
 3. Skóra ciała przy dole, przy szyi i na nadgarstkach nie weszła do warstwy.
 4. Złożenie na ciele z obiema dłońmi na wierzchu obejrzane w powiększeniu ×4, zwłaszcza mankiety i dół.
+
+**Portki z trzewikami (23.12, 06:35):** `giermek_portki_trzewiki` trafia w bazę 0,0. Warstwa `warstwy/portki-trzewiki.png` = różnica z gołą bazą od pasa w dół, bez szarego tła i skóry, z obrysem nogawek; tam, gdzie w kroczu prześwitywał obrys nóg bazy, piksele w kolorze obrysu portek. Pod dłońmi warstwa ma dziury (zasłania je dłoń). Z przeszywanicy usunięte 20 pikseli skóry przy dolnym brzegu. Podgląd `podglad/karta-portki.png`.
