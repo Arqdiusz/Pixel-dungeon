@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Składa grafiki do gry (assets/images/) z gotowych obrazów w design/.
+
+Uruchom po każdej zmianie warstw, ikon albo portretów w design/, potem bump-version.py:
+    python3 tools/grafiki.py        (wymaga: pillow, numpy, scipy)
+
+- postacie/  całe postacie na karty (zwrócone w lewo), portrety/ miny do rozmów (144×168)
+- giermek/   warstwy giermka 295×394 (design/giermek/karta/WARSTWY.md); włosy pod nakryciem
+             (wlosy-<nakrycie>.png) są przycinane tutaj do otworu nakrycia
+- eq/        ikony przedmiotów, tlo_drzewo.png: tło karty 270×480
+"""
+import pathlib
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+D, OUT = ROOT / 'design', ROOT / 'assets' / 'images'
+PRO, KAR = D / 'prolog-grafiki', D / 'giermek' / 'karta'
+NAKRYCIA = ['kaptur', 'czepiec', 'kolpak']
+
+
+def czytaj(p):
+    return np.asarray(Image.open(p).convert('RGBA')).copy()
+
+
+def zapisz(a, rel):
+    p = OUT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    a = np.asarray(a).copy()
+    a[a[..., 3] == 0] = 0
+    Image.fromarray(a).save(p, optimize=True)
+
+
+def wlosy_pod(nakrycie, wlosy):
+    """Włosy tylko tam, gdzie nakrycie jest puste, ale ma coś nad sobą w tej samej kolumnie."""
+    n = nakrycie[..., 3] > 0
+    w = wlosy.copy()
+    w[~(np.maximum.accumulate(n, 0) & ~n)] = 0
+    return w
+
+
+def tunika():
+    """Tors z obrazu w tunice: to, czym różni się od gołej bazy, od szyi do rąbka."""
+    t, g = czytaj(KAR / 'warstwy/baza-tunika.png'), czytaj(KAR / 'warstwy/baza-golas.png')
+    rozne = (t[..., 3] > 0) & ((np.abs(t[..., :3].astype(int) - g[..., :3]).sum(2) > 24) | (g[..., 3] == 0))
+    r, gr, b = (t[..., k].astype(int) for k in range(3))
+    rozne &= ~((r > 150) & (r - b > 45))  # skóra przesunięta o odcień
+    rozne[:88] = rozne[262:] = False
+    lab, k = ndimage.label(rozne, np.ones((3, 3)))
+    rozne = lab == 1 + np.argmax(ndimage.sum(rozne, lab, range(1, k + 1)))
+    maska = ndimage.binary_fill_holes(rozne)
+    maska[248:] &= (r <= b)[248:]  # nogawki pod rąbkiem i w rozcięciu
+    t[~maska] = 0
+    return t
+
+
+def tunika_ikona(t):
+    """Ta sama tunika bez śladów po dłoniach: ubytki w spódnicy z najbliższych pikseli materiału."""
+    t = t.copy()
+    r, b = t[..., 0].astype(int), t[..., 2].astype(int)
+    for y in range(208, 250):
+        k = (y - 187) / 58
+        x0, x1 = round(117 - 11 * k), round(178 + 7 * k)
+        t[y, :x0] = 0 if y >= 213 else t[y, :x0]
+        t[y, x1 + 1:] = 0 if y >= 207 else t[y, x1 + 1:]
+        rzad = t[y, x0:x1 + 1]
+        zle = (rzad[:, 3] == 0) | (r[y, x0:x1 + 1] > b[y, x0:x1 + 1])
+        zle[(np.arange(x0, x1 + 1) > 122) & (np.arange(x0, x1 + 1) < 175)] = False
+        ok = np.where(~zle)[0]
+        for i in np.where(zle)[0]:
+            rzad[i] = rzad[ok[np.argmin(np.abs(ok - i))]]
+        rzad[0] = rzad[-1] = (22, 26, 44, 255)
+    return t
+
+
+def main():
+    for n in ['dobromir', 'dobromir_ranny', 'chaber', 'kupiec_wojciech', 'wilk_basior', 'wilk_siwy', 'wilk_szary', 'wilk_wadera']:
+        zapisz(czytaj(PRO / f'natyw/{n}_lewo.png'), f'postacie/{n}.png')
+    for p in sorted((D / 'wrogowie/banda').glob('*.png')):
+        if p.stem != 'podglad':
+            zapisz(czytaj(p), f'postacie/{p.name}')
+    for folder in [PRO / 'portrety/dobromir', PRO / 'portrety/kupiec_wojciech', D / 'dialog-portrety/brunon', D / 'dialog-portrety/zbyszko']:
+        for p in sorted(folder.glob('*-duze.png')):
+            zapisz(czytaj(p), f'portrety/{p.name.replace("-duze", "")}')
+
+    w = KAR / 'warstwy'
+    wlosy = czytaj(w / 'wlosy.png')
+    for n in ['cialo-lysy', 'wlosy', 'portki-trzewiki', 'buty-zboja', 'przeszywanica', 'kaftan', 'kozuszek',
+              'dlon-przednia', 'dlon-tylna', 'rekawica-przednia', 'rekawica-tylna'] + ['glowa-' + n for n in NAKRYCIA]:
+        zapisz(czytaj(w / f'{n}.png'), f'giermek/{n}.png')
+    for n in NAKRYCIA:
+        zapisz(wlosy_pod(czytaj(w / f'glowa-{n}.png'), wlosy), f'giermek/wlosy-{n}.png')
+    t = tunika()
+    zapisz(t, 'giermek/tunika.png')
+
+    for n in ['miecz', 'tarcza', 'helm', 'zbroja']:
+        zapisz(czytaj(PRO / f'eq/EQ_{n}_dobromira.png'), f'eq/{n}_dobromira.png')
+    zapisz(czytaj(PRO / 'eq/drzewo_orez_dobromira.png'), 'eq/drzewo_orez_dobromira.png')
+    for p in sorted((KAR / 'eq').glob('*.png')):
+        zapisz(czytaj(p), f'eq/{p.name}')
+    t = tunika_ikona(t)
+    ys, xs = np.where(t[..., 3] > 0)
+    zapisz(t[ys.min():ys.max() + 1, xs.min():xs.max() + 1], 'eq/tunika.png')
+
+    a = np.asarray(Image.open(PRO / 'wzory/tlo_drzewo.png').convert('RGBA').resize((270, 480), Image.BOX)).copy()
+    a[..., 3] = np.where(a[..., 3] > 127, 255, 0)
+    zapisz(a, 'tlo_drzewo.png')
+
+
+if __name__ == '__main__':
+    main()
+    print(sum(1 for _ in OUT.rglob('*.png')), 'plików,', round(sum(p.stat().st_size for p in OUT.rglob('*.png')) / 1e6, 2), 'MB')
