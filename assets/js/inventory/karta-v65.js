@@ -44,7 +44,7 @@
   const gear = it => it && it.kind === 'gear';
   const mainKey = it => { const m = MAIN[it.slot]; if (m && it.stats && it.stats[m] != null) return m; return I.STAT_ORDER.find(k => it.stats && it.stats[k] > 0) || null; };
   const rodzaj = it => {
-    if (!gear(it)) return it.kind === 'potion' ? 'Mikstura' : it.kind === 'food' ? 'Prowiant' : it.kind === 'quest' ? 'Przedmiot fabularny' : it.kicker || 'Przedmiot';
+    if (!gear(it)) return it.kind === 'potion' ? 'Mikstura' : it.kind === 'food' ? 'Prowiant' : it.kind === 'mat' ? 'Materiał' : it.kind === 'quest' ? 'Przedmiot fabularny' : it.kicker || 'Przedmiot';
     if (it.slot === 'weapon') return it.hands === 2 ? 'Broń dwuręczna' : 'Broń jednoręczna';
     return I.KINDNAME[it.slot];
   };
@@ -128,8 +128,8 @@
         if (!walka) { P('Do pasa', () => I.toBelt(ctx.idx, f)); P(f === 'bag' ? 'Do juk' : 'Do sakwy', () => I.moveItem(f, ctx.idx, f === 'bag' ? 'juki' : 'bag')); }
       }
     }
-    if (it.kind === 'food' && (f === 'bag' || f === 'juki')) {
-      const M = window.Meals44, je = M && !M.canEat(it.food);
+    if ((it.kind === 'food' || it.kind === 'mat') && (f === 'bag' || f === 'juki')) {
+      const M = window.Meals44, je = it.kind === 'food' && M && !M.canEat(it.food);
       if (je) P(it.food === 'fruit' ? 'Przekąś' : 'Zjedz', () => I.eat(f, ctx.idx), { p: 1, k: 'E' });
       if (!walka) P(f === 'bag' ? 'Do juk' : 'Do sakwy', () => I.moveItem(f, ctx.idx, f === 'bag' ? 'juki' : 'bag'), { p: !je });
       if (!walka) P('Wyrzuć', () => I.discard(it), { warn: 1 });
@@ -231,7 +231,7 @@ ${ctx.from === 'eq' ? zamien(it.slot) : ''}
     zamknijPelna();
     const g = gear(it), inf = g ? I.info(it) : null;
     const wym = g ? `<div class="pkp-wym"><h4>Wymagania</h4>${wymagania(it).replace(/<p class="pk-uw[\s\S]*$/, '')}<h4>Waga</h4><p>${esc(inf.weight || '—')}${inf.hands ? ' · ' + esc(inf.hands) : ''}</p></div>`
-      : `<div class="pkp-wym"><h4>Ilość</h4><p>${it.qty || 1}${it.kind === 'food' || it.kind === 'potion' ? ' <small>(stos do ' + I.STACK + ')</small>' : ''}</p><h4>Miejsce</h4><p>${MIEJSCE[ctx.from] || '—'}</p></div>`;
+      : `<div class="pkp-wym"><h4>Ilość</h4><p>${it.qty || 1}${it.kind === 'food' || it.kind === 'potion' || it.kind === 'mat' ? ' <small>(stos do ' + I.STACK + ')</small>' : ''}</p><h4>Miejsce</h4><p>${MIEJSCE[ctx.from] || '—'}</p></div>`;
     const ops = g ? `<p class="pk-op">${esc(inf.desc)}</p>${inf.roll ? `<p class="pk-drob">${esc(inf.roll)}.</p>` : ''}${inf.src ? `<p class="pk-drob"><b>Skąd:</b> ${esc(inf.src)}</p>` : ''}` : it.kind === 'food' ? `<p class="pk-op">${esc(I.FOOD[it.food][1])}</p>` : opis(it);
     pkp = el('section', 'pkp', `<header class="pkp-h"><h2 style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h2>${linia(rodzaj(it))}${g ? linia(`<b style="color:${RC(it.rarity)}">${I.RAR5[it.rarity || 0]}</b>${it.cudzy ? ' · <b class="down">cudzy −20%</b>' : ''}`) : linia(MIEJSCE[ctx.from] || '')}</header>
 ${wym}${obrazDuzy(it)}
@@ -303,7 +303,7 @@ ${wym}${obrazDuzy(it)}
     p.innerHTML = ROWS.map(([k, l, u]) => { const a = t.before[k] || 0, b = t.after[k] || 0, dd = b - a; return `<span class="${dd > 0 ? 'up' : dd < 0 ? 'down' : ''}" title="${l}">${zn(k)}<small>${RNAME[k]}</small><b>${it && dd ? `${a}${u}<i>→</i>${b}` : a}${u}</b></span>`; }).join('');
     p.classList.toggle('podglad', !!it);
   }
-  const GRUPY = [['all', 'Wszystko', () => true], ['gear', 'Oręż i strój', it => gear(it)], ['potion', 'Mikstury', it => it.kind === 'potion'], ['food', 'Jadło', it => it.kind === 'food']];
+  const GRUPY = [['all', 'Wszystko', () => true], ['gear', 'Oręż i strój', it => gear(it)], ['potion', 'Mikstury', it => it.kind === 'potion'], ['food', 'Jadło', it => it.kind === 'food'], ['mat', 'Materiały', it => it.kind === 'mat']];
   function ulepsz() {
     const d = document.querySelector('dialog#dialog[open]');
     if (!d || !d.querySelector('#sakwa40') || d.querySelector('.pk-pasek')) return;

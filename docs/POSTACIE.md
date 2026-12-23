@@ -143,6 +143,8 @@ W kodzie nazywają się **rozbójnicy** albo **zbójcy** (`bandit`, komentarz �
 | 2 | Włócznik | 3 | 22 | 26 | 8 | 3–5 | 2 | Mocne pchnięcie | losowy zbój z włócznią |
 | 3 | Wygłodniały wilk | 1 | 21 | 18 | 7 | 4–7 | 1 | Szarpnięcie | losowy wilk (`beastRoll('wolf')`) |
 | 6 | Basior, szef watahy (v60) | 2 | 60 | 30 | 7 | 5–8 | 1 | Szarpnięcie | wilk, wygląd stały (`e.bestia`: siwy, większy, blizna, rozerwane ucho); prolog, nie ginie, ucieka do jamy (`prolog-v60.js`) |
+| po Basiorze | Niedźwiedź (v66) | 3 | 34 | 30 | 9 | 4–7 | 1 | Cios łapą | `beast: 'bear'`; las, od 2. poziomu postaci (`bandy-v66.js`) |
+| dalej | Zbóje z Kruczego Jaru (v66): Wyrostek, Przybłęda, Procarz, Złodziejka, Drwal, Młocarz, Osiłek, Kłusownik, Dezerter, Herszt | 1–4 | | | | | | | liczby i wygląd: `design/wrogowie/BANDA-LESNA.md`, kod: `JAR` w `bandy-v66.js` |
 | 4 | Zbójca kościelny | 1 | 14 | 20 | 6 | 2–3 | 1 | Ciężkie cięcie | losowy zbój z buzdyganem |
 | 5 | Brunon Żelazny | 2 | 34 | 32 | 8 | 4–6 | 1 | Miażdżący cios | `HEROES.brunon` |
 

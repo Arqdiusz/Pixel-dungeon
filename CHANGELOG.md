@@ -11,6 +11,18 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v66.0 — Materiały, rozbiórka u rzemieślników i bandy w lasach ✅
+
+**Data:** 2026-12-24
+
+- Pięć materiałów: płótno, skóra, żelazo, mosiądz, stal. Leżą w sakwie i jukach w stosach po 5, mają własne ikony i grupę „Materiały” w filtrze sakwy. Wypadają z wrogów.
+- Rozbiórka po 2 monety za rzecz: Gniewosz (metal), Anna (płótno), Bartosz (skóra). Można rozebrać jedną rzecz albo wszystko naraz. Założonych i unikatowych rzeczy nikt nie rozbierze.
+- Handel materiałami: Anna, Bartosz i Kupiec Wojciech mają zapas na dany dzień. Gniewosz, Anna i Bartosz skupują.
+- „Dopasuj do mnie”: rzemieślnik usuwa karę −20% z cudzej rzeczy (broń i tarcza 5 monet, strój 10 monet i 1 materiał).
+- Skóry z polowania i żelazo od Wojciecha są teraz materiałami (stare skóry przechodzą do juk). Zadanie rodziny z łaźni liczy oba.
+- Zbóje z Kruczego Jaru: 10 nowych typów, banda od 2 do 5 osób, siłą dobrana do samotnego giermka. Pojawiają się losowo w lesie i na traktach, tak jak wilki i niedźwiedź. Komunikat uprzedza, ilu ich jest. Wszyscy mają własne karty, portrety i ludziki na mapie (`design/wrogowie/BANDA-LESNA.md`).
+- Poprawka: wilki i niedźwiedź na pasku kolejki walki nie mają już ludzkich twarzy.
+
 ## v65.0 — Nowa karta przedmiotu i wygodniejszy Ekwipunek ✅
 
 **Data:** 2026-12-24

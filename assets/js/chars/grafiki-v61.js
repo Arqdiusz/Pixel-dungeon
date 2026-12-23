@@ -26,6 +26,16 @@
     pniak: [103, 237, 1.4, [16, 0, 56]],
     szczurek: [90, 225, 1.4, [17, 0, 56]],
     zbojca_koscielny: [89, 223, 1.4, [8, 0, 56]],
+    zboj_wyrostek: [104, 223, 1.4, [13, 0, 56]],
+    zboj_przybleda: [149, 237, 1.4, [49, 0, 60]],
+    zboj_procarz: [113, 201, 1.4, [28, 0, 58]],
+    zboj_zlodziejka: [134, 223, 1.4, [26, 0, 56]],
+    zboj_drwal: [150, 223, 1.4, [36, 0, 60]],
+    zboj_mlocarz: [110, 231, 1.4, [9, 0, 56]],
+    zboj_osilek: [156, 231, 1.4, [44, 0, 62]],
+    zboj_klusownik: [175, 221, 1.4, [68, 0, 60]],
+    zboj_dezerter: [127, 230, 1.4, [30, 0, 56]],
+    zboj_herszt: [133, 242, 1.4, [42, 0, 62]],
     wilk_basior: [230, 147, 1, [0, 10, 78]],
     wilk_siwy: [194, 127, 1, [0, 0, 62]],
     wilk_szary: [196, 139, 1, [0, 0, 62]],
@@ -47,6 +57,7 @@
     if (ent.basior) return 'wilk_basior';
     if (t.name === 'Wygłodniały wilk') return WILKI[suma(ent.id) % WILKI.length];
     if (t.name === 'Brunon Żelazny') return 'brunon';
+    if (t.graf) return t.graf;
     return BRON[t.name] ? ZBOJ[ent.bron || BRON[t.name]] || null : null;
   }
 
@@ -163,6 +174,7 @@
   const _itemSVG = C.itemSVG;
   const danePliku = (it) => it && it.kind === 'gear' && (it.uniq ? UNIKAT[it.uniq] : GRAF[it.graf] || (it.look ? null : RZECZ[it.slot + ':' + it.base]));
   C.itemSVG = function (it, mode) {
+    if (it && it.kind === 'mat') return svg('-1 -1 18 18', obraz('eq/mat_' + it.mat, 0, 0, 16, 16), 'mat66');
     const d = danePliku(it);
     if (!d) return _itemSVG.call(this, it, mode === 'kadr' ? 'tile' : mode);
     const [plik, w, h, kadr] = d;

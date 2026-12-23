@@ -50,7 +50,18 @@ const L={
  pniak:{top:K('pniak-top'),legs:K('pniak-legs'),hair:SK,bald:1,beard:K('pniak-beard'),sleeve:K('pniak-sleeve'),apron:1,w:'siekiera'},
  szczurek:{top:K('szczurek-top'),legs:K('szczurek-legs'),hair:K('szczurek-hair'),cap:K('szczurek-cap'),sleeve:K('szczurek-sleeve'),w:'kord'},
  dlugi:{top:K('dlugi-top'),legs:K('dlugi-legs'),hair:K('dlugi-hair'),cap:K('dlugi-cap'),sleeve:K('dlugi-sleeve'),long:1,w:'wlocznia'},
- koscielny:{top:K('koscielny-top'),legs:K('koscielny-legs'),hair:K('koscielny-hair'),hood:K('koscielny-hood'),robe:1,sleeve:K('koscielny-sleeve'),rope:1,w:'buzdygan'}};
+ koscielny:{top:K('koscielny-top'),legs:K('koscielny-legs'),hair:K('koscielny-hair'),hood:K('koscielny-hood'),robe:1,sleeve:K('koscielny-sleeve'),rope:1,w:'buzdygan'},
+ /* Zbóje z Kruczego Jaru (bandy-v66.js, wzór: design/wrogowie/banda-lesna/): czarna chusta (collar, hood) = znak bandy */
+ jar_wyrostek:{top:K('jar-szary'),legs:K('jar-spodnie'),hair:SK,bald:1,collar:K('jar-chusta'),rope:1,w:'noz'},
+ jar_przybleda:{top:K('jar-braz'),legs:K('jar-spodnie'),hair:K('jar-siwy'),beard:K('jar-siwy'),hood:K('jar-chusta'),long:1,rope:1,w:'kij'},
+ jar_procarz:{top:K('jar-zielen'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),beard:K('jar-chusta'),hood:K('jar-kaptur'),collar:K('jar-chusta'),w:'proca'},
+ jar_zlodziejka:{top:K('jar-skora'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),collar:K('jar-chusta'),sleeve:K('jar-szary2'),pouch:1,w:'kord'},
+ jar_drwal:{top:K('jar-szary2'),legs:K('jar-spodnie'),hair:K('jar-rudy'),beard:K('jar-rudy'),vest:K('jar-skora'),opaska:K('jar-chusta'),w:'siekiera'},
+ jar_mlocarz:{top:K('jar-szary'),legs:K('jar-spodnie'),hair:K('jar-szatyn'),collar:K('jar-chusta'),vest:K('jar-skora'),rope:1,w:'cep'},
+ jar_osilek:{top:K('jar-skora'),legs:K('jar-spodnie'),hair:SK,bald:1,bare:1,big:1,blacha:K('jar-chusta'),belt:K('jar-pas'),tarcza:K('jar-deska'),w:'palka'},
+ jar_klusownik:{top:K('jar-zielen'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),beard:K('jar-ciemny'),hood:K('jar-chusta'),collar:K('jar-futro'),w:'wlocznia'},
+ jar_dezerter:{top:K('jar-granat'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),collar:K('jar-chusta'),tarcza:K('jar-deska'),w:'miecz'},
+ jar_herszt:{top:K('jar-plaszcz'),legs:K('jar-spodnie'),hair:K('jar-siwy'),beard:K('jar-siwy'),collar:K('jar-chusta'),opaska:K('jar-chusta'),long:1,w:'topor'}};
 function weapon(r,k,x,y,side){ /* x,y = dłoń */
  if(k==='miecz'){r(x,y-1,1,1,K('zloto'));for(let i=0;i<5;i++)r(x+(side?i>>1:0),y+i,1,1,K('klinga'))}
  if(k==='kord'){r(x,y,1,1,WOOD);r(x+1,y-1,1,1,K('klinga'));r(x+2,y-2,1,1,K('klinga'));r(x+2,y-3,1,1,K('klinga-jasna'))}
@@ -59,6 +70,10 @@ function weapon(r,k,x,y,side){ /* x,y = dłoń */
  if(k==='siekiera'){r(x,y-5,1,7,WOOD);r(x+1,y-5,2,2,ST);r(x+2,y-3,1,1,ST)}
  if(k==='wlocznia'){r(x,y-9,1,13,WOOD);r(x,y-11,1,2,K('grot'))}
  if(k==='mlot'){r(x,y-6,1,8,WOOD);r(x-1,y-8,4,3,STD);r(x-1,y-8,4,1,ST)}
+ if(k==='noz'){r(x,y,1,1,WOOD);r(x+1,y,1,1,K('klinga'));r(x+2,y-(side?0:1),1,1,K('klinga-jasna'))}
+ if(k==='proca'){r(x,y,1,3,WOOD);r(x+1,y+1,1,2,WOOD);r(x,y+3,2,1,ST)}
+ if(k==='cep'){r(x,y-6,1,9,WOOD);r(x+1,y-6,1,1,STD);r(x+2,y-5,1,4,K('palka'))}
+ if(k==='topor'){r(x,y-7,1,10,WOOD);r(x+1,y-7,2,3,ST);r(x+3,y-8,1,5,K('klinga-jasna'))}
  if(k==='buzdygan'){r(x,y-3,1,4,WOOD);r(x-1,y-5,3,2,STD);r(x,y-6,1,1,ST);r(x,y-4,1,1,ST)}
 }
 /* dir: down/up/side, f 0..3, rider: bez nóg; g i (cx,base) można podać z zewnątrz */
@@ -80,12 +95,12 @@ function person(c,dir,f,o={}){
  if(c.collar)r(bx,by,bw,1,c.collar);
  if(c.vest&&!back)r(side?cx:cx,by,1,bh-1,c.vest);
  if(c.apron&&!back&&!rider){r(cx-(side?0:1),by,1,1,K('len'));if(!side)r(cx+1,by,1,1,K('len'));r(bx,by+bh,bw,2,c.top)}
- if(c.big&&!back){r(bx,by+1,bw,1,ST);r(bx,by+bh-1,bw,1,c.belt)}
+ if(c.big&&!back){r(bx,by+(c.blacha?0:1),bw,1,c.blacha||ST);r(bx,by+bh-1,bw,1,c.belt)}
  /* ręce */
  let hxr,hyr=by+bh-1;
  if(side&&c.big){r(cx-2,by,4,1,K('skora-ciemna'));r(cx-1,by+1,2,3,SK);r(cx+1,by+1,1,2,OL);r(cx-1+swing,by+3,2,2,SK);r(cx-1,by+1,1,1,K('skora-jasna'));hxr=cx+3;hyr=by+3;r(cx+1,by+3,2,1,SK)}
  else if(side){const ax=cx+(rider?0:0);hxr=ax+1+(rider?1:swing>0?1:0);r(ax,by+1,1,2,sl);if(rider){r(ax+1,by+2,1,1,sl);r(ax+2,by+2,1,1,SK);hxr=ax+2;hyr=by+2}else r(ax+swing,by+3,1,1,SK)}
- else{r(bx-1,by,1,bh-1,sl);r(bx+bw,by,1,bh-1,sl);r(bx-1,by+bh-1-(swing>0?1:0),1,1,SK);r(bx+bw,by+bh-1-(swing<0?1:0),1,1,SK);if(c.big){r(bx-1,by,1,1,SK);r(bx+bw,by,1,1,SK)}hxr=bx+bw+(c.w==='wlocznia'||c.w==='siekiera'||c.w==='mlot'?1:0)}
+ else{r(bx-1,by,1,bh-1,sl);r(bx+bw,by,1,bh-1,sl);r(bx-1,by+bh-1-(swing>0?1:0),1,1,SK);r(bx+bw,by+bh-1-(swing<0?1:0),1,1,SK);if(c.big){r(bx-1,by,1,1,SK);r(bx+bw,by,1,1,SK)}hxr=bx+bw+(c.w==='wlocznia'||c.w==='siekiera'||c.w==='mlot'||c.w==='cep'||c.w==='topor'?1:0)}
  /* głowa */
  r(hx,hy,3,3,back&&!c.bald?c.hair:SK);
  if(!c.bald)r(hx,hy,3,1,c.hair);else r(hx+(side?1:1),hy,1,1,K('skora-jasna'));
@@ -93,11 +108,14 @@ function person(c,dir,f,o={}){
  if(!back){if(side)r(hx+2,hy+1,1,1,OL);else{r(hx,hy+1,1,1,OL);r(hx+2,hy+1,1,1,OL)}}
  if(c.beard&&!back){r(hx+(side?1:0),hy+2,side?2:3,1,c.beard);if(c.helm)r(hx+1,hy+3,side?2:1,1,c.beard)}
  if(c.helm){r(hx,hy,3,1,STD);r(hx,hy-1,3,1,ST);r(hx+1,hy-2,1,1,ST);r(hx+(side?1:0),hy-1,1,1,K('blask'));if(back)r(hx,hy+1,3,2,STD);else if(side)r(hx,hy+1,1,2,STD)}
+ if(c.opaska)r(hx,hy+(back?1:0),3,1,c.opaska);
+ if(c.opaska&&!back)r(hx,hy-1,3,1,c.hair);
  if(c.cap){r(hx,hy-1,3,1,c.cap);r(hx,hy,3,1,dk(c.cap,.85));if(back)r(hx,hy+1,3,1,c.cap)}
  if(c.hood){r(hx,hy-1,3,1,c.hood);r(hx,hy,3,1,c.hood);if(back)r(hx,hy,3,3,c.hood);else{r(hx-(side?0:1),hy,1,3,c.hood);if(!side)r(hx+3,hy,1,3,c.hood)}}
  if(c.w&&!o.bezBroni)weapon(r,c.w,hxr,hyr,side);
  if(c.shield){if(back){r(cx-2,by,5,4,K('granat'));r(cx-2,by+1,5,2,K('zloto'));r(cx-1,by+1,3,2,K('granat'));r(cx,by+1,1,2,K('krzyz'))}
   else{const x=side?bx-2:bx-4,y=by+(rider?1:1);r(x+1,y,2,4,K('granat'));r(x,y+1,4,2,K('granat'));r(x+1,y+1,2,2,K('zloto'));r(x+1,y+1,1,1,K('guz'))}}
+ if(c.tarcza&&!back){const x=side?bx-1:bx-3,y=by+1;r(x,y,3,4,c.tarcza);r(x,y,3,1,STD);r(x+1,y+2,1,1,STD)}
  if(c.pouch&&!back)r(bx+(side?1:0),by+3,1,2,K('sakiewka'));
  return g}
 /* ── koń ── */
@@ -231,6 +249,8 @@ const suma = s => [...String(s)].reduce((a, b) => (a * 31 + b.charCodeAt(0)) >>>
 const wilczy = t => t === 3 || !!(TYPES[t] && TYPES[t].beast === 'wolf');
 function kto(a) {
   if (a.controlled || a.id === 'squire') return TYP[a.type] || 'giermek';
+  if (TYPES[a.type] && TYPES[a.type].beast === 'bear') return 'niedzwiedz';
+  if (TYPES[a.type] && TYPES[a.type].ludzik) return TYPES[a.type].ludzik;
   if (wilczy(a.type)) return a.type !== 3 ? 'basior' : suma(a.id) % 3 === 0 ? 'wadera' : 'wilk';
   if (a.type >= 0 && a.type <= 5 && a.hp !== undefined) return BRON[a.bron] || TYP[a.type];
   return NPC[a.id] || (dane().L[a.id] ? a.id : TYP[a.type] || 'chlop');
@@ -266,9 +286,10 @@ function znacznik(c, x, y, stan) {
 horseDraw = function (c, x, y, scale = 1, dir = 'right', phase = 0) { kon(c, x, y + 14 * scale, 'chaber', dir, phase ? nrKlatki(phase) : null, null, false, scale) };
 little = function (c, x, y, type = -1, mount = false, dir = 'down', phase = 0) {
   const f = nrKlatki(phase);
+  if (TYPES[type] && TYPES[type].beast === 'bear') return zwierz(c, x, y + 10, 'niedzwiedz', phase ? f : null, dir === 'left');
   if (wilczy(type)) return zwierz(c, x, y + 10, type === 3 ? 'wilk' : 'basior', phase ? f : null, dir === 'left');
   const k = TYP[type] || 'chlop';
   if (mount) kon(c, x, y + 10, 'chaber', dir, phase ? f : null, k); else czlowiek(c, x, y + 10, k, dir, f);
 };
-window.Ludziki = { postac, czlowiek, kon, zwierz, poswiata, znakPod, znacznik, cien, kto, suma, wilczy };
+window.Ludziki = { postac, czlowiek, kon, zwierz, poswiata, znakPod, znacznik, cien, kto, suma, wilczy, jestZwierzem: k => !!dane().Z[k] };
 })();

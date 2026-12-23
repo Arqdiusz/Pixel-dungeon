@@ -2,8 +2,9 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v65.0)
+## Status (v66.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
+v66.0 (`materialy-v66.js`, `bandy-v66.js`, stosy i łup w `items-v40.js`): materiały jako przedmioty, rozbiórka, handel i dopasowanie u rzemieślników, wędrowne bandy (10 typów, 2–5 osób), wilki i niedźwiedź.
 v65.0 (`karta-v65.js`, `karta-v65.css`, projekt `design/eq-karty/`): karta przedmiotu „C Szuflada” (mała karta od dołu Ekwipunku, „Więcej” = pełna karta z dużym obrazem, cechami i porównaniem, przy założonym „Lepsze w sakwie i jukach”), pasek cech, ▲ na slotach, „Zamień na…”, filtr sakwy, przedmiot fabularny → zakładka Zadania na mapie i powrót, okna z zakładkami bez dużego tytułu. Gra docelowo tylko w pionie (decyzja Arka 24.12). Stara karta `itemCard()` z `eq-v40.js` zostaje dla worka z łupem i innych miejsc poza Ekwipunkiem.
 Znane błędy i braki: Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
 v43 (`forage-v43.js`): zbieranie owoców, warzyw i grzybów w lesie i na łąkach, płatne sady i ogródki we wsi, trujaki i zatrucie, zielarka Marta (odtrutka, przegląd grzybów, lekcje), łowczy Bartosz z chatą w lesie (nauka, łuk, lekcje, skup skór), losowe łowiska i mini-gra polowania. v43.1: przejezdne skupiska krzaków (`m.bush43`), jeden krzak z owocami na skupisko. v43.2: wejście na niezebrany punkt psuje zbiory do jutra. Projekt: `design/POLOWANIE.md`, prototyp: `design/polowanie-prototyp.html`.
@@ -61,10 +62,14 @@ Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na z
 
 ## Do zrobienia
 
-**Karta przedmiotu C** (v65.0, `karta-v65.js`): przenieść tę samą pełną kartę do worka z łupem, obozu i juk przy Chabrze (tam nadal stara `itemCard()`); grupa „Materiały” w filtrze sakwy, gdy wejdą materiały na ulepszenia; zestaw w pełnej karcie ma ciasny nagłówek.
+**Bandy i okazje** (v66.0, `design/MISJE-WSI.md` sekcja 12): Trakt zamkowy z przejezdnymi kupcami; drugie zadania tych samych osób; przeliczyć `BUDZET` bandy, gdy EXP da statystyki.
+
+**Karta przedmiotu C** (v65.0, `karta-v65.js`): przenieść tę samą pełną kartę do worka z łupem, obozu i juk przy Chabrze (tam nadal stara `itemCard()`); zestaw w pełnej karcie ma ciasny nagłówek.
 **Prolog na nowych krainach** (po v58.0): sceny według `design/PROLOG.md` (ucieczka Basiora do jamy, wypadek kupca, przysięga, wybór sprzętu i kopiec przy zasadzce), szybka podróż od kamieni milowych.
 
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
+
+**Misje wsi, materiały, EXP i karmienie Chabra** (`design/MISJE-WSI.md`, 23.12, krok 1 z sekcji 11 w grze od v66.0, następny: EXP): 12 zadań M1–M12 w Brzezinach i okolicy (Radosz na strażnicy z gotowaniem, Roch i młyn, Stach, Siemek i Basior, wóz Wojciecha, maruderzy spod palisady), 5 materiałów (płótno, skóra, żelazo, mosiądz, stal) i trofea, EXP z progami +100 na poziom (wieś kończy się na 4. poziomie), poziom 2 sprzętu od 3. poziomu postaci, specjalizacja na poziomie 3 w grodzie, karmienie Chabra z energią w czasie. Ikony pixelart w `design/misje-wsi/`. Zastępuje szkice A–F. Zatwierdzone przez Arka 23.12 (wszystkie 8 decyzji „tak”); dalej wdrożenie według sekcji 11.
 
 **Ludziki na mapę** (`design/ludziki/index.html`, 23.12): Arek wybrał styl A (minimalizm jak na Amidze). Narysowane ludzie, konie z jeźdźcami, banda Brunona i 13 zwierząt, bohater z miękką poświatą (wybór Arka), znaczniki nad NPC: zielony = coś nowego, żółty = zadanie w toku, szary = usługi (zastąpią kropki z ruch-v59.js), poprawione nogi konia, Brunona i niedźwiedzia. Czeka na „do gry”; gra bez zmian.
 

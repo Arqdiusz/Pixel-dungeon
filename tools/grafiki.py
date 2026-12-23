@@ -80,6 +80,8 @@ def main():
     for p in sorted((D / 'wrogowie/banda').glob('*.png')):
         if p.stem != 'podglad':
             zapisz(czytaj(p), f'postacie/{p.name}')
+    for p in sorted((D / 'wrogowie/banda-lesna').glob('zboj_*.png')):
+        zapisz(czytaj(p), f'postacie/{p.name}')
     for folder in [PRO / 'portrety/dobromir', PRO / 'portrety/kupiec_wojciech', D / 'dialog-portrety/brunon', D / 'dialog-portrety/zbyszko']:
         for p in sorted(folder.glob('*-duze.png')):
             zapisz(czytaj(p), f'portrety/{p.name.replace("-duze", "")}')
@@ -101,6 +103,8 @@ def main():
         zapisz(czytaj(D / f'ui-zlota-kuta/grafiki/{n}.png'), f'eq/{n}.png')
     for p in sorted((KAR / 'eq').glob('*.png')):
         zapisz(czytaj(p), f'eq/{p.name}')
+    for n in ['plotno', 'skora', 'zelazo', 'mosiadz', 'stal']:  # materiały 16×16 (design/misje-wsi/ikony.py)
+        zapisz(czytaj(D / f'misje-wsi/ikony/{n}.png'), f'eq/mat_{n}.png')
     t = tunika_ikona(t)
     ys, xs = np.where(t[..., 3] > 0)
     zapisz(t[ys.min():ys.max() + 1, xs.min():xs.max() + 1], 'eq/tunika.png')
