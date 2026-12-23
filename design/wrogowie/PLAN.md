@@ -36,8 +36,8 @@ więc w lesie spotyka się „takich samych” zbójów i z ich łupu wypada to 
 |---|---|---|---|---|---|---|
 | Z1 | **Kołek** | Pałka okuta (obuchowe, 2–5, bez wymogu) | **Kożuszek**: baranica bez rękawów na brudnej koszuli | goła, rozczochrana | najprostszy i wytrzymały: trochę życia, zero zręczności | P1a |
 | Z2 | **Pniak** | Siekiera (topory, 3–6, S 4) | **Fartuch drwala**: ciężki skórzany fartuch na piersi i brzuchu, rękawy podwinięte | łysy | siła: najmocniej bije i trochę chroni, męczy (STA) | P1b |
-| Z3 | **Szczurek** | Kord (krótkie, 2–5, K 4, szybka) | **Kaftan z kapturem**: krótki wełniany, kaptur zsunięty | filcowa czapka | zręczność: lekki, tani w STA, trochę uniku | P3 |
-| Z4 | **Długi** | Włócznia (drzewcowe, 3–6, S 5, zasięg 2) | **Przeszywanica wytarta**: cienka, łatana, za ciasna | lniany czepiec | obrona: zastaw i dystans, wolniejszy | P4 |
+| Z3 | **Szczurek** | Kord (krótkie, 2–5, K 4, szybka) | **Kaftan**: skórzany, sznurowany z przodu, na łatanej lnianej koszuli (= `EQ_kaftan` giermka) | filcowa czapka | zręczność: lekki, tani w STA, trochę uniku | P3 |
+| Z4 | **Długi** | Włócznia (drzewcowe, 3–6, S 5, zasięg 2) | **Przeszywanica wytarta**: postrzępiona, przewiązana sznurem (= `EQ_przeszywanica` giermka) | lniany czepiec | obrona: zastaw i dystans, wolniejszy | P4 |
 
 Liczby broni są z `OREZ.md`. Tułowia rangi 0 dają niewiele (wstępnie: kożuszek +życie, fartuch +mały pancerz i −STA, kaftan +unik, przeszywanica +zastaw);
 dokładne wartości przy wdrożeniu, razem z `PROLOG.md` krok 3. Wszystko z czwórki jest **cudze** (poziom 0, −20%, szara poświata), dopasowanie u Gniewosza.
@@ -59,7 +59,7 @@ i cztery bronie na karcie (pałka, siekiera, kord, włócznia). Wzorem wyglądu 
 
 | Krok | Co | Ile obrazów | Gdzie w grze | Uwagi |
 |---|---|---|---|---|
-| **G1** | **Czwórka Brunona** (Z1–Z4) | 1 obraz (4 postacie w rzędzie) | prolog, road3 | najpierw: ustala wygląd tułowi rangi 0 i skalę |
+| **G1** | **Banda Brunona na jednej karcie**: czwórka Z1–Z4, Zbójca kościelny, Brunon | 1 obraz (6 postaci w rzędzie) | prolog, obóz w lesie | najpierw: ustala wygląd całej bandy i skalę |
 | G2 | **Brunon Żelazny** | 1 obraz | prolog, obóz w lesie | edycja grafiki Arka (`wzory/brunon.png`) |
 | — | Wilki prologu i Basior | — | prolog, road2 | w PR #73 (`design/prolog-grafiki/`), nie tutaj |
 | G4 | **P1a Pałkarze** (jak Kołek) | 2 arkusze × 6 = 12 | las, napad na obóz | wzór: Kołek z G1 |
@@ -100,27 +100,34 @@ Wszystkie po angielsku. Każdy prompt zaczyna się linią **„Dołącz do Gemin
 | Nazwa | Co to | Źródło w repo |
 |---|---|---|
 | `arkusz_stylu` | 6 postaci z historii w jednym rzędzie, kierunek stylu | `design/wrogowie/wzory/styl.jpg` |
-| `wzor_giermek_miecz` | giermek w tunice z mieczem, poza A | `design/giermek/zrodla/tunika-miecz.jpg` |
+| `wzor_giermek_miecz` | stary giermek w tunice z mieczem, poza A (paczki G4–G8; po G1 zamienię na wycięte postacie z G1) | `design/giermek/zrodla/tunika-miecz.jpg` |
 | `wzor_brunon` | Brunon wycięty z arkusza stylu | `design/wrogowie/wzory/brunon.png` |
+| `giermek_tunika` | nowy wzór giermka (23.12, doroślejszy) | `design/giermek/karta/zrodla/giermek_tunika.png` |
+| `EQ_przeszywanica`, `EQ_kaftan` | rzeczy giermka bez postaci (ikony EQ) | `design/giermek/karta/zrodla/` |
 | `zboj_kolek`, `zboj_pniak`, `zboj_szczurek`, `zboj_dlugi` | wycięci zbóje z G1 (powstaną po G1) | `design/wrogowie/czworka/` |
 
 Nowa referencja dostaje nazwę małymi literami, bez polskich znaków, słowa łączone podkreślnikiem, i trafia do tego spisu.
 
-### G1. Czwórka Brunona (format 16:9)
+### G1. Banda Brunona na jednej karcie (format 21:9)
 
-Dołącz do Gemini: `arkusz_stylu`, `wzor_giermek_miecz`
+Prośba Arka (23.12): wszyscy zbóje naraz, na jednej karcie. Jeden rząd sześciu: czwórka (Z1–Z4), Zbójca kościelny i Brunon. Dzięki temu wszyscy mają tę samą skalę i styl, a Brunon wychodzi większy od reszty w tym samym obrazie.
+Tułowia Szczurka i Długiego są **dokładnie** tymi rzeczami, które giermek już ma na karcie (wątek giermka, `design/giermek/karta/`), więc gracz po walce wybiera to samo, co widział na zbóju.
+
+Dołącz do Gemini (w tej kolejności): `arkusz_stylu`, `giermek_tunika`, `EQ_przeszywanica`, `EQ_kaftan`
 
 ```
-Pixel-art character lineup on a flat, solid, uniform medium-grey background (the same grey as in the first attached image) with nothing else on it. Four full-body men standing in one row, evenly spaced, not overlapping, all at the same scale, feet on the same horizontal line. Use the first attached image (a row of six characters: a squire, a knight, a girl, a brute with a hammer, a wolf and a boar) as the reference for the art style: the same pixel size, proportions, shading, colors and dark outline, as if these four robbers belonged to the same picture as the brute with the hammer. Use the second attached image (the squire holding a sword) as the reference for the pose. Every character has the same pose as that squire: standing, body turned slightly to the right (three-quarter view), feet slightly apart, the weapon held in the hand on the LEFT side of the image, the arm hanging naturally at the hip. Setting: Central Europe, 13th century, a gang of poor forest robbers. They look rough, unwashed and poor, with patched, worn clothes in muted colors (brown, grey, dull green, undyed linen), dark trousers and worn leather boots. No metal armor, no helmets, no shields, no capes, no cloaks.
+Pixel-art lineup of six members of one robber gang on a flat, solid, uniform medium-grey background (the same grey as in the first attached image) with nothing else on it. Six full-body men standing in one row, evenly spaced, not overlapping, all at the same scale, feet on the same horizontal line, like the row of characters in the first attached image. Use the first attached image (a row of six characters: a squire, a knight, a girl, a brute with a hammer, a wolf and a boar) and the second attached image (a young man in a blue tunic) as the reference for the art style: the same pixel size, proportions, face style, shading, colors and dark outline, as if these six robbers belonged to the same picture. Every man holds his weapon in his hands; nobody is empty-handed. Unless said otherwise, each stands like the young man in the second image, body turned slightly to the right (three-quarter view), feet slightly apart, with the weapon held in the hand on the LEFT side of the image, the arm hanging naturally at the hip, the weapon pointing down and forward. Setting: Central Europe, 13th century, poor forest robbers. They look rough, unwashed and poor, with patched, worn clothes in muted colors (brown, dull green, undyed linen), dark trousers and worn leather boots. No metal armor, no helmets, no shields, no capes, no cloaks.
 From left to right:
-1. A broad, bearded man in his forties, bare head with messy dark hair, wearing a sleeveless sheepskin vest with the woolly fleece visible at the edges, over a dirty linen shirt with long sleeves. Weapon: a short, heavy wooden club bound with two iron bands, the thick end pointing down and forward.
-2. A tall, strong bald man in his thirties with a thick moustache, linen shirt sleeves rolled up to the elbows, wearing a heavy brown leather woodcutter's apron that covers the chest and belly, tied at the neck and waist. Weapon: a one-handed woodcutter's axe with a short wooden handle and a plain iron head, the head pointing down and forward.
-3. A thin, wiry young man with a sly face, wearing a short dark grey-green wool jacket with a hood lying down on his shoulders, and a small brown felt cap. Weapon: a short single-edged straight chopping sword (a kord), blade about as long as his forearm and hand together, with a plain wooden grip riveted to the tang and a small crossguard, the blade pointing down and forward.
-4. A lanky man in his fifties with grey stubble, wearing a thin, worn, patched quilted padded jacket in faded beige that is too tight for him, and a plain linen coif tied under the chin. Weapon: a simple spear taller than him, held upright in the same hand, the butt resting on the ground next to his foot, a plain iron leaf-shaped spearhead at the top.
-Every character, every piece of clothing and every weapon has a clear, continuous, dark outline (dark brown or near-black, one pixel thick) that separates it from the grey background; metal blades and spearheads also get this dark outline, so they never blend into the background. No part of a character or weapon is the same color as the background. No text, no labels, no ground, no shadows on the background. Hard pixel edges, no anti-aliasing, no blur.
+1. A broad, bearded man in his forties, bare head with messy dark hair, wearing a worn, sleeveless sheepskin vest with dirty woolly fleece on the outside, over a brown wool shirt with long sleeves, tied with a leather strap. Weapon: a short, heavy wooden club bound with two iron bands.
+2. A tall, strong bald man in his thirties with a thick moustache, linen shirt sleeves rolled up to the elbows, wearing a heavy brown leather woodcutter's apron that covers the chest and belly, tied at the neck and waist. Weapon: a one-handed woodcutter's axe with a short wooden handle and a plain iron head.
+3. A thin, wiry young man with a sly face and a small brown felt cap, wearing exactly the clothing shown in the fourth attached image: a brown leather jerkin laced at the front, over a patched off-white linen shirt with long sleeves, with a leather belt. Weapon: a short single-edged straight chopping sword (a kord), blade about as long as his forearm and hand together, with a plain wooden grip and a small crossguard.
+4. A lanky man in his fifties with grey stubble and a plain linen coif tied under the chin, wearing exactly the clothing shown in the third attached image: a worn, frayed, off-white quilted padded coat with vertical stitching and small tears, tied with a rope belt. Weapon: a simple spear taller than him, held upright in his hand, the butt resting on the ground next to his foot, a plain iron leaf-shaped spearhead at the top.
+5. A gaunt, mean-looking man in his thirties in a long, dirty, dark brown monk-like wool robe with a rope belt and the hood pulled up over his head, a church robber. Weapon: a short iron mace with a head of square spikes and a short wooden handle.
+6. The gang leader, Brunon: a huge, heavy, bald brute, a head taller and much wider than the others, a broad flat face with a squint and a crooked nose, wearing a sleeveless dark leather vest reinforced with iron plates over the chest, a wide leather belt, brown trousers and boots, bare muscular arms with leather wrist straps. He holds with both hands a huge two-handed maul with a long dark wooden haft and a massive head of black, rough-forged iron, resting on his shoulder, exactly like the brute with the hammer in the first attached image.
+Every character, every piece of clothing and every weapon has a clear, continuous, dark outline (dark brown or near-black, one pixel thick) that separates it from the grey background; metal blades, spikes and spearheads also get this dark outline, so they never blend into the background. No part of a character or weapon is the same color as the background. No text, no labels, no ground, no shadows on the background. Hard pixel edges, no anti-aliasing, no blur.
 ```
 
-### G2. Brunon Żelazny (format 3:4)
+### G2. Brunon Żelazny osobno, większy (format 3:4, tylko jeśli Brunon z G1 nie wystarczy)
 
 Dołącz do Gemini: `wzor_brunon`
 
@@ -195,5 +202,5 @@ Do gry wchodzi to dopiero po akceptacji paczki (zasada z `AGENTS.md`); wtedy oso
 
 ## 6. Otwarte (nie blokuje G1)
 
-- Liczby tułowi rangi 0 i ich nazwy (kożuszek, fartuch drwala, kaftan z kapturem, przeszywanica wytarta) do potwierdzenia przy wdrożeniu prologu.
+- Liczby tułowi rangi 0 i ich nazwy (kożuszek, fartuch drwala, kaftan, przeszywanica wytarta) do potwierdzenia przy wdrożeniu prologu.
 - Przezwiska Kołek, Pniak, Szczurek, Długi są robocze; nigdzie w grze jeszcze ich nie ma.
