@@ -202,6 +202,7 @@ Edit this image. Keep the knight, his face, helmet, mail, surcoat, shield, sword
 
 ## 4. Co robi Claude po każdym obrazie
 
+0. Gdy wycinam sam z szarego tła: `skrypty/czysc.py` (usuwa dziury, szarą obwódkę, cień i okruchy), potem kontrola na jaskrawym tle.
 1. Zapis w `zrodla/<nazwa>.png`, zejście do natywnej siatki pikseli (`design/wrogowie/skrypty/natyw.py`), odbicie w lewo.
 2. Podgląd: postać na swoim tle, obok giermka w tej samej skali. Ocena Arka.
 3. Po D1, W1 i K1: chibi i mini wilki kodem (broda w `chibi.js`, Basior większy), wóz na mapie w dwóch stanach według T3.
