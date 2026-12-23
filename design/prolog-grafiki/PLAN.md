@@ -1,201 +1,126 @@
-# Grafiki prologu: Dobromir, wilki i kupiec z wozem (22.12.2026, wersja 2)
+# Grafiki prologu: Dobromir, wilki i kupiec (wersja 3, 23.12.2026)
 
-Plan obrazów potrzebnych do nowego prologu (tutorialu) i gotowe prompty do Nano Banana / Gemini.
-Arek generuje obrazy według promptów, Claude tnie, składa i ocenia. **Kod gry bez zmian.**
-Powiązane: [`../PROLOG.md`](../PROLOG.md) (przebieg prologu, PR #72), [`../giermek/USTALENIA.md`](../giermek/USTALENIA.md)
-(metoda Nano Banana → warstwy, mini ludzik chibi), [`../../docs/POSTACIE.md`](../../docs/POSTACIE.md) (spis postaci).
+Plan obrazów Dobromira, watahy z Basiorem i Kupca Wojciecha oraz gotowe prompty do Gemini (Nano Banana 3, 1K).
+Arek generuje obrazy i wycina tło, Claude sprowadza je do siatki pikseli, odbija i składa. **Kod gry bez zmian.**
 
-Wersja 2: dopasowana do wzorów stylu, które Arek przysłał 22.12 o 12:20 (sekcja 1).
+Wersja 3 dostosowuje plan do metody z wątków giermka (`design/giermek/karta/`, PR #74) i zbójów (`design/wrogowie/`, PR #75) oraz do prologu v2 w grze (v60.0, `design/PROLOG.md`).
 
-## 0. Ustalenia Arka (22.12), na których stoi ten plan
+## 0. Co ustalone (Arek, 22–23.12)
 
-- **Dobromir w prologu nosi strój prosty**, nie zaawansowany rynsztunek. Bez Tarczy Rodu, bez herbu, bez płyty. Jego rzeczy po śmierci jadą w jukach.
-- **Wilki**: kilka różnych i szef watahy. Dobromir rozprawia się ze zwykłymi wilkami jednym szerokim zamachem (tutorial ciosu specjalnego), ale **szef watahy go rani**: Dobromir krwawi i jest osłabiony przed walką z Brunonem, a sam to lekceważy.
-- **Kupiec z wozem**: widać go na mapie, ma własną kartę postaci. Jego wypadek to skutek napadu Brunona. Pomoc daje **zniżkę w Brzezinach**, o której gracz nie wie przy wyborze.
-- **Karty NPC mają własne tło** (jak giermek pod drzewem). **NPC mogą trzymać broń i narzędzia w rękach, wrogowie trzymają obowiązkowo.**
-- Wszyscy w strojach z XII–XIV w., Europa Środkowa, „coś à la Polska”. Proste, znoszone, bez złota.
-- Arek generuje w Nano Banana 3 w jakości **1K** (karta pionowa 9:16 = 756×1344). To wystarcza: karta w grze ma ok. 240 px szerokości, a skrypt i tak sprowadza obraz do siatki pikseli gry.
+- **Prolog v2 (v60.0)**: wataha to **trzy zwykłe wilki (Szary, Wadera, Siwy) i Basior, szef watahy** (większy, rozerwane ucho, siwy pysk). Basior szarpie Dobromira **za udo**, Dobromir krwawi („nogawka cała mokra”) i Basior **ucieka do jamy**. Wóz Kupca Wojciecha leży na boku przy koniu, z wyrwanym kołem i rozbitymi skrzyniami.
+- **Rzeczy Dobromira (decyzja 22.12, 20:19)**: do juków jadą miecz, hełm i napierśnik, a **tarczę z herbem zabiera uciekający Brunon**. Dobromir w prologu ma więc tarczę, hełm i zbroję na sobie. Strój ma być znoszony i skromny: stary rycerz, nie bogacz.
+- **Wzór Dobromira** to rycerz z siwą brodą z arkusza stylu. Wyciąłem go jako `wzor_dobromir`, a wilka jako `wzor_wilk`.
+- **Jedna postać na obraz**, na **płaskim szarym tle** z **wyraźnym ciemnym konturem** (bez różu). Arek wycina tło i oddaje PNG z przezroczystością.
+- **Kierunek**: generujemy postać zwróconą w prawo, jak wszystkie wzory. Do gry trafia **odbita w lewo**, bo NPC i wrogowie patrzą na giermka. Odbija skrypt przy cięciu.
+- **Karta NPC = tło + postać**, składane jak u giermka (drzewo + giermek). Tło to osobny obraz, też na szarym, wycinany przez Arka.
+- NPC mogą trzymać broń albo narzędzie, wrogowie trzymają zawsze.
+- Mapa: mini ludziki i wóz rysuje kod (`design/giermek/chibi/`), nie Gemini.
+- Każdy prompt jest pełny, w bloku do skopiowania. Zaczyna się od „Dołącz do Gemini” (w kolejności pierwszy, drugi…) i kończy nazwą do zapisu.
 
-## 1. Wzory stylu (folder `wzory/`)
+## 1. Stałe nazwy (Dysk Arka = pliki w `wzory/` i `zrodla/`)
 
-| Plik | Co to jest | Do czego służy w promptach |
+| Nazwa | Co to | Gdzie |
 |---|---|---|
-| `arkusz_stylu.jpg` | Arkusz 6 postaci historii: giermek, rycerz z siwą brodą (tarcza, niebieski herb), dziewczyna, osiłek z młotem, wilk, dzik | **Kierunek stylu dla wszystkich.** Wilk stąd = wzór wilków. Twarz rycerza = twarz Dobromira (do potwierdzenia, sekcja 6) |
-| `tlo_drzewo.jpg` | Tło karty giermka: dąb na szarym tle, ścieżka i trawa u dołu | **Szablon kadru karty**: format 9:16, linia gruntu, szare niebo, wielkość piksela. Każde nowe tło powstaje jako edycja tego pliku |
-| `tlo_drzewo_orez.jpg` | To samo tło z mieczem i tarczą opartymi o pień | przykład oręża w scenie |
-| `giermek_na_drzewie.jpg` | Giermek w tunice na tle dębu | **Szablon skali i ustawienia postaci na karcie** (wzrost, miejsce stóp, rozmiar w kadrze) |
-| `../giermek/zrodla/golas.jpg` | Giermek bazowy w gaciach (szablon do ubierania, łysienia itp.) | tylko dla giermka, w tym planie nieużywany |
+| `arkusz_stylu` | 6 postaci historii, kierunek stylu | `wzory/arkusz_stylu.jpg` |
+| `giermek_tunika` | nowy giermek w tunice (3:4, wzór skali i pozy) | `wzory/giermek_tunika.png` |
+| `wzor_dobromir` | Dobromir wycięty z arkusza stylu | `wzory/wzor_dobromir.png` (też w plikach projektu `prolog-grafiki/`) |
+| `wzor_wilk` | wilk wycięty z arkusza stylu | `wzory/wzor_wilk.png` (też w plikach projektu `prolog-grafiki/`) |
+| `tlo_drzewo` | tło karty giermka bez tła (wzór kadru tła) | `wzory/tlo_drzewo.png` |
+| `dobromir`, `dobromir_ranny`, `dobromir_zamach` | wyniki D1–D3 | `zrodla/` |
+| `wilk_szary`, `wilk_basior`, `wilk_wadera`, `wilk_siwy` | wyniki W1–W4 | `zrodla/` |
+| `kupiec` | wynik K1 | `zrodla/` |
+| `tlo_trakt`, `tlo_polana`, `tlo_woz` | wyniki T1–T3 | `zrodla/` |
 
-**Zasada spójności:** karta = tło + postać. Najpierw tło (edycja `tlo_drzewo.jpg`, żeby kadr i grunt były te same), potem postać wstawiona w to tło, ustawiona i przeskalowana jak giermek w `giermek_na_drzewie.jpg`. Kolejne obrazy tej samej postaci (ranny, cios) to edycje gotowej karty. Tło zapisujemy też osobno, bo przyda się do wersji postaci i do scen rozmowy.
+## 2. Lista obrazów i kolejność
 
-**Bez różu (decyzja Arka, 22.12 12:25).** Do wycinania nie używamy tła #FF00FF, bo róż prześwituje na krawędziach. Gdy postać albo broń trzeba wyciąć, idzie na **płaskim szarym tle jak `giermek_bazowy`**, a postać i broń mają **wyraźnie ciemniejszy kontur**. Dlatego każda postać w promptach dostaje ciemny kontur, także na kartach z tłem.
+| Krok | Obraz | Format | Wejścia | Uwagi |
+|---|---|---|---|---|
+| **D1** | Dobromir | pion 3:4 | `wzor_dobromir`, `giermek_tunika` | karta, portret, wzór chibi |
+| **W1** | Wilk szary | poziom 4:3 | `wzor_wilk` | baza dla W2–W4 |
+| **W2** | Basior | poziom 4:3 | `wilk_szary` | szef watahy |
+| **K1** | Kupiec Wojciech | pion 3:4 | `giermek_tunika`, `arkusz_stylu` | ten sam w prologu i w Brzezinach |
+| D2 | Dobromir ranny w udo | pion 3:4 | `dobromir` | karta od watahy do Brunona |
+| W3 | Wadera | poziom 4:3 | `wilk_szary` | |
+| W4 | Siwy | poziom 4:3 | `wilk_szary` | |
+| T1 | Tło Dobromira: trakt z kamieniem milowym | pion 9:16 | `tlo_drzewo` | start prologu |
+| T2 | Tło wilków: polana z wilczą jamą | pion 9:16 | `tlo_drzewo` | karty wilków |
+| T3 | Tło kupca: wóz na boku | pion 9:16 | `tlo_drzewo` | karta kupca; wóz = wzór wozu na mapie |
+| D3 | Dobromir, szeroki zamach | pion 3:4 | `dobromir` | okienko tutorialu |
+| kod | chibi Dobromira, kupca; mini wilki i Basior; wóz na mapie (na boku i postawiony, z koniem) | | | po D1, W1, K1 |
 
-### 1.1. Stałe nazwy plików na Dysku Arka
+Później (P3): ikony miecza Dobromira, tarczy z herbem, sztyletu, księgi i trofeum Basiora (talizman); Dobromir konno; ksiądz Mateusz (osobny wątek, gdy przyjdzie kolej na Brzeziny).
 
-Arek trzyma wzory i gotowe obrazy na swoim Dysku Google pod **stałymi nazwami** i dołącza je w Gemini z Dysku. Każdy prompt zaczyna się od linii **„Dołącz do Gemini:”** z listą nazw **w tej kolejności**, w jakiej prompt mówi o obrazach (pierwszy, drugi, trzeci). Te same nazwy mają pliki w repo (`wzory/`, `zrodla/`).
-
-| Nazwa | Co to jest | Skąd |
-|---|---|---|
-| `arkusz_stylu` | arkusz 6 postaci historii | wzór Arka |
-| `giermek_bazowy` | giermek w gaciach | wzór Arka (`../giermek/zrodla/golas.jpg`) |
-| `tlo_drzewo` | tło karty giermka (dąb) | wzór Arka |
-| `tlo_drzewo_orez` | dąb z mieczem i tarczą | wzór Arka |
-| `giermek_na_drzewie` | giermek w tunice na tle dębu | wzór Arka |
-| `tlo_dobromir` | T1, leśny trakt z krzyżem | wynik promptu T1 |
-| `dobromir_karta` | D1 | wynik promptu D1 |
-| `dobromir_ranny` | D2 | wynik promptu D2 |
-| `dobromir_zamach` | D3 | wynik promptu D3 |
-| `tlo_wilki` | T2, polana | wynik promptu T2 |
-| `wilk_szary` | W1 | wynik promptu W1 |
-| `wilk_basior` | W2 | wynik promptu W2 |
-| `wilk_wadera` | W3 | wynik promptu W3 |
-| `tlo_kupiec` | T3, pobocze z wozem | wynik promptu T3 |
-| `kupiec_karta` | K1 | wynik promptu K1 |
-
-Gotowy obraz Arek zapisuje na Dysku pod nazwą z tabeli i wgrywa go tutaj; Claude zapisuje go w `zrodla/<nazwa>.jpg`.
-
-## 2. Dwie grafiki każdej postaci
-
-| | **Mapa** | **Karta postaci** |
-|---|---|---|
-| Co | mini ludzik chibi ok. 12×17 px (zwierzę ok. 13×7) | duża grafika 9:16 z tłem |
-| Skąd | **rysowane kodem** (`design/giermek/chibi/chibi.js`, zwierzęta: `postacie-sprite/wariant-b/postacie/zwierzeta.js` w plikach projektu) | **Nano Banana 3, 1K**, wzory z sekcji 1 |
-| Kto robi | Claude | Arek generuje, Claude tnie i sprowadza do siatki |
-
-Mini ludzik nie jest pomniejszeniem karty. Map nie zmieniamy; dochodzą tylko nowe obiekty (wóz).
-
-## 3. Lista obrazów i priorytety
-
-**P1: potrzebne, żeby prolog w ogóle dało się złożyć.**
-
-| # | Obraz | Typ | Uwagi |
-|---|---|---|---|
-| T1 | Tło Dobromira: leśny trakt z przydrożnym krzyżem | Nano Banana (edycja `tlo_drzewo.jpg`) | prolog dzieje się na trakcie przez las |
-| D1 | Dobromir na tle T1, z mieczem w ręku | Nano Banana (edycja T1) | twarz z arkusza stylu, strój prosty |
-| T2 | Tło wilków: ciemna polana, paprocie, mgła przy ziemi | Nano Banana (edycja `tlo_drzewo.jpg`) | „Wilcza polana” |
-| W1 | Wilk szary na tle T2 | Nano Banana (edycja T2) | wzór: wilk z arkusza stylu |
-| W2 | Basior, szef watahy, na tle T2 | Nano Banana (edycja W1) | większy, ciemny, blizny, naderwane ucho |
-| T3 | Tło kupca: pobocze traktu z jego wozem w rowie | Nano Banana (edycja `tlo_drzewo.jpg`) | wóz z tła = wzór dla wozu na mapie |
-| K1 | Kupiec Wojciech na tle T3, z batem w ręku | Nano Banana (edycja T3) | |
-| M1 | Dobromir, mini chibi | kod | `{ubior:'gambeson', helm:'szyszak', bron:'miecz', tarcza:'brak'}` + **siwa broda** (nowa opcja `broda` w `chibi.js`) |
-| M2 | Wilk i Basior, mini | kod | wilk 13×7 z `ZW_MALE`; Basior 15×8, ciemniejszy, jaśniejsza blizna na pysku |
-| M3 | Wóz kupca na mapie, 2 stany | kod | ok. 2×1 kafla (64×32 px): **rozbity** (koło w rowie, skrzynie na ziemi, rozdarta płachta, bez konia) i **cały** (na rynku w Brzezinach) |
-
-**P2: tutorial i ślad fabuły.**
-
-| # | Obraz | Typ | Uwagi |
-|---|---|---|---|
-| D2 | Dobromir ranny (krwawi) | Nano Banana (edycja D1) | karta na czas od wilków do Brunona |
-| D3 | Dobromir, szeroki zamach | Nano Banana (edycja D1) | obrazek w okienku tutorialu ciosu specjalnego |
-| W3 | Wadera (wilczyca) | Nano Banana (edycja W1) | drobniejsza, jaśniejsza, płowoszara |
-| M4 | Kupiec, mini chibi | kod | nowy `ubior: 'szata'` (długa suknia do łydek) i kaptur |
-| M5 | Ikona krwawienia | kod | mała kropla przy pasku życia (status w walce) |
-
-**P3: później.**
-- Dobromir konno (mini, na Chabrze), gdy chibi dostanie jeźdźca.
-- Ikony rzeczy Dobromira w jukach (należą do tematu oręża, `OREZ.md`).
-
-**Kolejność generowania przez Arka:** T1 → D1 → T2 → W1 → W2 → T3 → K1 → D2 → D3 → W3.
-
-## 4. Fabuła wokół grafik (propozycja do oceny)
-
-**Wilki** (scena `wolfAmbush`, 3 wilki jak dziś): Szary i Wadera padają od szerokiego zamachu. Basior uskakuje, w następnej turze gryzie Dobromira w przedramię (krwawienie: co turę traci trochę życia, do końca prologu). Dobromir go dobija.
-
-**Po walce** (kwestie do oceny, po korekcie):
-- Giermek: „Panie, krew panu leci!”
-- Dobromir: „Basior zawsze gryzie ostatni. Zawiąż mocno i nie gadaj.”
-- Narracja: Zawiązujesz rękaw szmatą. Krew szybko przesiąka, ale Dobromir dosiada Chabra, jakby nic się nie stało.
-- Dobromir: „Do Brzezin dzień drogi. Wilk mnie nie zatrzyma.”
-- Przy zasadzce, Brunon: „Krwawisz, stary. Wilki cię napoczęły, a ja skończę.”
-
-**Kupiec** (scena `traveller`): to **Kupiec Wojciech z Brzezin** (rekomendacja: jedna postać zamiast nowej, jego stragan i tak już jest w grze).
-Wraca z jarmarku. Banda Brunona, uciekając z kielichem, zatrzymała wóz: przecięli uprząż, zabrali konia, przewrócili skrzynie, koło wpadło do rowu.
-Kupiec opowiada o „wielkim jak niedźwiedź, z młotem” (zapowiedź Brunona). Pomoc: Chaber wyciąga wóz (koszt staminy, czas).
-W Brzezinach Wojciech pamięta pomoc: ceny niższe (np. −15%) i kwestia „Tobie taniej, chłopcze. Pamiętam rów pod lasem.”. Przy wyborze gracz o tym nie wie.
-
-## 5. Prompty (po angielsku, do wklejenia)
-
-Ustawienia: Nano Banana 3, jakość 1K, format pionowy 9:16. Każdy prompt jest kompletny, w osobnym bloku do skopiowania w całości (wymóg Arka): bez podmieniania słów i bez „jak poprzedni, tylko…”. Wynik odsyłamy bez kadrowania i zmniejszania.
-Wynik zapisz na Dysku pod nazwą z sekcji 1.1 (w repo: `zrodla/<nazwa>.jpg`).
-
-### T1. Tło Dobromira
-**Dołącz do Gemini:** `tlo_drzewo` · **Zapisz jako:** `tlo_dobromir`
-
-```text
-Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the flat gray sky, the camera angle and the height of the ground line EXACTLY the same. Replace the big tree with a forest road scene: a dirt road with wheel ruts running from the bottom of the image into the distance, a few dark pine and birch trunks on both sides at the edges of the image, low bushes, a small weathered wooden roadside cross on the right side, grass and small stones along the road. Keep the middle of the image open and calm, because a character will stand there later. No people, no animals. Muted, slightly cool colors of late autumn. Hard pixel edges, no anti-aliasing, no blur.
-```
+## 3. Prompty
 
 ### D1. Dobromir
-**Dołącz do Gemini:** `tlo_dobromir`, `giermek_na_drzewie`, `arkusz_stylu` · **Zapisz jako:** `dobromir_karta`
-
+Dołącz do Gemini: `wzor_dobromir`, `giermek_tunika` · Zapisz jako: `dobromir`
 ```text
-Edit the first image. Keep the background EXACTLY as it is. Place one character standing on the road in the middle, in the same pixel-art style, pixel size, camera angle (full body, front view, slightly turned) and position as the squire in the second image, with his feet on the same ground line. The character is the old grey-bearded knight from the third image (second figure from the left): same face, same grey hair and long grey beard, broad shoulders, a slight belly, a tired but stern look; he is about one head taller than the squire in the second image and much broader. Change his clothes to plain, worn travelling gear, 13th-century Central European (Polish) style: a simple conical iron helmet with a nose guard, a mail coif under it covering the neck, a faded padded gambeson in dull grey-blue reaching mid-thigh, a short mail shirt visible only at the hem and at the elbows, a plain brown leather belt with an empty scabbard, brown wool trousers, worn brown leather boots, and a short dark-brown wool travelling cloak. In his right hand he holds a plain long sword low, the blade pointing down and slightly forward. No shield, no coat of arms, no heraldry, no surcoat, no gold trim, no plate armor. The character and the sword or tool have a clear, darker 1-pixel outline, like the figures in the style sheet. Hard pixel edges, no anti-aliasing, no blur.
-```
-
-### D2. Dobromir ranny
-**Dołącz do Gemini:** `dobromir_karta` · **Zapisz jako:** `dobromir_ranny`
-
-```text
-Edit this image. Keep the background, the character, face, clothing, sword, pose, proportions, pixel size and camera angle EXACTLY the same. Only add a fresh wound: the gambeson sleeve on his left forearm is torn by a wolf bite and tied with a dirty strip of linen soaked with dark red blood; a few small drops of blood on the hand and two or three drops on the ground below it. His face is slightly paler. Nothing else changes. Hard pixel edges, no anti-aliasing, no blur.
-```
-
-### D3. Dobromir, szeroki zamach
-**Dołącz do Gemini:** `dobromir_karta` · **Zapisz jako:** `dobromir_zamach`
-
-```text
-Edit this image. Keep the background, the character, face, clothing, sword, pixel size and camera angle EXACTLY the same. Change only the pose into a wide horizontal sword sweep: he swings the long sword with his right hand at waist height across the image, the blade fully extended to the side, the torso twisted, feet planted wide apart, knees bent, the cloak flaring. Add a thin pale arc of 2 to 3 pixel lines behind the blade to show the motion. The whole figure and the whole sword stay inside the image. Hard pixel edges, no anti-aliasing, no blur.
-```
-
-### T2. Tło wilków
-**Dołącz do Gemini:** `tlo_drzewo` · **Zapisz jako:** `tlo_wilki`
-
-```text
-Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the camera angle and the height of the ground line EXACTLY the same. Replace the big tree with a small dark forest clearing at dusk: dense dark pine and spruce trunks at the edges and in the back, ferns and dry grass on the ground, a fallen log on the left, a thin layer of pale mist low above the ground. The sky between the trees is dull gray. Keep the middle and lower part open, because an animal will stand there later. No people, no animals. Cold, muted greens and grays. Hard pixel edges, no anti-aliasing, no blur.
+Redraw the old knight from the first image as a single, larger full-body character on a portrait 3:4 canvas with a flat, solid, uniform medium-grey background and nothing else on it. Keep him EXACTLY the same person and outfit: the same face with the long grey beard and moustache, the same conical iron helmet with a nose guard, the same mail coif and mail sleeves, the same dark-blue surcoat with the gold trim and the gold emblem on the chest, the same round blue-and-gold shield with the iron boss, the same long sword with both hands resting on its pommel, the point on the ground, the same boots. Make everything look old and well used: the surcoat faded and patched in two places, the mail slightly rusty, the shield scratched. Use the second image as the reference for the pixel size, the shading, the dark outline and the scale: draw him in the same pixel-art style as that young man, about one head taller and much broader in the shoulders, the whole figure from the top of the helmet to the boots inside the canvas with a small margin, standing on the same level. Body turned slightly to the right (three-quarter view), like the young man. Every part of the knight, his shield and his sword has a clear, continuous, dark outline (dark brown or near-black, one pixel thick) that separates it from the grey background; the steel of the helmet, the mail and the blade also get this dark outline, so nothing blends into the background. No part of him is the same color as the background. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
 ```
 
 ### W1. Wilk szary
-**Dołącz do Gemini:** `tlo_wilki`, `arkusz_stylu` · **Zapisz jako:** `wilk_szary`
-
+Dołącz do Gemini: `wzor_wilk` · Zapisz jako: `wilk_szary`
 ```text
-Edit the first image. Keep the background EXACTLY as it is. Place one grey wolf standing on the ground in the lower middle of the image, seen from the side, facing LEFT, in the same pixel-art style and pixel size as the second image. Use the wolf from the second image as the model: lean, long legs, bushy tail held low, grey fur with a lighter belly and darker back, yellow eyes, ears up, a tense, watchful stance. The wolf is large: it fills about two thirds of the image width. The wolf has a clear, darker 1-pixel outline, like the animals in the style sheet. Hard pixel edges, no anti-aliasing, no blur.
+Redraw the wolf from this image as a single, larger animal on a landscape 4:3 canvas with a flat, solid, uniform medium-grey background and nothing else on it. Keep it EXACTLY the same wolf: the same lean body, long legs, bushy tail held low, grey fur with a lighter belly and darker back, yellow eyes, ears up, the same pixel-art style and shading, seen from the side, facing RIGHT, standing. The wolf fills about three quarters of the canvas width, the whole animal inside the canvas with a small margin. The wolf has a clear, continuous, dark outline (dark grey-brown or near-black, one pixel thick) that separates it from the grey background; the grey fur must never blend into the background, and no part of the wolf is the same color as the background. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
 ```
 
 ### W2. Basior, szef watahy
-**Dołącz do Gemini:** `wilk_szary` · **Zapisz jako:** `wilk_basior`
-
+Dołącz do Gemini: `wilk_szary` · Zapisz jako: `wilk_basior`
 ```text
-Edit this image. Keep the background, pixel size, camera angle and facing direction EXACTLY the same. Turn the wolf into the pack leader: about 20 percent bigger and heavier, with a thick neck ruff, very dark grey almost black fur with silver-grey on the muzzle, a torn left ear, an old pale scar across the muzzle, bared teeth, head lowered, ready to leap. Hard pixel edges, no anti-aliasing, no blur.
-```
-
-### W3. Wadera
-**Dołącz do Gemini:** `wilk_szary` · **Zapisz jako:** `wilk_wadera`
-
-```text
-Edit this image. Keep the background, pixel size, camera angle and facing direction EXACTLY the same. Turn the wolf into a smaller, slimmer she-wolf: about 10 percent smaller, pale sandy-grey fur with a cream belly, narrower muzzle, ears flat back, tail tucked low. Hard pixel edges, no anti-aliasing, no blur.
-```
-
-### T3. Tło kupca
-**Dołącz do Gemini:** `tlo_drzewo` · **Zapisz jako:** `tlo_kupiec`
-
-```text
-Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the flat gray sky, the camera angle and the height of the ground line EXACTLY the same. Replace the big tree with the edge of a forest road: in the back right, a small four-wheeled wooden merchant wagon with a torn off-white canvas cover, tilted to one side with its rear wheel sunk in a muddy ditch, the wooden shaft lying on the ground, no horse, a cut leather harness hanging loose; two broken wooden crates, a spilled sack of grain and a small barrel lying on the grass next to it. Birch and pine trunks at the edges. Keep the left and middle part of the foreground open, because a character will stand there later. No people, no animals. Hard pixel edges, no anti-aliasing, no blur.
+Edit this image. Keep the pixel-art style, the pixel size, the canvas, the flat medium-grey background, the side view and the facing direction (to the RIGHT) EXACTLY the same. Turn the wolf into the leader of the pack: about 20 percent bigger and heavier, a thick ruff of fur on the neck and shoulders, very dark grey almost black fur, an old grey-white muzzle, a torn left ear, an old pale scar across the muzzle, bared teeth, head lowered, ready to leap. Keep the whole wolf inside the canvas with a small margin. The wolf has a clear, continuous, dark outline (near-black, one pixel thick) that separates it from the grey background; no part of the wolf is the same color as the background. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
 ```
 
 ### K1. Kupiec Wojciech
-**Dołącz do Gemini:** `tlo_kupiec`, `giermek_na_drzewie` · **Zapisz jako:** `kupiec_karta`
-
+Dołącz do Gemini: `giermek_tunika`, `arkusz_stylu` · Zapisz jako: `kupiec`
 ```text
-Edit the first image. Keep the background EXACTLY as it is. Place one character standing on the road in the left-middle part of the image, in the same pixel-art style, pixel size, camera angle (full body, front view, slightly turned) and position as the squire in the second image, with his feet on the same ground line. The character is a travelling merchant of about fifty: short and round, well-fed, ruddy cheeks, a short brown beard going grey, a worried and tired look. Plain 13th-century Central European (Polish) clothes: a long red wool tunic down to the calves with a brown fur-trimmed collar, a brown wool hood lowered onto the shoulders, a wide brown leather belt with a leather purse, brown trousers and brown leather boots, all dusty and muddy at the hem. In his right hand he holds a short coachman's whip, hanging down. No armor, no weapon, no jewelry, no gold. He is about as tall as the squire but much wider. The character and the sword or tool have a clear, darker 1-pixel outline, like the figures in the style sheet. Hard pixel edges, no anti-aliasing, no blur.
+Draw one new full-body character on a portrait 3:4 canvas with a flat, solid, uniform medium-grey background and nothing else on it. Use the first image (a young man in a blue tunic) as the reference for the pixel size, the shading, the dark outline, the scale, the pose and the position on the canvas: the new character stands the same way, body turned slightly to the right (three-quarter view), feet slightly apart, at the same scale. Use the second image (a row of six characters) as the reference for the overall art style. The character is Wojciech, a travelling merchant of about fifty from a small village in Central Europe in the 13th century: short and round, well-fed, with ruddy cheeks, a short brown beard going grey and a worried, tired look. He wears a long red wool robe down to the calves with a brown fur-trimmed collar, a brown wool hood lowered onto his shoulders, a wide brown leather belt with a leather purse, brown trousers and brown leather boots, all dusty, with mud on the hem of the robe. In his right hand he holds a short coachman's whip hanging down. No armor, no weapon, no jewelry, no gold. He is about as tall as the young man but much wider. Every part of him and the whip has a clear, continuous, dark outline (dark brown or near-black, one pixel thick) that separates it from the grey background; no part of him is the same color as the background. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
 ```
 
-## 6. Co dalej (Claude)
+### D2. Dobromir ranny
+Dołącz do Gemini: `dobromir` · Zapisz jako: `dobromir_ranny`
+```text
+Edit this image. Keep the knight, his face, helmet, mail, surcoat, shield, sword, pose, proportions, the pixel size, the canvas and the flat medium-grey background EXACTLY the same. Only add a fresh wolf bite on his left thigh (the leg on the RIGHT side of the image): the trouser leg below the surcoat is torn and soaked with dark red blood down to the knee, a dirty strip of linen tied tightly above the wound, a few drops of blood on the boot. His face is slightly paler, but his expression stays calm and stern. Everything keeps the clear dark outline. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
+```
 
-1. Po każdym obrazie: zapis w `zrodla/`, sprowadzenie do siatki gry (`design/giermek/skrypty/snap.py`), podgląd w artefakcie, ocena Arka.
-2. M1–M3 kodem w artefakcie „Mini ludziki chibi” (broda w `chibi.js`, Basior, wóz w dwóch stanach; wóz według wozu z T3).
-3. Po akceptacji: wpis wyglądu w `docs/POSTACIE.md` (Dobromir, Basior, Wadera, Wojciech w drodze). Wdrożenie w grze dopiero w krokach prologu (`PROLOG.md`).
+### W3. Wadera
+Dołącz do Gemini: `wilk_szary` · Zapisz jako: `wilk_wadera`
+```text
+Edit this image. Keep the pixel-art style, the pixel size, the canvas, the flat medium-grey background, the side view and the facing direction (to the RIGHT) EXACTLY the same. Turn the wolf into a she-wolf: about 10 percent smaller and slimmer, pale sandy-grey fur with a cream belly and cream legs, a narrower muzzle, ears laid back, tail held low, a wary stance. Keep the whole wolf inside the canvas with a small margin. The wolf has a clear, continuous, dark outline (dark brown or near-black, one pixel thick) that separates it from the grey background; no part of the wolf is the same color as the background. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
+```
 
-## 7. Pytania do Arka
+### W4. Siwy
+Dołącz do Gemini: `wilk_szary` · Zapisz jako: `wilk_siwy`
+```text
+Edit this image. Keep the pixel-art style, the pixel size, the canvas, the flat medium-grey background, the side view and the facing direction (to the RIGHT) EXACTLY the same. Turn the wolf into an old, lean wolf: the same size, but bonier, with light silver-white fur, a darker grey stripe along the back, a few bare patches on the flanks, one cloudy blind eye, a slightly hunched back, head held low. Keep the whole wolf inside the canvas with a small margin. The wolf has a clear, continuous, dark outline (dark grey or near-black, one pixel thick) that separates it from the grey background, so the pale fur never blends into it; no part of the wolf is the same color as the background. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
+```
 
-1. **Twarz Dobromira**: czy rycerz z siwą brodą z arkusza stylu (druga postać od lewej) to Dobromir? Prompt D1 bierze z niego twarz i posturę, a strój zastępuje prostym (bez tarczy i herbu).
-2. **Kupiec = Wojciech z Brzezin?** Rekomendacja: tak (jedna postać, zniżka trafia do jego straganu).
-3. **Krwawienie jako mechanika** (strata życia co turę) czy tylko obniżone życie przed Brunonem, jak dziś (maks. 35)? Rekomendacja: mechanika, bo prolog ma uczyć, a krwawienie wróci w grze.
+### T1. Tło Dobromira: trakt
+Dołącz do Gemini: `tlo_drzewo` · Zapisz jako: `tlo_trakt`
+```text
+Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the camera angle and the height and look of the ground strip at the bottom EXACTLY the same. Replace the big tree with a forest road scene: a dirt road with wheel ruts on the ground strip, a few pine and birch trunks with green crowns at the left and right edges of the image, low bushes, and a weathered grey milestone with moss on the right side of the road. Keep the middle of the image empty, because a character will stand there later. Everything above the ground that is not a tree, a bush or the milestone is a flat, solid, uniform medium-grey background. Every tree, bush and the milestone has a clear dark outline against the grey. No people, no animals, no text. Hard pixel edges, no anti-aliasing, no blur.
+```
+
+### T2. Tło wilków: polana z jamą
+Dołącz do Gemini: `tlo_drzewo` · Zapisz jako: `tlo_polana`
+```text
+Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the camera angle and the height of the ground strip at the bottom EXACTLY the same. Replace the big tree with a dark forest clearing: two thick spruce trunks at the left and right edges, ferns and dry grass on the ground strip, and in the back on the right, low on the ground, a dark wolf den under the big exposed roots of a fallen tree, with a few gnawed bones in front of it. Keep the middle and lower part of the image open, because an animal will stand there later. Cold, muted greens and browns. Everything above the ground that is not a tree, a root or a fern is a flat, solid, uniform medium-grey background. Every element has a clear dark outline against the grey. No people, no animals, no text. Hard pixel edges, no anti-aliasing, no blur.
+```
+
+### T3. Tło kupca: wóz na boku
+Dołącz do Gemini: `tlo_drzewo` · Zapisz jako: `tlo_woz`
+```text
+Edit this image. Keep the canvas size, the pixel-art style, the pixel size, the camera angle and the height of the ground strip at the bottom EXACTLY the same. Replace the big tree with the scene of a robbed merchant wagon at the side of a dirt road: in the back on the right, a four-wheeled wooden merchant wagon lying on its side, one wheel torn off its axle and lying on the ground, the off-white canvas cover slashed, two broken wooden crates, a spilled sack of grain and a small barrel on the ground next to it. A brown draught horse stands calmly behind the wagon, still in its harness. A birch and a pine at the left edge. Keep the left and middle part of the foreground open, because a character will stand there later. Everything above the ground that is not the wagon, the horse, the cargo or a tree is a flat, solid, uniform medium-grey background. Every element has a clear dark outline against the grey. No people, no text. Hard pixel edges, no anti-aliasing, no blur.
+```
+
+### D3. Dobromir, szeroki zamach
+Dołącz do Gemini: `dobromir` · Zapisz jako: `dobromir_zamach`
+```text
+Edit this image. Keep the knight, his face, helmet, mail, surcoat, shield, sword, the pixel size, the canvas and the flat medium-grey background EXACTLY the same. Change only the pose into a wide horizontal sword sweep: the shield on his left arm held close to the body, the long sword in his right hand swung at waist height to the side, the blade fully extended, the torso twisted, feet planted wide apart, knees bent, the surcoat flaring. Add a thin pale arc of 2 to 3 pixel lines behind the blade to show the motion. The whole figure, the shield and the whole sword stay inside the canvas with a small margin. Everything keeps the clear dark outline. No ground, no shadow, no text. Hard pixel edges, no anti-aliasing, no blur.
+```
+
+## 4. Co robi Claude po każdym obrazie
+
+1. Zapis w `zrodla/<nazwa>.png`, zejście do natywnej siatki pikseli (`design/wrogowie/skrypty/natyw.py`), odbicie w lewo.
+2. Podgląd: postać na swoim tle, obok giermka w tej samej skali. Ocena Arka.
+3. Po D1, W1 i K1: chibi i mini wilki kodem (broda w `chibi.js`, Basior większy), wóz na mapie w dwóch stanach według T3.
+4. Po akceptacji: opis wyglądu w `docs/POSTACIE.md`. Do gry dopiero osobnym krokiem.
