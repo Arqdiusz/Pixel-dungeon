@@ -16,7 +16,7 @@ powstają od nowa** z tego obrazu, w tej kolejności:
 4. Sama tunika z wzoru to startowa „stara szmata”: tors wycinany z `giermek_tunika` (różnica z nowym golasem),
    portki pod nią z osobnego obrazu (tunika zakrywa ich górę).
 
-**Stan 23.12, 05:45:** nowy `giermek_bazowy` jest i pasuje do tuniki co do piksela. Wspólna siatka dla wszystkich obrazów nowego wzoru: okres 5,84 px, faza (y 0,51, x 4,19) → natywnie 295×394 (`skrypty/natyw.py`, `natyw(plik, 5.84, (0.51, 4.19))`). Warstwy: `warstwy/baza-golas.png`, `warstwy/baza-tunika.png`, a od 05:50 też `warstwy/cialo-lysy.png` (baza z łysą głową do y<100), `warstwy/wlosy.png`, `warstwy/twarz.png` (elipsa: środek 153×81, promienie 17,5×18), podgląd `podglad/glowa-warstwy.png`; od 05:55 `warstwy/dlon-przednia.png` i `warstwy/dlon-tylna.png` (podział na x=147, górne rzędy obrysu nadgarstka zdjęte).
+**Stan 23.12, 05:45:** nowy `giermek_bazowy` jest i pasuje do tuniki co do piksela. Wspólna siatka dla wszystkich obrazów nowego wzoru: okres 5,84 px, faza (y 0,51, x 4,19) → natywnie 295×394 (`skrypty/natyw.py`, `natyw(plik, 5.84, (0.51, 4.19))`). Warstwy: `warstwy/baza-golas.png`, `warstwy/baza-tunika.png`, a od 05:50 też `warstwy/cialo-lysy.png` (baza z łysą głową do y<100), `warstwy/wlosy.png`, `warstwy/twarz.png` (elipsa: środek 153×81, promienie 17,5×18), podgląd `podglad/glowa-warstwy.png`; od 05:55 `warstwy/dlon-przednia.png` i `warstwy/dlon-tylna.png` (podział na x=147, górne rzędy obrysu nadgarstka zdjęte); od 06:00 `warstwy/przeszywanica.png` i karta `podglad/karta-tunika-przeszywanica.png`.
 
 Karta: giermek wchodzi 1:1 (ok. 320 px), drzewo skalowane do tej samej wielkości piksela, karta natywnie ok. 270×480.
 
