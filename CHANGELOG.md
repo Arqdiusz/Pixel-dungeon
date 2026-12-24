@@ -11,6 +11,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v69.0 — Chaber je: karmienie w drodze ✅
+- Chabra można karmić z karty jedzenia („Nakarm Chabra”), gdy stoi obok albo giermek siedzi w siodle, poza walką. Owoce dają 6 energii w 3 godziny, warzywa 8 w 4 godziny, owies 12 w 4 godziny.
+- Energia wraca z czasem gry: w marszu, w obozie i w rozmowach. W walce się zatrzymuje. Nowe karmienie zastępuje resztę poprzedniego, trzeciego w tej samej dobie Chaber nie chce. Mięsa i grzybów nie zje.
+- Karta Chabra pokazuje, ile energii jeszcze dojdzie i jak długo. Podgląd odpoczynku w obozie liczy ją razem ze snem.
+- Nowe zadanie Wojtka, stajennego: „Koń to nie wóz”. Trzy jabłka na start, 20 EXP za zadanie i 10 EXP za pierwsze karmienie.
+- Owies jest gotowy jako przedmiot, ale do zdobycia będzie dopiero, gdy ruszy młyn (zadanie „Koło stoi”).
+
 ## v68.0 — Trakt zamkowy i przejezdni kupcy ✅
 - Nowa otwarta kraina na północ od Brzezin: Trakt zamkowy z rzeką, dwoma mostami, polami i placem pod bramą zamku. Główna droga jest krótsza, boczną ścieżką można obejść bandę. Zamek na razie jest zamknięty.
 - Co 2–3 dni przy północnym wyjściu z Brzezin staje wóz: sukiennik Gerard, żelaźnik Tomko albo handlarka Mira. Kupiec prosi, żeby pojechać przodem do bramy przed 18:00.

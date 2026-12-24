@@ -312,3 +312,8 @@ html.poziom .wyb60grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .c39Fig:has(>.karta61){height:302px}
 .karta61 .tlo61{opacity:.6;filter:saturate(.55)}
 html.poziom .c39Fig:has(>.karta61){height:220px}
+
+/* v69: energia Chabra, która jeszcze spłynie z karmienia (chaber-v69.js) */
+body.v40 .horse40 .c39Bar span:has(>i)>i.wdrodze69{position:absolute;top:1px;bottom:1px;height:auto;background:var(--horse);opacity:.4;clip-path:none;box-shadow:none}
+body.v40 .horse40 .c39Bars:has(.karma69){flex-wrap:wrap}
+body.v40 .horse40 .karma69{flex:0 0 100%;grid-column:1/-1;margin:2px 0 0;font-size:14px;text-align:right}

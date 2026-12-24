@@ -261,6 +261,14 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
 
+## Karmienie Chabra (v69)
+
+| Co | Plik |
+|---|---|
+| Pokarmy, upływ energii, limit, zadanie Wojtka (`POKARM`, `nakarm`, `dlaczegoNie`, `pokarmy`, `stan`, `zaCzas`, `S.karma69`, `S.flags.kon69`, `window.Chaber69`) | `assets/js/story/chaber-v69.js` |
+| Energia „w drodze” na karcie Chabra (`horsePanel40`) | `assets/js/inventory/eq-v40.js` |
+| Podgląd odpoczynku z energią z karmienia (`previewRest`) | `assets/js/world/oboz-v57.js` |
+
 ## Trakt zamkowy i kupcy (v68)
 
 | Co | Plik |

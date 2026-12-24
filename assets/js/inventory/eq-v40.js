@@ -724,10 +724,12 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
     if (!d) return;
     tabs(d, 'horse');
     const h = S.p.horse,
-      near = I.horseNear();
+      near = I.horseNear(),
+      k = Chaber69.stan(),
+      doszlo = Math.min(h.maxPower - h.power, k.zostalo);
     const card = el('div', 'c39 card inpanel horse40');
     card.innerHTML = `<div class="c39Head"><div><h3 class="c39Title">${esc(h.name || 'Chaber')}</h3><p class="c39Sub">Koń bojowy · poziom ${h.level} · wprawa ${h.training}/3 · ${mounted() ? 'w siodle' : near ? 'stoi obok' : 'daleko'}</p></div></div>
-<div class="c39Bars"><div class="c39Bar"><b>Energia</b><span><i style="width:${Math.round((h.power / h.maxPower) * 100)}%;background:var(--horse)"></i></span><em>${Math.round(h.power)}/${h.maxPower}</em></div></div>
+<div class="c39Bars"><div class="c39Bar"><b>Energia</b><span><i style="width:${Math.round((h.power / h.maxPower) * 100)}%;background:var(--horse)"></i>${doszlo > 0 ? `<i class="wdrodze69" style="left:${(h.power / h.maxPower) * 100}%;width:${(doszlo / h.maxPower) * 100}%"></i>` : ''}</span><em>${Math.round(h.power)}/${h.maxPower}</em></div>${k.zostalo ? `<p class="karma69">+${k.zostalo} w drodze, jeszcze ${Math.floor(k.minuty / 60)} godz. ${k.minuty % 60} min</p>` : ''}</div>
 <div class="c39Body"><div class="c39Fig horseFig40">${C.svgFor('chaber', 'full')}</div><div class="c39Side">
 <div class="c39Tile"><b>${22 + 2 * h.level}–${30 + 2 * h.level}</b><small>Szarża</small></div>
 <div class="c39Tile"><b>2</b><small>Ruchy w siodle</small></div>
@@ -740,6 +742,7 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
 <li><b>Galop:</b> kilka pól na krok, męczy Chabra.</li>
 <li><b>Szarża:</b> 15 energii i 6 STA, cel dokładnie 2 pola po prostej, potem bezpieczny odjazd o 2 pola.</li>
 <li><b>Obrona w siodle:</b> do +3 energii konia; Twoja stamina po turze rośnie jak przy obronie pieszo.</li>
+<li><b>Karmienie:</b> owoce, warzywa i owies oddają energię powoli, w drodze i w obozie. Najwyżej 2 razy na dobę. Wybierz jedzenie w Ekwipunku.</li>
 <li><b>Rozwój:</b> 3 trafione szarże dają poziom, +5 maks. energii i +2 obrażeń.</li>
 <li><b>Juki:</b> ${I.JUKI_SLOTS} miejsc przy siodle, także na broń. Sięgasz do nich, gdy Chaber stoi najwyżej 3 pola od Ciebie albo z siodła. W walce tylko z siodła, za turę.</li></ul></section>`,
     );
