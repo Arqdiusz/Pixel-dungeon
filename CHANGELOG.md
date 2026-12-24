@@ -5,12 +5,20 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v84.1 — Ptaki bez smug na planszy ✅
+## v84.2 — Ptaki bez smug na planszy ✅
 
 **Data:** 2026-12-24
 
 - **Naprawa:** płótno z ptakami, liśćmi i smugami wiatru (`#niebo84`) nie czyściło się, bo czyszczenie liczyło się z przesunięciem kamery. Przelatujące ptaki zostawiały na planszy czarne pasy. Teraz czyszczenie idzie bez przesunięcia (`wiatr-v84.js`).
 - Sprawdzone: po 5 s lotu na płótnie zostaje tylko kilkaset pikseli samych ptaków.
+
+## v84.1 — Kobiety w nowych sukniach, młot Brunona ✅
+
+**Data:** 2026-12-24
+
+- **Kobiety na mapie:** jasna koszula, gorset i szeroka spódnica, która faluje w marszu. Każda ma własną fryzurę (luźne włosy, warkocz, kok, chusta albo wianek), a Marta, Marysia, Dorota, Ewa i Agata niosą kosz, cebrzyk albo ręcznik.
+- **Brunon:** młot trzyma oburącz skosem przed sobą, jak na karcie. Wcześniej stał pionowo obok niego i zasłaniał miejsce przy głowie.
+- Pliki: `assets/js/ui/ludziki-v63.js` (`kobieta()`, `mlot()`). Projekt ujęcia 3/4 zostaje w `design/ludziki-34/`, do gry nie wchodzi.
 
 ## v84.0 — Wiatr w trawie i drzewach, ptaki nad mapą ✅
 

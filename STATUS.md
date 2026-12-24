@@ -4,8 +4,10 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v84.1)
-v84.1 (`wiatr-v84.js`): naprawione smugi za ptakami (płótno `#niebo84` czyszczone bez przesunięcia kamery).
+## Status (v84.2)
+v84.2 (`wiatr-v84.js`): naprawione smugi za ptakami (płótno `#niebo84` czyszczone bez przesunięcia kamery).
+v84.1 (`ludziki-v63.js`): nowe sylwetki kobiet na mapie, młot Brunona oburącz. Ludziki 3/4 (`design/ludziki-34/`) odłożone decyzją Arka. Leworęczne karty (8 zbójów, Dobromir) do wygenerowania od nowa w Gemini.
+
 v84.0 (`wiatr-v84.js`, zbiór w `kraina-v58.js` i `village-v41.js`): podmuchy wiatru w trawie, kwiatach i koronach drzew (wycinki obrazu terenu przesunięte o 1–2 px), szum pojedynczego drzewa, stadka ptaków z cieniem i liście na płótnie `#niebo84` nad planszą; Opcje → Mapa → Wiatr i ptaki (`Ustawienia.zycieMapy`). Do zrobienia: ocena Arka (siła i częstość podmuchów, ptaki).
 v83.1 (`lupy-v82.js`, `items-v40.js`): łup po zwierzętach leży w małym worku (`drop.zwierz`).
 v83.0 (`zasadzka-v83.js`, `baner-v83.js`): wejście zasadzki (poszarpany baner z portretami napastników, drżenie, błysk, wrogowie wbiegają) przy wilkach, Brunonie, napadzie na obóz i dziku Stacha; naprawiony „Zamach” w lekcji Dobromira (blokada lekcji przepuszcza przycisk `.tutorial` z paska akcji).
