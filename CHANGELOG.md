@@ -5,6 +5,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v84.2 — Szczuplejszy koń bojowy ✅
+
+**Data:** 2026-12-24
+
+- **Koń bojowy na mapie:** brzuch cieńszy o jeden piksel, nogi dłuższe o piksel, więc wzrost jest ten sam. Dalej ma najgrubsze nogi, napierśny pas i granatowy czaprak.
+- Plik: `assets/js/ui/ludziki-v63.js` (`TYP.bojowy`).
+
 ## v84.1 — Kobiety w nowych sukniach, młot Brunona ✅
 
 **Data:** 2026-12-24
