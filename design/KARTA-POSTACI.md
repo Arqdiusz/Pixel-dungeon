@@ -15,7 +15,7 @@ Projekt bez zmian w kodzie gry. Prototyp: artefakt [Karta postaci: format i prot
 | Miara | **giermek: 264 px** od czubka głowy do podeszwy (y 106–370) |
 | Zapas u góry | **y 0–24** to samo tło; gra może je uciąć (układ poziomy, karta wroga) |
 | Oś postaci | giermek x ≈ 80 (oręż stoi obok przy pniu); NPC, wrogowie i zwierzęta **x = 108** (środek) |
-| Zwrot | jak w arkuszu stylu: ¾ w prawo od widza |
+| Zwrot | ¾ w lewo od widza, postać praworęczna: broń w jej prawej ręce (po lewej stronie obrazu), tarcza na lewym ramieniu. Gotowego obrazu nie odbijamy, bo robi się leworęczny |
 
 Formaty 1:1, 4:3 i 16:9 nie są formatami kart. 16:9 i 21:9 zostają tylko dla arkuszy z kilkoma postaciami
 w rzędzie (szkic, porównanie skali), a karty i tak z nich wycinamy do 9:16.
@@ -68,7 +68,7 @@ w 2K albo jako szkic do oceny wyglądu.
 
 Zdanie do doklejenia na końcu promptu na postać (po angielsku, jak reszta promptów):
 
-> Portrait 9:16 image. One character, full body, standing upright, the whole figure visible from the top of the head (and weapon) to the soles, feet near the bottom edge. Turned three-quarters to the viewer's right, like the characters in the style sheet. Flat plain gray background (#9A9A9A), no ground, no shadow, no other objects. A clear, continuous dark outline around the character and the weapon. The same pixel-art style and pixel size as the style sheet, light from the upper left, hard pixel edges, no anti-aliasing.
+> Portrait 9:16 image. One character, full body, standing upright, the whole figure visible from the top of the head (and weapon) to the soles, feet near the bottom edge. Turned three-quarters to the viewer's left. Right-handed: any weapon is in the character's own right hand, on the LEFT side of the image; any shield is on the left arm, on the RIGHT side of the image. Flat plain gray background (#9A9A9A), no ground, no shadow, no other objects. A clear, continuous dark outline around the character and the weapon. The same pixel-art style and pixel size as the style sheet, light from the upper left, hard pixel edges, no anti-aliasing.
 
 Zdanie do promptu na tło:
 
