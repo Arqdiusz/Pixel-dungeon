@@ -11,6 +11,22 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v74.0 — Karta Dobromira w prologu, sloty Rękawice i Buty ✅
+
+**Data:** 2026-12-24
+
+Do śmierci Dobromira Ekwipunek pokazuje jego sylwetkę (po wilkach ranną) i rzeczy: miecz, Tarczę Rodu, sztylet, hełm, zbroję, rękawice z karwaszami i nogawice kolcze z trzewikami, a także juki i księgę. Rzeczy mają te same premie co później u giermka, ale baza Dobromira jest o tyle niższa, więc razem ma dokładnie tyle co wcześniej. Sakwa giermka stoi niżej jako „Niesie Zbyszko”; pas z flaszkami w prologu jest nieczynny. Prowiant zjedzony w prologu leczy Dobromira, nie giermka. Po śmierci mistrza wraca Zbyszko ze swoimi rzeczami. W starszych zapisach z prologu Dobromir dostaje te rzeczy przy wczytaniu.
+
+Sloty ubioru zgodnie z ustaleniami karty giermka: Głowa, Tors, Rękawice, Buty. Slotu Nogi już nie ma, bo buty są razem ze spodniami. Zbyszko zaczyna w „Znoszonych portkach i trzewikach”, a rękawice bez palców wypadają ze zbójów, dają staminę i parowanie i widać je na postaci. Spodnie ze starych zapisów przechodzą w buty z tymi samymi cechami, a założone dodają swoje cechy do noszonych butów. Zestawy, rozbiórka i poziom 2 u rzemieślników są dostosowane.
+
+Sloty jak gabloty (wzór Arka): broń leży duża po skosie, głowicą w prawym górnym rogu, a ostrze albo drzewce zanika. Tors pokazuje górę stroju, Buty dół nogawek i też zanikają na brzegu. Za rzeczą jest ciepłe światło, ramka ma złote romby na rogach, a numer rzadkości stoi z lewej.
+
+Karta przedmiotu C działa też dla rzeczy Dobromira, tylko do oglądania.
+
+Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szerokości), krótsze i niższe wiersze ataków. Przyciski na szerokość napisu. W pionie niższe kafle cech i ataków.
+
+---
+
 ## v73.0 — Maruderzy spod palisady ✅
 - Nowe zadanie u Radosza po „Zupie dla strażnicy”: trzej ludzie Brunona siedzą przy ognisku pod starą palisadą, na wschód od strażnicy. Kto zaczepi jednego, walczy ze wszystkimi. 60 EXP oraz siekiera, miecz, mosiądz ×2, płótno ×2 i 15 monet.
 - Przy ognisku zostaje młody Wróbel. Możesz oddać go pod sąd (sława +2, 10 monet), puścić (zdradzi, kto ma tarczę Pana Dobromira) albo zabić (sława −1, Radosz przestaje żartować).

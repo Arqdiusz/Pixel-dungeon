@@ -25,10 +25,10 @@
     'left:buckler': Z('gniewosz', { zelazo: 1 }), 'left:round': Z('gniewosz', { zelazo: 1, skora: 1 }), 'left:kite': Z('gniewosz', { zelazo: 1, skora: 1 }), 'left:heater': Z('gniewosz', { zelazo: 2, skora: 1 }),
     'helm:coif': Z('gniewosz', { zelazo: 2 }), 'helm:nasal': Z('gniewosz', { zelazo: 2 }), 'helm:kettle': Z('gniewosz', { zelazo: 1, stal: 1 }), 'helm:great': Z('gniewosz', { zelazo: 1, stal: 1 }),
     'armor:mail': Z('gniewosz', { zelazo: 3 }), 'armor:plate': Z('gniewosz', { zelazo: 2, stal: 1 }),
-    'pants:chausses': Z('gniewosz', { zelazo: 2 }), 'pants:plate': Z('gniewosz', { zelazo: 2 }), 'boots:steel': Z('gniewosz', { zelazo: 2 }),
+    'boots:steel': Z('gniewosz', { zelazo: 2 }),
     'helm:hood': Z('c3', { plotno: 1 }), 'helm:cap': Z('c3', { plotno: 1 }), 'armor:shirt': Z('c3', { plotno: 2 }), 'armor:tunic': Z('c3', { plotno: 2 }), 'armor:gambeson': Z('c3', { plotno: 3 }),
-    'pants:linen': Z('c3', { plotno: 1 }), 'pants:worn': Z('c3', { plotno: 1 }), 'pants:quilt': Z('c3', { plotno: 2 }), 'boots:lapcie': Z('c3', { plotno: 1 }), 'belt:rope': Z('c3', { plotno: 1 }),
-    'armor:leather': Z('hunter', { skora: 2 }), 'pants:leather': Z('hunter', { skora: 1 }), 'boots:shoes': Z('hunter', { skora: 1 }), 'boots:boots': Z('hunter', { skora: 1 }),
+    'boots:lapcie': Z('c3', { plotno: 1 }), 'belt:rope': Z('c3', { plotno: 1 }),
+    'armor:leather': Z('hunter', { skora: 2 }), 'gloves:work': Z('hunter', { skora: 1 }), 'boots:shoes': Z('hunter', { skora: 1 }), 'boots:boots': Z('hunter', { skora: 1 }),
     'boots:riding': Z('hunter', { skora: 2 }), 'boots:fur': Z('hunter', { skora: 2 }), 'belt:leather': Z('hunter', { skora: 1 }), 'belt:soldier': Z('hunter', { skora: 1, mosiadz: 1 }),
   };
   const przepis = (it) => (it && it.kind === 'gear' && !it.uniq && ROZBIORKA[it.slot + ':' + it.base]) || null;

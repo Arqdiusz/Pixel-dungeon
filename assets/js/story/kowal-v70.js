@@ -19,7 +19,7 @@
     left: { buckler: TARCZA, round: TARCZA, kite: TARCZA, heater: TARCZA },
     helm: { hood: PORTKI, cap: SKORA, coif: HELM, nasal: HELM, kettle: HELM, great: HELM },
     armor: { shirt: SZATA, tunic: SZATA, gambeson: SZATA, leather: SKORZNIA, mail: PLYTA, plate: PLYTA },
-    pants: { linen: PORTKI, worn: PORTKI, quilt: PORTKI, leather: SKORA, chausses: OKUTE, plate: OKUTE },
+    gloves: { work: SKORA },
     boots: { shoes: SKORA, boots: SKORA, riding: SKORA, fur: SKORA, steel: OKUTE },
   };
   const koszt = (it) => (it && it.kind === 'gear' && !it.uniq && !it.ulep && !it.cudzy && (KOSZT[it.slot] || {})[it.base]) || null;

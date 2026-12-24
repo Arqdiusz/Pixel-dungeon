@@ -190,6 +190,47 @@ def run():
                 f"Start prologu ({prolog})",
             )
 
+            # 5b. Karta Dobromira w prologu i powrót do giermka po jego śmierci (dobromir-v62.js)
+            karta = frame2.evaluate(
+                """(() => {
+                  const cechy = () => [total('hp'), total('sta'), total('str'), total('regen'), parryChance(hero())].join();
+                  const nowe = cechy(), eqGiermka = JSON.stringify(S.p.eq);
+                  // zapis z prologu sprzed v62: bez rzeczy i premii Dobromira
+                  const m = S.master;
+                  delete m.rzeczy62; m.base = { hp: 110, sta: 90, power: 0, str: 18, regen: 8 }; m.parryBase = 35; m.hp = 61;
+                  m.eq = { weapon: { kind: 'gear', slot: 'weapon', name: 'Miecz Dobromira', rarity: 2, stats: {} } };
+                  upgradeState33(S); upgradeState33(S);
+                  const stary = cechy() + '/' + m.hp;
+                  S.scene = null; closeDialog(); panel('gear');
+                  const opisy = () => [...document.querySelectorAll('#dialogBody .board40 .fr40')].map(b => b.getAttribute('aria-label')).join('; ');
+                  const prolog = opisy(), pusty = document.querySelectorAll('#dialogBody .board40 .fr40.empty').length;
+                  const lalka = document.querySelector('.lalka61').innerHTML.includes('postacie/dobromir');
+                  closeDialog();
+                  S.scene = { kind: 'farewell', step: 1 };
+                  const bezZmian = JSON.stringify(S.p.eq) === eqGiermka;
+                  applyFarewell(); S.scene = null; S.flags.wybor60 = 1; closeDialog(); panel('gear');
+                  const po = opisy(), lalkaPo = document.querySelector('.lalka61').innerHTML.includes('giermek/');
+                  closeDialog(); panel('character');
+                  const imie = document.querySelector('.imie61').textContent;
+                  closeDialog();
+                  return { nowe, stary, prolog, pusty, lalka, bezZmian, po, lalkaPo, imie };
+                })()"""
+            )
+            check(
+                karta["nowe"] == "110,90,18,8,35" and karta["stary"] == "110,90,18,8,35/61",
+                f"Prolog: cechy Dobromira bez zmian, także w starym zapisie ({karta['nowe']}; {karta['stary']})",
+            )
+            check(
+                karta["lalka"] and karta["pusty"] == 0 and "Miecz Pana Dobromira" in karta["prolog"]
+                and "Tarcza Rodu Dobromira" in karta["prolog"],
+                "Prolog: Ekwipunek pokazuje rzeczy Dobromira",
+            )
+            check(
+                karta["bezZmian"] and karta["lalkaPo"] and karta["imie"] == "Zbyszko"
+                and "Dobromira" not in karta["po"] and "Nóż" in karta["po"],
+                f"Po śmierci Dobromira wraca Zbyszko ze swoimi rzeczami ({karta['po']})",
+            )
+
             # Nowa gra we wsi do testów walki, rozmowy, obozu i ekwipunku.
             frame2.evaluate("start(true)")
             page.wait_for_timeout(400)
@@ -375,7 +416,7 @@ def run():
             # 9. Ekwipunek: zdjęcie części rynsztunku do sakwy i ponowne założenie
             #    (rynsztunek startowy jest losowy, więc bierzemy pierwszy zajęty slot)
             slot = f.evaluate(
-                "['left', 'armor', 'pants', 'boots', 'helm'].find(k => S.p.eq[k])"
+                "['left', 'armor', 'gloves', 'boots', 'helm'].find(k => S.p.eq[k])"
             )
             check(slot is not None, f"Ekwipunek: jest założona część rynsztunku ({slot})")
             if slot:
@@ -404,6 +445,25 @@ def run():
                 eq2 = f.evaluate(f"S.p.eq['{slot}'] ? S.p.eq['{slot}'].name : null")
                 check(eq2 == item0, f"Ekwipunek: „{item0}” założony z powrotem ({eq2})")
                 f.evaluate("try { closeDialog(); } catch (e) {}")
+
+            # 9a. Zapis sprzed v67: slot „Nogi” znika, spodnie przechodzą w buty z tymi samymi cechami
+            nogi = f.evaluate(
+                """(() => {
+                  const sp = (o) => ({ kind: 'gear', slot: 'pants', base: 'leather', name: 'Skórzane spodnie', rarity: 1, stats: { hp: 2, sta: 2 }, lvl: 2, str: 4, q: 0, aff: [], v40: 1, ...o });
+                  const st = JSON.parse(JSON.stringify(S));
+                  st.p.eq.boots = Items40.make('boots', 'shoes');
+                  st.p.eq.pants = sp({ base: 'worn', name: 'Znoszone portki', stats: { sta: 1 } });
+                  st.p.bag.push(sp()); st.p.juki.push(sp());
+                  upgradeState33(st); upgradeState33(st);
+                  return { pants: 'pants' in st.p.eq, but: st.p.eq.boots.name, sta: st.p.eq.boots.stats.sta,
+                           bag: st.p.bag.at(-1), juki: st.p.juki.at(-1).slot, start: S.p.eq.boots && S.p.eq.boots.name };
+                })()"""
+            )
+            check(
+                not nogi["pants"] and nogi["but"] == "Znoszone portki i trzewiki" and nogi["sta"] == 3
+                and nogi["bag"]["slot"] == "boots" and nogi["bag"]["stats"] == {"hp": 2, "sta": 2} and nogi["juki"] == "boots",
+                f"Stary zapis: spodnie przechodzą w buty bez straty cech ({nogi})",
+            )
 
             # 9b. Grafiki (grafiki-v61.js): kolejność warstw giermka, migracja nazw, wszystkie obrazy się wczytują
             graf = f.evaluate(
@@ -444,7 +504,7 @@ def run():
             slawa = f.evaluate("!!document.querySelector('#card39 .slawa49')")
             f.evaluate("Card39.close(); closeDialog()")
             check(
-                eqt["kol"] == ["weapon left podreczna", "helm armor pants boots"] and eqt["lalka"] > 3
+                eqt["kol"] == ["weapon left podreczna", "helm armor gloves boots"] and eqt["lalka"] > 3
                 and eqt["pas"] == 5 and flaszka and slawa,
                 f"Karta postaci: sloty po bokach, pas, flaszka i sława ({eqt}, {flaszka}, {slawa})",
             )

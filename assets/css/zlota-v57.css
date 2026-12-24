@@ -177,6 +177,20 @@ html.poziom .post61 .c39Tile{min-height:44px;padding:4px 10px}
 html.poziom .cechy61{gap:5px}
 /* — w poziomie sloty stoją ciasno: rzecz nie zachodzi na podpis pod spodem — */
 html.poziom body.v40 .kol61 .fr40>svg:not(.kadr61){left:0;top:0;width:100%;height:100%}
+
+/* ═══ v62: smukła karta (Postać, Ekwipunek, Chaber) jak w design/ui-zlota-kuta/ ═══ */
+.post61 .c39Tile{min-height:44px;padding:4px 10px}
+.walka61 .c39Atk{padding:5px 8px}
+.walka61 .c39Atk .c39AtkIc{width:38px;height:38px}
+.walka61.c39{gap:7px!important}
+/* — przycisk na szerokość napisu, na środku, zamiast sztaby przez całe okno — */
+body.v40 #dialogBody:has(.tabs40) .acts40{justify-content:center}
+body.v40 #dialogBody:has(.tabs40) .acts40 .b40{flex:0 1 auto;min-width:150px}
+/* — poziom: okno na środku zamiast na całą szerokość ekranu — */
+html.poziom body.v40 dialog#dialog.pz-wide:has(.tabs40){inset:0;margin:0 auto!important;width:min(724px,100vw)!important}
+html.poziom body.v40 #dialogBody:has(.tabs40) .pzCols{grid-template-columns:326px minmax(0,1fr);gap:14px}
+html.poziom body.v40 dialog#dialog.pz-wide:has(.tabs40) .pzR{padding-right:8px}
+html.poziom .post61 .c39Tile{min-height:42px;padding:3px 10px}
 /* v67: EXP na karcie postaci i znaczek poziomu, gdy czeka punkt rozwoju */
 .pasek61.exp67 .c39Bar i{background:var(--zk-ln)}
 body.v39 .lvlTag39.awans67{background:var(--zk-ln);border-color:var(--zk-ln);color:var(--zk-btx)}

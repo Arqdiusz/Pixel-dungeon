@@ -110,7 +110,7 @@ Kolory nowych postaci (od v48) są zmiennymi `--pg-…` w `assets/css/theme.css`
 ### Pan Dobromir
 
 - **Rola**: rycerz, mistrz giermka. W prologu gracz nim steruje (`S.master`, `asMaster()`). Ginie z ręki Brunona w scenie „Ostatnia przysięga” (`applyFarewell()`). Ojciec Bogny i dziadek Jagny (o tym gra mówi dopiero w linii rodziny).
-- **Statystyki** (`S.master`): poziom 6, życie 110, stamina 90, siła 18, regeneracja 8. Miecz Dobromira, Hełm weterana, Stara zbroja.
+- **Statystyki** (`S.master`): poziom 6, życie 110, stamina 90, siła 18, regeneracja 8, parowanie 35% (razem z ekwipunkiem). Rzeczy (`dobromir-v62.js`): miecz, Tarcza Rodu, sztylet, hełm, zbroja, rękawice z karwaszami, nogawice kolcze z trzewikami.
 - **Wygląd**: `HEROES.dobromir`: szeroki w barkach, lekki brzuszek, zmrużone oczy, duży nos, siwa broda. Hełm z nosalem, płyta, tarcza w herbie (złote pole).
 - **Po śmierci**: grób (kopiec pod dębem) na trakcie `road3`, flaga `S.flags.grob48`, rysunek `NPC48.grave`. Przedmioty unikatowe `sword_d`, `shield_d`, `helm_d`, `armor_d` (`items-v40.js`, `rycerz-v47.js`).
 - **Dialogi**: sceny prologu w `story.js` (`intro`, `traveller`, `wolfAmbush`, `banditIntro`, `farewell`), teksty w `design/PROLOG.md`.

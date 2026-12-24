@@ -78,7 +78,7 @@
   const _effects = effects;
   effects = function (k, a = hero()) {
     const out = _effects(k, a);
-    if (!S || a !== S.p) return out;
+    if (!S || a !== hero()) return out; // v62: je ten, kogo prowadzi gracz (w prologu Dobromir)
     const st = sat();
     if (k === 'sta' && st >= 4) {
       const base = a.base.sta + equipment('sta', a).reduce((s, e) => s + e.value, 0);
@@ -100,7 +100,7 @@
     return 'Na surowo tego nie zjesz. Przyrządź w obozie.';
   }
   function heal(part) {
-    const a = S.p, old = a.hp;
+    const a = hero(), old = a.hp;
     a.hp = Math.min(total('hp', a), a.hp + Math.max(1, Math.round(total('hp', a) * part)));
     return a.hp - old;
   }
@@ -110,7 +110,7 @@
   const SATTXT = ['', '', '', 'w walce odnawiasz 2 STA mniej na turę', 'w walce odnawiasz 3 STA mniej na turę, maks. STA −25%', 'w walce STA się nie odnawia, maks. STA −50%'];
   const satTxt = n => SATTXT[Math.min(5, n)];
   function meal(id) {
-    const m = ms(), r = R[id], a = S.p, prev = m.last;
+    const m = ms(), r = R[id], a = hero(), prev = m.last;
     if (m.sat <= 0) { m.sat = 0; m.satAt = S.minutes; }
     m.sat++;
     const sta0 = total('sta', a);
@@ -125,7 +125,7 @@
   // Wywołuje Items40.eat po zdjęciu sztuki z sakwy lub juk.
   function eatFood(k) {
     if (SNACK[k]) {
-      const a = S.p, cap = Math.ceil(total('hp', a) * .5), old = a.hp;
+      const a = hero(), cap = Math.ceil(total('hp', a) * .5), old = a.hp;
       if (a.hp < cap) a.hp = Math.min(cap, a.hp + Math.max(1, Math.round(total('hp', a) * .1)));
       log('Przekąska: ' + SNACK[k] + ', +' + (a.hp - old) + ' życia' + (a.hp >= cap ? ' (przekąska leczy najwyżej do połowy życia)' : '') + '. Bez bonusu i bez sytości.', 'heal');
       return;
