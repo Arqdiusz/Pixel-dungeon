@@ -423,7 +423,7 @@ W grze ikony przejdą przez `tools/grafiki.py` jak reszta, a kolory tła karty i
 1. ✅ v66.0 (24.12). Materiały jako przedmioty (stosy, sprzedaż, schowek), migracja `rodz.zelazo` i `hunt.skins`, rozbiórka u Gniewosza, Anny i Bartosza. Ikony.
 2. ✅ v67.0 (24.12). EXP: `S.p.xp`, progi, EXP z walki i „pierwszego razu”, kielich na EXP zamiast kamienia milowego (migracja: kto ma kamień milowy kielicha, dziś poziom 2, dostaje 100 EXP). Pasek EXP w karcie postaci (wątek karty).
 3. ✅ v69.0 (24.12). Chaber je: pokarmy, efekt w czasie, przejedzenie, nakładka paska. M5 do pierwszego karmienia; owies, sprzedaż u Wojtka i +2 maks. energii dojdą z M4.
-4. M1 (już zaplanowane w `PROLOG.md`), M12 i poziomy sprzętu (razem z wdrożeniem `OREZ.md`).
+4. ✅ v71.0 (24.12). M1, M12 i poziom 2 sprzętu. Liczby na dzisiejszych cechach (broń +1 siły i +1% parowania), wieść o czopie młyna dojdzie z M4.
 5. M2 (gotowanie przy ognisku Radosza), M3, M7.
 6. M4, M9, M10, M11.
 7. M6, M8 (Basior, talizman, proca).

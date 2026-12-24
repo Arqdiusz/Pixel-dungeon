@@ -11,6 +11,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v71.0 — Zadania Gniewosza i poziom 2 sprzętu ✅
+- Nowe zadanie „Stare graty”: Gniewosz rozbiera miecz treningowy i starą tunikę na żelazo i płótno, a potem dopasowuje broń za jedno żelazo zamiast monet. 30 EXP.
+- Nowe zadanie „Prawdziwa robota” od 3. poziomu postaci: pierwsza rzecz na poziomie 2. 10 EXP.
+- Poziom 2: 15 monet i materiał zależny od rzeczy. Broń zyskuje +1 siły i +1% parowania, reszta +2 do najwyższej premii (siła i regeneracja +1). Gniewosz robi metal, a po jego zadaniu Anna płótno i Bartosz skórę.
+- Rzecz dopasowana ma zieloną poświatę, a na poziomie 2 niebieską. Poziom widać na karcie przedmiotu.
+- Poprawka: „Wróć.” i „Dziękuję” u rzemieślników wracają do rozmowy. Od v66.0 te przyciski nic nie robiły.
+
 ## v70.0 — Nowy obóz i matowe złoto ✅
 - Okno Obóz od nowa, trzy zakładki: Odpoczynek, Gotowanie, Chaber. Stan sił stoi u góry i od razu pokazuje, co się zmieni.
 - Odpoczynek: oś najbliższych 12 godzin z ryzykiem napadu, cztery tryby (drzemka, postój, nocleg, do pełna), podgląd skutków, a po przebudzeniu podsumowanie. Gra pamięta ostatni tryb.

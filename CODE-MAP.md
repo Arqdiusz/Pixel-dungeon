@@ -259,6 +259,13 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
 
+## Gniewosz i poziom 2 sprzętu (v71)
+
+| Co | Plik |
+|---|---|
+| Koszty i premie poziomu 2, zadania „Stare graty” i „Prawdziwa robota” (`KOSZT`, `koszt`, `premia`, `ulepsz`, `opcje`, `it.ulep`, `S.flags.graty70`, `S.flags.robota70`, `window.Kowal70`) | `assets/js/story/kowal-v70.js` |
+| Dopasowanie, rozbiórka, handel, powrót do rozmowy (`dopasuj`, `wroc`, `window.Materialy66`) | `assets/js/inventory/materialy-v66.js` |
+
 ## Karmienie Chabra (v69)
 
 | Co | Plik |
