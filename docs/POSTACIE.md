@@ -72,7 +72,7 @@ Jedno pole służy trzem celom: statystykom wroga (`TYPES`), kolorowi figurki (`
 | −1 | bohater (Giermek) w rozmowach |
 | 0–5 | typy wrogów z `TYPES` (rozdz. 5) |
 | 4 | **także** kobiety NPC (Bogna, Jagna, łaziebne, Hanka, Zosia, Marysia). Na planszy rysuje je `NPC48`/wieś, statystyk nie mają |
-| 6 | strażnik (Strażnik traktu) |
+| 6 | strażnik (Radosz, Strażnik bramy) |
 | 8 | ksiądz (Mateusz) |
 | 9 | zwykły mieszkaniec (mężczyźni, Marta, Anna, Kupiec) |
 | 10 | Dobromir |
@@ -241,11 +241,11 @@ Wieś: lista `V.NPCS` w `village-v41.js` (pozycje na mapie 48×48) plus `NPC` w 
 | Anna, tkaczka (`c3`) | wieś | 9 | portret Kupca | Kwestia domyślna, ogródek (zbieractwo). |
 | Janek, wędrowiec (`c1`) | wieś | 9 | portret Kupca | Plotka o Brunonie i kościele. |
 | Wojtek, stajenny (`c2`) | wieś | 9 | portret Kupca | Zadanie „Koń to nie wóz” (`chaber-v69.js`): trzy jabłka i nauka karmienia. Potem rada o szarży Chabra. |
-| Stach, rolnik (`stach`) | wieś | 9 | `H.stach`: barczysty, broda, słomkowy kapelusz, widły | Kwestia o dziku w kapuście. Wzorzec męskiej sylwetki w edytorze v2. |
+| Stach, rolnik (`stach`) | wieś | 9 | `H.stach`: barczysty, broda, słomkowy kapelusz, widły | Zadanie „Dzik w kapuście”, potem sprzedaje warzywa (`stach-v72.js`). Wzorzec męskiej sylwetki w edytorze v2. |
 | Olek (`olek`) | wieś | 9 | `H.olek`: chudy chłopak, piegi, zmartwiona mina | „Ja tu tylko przechodzę.” Planowany winowajca w zadaniu z ulami Marty (`design/ZADANIA.md`). |
 | Jakub Bednarz (`jakub`) | wieś | 9 | `H.jakub`: krępy, broda, fartuch, młotek | Kwestia o beczkach. |
 | Bartosz, łowczy (`hunter`) | las, chata | 9 | portret Kupca | Uczy polowania (daje łuk), przepisy myśliwskie (`Meals44.npcOptions('hunter')`), skóry do zbroi w kroku 5. `forage-v43.js`. |
-| Strażnik traktu (`guard`) | strażnica | 6 | losowy zbój w hełmie z nosalem | Kwestia domyślna. |
+| Radosz, strażnik traktu (`guard`) | strażnica | 6 | losowy zbój w hełmie z nosalem (tymczasowy) | Zadanie „Zupa dla strażnicy”: zupa i gulasz przy jego ognisku, potem miska raz dziennie. Żołnierz spod Głogowa, mówi krótko i z humorem. `radosz-v72.js`. |
 | Młynarz Roch (`miller`) | stary młyn | 9 | portret Kupca | Kwestia domyślna. |
 | Pasterz (`shepherd`) | południowe łąki | 9 | portret Kupca | Kwestia domyślna. |
 | Gerard, sukiennik (`gerard68`) | wieś (północne wyjście) albo plac pod bramą zamku | 9 | `HEROES.gerard68`: wariant Kupca z pełną brodą (tymczasowy) | „Wóz do zamku” (`trakt-v68.js`): prosi o przejazd przodem, płaci do wyboru, potem sprzedaje płótno i skóry. Spokojny, bez straży. |

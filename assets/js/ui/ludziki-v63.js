@@ -247,12 +247,13 @@ const NPC = { priest: 'ksiadz', merchant: 'kupiec', wojciech60: 'kupiec', c0: 'm
 const BRON = { palka: 'kolek', siekiera: 'pniak', kord: 'szczurek', wlocznia: 'dlugi' };
 const TYP = { '-1': 'giermek', 0: 'kolek', 1: 'szczurek', 2: 'dlugi', 4: 'koscielny', 5: 'brunon', 6: 'straznik', 7: 'chlop', 8: 'ksiadz', 9: 'mieszczanin', 10: 'dobromir' };
 const suma = s => [...String(s)].reduce((a, b) => (a * 31 + b.charCodeAt(0)) >>> 0, 7);
+const ZWIERZ = { bear: 'niedzwiedz', boar: 'dzik' }; // TYPES[].beast → ludzik
 const wilczy = t => t === 3 || !!(TYPES[t] && TYPES[t].beast === 'wolf');
 function kto(a) {
   if (a.controlled || a.id === 'squire') return TYP[a.type] || 'giermek';
   // Typ NPC (6 strażnik, 9 mieszczanin…) to inna numeracja niż TYPES wrogów, a wróg zawsze ma życie.
   if (a.hp === undefined) return NPC[a.id] || (dane().L[a.id] ? a.id : TYP[a.type] || 'chlop');
-  if (TYPES[a.type] && TYPES[a.type].beast === 'bear') return 'niedzwiedz';
+  if (TYPES[a.type] && ZWIERZ[TYPES[a.type].beast]) return ZWIERZ[TYPES[a.type].beast];
   if (TYPES[a.type] && TYPES[a.type].ludzik) return TYPES[a.type].ludzik;
   if (wilczy(a.type)) return a.type !== 3 ? 'basior' : suma(a.id) % 3 === 0 ? 'wadera' : 'wilk';
   if (a.type >= 0 && a.type <= 5 && a.hp !== undefined) return BRON[a.bron] || TYP[a.type];
@@ -289,7 +290,7 @@ function znacznik(c, x, y, stan) {
 horseDraw = function (c, x, y, scale = 1, dir = 'right', phase = 0) { kon(c, x, y + 14 * scale, 'chaber', dir, phase ? nrKlatki(phase) : null, null, false, scale) };
 little = function (c, x, y, type = -1, mount = false, dir = 'down', phase = 0) {
   const f = nrKlatki(phase);
-  if (TYPES[type] && TYPES[type].beast === 'bear') return zwierz(c, x, y + 10, 'niedzwiedz', phase ? f : null, dir === 'left');
+  if (TYPES[type] && ZWIERZ[TYPES[type].beast]) return zwierz(c, x, y + 10, ZWIERZ[TYPES[type].beast], phase ? f : null, dir === 'left');
   if (wilczy(type)) return zwierz(c, x, y + 10, type === 3 ? 'wilk' : 'basior', phase ? f : null, dir === 'left');
   const k = TYP[type] || 'chlop';
   if (mount) kon(c, x, y + 10, 'chaber', dir, phase ? f : null, k); else czlowiek(c, x, y + 10, k, dir, f);
