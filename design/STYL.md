@@ -66,3 +66,8 @@ Stopa budynku jest ciemniejsza (`rgba(30,18,6,.12)`) i zablokowana. Pas pod okap
   - `arsenal-i-ekwipunek.html`: broń, tarcze, hełmy i pancerze.
   - `karta-przeciwnika.html`: układ karty wroga (wersja C2, przyjęta do gry).
 - Artefakty w sieci są prywatne, otwierają się tylko u autora. Obowiązują kopie w repozytorium. Kod gry, który z nich korzysta: `assets/js/chars-v39.js` (postacie), `assets/js/eq-v40.js` i `items-v40.js` (ekwipunek).
+
+## Ręce i zwrot postaci (Arek, 24.12.2026)
+- Wszystkie postacie są praworęczne: broń w prawej ręce, tarcza na lewym ramieniu.
+- Karty postaci i wrogów są zawsze zwrócone w lewo. Obrazu z bronią nie odbijamy w lustrze; leworęczne poprawia `design/wrogowie/skrypty/praworeczni.py`.
+- Ludziki na mapie mają osobny układ broni dla marszu w lewo i w prawo.

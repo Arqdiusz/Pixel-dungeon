@@ -6,53 +6,45 @@ function nowe(D, K) {
   const { grid, dk, weapon, CX, BASE } = D;
   const SK = K('skora'), SK2 = K('skora-ciemna'), OL = K('obrys'), ST = K('stal'), STD = K('stal2'), LEN = K('jagna-trim');
 
-  /* Broń w dłoni, zawsze po stronie marszu (z prawej; lewa strona to odbicie):
-   * 'jedna' = łokieć zgięty, broń skosem w górę i do przodu; 'dwie' = drzewce oburącz skosem przed ciałem, głowica z przodu;
-   * 'pion' = drzewce oparte o ziemię, dłoń w połowie.
-   * x0…x1 = tułów, by = jego górny rząd, bh = wysokość, tyl = widok zza pleców (tułów zasłania drzewce). */
-  const NOSI = { miecz: 'jedna', kord: 'jedna', noz: 'jedna', palka: 'jedna', buzdygan: 'jedna', siekiera: 'jedna', proca: 'jedna', mlot: 'dwie', topor: 'dwie', cep: 'dwie', wlocznia: 'pion', kij: 'pion' };
-  const DR = K('drewno'), KL = K('klinga'), KJ = K('klinga-jasna'), ZL = K('zloto');
-  function bron(r, k, { x0, x1, by, bh, bob, tyl, rekaw }) {
-    const n = NOSI[k], ax = x1 + 1, hy = by + 2;
-    if (n === 'dwie') {
-      const JD = K('sznur'), N = x1 - x0 + 3 + (k === 'cep' ? 1 : 0), px = i => x0 - 1 + i, py = i => by + bh - i, X = px(N), Y = py(N);
-      for (let i = 0; i <= N; i++) if (!tyl || px(i) < x0 || px(i) > x1) r(px(i), py(i), 1, 1, JD);
-      r(ax, by, 1, 1, rekaw); r(x0 - 1, by, 1, bh - 2, rekaw);
-      if (!tyl) { r(x0 - 1, by + bh - 2, 1, 1, rekaw); r(px(1), py(1), 1, 1, SK); const m = x1 - x0 + 1; r(px(m), py(m), 1, 1, SK); r(px(m) + 1, py(m), 1, 1, rekaw) }
-      if (k === 'mlot') { r(X - 1, Y - 3, 4, 3, STD); r(X - 1, Y - 3, 4, 1, ST); r(X + 2, Y - 2, 1, 2, dk(STD, .8)) }
-      if (k === 'topor') { r(X, Y - 2, 1, 2, JD); r(X + 1, Y - 2, 1, 2, ST); r(X + 2, Y - 3, 1, 4, KJ); r(X + 1, Y + 1, 1, 1, KJ) }
-      if (k === 'cep') { r(X, Y - 1, 1, 1, JD); r(X + 1, Y - 1, 1, 1, STD); r(X + 2, Y, 1, 4, K('palka')) }
+  /* Broń w dłoni. Wszyscy są praworęczni. Siatka zawsze idzie w prawo (lewa strona to odbicie siatki), więc o ręce decyduje kierunek:
+   *   w prawo do widza i w lewo od widza: prawa ręka jest z tyłu siatki (kolumna x0-1), tarcza z przodu;
+   *   w lewo do widza i w prawo od widza: prawa ręka jest z przodu siatki (kolumna x1+1), tarcza z tyłu.
+   * przod = prawa ręka jest z przodu siatki. Broń idzie z dłoni skosem 45° w górę i do przodu, jak na kartach postaci.
+   * 'dwie' = drzewce oburącz: jedna dłoń przy biodrze, druga przy piersi, głowica z przodu; 'pion' = kij oparty o ziemię.
+   * x0…x1 = tułów, by = jego górny rząd, bh = wysokość, tyl = widok zza pleców (tułów zasłania broń trzymaną przed sobą). */
+  const NOSI = { miecz: 'jedna', kord: 'jedna', noz: 'jedna', palka: 'jedna', buzdygan: 'jedna', siekiera: 'jedna', proca: 'jedna', mlot: 'dwie', topor: 'dwie', cep: 'dwie', wlocznia: 'dwie', kij: 'pion' };
+  const DR = K('drewno'), JD = K('sznur'), KL = K('klinga'), KJ = K('klinga-jasna'), ZL = K('zloto'), PA = K('palka'), JC = dk(K('sznur'), .62);
+  function bron(r, k, { x0, x1, by, bh, bob, tyl, rekaw, przod }) {
+    const n = NOSI[k];
+    if (n === 'pion') {
+      const X = przod ? x1 + 2 : x0 - 2, a = przod ? x1 + 1 : x0 - 1;
+      r(X, by - 3, 1, BASE - 1 + bob - by + 3, DR); r(a, by, 1, 3, rekaw); r(X, by + 2, 1, 1, SK);
       return;
     }
-    // ręka zgięta w łokciu
-    r(ax, by, 1, 3, rekaw);
-    const X = ax + 1, d = (i, j, kol, w = 1, h = 1) => r(X + i, hy + j, w, h, kol);
-    if (n === 'pion') {
-      const gora = k === 'wlocznia' ? hy - 8 : hy - 5;
-      r(X, gora, 1, BASE - 1 + bob - gora, DR);
-      if (k === 'wlocznia') { r(X, gora - 2, 1, 2, K('grot')); r(X, gora, 1, 1, STD) }
+    // początek (dłoń) i punkty na skosie; za plecami widać tylko to, co wystaje poza tułów
+    const dwie = n === 'dwie', hx = dwie ? x0 : przod ? x1 + 1 : x0, hy = dwie ? by + bh - 1 : przod ? by + 2 : by + bh - 1;
+    const p = (i, kol, dx = 0, dy = 0, w = 1, h = 1) => { for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) { const x = hx + i + dx + a, y = hy - i + dy + b; if (!(tyl && x <= x1 && x >= x0 - 1 && y >= by - 3)) r(x, y, 1, 1, kol) } };
+    const m = x1 - x0; // tyle kroków skosu przechodzi przez tułów
+    if (!dwie && przod) { r(x1 + 1, by, 1, 2, rekaw) }
+    if (k === 'miecz') { for (let i = 2; i < 6; i++) { p(i, ST, 0, 1); p(i, i === 5 ? KJ : KL) } p(1, ZL, -1, -1); p(1, ZL); p(1, ZL, 1, 1) }
+    if (k === 'kord') { for (let i = 2; i < 5; i++) { p(i, ST, 0, 1); p(i, i === 4 ? KJ : KL) } p(1, STD); p(1, STD, 1, 1) }
+    if (k === 'noz') { p(1, DR); p(2, KL); p(3, KJ) }
+    if (k === 'palka') { p(1, JC); p(2, JC); for (let i = 3; i < 6; i++) { p(i, JC, 0, 1); p(i, JD) } p(5, JD, 0, 1); p(3, ST, 0, 1); p(5, ST) }
+    if (k === 'buzdygan') { for (let i = 1; i < 4; i++) { p(i, JC, 0, 1); p(i, JD) } p(4, STD, 0, -1, 2, 2); p(4, ST, 0, -2); p(4, ST, 2, 0); p(4, KL, 0, -1) }
+    if (k === 'siekiera') { for (let i = 1; i < 5; i++) { p(i, JC, 0, 1); p(i, JD) } p(4, ST, 1, 0); p(4, KJ, 1, 1); p(4, KJ, 2, 0); p(4, KJ, 2, -1) }
+    if (k === 'proca') { p(1, JD); p(2, JD); p(3, JD); p(4, DR, 0, -1, 2, 2); p(4, ST, 1, -1) }
+    if (dwie) {
+      const N = m + (k === 'wlocznia' ? 6 : k === 'cep' ? 4 : 3);
+      for (let i = k === 'wlocznia' ? -2 : -1; i <= N; i++) { if (i < N) p(i, JC, 1, 0); p(i, JD) } // jaśniejszy grzbiet, ciemny spód: drzewce nie rozpada się na kropki
+      if (k === 'wlocznia') { p(N, STD); p(N + 1, KL); p(N + 2, KJ); p(N + 1, ST, 0, 1) }
+      if (k === 'mlot') { p(N, STD, -1, -2, 4, 3); p(N, ST, -1, -2, 4, 1); p(N, dk(STD, .8), 2, -1, 1, 2) }
+      if (k === 'topor') { p(N, ST, 1, 0, 1, 2); p(N, KJ, 2, -1, 1, 4); p(N, KJ, 1, 2) }
+      if (k === 'cep') { p(N, STD, 1, 0); p(N, PA, 2, 1, 1, 4) }
+      r(x0 - 1, by, 1, bh - 1, rekaw); r(x1 + 1, by, 1, 1, rekaw);
+      if (!tyl) { r(x0, by + bh - 1, 1, 1, SK); r(x1 + 1, by + bh - 2 - m, 1, 1, SK); r(x1 + 1, by + bh - 1 - m, 1, 1, rekaw) } else r(x1 + 1, by + 1, 1, 1, SK);
+      return;
     }
-    if (k === 'miecz') { d(-1, -1, ZL, 3); d(0, -3, ST, 1, 2); d(0, -2, KL); d(1, -5, ST, 1, 1); d(1, -4, KL, 1, 2); d(2, -5, KL); d(2, -6, KJ) }
-    if (k === 'kord') { d(-1, -1, STD, 3); d(0, -3, ST); d(0, -2, KL); d(1, -4, KL, 1, 2); d(2, -5, KJ) }
-    if (k === 'noz') { d(0, -1, DR); d(1, -2, KL); d(1, -3, KJ) }
-    if (k === 'palka') { d(0, -2, K('palka'), 1, 2); d(1, -3, K('palka')); d(1, -5, K('palka'), 2, 2); d(2, -6, K('palka')); d(2, -4, ST); d(1, -5, dk(K('sznur'), .85)) }
-    if (k === 'buzdygan') { d(0, -2, DR, 1, 2); d(1, -3, DR); d(0, -5, STD, 3, 2); d(1, -6, ST); d(1, -5, ST); d(3, -5, ST) }
-    if (k === 'siekiera') { d(0, -2, DR, 1, 2); d(1, -5, DR, 1, 3); d(2, -5, ST, 1, 2); d(3, -5, KJ, 1, 3) }
-    if (k === 'proca') { const L = K('sznur'); d(0, -1, L); d(1, -2, L); d(1, -3, L); d(2, -5, DR, 2, 2); d(3, -5, ST) } // zakręcona w górze, z kamieniem
-    d(0, 0, SK);
-  }
-  /* Dzisiejszy ludzik (przód, bok, tył) z nowym chwytem. */
-  function prosty(c, dir, f) {
-    if (c.dress) return kobieta(c, dir, f);
-    if (!c.w) return D.person(c, dir, f);
-    const g = D.person({ ...c, w: null }, dir, f), r = g.r, bob = f % 2 ? -1 : 0, bok = dir === 'side', B = !!c.big, bh = B ? 5 : 4, by = BASE - 4 - bh + bob;
-    const rekaw = c.bare ? SK : c.sleeve || (c.helm ? STD : dk(c.top, .82)), x1 = bok ? CX + (B ? 2 : 0) : CX + (B ? 2 : 1), x0 = bok ? CX - (B ? 2 : 1) : CX - (B ? 2 : 1), dwie = NOSI[c.w] === 'dwie';
-    if (bok) { // ręka z person() leży na tułowiu: zamaluj i narysuj zgiętą
-      if (B) { r(x0, by, 5, 4, c.top); r(x0, by + 1, 5, 1, ST) } else { r(CX + 1, by + 3, 1, 1, null); r(CX - 1, by + 1, 2, 2, c.top); r(CX - 1, by + 3, 2, 1, c.trim || (c.rope ? K('sznur') : dk(c.top, .55))) }
-      if (c.shield) { r(CX - 3, by + 1, 3, 4, K('granat')); r(CX - 2, by + 2, 1, 2, ZL) }
-    } else { r(x1 + 1, by, 1, bh, null); if (dwie) r(x0 - 1, by, 1, bh, null) }
-    bron(r, c.w, { x0, x1, by, bh, bob, tyl: dir === 'up', rekaw });
-    return g;
+    if (!przod && !tyl) { r(x0 - 1, by, 1, bh - 1, rekaw); r(x0, by + bh - 1, 1, 1, SK) } else if (!przod) { r(x0 - 1, by, 1, bh - 1, rekaw) } else r(hx, hy, 1, 1, SK);
   }
 
   function skos(c, f, tyl, duzy, o = {}) {
@@ -70,8 +62,9 @@ function nowe(D, K) {
     const [dalD, dalW] = [[1, 0], [1, 1], [1, 0], [2, -1]][f], [bliD, bliW] = [[0, 0], [0, -1], [0, 0], [0, 1]][f];
     if (jazda) { /* nogi rysuje kon34 */ } else if (tyl) { noga(x0, dalD, dalW, l2); noga(x1 - nw + 1, bliD, bliW, c.legs) } else { noga(x1 - nw + 1, dalD, dalW, l2); noga(x0, bliD, bliW, c.legs) }
     // tułów: jasna strona od przodu, ciemna krawędź z tyłu
-    const nosi = !jazda && !o.bezBroni && !o.stara && NOSI[c.w];
-    if (!nosi) { r(x1 + 1, by + 1, 1, bh - 2, dk(sl, .72)); r(x1 + 1, by + bh - 2 + (f === 1 ? -1 : 0), 1, 1, tyl ? dk(SK, .8) : SK2) }
+    const nosi = !jazda && !o.bezBroni && NOSI[c.w], przod = !!o.lewo !== !!tyl; // przod: prawa ręka po stronie marszu
+    const wPrzodzie = nosi && (nosi === 'dwie' || przod), wTyle = nosi && (nosi === 'dwie' || !przod);
+    if (!wPrzodzie) { r(x1 + 1, by + 1, 1, bh - 2, dk(sl, .72)); r(x1 + 1, by + bh - 2 + (f === 1 ? -1 : 0), 1, 1, tyl ? dk(SK, .8) : SK2) }
     r(x0, by, bw, bh, c.top); r(x0, by + 1, 1, bh - 1, dk(c.top, .8));
     if (!jazda && (c.robe || c.long)) { const n = c.long ? 1 : 3; r(x0, by + bh, bw, n, c.top); r(x0, by + bh, 1, n, dk(c.top, .8)); if (c.robe) r(x0 - (f === 1 ? 1 : 0), by + bh + 1, bw + 1, 2, dk(c.top, .88)) }
     const os = x1 - 1; // oś przodu przesunięta w stronę marszu
@@ -85,7 +78,7 @@ function nowe(D, K) {
     if (c.collar) r(x0, by, bw, 1, c.collar);
     // bliższa ręka zachodzi na bok
     const mach = f === 1 ? -1 : f === 3 ? 1 : 0, rx = x0 - 1;
-    if (nosi !== 'dwie') { r(rx, by, 1, bh - 1, sl); if (B) r(rx, by, 2, bh - 1, sl); r(rx + (mach > 0 ? 1 : 0), by + bh - 1, 1 + B, 1, SK) }
+    if (!wTyle) { r(rx, by, 1, bh - 1, sl); if (B) r(rx, by, 2, bh - 1, sl); r(rx + (mach > 0 ? 1 : 0), by + bh - 1, 1 + B, 1, SK) }
     // głowa: włosy z tyłu, twarz przesunięta w stronę marszu
     const hx = cx - 2 + (B ? 1 : 0), hw = 4 + d, wl = c.bald ? SK : c.hair;
     r(hx, hy, hw, hh, tyl ? wl : SK); r(hx, hy, hw, 1, wl);
@@ -100,13 +93,15 @@ function nowe(D, K) {
     if (c.opaska) { r(hx, hy, hw, 1, c.opaska); r(hx, hy - 1, hw, 1, c.hair) }
     if (c.cap) { r(hx, hy - 1, hw - 1 + d, 1, c.cap); r(hx, hy, hw + (tyl ? 0 : 1), 1, dk(c.cap, .85)); if (tyl) r(hx, hy + 1, hw - 1, 1, c.cap) }
     if (c.hood) { r(hx, hy - 1, hw, 1, c.hood); r(hx, hy, hw, 1, c.hood); r(hx - 1 + d, hy, 2, hh, c.hood); if (tyl) r(hx, hy, hw, hh, c.hood) }
-    if (c.shield && !o.stara) { // na bliższym ramieniu, trójkątna
-      const x = rx - 1, y = by + 1; r(x, y, 3 + d, 3 + d, K('granat')); r(x + 1, y + 3 + d, 1 + d, 1, K('granat')); r(x, y, 1, 3 + d, dk(K('granat'), .75));
-      if (!tyl) { r(x + 1, y + 1, 1 + d, 1 + d, ZL); r(x + 1, y, 1 + d, 1, K('krzyz')) }
-    } else if (c.shield) { const x = x1, y = by + 1; r(x, y, 3, 4 + d, K('granat')); r(x + 1, y - 1, 1, 6 + d, K('granat')); r(x + 1, y + 1, 1, 2, ZL) }
-    if (c.tarcza && !tyl) { r(rx - 1, by + 1, 3, 4, c.tarcza); r(rx - 1, by + 1, 3, 1, STD); r(rx, by + 3, 1, 1, STD) }
-    if (nosi) bron(r, c.w, { x0, x1, by, bh, bob, tyl, rekaw: sl });
-    else if (c.w && !o.bezBroni && !jazda) weapon(r, c.w, rx - (['wlocznia', 'siekiera', 'mlot', 'cep', 'topor', 'kord', 'palka', 'buzdygan'].includes(c.w) ? 1 : 0), by + bh - 1, false);
+    // tarcza na lewym ramieniu, czyli zawsze po przeciwnej stronie niż broń
+    if (c.shield || (c.tarcza && nosi !== 'dwie')) {
+      const kol = c.shield ? K('granat') : c.tarcza, w = 3 + d, x = przod ? rx - 1 : x1 + (jazda ? 0 : 1), y = by + (przod ? 1 : 2);
+      r(x, y, w, w, kol);
+      if (c.shield) { r(x + 1, y - 1, w - 2, w + 2, kol); r(x, y, 1, w, dk(kol, .75)); if (!tyl && d) { r(x + 1, y, w - 2, w, ZL); r(x, y + 1, w, w - 2, ZL); r(x + 1, y + 1, w - 2, w - 2, ST) } else if (!tyl) r(x + 1, y, 1, 3, ZL), r(x + 1, y + 1, 1, 1, ST) }
+      else { r(x, y, w, 1, STD); r(x + 1, y + w, w - 2, 1, kol); if (!tyl) r(x + 1, y + 1, w - 2, 1, STD) }
+      if (tyl && !przod) r(x, y, 1, w, null), r(x, by + 1, 1, bh - 2, dk(sl, .72));
+    }
+    if (nosi) bron(r, c.w, { x0, x1, by, bh, bob, tyl, rekaw: sl, przod });
     if (c.pouch && !tyl) r(x0 + 1, by + bh - 1, 1, 2, K('sakiewka'));
     return g;
   }
@@ -196,13 +191,13 @@ function nowe(D, K) {
     if (o.tobol) { r(x0 + 1, sy - 1, 4, 6, K('juki')); r(x0 + 1, sy - 1, 4, 1, K('juki-jasne')); r(x0 + 1, sy - 3, 4, 2, K('derka')); r(x0 + 2, sy - 3, 1, 8, K('derka-rzemien')) }
     const c = o.jezdziec;
     if (c) {
-      skos(c, 0, tyl, o.duzy, { g, cx: sx + (tyl ? 3 : 2), base: sy + (tyl ? 1 : 0), jazda: 1, bezBroni: 1 });
+      skos(c, 0, tyl, o.duzy, { g, cx: sx + (tyl ? 3 : 2), base: sy + (tyl ? 1 : 0), jazda: 1, bezBroni: 1, lewo: o.lewo });
       const nx = sx + (tyl ? 4 : 2); r(nx, sy + (tyl ? 1 : 0), 2, 2, c.legs); r(nx + (tyl ? 0 : 1), sy + 2, 1, 4, c.legs); r(nx + (tyl ? 0 : 1), sy + 6, 2, 1, OL);
       if (!tyl) r(sx + 5, sy - 1, 2, 1, SI);
     } else if (!tyl) r(sx + 2, sy + 6, 1, 1, ST);
     return g;
   }
-  return { skos, kobieta, prosty, kon34 };
+  return { skos, kobieta, kon34 };
 }
 /* Wygląd kobiet według docs/POSTACIE.md; k(nazwa) = kolor --lu- */
 const KOBIETY = k => ({
