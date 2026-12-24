@@ -101,12 +101,14 @@ function budujMape(txt) {
 // ---------- malarz jednej krainy ----------
 function maluj(M, plan) {
   const { MW, MH, zone, ch } = M;
+  let ZY = null; // v84: zbiór dla wiatru (wiatr-v84.js), ustawiany tylko w trakcie M.bake()
   const land = (x, y) => x >= 0 && y >= 0 && x < MW && y < MH && zone[y][x] !== 'void';
   const isRoad = (x, y) => x >= 0 && y >= 0 && x < MW && y < MH && (zone[y][x] === 'road' || zone[y][x] === 'bridge');
   const cells = (g, x, y, fn) => { for (let j = 0; j < N4; j++) for (let i = 0; i < N4; i++) { const c = fn(x * N4 + i, y * N4 + j, i, j); if (c) R(g, x * T + i * P4, y * T + j * P4, P4, P4, c) } };
   function trawa(g, x, y) { cells(g, x, y, (u, v) => pick(C.trawa, szum(u, v, 1)));
-    for (let k = 0; k < 3; k++) { const a = hsh(x, y, 70 + k); if (a % 3) continue; const X = x * T + (a % 7) * 4, Y = y * T + ((a >>> 5) % 7) * 4; R(g, X + 1, Y, 1, 3, C['trawa-jasna']); R(g, X + 2, Y + 1, 1, 2, C['trawa-ciemna']) } }
+    for (let k = 0; k < 3; k++) { const a = hsh(x, y, 70 + k); if (a % 3) continue; const X = x * T + (a % 7) * 4, Y = y * T + ((a >>> 5) % 7) * 4; if (ZY && (!zone[y][x] || zone[y][x] === 'meadow')) ZY.kepka(x, y, X + 1, Y, 2, 2); R(g, X + 1, Y, 1, 3, C['trawa-jasna']); R(g, X + 2, Y + 1, 1, 2, C['trawa-ciemna']) } }
   function laka(g, x, y) { trawa(g, x, y); for (let i = 0; i < 5; i++) { const a = hsh(x, y, 120 + i), px = x * T + (a % 7) * 4 + 2, py = y * T + ((a >>> 5) % 7) * 4 + 2;
+    if (ZY) ZY.kepka(x, y, a % 3 ? px + 2 : px, a % 3 ? py - 2 : py, a % 3 ? 2 : 3, a % 3 ? 2 : 3, !(a % 3));
     if (a % 3) { R(g, px, py, 2, 4, C['trawa-ciemna']); R(g, px + 2, py - 2, 2, 4, C['trawa-jasna']) } else { R(g, px + 1, py + 2, 1, 3, C['trawa-ciemna']); R(g, px, py, 3, 3, C.kwiat[(a >>> 12) % 6]) } } }
   function droga(g, x, y, waska) { const rd = (a, b) => isRoad(x + a, y + b) || (zone[y + b] && zone[y + b][x + a] === 'path');
     cells(g, x, y, (u, v, i, j) => { let edge = 0; const lo = waska ? 2 : 0, hi = waska ? 5 : 7;
@@ -130,11 +132,11 @@ function maluj(M, plan) {
   function kepa(g, cx, cy, rx, ry, pal, seed) { const x0 = Math.floor((cx - rx) / P4) * P4, x1 = Math.ceil((cx + rx) / P4) * P4, y0 = Math.floor((cy - ry) / P4) * P4, y1 = Math.ceil((cy + ry) / P4) * P4;
     for (let py = y0; py < y1; py += P4) for (let px = x0; px < x1; px += P4) { const dx = (px + 2 - cx) / rx, dy = (py + 2 - cy) / ry, d = dx * dx + dy * dy, n = rr(px, py, seed);
       if (d > 1 + (n - .5) * .35) continue; let l = .62 - dx * .28 - dy * .42 + (n - .5) * .35; if (d > .72 && dy > 0) l -= .25; R(g, px, py, P4, P4, pick(pal, l)) } }
-  function drzewo(g, x, y, k, brzoza) { const r = Math.round(15 * k), cy = y - Math.round(22 * k);
+  function drzewo(g, x, y, k, brzoza) { const r = Math.round(15 * k), cy = y - Math.round(22 * k); if (ZY) ZY.drzewo(x, y, cy, r, Math.round(r * .92));
     R(g, x - r + 6, y - 6, r * 2 + 4, 8, SH_DRZ); R(g, x - r + 10, y - 2, r * 2 - 4, 4, 'rgba(16,40,20,.2)');
     R(g, x - 2, y - Math.round(10 * k), 5, Math.round(10 * k), brzoza ? C['pien-brzozy'] : C.pien); if (brzoza) R(g, x - 2, y - 6, 5, 2, C['brzoza-pasek']);
     kepa(g, x, cy, r, Math.round(r * .92), brzoza ? C.brzoza : C.dab, (x * 7 + y) | 0) }
-  function sosna(g, x, y, k = 1) { R(g, x - 8, y - 6, 24, 7, SH_DRZ); R(g, x - 2, y - 8, 4, 8, C['pien-sosny']);
+  function sosna(g, x, y, k = 1) { if (ZY) ZY.sosna(x, y, k); R(g, x - 8, y - 6, 24, 7, SH_DRZ); R(g, x - 2, y - 8, 4, 8, C['pien-sosny']);
     for (let t = 0; t < 4; t++) { const w = Math.round((24 - t * 5) * k), top = y - Math.round((14 + t * 9) * k); for (let py = top; py < top + Math.round(12 * k); py += P4) { const f = (py - top) / (12 * k), ww = Math.round(w * (.45 + .55 * f) / P4) * P4; for (let px = x - ww / 2; px < x + ww / 2; px += P4) { const l = .55 - (px - x) / w * .6 + (f > .7 ? -.25 : 0) + (rr(px | 0, py, t) - .5) * .3; R(g, Math.round(px), py, P4, P4, pick(C.sosna, l)) } } } }
   // rekwizyty
   const kamien = (g, cx, cy, rx, ry, seed) => { R(g, cx - rx + 4, cy + ry - 4, rx * 2, 6, SH); kepa(g, cx, cy, rx, ry, C.skala, seed) };
@@ -220,10 +222,10 @@ function maluj(M, plan) {
   const kopiec = (g, x, y) => { const X = x * T + 16, Y = (y + 1) * T - 6; R(g, X - 22, Y - 2, 46, 6, SH); kepa(g, X, Y - 8, 22, 10, C.kopiec, 11);
     for (let i = 0; i < 6; i++) { const a = hsh(x, y, 30 + i); kamien(g, X - 20 + i * 8, Y - 2 + (a % 3) - 1, 4, 3, a) }
     R(g, X - 2, Y - 34, 5, 26, C.deska[1]); R(g, X - 10, Y - 28, 21, 5, C.deska[2]); R(g, X - 10, Y - 28, 21, 2, C.deska[4]) };
-  function kwiatki(g, x, y, seed) { for (let i = 0; i < 7; i++) { const a = hsh(x, y, seed + i), px = x - 12 + (a % 24), py = y - 14 + ((a >>> 6) % 14); R(g, px + 1, py + 2, 1, 3, C['trawa-ciemna']); R(g, px, py, 3, 3, C.kwiat[(a >>> 12) % 6]) } }
+  function kwiatki(g, x, y, seed) { for (let i = 0; i < 7; i++) { const a = hsh(x, y, seed + i), px = x - 12 + (a % 24), py = y - 14 + ((a >>> 6) % 14); if (ZY) ZY.kepka(Math.floor(x / T), Math.floor(y / T), px, py, 3, 3, true); R(g, px + 1, py + 2, 1, 3, C['trawa-ciemna']); R(g, px, py, 3, 3, C.kwiat[(a >>> 12) % 6]) } }
   // --- układ: przeszkody + elementy w kolejności głębi ---
   const obs = [], ents = [], wBudynku = new Set(), add = (y, fn) => ents.push({ y, fn }), blok = (x, y) => obs.push({ x, y, type: 'v41k' });
-  const wozy = new Set();
+  const wozy = new Set(); const zajK = []; // v84: pola pod drzewami i rekwizytami (wiatr-v84.js)
   M.ogniska = [];
   for (const b of plan.budynki || []) { obs.push({ x: b.x, y: b.y, w: b.w, h: b.h, type: b.type, ...(b.hut43 ? { hut43: true } : {}) }); add((b.y + b.h) * T, g => BUD[b.rys](g, b));
     for (let j = 0; j < b.h; j++) for (let i = 0; i < b.w; i++) wBudynku.add((b.x + i) + ',' + (b.y + j)) }
@@ -232,11 +234,11 @@ function maluj(M, plan) {
     if (z === 'void' || z === 'water') { blok(x, y); continue }
     if (wBudynku.has(x + ',' + y)) continue;
     if (s === 'K') { M.kopiec = { x, y }; continue }
-    if (s === 'W') { blok(x, y); if (!wozy.size) { wozy.add(1); add((y + 2) * T, g => REK.W(g, x, y)) } continue }
-    if (REK[s]) { blok(x, y); if (s === 'o') obs[obs.length - 1].skala = 1; if (s === 'F') M.ogniska.push([x * T + 16, (y + 1) * T - 8]); add((y + 1) * T - (s === 'k' ? 6 : 2), g => REK[s](g, x, y)); if (s === 'M') M.kamien = { x, y }; continue }
+    if (s === 'W') { blok(x, y); zajK.push(x, y); if (!wozy.size) { wozy.add(1); add((y + 2) * T, g => REK.W(g, x, y)) } continue }
+    if (REK[s]) { blok(x, y); zajK.push(x, y); if (s === 'o') obs[obs.length - 1].skala = 1; if (s === 'F') M.ogniska.push([x * T + 16, (y + 1) * T - 8]); add((y + 1) * T - (s === 'k' ? 6 : 2), g => REK[s](g, x, y)); if (s === 'M') M.kamien = { x, y }; continue }
     if (z && z !== 'meadow') continue;
     const r = rr(x, y, 22), k = rr(x, y, 23), podDroga = isRoad(x, y + 1) || isRoad(x, y);
-    const drz = (rodz, kk) => { blok(x, y); const px = x * T + 16 + (hsh(x, y, 2) % 9) - 4, py = (y + 1) * T - 2 - (hsh(x, y, 3) % 6);
+    const drz = (rodz, kk) => { blok(x, y); zajK.push(x, y); const px = x * T + 16 + (hsh(x, y, 2) % 9) - 4, py = (y + 1) * T - 2 - (hsh(x, y, 3) % 6);
       add(py, rodz === 'sosna' ? g => sosna(g, px, py, kk) : g => drzewo(g, px, py, kk, rodz === 'brzoza')) };
     if (s === 'T') { if (!podDroga && r < .9) drz(k < .55 ? 'sosna' : k < .9 ? 'dab' : 'brzoza', .95 + k * .25); continue }
     if (s === 't') { if (r < .55) drz(k < .7 ? 'brzoza' : 'dab', .9 + k * .2); continue }
@@ -247,14 +249,15 @@ function maluj(M, plan) {
     else if (!z && !podDroga && hsh(x, y, 34) % 29 === 0) add((y + 1) * T - 4, g => kwiatki(g, x * T + 16, (y + 1) * T - 4, 50));
   }
   M.obs = obs;
-  M.bake = () => { const c = document.createElement('canvas'); c.width = MW * T; c.height = MH * T; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  M.bake = () => { ZY = M.zycie = window.Wiatr84 ? Wiatr84.zbior(MW, MH) : null;
+    if (ZY) { for (let i = 0; i < zajK.length; i += 2) ZY.zajete(zajK[i], zajK[i + 1]); for (const o of obs) if (o.type !== 'v41k') for (let j = 0; j < (o.h || 1); j++) for (let i = 0; i < (o.w || 1); i++) ZY.zajete(o.x + i, o.y + j, 4) } const c = document.createElement('canvas'); c.width = MW * T; c.height = MH * T; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
     for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { const z = zone[y][x];
       if (z === 'void') pustka(g, x, y); else if (z === 'water') woda(g, x, y); else if (z === 'field') pole(g, x, y); else if (z === 'meadow') laka(g, x, y);
       else if (z === 'bridge') most(g, x, y); else { trawa(g, x, y); if (z === 'road') droga(g, x, y, false); else if (z === 'path') droga(g, x, y, true) } }
     for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) rant(g, x, y);
     ents.slice().sort((a, b) => a.y - b.y).forEach(e => e.fn(g));
     g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,176,96,.45)'; g.fillRect(0, 0, MW * T, MH * T); g.restore();
-    return c };
+    ZY = null; return c };
   M.rysujKopiec = (g) => { if (M.kopiec) kopiec(g, M.kopiec.x, M.kopiec.y) };
   return M;
 }
@@ -300,6 +303,7 @@ const KR = {
     c.fillStyle = M.tlo; c.fillRect(xmin * T, ymin * T, (xmax - xmin + 1) * T, (ymax - ymin + 1) * T);
     const x0 = Math.max(0, xmin * T), y0 = Math.max(0, ymin * T), x1 = Math.min(M.MW * T, (xmax + 1) * T), y1 = Math.min(M.MH * T, (ymax + 1) * T);
     if (x1 > x0 && y1 > y0) c.drawImage(img, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
+    if (M.zycie && window.Wiatr84) Wiatr84.ground(c, img, M.zycie, xmin, ymin, xmax, ymax); // v84: wiatr w trawie i drzewach
     if (M.kopiec && S.prologue && S.prologue.done) {
       if (!m.obstacles.some(o => o.type === 'v41kk')) m.obstacles.push({ x: M.kopiec.x, y: M.kopiec.y, type: 'v41kk' });
       M.rysujKopiec(c);
