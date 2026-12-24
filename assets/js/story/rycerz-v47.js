@@ -12,13 +12,18 @@
   Object.assign(I.UNIQ, {
     helm_d: { slot: 'helm', draw: 'great', name: 'Hełm Pana Dobromira', weight: 'Ciężka', stats: { hp: 8, parry: 3 }, lvl: 5, str: 6, src: SRC,
       desc: 'Otwarty hełm z nosalem, pogięty i nadgryziony rdzą. Mistrz nosił go w każdej bitwie.' },
-    armor_d: { slot: 'armor', draw: 'plate', name: 'Zbroja Pana Dobromira', weight: 'Ciężka', stats: { hp: 12, parry: 2, regen: -1 }, lvl: 5, str: 7, src: SRC,
+    armor_d: { slot: 'armor', draw: 'plate', name: 'Zbroja Pana Dobromira', weight: 'Ciężka', stats: { hp: 12, parry: 2, regen: -1 }, lvl: 5, poziom: 3, str: 7, src: SRC,
       desc: 'Kolczuga z kapturem i spłowiała błękitna tunika z herbem. Pod pachą świeże rozdarcie po ciosie Brunona.' }
   });
   // v61.2: sztylet mistrza też idzie do spadku (broń podręczna; draw: 'sztylet' daje mocniejszą okazję niż nóż).
   Object.assign(I.UNIQ, {
     sztylet_d: { slot: 'podreczna', draw: 'sztylet', name: 'Sztylet Pana Dobromira', weight: 'Lekka', stats: { str: 1, parry: 3 }, lvl: 5, str: 0, src: SRC,
       desc: 'Sztylet z prostym jelcem, który mistrz nosił przy pasie. Na odsłonięty bok, nie na tarczę.' }
+  });
+  // v82: krzyżyk mistrza. Giermek zawiesza go sobie od razu, bez wymaganego poziomu.
+  Object.assign(I.UNIQ, {
+    krzyzyk_d: { slot: 'talizman', draw: 'krzyzyk', name: 'Krzyżyk Pana Dobromira', weight: 'Lekka', stats: { kon: 1, hp: 3 }, lvl: 1, str: 0, src: SRC,
+      desc: 'Drewniany krzyżyk na rzemieniu, wygładzony od palców. Mistrz dotykał go przed każdą walką.' }
   });
   I.UNIQ.sword_d.src = SRC;
   I.UNIQ.shield_d.src = SRC;
@@ -32,6 +37,10 @@
     if (Object.values(p.eq || {}).some(hit) || (p.bag || []).some(hit) || (p.juki || []).some(hit)) return true;
     return Object.values(S.maps || {}).some(m => (m.drops || []).some(d => hit(d.item)));
   }
+  function dajKrzyzyk() {
+    S.flags.krzyzyk82 = 1;
+    if (!owned('krzyzyk_d')) S.p.eq.talizman = I.makeUnique('krzyzyk_d');
+  }
   // Rzeczy mistrza do juków; gdy brak miejsca, do sakwy, a w ostateczności na ziemię obok bohatera.
   function giveMaster() {
     const lost = [];
@@ -42,6 +51,7 @@
     }
     S.flags.rycerz47 = 1;
     S.flags.sztylet61 = 1;
+    dajKrzyzyk();
     return lost;
   }
   // Broń i jedna część rynsztunku po zbirze. Broń od razu w ręce, część zakładana, jeśli to miejsce jest wolne.
@@ -62,7 +72,7 @@
     if (window.Wybor60) Wybor60.przygotuj();
     else zbirLoot();
     const lost = giveMaster();
-    log('Miecz, sztylet, hełm i zbroja mistrza jadą w jukach (od 5. poziomu). Tarczę zabrał Brunon.', 'heal');
+    log('Miecz, sztylet, hełm i zbroja mistrza jadą w jukach (od 5. poziomu). Krzyżyk nosisz na szyi. Tarczę zabrał Brunon.', 'heal');
     if (lost.length) log('Nie zmieściło się i leży obok: ' + lost.join(', ') + '.', 'miss');
   }
 
@@ -99,6 +109,11 @@
         if (!I.put('juki', it) && !I.put('bag', it)) (map().drops || (map().drops = [])).push({ x: st.p.x, y: st.p.y, item: it, dropped: true });
         log('W jukach odnajdujesz sztylet mistrza.', 'heal');
       }
+    }
+    // v82: zapis po prologu sprzed krzyżyka.
+    if (st === S && st.p && st.flags && st.flags.rycerz47 === 1 && !st.flags.krzyzyk82) {
+      dajKrzyzyk();
+      log('Na dnie juków znajdujesz drewniany krzyżyk mistrza. Zawieszasz go na szyi.', 'heal');
     }
     return r;
   });

@@ -27,9 +27,9 @@
     'armor:mail': Z('gniewosz', { zelazo: 3 }), 'armor:plate': Z('gniewosz', { zelazo: 2, stal: 1 }),
     'boots:steel': Z('gniewosz', { zelazo: 2 }),
     'helm:hood': Z('c3', { plotno: 1 }), 'helm:cap': Z('c3', { plotno: 1 }), 'armor:shirt': Z('c3', { plotno: 2 }), 'armor:tunic': Z('c3', { plotno: 2 }), 'armor:gambeson': Z('c3', { plotno: 3 }),
-    'boots:lapcie': Z('c3', { plotno: 1 }), 'belt:rope': Z('c3', { plotno: 1 }),
+    'boots:lapcie': Z('c3', { plotno: 1 }),
     'armor:leather': Z('hunter', { skora: 2 }), 'gloves:work': Z('hunter', { skora: 1 }), 'boots:shoes': Z('hunter', { skora: 1 }), 'boots:boots': Z('hunter', { skora: 1 }),
-    'boots:riding': Z('hunter', { skora: 2 }), 'boots:fur': Z('hunter', { skora: 2 }), 'belt:leather': Z('hunter', { skora: 1 }), 'belt:soldier': Z('hunter', { skora: 1, mosiadz: 1 }),
+    'boots:riding': Z('hunter', { skora: 2 }), 'boots:fur': Z('hunter', { skora: 2 }),
   };
   const przepis = (it) => (it && it.kind === 'gear' && !it.uniq && ROZBIORKA[it.slot + ':' + it.base]) || null;
   const nazwa = (k) => I.MAT[k][0].toLowerCase();

@@ -314,7 +314,7 @@ function resumeScene() {
         );
         para(
           d,
-          'Flaszki z pasa pijesz w walce bez utraty tury. Pas ma kilka miejsc na flaszki, reszta czeka w sakwie.',
+          'Flaszki z pasa pijesz w walce bez utraty tury. Przy pasie masz dwie flaszki, reszta czeka w sakwie.',
           'fine',
         );
         // v60.1: samouczek 2.4a (opatrunek z juk Chabra), logika w prolog-v60.js
@@ -427,7 +427,7 @@ function resumeScene() {
       } else {
         para(
           d,
-          'Mistrz umiera. Zawijasz jego rzeczy w płaszcz i troczysz do siodła Chabra. Na trakcie zostało, co zbójom wypadło z rąk.',
+          'Mistrz umiera. Zdejmujesz mu z szyi drewniany krzyżyk i zawieszasz na swojej. Resztę jego rzeczy zawijasz w płaszcz i troczysz do siodła Chabra. Na trakcie zostało, co zbójom wypadło z rąk.',
         );
         para(d, 'Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.');
         para(

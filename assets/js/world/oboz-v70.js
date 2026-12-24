@@ -311,7 +311,7 @@
     if (d.pasza) { szuflada(''); return zrob(() => Chaber69.nakarm(d.pasza), () => 'Chaber je ze smakiem.'); }
   }
   function spij(k) {
-    const a = S.p, stan = () => ({ hp: a.hp, sta: a.sta, power: a.power, chaber: a.horse.power, min: S.minutes, lyki: window.Mikstury53 && a.eq.belt ? Mikstury53.lykow() : null });
+    const a = S.p, stan = () => ({ hp: a.hp, sta: a.sta, power: a.power, chaber: a.horse.power, min: S.minutes, lyki: window.Mikstury53 ? Mikstury53.lykow() : null });
     const przed = stan();
     a.camp.tryb = k;
     closeDialog();

@@ -13,10 +13,10 @@
   const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v);
   const RC = r => 'var(--rar' + Math.max(0, Math.min(4, r || 0)) + ')';
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-  const ROWS = [['hp', 'Życie', ''], ['sta', 'Stamina', ''], ['str', 'Siła', ''], ['parry', 'Parowanie', '%'], ['regen', 'Regeneracja', '']];
-  const RNAME = { hp: 'Życie', sta: 'Stamina', str: 'Siła', parry: 'Parowanie', regen: 'Regen.' };
+  const ROWS = [['hp', 'Życie', ''], ['sta', 'Stamina', ''], ['str', 'Siła', ''], ['kon', 'Koncentracja', ''], ['parry', 'Parowanie', '%'], ['regen', 'Regeneracja', '']];
+  const RNAME = { hp: 'Życie', sta: 'Stamina', str: 'Siła', kon: 'Koncentracja', parry: 'Parowanie', regen: 'Regen.' };
   const UNIT = k => (k === 'parry' ? '%' : '');
-  const SCORE = { str: 2, hp: .5, sta: .5, parry: 1, regen: 1.5 };
+  const SCORE = { str: 2, kon: 2, hp: .5, sta: .5, parry: 1, regen: 1.5 };
   const MIEJSCE = { eq: 'Założone', bag: 'W sakwie', juki: 'W jukach', belt: 'Na pasie', drop: 'W worku' };
   // przedmiot fabularny → zadanie w dzienniku (Zadania.DEF)
   const ZADANIE = { chalice: 'kielich', book: 'kielich', ziola50: 'rodzina' };
@@ -25,6 +25,7 @@
     hp: '<path d="M12 20C5 15 3 11 3 8.2a4.2 4.2 0 0 1 9-1.6 4.2 4.2 0 0 1 9 1.6C21 11 19 15 12 20z"/>',
     sta: '<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>',
     str: '<path d="M4 5h10v6H4z"/><path d="M9 11v10M14 8h5"/>',
+    kon: '<path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     parry: '<path d="M4 4l16 16M20 4 4 20"/><path d="M4 16l4 4M16 20l4-4"/>',
     regen: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
     lvl: '<path d="M12 2 20 5v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V5z"/>',
@@ -50,7 +51,7 @@
   };
   const eff = it => (it ? (asMaster() || I.lockedLvl(it) ? it.stats : I.eff(it)) : {}) || {};
   function delta(it) { // różnica pojedynczych przedmiotów: nowy − założony (z karą za Siłę)
-    const cur = nosi()[it.slot], a = cur && cur !== it ? eff(cur) : {}, b = eff(it), out = {};
+    const cur = nosi()[I.miejsce(it, nosi())], a = cur && cur !== it ? eff(cur) : {}, b = eff(it), out = {};
     for (const k of I.STAT_ORDER) { const d = (b[k] || 0) - (a[k] || 0); if (d || b[k] || a[k]) out[k] = d; }
     return out;
   }
@@ -61,7 +62,7 @@
     return s;
   }
   const kandydaci = slot => (asMaster() ? [] : [...S.p.bag.map((it, i) => [it, 'bag', i]), ...I.jukiList().map((it, i) => [it, 'juki', i])])
-    .filter(([it]) => gear(it) && it.slot === slot)
+    .filter(([it]) => gear(it) && it.slot === I.rodzajMiejsca(slot))
     .map(x => (x.push(wynik(x[0])), x)).sort((a, b) => b[3] - a[3]);
   const lepszeNa = slot => kandydaci(slot).filter(x => x[3] > .05).length;
 
@@ -98,7 +99,7 @@
   const stopka = it => gear(it) ? `<div class="pk-stopka"><span>${esc(I.info(it).weight || '')}</span><span>${esc(I.info(it).hands || '')}</span></div>` : '';
   // Ile zmienią się cechy bohatera (sumy z totalsWith): tylko to, co się zmienia
   function poZalozeniu(it) {
-    if (!gear(it) || asMaster() || I.lockedLvl(it) || S.p.eq[it.slot] === it) return '';
+    if (!gear(it) || asMaster() || I.lockedLvl(it) || S.p.eq[I.miejsce(it)] === it) return '';
     const t = I.totalsWith(it), zm = ROWS.filter(([k]) => (t.after[k] || 0) !== (t.before[k] || 0));
     if (!zm.length) return '<p class="pk-drob">Po założeniu cechy bez zmian.</p>';
     return `<div class="pk-po"><span class="pk-mini">Po założeniu</span>${zm.map(([k, l, u]) => { const d = t.after[k] - t.before[k]; return `<span class="${d > 0 ? 'up' : 'down'}">${zn(k)}${l} ${t.before[k]}${u} → <b>${t.after[k]}${u}</b></span>`; }).join('')}</div>`;
@@ -125,7 +126,7 @@
       P('Weź', () => I.take(ctx.drop), { p: !(g && wynik(it) > .05) });
     }
     if (g && f === 'eq' && !walka && !asMaster()) {
-      P('Zdejmij', () => I.unwear(it.slot));
+      P('Zdejmij', () => I.unwear(I.miejsce(it)));
     }
     if (it.kind === 'potion') {
       if (f === 'belt') { P('Wypij', () => { const m = I.drink('belt', ctx.idx); if (m) log(m, 'miss'); }, { p: 1, k: 'E' }); P('Do sakwy', () => I.fromBelt(ctx.idx)); }
@@ -187,6 +188,11 @@
     }).join('')}</div>`;
   }
 
+  /* Zbroja na tors: ile flaszek i talizmanów mieści się przy pasie (v82) */
+  const przyPasie = it => { const m = I.miejscaPasa(it); return `${m.flaszki} flaszki i ${m.talizmany} ${m.talizmany === 1 ? 'talizman' : 'talizmany'}`; };
+  const uwagaPasa = (it, ctx) => it.slot === 'armor' ? `<p class="pk-drob">Przy pasie: ${przyPasie(it)}.</p>`
+    : ctx.from === 'eq' && ctx.slot && !I.czynne(ctx.slot, nosi()) ? `<p class="pk-uw no">${Pas53.brak(I.TALIZMANY.indexOf(ctx.slot) + 1)}</p>` : '';
+
   /* ── C: Szuflada ───────────────────────────────────────────────── */
   const obraz = it => (gear(it) ? `<div class="ok-ob" style="--rc:${RC(it.rarity)}">${Grafiki61.gablota(it)}</div>` : ikona(it));
   // Jedna rzecz: obraz, nazwa, cechy ze strzałkami względem `inny`, wymagania
@@ -200,11 +206,12 @@
     const d = document.querySelector('dialog#dialog[open]');
     if (!d) return;
     zamknijSzuflade(false);
-    const g = gear(it), zal = g ? nosi()[it.slot] : null, cur = ctx.from !== 'eq' && !asMaster() && zal && zal !== it ? zal : null;
+    const g = gear(it), zal = g ? nosi()[I.miejsce(it, nosi())] : null, cur = ctx.from !== 'eq' && !asMaster() && zal && zal !== it ? zal : null;
     const klucze = g ? I.STAT_ORDER.filter(x => (it.stats && it.stats[x]) || (cur && eff(cur)[x])) : [];
     sheet = el('section', 'pkc ok-sz', `${por ? '' : `<button class="pkc-x" aria-label="Zamknij">${zn('no')}</button>`}
 ${artykul(it, cur, MIEJSCE[ctx.from] || (g ? 'Rynsztunek' : 'Przedmiot'), klucze, por)}${por ? artykul(cur, null, 'Założone', klucze, true) : ''}
 ${g && !por ? (wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0] : ''}
+${g && !por ? uwagaPasa(it, ctx) : ''}
 ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
 <p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">${por ? 'Wróć' : 'Więcej'}</button>${cur && !por ? '<button class="b40 pkc-por">Porównaj</button>' : ''}</div>${por ? '' : '<div class="ok-male"></div>'}`);
     d.append(sheet);
@@ -215,7 +222,7 @@ ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
     podepnij(sheet, it, ctx, por);
     // podświetl miejsce, w które trafi przedmiot, i pokaż zmianę na pasku cech
     if (ctx.key) { const t = d.querySelector(`.t40[data-k="${ctx.key}"]`); if (t) t.classList.add('pk-wyb'); }
-    if (g) { const f = d.querySelector(`.fr40[data-slot="${it.slot}"]`); if (f) f.classList.add('pk-cel'); }
+    if (g) { const f = d.querySelector(`.fr40[data-slot="${ctx.slot || I.miejsce(it, nosi())}"]`); if (f) f.classList.add('pk-cel'); }
     pasek(d, g && !asMaster() && ctx.from !== 'eq' && !I.lockedLvl(it) ? it : null);
     d.classList.add('pk-zszuf');
     ustawSzuflade(d);
@@ -229,9 +236,9 @@ ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
   }
   function sekcjaCechy(it, ctx) {
     if (gear(it)) {
-      const e = eff(it), d = delta(it), cur = nosi()[it.slot], por = ctx.from !== 'eq' && cur && cur !== it && !asMaster();
+      const e = eff(it), d = delta(it), cur = nosi()[I.miejsce(it, nosi())], por = ctx.from !== 'eq' && cur && cur !== it && !asMaster();
       const keys = I.STAT_ORDER.filter(k => it.stats[k] || (por && d[k]));
-      return `<section><h4>Cechy${por ? ` <small>względem: ${esc(cur.name)}</small>` : ''}</h4><dl class="pkp-dl">${keys.map(k => `<dt>${zn(k)}${I.STAT[k]}</dt><dd><b>${it.stats[k] ? sgn(e[k] || 0) + UNIT(k) : '—'}</b>${por && d[k] ? `<em class="${d[k] > 0 ? 'up' : 'down'}">${sgn(d[k])}</em>` : ''}</dd>`).join('')}${it.pots ? `<dt>Mikstury</dt><dd><b>${it.pots}</b></dd>` : ''}</dl>${!keys.length ? '<p class="pk-drob">Bez premii do cech.</p>' : ''}</section>`;
+      return `<section><h4>Cechy${por ? ` <small>względem: ${esc(cur.name)}</small>` : ''}</h4><dl class="pkp-dl">${keys.map(k => `<dt>${zn(k)}${I.STAT[k]}</dt><dd><b>${it.stats[k] ? sgn(e[k] || 0) + UNIT(k) : '—'}</b>${por && d[k] ? `<em class="${d[k] > 0 ? 'up' : 'down'}">${sgn(d[k])}</em>` : ''}</dd>`).join('')}</dl>${uwagaPasa(it, ctx)}${!keys.length ? '<p class="pk-drob">Bez premii do cech.</p>' : ''}</section>`;
     }
     if (it.kind === 'potion') return `<section><h4>Działanie</h4><dl class="pkp-dl"><dt>${zn(it.potion === 'sta' ? 'sta' : 'hp')}${it.potion === 'sta' ? 'Stamina' : it.potion === 'hp' ? 'Życie' : 'Moc'}</dt><dd><b>+${I.POTGAIN[it.potion]}</b></dd></dl></section>`;
     if (it.kind === 'food') return `<section><h4>Działanie</h4><p class="pk-drob">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : I.FOOD[it.food][1])}</p></section>`;
@@ -320,7 +327,7 @@ ${wym}${obrazDuzy(it)}
   function pasek(d, it) {
     let p = d.querySelector('.pk-pasek');
     if (!p) return;
-    const a = hero(), teraz = () => ({ hp: total('hp', a), sta: total('sta', a), str: total('str', a), regen: total('regen', a), parry: parryChance(a) });
+    const a = hero(), teraz = () => ({ hp: total('hp', a), sta: total('sta', a), str: total('str', a), kon: koncentracja(a), regen: total('regen', a), parry: parryChance(a) });
     const t = asMaster() ? { before: teraz(), after: teraz() } : I.totalsWith(it || null);
     p.innerHTML = ROWS.map(([k, l, u]) => { const a = t.before[k] || 0, b = t.after[k] || 0, dd = b - a; return `<span class="${dd > 0 ? 'up' : dd < 0 ? 'down' : ''}" title="${l}"><small>${RNAME[k]}</small><b>${it && dd ? `${b}${u}${Okno74.strzalka(dd)}` : a + u}</b></span>`; }).join('');
     p.classList.toggle('podglad', !!it);

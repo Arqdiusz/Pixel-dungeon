@@ -115,7 +115,6 @@
           return `<span class="ch40${v < 0 ? ' neg' : ''}${cut ? ' cut' : ''}">${sgn(cut ? ev : v)}${k === 'parry' ? '%' : ''} ${I.STAT[k]}${cut ? ` <s>${sgn(v)}</s>` : ''}</span>`;
         })
         .join('') +
-      (it.pots ? `<span class="ch40">${it.pots} miejsca na mikstury</span>` : '') +
       (f < 1 && f >= 0 ? '' : '')
     );
   }
@@ -126,7 +125,6 @@
       const s = I.STAT_ORDER.filter((k) => e[k]).map(
         (k) => sgn(e[k]) + (k === 'parry' ? '%' : '') + ' ' + I.STAT[k],
       );
-      if (it.pots) s.push(it.pots + ' mikstury');
       return I.KINDNAME[it.slot] + (s.length ? ' · ' + s.join(', ') : '');
     }
     if (it.kind === 'potion')
@@ -203,7 +201,7 @@
             ['parry', 'Parowanie'],
             ['regen', 'Regeneracja'],
           ];
-        const cur = S.p.eq[it.slot];
+        const cur = S.p.eq[I.miejsce(it)];
         h += `<div class="cmp40"><span class="c39Kicker">Po założeniu ${cur ? '(zamiast: ' + esc(cur.name) + ')' : '(miejsce puste)'}</span><table>${rows
           .map(([k, l]) => {
             const a = t.before[k] || 0,
@@ -328,7 +326,7 @@
         add(
           'Zdejmij do sakwy',
           () => {
-            if (!fail(I.unwear(it.slot))) done();
+            if (!fail(I.unwear(I.miejsce(it)))) done();
           },
           true,
         );
@@ -471,7 +469,7 @@
     let h = `<span class="c39Kicker">Puste miejsce</span><h3 class="c39Title">${I.SLOTNAME[slot]}</h3>`;
     h += list.length
       ? `<p class="c39Sub">Wybierz z sakwy, co założyć.</p><div class="lrows40">${list.map(([it, i]) => `<button class="lr40" data-i="${i}">${tile(it, 'x', { noCmp: true }).replace('<button', '<span').replace('</button>', '</span>')}<span><b style="color:${RC(it.rarity)}">${esc(it.name)}</b><small>${esc(summary(it))}${I.lockedLvl(it) ? ' · wymaga poziomu ' + it.lvl : ''}</small></span></button>`).join('')}</div>`
-      : `<p>${slot === 'ring' ? 'Pierścienia jeszcze nie masz. Zdarzają się u zbójców.' : 'W sakwie nie ma nic na to miejsce. Łup z pokonanych wrogów leży w workach na mapie.'}</p>`;
+      : `<p>${slot === 'ring' ? 'Pierścienia jeszcze nie masz. Zdarzają się u zbójców.' : I.rodzajMiejsca(slot) === 'talizman' ? 'Nie nosisz talizmanu.' : 'W sakwie nie ma nic na to miejsce. Łup z pokonanych wrogów leży w workach na mapie.'}</p>`;
     const box = Card39.show(h, 'item40');
     box.querySelectorAll('.lr40').forEach(
       (b) =>
@@ -484,7 +482,7 @@
 
   /* ── Ekwipunek ────────────────────────────────────────────────── */
   // v61.1: układ z design/ui-zlota-kuta/ (A1): kolumny slotów po bokach wygaszonego giermka z orężem.
-  // Pas i pierścień leżą w sekcji Pas (mikstury-v53.js), juki mają własną sekcję.
+  // Flaszki, talizmany i pierścień leżą w sekcji „Przy pasie” (mikstury-v53.js), juki mają własną sekcję.
   const KOLUMNY = [
     ['weapon', 'left', 'podreczna'],
     ['helm', 'armor', 'gloves', 'boots'],
@@ -537,8 +535,8 @@
             .join('<br>'),
         ),
       );
-    // Pas: treść wstawia mikstury-v53.js (flaszki), obok pas jako rzecz i pierścień
-    let s = m ? '' : '<section class="sec40" id="pas40"></section>';
+    // Przy pasie: flaszki, talizmany i pierścień (mikstury-v53.js)
+    let s = '<section class="sec40" id="pas40"></section>';
     // Sakwa
     const bag = p.bag.map((it, i) => [it, i]).filter(([it]) => it.kind !== 'quest');
     const free = Math.max(0, cap() - bag.length);
@@ -546,7 +544,7 @@
     sakwa +=
       bag.map(([it, i]) => tile(it, 'bag:' + i)).join('') +
       Array.from({ length: free }, () => tile(null, '')).join('');
-    sakwa += `</div><p class="hint40">${m ? 'Sakwę, sakiewkę i pas z flaszkami nosi giermek. Z sakwy poda Dobromirowi miksturę.' : '▲ ▼ lepszy lub gorszy od tego, co masz na sobie. Kłódka: za niski poziom. Wykrzyknik: za mało Siły.'}</p></section>`;
+    sakwa += `</div><p class="hint40">${m ? 'Sakwę i sakiewkę nosi giermek. Z sakwy poda Dobromirowi miksturę.' : '▲ ▼ lepszy lub gorszy od tego, co masz na sobie. Kłódka: za niski poziom. Wykrzyknik: za mało Siły.'}</p></section>`;
     if (!m) s += sakwa;
     // Juki
     const jk = I.jukiList()
@@ -561,7 +559,7 @@
     s += `<section class="sec40" id="fab40">${Okno74.naglowek('star', 'Przedmioty fabularne')}${q.length ? `<div class="grid40 row">${q.map(([it, i]) => tile(it, 'bag:' + i, { noCmp: true })).join('')}</div>` : '<p class="hint40">Na razie nic.</p>'}</section>`;
     if (m) s += sakwa;
     d.insertAdjacentHTML('beforeend', s);
-    if (window.Pas53 && !m) window.Pas53.pokaz(document.getElementById('pas40'), frame);
+    if (window.Pas53) window.Pas53.pokaz(document.getElementById('pas40'), frame);
     for (const k of d.children) if (k !== board && !k.classList.contains('tabs40')) k.dataset.kol = 'p';
     d.querySelectorAll('.fr40[data-slot]').forEach(
       (b) =>
@@ -1088,13 +1086,14 @@
     HELP.gear40 = [
       'Ekwipunek i łup',
       'Okno Ekwipunek (klawisz I) ma trzy zakładki: Postać, Ekwipunek, Koń.\n' +
-        'Miejsca: broń, tarcza, głowa, tors, rękawice, buty (razem ze spodniami), pas, pierścień i broń podręczna (nóż, sztylet albo proca). Broń dwuręczna zajmuje też miejsce tarczy.\n' +
+        'Miejsca: broń, tarcza, głowa, tors, rękawice, buty (razem ze spodniami), flaszki i talizmany przy pasie, pierścień i broń podręczna (nóż, sztylet albo proca). Broń dwuręczna zajmuje też miejsce tarczy.\n' +
         'Wymagania: poziom blokuje przedmiot całkiem (widzisz, co daje). Za każdy brakujący punkt Siły premie przedmiotu słabną o 25%. Liczy się Siła bez ekwipunku.\n' +
         'Cudze rzeczy działają o 20% słabiej, dopóki rzemieślnik ich nie dopasuje. Od 3. poziomu postaci Gniewosz może podnieść rzecz na poziom 2, a po jego zadaniu także Anna i Bartosz.\n' +
         'Jakość i przydomki: Zużyty obniża główną cechę, Dobry i Mistrzowski ją podnoszą. Przydomek Wilka, Niedźwiedzia, Dzika, Lisa albo Rysia dodaje staminę, życie, Siłę, parowanie albo regenerację.\n' +
         'Rzadkość: Zwykły, Niezwykły, Rzadki, Epicki. Legendarne są tylko przedmioty unikatowe, np. Maul Brunona.\n' +
         'Zestawy: 2 i 4 części tego samego zestawu dają premię. Karta przedmiotu pokazuje, czego brakuje.\n' +
-        'Pas z flaszkami: łyk w walce nie zajmuje tury (najwyżej jeden na turę). Pas sznurkowy ma flaszkę życia i staminy, skórzany także miejsce na wzmocnienie, a żołnierski ma to samo i po jednym łyku więcej w każdej flaszce. Sen (od 6 godzin) napełnia flaszki.\n' +
+        'Miejsca przy pasie zależą od poziomu zbroi na tors: na 1. dwie flaszki i talizman, na 2. trzy flaszki i dwa talizmany, na 3. trzy flaszki i trzy talizmany.\n' +
+        'Flaszki przy pasie: życie, stamina i wzmocnienie. Łyk w walce nie zajmuje tury (najwyżej jeden na turę). Sen (od 6 godzin) napełnia flaszki.\n' +
         'Sakwa ma 8 miejsc, a juki przy siodle Chabra 16. Jedzenie, mikstury i materiały leżą w stosach po 5. Do juk sięgasz, gdy Chaber stoi najwyżej 3 pola od Ciebie albo gdy siedzisz w siodle.\n' +
         'W walce sięgnięcie do sakwy zajmuje turę, a do juk sięgniesz tylko z siodła, również za turę. Z ekwipunku zmienisz wtedy tylko broń.\n' +
         'Łup: po walce zostaje worek. Monety zbierasz od razu. Przy każdej rzeczy widzisz porównanie z założoną, możesz ją założyć albo wziąć. Możesz też wziąć wszystko naraz. Gdy brakuje miejsca, wybierz „Zrób miejsce”.',

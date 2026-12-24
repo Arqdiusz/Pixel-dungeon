@@ -19,11 +19,25 @@
   // Kolory rzadkości z motywu (--rar0…--rar4 w theme.css): odczyt na żywo, więc zmiana motywu działa bez przeładowania.
   const RCOL = [];
   for (let i = 0; i < 5; i++) Object.defineProperty(RCOL, i, { get: () => window.Kolor('--rar' + i), enumerable: true });
-  const SLOTS40 = ['weapon', 'left', 'helm', 'armor', 'gloves', 'belt', 'boots', 'ring'];
-  const SLOTNAME = { weapon: 'Broń', left: 'Tarcza', helm: 'Głowa', armor: 'Tors', gloves: 'Rękawice', belt: 'Pas', boots: 'Buty', ring: 'Pierścień' };
-  const KINDNAME = { weapon: 'Broń', left: 'Tarcza', helm: 'Hełm', armor: 'Zbroja', gloves: 'Rękawice', belt: 'Pas', boots: 'Buty', ring: 'Pierścień' };
-  const STAT = { hp: 'Życie', sta: 'Stamina', str: 'Siła', regen: 'Regeneracja', parry: 'Parowanie' };
-  const STAT_ORDER = ['str', 'hp', 'sta', 'regen', 'parry'];
+  const SLOTS40 = ['weapon', 'left', 'helm', 'armor', 'gloves', 'boots', 'ring', 'talizman', 'talizman2', 'talizman3'];
+  // Talizmany wiszą przy pasie. Pas nie jest rzeczą do noszenia (decyzja Arka 24.12).
+  const TALIZMANY = ['talizman', 'talizman2', 'talizman3'];
+  const rodzajMiejsca = slot => TALIZMANY.includes(slot) ? 'talizman' : slot;
+  // Ile miejsc przy pasie daje poziom torsu: [flaszki, talizmany] (decyzja Arka 24.12). Bez zbroi jak na poziomie 1.
+  const PRZY_PASIE = { 1: [2, 1], 2: [3, 2], 3: [3, 3] };
+  const poziomRzeczy = it => (it && (it.ulep || (UNIQ[it.uniq] || {}).poziom)) || 1;
+  const miejscaPasa = it => { const [flaszki, talizmany] = PRZY_PASIE[Math.min(3, poziomRzeczy(it))]; return { flaszki, talizmany }; };
+  // Talizman na miejscu, którego obecna zbroja nie daje, zostaje przy pasie, ale nie działa.
+  const czynne = (slot, eq) => TALIZMANY.indexOf(slot) < miejscaPasa(eq.armor).talizmany;
+  // Klucz w eq dla rzeczy: talizman idzie na pierwsze wolne czynne miejsce, a gdy wszystkie są zajęte, na pierwsze.
+  function miejsce(it, eq = S.p.eq) {
+    if (it.slot !== 'talizman') return it.slot;
+    return TALIZMANY.find(k => eq[k] === it) || TALIZMANY.find(k => !eq[k] && czynne(k, eq)) || TALIZMANY[0];
+  }
+  const SLOTNAME = { weapon: 'Broń', left: 'Tarcza', helm: 'Głowa', armor: 'Tors', gloves: 'Rękawice', boots: 'Buty', ring: 'Pierścień', talizman: 'Talizman', talizman2: 'Talizman', talizman3: 'Talizman' };
+  const KINDNAME = { weapon: 'Broń', left: 'Tarcza', helm: 'Hełm', armor: 'Zbroja', gloves: 'Rękawice', boots: 'Buty', ring: 'Pierścień', talizman: 'Talizman' };
+  const STAT = { hp: 'Życie', sta: 'Stamina', str: 'Siła', kon: 'Koncentracja', regen: 'Regeneracja', parry: 'Parowanie' };
+  const STAT_ORDER = ['str', 'kon', 'hp', 'sta', 'regen', 'parry'];
 
   // [nazwa, rodzaj gram. (m/f/n/p), stopień 0–3, waga, ręce, statystyki, opis, poziom, Siła, dodatki]
   const CAT = {
@@ -73,11 +87,6 @@
       fur: ['Buty podbite futrem', 'p', 2, 'Średnia', '', { regen: 1, hp: 3 }, 'Ciepłe, zimą nie do przecenienia.', 3, 4],
       steel: ['Trzewiki żelazne', 'p', 3, 'Ciężka', '', { hp: 6, regen: -1 }, 'Okute stalą, z ochroną stopy.', 6, 7]
     },
-    belt: {
-      rope: ['Pas sznurkowy', 'm', 0, 'Lekka', '', {}, 'Zwykły sznur z dwiema pętlami na flaszki.', 1, 0, { pots: 2 }],
-      leather: ['Pas skórzany', 'm', 1, 'Lekka', '', { sta: 1 }, 'Szeroki, z uchwytami na trzy mikstury.', 2, 0, { pots: 3 }],
-      soldier: ['Pas żołnierski', 'm', 2, 'Średnia', '', { hp: 2 }, 'Z mosiężną klamrą i czterema uchwytami.', 3, 4, { pots: 4 }]
-    },
     ring: {
       copper: ['Miedziany pierścień', 'm', 0, 'Lekka', '', { regen: 1 }, 'Prosta obrączka, ciepła w dłoni.', 1, 0],
       amber: ['Pierścień z bursztynem', 'm', 1, 'Lekka', '', { sta: 3 }, 'Bursztyn znad morza, w środku uwięziona mucha.', 2, 0],
@@ -95,7 +104,7 @@
       desc: 'Poświęcony złoty buzdygan z krzyżem. Ksiądz Mateusz nie bije nim ludzi, chyba że bardzo trzeba.' },
     shield_d: { slot: 'left', draw: 'heater', name: 'Tarcza Rodu Dobromira', weight: 'Ciężka', stats: { parry: 10, hp: 8 }, lvl: 5, str: 6, src: 'Pan Dobromir, zadanie', look: 'dobromir',
       desc: 'Błękitna tarcza ze złotym polem. Herb rodu, który kiedyś strzegł tej krainy.' },
-    alpha: { slot: 'armor', draw: 'leather', name: 'Kaftan z Basiora', weight: 'Średnia', stats: { hp: 9, sta: 4, regen: 1 }, lvl: 4, str: 5, src: 'Bartosz, z futra Basiora', col: '#8f9189',
+    alpha: { slot: 'armor', draw: 'leather', name: 'Kaftan z Basiora', weight: 'Średnia', stats: { hp: 9, sta: 4, regen: 1 }, lvl: 4, poziom: 2, str: 5, src: 'Bartosz, z futra Basiora', col: '#8f9189',
       desc: 'Uszyty z futra szefa watahy. Lekki, ciepły i trzyma cios. Pachnie lasem i niepokojem.' },
     kiel78: { slot: 'ring', draw: 'copper', name: 'Pierścień z kłem Basiora', weight: 'Lekka', stats: { str: 1, sta: 4, regen: 1 }, lvl: 3, str: 0, src: 'Bartosz, z kła Basiora',
       desc: 'Kieł szefa watahy w miedzianej obrączce. Ręka od razu mocniej ściska broń.' },
@@ -153,7 +162,7 @@
     let list = pool.map(k => k.split(':')).filter(([s, b]) => CAT[s] && CAT[s][b] && CAT[s][b][2] <= tierMax);
     if (!list.length) list = pool.map(k => k.split(':')).filter(([s, b]) => CAT[s] && CAT[s][b]);
     const [slot, base] = pick(list);
-    const simple = slot === 'belt' || slot === 'ring';
+    const simple = slot === 'ring';
     const q = simple ? 0 : pickW([-1, 0, 1, 2], [20, 50, 22, 8]);
     const na = pickW([0, 1, 2], simple ? [75, 25, 0] : [60, 32, 8]);
     const pool2 = AFF.slice(), aff = [];
@@ -198,8 +207,8 @@
   equipment = function (k, a = hero()) {
     if (a === S.p) fix(S.p);
     const list = [];
-    for (const it of Object.values(a.eq || {})) {
-      if (!it || !it.stats) continue;
+    for (const [slot, it] of Object.entries(a.eq || {})) {
+      if (!it || !it.stats || !czynne(slot, a.eq)) continue;
       const v = (a === S.p ? eff(it, a) : it.stats)[k];
       if (v) list.push({ name: it.name, value: v });
     }
@@ -210,12 +219,12 @@
   cap = function () { return BAG_SLOTS; };
   // Statystyki bohatera, gdyby założył dany przedmiot (porównanie).
   function totalsWith(it) {
-    const p = S.p, saved = p.eq, keys = ['hp', 'sta', 'str', 'regen'];
+    const p = S.p, saved = p.eq, keys = ['hp', 'sta', 'str', 'kon', 'regen'];
     const before = {}, after = {};
     for (const k of keys) before[k] = total(k, p);
     before.parry = parryChance(p);
     if (it) {
-      const eq = { ...saved, [it.slot]: it };
+      const eq = { ...saved, [miejsce(it, saved)]: it };
       if (it.hands === 2) delete eq.left;
       if (it.slot === 'left' && eq.weapon && eq.weapon.hands === 2) delete eq.weapon;
       p.eq = eq;
@@ -233,7 +242,7 @@
   const POTGAIN = { hp: 16, sta: 18, power: 12 };
   const BAG_SLOTS = 8, STACK = 5;
   const jukiMiejsc = () => Konie.cechy().juki; // v81: zależy od rodzaju konia
-  const beltCap = () => (S.p.eq.belt && S.p.eq.belt.pots) || 0;
+  const beltCap = () => 0; // flaszki przy pasie mają własny stan: mikstury-v53.js
   const jukiList = () => (S.p.juki || (S.p.juki = []));
   const used = list => list.filter(i => i && i.kind !== 'quest').length;
   const bagCount = () => used(S.p.bag);
@@ -302,9 +311,6 @@
       const n = room(w, potion(k, left), left); if (n) left -= put(w, potion(k, n), n);
     }
     return qty - left;
-  }
-  function fitBelt() { // po zmianie pasa: nadmiar do sakwy
-    while (S.p.belt.length > beltCap()) { const k = S.p.belt.pop(); if (!stackPotion(k, 1)) { map().drops.push({ x: hero().x, y: hero().y, item: potion(k, 1) }); log(POTNAME[k] + ' nie mieści się w sakwie, zostaje na ziemi.', 'miss'); } }
   }
   function toBelt(n, src = 'bag') {
     if (fighting()) return 'Pas napełnisz poza walką.';
@@ -442,7 +448,8 @@
     if (src === 'juki') { const w = jukiAccess(); if (w) return w; }
     if (src === 'drop' && fighting()) return 'Łup weźmiesz po walce.';
     const eq = S.p.eq, back = [];
-    if (eq[it.slot]) back.push(eq[it.slot]);
+    const m = miejsce(it, eq);
+    if (eq[m]) back.push(eq[m]);
     if (it.hands === 2 && eq.left) back.push(eq.left);
     if (it.slot === 'left' && eq.weapon && eq.weapon.hands === 2) back.push(eq.weapon);
     const dest = src === 'juki' ? 'juki' : 'bag';
@@ -454,15 +461,14 @@
     const why = canWear(it, src); if (why) return why;
     const dest = src === 'juki' ? 'juki' : 'bag';
     return inTurn(() => {
-      const eq = S.p.eq, back = [], old = eq[it.slot];
+      const eq = S.p.eq, back = [], m = miejsce(it, eq), old = eq[m];
       if (src === 'bag' || src === 'juki') { const l = listOf(src); l.splice(l.indexOf(it), 1); }
       else if (drop) map().drops.splice(map().drops.indexOf(drop), 1);
-      if (eq[it.slot]) back.push(eq[it.slot]);
+      if (old) back.push(old);
       if (it.hands === 2 && eq.left) { back.push(eq.left); delete eq.left; }
       if (it.slot === 'left' && eq.weapon && eq.weapon.hands === 2) { back.push(eq.weapon); delete eq.weapon; }
-      eq[it.slot] = it;
+      eq[m] = it;
       for (const b of back) listOf(dest).push(b);
-      if (it.slot === 'belt' || back.some(b => b.slot === 'belt')) fitBelt();
       clamp(S.p); Chars39Cache();
       if (fighting()) log('Zmiana broni: ' + it.name + (old ? ' zamiast: ' + old.name : '') + '. To zajęło turę.', 'miss');
       return '';
@@ -474,7 +480,6 @@
     const it = S.p.eq[slot]; if (!it) return '';
     if (bagFree() <= 0) return 'Sakwa jest pełna.';
     delete S.p.eq[slot]; S.p.bag.push(it);
-    if (slot === 'belt') fitBelt();
     clamp(S.p); Chars39Cache(); save(); render(); return '';
   }
   function take(drop) {
@@ -580,7 +585,6 @@
     if (L.uniq && !S.flags['uniq_' + L.uniq]) { S.flags['uniq_' + L.uniq] = true; at(makeUnique(L.uniq)); log('Brunon upuszcza swój maul. Leży w worku obok kielicha.', 'hit'); }
     if (L.pool.length && r100() < L.gear) at(roll(L.pool, tierFor(e.level || 1)));
     const zwierz = t.beast || t.name === 'Wygłodniały wilk';
-    if (r100() < 6 && !zwierz) at(roll(['belt:leather', 'belt:soldier', 'belt:rope'], tierFor(e.level || 1)));
     if (r100() < 5 && !zwierz) at(roll(['ring:copper', 'ring:amber', 'ring:sapphire'], tierFor(e.level || 1)));
     if (r100() < L.potion) at(potion(pick(['hp', 'hp', 'sta']), 1));
     if (L.food && r100() < L.food[1]) at(foodItem(L.food[0], L.food[2] || 1));
@@ -675,7 +679,6 @@
     if (!Array.isArray(p.belt)) p.belt = [];
     if (!p.v40) {
       p.v40 = 1;
-      if (!p.eq.belt) p.eq.belt = make('belt', 'rope');
       if (!p.eq.boots) p.eq.boots = make('boots', 'shoes');
     }
     if (!p.bag) p.bag = [];
@@ -686,18 +689,22 @@
       }
       return it;
     }).filter(Boolean);
-    // Pierwsze mikstury do pasa.
-    if (!p._beltFilled) {
-      p._beltFilled = 1;
-      for (const k of ['hp', 'sta']) {
-        const st = p.bag.find(i => i.kind === 'potion' && i.potion === k);
-        if (st && p.belt.length < ((p.eq.belt && p.eq.belt.pots) || 0)) { p.belt.push(k); if (--st.qty <= 0) p.bag.splice(p.bag.indexOf(st), 1); }
-      }
-    }
     return p;
+  }
+  // v82: pasa jako rzeczy już nie ma. Pasy ze starych zapisów zamieniają się w monety, jak dawne plecaki.
+  function bezPasa(st) {
+    let ile = 0, monety = 0;
+    const pas = it => { if (!it || it.slot !== 'belt') return false; ile++; monety += 3 * ((it.rarity || 0) + 1); return true; };
+    for (const p of [st.p, st.master]) if (p && p.eq && pas(p.eq.belt)) delete p.eq.belt;
+    for (const k of ['bag', 'juki']) if (Array.isArray(st.p[k])) st.p[k] = st.p[k].filter(it => !pas(it));
+    for (const m of Object.values(st.maps || {})) if (m.drops) m.drops = m.drops.filter(d => !(d.item && d.item.slot === 'belt'));
+    if (!ile) return;
+    st.p.gold = (st.p.gold || 0) + monety;
+    if (st === S) log('Pasa nie nosisz już jako osobnej rzeczy. Liczba flaszek i talizmanów zależy od poziomu zbroi. Za stare pasy masz ' + monety + ' monet.', 'info');
   }
   function fixState(st) {
     if (!st || !st.p) return st;
+    bezPasa(st);
     fix(st.p);
     if (!Array.isArray(st.p.juki)) migrateJuki(st);
     if (st.master) fix(st.master, true);
@@ -719,7 +726,7 @@
   Hooks.wrap('render', function (_render, ...a) { if (S && S.p) { fix(S.p); if (S.master) fix(S.master, true); } return _render.apply(this, a); });
 
   window.Items40 = {
-    CAT, UNIQ, SETS, AFF, RAR5, RCOL, SLOTS40, SLOTNAME, KINDNAME, STAT, STAT_ORDER, FOOD, POTNAME, POTGAIN, get JUKI_SLOTS() { return jukiMiejsc(); }, BAG_SLOTS, STACK, JUKI_STACK: STACK,
+    CAT, UNIQ, SETS, AFF, RAR5, RCOL, SLOTS40, SLOTNAME, KINDNAME, TALIZMANY, miejsce, rodzajMiejsca, poziomRzeczy, miejscaPasa, czynne, STAT, STAT_ORDER, FOOD, POTNAME, POTGAIN, get JUKI_SLOTS() { return jukiMiejsc(); }, BAG_SLOTS, STACK, JUKI_STACK: STACK,
     make, makeUnique, roll, info, setOf, activeSets, eff, factor, missStr, lockedLvl, baseStr, totalsWith,
     beltCap, bagCount, bagFree, addPotion, toBelt, fromBelt, drink,
     horseNear, jukiAccess, jukiList, jukiQty, jukiUsed, jukiFree, room, put, listOf, whereIs, inTurn, moveItem,

@@ -110,7 +110,7 @@ html.poziom .pkc{max-height:none;bottom:10px}
 html.poziom dialog#dialog.pk-zszuf #dialogBody{padding-bottom:10px!important}
 
 /* — Ekwipunek: pasek cech, ▲ na slotach, filtr, cel i wybór — */
-.pk-pasek{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:6px 0 4px;padding:5px 4px;border-top:1px solid var(--zk-ln2);border-bottom:1px solid var(--zk-ln2);background:var(--zk-pan2);position:sticky;top:0;z-index:5}
+.pk-pasek{display:flex;justify-content:space-between;gap:2px;margin:6px 0 4px;padding:5px 4px;border-top:1px solid var(--zk-ln2);border-bottom:1px solid var(--zk-ln2);background:var(--zk-pan2);position:sticky;top:0;z-index:5}
 .pk-pasek span{display:flex;flex-direction:column;align-items:center;gap:0;color:var(--zk-ic);text-align:center}
 .pk-pasek small{font:700 10px 'Alegreya Sans',sans-serif;color:var(--zk-mut);text-transform:uppercase;letter-spacing:.04em}
 .pk-pasek b{font:700 15px 'Alegreya Sans',sans-serif;color:var(--zk-tx);font-variant-numeric:tabular-nums;white-space:nowrap}

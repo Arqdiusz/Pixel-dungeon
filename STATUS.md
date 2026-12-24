@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v81.1)
+## Status (v82.0)
+v82.0 (`dobromir-v62.js`, `mikstury-v53.js`, `rycerz-v47.js`, `items-v40.js`): Koncentracja (`kon`) jako cecha rzeczy i na pasku Ekwipunku, Dobromir z Koncentracją 8, własnymi flaszkami (`S.master.pas53`) i krzyżykiem; miejsca przy pasie zależą od poziomu torsu (`Items40.miejscaPasa`: 2 flaszki + 1 talizman, 3 + 2, 3 + 3; zbroja Dobromira = 3, Kaftan z Basiora = 2; klucze `talizman`, `talizman2`, `talizman3`), pasa jako rzeczy nie ma; Krzyżyk Pana Dobromira dla Zbyszka (`S.flags.krzyzyk82`).
 v81.1 (`mapa-v64.js`): dla celu w nieznanej krainie przycisk „Pokaż drogę” (mapa bieżąca z wyjściem „Do celu”) zamiast pustej mapy lokalnej.
 
 Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, EXP i poziomy, zadania wsi i okolicy, dziennik i sława, wieś Brzeziny i krainy, mapa, obóz i gotowanie, Chaber, jasny i ciemny motyw. Testy: `python3 tools/test-gra.py`.
@@ -86,7 +87,7 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 **Mechaniki**
 - „Odeślij konia z walki”.
 - Mikstury: lepsze flaszki w łupach.
-- Ekwipunek i cechy (`design/EQ-GIERMEK.md`, sekcja 8): otwarte decyzje Arka (talizmany, obrażenia i zastaw z Siły, biegłość).
+- Ekwipunek i cechy (`design/EQ-GIERMEK.md`, sekcja 8): otwarte decyzje Arka (dalsze talizmany, dziś jest tylko krzyżyk; Kieł Basiora mógłby być talizmanem zamiast pierścienia; obrażenia i zastaw z Siły, biegłość).
 - Poziom 3 sprzętu i specjalizacja (w grodzie), nauka szarży w zamku.
 - Polowanie, dalej: atak z ukrycia, łuk w walce (`design/POLOWANIE.md`), turniej strzelecki, wybór atak ręczny albo dystansowy.
 - Profesje NPC i podstawowe wytwarzanie bohatera. Liczba poziomów całej gry (dziś poziomy 1–6).

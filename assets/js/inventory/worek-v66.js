@@ -58,7 +58,7 @@
   }
   function wzgledem(it) {
     if (!gear(it) || I.lockedLvl(it)) return '';
-    const c = S.p.eq[it.slot];
+    const c = S.p.eq[I.miejsce(it)];
     return `<small class="wk-wz">${c ? 'zamiast: ' + esc(c.name) : 'to miejsce masz puste'}</small>`;
   }
   const przyciski = (d, i, pr) => {
