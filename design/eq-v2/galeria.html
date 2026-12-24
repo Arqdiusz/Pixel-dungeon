@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nowy Ekwipunek i Postać</title>
+<meta name="claude:search" content="Makieta ekranów Ekwipunek i Postać w pikselowej grze RPG po polsku, w pionie, w jasnym i ciemnym motywie: porównanie dwóch rzeczy, wymagania na czerwono, filtry jako ikony, tabliczka poziomu i wybór cechy przy awansie.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120d09;--pan:#1b1410;--ln:#c9a463;--ln2:#6f5839;--tx:#efe3c6;--mut:#bba57f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 'Alegreya Sans',system-ui,sans-serif}
+h1,h2{font-family:'Cinzel',Georgia,serif;margin:0;line-height:1.15}
+h1{font-size:30px}h2{font-size:22px}
+main,header{max-width:1240px;margin:auto;padding:18px 16px}
+p{margin:6px 0;max-width:68ch}
+.mot{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:8px 16px;background:var(--bg);border-block:1px solid var(--ln2)}
+button{font:700 16px 'Alegreya Sans',sans-serif;min-height:44px;padding:4px 18px;background:var(--pan);color:var(--tx);border:1px solid var(--ln2);cursor:pointer}
+button[aria-pressed=true]{background:var(--ln);color:#1b130c}
+section{padding:18px 0 26px}
+.r{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:12px}
+figure{margin:0}
+img{display:block;width:100%;height:auto;border:1px solid var(--ln2)}
+figcaption{padding:6px 2px;color:var(--mut)}
+</style></head><body>
+<header><h1>Nowy Ekwipunek i Postać</h1><p>Makieta w pionie na podstawie Twoich zrzutów. Obrazki powstały z prawdziwych ekranów gry z nowymi slotami, ale w samej grze nic się nie zmieniło.</p></header>
+<div class="mot" role="group" aria-label="Motyw"><button data-m="0" aria-pressed="false">Jasny</button><button data-m="1" aria-pressed="true">Ciemny</button></div>
+<main>
+<section><h2>Ekwipunek</h2><div class="r"><figure><img data-i="porownanie" alt="Dwie karty porównania, jedna pod drugą"><figcaption><b>1. Porównaj.</b> Nowa rzecz u góry, założona pod nią, cechy w tych samych miejscach.</figcaption></figure><figure><img data-i="karta" alt="Karta wybranej rzeczy"><figcaption><b>2 i 3.</b> Strzałki przy liczbach, także na pasku cech. Niespełnione wymaganie na czerwono.</figcaption></figure><figure><img data-i="sakwa" alt="Sakwa i juki z filtrami jako ikony"><figcaption><b>4 i 5.</b> Filtry jako ikony w jednym rzędzie, z nazwą wybranego. Puste miejsca prawie znikają.</figcaption></figure><figure><img data-i="eq" alt="Cały ekran Ekwipunek"><figcaption>Cały ekran: zakładki jako tekst, nagłówki z zanikającą linią, szare nazwy i jasne liczby.</figcaption></figure></div></section>
+<section><h2>Postać</h2><div class="r"><figure><img data-i="postac" alt="Ekran Postać z tabliczką poziomu"><figcaption>Tabliczka poziomu pod postacią, pod nią EXP, Siła i Koncentracja. Reszta cech jako lista bez ramek.</figcaption></figure><figure><img data-i="awans" alt="Awans, wybrana Koncentracja"><figcaption>Awans: dotykasz cechy, widzisz zmianę i co daje, potem jedno „Potwierdź”.</figcaption></figure></div></section>
+</main>
+<script>
+const pokaz=m=>{document.querySelectorAll('img[data-i]').forEach(i=>i.src='img/'+i.dataset.i+'-'+m+'.jpg');document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>pokaz(b.dataset.m));pokaz('1');
+</script></body></html>
