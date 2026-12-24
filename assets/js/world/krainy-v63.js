@@ -1,5 +1,5 @@
 'use strict';
-/* krainy-v63.js — Las zbójców, strażnica, młyn, łąki i zasadzka w obozie w wyglądzie wsi (malarz: kraina-v58.js).
+/* krainy-v63.js — Las zbójców, strażnica, młyn, łąki, Trakt zamkowy (v68) i zasadzka w obozie w wyglądzie wsi (malarz: kraina-v58.js).
  * Mapy tekstowe: krainy-mapy-v63.js, generator design/krainy/gen.py. Rozmiar 64×48 i wyjścia jak dawniej,
  * więc odkryty teren w zapisach zostaje. Zmiana układu: podbij KR.rev63, stare zapisy przebudują się same.
  * KR.zycie(c, walka): zwierzęta w tle, ogień i koło młyńskie. Zwierzęta nie zajmują pól. */
@@ -29,13 +29,18 @@
       tekst: TXT.meadow, name: 'Południowe łąki', start: { x: 16, y: 4 }, wolne: nic,
       zwierz: [['owca', 7, 17, 2], ['owca', 9, 19, 2], ['owca', 6, 20, 2], ['owca', 9, 21, 2], ['owca', 17, 15, 2], ['pies', 14, 16, 2], ['lania', 30, 32, 4], ['jelen', 26, 35, 4], ['zajac', 22, 24, 4], ['zajac', 50, 40, 4], ['krowa', 24, 20, 3]],
     },
+    capital: {
+      tekst: TXT.capital, name: 'Trakt zamkowy', start: { x: 16, y: 44 }, wolne: nic, brzegi: true,
+      budynki: [{ type: 'castle', x: 22, y: 4, w: 24, h: 4, rys: 'brama' }],
+      zwierz: [['jelen', 52, 14, 4], ['lania', 50, 16, 3], ['zajac', 38, 30, 4], ['zajac', 11, 32, 3], ['lis', 9, 17, 3], ['krowa', 50, 37, 3], ['krowa2', 54, 39, 3], ['pies', 37, 11, 2]],
+    },
     _camp: {
       tekst: ['TTTTTTTTTTT', 'T.......T.T', 'T.........T', 'T.........T', 'T....F....T', 'T.........T', 'T.........T', 'T........oT', 'TTTTTTTTTTT'].join('\n'),
       name: 'Zasadzka w obozie', start: { x: 3, y: 4 }, wolne: () => true,
     },
   });
   KR.rev63 = 1;
-  const ID = ['forest', 'tower', 'mill', 'meadow'];
+  const ID = ['forest', 'tower', 'mill', 'meadow', 'capital'];
 
   // Luki między drzewami, do których nie ma dojścia, też blokujemy: nic się tam nie wylosuje.
   function domknij(id) {

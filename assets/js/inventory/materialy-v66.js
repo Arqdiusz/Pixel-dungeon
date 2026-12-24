@@ -77,7 +77,7 @@
     return S.mat66.kupione;
   }
   const zostalo = (id, k) => RZEM[id].sprzedaje[k][1] - (zapas()[id + ':' + k] || 0);
-  const cena = (id, k) => (id === 'merchant' && window.Prolog60 ? Prolog60.cena(RZEM[id].sprzedaje[k][0]) : RZEM[id].sprzedaje[k][0]);
+  const cena = (id, k) => (id === 'merchant' && window.Prolog60 ? Prolog60.cena(RZEM[id].sprzedaje[k][0]) : Trakt68.cena(id, RZEM[id].sprzedaje[k][0]));
   function kup(id, k) {
     const c = cena(id, k);
     if (S.p.gold < c || zostalo(id, k) <= 0) return false;

@@ -1,4 +1,4 @@
-"""Mapy tekstowe krain (1 znak = kafel 32 px): las, strażnica, młyn, łąki. Uruchom: python3 design/krainy/gen.py
+"""Mapy tekstowe krain (1 znak = kafel 32 px): las, strażnica, młyn, łąki, trakt zamkowy. Uruchom: python3 design/krainy/gen.py
 Zapisuje assets/js/world/krainy-mapy-v63.js. Po zmianie układu podbij KR.rev63 w krainy-v63.js.
 Znaki: spacja pustka, . trawa, q łąka, T las, t brzozy, i sad, = droga, - ścieżka, ~ woda, b most, f pole,
 o głaz, k płot poziomy, l płot pionowy, p palisada, n namiot, F ognisko, S stóg, z trzciny, e pień, c skrzynia, s drogowskaz, M kamień milowy,
@@ -272,10 +272,48 @@ def laki():
     return m
 
 
+def trakt():
+    """Trakt zamkowy: ze wsi na południu do bramy zamku na północy. Główna droga i boczna ścieżka, którą można ominąć bandę."""
+    m = Mapa(71)
+    m.kepy('T', .62, 5, 9)
+    m.kepy('q', .6, 5, 14)
+    n = szum(77, 4)
+    for y in range(9, 23):  # las po obu stronach drogi
+        for x in range(3, 61):
+            if n(x, y) > (.3 if not 26 <= x <= 44 else .62):
+                m.put(x, y, 'T')
+    for e in [(9, 16, 5, 4), (52, 14, 5, 4), (52, 38, 7, 5), (9, 31, 5, 3)]:
+        m.elipsa(*e, 'q')
+    m.linia([(0, 27), (10, 25), (20, 26), (34, 25), (48, 27), (63, 25)], '~', 3)
+    m.rect(28, 8, 41, 14, '.')  # plac przed bramą
+    m.rect(5, 35, 13, 41, 'f')
+    m.rect(22, 38, 33, 43, 'f')
+    m.linia([(16, 47), (16, 34), (27, 34), (27, 18), (33, 18), (33, 8)], '=', 2)
+    m.linia([(29, 35), (45, 34), (45, 22), (42, 13), (35, 12)], '-')
+    m.obrzeze(1, '-=')
+    for x in range(22, 34):
+        if x not in (27, 28):
+            m.put(x, 37, 'k')
+    for x, y, c in [(38, 9, 'c'), (39, 9, 'c'), (39, 10, 'c'), (30, 10, 'c'), (40, 12, 'F'), (31, 16, 's'), (19, 42, 'M'), (14, 38, 'S'), (35, 41, 'S'), (20, 36, 'S'),
+                    (25, 29, 'z'), (30, 29, 'z'), (43, 30, 'z'), (30, 24, 'z'), (36, 20, 'e'), (24, 16, 'e')]:
+        m.put(x, y, c)
+    m.rozrzuc('o', 12, 'q.', 5)
+    m.rozrzuc('e', 5, '.', 6)
+    m.rect(18, 0, 50, 7, 'T')
+    m.wyspa([(16, 47)])
+    m.rect(22, 3, 45, 7, '.')
+    m.rect(22, 4, 45, 7, '#')
+    for x in (21, 46):
+        for y in range(3, 9):
+            m.put(x, y, 'T')
+    m.spojnosc((16, 40))
+    return m
+
+
 if __name__ == '__main__':
     tu = os.path.dirname(os.path.abspath(__file__))
     wy = ["'use strict';", '/* Wygenerowane przez design/krainy/gen.py — nie poprawiaj ręcznie. Znaki opisane w gen.py. */', 'window.KRAINY_MAPY = {']
-    for id_, f in [('forest', las), ('tower', straznica), ('mill', mlyn), ('meadow', laki)]:
+    for id_, f in [('forest', las), ('tower', straznica), ('mill', mlyn), ('meadow', laki), ('capital', trakt)]:
         t = f().tekst()
         wy.append(f'  {id_}: [')
         wy += [f'    {r!r},'.replace('"', "'") for r in t]

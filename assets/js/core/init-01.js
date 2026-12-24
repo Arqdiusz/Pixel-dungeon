@@ -167,9 +167,8 @@ const REGIONS = {
   capital: {
     x: 2,
     y: 1,
-    name: 'Droga do stolicy',
-    locked: true,
-    desc: 'Brama zamknięta. Stolica i królewska stajnia będą dalszym etapem.',
+    name: 'Trakt zamkowy',
+    desc: 'Droga z Brzezin do bramy zamku. Za bramę jeszcze nie wpuszczają.',
   },
 };
 

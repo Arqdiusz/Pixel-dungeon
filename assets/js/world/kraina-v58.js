@@ -115,7 +115,7 @@ function maluj(M, plan) {
       else if ((i === 0 && !rd(-1, 0)) || (i === 7 && !rd(1, 0)) || (j === 0 && !rd(0, -1)) || (j === 7 && !rd(0, 1))) edge = 1;
       if (edge && rr(u, v, 80) < .5) return null; return pick(C.ziemia, szum(u, v, 9) * .9 + .08) }) }
   function woda(g, x, y) { const w = a => zone[y] && (zone[y][x + a] === 'water' || zone[y][x + a] === 'bridge');
-    cells(g, x, y, (u, v, i) => { if ((i === 0 && !w(-1)) || (i === 7 && !w(1))) return rr(u, v, 81) < .55 ? C['brzeg-piasek'] : C['brzeg-ziel']; const t = vn(u, v * .35, 3, 12); if (t > .78 && rr(u, v, 83) < .6) return C['woda-blysk']; return pick(C.woda, vn(u, v, 4, 11) * .8 + rr(u, v, 82) * .25) }) }
+    cells(g, x, y, (u, v, i, j) => { if (plan.brzegi && ((j === 0 && zone[y - 1] && !'water bridge'.includes(zone[y - 1][x] || '-')) || (j === 7 && zone[y + 1] && !'water bridge void'.includes(zone[y + 1][x] || '-')))) return rr(u, v, 81) < .55 ? C['brzeg-piasek'] : C['brzeg-ziel']; if ((i === 0 && !w(-1)) || (i === 7 && !w(1))) return rr(u, v, 81) < .55 ? C['brzeg-piasek'] : C['brzeg-ziel']; const t = vn(u, v * .35, 3, 12); if (t > .78 && rr(u, v, 83) < .6) return C['woda-blysk']; return pick(C.woda, vn(u, v, 4, 11) * .8 + rr(u, v, 82) * .25) }) }
   function pole(g, x, y) { cells(g, x, y, (u, v, i, j) => { const n = rr(u, v, 90); return j % 2 === 0 ? (n < .5 ? C.pole[0] : C.pole[1]) : (n < .3 ? C.pole[2] : n < .8 ? C.pole[3] : C.pole[4]) }) }
   function most(g, x, y) { droga(g, x, y, false); R(g, x * T, y * T, T, T, C.deska[3]); for (let i = 0; i < 8; i++) R(g, x * T + i * 4, y * T, 1, T, C.deska[1]) }
   function pustka(g, x, y) { const X = x * T, Y = y * T; R(g, X, Y, T, T, C.pustka); const up = y > 0 ? zone[y - 1][x] : 'void', up2 = y > 1 ? zone[y - 2][x] : 'void';
@@ -196,6 +196,27 @@ function maluj(M, plan) {
       for (let j = 0; j < 11; j++) { const w = 8 + (W + 40) * j / 10, yy = G - 78 + j * 4; R(g, X + W / 2 - w / 2, yy, w, 4, C.dach[j % 3]); R(g, X + W / 2 - w / 2, yy, w * .45, 4, C.dach[1 + j % 3]) } R(g, X - 20, G - 34, W + 40, 2, C.dach[0]);
       R(g, X + W / 2 - 1, G - 104, 3, 28, C.deska[1]); R(g, X + W / 2 + 2, G - 102, 22, 12, C.towar1); R(g, X + W / 2 + 2, G - 98, 22, 3, C.plotno[3]); R(g, X + 4, Y - 8, 12, 8, C.mech1); R(g, X + W - 20, Y - 14, 12, 6, C.mech2) }
   };
+  // v68: mur zamku z bramą między dwiema basztami; za murem wieża mieszkalna
+  const mur = (g, x, y, w, h, zab = 24) => {
+    for (let j = 0; j < h; j += 8) for (let i = -8; i < w; i += 16) { const o = (j / 8 % 2) * 8, a = Math.max(0, i + o), z = Math.min(w, i + o + 16); if (z <= a) continue; const n = rr(x + i + o, y + j, 63); R(g, x + a, y + j, z - a, 8, C.skala[n < .3 ? 2 : n < .8 ? 3 : 4]); R(g, x + a, y + j + 7, z - a, 1, C.skala[1]); R(g, x + a, y + j, 1, 8, C.skala[1]) }
+    R(g, x + w - 6, y, 6, h, 'rgba(20,24,36,.22)');
+    for (let i = 0; i < w - 6; i += zab) { R(g, x + i, y - 14, 14, 14, C.skala[3]); R(g, x + i, y - 14, 14, 3, C.skala[5]); R(g, x + i + 11, y - 11, 3, 11, C.skala[1]) }
+    R(g, x, y, w, 3, C.skala[5]) };
+  const dachStozek = (g, cx, y, w, h) => { for (let j = 0; j < h; j += 4) { const s = 4 + w * j / h; R(g, cx - s / 2, y + j, s, 4, C.dach[(j >> 2) % 3]); R(g, cx - s / 2, y + j, s * .4, 4, C.dach[1 + (j >> 2) % 3]) } R(g, cx - 1, y - 20, 3, 22, C.deska[1]); R(g, cx + 2, y - 20, 18, 10, C.towar1) };
+  const okno = (g, x, y) => { R(g, x - 2, y - 2, 12, 24, C.skala[0]); R(g, x, y, 8, 20, C.jama) };
+  BUD.brama = (g, b) => { const X = b.x * T, W = b.w * T, Y = (b.y + b.h) * T, cx = X + W / 2;
+    R(g, X, Y - 8, W, 18, SH);
+    mur(g, cx - 200, Y - 170, 96, 120); okno(g, cx - 176, Y - 146); okno(g, cx - 140, Y - 146);
+    mur(g, cx + 120, Y - 150, 64, 100); dachStozek(g, cx + 152, Y - 196, 76, 44);
+    mur(g, X, Y - 84, W, 84);
+    for (let i = 28; i < W; i += 96) if (Math.abs(X + i - cx) > 110) R(g, X + i, Y - 58, 4, 18, C.jama);
+    R(g, cx - 48, Y - 104, 96, 104, C.skala[2]); mur(g, cx - 48, Y - 104, 96, 104);
+    for (const x of [cx - 100, cx + 44]) { R(g, x - 2, Y - 8, 64, 14, SH); mur(g, x, Y - 136, 56, 136, 21); okno(g, x + 24, Y - 108); R(g, x + 4, Y - 8, 12, 8, C.mech1); R(g, x + 38, Y - 12, 10, 6, C.mech2) }
+    R(g, cx - 34, Y - 66, 68, 66, C.skala[0]); R(g, cx - 28, Y - 72, 56, 6, C.skala[0]);
+    R(g, cx - 30, Y - 62, 60, 62, C.deska[1]); R(g, cx - 24, Y - 66, 48, 4, C.deska[1]);
+    for (let i = 0; i < 60; i += 10) R(g, cx - 30 + i, Y - 64, 2, 64, C.deska[0]);
+    for (const y of [50, 22]) R(g, cx - 30, Y - y, 60, 5, C.skala[1]); R(g, cx - 1, Y - 66, 3, 66, C.jama); R(g, cx - 10, Y - 34, 4, 8, C.skala[4]); R(g, cx + 7, Y - 34, 4, 8, C.skala[4]);
+    for (const x of [cx - 80, cx + 64]) { R(g, x, Y - 78, 18, 40, C.towar1); R(g, x, Y - 78, 18, 3, C.deska[0]); R(g, x + 7, Y - 72, 4, 26, C.plotno[3]); R(g, x + 3, Y - 64, 12, 4, C.plotno[3]) } };
   const kopiec = (g, x, y) => { const X = x * T + 16, Y = (y + 1) * T - 6; R(g, X - 22, Y - 2, 46, 6, SH); kepa(g, X, Y - 8, 22, 10, C.kopiec, 11);
     for (let i = 0; i < 6; i++) { const a = hsh(x, y, 30 + i); kamien(g, X - 20 + i * 8, Y - 2 + (a % 3) - 1, 4, 3, a) }
     R(g, X - 2, Y - 34, 5, 26, C.deska[1]); R(g, X - 10, Y - 28, 21, 5, C.deska[2]); R(g, X - 10, Y - 28, 21, 2, C.deska[4]) };

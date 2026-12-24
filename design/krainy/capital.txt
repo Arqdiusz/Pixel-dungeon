@@ -1,0 +1,48 @@
+ 
+                                        T
+                  TTTTTTTTTTTT         TTT       TTTT
+   TTTTT       TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTToTTTT
+  TTTTTTTT  TTTTTTTTTT########################TTTTTTTTTTTTT
+  ToeTTTTTTTTTTTTTTTTT########################TTTTTTTTTTTTT
+  TTTTTTTTTTTTTTTTTTTT########################TTTTTTTTTTTTT
+   TTTTTTTTTTTTTTTTTTT########################TTTTTTTTTTTTTT
+   TTTTTTTTTTTTTTTTqqTTTTTTq.....==.......TTTTTTTTTTTToTTTTT
+    TTTTTTTTTTTTTTTqqqTTTTTq.....==...cc..TTTTTTTTTTTTTTTTTTT
+    TTTTTTTTTTTTTTTqqqTTTTTT..c..==....c..TTTTTTTTTTTTTTTTTTT
+    TTTTTTTTTTTTTTTqqqTTTTTq.....==.......TTTTTTTTTTTTTTTTTTT
+    TTTTTTTTTTTTTTTqqqqTTTTq.....==----.F.TTTTTTTTTTTTTTTTTT
+    TTTTTTTTTTTTTTT.....qqqq.....==...-----.TTTTTTTTTTTTTTTT
+    TTTTTTTTTTTTTTTT...TTT.q.....==.......-..TTTTTTTTTTTTTTT
+    TTTTTTTTTTTTTTTT..TTTT.TTqqqq==.......--.TTTTTTTTTTTTTTT
+    TTTTTTTTTTTTTTT...TTeTTTTTqsq==........-.TTTTTTTTTTTTTTT
+   TTTTTTTTTTTTTTTq...TTTTT...qqq==........-..TTTTTTTTTTTTTT
+   TTTTTTTTTTTTTToqqqqTTTT.========....TTT.--.TTTTTTTTTTTTTT
+   TTTTTTTTTTTTqqqqqqqTTTT.========..TTTTT..-.TTTTTTTTTTTTTT
+   TTTTTTTTTTTTqqqqqqqTTTT.==..qq...eTTTTTT.-..TTTTTTTTTTTTT
+   TTTTTTTTTTTTqqqqqqqTTTT.==.Tqq.....TTTTT.--.TTTTTTTTTTTTT
+   TTTTTTTTTTTTTTqqqqTTTTT.==.TTT.....TTTTT..-.TTTTTTTTTTTTTT
+   TTTTTTTTTTTTTTT..q.TTTT.==........oTTTTTT.-............qqqq
+   TTTTTTTTTTTTTTTTTTTTTTT.==.z.......TTTTT..-............qqqq
+  TTToTT~~~~~~~~~~TTTTTTTT.=b~~~~~~~~~~~~TT..-............qq~~
+   ~~~~~~~~~~~~~~~~~~~~~~~~bb~~~~~~~~~~~~~~~~b~~....~~~~~~~~~~
+   ~~~~~~~~~~~~~~~~~~~~~~~~bb~~~~~~~~~~~~~~~~b~~~~~~~~~~~~~~~~
+    ~~~~~~~TTT.~~~~~~~~~~~~bb~~TTTTTTT~~~~~~~b~~~~~~~~~~~~~~~~
+    ~~qqqqqqq....TTTTTT..z.==.zTTTTTTTTTTTqqqb~~~~~~~~~......
+    ..qqqqqqqq....TTTTT....==.TTTTTTTTTTTTqzq-qqqqqqq........
+    .oqqqqqqqqq...TTTTT....==.TTTTTTTTTTqqqqq-qqqqqq.........
+   ..qqqqqqqqqq..TTTTT.....==.TTTTTTTTT...qqq-qqq.........o..
+   ...qqqqqqqqT............==.TTTTTT.........-........TTT..q
+  .......qqqTTT.=============........---------.TTqqqoqqqqqq
+  q..fffffffffT.=============---------........TTqqqqqqqqqqq
+  q..fffffffffT.==..S..qq..................TTTTqqqqqqqqqqqq
+  q..fffffffff..==....kkkkk..kkkkkTTTe.....TTTqqqqqqqqqqqqq
+  q..fffffffffS.==.TT.ffffffffffff..o..TTTTTTTqqqqqqqqqqqqqq
+  ..Tfffffffff..==.TTTffffffffffff....qTTTTTTTqqqqqqqoqqqqqT
+  ..Tfffffffff..==.TTTffffffffffff...qTTTTTTTTqqqqqqqqqqqqqT
+  ..Tfffffffff..==.TTTffffffffffff.S..TTTTTTTTTqqqqqqqqqqqqT
+  ..TTT.qqqqq...==.MT.ffffffffffff....qTTTTTTTT.qqqqqqqqq.qTT
+   ..TT.qq  q...==....ffffff    ff.....TTTTTT T.....qq...qqTT
+   .....     .T.==..             ......TTTT             qqqTTT
+    ...      .T.==..              .....TTT                qTTT
+             .T.==..
+             TT.==..
