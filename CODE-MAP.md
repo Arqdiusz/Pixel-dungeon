@@ -271,7 +271,7 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 | Co | Plik |
 |---|---|
 | Pokarmy, upływ energii, limit, zadanie Wojtka (`POKARM`, `nakarm`, `dlaczegoNie`, `pokarmy`, `stan`, `zaCzas`, `S.karma69`, `S.flags.kon69`, `window.Chaber69`) | `assets/js/story/chaber-v69.js` |
-| Energia „w drodze” na karcie Chabra (`horsePanel40`) | `assets/js/inventory/eq-v40.js` |
+| Energia „w drodze” na karcie Chabra, karmienie z zakładki (`Okno74.chaber`) | `assets/js/inventory/okno-v74.js` |
 | Okno Obóz: zakładki, oś nocy, kuchnia, spiżarnia, pasza, podsumowanie (`Oboz70.panel`) | `assets/js/world/oboz-v70.js` |
 | Strawa z resztek, porcje, ostatnia potrawa, miska u Bogdana (`Meals44.sklad`, `naIle`, `leczy`, `MISKA`) | `assets/js/inventory/meals-v44.js` |
 | Podgląd odpoczynku z energią z karmienia (`previewRest`) | `assets/js/world/oboz-v57.js` |
@@ -289,7 +289,7 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 | Co | Plik |
 |---|---|
 | Progi, EXP za zadania, walkę i pierwszy raz, stare zapisy (`PROGI`, `KAMIENIE`, `daj`, `raz`, `sync`, `window.Exp67`) | `assets/js/story/exp-v67.js` |
-| Pasek EXP na karcie (`pasekExp`) | `assets/js/inventory/eq-v40.js` |
+| Pasek EXP i awans na karcie (`Okno74.postac`) | `assets/js/inventory/okno-v74.js` |
 | Koncentracja, unik, odpowiedź po parowaniu (`koncentracja`, `unikChance`, `kontraProc`, `parryChance`) | `assets/js/combat/combat.js` |
 | Baza cechy bez rzeczy, regeneracja z Koncentracji (`bazaCechy`) | `assets/js/core/core.js` |
 
@@ -297,6 +297,8 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 
 | Co | Gdzie |
 |---|---|
+| Okno juk: juki i sakwa razem, skrót z planszy (`Okno74.juki`) | `okno-v74.js` |
+| Szuflada z kartą rzeczy, „Porównaj” (`kartaC`, `artykul`) | `karta-v65.js` |
 | Worek z łupem: okno, próba miejsca, „Zrób miejsce” (`Worek66.otworz`, `proba`) | `worek-v66.js` |
 | Stosy materiałów, łup (`MAT`, `matItem`, `addMat`, `takeMat`, `countMat`, `LOOT`) | `items-v40.js` |
 | Rozbiórka, handel, dopasowanie, opcje w rozmowach (`RZEM`, `ROZBIORKA`, `window.Materialy66`) | `materialy-v66.js` |

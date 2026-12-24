@@ -2,8 +2,9 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v72.0)
+## Status (v74.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
+v74.0 (`okno-v74.js`, `okno-v74.css`, `karta-v65.js`, projekt `design/eq-v2/`): nowy wygląd zakładek Postać, Ekwipunek i Chaber, „Porównaj” w szufladzie, awans z „Potwierdź”, karmienie z zakładki Chaber, okno juk (`Okno74.juki`) także po dotknięciu konia na planszy. Stara karta `itemCard` z `eq-v40.js` jest już tylko zapasowa.
 v71.0 (`kowal-v70.js`): „Stare graty” i „Prawdziwa robota” u Gniewosza, poziom 2 broni i ubioru od 3. poziomu postaci (Gniewosz, Anna, Bartosz). Bez poziomu 2: pasy, pierścienie, łapcie, broń podręczna i unikaty. Poziom 3 i specjalizacja czekają na gród.
 v70.0 (`oboz-v70.js`, `oboz-v70.css`, projekt `design/oboz-v70/`): okno Obóz z zakładkami Odpoczynek, Gotowanie i Chaber oraz podsumowaniem po śnie; strawa z resztek, zapamiętana potrawa i tryb, porcje na drogę (`meals-v44.js`); głód usunięty (`survival-v37.js`, `oboz-v57.js`); miska strawy u Bogdana. Główny przycisk w całej grze to matowe złoto (`--zk-mat`, `zlota-v57.css`).
 v69.0 (`chaber-v69.js`): karmienie Chabra (owoce, warzywa, owies) z energią w czasie gry i zadanie Wojtka „Koń to nie wóz”. Owsa jeszcze nie ma skąd wziąć: dojdzie z M4 razem z drugą częścią zadania (+2 maks. energii). Zakładkę Chabra w obozie robi wątek o obozie.

@@ -204,18 +204,12 @@ body.v40 #dialog:has(.mp64Tabs) .mp64Tabs{margin-right:52px}
 body.v40 #dialog:has(.mp64Tabs) .pk-wroc{margin-right:52px!important}
 body.v40 #dialog .mp64Tabs button{white-space:nowrap;letter-spacing:.04em!important}
 
-/* ═══ v72: sloty jak gabloty (wzór Arka 24.12) ═══ */
-/* ciepłe światło za rzeczą, złote romby na rogach i drobne kropki przy krawędziach; rzecz duża, z cieniem i blaskiem */
-body.v40 dialog#dialog .kol61 .fr40:not(.empty){background:radial-gradient(circle at 56% 42%,color-mix(in srgb,var(--zk-glow) 62%,var(--zk-pan2)),color-mix(in srgb,var(--zk-glow) 16%,var(--zk-pan3)) 78%)!important;border-color:color-mix(in srgb,var(--zg) 45%,var(--zk-ln))!important;box-shadow:0 0 12px 0 color-mix(in srgb,var(--zg) 34%,transparent),inset 0 0 14px -4px color-mix(in srgb,var(--zg) 45%,transparent)!important}
-.kol61 .fr40:not(.empty)::after{content:"";position:absolute;inset:-5px;pointer-events:none;background:var(--zk-ln);--romb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 0 8 4 4 8 0 4z'/%3E%3C/svg%3E");--kropki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 2'%3E%3Cpath d='M0 0h2v2H0zM8 0h2v2H8zM16 0h2v2h-2zM24 0h2v2h-2zM32 0h2v2h-2z'/%3E%3C/svg%3E");
-  -webkit-mask:var(--romb) 0 0/8px 8px no-repeat,var(--romb) 100% 0/8px 8px no-repeat,var(--romb) 0 100%/8px 8px no-repeat,var(--romb) 100% 100%/8px 8px no-repeat,var(--kropki) 50% 0/34px 2px no-repeat,var(--kropki) 50% 100%/34px 2px no-repeat;
-  mask:var(--romb) 0 0/8px 8px no-repeat,var(--romb) 100% 0/8px 8px no-repeat,var(--romb) 0 100%/8px 8px no-repeat,var(--romb) 100% 100%/8px 8px no-repeat,var(--kropki) 50% 0/34px 2px no-repeat,var(--kropki) 50% 100%/34px 2px no-repeat}
+/* ═══ v72: broń w slocie po skosie, rzecz duża, z cieniem; sama ramka jak w zlota-v57 (wzór Arka 24.12) ═══ */
 body.v40 dialog#dialog .kol61 .fr40>svg{overflow:visible;z-index:1;filter:drop-shadow(0 3px 3px var(--zk-sh)) drop-shadow(0 0 7px color-mix(in srgb,var(--zk-glow) 75%,transparent))!important}
 body.v40 dialog#dialog.pk-eq .kol61 .fr40>svg.bron67,body.v40 dialog#dialog .kol61 .fr40>svg.bron67{left:0!important;top:0!important;width:100%!important;height:100%!important}
-/* numer rzadkości w lewym górnym rogu, bo w prawym leży głowica broni */
-.kol61 .lv40{right:auto;left:3px;z-index:2}
+.kol61 .lv40{z-index:2}
 body.v40 .kol61 .sw40{left:auto;right:-6px;top:auto;bottom:-6px;z-index:3}
-/* podpis nie wchodzi na kropki nad ramką */
+/* podpis nie wchodzi na głowicę broni */
 .kol61 .sw61{gap:8px}
 html.poziom .kol61{gap:7px}
 html:not(.poziom) .kol61{gap:16px}
