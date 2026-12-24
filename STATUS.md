@@ -2,8 +2,9 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v66.0)
+## Status (v66.1)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
+v66.1 (`worek-v66.js`, `worek-v66.css`, projekt `design/worek/`): worek z łupem jako szuflada od dołu z listą, „Załóż”/„Weź” przy rzeczy, próba miejsca, „Zrób miejsce”, pełna karta z `karta-v65.js`.
 v66.0 (`materialy-v66.js`, `bandy-v66.js`, stosy i łup w `items-v40.js`): materiały jako przedmioty, rozbiórka, handel i dopasowanie u rzemieślników, wędrowne bandy (10 typów, 2–5 osób), wilki i niedźwiedź.
 v65.0 (`karta-v65.js`, `karta-v65.css`, projekt `design/eq-karty/`): karta przedmiotu „C Szuflada” (mała karta od dołu Ekwipunku, „Więcej” = pełna karta z dużym obrazem, cechami i porównaniem, przy założonym „Lepsze w sakwie i jukach”), pasek cech, ▲ na slotach, „Zamień na…”, filtr sakwy, przedmiot fabularny → zakładka Zadania na mapie i powrót, okna z zakładkami bez dużego tytułu. Gra docelowo tylko w pionie (decyzja Arka 24.12). Stara karta `itemCard()` z `eq-v40.js` zostaje dla worka z łupem i innych miejsc poza Ekwipunkiem.
 Znane błędy i braki: Szum strzechy wychodzi pojedynczymi pikselami poza dach. Zapis sprzed v41 traci odkrytą mapę wsi. Brak automatycznych testów w repo.
@@ -64,7 +65,7 @@ Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na z
 
 **Bandy i okazje** (v66.0, `design/MISJE-WSI.md` sekcja 12): Trakt zamkowy z przejezdnymi kupcami; drugie zadania tych samych osób; przeliczyć `BUDZET` bandy, gdy EXP da statystyki.
 
-**Karta przedmiotu C** (v65.0, `karta-v65.js`): przenieść tę samą pełną kartę do worka z łupem, obozu i juk przy Chabrze (tam nadal stara `itemCard()`); zestaw w pełnej karcie ma ciasny nagłówek.
+**Karta przedmiotu C** (v65.0, `karta-v65.js`): przenieść tę samą pełną kartę do obozu i juk przy Chabrze (worek z łupem ma ją od v66.1) (tam nadal stara `itemCard()`); zestaw w pełnej karcie ma ciasny nagłówek.
 **Prolog na nowych krainach** (po v58.0): sceny według `design/PROLOG.md` (ucieczka Basiora do jamy, wypadek kupca, przysięga, wybór sprzętu i kopiec przy zasadzce), szybka podróż od kamieni milowych.
 
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.

@@ -11,6 +11,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v66.1 — Nowy worek z łupem ✅
+
+**Data:** 2026-12-24
+
+- Worek wysuwa się od dołu, a plansza zostaje widoczna (projekt `design/worek/`, wybór Arka: układ „Lista”).
+- Przy każdej rzeczy od razu widać, co daje w porównaniu z założoną. „Załóż” i „Weź” działają jednym dotknięciem, lepsze rzeczy są na górze. Dotknięcie rzeczy otwiera pełną kartę, tę samą co w Ekwipunku.
+- Worek z góry mówi, czy łup się zmieści i dokąd trafi. Gdy brakuje miejsca, „Zrób miejsce” pozwala zostawić coś z sakwy bez zamykania worka.
+- Rzeczy zostawione wcześniej leżą osobno i „Zabierz wszystko” ich nie rusza.
+- Poprawka: mikstury z łupu trafiają od razu do sakwy albo juk (wcześniej przechodziły przez starą listę pasa).
+
 ## v66.0 — Materiały, rozbiórka u rzemieślników i bandy w lasach ✅
 
 **Data:** 2026-12-24
