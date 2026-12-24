@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Łupy na planszy</title>
+<meta name="claude:search" content="Propozycje grafiki łupu na planszy w grze Ostatnia droga: pięć pikselowych wersji worka i trzy poświaty, pokazane na tle z gry.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#1b1410;color:#efe3c6;font:17px/1.45 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:0 0 6px}h1,h2{color:#e9cf98;line-height:1.2}h2{font-size:20px;margin:32px 0 2px}
+p{margin:0 0 10px}canvas{display:block;width:100%;image-rendering:pixelated;border:1px solid #6f5839;box-sizing:border-box}
+canvas.z{border-top:0}
+.w{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:10px 0;background:#1b1410}
+.w button{flex:1;min-height:46px;font:600 15px system-ui,sans-serif;color:#efe3c6;background:#2d2219;border:1px solid #6f5839;cursor:pointer}
+.w button[aria-pressed=true]{background:#c9a463;color:#1b130c;border-color:#e9cf98}
+.w button:focus-visible{outline:2px solid #fff}
+</style></head><body><main>
+<h1>Łup na planszy: 5 wersji</h1>
+<p>Tło to zrzut z gry, w skali jak przy zbliżeniu ×2. Zwykły łup świeci ciepło, rzadki na niebiesko, fabularny na złoto.</p>
+<div class="w" role="group" aria-label="Poświata"><button data-s="plama" aria-pressed="true">1. Plama</button><button data-s="iskry" aria-pressed="false">2. Z iskrami</button><button data-s="obwodka" aria-pressed="false">3. Obwódka</button></div>
+<div id="l"></div></main>
+<script>
+// Propozycje worków. Siatka: 1 znak = 1 piksel grafiki (w grze 2×2 piksele świata). Bez konturu, światło z lewej góry.
+const KOL = {
+  // len
+  a: '#fbf3dc', b: '#e8d8b2', c: '#c7b083', d: '#957a50', r: '#b23a2e', R: '#7d2620',
+  // skóra
+  L: '#b87a48', M: '#8f5631', D: '#673a20', X: '#472513', s: '#7a4a2a',
+  // chusta
+  p: '#9dbfde', q: '#5f8bbb', t: '#41658f', u: '#2c4767', P: '#e6eef5',
+  // złoto, stal, mięso, kość, wnętrze, szkło
+  Z: '#fff0a6', z: '#f0bd3c', y: '#b57a1c', Y: '#7d4c10', S: '#f3f7f8', m: '#b4c0c6', n: '#75838b',
+  E: '#e2715c', e: '#b8423a', f: '#842a2a', K: '#f6ecd4', k: '#4a321f', h: '#c98f58', H: '#a06a3c', i: '#744625',
+  N: '#8fa6ad', g: '#d9eef0', w: '#d8403a', W: '#9c2530',
+};
+const WZ = {
+  len: ['..a..b..', '..abbc..', '...rR...', '..abbc..', '.aabbcc.', 'aabbbccd', 'abbbbccd', '.bccddd.'],
+  skora: ['..L.LM..', '..LMMD..', '..yzzy..', '.LLMMDz.', 'LLMMMDDz', 'LMMMMDDX', 'MMMMDDDX', '.DDDDXX.'],
+  tobolek: ['..........h', '.........hi', '.pp.....hi.', '..pqqt.hi..', '...ttuhi...', '..pqqthi...', '.ppqqPqt...', 'pPqqqqttu..', 'pqqPqqtPu..', '.qttttuu...'],
+  otwarty: ['...zZz.....', '.bkZzzyk...', 'aaaabbbcc..', '.bccccdd...', '.aabbbcd...', 'aabbbbccd..', 'abbbbbccdZz', 'abbbbcccdzy', '.bccccdd.y.'],
+  monety: ['...Zz...', '..zZzy..', '.Zz.Zzy.', 'zZzyzZzy', '.yy.yyy.'],
+  mieso: ['...EEe..', '..EEeee.', '..EeeefK', '.KKeeff.', 'KK.fff..', '.K......'],
+  futro: ['.h.hh.H.', 'hhhhhHHi', '.hhhHHi.', '.hhhHHi.', '.hhhHHi.', 'hhHHHHii', '.i....i.'],
+  miecz: ['........SS', '.......Smn', '......Smn.', '.y...Smn..', '.zy.Smn...', '..zymn....', '..kzy.....', '.kX.zy....', 'zX........'],
+  kielich: ['YZzzyY', 'YZzzyY', '.YzyY.', '..YY..', '..zy..', '.YzyY.'],
+  flaszka: ['..hi..', '..Sn..', '.SggN.', '.wEwW.', 'SwEwWn', 'nwwwWn', '.nWWn.'],
+};
+const BL = { zwykly: ['#fff8d6', '#ffe48a'], rzadki: ['#d6f0ff', '#3b9dff'], zadanie: ['#ffe98a', '#ff9d12'] };
+const px = (c, x, y, k) => { c.fillStyle = k; c.fillRect(x, y, 1, 1); };
+// Poświata: plama na ziemi z łagodnym spadkiem (skokowym, na siatce pikseli). oddech 0..1
+function plama(c, x, y, kol, moc = 1, rx = 9, ry = 6) {
+  const [s, z] = BL[kol];
+  for (let j = -ry; j <= ry; j++) for (let i = -rx; i <= rx; i++) {
+    const d = Math.hypot(i / (rx + .5), j / (ry + .5)); if (d >= 1) continue;
+    const t = Math.ceil((1 - d) * 5) / 5;
+    c.globalAlpha = Math.min(.95, kol === 'zwykly' ? (t * t * .85 + .07) * moc : (.18 + t * .55) * moc); px(c, x + i, y + j, t > .55 ? s : z);
+  }
+  c.globalAlpha = 1;
+}
+// Obwódka: światło przy samym kształcie, dwa piksele szerokości
+function obwodka(c, x, y, w, kol, moc = 1) {
+  const jest = (i, j) => w[j] && w[j][i] && w[j][i] !== '.';
+  for (let j = -3; j < w.length + 2; j++) for (let i = -3; i < 17; i++) {
+    if (jest(i, j)) continue;
+    let d = 9; for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) if (jest(i + a, j + b)) d = Math.min(d, Math.hypot(a, b));
+    if (d > 2.9) continue;
+    c.globalAlpha = (d <= 1 ? .8 : d < 2.1 ? .42 : .18) * moc; px(c, x + i, y + j, BL[kol][d <= 1 ? 0 : 1]);
+  }
+  c.globalAlpha = 1;
+}
+function iskry(c, x, y, kol, t) {
+  for (let n = 0; n < 4; n++) {
+    const f = (t / 2200 + n / 4) % 1, i = [-5, 3, -2, 6][n] + Math.round(Math.sin(f * 5 + n * 2));
+    c.globalAlpha = Math.sin(f * Math.PI); px(c, x + i, Math.round(y - 1 - f * 12), BL[kol][n % 2]);
+  }
+  c.globalAlpha = 1;
+}
+// x, y: środek podstawy. swiatlo: 'plama' | 'iskry' | 'obwodka' | ''
+function lup(c, x, y, nazwa, { kol = 'zwykly', swiatlo = 'plama', t = 0 } = {}) {
+  const w = WZ[nazwa], sz = Math.max(...w.map(l => l.length)), lx = x - (sz >> 1), gy = y - w.length + 1;
+  const oddech = 1 + .14 * Math.sin(t / 520);
+  if (swiatlo === 'plama' || swiatlo === 'iskry') plama(c, x, y - 2, kol, oddech * (kol === 'zwykly' ? .95 : 1.15), sz > 10 ? 11 : 9);
+  c.globalAlpha = .26; c.fillStyle = '#2b2408'; c.fillRect(lx + 1, y, sz + 1, 1); c.fillRect(lx + 3, y + 1, sz - 1, 1); c.globalAlpha = 1;
+  if (swiatlo === 'obwodka') obwodka(c, lx, gy, w, kol, oddech);
+  w.forEach((l, j) => [...l].forEach((z, i) => { if (KOL[z]) px(c, lx + i, gy + j, KOL[z]); }));
+  if (swiatlo === 'iskry') iskry(c, x, y, kol, t);
+}
+
+const TLO='data:image/png;base64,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';
+const W=[['A. Lniany worek','Jasne płótno i czerwony sznurek. Najlepiej widać go z daleka.',['len']],
+['B. Skórzana sakiewka','Ciemna skóra i złoty rzemień. Spokojniejsza od lnianej.',['skora']],
+['C. Tobołek na kiju','Chusta zawiązana na kiju, jak u wędrowca.',['tobolek']],
+['D. Otwarty worek','Widać monety w środku i dwie obok.',['otwarty']],
+['E. Same rzeczy','Bez worka: leży to, co wypadło. Mięso, skóra, monety, flaszka, miecz, kielich.',['mieso','monety','futro','flaszka','miecz','kielich']]];
+let sw='plama';const ruch=!matchMedia('(prefers-reduced-motion: reduce)').matches,im=new Image(),sc=[];
+W.forEach(([n,o,z])=>{const s=document.createElement('section');s.innerHTML='<h2></h2><p></p>';s.children[0].textContent=n;s.children[1].textContent=o;
+ const mk=(w,h,k)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.className=k;c.setAttribute('role','img');c.setAttribute('aria-label',n+(k?', powiększenie':', na planszy'));s.append(c);return c.getContext('2d')};
+ sc.push([mk(120,78,''),z.length>1?mk(72,18,'z'):mk(60,18,'z'),z]);document.getElementById('l').append(s)});
+function rys(t){for(const [q,b,z] of sc){const g=i=>z[i%z.length];q.drawImage(im,0,0);
+ lup(q,18,25,g(0),{swiatlo:sw,t});lup(q,13,46,g(1),{swiatlo:sw,t:t+700});if(z.length>1){lup(q,46,24,g(2),{swiatlo:sw,t:t+300});lup(q,52,58,g(3),{swiatlo:sw,t:t+300})}
+ lup(q,83,43,g(4),{kol:'rzadki',swiatlo:sw,t:t+1100});lup(q,80,16,g(5),{kol:'zadanie',swiatlo:sw,t:t+400});
+ b.fillStyle='#8cb83a';b.fillRect(0,0,72,18);if(z.length>1)z.forEach((n,i)=>lup(b,6+i*12,13,n,{swiatlo:''}));else ['zwykly','rzadki','zadanie'].forEach((k,i)=>lup(b,10+i*20,14,z[0],{kol:k,swiatlo:sw,t:t+i*300}))}}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sw=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));rys(500)});
+let o=0;function petla(t){if(t-o>90){o=t;rys(t)}requestAnimationFrame(petla)}
+im.onload=()=>{rys(500);if(ruch)requestAnimationFrame(petla)};im.src=TLO;
+</script></body></html>

@@ -22,6 +22,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Stare zapisy:** Dobromir dostaje krzyżyk przy wczytaniu, a po prologu krzyżyk trafia raz do Zbyszka. Stare pasy zamieniają się w monety (3–12 za sztukę).
 - Ikonę krzyżyka rysuje `tools/grafiki.py`.
 
+## v81.2 — Łup w plecakach i skrzyniach ✅
+
+**Data:** 2026-12-24
+
+- **Łup na planszy:** zamiast dużych worków leżą małe plecaki, a rzadki i fabularny łup jest w okutej skrzyni. Oba mają poświatę i iskry. Kolor światła mówi, co jest w środku: niebieski rzadkie, fioletowy epickie, pomarańczowy legendarne, złoty fabularne. Skrzynia, do której zajrzysz, zostaje otwarta.
+- **Dotknięcie łupu:** otwiera okno z zawartością zamiast napisu „Na szlaku”. Gdy łup leży dalej, „Podejdź” prowadzi bohatera na miejsce, a każde dotknięcie ekranu albo klawisz przerywa marsz.
+- **Okno łupu jak Ekwipunek:** rzeczy w kratkach, pod nimi ta sama karta przedmiotu, przyciski „Weź”, „Załóż” i „Więcej”. Tak samo wygląda „Zrób miejsce”.
+
 ---
 
 ## v81.1 — Droga do celu w nieznanej krainie ✅

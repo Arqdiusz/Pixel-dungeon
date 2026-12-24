@@ -17,7 +17,7 @@
   const RNAME = { hp: 'Życie', sta: 'Stamina', str: 'Siła', kon: 'Koncentracja', parry: 'Parowanie', regen: 'Regen.' };
   const UNIT = k => (k === 'parry' ? '%' : '');
   const SCORE = { str: 2, kon: 2, hp: .5, sta: .5, parry: 1, regen: 1.5 };
-  const MIEJSCE = { eq: 'Założone', bag: 'W sakwie', juki: 'W jukach', belt: 'Na pasie', drop: 'W worku' };
+  const MIEJSCE = { eq: 'Założone', bag: 'W sakwie', juki: 'W jukach', belt: 'Na pasie', drop: 'Na ziemi' };
   // przedmiot fabularny → zadanie w dzienniku (Zadania.DEF)
   const ZADANIE = { chalice: 'kielich', book: 'kielich', ziola50: 'rodzina' };
   // Znaczki cech (te same co w zakładce Postać, zlota-v57)
@@ -309,7 +309,7 @@ ${wym}${obrazDuzy(it)}
   }
   // X okna przy otwartej karcie „Więcej” zamyka tylko kartę i wraca do Ekwipunku (w worku: do worka)
   document.addEventListener('click', e => {
-    if (!pkp || !e.target.closest('#closeDialog')) return;
+    if (!pkp || !e.target.closest('#closeDialog, .x39')) return;
     e.preventDefault(); e.stopImmediatePropagation();
     if (pkp.closest('dialog#dialog')) zamknijSzuflade(); else zamknijPelna();
   }, true);
@@ -425,5 +425,5 @@ ${wym}${obrazDuzy(it)}
     return r;
   });
 
-  window.Karta65 = { pokaz, pokazZadanie, obraz, pelna, zamknijPelna, zn, ikona, rodzaj, wSkrocie, gear, eff, delta, wynik };
+  window.Karta65 = { artykul, pokaz, pokazZadanie, obraz, pelna, zamknijPelna, zn, ikona, rodzaj, wSkrocie, gear, eff, delta, wynik };
 })();

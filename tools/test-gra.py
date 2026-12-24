@@ -953,6 +953,30 @@ def run():
                     "saved: JSON.parse(localStorage.getItem('giermekUstawienia') || '{}').motyw })"
                 )
 
+            # Łup na planszy (v81.2): dotknięcie z daleka pokazuje zawartość, „Podejdź” prowadzi na miejsce
+            lup = f.evaluate(
+                """async () => {
+                  const czekaj = ms => new Promise(r => setTimeout(r, ms));
+                  closeDialog(); if (Card39.isOpen()) Card39.close();
+                  S.scene = null; S.flags.thief = true; map().drops = [];
+                  const a = hero(), k = [[2, 0], [-2, 0], [0, 2], [0, -2]].find(([x, y]) => !heroBlocked(a.x + x, a.y + y) && !heroBlocked(a.x + x / 2, a.y + y / 2));
+                  if (!k) return { brak: true };
+                  const pole = { x: a.x + k[0], y: a.y + k[1] };
+                  map().drops.push({ ...pole, item: Items40.foodItem('meat', 1) });
+                  Lupy82.klik(pole);
+                  const zdaleka = !document.querySelector('[data-wez]') && !!document.querySelector('[data-a=idz]');
+                  document.querySelector('[data-a=idz]').click();
+                  for (let i = 0; i < 40 && !Card39.isOpen(); i++) await czekaj(100);
+                  const doszedl = hero().x === pole.x && hero().y === pole.y, wez = !!document.querySelector('[data-wez]');
+                  document.querySelector('[data-a=all]')?.click();
+                  return { zdaleka, doszedl, wez, zostalo: map().drops.length };
+                }"""
+            )
+            check(
+                lup == {"zdaleka": True, "doszedl": True, "wez": True, "zostalo": 0},
+                f"Łup: podgląd z daleka, „Podejdź” i zabranie ({lup})",
+            )
+
             for mode, dark in [("ciemny", True), ("jasny", False)]:
                 f.evaluate("panel('menu')")
                 page.wait_for_timeout(250)
