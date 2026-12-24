@@ -369,42 +369,8 @@ function playTimeline(done) {
   next();
 }
 
-function defend() {
-  if (!canAct() || tutorialLock()) return;
-  if (!fighting()) {
-    panel('camp');
-    return;
-  }
-  begin();
-  let a = hero(),
-    before = snapshot(),
-    old = a.sta;
-  a.counter = false;
-  a.sta = Math.min(total('sta'), a.sta + 6);
-  a.guard = true;
-  let gain = 0;
-  if (a.mounted) {
-    let h = S.p.horse,
-      p = h.power;
-    h.power = Math.min(h.maxPower, h.power + 3);
-    gain = h.power - p;
-  }
-  log(
-    'Obrona: +' +
-      (a.sta - old) +
-      ' STA, redukcja 50%, parowanie ' +
-      parryChance(a) +
-      '%' +
-      (a.mounted ? ', Chaber +' + gain + ' energii' : '') +
-      '.',
-    'heal',
-  );
-  record(
-    { kind: 'rest', from: { x: a.x, y: a.y }, targets: [{ x: a.x, y: a.y }], value: a.sta - old },
-    before,
-  );
-  enemyPhase();
-}
+// Właściwa obrona: survival-v37.js (nadpisuje tę deklarację).
+function defend() {}
 
 function attackCost(i) {
   return asMaster() ? [6, 30, 22][i] : [5, 20, 12][i];
