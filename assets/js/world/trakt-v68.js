@@ -272,5 +272,5 @@
     return r;
   });
 
-  window.Trakt68 = { KUPCY, MIEJSCE, Z, zegar, dojazd, ustaw, cena, rozmowa, gdzieWoz };
+  window.Trakt68 = { wozImg, KUPCY, MIEJSCE, Z, zegar, dojazd, ustaw, cena, rozmowa, gdzieWoz };
 })();

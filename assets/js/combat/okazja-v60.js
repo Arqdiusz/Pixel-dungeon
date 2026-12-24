@@ -10,8 +10,11 @@
   'use strict';
   const I = window.Items40;
   I.CAT.podreczna.sztylet = ['Sztylet', 'm', 0, 'Lekka', 'przy pasie', {}, 'Sztylet Dobromira z prostym jelcem. Na odsłonięty bok, nie na tarczę. Broń podręczna.', 1, 0];
-  const BRON = { noz: { mn: 0.5, sta: 3, nazwa: 'nóż' }, sztylet: { mn: 0.6, sta: 4, nazwa: 'sztylet' } };
-  const bron = (a = hero()) => { const it = a && a.eq && a.eq.podreczna; return it ? { it, ...(BRON[it.base] || BRON.noz) } : null; };
+  // Proca od Siemka (jama-v78.js): jej okazja jest na początku walki, zanim wróg podejdzie, a nie po parowaniu.
+  I.CAT.podreczna.proca = ['Proca', 'f', 0, 'Lekka', 'przy pasie', {}, 'Rzemień i skórzana kieszonka na kamień. W pierwszej turze walki rzuca do 5 pól, bez utraty tury. Broń podręczna.', 1, 0];
+  const BRON = { noz: { mn: 0.5, sta: 3, nazwa: 'nóż' }, sztylet: { mn: 0.6, sta: 4, nazwa: 'sztylet' }, proca: { mn: 0.6, sta: 3, nazwa: 'proca', otwarcie: 5 } };
+  const bron = (a = hero()) => { const it = a && a.eq && a.eq.podreczna; if (!it) return null; const b = BRON[it.base] || BRON.noz; return { it, ...b, mn: b.mn + (it.ulep === 2 ? 0.2 : 0) }; };
+  const dal = (e, a = hero()) => Math.max(Math.abs(e.x - a.x), Math.abs(e.y - a.y));
 
   // Ikona przycisku: nóż (siatka 24×24 jak reszta ikon akcji).
   const host = document.getElementById('icons');
@@ -40,7 +43,7 @@
     if (!przed && a.counter && !reaction && S.combat) {
       if (wPrologu()) S.combat.lekcjaParowania60 = 1;
       const b = bron(a);
-      if (b && !S.combat.okazjaUzyta && !S.combat.okazja && map().enemies.includes(e)) {
+      if (b && !b.otwarcie && !S.combat.okazjaUzyta && !S.combat.okazja && map().enemies.includes(e)) {
         S.combat.okazja = e.id;
         log((e.name || TYPES[e.type].name) + ' chybił i odsłonił bok! Okazja: ' + b.nazwa + ' (bez tury, ' + b.sta + ' STA).', 'parry');
       }
@@ -54,19 +57,27 @@
   });
   Hooks.wrap('startCombat', function (next, ...args) {
     const r = next(...args);
-    if (S.combat) { S.combat.okazja = null; S.combat.okazjaUzyta = false; }
+    if (S.combat) {
+      S.combat.okazja = null;
+      S.combat.okazjaUzyta = false;
+      const b = bron();
+      if (b && b.otwarcie) {
+        const e = map().enemies.filter((x) => S.combat.ids.includes(x.id) && dal(x) <= b.otwarcie && visible(x, hero())).sort((x, y) => dal(x) - dal(y))[0];
+        if (e) { S.combat.okazja = e.id; log('Masz chwilę, zanim wróg podejdzie. Okazja: proca (bez tury, ' + b.sta + ' STA).', 'parry'); render(); }
+      }
+    }
     return r;
   });
 
   function cel() {
     const id = S.combat && S.combat.okazja, e = id && map().enemies.find((x) => x.id === id), a = hero();
-    return e && Math.max(Math.abs(e.x - a.x), Math.abs(e.y - a.y)) <= 1 ? e : null;
+    return e && dal(e, a) <= ((bron(a) || {}).otwarcie || 1) ? e : null;
   }
   function pchnij() {
     if (!canAct() || !fighting()) return;
     const a = hero(), b = bron(a), e = cel();
     if (!b) return;
-    if (!e) { log(S.combat.okazjaUzyta ? 'Okazję w tej walce już wykorzystałeś.' : 'Broń podręczna czeka na okazję: udane parowanie odsłania wroga.'); render(); return; }
+    if (!e) { log(S.combat.okazjaUzyta ? 'Okazję w tej walce już wykorzystałeś.' : b.otwarcie ? 'Procą rzucisz tylko w pierwszej turze walki.' : 'Broń podręczna czeka na okazję: udane parowanie odsłania wroga.'); render(); return; }
     if (a.sta < b.sta) { log('Za mało staminy na pchnięcie: ' + b.sta + ' STA.'); render(); return; }
     begin();
     const before = snapshot(), c = a.counter;
@@ -90,7 +101,7 @@
     return [{
       icon: 'noz',
       label: (b.it.name || 'Broń podręczna') + (e ? ': okazja' : ''),
-      help: b.it.name + '\nOkazja: po udanym parowaniu pchnięcie bez utraty tury. Raz na walkę.\nKoszt: ' + b.sta + ' STA.' + (uzyta ? '\nW tej walce już wykorzystana.' : e ? '\nTERAZ: wróg odsłonięty!' : ''),
+      help: b.it.name + (b.otwarcie ? '\nOkazja: rzut kamieniem w pierwszej turze, do ' + b.otwarcie + ' pól, bez utraty tury. Raz na walkę.\nKoszt: ' : '\nOkazja: po udanym parowaniu pchnięcie bez utraty tury. Raz na walkę.\nKoszt: ') + b.sta + ' STA.' + (uzyta ? '\nW tej walce już wykorzystana.' : e ? '\nTERAZ: ' + (b.otwarcie ? 'wróg w zasięgu!' : 'wróg odsłonięty!') : ''),
       sub: e ? 'okazja' : uzyta ? 'zużyta' : b.nazwa,
       cls: e ? 'primary okazja60' : '',
       disabled: !e,

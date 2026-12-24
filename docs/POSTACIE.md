@@ -143,6 +143,8 @@ W kodzie nazywają się **rozbójnicy** albo **zbójcy** (`bandit`, komentarz �
 | 2 | Włócznik | 3 | 22 | 26 | 8 | 3–5 | 2 | Mocne pchnięcie | losowy zbój z włócznią |
 | 3 | Wygłodniały wilk | 1 | 21 | 18 | 7 | 4–7 | 1 | Szarpnięcie | losowy wilk (`beastRoll('wolf')`) |
 | 6 | Basior, szef watahy (v60) | 2 | 60 | 30 | 7 | 5–8 | 1 | Szarpnięcie | wilk, wygląd stały (`e.bestia`: siwy, większy, blizna, rozerwane ucho); prolog, nie ginie, ucieka do jamy (`prolog-v60.js`) |
+| ostatnie | Jakub Bednarz (v78) | 1 | 12 | 20 | 6 | 2–3 | 1 | Zamach pobijakiem | tylko „Dłużnik Bogdana”, twarz z rozmów (`dluznik-v78.js`) |
+| ostatnie | Basior w Wilczej jamie (v78) | 3 | 29 | 30 | 7 | 3–5 | 1 | Szarpnięcie | pierwsze trafienie: krwawienie na 3 tury, nie ucieka (`jama-v78.js`) |
 | po Basiorze | Niedźwiedź (v66) | 3 | 34 | 30 | 9 | 4–7 | 1 | Cios łapą | `beast: 'bear'`; las, od 2. poziomu postaci (`bandy-v66.js`) |
 | dalej | Zbóje z Kruczego Jaru (v66): Wyrostek, Przybłęda, Procarz, Złodziejka, Drwal, Młocarz, Osiłek, Kłusownik, Dezerter, Herszt | 1–4 | | | | | | | liczby i wygląd: `design/wrogowie/BANDA-LESNA.md`, kod: `JAR` w `bandy-v66.js` |
 | 4 | Zbójca kościelny | 1 | 14 | 20 | 6 | 2–3 | 1 | Ciężkie cięcie | losowy zbój z buzdyganem |
@@ -242,13 +244,13 @@ Wieś: lista `V.NPCS` w `village-v41.js` (pozycje na mapie 48×48) plus `NPC` w 
 | Janek, wędrowiec (`c1`) | wieś | 9 | portret Kupca | Plotka o Brunonie i kościele. |
 | Wojtek, stajenny (`c2`) | wieś | 9 | portret Kupca | Zadanie „Koń to nie wóz” (`chaber-v69.js`): trzy jabłka i nauka karmienia. Potem rada o szarży Chabra. |
 | Stach, rolnik (`stach`) | wieś | 9 | `H.stach`: barczysty, broda, słomkowy kapelusz, widły | Zadanie „Dzik w kapuście”, potem sprzedaje warzywa (`stach-v72.js`). Wzorzec męskiej sylwetki w edytorze v2. |
-| Olek (`olek`) | wieś | 9 | `H.olek`: chudy chłopak, piegi, zmartwiona mina | „Ja tu tylko przechodzę.” Planowany winowajca w zadaniu z ulami Marty (`design/ZADANIA.md`). |
-| Jakub Bednarz (`jakub`) | wieś | 9 | `H.jakub`: krępy, broda, fartuch, młotek | Kwestia o beczkach. |
+| Olek (`olek`) | wieś | 9 | `H.olek`: chudy chłopak, piegi, zmartwiona mina | „Ja tu tylko przechodzę.” Sprawca z „Uli Marty” (v78): po 20:00 śpi w szopie przy młynie, potem pracuje u Marty albo u Rocha. |
+| Jakub Bednarz (`jakub`) | wieś | 9 | `H.jakub`: krępy, broda, fartuch, młotek | „Dłużnik Bogdana” i koło do „Wozu Wojciecha” (v78). |
 | Bartosz, łowczy (`hunter`) | las, chata | 9 | portret Kupca | Uczy polowania (daje łuk), przepisy myśliwskie (`Meals44.npcOptions('hunter')`), skóry do zbroi w kroku 5. `forage-v43.js`. |
 | Radosz, strażnik traktu (`guard`) | strażnica | 6 | losowy zbój w hełmie z nosalem (tymczasowy) | Zadanie „Zupa dla strażnicy”: zupa i gulasz przy jego ognisku, potem miska raz dziennie. Żołnierz spod Głogowa, mówi krótko i z humorem. `radosz-v72.js`. Zleca też „Maruderów spod palisady” (`maruderzy-v73.js`). |
 | Wróbel, młody zbój (`wrobel73`) | strażnica, ognisko maruderów | 7 | `HEROES.wrobel73`: wariant Olka (tymczasowo) | Stoi tylko po walce w zadaniu „Maruderzy spod palisady”: oddać, puścić albo zabić. Przestraszony, poszedł za Brunonem dla jedzenia. |
-| Młynarz Roch (`miller`) | stary młyn | 9 | portret Kupca | Kwestia domyślna. |
-| Pasterz (`shepherd`) | południowe łąki | 9 | portret Kupca | Kwestia domyślna. |
+| Młynarz Roch (`miller`) | stary młyn | 9 | `H.roch78`, tymczasowy wariant Kupca | „Koło stoi” (v78), sprzedaje owies. |
+| Siemek, pasterz (`shepherd`) | południowe łąki | 9 | `H.siemek78`, tymczasowy wariant Stacha | „Wilcza jama” (v78). |
 | Gerard, sukiennik (`gerard68`) | wieś (północne wyjście) albo plac pod bramą zamku | 9 | `HEROES.gerard68`: wariant Kupca z pełną brodą (tymczasowy) | „Wóz do zamku” (`trakt-v68.js`): prosi o przejazd przodem, płaci do wyboru, potem sprzedaje płótno i skóry. Spokojny, bez straży. |
 | Tomko, żelaźnik (`tomko68`) | jak wyżej | 9 | `HEROES.tomko68`: wariant Stacha (tymczasowy) | Jak wyżej, sprzedaje żelazo i stal. Mówi krótko, wszystko liczy. |
 | Mira, handlarka (`mira68`) | jak wyżej | 4 | `HEROES.mira68`: wariant Bogny (tymczasowy) | Jak wyżej, sprzedaje mosiądz i płótno. Raz już straciła towar na trakcie. |

@@ -163,7 +163,7 @@
     if (!id) return;
     const M = KR.kraina(id), t = performance.now() / 1000;
     for (const [x, y] of ogniska(id, M)) if (wOknie(x, y)) M.ogien(c, x, y, t);
-    if (M.koloXY && wOknie(...M.koloXY)) M.kolo(c, M.koloXY[0], M.koloXY[1], t);
+    if (M.koloXY && wOknie(...M.koloXY)) M.kolo(c, M.koloXY[0], M.koloXY[1], Mlyn78.chodzi() ? t : 0); // stoi do końca zadania Rocha (mlyn-v78.js)
     if (walka) return; // w walce zwierzyna ucieka
     for (const z of stado(id)) {
       const g = gdzie(z, t), x = Math.round(g.x), f = g.idzie ? Math.floor(t * 7 + z.f) % 4 : null;
@@ -181,7 +181,7 @@
       const id = kr63(), M = id && KR.kraina(id);
       if (M) {
         const t = now / 1000, walka = fighting();
-        if (ogniska(id, M).some((o) => wOknie(...o)) || (M.koloXY && wOknie(...M.koloXY)) || (!walka && stado(id).some((z) => { const g = gdzie(z, t); return g.idzie && wOknie(g.x, z.y) }))) {
+        if (ogniska(id, M).some((o) => wOknie(...o)) || (M.koloXY && Mlyn78.chodzi() && wOknie(...M.koloXY)) || (!walka && stado(id).some((z) => { const g = gdzie(z, t); return g.idzie && wOknie(g.x, z.y) }))) {
           ostatnio = now;
           draw();
         }
