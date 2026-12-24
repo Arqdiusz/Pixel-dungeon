@@ -143,3 +143,8 @@ body.v40 dialog:is(#dialog,#card39).mk .mk-lek{width:100%;margin:0;min-height:44
 .mk-ch .mk-ka,.mk-ch .mk-pj{margin-bottom:12px!important}
 .mk-dos{display:grid;grid-template-columns:1fr 1.7fr;gap:8px}
 body.v40 dialog#dialog.mk .mk-dos .mk-lek{min-height:48px}
+/* Kolorowe paski na tabliczce Postaci; ten sam kształt (ostre końce) ma energia Chabra */
+.mk-pas{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:5px 12px;margin:10px 0 8px;font:500 16px 'Alegreya Sans',sans-serif;color:var(--zk-ln)}
+.mk-pas b{min-width:58px;text-align:right;font:600 19px 'Cinzel',serif;color:var(--zk-tx)}.mk-pas b small{font-size:14px;color:var(--zk-mut)}
+.mk-pa{height:11px;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%)}
+.mk-pa i{background:linear-gradient(color-mix(in srgb,var(--kol,var(--horse)) 78%,var(--zk-tx)),var(--kol,var(--horse)) 45%)}

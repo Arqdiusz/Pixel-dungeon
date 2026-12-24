@@ -76,14 +76,14 @@
     const wiersz = (k, l, tekst) => { const v = total(k, a), w = wybor === k; return `<button class="mk-ce${w ? ' on' : ''}"><small>${l}</small><b>${w ? `${v}<i>→</i>${v + 1}${str(1)}` : v}</b>${w ? '' : pkt ? '<u>+</u>' : ''}</button>`; };
     const zysk = { str: 'Mocniejsze ciosy i cięższa broń.', kon: 'Parowanie +3%, unik +1%, mocniejsza odpowiedź po parowaniu' + (S.p.base.kon % 2 ? ' i +1 regeneracji staminy.' : '.') };
     const st = (l, v, m) => `<div><dt>${l}</dt><dd>${v}${m != null ? `<small>/${m}</small>` : ''}</dd></div>`;
+    const pasek = (l, v, m, kol) => (m > 0 ? `<span>${l}</span><div class="mk-pa" style="--kol:var(${kol})"><i style="width:${Math.round(v / m * 100)}%"></i></div><b>${Math.round(v)}<small>/${m}</small></b>` : '');
     const cel = [...document.createRange().createContextualFragment(Card38.hero().tiles.map(t => `<i data-l="${t.label}">${t.v}</i>`).join('')).children].find(e => /Celno/i.test(e.dataset.l));
     body.insertAdjacentHTML('beforeend', `<div class="mk-bo"><div class="mk-fig">${obr}</div><div class="mk-im"><h3>Zbyszko</h3><small>${esc(Zadania.tytul(S.slawa ? S.slawa.pkt : 0))}</small></div></div>
 <section class="mk-poz${pkt ? ' awans' : ''}"><div class="mk-tab"><span>Poziom</span><b>${S.p.level}</b></div>
-<div class="mk-exp" title="EXP"><i style="width:${Math.round(px.v / px.max * 100)}%"></i></div><p class="mk-exo">EXP <b>${px.v}</b> z ${px.max}</p>
+<div class="mk-pas">${pasek('Życie', a.hp, total('hp', a), '--hp')}${pasek('Stamina', a.sta, total('sta', a), '--sta')}${pasek('Chaber', S.p.horse.power, S.p.horse.maxPower, '--horse')}${pasek('Moc', a.power, total('power', a), '--blue')}${pasek('EXP', px.v, px.max, '--zk-ln')}</div>
 ${pkt ? `<p class="mk-aw">Awans! Wybierz, co rośnie:</p>` : ''}<div class="mk-dwie">${wiersz('str', 'Siła')}${wiersz('kon', 'Koncentracja')}</div>
 ${pkt ? `<p class="mk-zy">${zysk[wybor]}</p><button class="b40 mk-gl">Potwierdź</button>` : ''}</section>
-${naglowek('body', 'Ciało')}<dl class="mk-dl">${st('Życie', a.hp, total('hp', a))}${st('Stamina', a.sta, total('sta', a))}${st('Regeneracja', '+' + total('regen', a))}${st('Chaber', S.p.horse.sta ?? 30, 30)}</dl>
-${naglowek('gear', 'Walka')}<dl class="mk-dl">${st('Parowanie', parryChance(a) + '%')}${st('Unik', unikChance(a) + '%')}${st('Celność', cel ? cel.textContent : '90%')}${st('Odpowiedź', '+' + kontraProc(a) + '%')}</dl>`);
+${naglowek('gear', 'Walka')}<dl class="mk-dl">${st('Parowanie', parryChance(a) + '%')}${st('Unik', unikChance(a) + '%')}${st('Regeneracja', '+' + total('regen', a))}${st('Celność', cel ? cel.textContent : '90%')}${st('Odpowiedź', '+' + kontraProc(a) + '%')}</dl>`);
     body.append(ataki);
   }
   /* ── Chaber ────────────────────────────────────────────────────── */
