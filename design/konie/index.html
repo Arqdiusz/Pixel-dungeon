@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cztery konie — propozycje</title>
+<meta name="claude:search" content="Propozycje wyglądu czterech rodzajów koni do pikselowej gry RPG: zwykły, podróżny, bojowy i mieszanka obu. Dwa warianty, widok z boku, z przodu, z tyłu i z jeźdźcem, z animacją chodu.">
+<style>
+:root{--bg:#efe6d2;--karta:#f8f1e0;--txt:#2a1c14;--mniej:#6d5a45;--linia:#c9b48a;--ak:#8e2b20}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1512;--karta:#2a1f1a;--txt:#f0e4cc;--mniej:#b7a488;--linia:#57432f;--ak:#e2a25a}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,sans-serif;max-width:760px;margin:auto}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:17px;margin:0}p{margin:4px 0 10px;color:var(--mniej)}
+nav{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}
+button{font:inherit;padding:8px 14px;border:1px solid var(--linia);background:var(--karta);color:var(--txt);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ak);color:var(--bg);border-color:var(--ak)}
+section{background:var(--karta);border:1px solid var(--linia);border-radius:6px;padding:12px;margin-bottom:12px}
+canvas{display:block;width:100%;image-rendering:pixelated;border-radius:4px}
+</style></head><body>
+<h1>Cztery rodzaje koni</h1>
+<p>Na każdym pasku od lewej: człowiek dla skali, koń z boku (stoi), w ruchu, z jeźdźcem, z przodu i z tyłu. Ten sam styl i piksel co na mapie.</p>
+<nav><button id="vA" aria-pressed="true">A: różnią się sylwetką</button><button id="vB" aria-pressed="false">B: sylwetka, maść i rząd</button></nav>
+<section><h2>Wszystkie obok siebie</h2><p>Od lewej: zwykły, krzepki, bojowy, mieszanka. Na dole w pomniejszeniu jak na mapie.</p><canvas id="all" width="440" height="150"></canvas></section>
+<div id="list"></div>
+<script>
+const OL='#2a1c14',SK='#e3b48a',ST='#aeb6bd',ST2='#6f7882';
+const M={kasz:{a:'#a5643a',c:'#c98a57',b:'#7c4526',h:'#4a2a18',t:'#4a2a18',n:'#5d3722',k:'#2f1d14'},
+ gniady:{a:'#8f5230',c:'#b87445',b:'#67381f',h:'#2f1d14',t:'#2f1d14',n:'#4a2c1c',k:'#2f1d14'},
+ siwy:{a:'#b3a48e',c:'#d6c9b2',b:'#857663',h:'#4f4336',t:'#4f4336',n:'#8d6f64',k:'#3a2c22'},
+ kary:{a:'#4a3f3a',c:'#6b5d55',b:'#332a27',h:'#1f1816',t:'#1f1816',n:'#6d5a52',k:'#181210',o:'#e8d8b0'},
+ srok:{a:'#3b302c',c:'#57473f',b:'#2a211e',h:'#e9ddc2',t:'#e9ddc2',n:'#8d6f64',k:'#181210',o:'#e8d8b0'}};
+/* m: kadłub z szyją i głową (patrzy w prawo); L: długość nóg; G: grubość; nogi: [tył dalsza, tył bliższa, przód dalsza, przód bliższa] */
+const K={
+ zwykly:{nazwa:'Zwykły',opis:'Chudszy i niższy, krótka grzywa. Koń z gospodarstwa albo juczny: dowiezie, ale się nie popisze.',masc:'kasz',maA:'kasz',L:5,G:1,nogi:[4,2,11,13],
+  m:["...............h....","..............haa...",".............hhaca..","............h.aaoaa.","............h.aaaaca","...........h.aaa.ann","...........haaa...n.",".tacccccccaaaaa.....","ttaaaaaaaaaaaaa.....","t.aaaaaaaaaaaaa.....","t..abbbbbbbbaa......"],przod:5},
+ krzepki:{nazwa:'Krzepki (podróżny)',opis:'Długi, okrągły kadłub, krótkie grube nogi ze szczotkami, gęsta grzywa i ogon. Widać, że przejdzie cały dzień.',masc:'kasz',maA:'kasz',L:4,G:2,szczotki:1,nogi:[5,2,13,16],
+  m:["..................h.....",".................haa....","...............hhhaaca..","..............hhhaaaoaa.",".............hhhaaaaaaca","............hhhaaaaa.ann","....cccccccchhhaaaa...n.","..tcccaaaaaaahaaaaa.....",".ttaaaaaaaaaaaaaaaa.....","tttaaaaaaaaaaaaaaaa.....","ttaaaaaaaaaaaaaaaaa.....","tt.aaabbbbbbbbaaaa......","tt..abbbbbbbbbbaa......."],przod:7},
+ bojowy:{nazwa:'Bojowy',opis:'Wysoki, na długich nogach, wygięta szyja z postawioną grzywą, szeroka pierś, ogon niesiony wysoko.',masc:'gniady',maA:'kasz',L:7,G:1,udo:1,nogi:[5,2,13,16],
+  m:["................h.h...","..............hhhaa...",".............hhaaaaa..","............hhaaaaoaa.","...........hhaaaaaaaca","...........hhaaaaa.aan","..........hhaaaa....nn","...ccc...hhaaaac......",".ttcaaaccccaaaaaa.....","tttaaaaaaaaaaaaac.....","tt.aaaaaaaaaaaaac.....","t..aaaaaaaaaaaaac.....","t..aaabbbbbbbaaaa.....","....abb......bbaa....."],przod:7},
+ gigant:{nazwa:'Mieszanka („giga chad”)',opis:'Największy: wysoki jak bojowy i gruby jak krzepki. Grzywa za łopatki, grzywka na oczy, potężne szczotki. Jeździec siedzi wyraźnie wyżej niż na innych.',masc:'kary',maA:'kasz',L:7,G:2,szczotki:2,nogi:[6,2,16,20],
+  m:["....................h.h.....","..................hhhhaa....",".................hhhhaahh...","...............hhhhhaaaahaa.","..............hhhhhaaaaaoaaa","............hhhhhaaaaaaaaaca","...........hhhhhaaaaaaaa.aaa","..........hhhhaaaaaaaa....nn","....ccccc.hhhaaaaaaac.......","..tccaaaaccchaaaaaaaac......",".ttaaaaaaaaaaaaaaaaaaac.....","tttaaaaaaaaaaaaaaaaaaac.....","tttaaaaaaaaaaaaaaaaaaac.....","ttt.aaaaaaaaaaaaaaaaaaa.....","ttt.aaabbbbbbbbbbbaaaaa.....","tt...abbbb.......bbaaa......"],przod:9}};
+let wariant='A';
+const dk=(c,k=.66)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*k).toString(16).padStart(2,'0')).join('');
+const maść=id=>{const k=K[id];return M[wariant==='A'?k.maA:{zwykly:'kasz',krzepki:'gniady',bojowy:'siwy',gigant:'srok'}[id]]};
+function P(c,ox,oy,S){return (x,y,w,h,col)=>{c.fillStyle=col;c.fillRect((ox+x)*S,(oy+y)*S,w*S,h*S)}}
+/* człowiek 11 px; y = stopy */
+function ludz(r,x,y,rider){const top='#9a6434',legs='#4a3a2a',hair='#6b3f1f';
+ r(x,y-11,3,1,hair);r(x,y-10,3,2,SK);r(x+2,y-10,1,1,OL);r(x,y-8,3,4,top);r(x+1,y-7,1,2,SK);
+ if(rider){r(x+1,y-4,2,2,legs);r(x+2,y-2,1,3,legs);r(x+2,y+1,2,1,OL);r(x+3,y-7,2,1,SK)}else{r(x,y-4,1,3,legs);r(x+2,y-4,1,3,legs);r(x,y-1,1,1,OL);r(x+2,y-1,2,1,OL)}}
+const POZY=[[0,0,0,0],[-1,1,1,-1],[0,0,0,0],[1,-1,-1,1]];
+function bok(r,id,cx,base,f,o={}){const k=K[id],p={o:OL,...maść(id)},w=Math.max(...k.m.map(s=>s.length)),x0=cx-(w>>1),L=k.L,G=k.G,bob=(f%2)?-1:0,y0=base-L-k.m.length+1+bob;
+ const noga=(i,blizsza)=>{const ax=x0+k.nogi[i],s=f<0?0:POZY[f%4][i],col=blizsza?p.a:p.b,unies=f>=0&&f%2&&s?1:0;
+  r(ax,base-L+bob,G+(k.udo?1:0),2,col);
+  for(let j=1;j<L-unies;j++){const d=j>L/2?s:0;r(ax+d,base-L+j,G,1,col)}
+  const sx=ax+s,dol=base-1-unies;r(sx,dol,G,1,p.k);
+  if(k.szczotki){const jasne=wariant==='B'&&id==='gigant'?p.h:blizsza?p.c:p.a;r(sx-1,dol-k.szczotki,G+2,k.szczotki,jasne)}};
+ noga(0,0);noga(2,0);
+ k.m.forEach((s,j)=>[...s].forEach((ch,i)=>{if(p[ch])r(x0+i,y0+j,1,1,p[ch])}));
+ noga(1,1);noga(3,1);
+ /* siodło: pierwszy rząd grzbietu */
+ const gr=k.m.findIndex(s=>/^\.*t?[ct]*c{2,}/.test(s)),gy=y0+(gr<0?7:gr),sx=x0+Math.round(w*.34);
+ if(id==='gigant'){r(x0+22,y0+4,3,1,p.h);r(x0+23,y0+5,1,1,p.h)}
+ const siodlo=()=>{if(wariant==='B'&&id==='zwykly'){r(sx,gy,4,3,'#d3b272');r(sx,gy+1,4,1,'#8a6a38');return}
+  const czaprak={zwykly:'#2f4f8f',krzepki:'#4f6b3a',bojowy:wariant==='B'?'#8e2b20':'#2f4f8f',gigant:wariant==='B'?'#2f4f8f':'#2f4f8f'}[id];
+  r(sx-1,gy+1,7,4,czaprak);r(sx-1,gy+4,7,1,'#d8a830');r(sx,gy,5,1,'#8a4a28');r(sx,gy-1,1,1,'#6b3518');r(sx+4,gy-1,1,1,'#6b3518');r(sx+2,gy+5,1,2,ST);
+  if(wariant==='B'){
+   if(id==='krzepki'){r(sx-6,gy-2,5,2,'#d3b272');r(sx-4,gy-2,1,2,'#8a6a38');r(sx-5,gy+1,4,5,'#a67c3c');r(sx-5,gy+1,4,1,'#c99b4a')}
+   if(id==='bojowy'){r(sx-1,gy-2,1,2,'#6b3518');r(sx+6,gy+3,w-(sx-x0)-12,1,'#8a4a28');r(x0+w-9,gy+3,2,2,ST)}
+   if(id==='gigant'){r(sx-4,gy+1,3,7,'#2f4f8f');r(sx-4,gy+7,3,1,'#d8a830');r(sx+6,gy+2,6,6,'#2f4f8f');r(sx+6,gy+7,6,1,'#d8a830');r(sx+8,gy+4,2,2,'#d8a830');r(x0+w-4,y0+3,3,2,ST)}}};
+ if(!o.goly)siodlo();
+ if(o.jezdziec)ludz(r,sx+1,gy+1,1)}
+function fb(r,id,cx,base,tyl){const k=K[id],p={o:OL,...maść(id)},W=k.przod,x=cx-(W>>1),L=k.L,G=k.G,H=k.m.length-5,y=base-L-H+1;
+ const noga=(X,col)=>{r(X,base-L,G,L,col);r(X,base-1,G,1,p.k);if(k.szczotki)r(X-(X<cx?1:0),base-1-k.szczotki,G+1,k.szczotki,p.c)};
+ noga(x,p.b);noga(x+W-G,p.b);
+ if(!tyl){r(x,y,W,H,p.b);r(x+1,y+H-4,W-2,3,p.a);noga(x+1,p.a);noga(x+W-G-1,p.a);
+  const hw=id==='zwykly'?3:5,hx=cx-(hw>>1),hy=y-6;r(hx,hy+1,hw,7,p.a);r(hx-(k.szczotki?1:0),hy+2,1,5,p.h);if(k.szczotki)r(hx+hw,hy+2,1,5,p.h);r(hx,hy,1,1,p.a);r(hx+hw-1,hy,1,1,p.a);r(cx,hy,1,k.szczotki===2?5:3,p.h);r(hx,hy+3,1,1,p.o);r(hx+hw-1,hy+3,1,1,p.o);r(hx+(hw>3?1:0),hy+7,hw>3?3:3,2,p.n)}
+ else{r(cx-1,y-5,3,6,p.a);r(cx,y-5,1,6,p.h);r(cx-1,y-6,1,1,p.a);r(cx+1,y-6,1,1,p.a);r(x,y,W,H,p.a);r(x+1,y-1,W-2,1,p.c);noga(x,p.a);noga(x+W-G,p.a);const tw=k.szczotki?3:2;r(cx-1,y+1,tw,H+(k.szczotki===2?3:1),p.t)}}
+function trawa(c,w,h){c.fillStyle='#6f8f3f';c.fillRect(0,0,w,h);c.fillStyle='#769746';for(let i=0;i<w*h/90;i++)c.fillRect((i*47)%w,(i*29)%h,2,1)}
+const ids=Object.keys(K);
+const list=document.getElementById('list');
+ids.forEach(id=>{const s=document.createElement('section');s.innerHTML=`<h2>${K[id].nazwa}</h2><p>${K[id].opis}</p><canvas id="c-${id}" width="190" height="38"></canvas>`;list.appendChild(s)});
+function duzy(cv){const S=5;if(cv.dataset.s)return cv.getContext('2d');cv.dataset.s=1;cv.width*=S;cv.height*=S;return cv.getContext('2d')}
+function rysuj(f){
+ ids.forEach(id=>{const c=duzy(document.getElementById('c-'+id)),r=P(c,0,0,5),base=33;trawa(c,950,190);
+  c.fillStyle='rgba(20,25,5,.22)';[25,66,108].forEach(x=>c.fillRect((x-10)*5,(base-1)*5,100,15));
+  ludz(r,4,base);bok(r,id,27,base,-1,{goly:false});bok(r,id,66,base,f);bok(r,id,108,base,f,{jezdziec:1});fb(r,id,146,base,0);fb(r,id,170,base,1)});
+ const a=document.getElementById('all'),c=a.getContext('2d');trawa(c,440,150);
+ const r=P(c,0,0,3);ids.forEach((id,i)=>bok(r,id,18+i*36+(i===3?2:0),28,-1));
+ const r2=P(c,0,0,2);ids.forEach((id,i)=>bok(r2,id,30+i*52,72,f,{jezdziec:1}))}
+let f=0;rysuj(f);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{f=(f+1)%4;rysuj(f)},180);
+for(const v of ['A','B'])document.getElementById('v'+v).onclick=()=>{wariant=v;document.getElementById('vA').setAttribute('aria-pressed',v==='A');document.getElementById('vB').setAttribute('aria-pressed',v==='B');rysuj(f)};
+</script></body></html>
