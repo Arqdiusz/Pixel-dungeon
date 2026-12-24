@@ -11,6 +11,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v70.0 — Zadania Gniewosza i poziom 2 sprzętu ✅
+- Nowe zadanie „Stare graty”: Gniewosz rozbiera miecz treningowy i starą tunikę na żelazo i płótno, a potem dopasowuje broń za jedno żelazo zamiast monet. 30 EXP.
+- Nowe zadanie „Prawdziwa robota” od 3. poziomu postaci: pierwsza rzecz na poziomie 2. 10 EXP.
+- Poziom 2: 15 monet i materiał zależny od rzeczy. Broń zyskuje +1 siły i +1% parowania, reszta +2 do najwyższej premii (siła i regeneracja +1). Gniewosz robi metal, a po jego zadaniu Anna płótno i Bartosz skórę.
+- Rzecz dopasowana ma zieloną poświatę, a na poziomie 2 niebieską. Poziom widać na karcie przedmiotu.
+- Poprawka: „Wróć.” i „Dziękuję” u rzemieślników wracają do rozmowy. Od v66.0 te przyciski nic nie robiły.
+
 ## v69.0 — Chaber je: karmienie w drodze ✅
 - Chabra można karmić z karty jedzenia („Nakarm Chabra”), gdy stoi obok albo giermek siedzi w siodle, poza walką. Owoce dają 6 energii w 3 godziny, warzywa 8 w 4 godziny, owies 12 w 4 godziny.
 - Energia wraca z czasem gry: w marszu, w obozie i w rozmowach. W walce się zatrzymuje. Nowe karmienie zastępuje resztę poprzedniego, trzeciego w tej samej dobie Chaber nie chce. Mięsa i grzybów nie zje.

@@ -542,6 +542,33 @@ def run():
                 f"Chaber je: zadanie Wojtka, energia z czasem, walka, limit, obóz ({chaber})",
             )
 
+            # 9i. Gniewosz: „Stare graty”, dopasowanie za żelazo, „Prawdziwa robota” i poziom 2 (kowal-v70.js)
+            kowal = f.evaluate(
+                """(async () => {
+                  const kopia = JSON.stringify(S), w = {}, I = Items40, K = Kowal70;
+                  const klik = async (t) => { for (let i = 0; i < 8; i++) { await new Promise((r) => setTimeout(r, 40)); const b = [...document.querySelectorAll('#dialogBody .choices button')].find((x) => x.textContent.includes(t)); if (b) { b.click(); return !b.disabled; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
+                  closeDialog(); S.map = 'village'; S.minutes = 50 * 1440 + 480; S.p.bag = [{ kind: 'quest', questId: 'tren60', name: 'Miecz treningowy', rarity: 0 }, { kind: 'quest', questId: 'tunika60', name: 'Stara tunika', rarity: 0 }]; S.p.juki = [];
+                  for (const k of ['graty70', 'robota70']) { delete S.flags[k]; delete S.flags.exp67[k]; } S.flags.exp67.dopasowanie = S.flags.exp67['rodz-miecz'] = 1; S.flags.rodz && (S.flags.rodz.krok = 1);
+                  S.p.gold = 0; S.p.level = 1; const br = S.p.eq.weapon = I.make('weapon', 'club', { rarity: 0 }); br.cudzy = 1; S.p.eq.left = S.p.eq.helm = null;
+                  const n = map().npcs.find((x) => x.id === 'gniewosz'), a = hero(); a.x = n.x; a.y = n.y; a.mounted = false;
+                  const xp = S.p.xp; talk(n); await klik('Mam stary miecz'); w.graty = await klik('Rozbierz jedno'); w.mat = I.countMat('zelazo') + ' ' + I.countMat('plotno') + ' ' + S.p.bag.some((i) => i.kind === 'quest') + ' ' + S.flags.graty70;
+                  await klik('Dobrze');
+                  w.dop = await klik('Dopasuj do mnie'); await klik('Dziękuję'); w.wroc = !!document.querySelector('#dialogBody .choices'); closeDialog(); render(); w.po = [!br.cudzy, br.rarity, I.countMat('zelazo'), S.p.gold, S.flags.graty70, S.p.xp - xp].join();
+                  w.wczesnie = K.opcje(n).map((o) => o.disabled).join() + K.ulepsz(br);
+                  S.p.level = 3; S.p.gold = 40; I.addMat('zelazo', 5); w.anna = K.opcje({ id: 'c3' }).length;
+                  talk(n); w.robota = await klik('Da się z mojej broni'); await klik('Zobaczmy'); w.etap = (S.zadania.robota70 || {}).etap; const s0 = br.stats.str, p0 = br.stats.parry || 0; await klik('Pałka'); closeDialog(); render();
+                  w.p2 = [br.stats.str - s0, br.stats.parry - p0, br.ulep, br.rarity, I.countMat('zelazo'), S.p.gold, S.flags.robota70, K.koszt(br)].join();
+                  const ar = S.p.eq.armor = I.make('armor', 'gambeson'); w.anna2 = K.opcje({ id: 'c3' }).length; I.addMat('plotno', 3); I.addMat('skora', 1); const h0 = ar.stats.hp; w.zbroja = K.ulepsz(ar) && ar.stats.hp - h0;
+                  S = JSON.parse(kopia); render();
+                  return w;
+                })()"""
+            )
+            check(
+                kowal == {"graty": True, "mat": "2 1 false zlom", "dop": True, "wroc": True, "po": "true,1,1,0,koniec,30", "wczesnie": "truefalse", "anna": 0, "robota": True, "etap": "materialy",
+                          "p2": "1,1,2,2,3,25,koniec,", "anna2": 1, "zbroja": 2},
+                f"Gniewosz: stare graty, dopasowanie za żelazo, poziom 2 od 3. poziomu ({kowal})",
+            )
+
             # 9e. Wędrowne bandy (bandy-v66.js): każda grupa staje daleko od bohatera i daje łup z materiałami
             bandy = f.evaluate(
                 """(() => {
