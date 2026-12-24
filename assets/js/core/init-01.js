@@ -167,9 +167,8 @@ const REGIONS = {
   capital: {
     x: 2,
     y: 1,
-    name: 'Droga do stolicy',
-    locked: true,
-    desc: 'Brama zamknięta. Stolica i królewska stajnia będą dalszym etapem.',
+    name: 'Trakt zamkowy',
+    desc: 'Droga z Brzezin do bramy zamku. Za bramę jeszcze nie wpuszczają.',
   },
 };
 
@@ -253,7 +252,7 @@ const HELP = {
   ],
   camp: [
     'Obóz',
-    'Stały element EQ bez slotu. Sen odnawia również energię konia. Wioska, młyn i strażnica są bezpieczne. Na trakcie ryzyko 2%, w lesie 3%, wieczorem i nocą +2 pp; jakość obozu obniża je o 0,5 pp na poziom.\nPo pierwszej obronie: bezpieczne 2 godziny dają +50% maks. HP/mocy i pełną staminę oraz energię konia. Albo pełny sen z ryzykiem jednego słabszego napadu. Druga fala ma 70% HP/STA i 60% obrażeń. Po niej pełny odpoczynek jest gwarantowany.\nZasadzki obozowe rozgrywasz pieszo na mapie 11×9; koń pozostaje poza miniareną.',
+    'Stały element EQ bez slotu. Sen odnawia również energię konia. Wioska, młyn i strażnica są bezpieczne. Gdzie indziej każda godzina snu to ryzyko napadu: w polu 0,5%, w lesie 0,8%, wieczorem ×1,5, nocą ×2, razem najwyżej 10%. Lepszy zestaw obozowy je zmniejsza.\nPosiłek leczy i daje bonus, ale nie musisz jeść: bez jedzenia nic nie tracisz.\nPo pierwszej obronie: bezpieczne 2 godziny dają +50% maks. HP/mocy i pełną staminę oraz energię konia. Albo pełny sen z ryzykiem jednego słabszego napadu. Druga fala ma 70% HP/STA i 60% obrażeń. Po niej pełny odpoczynek jest gwarantowany.\nZasadzki obozowe rozgrywasz pieszo na mapie 11×9; koń pozostaje poza miniareną.',
   ],
   time: [
     'Dzień i noc',

@@ -68,9 +68,9 @@
   const GLOWA = { hood: 'kaptur', cap: 'kolpak' };
   function warstwy(q) {
     const l = ['cialo-lysy'], g = q.helm && !q.helm.uniq && GLOWA[q.helm.base];
-    if (q.boots || q.pants) l.push((q.boots && BUTY[q.boots.base]) || 'portki-trzewiki');
+    if (q.boots) l.push(BUTY[q.boots.base] || 'portki-trzewiki');
     if (q.armor) l.push(q.armor.graf || TORS[q.armor.base] || 'przeszywanica');
-    l.push('dlon-tylna', 'dlon-przednia');
+    l.push(...(q.gloves ? ['rekawica-tylna', 'rekawica-przednia'] : ['dlon-tylna', 'dlon-przednia']));
     if (g) l.push('glowa-' + g, 'wlosy-' + g);
     else l.push('wlosy');
     return l;
@@ -166,15 +166,21 @@
     'armor:gambeson': ['przeszywanica', 110, 167],
     'helm:hood': ['kaptur', 98, 109],
     'helm:cap': ['kolpak', 49, 37],
-    'pants:worn': ['portki-trzewiki', 91, 177, '0 0 91 132'],
-    'boots:shoes': ['portki-trzewiki', 91, 177, '0 126 91 51'],
-    'boots:boots': ['buty-zboja', 92, 178, '0 104 92 74'],
+    'gloves:work': ['rekawice', 55, 39],
+    'boots:shoes': ['portki-trzewiki', 91, 177], // buty razem ze spodniami
+    'boots:boots': ['buty-zboja', 92, 178],
   };
-  const GRAF = { kozuszek: ['kozuszek', 106, 126] };
+  const GRAF = {
+    kozuszek: ['kozuszek', 106, 126],
+    // v67: rękawice i nogi Dobromira wycina z jego karty tools/grafiki.py
+    rekawice_d: ['rekawice_dobromira', 29, 63],
+    nogawice_d: ['nogawice_dobromira', 94, 78],
+  };
   const _itemSVG = C.itemSVG;
   const danePliku = (it) => it && it.kind === 'gear' && (it.uniq ? UNIKAT[it.uniq] : GRAF[it.graf] || (it.look ? null : RZECZ[it.slot + ':' + it.base]));
   C.itemSVG = function (it, mode) {
     if (it && it.kind === 'mat') return svg('-1 -1 18 18', obraz('eq/mat_' + it.mat, 0, 0, 16, 16), 'mat66');
+    if (it && it.kind === 'food' && it.food === 'owies') return svg('-1 -1 18 18', obraz('eq/owies', 0, 0, 16, 16), 'mat66');
     const d = danePliku(it);
     if (!d) return _itemSVG.call(this, it, mode === 'kadr' ? 'tile' : mode);
     const [plik, w, h, kadr] = d;
@@ -187,8 +193,44 @@
     return svg(kadr || `0 0 ${w} ${h}`, o);
   };
 
+  /* v67: rzecz w slocie Ekwipunku jak w gablocie (wzór Arka 24.12). Broń leży po skosie: miecze głowicą w prawy górny róg,
+   * reszta głowicą obucha, a drugi koniec zanika. Strój pokazuje najważniejszą część i też zanika na brzegu. */
+  const OSTRZA = ['dagger', 'great']; // rysowane ostrzem do góry, w slocie odwracamy je rękojeścią do góry
+  const DLUGOSC = { club: 142, dagger: 150, hatchet: 160, mace: 172, axe: 172, hammer: 160, maul: 165, mace_g: 172, great: 215, spear: 240, staff: 230 };
+  // [kadr, od którego miejsca wysokości zanika, w którą stronę]
+  const STROJ = { armor: (w, h) => (h > w * 1.25 ? [`0 0 ${w} ${w * 1.12}`, 0.7, 1] : null), boots: (w, h) => (h > w * 1.25 ? [`0 ${h - w * 1.12} ${w} ${w * 1.12}`, 0.3, -1] : null) };
+  function gablota(it) {
+    const id = 'z67-' + ++nr, d = danePliku(it), bron = it.slot === 'weapon' || it.slot === 'podreczna';
+    const zanik = (x1, y1, x2, y2, od, box) => `<defs><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="${od}" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" ${box}><rect ${box} fill="url(#${id}g)"/></mask></defs>`;
+    if (!bron) {
+      const k = d && !d[3] && STROJ[it.slot] && STROJ[it.slot](d[1], d[2]);
+      if (!k) return C.itemSVG(it, 'slot');
+      const [x, y, w, h] = k[0].split(' ').map(Number), dol = k[2] > 0;
+      return svg(k[0], zanik(0, dol ? y : y + h, 0, dol ? y + h : y, dol ? k[1] : 1 - k[1], `x="${x}" y="${y}" width="${w}" height="${h}"`) + `<g mask="url(#${id})">${obraz('eq/' + d[0], 0, 0, d[1], d[2])}</g>`, 'gab67');
+    }
+    let t, koniec = [4, 96];
+    const box = 'x="1" y="-30" width="129" height="129"'; // ostrze kończy się w ramce, głowica może wystawać
+    if (d && d[1] >= d[2]) { // obraz już ukośny (Dobromir): tylko odbicie, piksele zostają ostre
+      const s = it.slot === 'weapon' ? 1.4 : 1.25;
+      if (d[1] > d[2] * 1.2) koniec = [2, 78]; // miecz leży bardziej płasko niż 45°
+      t = `<g transform="translate(108 -8) scale(${-s} ${s})">${obraz('eq/' + d[0], 0, 0, d[1], d[2])}</g>`;
+    } else if (it.slot === 'podreczna') { // nóż: znaczek 48×48, odwrócony rękojeścią do góry
+      t = `<g transform="translate(54 47) scale(2.9) rotate(200) translate(-24 -25)">${C.itemSVG(it, 'slot').replace('<svg ', '<svg x="0" y="0" width="48" height="48" ')}</g>`;
+    } else {
+      const k = it.uniq || it.base, L = DLUGOSC[k] || 225, W = L * 0.5;
+      const w = C.itemSVG(it, 'slot').replace('<svg ', `<svg x="${-W / 2}" y="0" width="${W}" height="${L}" `);
+      t = `<g transform="translate(101 -1) rotate(45)">${OSTRZA.includes(k) ? `<g transform="rotate(180 0 ${L / 2})">${w}</g>` : w}</g>`;
+    }
+    return svg('0 0 100 100', zanik(100, 0, ...koniec, 0.5, box) + `<g mask="url(#${id})">${t}</g>`, 'gab67 bron67');
+  }
+
   // Lalka w Ekwipunku: ubrany giermek, obok oręż z ręki (miecz stoi, tarcza przed nim). Kadr 200×274 z design/ui-zlota-kuta/.
   function lalka() {
+    // v62: w prologu Dobromir (po wilkach ranny), miecz i tarczę ma już na obrazie
+    if (mistrz()) {
+      const kto = ktoTo('hero'), [w0, h0] = POSTAC[kto], h = 264, sz = (w0 * h) / h0;
+      return svg('0 0 200 274', obraz('postacie/' + kto, 100 - sz / 2, 270 - h, sz, h), 'lal61');
+    }
     const q = (S.p && S.p.eq) || {};
     const w = wstaw;
     const dluga = q.weapon && (q.weapon.hands === 2 || q.weapon.base === 'spear' || q.weapon.base === 'staff') ? 215 : 145;
@@ -216,5 +258,5 @@
     for (const p of l) { const i = new Image(); i.src = IMG + p + '.png'; trzymaj.push(i); }
   });
 
-  window.Grafiki61 = { ktoTo, warstwy, lalka, MINY };
+  window.Grafiki61 = { ktoTo, warstwy, lalka, gablota, MINY };
 })();

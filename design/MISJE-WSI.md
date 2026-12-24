@@ -422,12 +422,12 @@ W grze ikony przejdą przez `tools/grafiki.py` jak reszta, a kolory tła karty i
 
 1. ✅ v66.0 (24.12). Materiały jako przedmioty (stosy, sprzedaż, schowek), migracja `rodz.zelazo` i `hunt.skins`, rozbiórka u Gniewosza, Anny i Bartosza. Ikony.
 2. ✅ v67.0 (24.12). EXP: `S.p.xp`, progi, EXP z walki i „pierwszego razu”, kielich na EXP zamiast kamienia milowego (migracja: kto ma kamień milowy kielicha, dziś poziom 2, dostaje 100 EXP). Pasek EXP w karcie postaci (wątek karty).
-3. Chaber je: pokarmy, efekt w czasie, przejedzenie, nakładka paska. M5.
-4. M1 (już zaplanowane w `PROLOG.md`), M12 i poziomy sprzętu (razem z wdrożeniem `OREZ.md`).
+3. ✅ v69.0 (24.12). Chaber je: pokarmy, efekt w czasie, przejedzenie, nakładka paska. M5 do pierwszego karmienia; owies, sprzedaż u Wojtka i +2 maks. energii dojdą z M4.
+4. ✅ v71.0 (24.12). M1, M12 i poziom 2 sprzętu. Liczby na dzisiejszych cechach (broń +1 siły i +1% parowania), wieść o czopie młyna dojdzie z M4.
 5. M2 (gotowanie przy ognisku Radosza), M3, M7.
 6. M4, M9, M10, M11.
 7. M6, M8 (Basior, talizman, proca).
-8. Trakt zamkowy i przejezdni kupcy (sekcja 12.2). Proponuję wziąć to zaraz po EXP (krok 2), bo daje stały zarobek.
+8. ✅ v68.0 (24.12). Trakt zamkowy i przejezdni kupcy (sekcja 12.2).
 9. Drugie zadania tych samych osób (sekcja 12.3).
 
 Każdy krok: test w `tools/test-gra.py`, oba układy i oba motywy, wpis w `CHANGELOG.md`.
@@ -445,7 +445,7 @@ Arek: „trzeba znaleźć sposób na zdobywanie płótna, tkanin”, bandy zbój
 | Wędrowne bandy i zwierzęta (12.1) | to samo co dzień lub dwa, bo zwykli wrogowie nie wracają | w grze, v66.0 |
 | Sklepy z dziennym zapasem: Anna 4 płótna, Bartosz 4 skóry, Wojciech 4 żelaza, 3 płótna, 1 mosiądz | materiał za monety | w grze, v66.0 (Wojciech bez warunku M6, dopóki M6 nie ma) |
 | Skup: Gniewosz metale, Anna płótno, Bartosz skóry | monety za nadmiar | w grze, v66.0 |
-| Droga z kupcem do zamku (12.2) | nagroda do wyboru: płótno, metal albo monety | projekt |
+| Droga z kupcem do zamku (12.2) | nagroda do wyboru: płótno, metal albo monety | w grze, v68.0 |
 | Drugie zadania tych samych osób (12.3) | materiały, monety, EXP | projekt |
 
 ### 12.1. Kto chodzi po krainach (w grze)
@@ -453,7 +453,7 @@ Arek: „trzeba znaleźć sposób na zdobywanie płótna, tkanin”, bandy zbój
 Przy wejściu do krainy, najwyżej raz na dobę, losuje się, czy ktoś się tam kręci: Las zbójców 65%, Wilczy trakt 55%, Kamienny zakręt 50%, Południowe łąki 40%. Czasem droga jest więc pusta.
 Trafiają się **Zbóje z Kruczego Jaru** (10 typów, 2–5 osób, `design/wrogowie/BANDA-LESNA.md`), para zbójów Brunona, wilki, a w lesie od 2. poziomu niedźwiedź. Banda staje daleko, komunikat mówi, ilu ludzi przeszło, można ją obejść. Niepokonani odchodzą po dwóch dniach. Wieś, młyn i strażnica są bezpieczne.
 
-### 12.2. Trakt zamkowy i przejezdni kupcy
+### 12.2. Trakt zamkowy i przejezdni kupcy (w grze, v68.0)
 
 **Nowa otwarta kraina: Trakt zamkowy** (dziś zamknięta „Droga do stolicy” na północ od Brzezin; na mapie świata ma już swoje miejsce). Pas drogi z południa na północ: pola, bród ze zbutwiałym mostkiem, las po obu stronach, na końcu brama zamku. Sama brama wystarcza na początek (strażnik, plac kupców). Wnętrze zamku otworzy się razem z grodem.
 

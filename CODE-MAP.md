@@ -22,7 +22,6 @@
 | `btn` | `assets/js/ui/ui.js` |
 | `camera` | `assets/js/ui/render-1.js` |
 | `campEscape` | `assets/js/world/world-2.js` |
-| `campPanel` | `assets/js/ui/ui.js` |
 | `campRiskAt` | `assets/js/world/world-1.js` |
 | `canAct` | `assets/js/core/core.js` |
 | `cap` | `assets/js/core/core.js` |
@@ -236,7 +235,6 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 |---|---|
 | `survivalAddFood(n, msg)` | Dodaje n porcji prowiantu |
 | `survivalAddRaw(kind, n, msg)` | Dodaje n surowców: 'fruit', 'veggie', 'meat' |
-| `survivalEat()` | Zużywa 1 porcję, nasyca głód |
 | `survivalCraft(recipe)` | Przetwarza surowce: 'dried_fruit', 'cooked_veg', 'roast_meat', 'mixed_stew', 'hearty_meal' |
 | `survivalGather(mapId, x, y, kind)` | Zbieranie z punktu na mapie, 1×/dzień |
 
@@ -260,6 +258,31 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 4. `#controls` — `#pad` po lewej, `#actions` (`#attackRow` + `#toolRow`) po prawej
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
+
+## Gniewosz i poziom 2 sprzętu (v71)
+
+| Co | Plik |
+|---|---|
+| Koszty i premie poziomu 2, zadania „Stare graty” i „Prawdziwa robota” (`KOSZT`, `koszt`, `premia`, `ulepsz`, `opcje`, `it.ulep`, `S.flags.graty70`, `S.flags.robota70`, `window.Kowal70`) | `assets/js/story/kowal-v70.js` |
+| Dopasowanie, rozbiórka, handel, powrót do rozmowy (`dopasuj`, `wroc`, `window.Materialy66`) | `assets/js/inventory/materialy-v66.js` |
+
+## Karmienie Chabra (v69)
+
+| Co | Plik |
+|---|---|
+| Pokarmy, upływ energii, limit, zadanie Wojtka (`POKARM`, `nakarm`, `dlaczegoNie`, `pokarmy`, `stan`, `zaCzas`, `S.karma69`, `S.flags.kon69`, `window.Chaber69`) | `assets/js/story/chaber-v69.js` |
+| Energia „w drodze” na karcie Chabra (`horsePanel40`) | `assets/js/inventory/eq-v40.js` |
+| Okno Obóz: zakładki, oś nocy, kuchnia, spiżarnia, pasza, podsumowanie (`Oboz70.panel`) | `assets/js/world/oboz-v70.js` |
+| Strawa z resztek, porcje, ostatnia potrawa, miska u Bogdana (`Meals44.sklad`, `naIle`, `leczy`, `MISKA`) | `assets/js/inventory/meals-v44.js` |
+| Podgląd odpoczynku z energią z karmienia (`previewRest`) | `assets/js/world/oboz-v57.js` |
+
+## Trakt zamkowy i kupcy (v68)
+
+| Co | Plik |
+|---|---|
+| Kupcy, zegar wozu, dojazd, nagrody, zniżka, dziennik, wóz na mapie, stare zapisy (`KUPCY`, `MIEJSCE`, `zegar`, `dojazd`, `cena`, `S.trakt68`, `window.Trakt68`) | `assets/js/world/trakt-v68.js` |
+| Mapa krainy `capital` (`trakt()`) | `design/krainy/gen.py` → `assets/js/world/krainy-mapy-v63.js` |
+| Brama i mur zamku (`BUD.brama`), brzegi rzeki (`plan.brzegi`) | `assets/js/world/kraina-v58.js` |
 
 ## EXP i poziomy (v67)
 
@@ -296,7 +319,7 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 | Przepisy, gotowanie, jedzenie, bonus z ostatniego posiłku (12/24 h), sytość i przejedzenie (`turnRegen`, owijki `effects`, `defend`, `applyEnemyStrike`), przekąski, migracja `S.meals` v2, nauka u NPC (`Meals44`) | `meals-v44.js` |
 | Sakwa (8) i juki (16, `S.p.juki`), stosy po 5, `room`, `put`, `moveItem`, `addFood`, `takeFood`, `countFood`, `jukiAccess`, `inTurn` (akcja w walce za turę), migracja `migrateJuki` | `items-v40.js` |
 | Łyk z pasa bez tury, z sakwy i juk za turę (`drink`), zmiana broni w walce (`gearLock`, `wear`) | `items-v40.js` |
-| Głód po dobie, odpoczynek głodnego, sen ≥6 h, rosół i przejedzenie w regeneracji, marsz bez zmęczenia | `survival-v37.js` |
+| Sen ≥6 h, rosół i przejedzenie w regeneracji, marsz bez zmęczenia | `survival-v37.js` |
 | Panel obozu (Posiłki, Gotuj), karty przedmiotów z juk, sekcja Juki | `eq-v40.js` |
 | Tymczasowe ikony potraw (`MISC.roast`, `dshroom`, `dfruit`) | `chars-v39.js` |
 

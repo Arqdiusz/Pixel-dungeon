@@ -172,10 +172,10 @@
   }
   function przyciskPotow() {
     const b = document.querySelector('#act39 .pot39'); if (!b) return;
-    const n = lykow(), badge = b.querySelector('.badge39');
+    const n = asMaster() ? 0 : lykow(), badge = b.querySelector('.badge39');
     if (badge) badge.textContent = n;
     b.disabled = !n; b.setAttribute('aria-label', 'Pas: ' + lyk(n));
-    b.dataset.help = 'Pas\nFlaszki w pasie. Stuknij, aby wybrać i wypić.\nW walce łyk nie kosztuje tury, najwyżej jeden na turę. Sen w obozie napełnia flaszki.';
+    b.dataset.help = asMaster() ? 'Pas\nPas z flaszkami nosi giermek. Dobromir z niego nie pije.' : 'Pas\nFlaszki w pasie. Stuknij, aby wybrać i wypić.\nW walce łyk nie kosztuje tury, najwyżej jeden na turę. Sen w obozie napełnia flaszki.';
     b.onclick = dymek;
   }
 

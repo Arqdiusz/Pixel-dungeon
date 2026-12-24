@@ -110,7 +110,7 @@ Kolory nowych postaci (od v48) są zmiennymi `--pg-…` w `assets/css/theme.css`
 ### Pan Dobromir
 
 - **Rola**: rycerz, mistrz giermka. W prologu gracz nim steruje (`S.master`, `asMaster()`). Ginie z ręki Brunona w scenie „Ostatnia przysięga” (`applyFarewell()`). Ojciec Bogny i dziadek Jagny (o tym gra mówi dopiero w linii rodziny).
-- **Statystyki** (`S.master`): poziom 6, życie 110, stamina 90, siła 18, regeneracja 8. Miecz Dobromira, Hełm weterana, Stara zbroja.
+- **Statystyki** (`S.master`): poziom 6, życie 110, stamina 90, siła 18, regeneracja 8, parowanie 35% (razem z ekwipunkiem). Rzeczy (`dobromir-v62.js`): miecz, Tarcza Rodu, sztylet, hełm, zbroja, rękawice z karwaszami, nogawice kolcze z trzewikami.
 - **Wygląd**: `HEROES.dobromir`: szeroki w barkach, lekki brzuszek, zmrużone oczy, duży nos, siwa broda. Hełm z nosalem, płyta, tarcza w herbie (złote pole).
 - **Po śmierci**: grób (kopiec pod dębem) na trakcie `road3`, flaga `S.flags.grob48`, rysunek `NPC48.grave`. Przedmioty unikatowe `sword_d`, `shield_d`, `helm_d`, `armor_d` (`items-v40.js`, `rycerz-v47.js`).
 - **Dialogi**: sceny prologu w `story.js` (`intro`, `traveller`, `wolfAmbush`, `banditIntro`, `farewell`), teksty w `design/PROLOG.md`.
@@ -232,15 +232,15 @@ Wieś: lista `V.NPCS` w `village-v41.js` (pozycje na mapie 48×48) plus `NPC` w 
 |---|---|---|---|---|
 | Ksiądz Mateusz (`priest`) | wieś, kościół | 8 | `HEROES.mateusz`: starszy, chudy, tonsura, sutanna, księga | Zadanie „Kielich i księga” (`priestDialog`): pokonaj Brunona, oddaj kielich → umiejętność piesza, awans, mikstury mocy, sława +5. Rozpoznaje tarczę Dobromira (`mateusz-v48.js`). Po kielichu 4a: odczytuje imiona z księgi (otwiera krok 2 rodziny). |
 | Kupiec Wojciech (`merchant`) | wieś | 9 | `HEROES.kupiec`: okrągły, czerwona suknia z futrem, kaptur | Okradany przez złodzieja w scenie `thief`. Sprzedaje wstążkę dla Jagny i żelazo do zbroi (krok 5). |
-| Gniewosz, kowal (`gniewosz`) | wieś | 9 | portret Kupca na razie (rozdz. 12) | Krok 1 rodziny: poznaje miecz Dobromira, sława +1. Krok 5: przekuwa zbroję (3 żelaza, 2 skóry, 20 monet; Bogna może dołożyć 15). |
+| Gniewosz, kowal (`gniewosz`) | wieś | 9 | portret Kupca na razie (rozdz. 12) | Krok 1 rodziny: poznaje miecz Dobromira, sława +1. Krok 5: przekuwa zbroję (3 żelaza, 2 skóry, 20 monet; Bogna może dołożyć 15). Zadania „Stare graty” i „Prawdziwa robota”, poziom 2 sprzętu (`kowal-v70.js`). |
 | Marta, zielarka (`c0`) | wieś | 9 | portret Kupca (rozdz. 12) | Zbieractwo i nauka ziół, odtrutka, przegląd grzybów, przepisy (`herbDialog` w `forage-v43.js`, `Meals44.npcOptions('herb')`). W kroku 3 rodziny: kupno ziół (12 monet), zbieranie albo pogodzenie z Bogną. |
 | Marysia, uczennica zielarki (`marysia`) | wieś | 4 | `GIRLS.marysia`: ruda, piegi, zielona suknia, koszyk | Kwestia domyślna. |
-| Bogdan, karczmarz (`bogdan`) | wieś, karczma „Pod Brzozą” | 9 | portret Kupca | Kwestia domyślna, jabłonie za karczmą (`forage-v43.js`). |
+| Bogdan, karczmarz (`bogdan`) | wieś, karczma „Pod Brzozą” | 9 | portret Kupca | Miska strawy za 3 monety (`meals-v44.js`), jabłonie za karczmą (`forage-v43.js`). |
 | Hanka, córka karczmarza (`hanka`) | wieś | 4 | `GIRLS.hanka`: ciemny warkocz, pieprzyk, czerwona suknia | Kwestia domyślna. |
 | Zosia, córka młynarza (`zosia`) | wieś | 4 | `GIRLS.zosia`: złote włosy, wianek, niebieska suknia | Kwestia domyślna. |
 | Anna, tkaczka (`c3`) | wieś | 9 | portret Kupca | Kwestia domyślna, ogródek (zbieractwo). |
 | Janek, wędrowiec (`c1`) | wieś | 9 | portret Kupca | Plotka o Brunonie i kościele. |
-| Wojtek, stajenny (`c2`) | wieś | 9 | portret Kupca | Rada o szarży Chabra. |
+| Wojtek, stajenny (`c2`) | wieś | 9 | portret Kupca | Zadanie „Koń to nie wóz” (`chaber-v69.js`): trzy jabłka i nauka karmienia. Potem rada o szarży Chabra. |
 | Stach, rolnik (`stach`) | wieś | 9 | `H.stach`: barczysty, broda, słomkowy kapelusz, widły | Kwestia o dziku w kapuście. Wzorzec męskiej sylwetki w edytorze v2. |
 | Olek (`olek`) | wieś | 9 | `H.olek`: chudy chłopak, piegi, zmartwiona mina | „Ja tu tylko przechodzę.” Planowany winowajca w zadaniu z ulami Marty (`design/ZADANIA.md`). |
 | Jakub Bednarz (`jakub`) | wieś | 9 | `H.jakub`: krępy, broda, fartuch, młotek | Kwestia o beczkach. |
@@ -248,6 +248,10 @@ Wieś: lista `V.NPCS` w `village-v41.js` (pozycje na mapie 48×48) plus `NPC` w 
 | Strażnik traktu (`guard`) | strażnica | 6 | losowy zbój w hełmie z nosalem | Kwestia domyślna. |
 | Młynarz Roch (`miller`) | stary młyn | 9 | portret Kupca | Kwestia domyślna. |
 | Pasterz (`shepherd`) | południowe łąki | 9 | portret Kupca | Kwestia domyślna. |
+| Gerard, sukiennik (`gerard68`) | wieś (północne wyjście) albo plac pod bramą zamku | 9 | `HEROES.gerard68`: wariant Kupca z pełną brodą (tymczasowy) | „Wóz do zamku” (`trakt-v68.js`): prosi o przejazd przodem, płaci do wyboru, potem sprzedaje płótno i skóry. Spokojny, bez straży. |
+| Tomko, żelaźnik (`tomko68`) | jak wyżej | 9 | `HEROES.tomko68`: wariant Stacha (tymczasowy) | Jak wyżej, sprzedaje żelazo i stal. Mówi krótko, wszystko liczy. |
+| Mira, handlarka (`mira68`) | jak wyżej | 4 | `HEROES.mira68`: wariant Bogny (tymczasowy) | Jak wyżej, sprzedaje mosiądz i płótno. Raz już straciła towar na trakcie. |
+| Strażnik bramy (`brama68`) | Trakt zamkowy, brama | 6 | jak Strażnik traktu | Jedna kwestia: zamek zamknięty, kupcy handlują na placu. |
 
 Postacie z `GIRLS` i `HEROES` mają w `note` krótki opis charakteru i wyglądu. Warto go czytać przed pisaniem dialogów.
 

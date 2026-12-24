@@ -16,8 +16,8 @@
   const ROWS = [['hp', 'Życie', ''], ['sta', 'Stamina', ''], ['str', 'Siła', ''], ['parry', 'Parowanie', '%'], ['regen', 'Regeneracja', '']];
   const RNAME = { hp: 'Życie', sta: 'Stamina', str: 'Siła', parry: 'Parowanie', regen: 'Regen.' };
   const UNIT = k => (k === 'parry' ? '%' : '');
-  const MAIN = { weapon: 'str', left: 'parry', helm: 'hp', armor: 'hp', pants: 'hp', boots: 'sta', ring: null, belt: null };
-  const WAGA = { weapon: 2, left: 1, helm: 1, armor: 1, pants: .5, boots: .5, ring: 1, belt: .5 };
+  const MAIN = { weapon: 'str', left: 'parry', helm: 'hp', armor: 'hp', gloves: 'parry', boots: 'sta', ring: null, belt: null };
+  const WAGA = { weapon: 2, left: 1, helm: 1, armor: 1, gloves: .5, boots: 1, ring: 1, belt: .5 };
   const SCORE = { str: 2, hp: .5, sta: .5, parry: 1, regen: 1.5 };
   const MIEJSCE = { eq: 'Założone', bag: 'W sakwie', juki: 'W jukach', belt: 'Na pasie', drop: 'W worku' };
   // przedmiot fabularny → zadanie w dzienniku (Zadania.DEF)
@@ -42,15 +42,18 @@
 
   /* ── dane do kart ──────────────────────────────────────────────── */
   const gear = it => it && it.kind === 'gear';
+  // W prologu gracz prowadzi Dobromira: karty jego rzeczy tylko do oglądania, bez porównań z giermkiem i bez zakładania.
+  const nosi = () => hero().eq || {};
+  const info = it => { const i = I.info(it); return asMaster() && i ? { ...i, desc: Dobromir62.opis(it) || i.desc, src: '' } : i; };
   const mainKey = it => { const m = MAIN[it.slot]; if (m && it.stats && it.stats[m] != null) return m; return I.STAT_ORDER.find(k => it.stats && it.stats[k] > 0) || null; };
   const rodzaj = it => {
     if (!gear(it)) return it.kind === 'potion' ? 'Mikstura' : it.kind === 'food' ? 'Prowiant' : it.kind === 'mat' ? 'Materiał' : it.kind === 'quest' ? 'Przedmiot fabularny' : it.kicker || 'Przedmiot';
     if (it.slot === 'weapon') return it.hands === 2 ? 'Broń dwuręczna' : 'Broń jednoręczna';
     return I.KINDNAME[it.slot];
   };
-  const eff = it => (it ? (I.lockedLvl(it) ? it.stats : I.eff(it)) : {}) || {};
+  const eff = it => (it ? (asMaster() || I.lockedLvl(it) ? it.stats : I.eff(it)) : {}) || {};
   function delta(it) { // różnica pojedynczych przedmiotów: nowy − założony (z karą za Siłę)
-    const cur = S.p.eq[it.slot], a = cur && cur !== it ? eff(cur) : {}, b = eff(it), out = {};
+    const cur = nosi()[it.slot], a = cur && cur !== it ? eff(cur) : {}, b = eff(it), out = {};
     for (const k of I.STAT_ORDER) { const d = (b[k] || 0) - (a[k] || 0); if (d || b[k] || a[k]) out[k] = d; }
     return out;
   }
@@ -60,7 +63,7 @@
     for (const k in SCORE) s += SCORE[k] * ((t.after[k] || 0) - (t.before[k] || 0));
     return s;
   }
-  const kandydaci = slot => [...S.p.bag.map((it, i) => [it, 'bag', i]), ...I.jukiList().map((it, i) => [it, 'juki', i])]
+  const kandydaci = slot => (asMaster() ? [] : [...S.p.bag.map((it, i) => [it, 'bag', i]), ...I.jukiList().map((it, i) => [it, 'juki', i])])
     .filter(([it]) => gear(it) && it.slot === slot)
     .map(x => (x.push(wynik(x[0])), x)).sort((a, b) => b[3] - a[3]);
   const lepszeNa = slot => kandydaci(slot).filter(x => x[3] > .05).length;
@@ -69,22 +72,23 @@
   const ikona = (it, kadr) => `<div class="pk-ic" style="--rc:${RC(it.rarity)}">${C.itemSVG(it, kadr || (gear(it) && it.slot === 'weapon' ? 'slot' : 'tile'))}</div>`;
   const wstazka = ctx => `<div class="pk-wst"><span>${MIEJSCE[ctx.from] || 'Przedmiot'}</span></div>`;
   const tarczka = n => `<span class="pk-lvl" title="Wymagany poziom">${zn('lvl')}<b>${n}</b></span>`;
-  const tagi = it => `<div class="pk-tagi"><span>${rodzaj(it)}</span>${gear(it) ? `<span style="--rc:${RC(it.rarity)}" class="rar">${I.RAR5[it.rarity || 0]}</span>` : ''}${it.cudzy ? '<span class="zly">cudzy −20%</span>' : ''}</div>`;
+  const tagi = it => `<div class="pk-tagi"><span>${rodzaj(it)}</span>${gear(it) ? `<span style="--rc:${RC(it.rarity)}" class="rar">${I.RAR5[it.rarity || 0]}</span>` : ''}${it.cudzy ? '<span class="zly">cudzy −20%</span>' : it.ulep ? `<span>poziom ${it.ulep}</span>` : ''}</div>`;
   function wymagania(it) {
-    if (!gear(it)) return '';
+    if (!gear(it) || asMaster()) return '';
     const lv = it.lvl || 1, okL = !I.lockedLvl(it), m = I.missStr(it), okS = !m;
     return `<div class="pk-req"><span class="${okL ? 'ok' : 'no'}">${zn(okL ? 'ok' : 'no')}Poziom ${lv}${okL ? '' : ` <small>(masz ${S.p.level || 1})</small>`}</span>` +
       (it.str ? `<span class="${okS ? 'ok' : 'no'}">${zn(okS ? 'ok' : 'no')}Siła ${it.str}${okS ? '' : ` <small>(masz ${I.baseStr()})</small>`}</span>` : '') +
       `</div>` + (!okL ? `<p class="pk-uw no">Założysz od poziomu ${lv}. Widzisz, co daje.</p>` : !okS ? `<p class="pk-uw no">Za mało Siły: premie słabsze o ${Math.min(100, m * 25)}%.</p>` : '');
   }
   function opis(it) {
-    if (gear(it)) { const inf = I.info(it); return `<p class="pk-op">${esc(inf.desc)}</p>${inf.roll ? `<p class="pk-drob">${esc(inf.roll)}.</p>` : ''}${inf.src ? `<p class="pk-drob"><b>Skąd:</b> ${esc(inf.src)}</p>` : ''}`; }
+    if (gear(it)) { const inf = info(it); return `<p class="pk-op">${esc(inf.desc)}</p>${inf.roll ? `<p class="pk-drob">${esc(inf.roll)}.</p>` : ''}${inf.src ? `<p class="pk-drob"><b>Skąd:</b> ${esc(inf.src)}</p>` : ''}`; }
     if (it.kind === 'potion') return `<p class="pk-op">${it.ctxFrom === 'belt' ? 'Łyk z pasa w walce nie kosztuje tury.' : 'Z sakwy pijesz w walce za turę. Z pasa łyk nic nie kosztuje.'}</p>`;
     if (it.kind === 'food') return `<p class="pk-op">${esc(I.FOOD[it.food][1])}</p>${window.Meals44 ? `<p class="pk-drob">${esc(Meals44.foodInfo(it.food))}</p>` : ''}`;
-    if (it.kind === 'quest') return `<p class="pk-op">${it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinach. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || 'Potrzebne do zadania.')}</p><p class="pk-drob">Nie zajmuje miejsca w sakwie i nie da się go wyrzucić.</p>`;
+    if (it.kind === 'quest') return `<p class="pk-op">${it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinach. Zanieś go księdzu Mateuszowi.' : asMaster() && it.questId === 'book' ? Dobromir62.KSIEGA : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || 'Potrzebne do zadania.')}</p><p class="pk-drob">Nie zajmuje miejsca w sakwie i nie da się go wyrzucić.</p>`;
     return it.desc ? `<p class="pk-op">${esc(it.desc)}</p>` : '';
   }
   function zestaw(it) {
+    if (asMaster()) return '';
     return I.setOf(it).map(s => {
       const czesci = Object.entries(s.parts), n = czesci.filter(([sl, b]) => S.p.eq[sl] && !S.p.eq[sl].uniq && S.p.eq[sl].base === b).length;
       const bon = o => Object.entries(o).map(([k, v]) => sgn(v) + UNIT(k) + ' ' + I.STAT[k].toLowerCase()).join(', ');
@@ -96,7 +100,7 @@
   const stopka = it => gear(it) ? `<div class="pk-stopka"><span>${esc(I.info(it).weight || '')}</span><span>${esc(I.info(it).hands || '')}</span></div>` : '';
   // Ile zmienią się cechy bohatera (sumy z totalsWith): tylko to, co się zmienia
   function poZalozeniu(it) {
-    if (!gear(it) || I.lockedLvl(it) || S.p.eq[it.slot] === it) return '';
+    if (!gear(it) || asMaster() || I.lockedLvl(it) || S.p.eq[it.slot] === it) return '';
     const t = I.totalsWith(it), zm = ROWS.filter(([k]) => (t.after[k] || 0) !== (t.before[k] || 0));
     if (!zm.length) return '<p class="pk-drob">Po założeniu cechy bez zmian.</p>';
     return `<div class="pk-po"><span class="pk-mini">Po założeniu</span>${zm.map(([k, l, u]) => { const d = t.after[k] - t.before[k]; return `<span class="${d > 0 ? 'up' : 'down'}">${zn(k)}${l} ${t.before[k]}${u} → <b>${t.after[k]}${u}</b></span>`; }).join('')}</div>`;
@@ -108,11 +112,11 @@
     const P = (l, fn, o = {}) => out.push({ l, fn, ...o });
     if (it.kind === 'quest') {
       const z = ZADANIE[it.questId];
-      if (z && Zadania.DEF[z]) P('Pokaż zadanie', () => pokazZadanie(z), { p: 1, k: 'Z', ic: 'quest' });
-      if (window.QuestAkcje) for (const [l, fn] of QuestAkcje(it)) P(l, () => { zamknij(); fn(); });
+      if (z && !asMaster() && Zadania.DEF[z]) P('Pokaż zadanie', () => pokazZadanie(z), { p: 1, k: 'Z', ic: 'quest' });
+      if (window.QuestAkcje && !asMaster()) for (const [l, fn] of QuestAkcje(it)) P(l, () => { zamknij(); fn(); });
     }
     if (!g && it.kind !== 'quest' && window.PrzedmiotAkcje) for (const [l, fn] of PrzedmiotAkcje(it, ctx)) P(l, () => fn(), { p: 1 });
-    if (g && (f === 'bag' || f === 'juki')) {
+    if (g && !asMaster() && (f === 'bag' || f === 'juki')) {
       const lk = I.lockedLvl(it);
       P(lk ? 'Od poziomu ' + it.lvl : 'Załóż' + (walka && it.slot === 'weapon' ? ' (tura)' : ''), () => I.wear(it, f), { p: 1, off: lk, k: 'E' });
       if (!walka) P(f === 'bag' ? 'Do juk' : 'Do sakwy', () => I.moveItem(f, ctx.idx, f === 'bag' ? 'juki' : 'bag'));
@@ -122,7 +126,7 @@
       if (g && !I.gearLock(it.slot)) { const lk = I.lockedLvl(it); P(lk ? 'Od poziomu ' + it.lvl : 'Załóż', () => I.wear(it, 'drop', ctx.drop), { off: lk, p: !lk && wynik(it) > .05 }); }
       P('Weź', () => I.take(ctx.drop), { p: !(g && wynik(it) > .05) });
     }
-    if (g && f === 'eq' && !walka) {
+    if (g && f === 'eq' && !walka && !asMaster()) {
       P('Zdejmij', () => I.unwear(it.slot));
     }
     if (it.kind === 'potion') {
@@ -156,7 +160,7 @@
       };
       acts.append(b);
     });
-    if (!lista.length) acts.remove();
+    if (!acts.children.length) acts.remove();
     box.querySelectorAll('[data-zamien]').forEach(b => b.onclick = () => {
       const [src, i] = b.dataset.zamien.split(':'), cel = (src === 'juki' ? I.jukiList() : S.p.bag)[+i];
       const m = I.wear(cel, src);
@@ -170,6 +174,7 @@
   }
   // Lista „Zamień na…”: rzeczy z sakwy i juk na to samo miejsce, najlepsze pierwsze, założenie jednym dotknięciem
   function zamien(slot) {
+    if (asMaster()) return '<p class="pk-drob">Swoich rzeczy Dobromir nie zmienia.</p>';
     const l = kandydaci(slot);
     if (!l.length) return `<div class="pk-zam"><span class="pk-mini">Zamień na…</span><p class="pk-drob">W sakwie i jukach nie ma nic na to miejsce.</p></div>`;
     return `<div class="pk-zam"><span class="pk-mini">Zamień na… <small>(${l.length})</small></span>${l.map(([it, src, i, w]) => {
@@ -190,7 +195,7 @@
 <button class="pkc-x" aria-label="Zamknij">${zn('no')}</button>
 <div class="pkc-g">${ikona(it)}<div class="pkc-t"><span class="pk-mini">${MIEJSCE[ctx.from] || ''} · ${rodzaj(it)}${g ? ' · <b style="color:' + RC(it.rarity) + '">' + I.RAR5[it.rarity || 0] + '</b>' : ''}</span><h3 class="pk-name" style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h3>${g ? `<div class="pkc-chipy">${chipy}</div>` : ''}</div></div>
 ${g && (I.lockedLvl(it) || I.missStr(it)) ? wymagania(it) : ''}
-${ctx.from === 'eq' ? zamien(it.slot) : ''}
+${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
 <p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">Więcej</button></div>`);
     d.append(sheet);
     sheet.querySelector('.pkc-x').onclick = () => zamknijSzuflade();
@@ -201,7 +206,7 @@ ${ctx.from === 'eq' ? zamien(it.slot) : ''}
     d.querySelectorAll('.t40.pk-wyb').forEach(x => x.classList.remove('pk-wyb'));
     if (ctx.key) { const t = d.querySelector(`.t40[data-k="${ctx.key}"]`); if (t) t.classList.add('pk-wyb'); }
     if (g) { const f = d.querySelector(`.fr40[data-slot="${it.slot}"]`); if (f) f.classList.add('pk-cel'); }
-    pasek(d, g && ctx.from !== 'eq' && !I.lockedLvl(it) ? it : null);
+    pasek(d, g && !asMaster() && ctx.from !== 'eq' && !I.lockedLvl(it) ? it : null);
     d.classList.add('pk-zszuf');
     ustawSzuflade(d);
   }
@@ -214,7 +219,7 @@ ${ctx.from === 'eq' ? zamien(it.slot) : ''}
   }
   function sekcjaCechy(it, ctx) {
     if (gear(it)) {
-      const e = eff(it), d = delta(it), cur = S.p.eq[it.slot], por = ctx.from !== 'eq' && cur && cur !== it;
+      const e = eff(it), d = delta(it), cur = nosi()[it.slot], por = ctx.from !== 'eq' && cur && cur !== it && !asMaster();
       const keys = I.STAT_ORDER.filter(k => it.stats[k] || (por && d[k]));
       return `<section><h4>Cechy${por ? ` <small>względem: ${esc(cur.name)}</small>` : ''}</h4><dl class="pkp-dl">${keys.map(k => `<dt>${zn(k)}${I.STAT[k]}</dt><dd><b>${it.stats[k] ? sgn(e[k] || 0) + UNIT(k) : '—'}</b>${por && d[k] ? `<em class="${d[k] > 0 ? 'up' : 'down'}">${sgn(d[k])}</em>` : ''}</dd>`).join('')}${it.pots ? `<dt>Mikstury</dt><dd><b>${it.pots}</b></dd>` : ''}</dl>${!keys.length ? '<p class="pk-drob">Bez premii do cech.</p>' : ''}</section>`;
     }
@@ -224,7 +229,7 @@ ${ctx.from === 'eq' ? zamien(it.slot) : ''}
     return '';
   }
   function sekcjaPor(it, ctx) {
-    if (!gear(it)) return '';
+    if (!gear(it) || asMaster()) return '';
     if (ctx.from !== 'eq') return poZalozeniu(it) ? `<section><h4>Po założeniu</h4>${poZalozeniu(it).replace('<span class="pk-mini">Po założeniu</span>', '')}</section>` : '';
     // założone: czy gdzieś leży coś lepszego w danej cesze
     const e = eff(it), lista = kandydaci(it.slot).filter(([x]) => !I.lockedLvl(x));
@@ -234,13 +239,13 @@ ${ctx.from === 'eq' ? zamien(it.slot) : ''}
   function pelna(it, ctx) {
     const d = ctx.host || document.querySelector('dialog#dialog[open]'); if (!d) return;
     zamknijPelna();
-    const g = gear(it), inf = g ? I.info(it) : null;
-    const wym = g ? `<div class="pkp-wym"><h4>Wymagania</h4>${wymagania(it).replace(/<p class="pk-uw[\s\S]*$/, '')}<h4>Waga</h4><p>${esc(inf.weight || '—')}${inf.hands ? ' · ' + esc(inf.hands) : ''}</p></div>`
+    const g = gear(it), inf = g ? info(it) : null;
+    const wym = g ? `<div class="pkp-wym">${asMaster() ? '' : `<h4>Wymagania</h4>${wymagania(it).replace(/<p class="pk-uw[\s\S]*$/, '')}`}<h4>Waga</h4><p>${esc(inf.weight || '—')}${inf.hands ? ' · ' + esc(inf.hands) : ''}</p></div>`
       : `<div class="pkp-wym"><h4>Ilość</h4><p>${it.qty || 1}${it.kind === 'food' || it.kind === 'potion' || it.kind === 'mat' ? ' <small>(stos do ' + I.STACK + ')</small>' : ''}</p><h4>Miejsce</h4><p>${MIEJSCE[ctx.from] || '—'}</p></div>`;
     const ops = g ? `<p class="pk-op">${esc(inf.desc)}</p>${inf.roll ? `<p class="pk-drob">${esc(inf.roll)}.</p>` : ''}${inf.src ? `<p class="pk-drob"><b>Skąd:</b> ${esc(inf.src)}</p>` : ''}` : it.kind === 'food' ? `<p class="pk-op">${esc(I.FOOD[it.food][1])}</p>` : opis(it);
-    pkp = el('section', 'pkp', `<header class="pkp-h"><h2 style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h2>${linia(rodzaj(it))}${g ? linia(`<b style="color:${RC(it.rarity)}">${I.RAR5[it.rarity || 0]}</b>${it.cudzy ? ' · <b class="down">cudzy −20%</b>' : ''}`) : linia(MIEJSCE[ctx.from] || '')}</header>
+    pkp = el('section', 'pkp', `<header class="pkp-h"><h2 style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h2>${linia(rodzaj(it))}${g ? linia(`<b style="color:${RC(it.rarity)}">${I.RAR5[it.rarity || 0]}</b>${it.cudzy ? ' · <b class="down">cudzy −20%</b>' : it.ulep ? ' · poziom ' + it.ulep : ''}`) : linia(MIEJSCE[ctx.from] || '')}</header>
 ${wym}${obrazDuzy(it)}
-<div class="pkp-sek">${sekcjaCechy(it, ctx)}${sekcjaPor(it, ctx)}<section class="pkp-opis"><h4>Opis</h4>${ops}</section>${g && I.setOf(it).length ? `<section><h4>Zestaw</h4>${zestaw(it)}</section>` : ''}${g && (I.lockedLvl(it) || I.missStr(it)) ? `<section>${(wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0]}</section>` : ''}</div>
+<div class="pkp-sek">${sekcjaCechy(it, ctx)}${sekcjaPor(it, ctx)}<section class="pkp-opis"><h4>Opis</h4>${ops}</section>${g && !asMaster() && I.setOf(it).length ? `<section><h4>Zestaw</h4>${zestaw(it)}</section>` : ''}${g && !asMaster() && (I.lockedLvl(it) || I.missStr(it)) ? `<section>${(wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0]}</section>` : ''}</div>
 <p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">${ctx.host ? 'Wróć' : 'Mniej'}</button></div>`);
     d.append(pkp);
     const tabs = d.querySelector('.tabs40'), rd = d.getBoundingClientRect();
@@ -304,7 +309,8 @@ ${wym}${obrazDuzy(it)}
   function pasek(d, it) {
     let p = d.querySelector('.pk-pasek');
     if (!p) return;
-    const t = I.totalsWith(it || null);
+    const a = hero(), teraz = () => ({ hp: total('hp', a), sta: total('sta', a), str: total('str', a), regen: total('regen', a), parry: parryChance(a) });
+    const t = asMaster() ? { before: teraz(), after: teraz() } : I.totalsWith(it || null);
     p.innerHTML = ROWS.map(([k, l, u]) => { const a = t.before[k] || 0, b = t.after[k] || 0, dd = b - a; return `<span class="${dd > 0 ? 'up' : dd < 0 ? 'down' : ''}" title="${l}">${zn(k)}<small>${RNAME[k]}</small><b>${it && dd ? `${a}${u}<i>→</i>${b}` : a}${u}</b></span>`; }).join('');
     p.classList.toggle('podglad', !!it);
   }
@@ -332,12 +338,13 @@ ${wym}${obrazDuzy(it)}
     fb.querySelectorAll('button').forEach(b => b.onclick = () => { filtr = b.dataset.f; zastosuj(); });
     zastosuj();
     // 4. podpowiedź pod sakwą: krócej
-    const h = sak.querySelector('.hint40'); if (h) h.innerHTML = `${zn('up')} lepsze od założonego · dotknij slotu, by zamienić`;
+    const h = sak.querySelector('.hint40'); if (h && !asMaster()) h.innerHTML = `${zn('up')} lepsze od założonego · dotknij slotu, by zamienić`;
     // 5. przedmioty fabularne: od razu „→ zadanie” pod ikoną
-    d.querySelectorAll('#fab40 .t40[data-k]').forEach(t => { const it = item(t.dataset.k); if (it && ZADANIE[it.questId]) t.insertAdjacentHTML('beforeend', `<i class="pk-zad" title="Należy do zadania">${zn('quest')}</i>`); });
+    d.querySelectorAll('#fab40 .t40[data-k]').forEach(t => { const it = item(t.dataset.k); if (it && !asMaster() && ZADANIE[it.questId]) t.insertAdjacentHTML('beforeend', `<i class="pk-zad" title="Należy do zadania">${zn('quest')}</i>`); });
   }
   function item(key) {
     const [src, k] = (key || '').split(':');
+    if (k === 'ksiega') return book();
     if (src === 'bag') return S.p.bag[+k];
     if (src === 'juki') return I.jukiList()[+k];
     if (src === 'belt') return { kind: 'potion', potion: S.p.belt[+k], name: I.POTNAME[S.p.belt[+k]], rarity: 0 };
@@ -356,9 +363,9 @@ ${wym}${obrazDuzy(it)}
       if (src === 'belt') it.ctxFrom = 'belt';
       pokaz(it, { from: src === 'juki' && I.jukiAccess() ? 'none' : src, idx: +k, key: t.dataset.k });
     } else {
-      const sl = f.dataset.slot, it = S.p.eq[sl];
+      const sl = f.dataset.slot, it = nosi()[sl];
       if (it) pokaz(it, { from: 'eq', slot: sl });
-      else pustySlot(sl);
+      else if (!asMaster()) pustySlot(sl);
     }
   }, true);
   function pustySlot(slot) {

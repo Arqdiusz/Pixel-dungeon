@@ -33,6 +33,7 @@ const L={
  agata:{top:K('agata-top'),legs:K('agata-legs'),hair:K('agata-hair'),dress:1,trim:K('agata-trim')},
  kasia:{top:K('kasia-top'),legs:K('kasia-legs'),hair:K('kasia-hair'),dress:1,trim:K('kasia-trim')},
  ewa:{top:K('ewa-top'),legs:K('ewa-legs'),hair:K('ewa-hair'),dress:1,trim:K('ewa-trim')},
+ mira:{top:K('roch-legs'),legs:K('ewa-legs'),hair:K('bogdan-hair'),dress:1,trim:K('mieszczanin-top')},
  gniewosz:{top:K('gniewosz-top'),legs:K('gniewosz-legs'),hair:K('gniewosz-hair'),beard:K('gniewosz-beard'),sleeve:K('gniewosz-sleeve'),apron:1},
  bartosz:{top:K('bartosz-top'),legs:K('bartosz-legs'),hair:K('bartosz-hair'),cap:K('bartosz-cap'),beard:K('bartosz-beard'),sleeve:K('bartosz-sleeve')},
  stach:{top:K('stach-top'),legs:K('stach-legs'),hair:K('stach-hair'),cap:K('stach-cap'),beard:K('stach-beard')},
@@ -242,13 +243,15 @@ function zwierz(c, x, y, n, f = null, lewo = false, s = 1) {
 }
 
 // ---------- kto jest kim ----------
-const NPC = { priest: 'ksiadz', merchant: 'kupiec', wojciech60: 'kupiec', c0: 'marta', c1: 'janek', c2: 'wojtek', c3: 'anna', hunter: 'bartosz', guard: 'straznik', miller: 'roch', shepherd: 'pasterz', jagna48: 'jagna' };
+const NPC = { priest: 'ksiadz', merchant: 'kupiec', wojciech60: 'kupiec', c0: 'marta', c1: 'janek', c2: 'wojtek', c3: 'anna', hunter: 'bartosz', guard: 'straznik', miller: 'roch', shepherd: 'pasterz', jagna48: 'jagna', gerard68: 'mieszczanin', tomko68: 'bogdan', mira68: 'mira', brama68: 'straznik' };
 const BRON = { palka: 'kolek', siekiera: 'pniak', kord: 'szczurek', wlocznia: 'dlugi' };
 const TYP = { '-1': 'giermek', 0: 'kolek', 1: 'szczurek', 2: 'dlugi', 4: 'koscielny', 5: 'brunon', 6: 'straznik', 7: 'chlop', 8: 'ksiadz', 9: 'mieszczanin', 10: 'dobromir' };
 const suma = s => [...String(s)].reduce((a, b) => (a * 31 + b.charCodeAt(0)) >>> 0, 7);
 const wilczy = t => t === 3 || !!(TYPES[t] && TYPES[t].beast === 'wolf');
 function kto(a) {
   if (a.controlled || a.id === 'squire') return TYP[a.type] || 'giermek';
+  // Typ NPC (6 strażnik, 9 mieszczanin…) to inna numeracja niż TYPES wrogów, a wróg zawsze ma życie.
+  if (a.hp === undefined) return NPC[a.id] || (dane().L[a.id] ? a.id : TYP[a.type] || 'chlop');
   if (TYPES[a.type] && TYPES[a.type].beast === 'bear') return 'niedzwiedz';
   if (TYPES[a.type] && TYPES[a.type].ludzik) return TYPES[a.type].ludzik;
   if (wilczy(a.type)) return a.type !== 3 ? 'basior' : suma(a.id) % 3 === 0 ? 'wadera' : 'wilk';

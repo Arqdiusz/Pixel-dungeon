@@ -6,11 +6,12 @@
  * Sytość: +1 za posiłek, −1 co 12 godzin. 3: −2 odnawiania STA w turze walki; 4: −3 i −25% maks. STA;
  * 5+: STA w walce nie odnawia się wcale (także z obrony i parowania) i −50% maks. STA.
  * Zupy i gulasz zjada się od razu w obozie. Na drogę: pieczone mięso, suszone grzyby.
- * Głód: po dobie bez posiłku (survival-v37). Część przepisów uczą zielarka Marta i łowczy Bartosz.
+ * Głodu nie ma (v70): bez posiłku nic się nie traci. Część przepisów uczą zielarka Marta i łowczy Bartosz.
+ * Strawa z resztek i miska w karczmie (v70): 20% życia, +1 sytości, bez bonusu (poprzedni zostaje).
  *
- * Stan: S.meals = {v:2, known, last, until, sat, satAt, fed, frac}. Jedzenie leży w sakwie i jukach (Items40).
+ * Stan: S.meals = {v:2, known, last, until, sat, satAt, frac, ost}; ost = ostatnio gotowana potrawa. Jedzenie leży w sakwie i jukach (Items40).
  * Owija: effects (Siła, maks. STA z posiłku i przejedzenia), defend i applyEnemyStrike (sytość 5+).
- * Dla survival-v37: turnRegen, noFatigue, starving, sleep.
+ * Dla survival-v37: turnRegen, noFatigue, sleep.
  * Dla forage-v43: guard (kompot), npcOptions. Trujaki: Forage43.fs().toxic / .tainted.
  */
 (() => {
@@ -23,18 +24,20 @@
     grzybowa: { name: 'Zupa grzybowa', camp: 1, needs: { mushroom: 4, veggie: 2 }, heal: .5, bonus: { staPct: 20 }, txt: '+20% maks. staminy', short: '+20% maks. STA', from: 'herb', price: 5 },
     kompot: { name: 'Kompot', camp: 1, needs: { fruit: 5 }, heal: .5, bonus: { guard: 1 }, txt: 'trujaki i zatrucie nie szkodzą', short: 'ochrona przed zatruciem' },
     roast: { name: 'Pieczone mięso', needs: { meat: 2 }, gives: 'roast', heal: .25, bonus: { str: 1 }, txt: '+1 Siły', short: '+1 Siły' },
-    dshroom: { name: 'Suszone grzyby', needs: { mushroom: 4 }, gives: 'dshroom', heal: .25, bonus: { staPct: 10 }, txt: '+10% maks. staminy', short: '+10% maks. STA' }
+    dshroom: { name: 'Suszone grzyby', needs: { mushroom: 4 }, gives: 'dshroom', heal: .25, bonus: { staPct: 10 }, txt: '+10% maks. staminy', short: '+10% maks. STA' },
+    strawa: { name: 'Strawa z resztek', camp: 1, needs: null, heal: .2, bonus: null, txt: 'bez bonusu', short: 'samo życie' } // 3 dowolne składniki
   };
   const ORDER = ['gulasz', 'rosol', 'grzybowa', 'kompot', 'roast', 'dshroom'];
   const BYFOOD = { roast: 'roast', ration: 'roast', dshroom: 'dshroom' };
   const START = ['roast', 'dshroom', 'kompot'];
   const HOURS = r => r.camp ? 24 : 12;
+  const RESZTKI = ['veggie', 'mushroom', 'fruit', 'meat'];
   const SNACK = { fruit: 'garść owoców', veggie: 'surowe warzywa' };
   const ING = { meat: 'mięso', veggie: 'warzywa', mushroom: 'grzyby', fruit: 'owoce' };
   const WHO = { herb: 'zielarka Marta', hunter: 'łowczy Bartosz' };
   const coins = n => n + ' ' + (n === 1 ? 'moneta' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'monety' : 'monet');
 
-  const fresh = () => ({ v: 2, known: START.slice(), last: null, until: 0, sat: 0, satAt: S.minutes, fed: S.minutes, frac: 0 });
+  const fresh = () => ({ v: 2, known: START.slice(), last: null, until: 0, sat: 0, satAt: S.minutes, frac: 0 });
   function ms() {
     if (!S.meals) S.meals = fresh();
     const m = S.meals;
@@ -75,7 +78,7 @@
   const _effects = effects;
   effects = function (k, a = hero()) {
     const out = _effects(k, a);
-    if (!S || a !== S.p) return out;
+    if (!S || a !== hero()) return out; // v62: je ten, kogo prowadzi gracz (w prologu Dobromir)
     const st = sat();
     if (k === 'sta' && st >= 4) {
       const base = a.base.sta + equipment('sta', a).reduce((s, e) => s + e.value, 0);
@@ -97,31 +100,32 @@
     return 'Na surowo tego nie zjesz. Przyrządź w obozie.';
   }
   function heal(part) {
-    const a = S.p, old = a.hp;
+    const a = hero(), old = a.hp;
     a.hp = Math.min(total('hp', a), a.hp + Math.max(1, Math.round(total('hp', a) * part)));
     return a.hp - old;
   }
-  // Zjedzenie posiłku: życie, bonus (zastępuje poprzedni), licznik dnia, przejedzenie, głód.
+  // Ile życia doda posiłek (do podglądu w obozie).
+  const leczy = id => { const a = S.p, max = total('hp', a); return Math.min(max - a.hp, Math.max(1, Math.round(max * R[id].heal))); };
+  // Zjedzenie posiłku: życie, bonus (zastępuje poprzedni), sytość. Strawa bonusu nie rusza.
   const SATTXT = ['', '', '', 'w walce odnawiasz 2 STA mniej na turę', 'w walce odnawiasz 3 STA mniej na turę, maks. STA −25%', 'w walce STA się nie odnawia, maks. STA −50%'];
   const satTxt = n => SATTXT[Math.min(5, n)];
   function meal(id) {
-    const m = ms(), r = R[id], a = S.p, prev = m.last;
+    const m = ms(), r = R[id], a = hero(), prev = m.last;
     if (m.sat <= 0) { m.sat = 0; m.satAt = S.minutes; }
     m.sat++;
     const sta0 = total('sta', a);
-    m.last = id; m.until = S.minutes + HOURS(r) * 60; m.fed = S.minutes; m.frac = 0;
-    if (S.survival) S.survival.hunger = 'full';
+    if (r.bonus) { m.last = id; m.until = S.minutes + HOURS(r) * 60; m.frac = 0; }
     const hp = heal(r.heal);
     const sta1 = total('sta', a);
     if (sta1 > sta0) a.sta = Math.min(sta1, a.sta + sta1 - sta0);
     clamp(a);
-    log(r.name + ': +' + hp + ' życia. Przez ' + HOURS(r) + ' godz.: ' + r.txt + '.' + (prev && prev !== id ? ' Bonus z poprzedniego posiłku przepada.' : ''), 'heal');
+    log(r.name + ': +' + hp + ' życia.' + (r.bonus ? ' Przez ' + HOURS(r) + ' godz.: ' + r.txt + '.' + (prev && prev !== id ? ' Bonus z poprzedniego posiłku przepada.' : '') : ''), 'heal');
     if (m.sat >= 3) log('Sytość ' + m.sat + ': przejedzenie, ' + satTxt(m.sat) + '. Schodzi o 1 co 12 godzin.', 'miss');
   }
   // Wywołuje Items40.eat po zdjęciu sztuki z sakwy lub juk.
   function eatFood(k) {
     if (SNACK[k]) {
-      const a = S.p, cap = Math.ceil(total('hp', a) * .5), old = a.hp;
+      const a = hero(), cap = Math.ceil(total('hp', a) * .5), old = a.hp;
       if (a.hp < cap) a.hp = Math.min(cap, a.hp + Math.max(1, Math.round(total('hp', a) * .1)));
       log('Przekąska: ' + SNACK[k] + ', +' + (a.hp - old) + ' życia' + (a.hp >= cap ? ' (przekąska leczy najwyżej do połowy życia)' : '') + '. Bez bonusu i bez sytości.', 'heal');
       return;
@@ -143,13 +147,29 @@
   }
 
   /* ── Gotowanie (panel obozu) ──────────────────────────────────── */
+  // Składniki potrawy. Strawa bierze 3 sztuki tego, czego jest najwięcej.
+  function sklad(id) {
+    if (id !== 'strawa') return R[id].needs;
+    const c = {}, o = {};
+    for (const k of RESZTKI) c[k] = I.countFood(k);
+    for (let i = 0; i < 3; i++) {
+      const k = RESZTKI.reduce((a, b) => c[b] > c[a] ? b : a);
+      if (!c[k]) break;
+      c[k]--; o[k] = (o[k] || 0) + 1;
+    }
+    return o;
+  }
+  const zna = id => id === 'strawa' || ms().known.includes(id);
+  // Ile porcji na drogę wystarczy składników (najwyżej 5 naraz).
+  const naIle = id => Math.min(5, ...Object.entries(R[id].needs).map(([k, n]) => Math.floor(I.countFood(k) / n)));
   const have = needs => Object.entries(needs).every(([k, n]) => I.countFood(k) >= n);
   function cookWhy(id) {
-    const r = R[id], m = ms();
+    const r = R[id];
     if (fighting()) return 'Nie w trakcie walki.';
     if (asMaster()) return 'Gotuje giermek.';
-    if (!m.known.includes(id)) return 'Nie znasz przepisu. Nauczy Cię ' + WHO[r.from] + '.';
-    if (!have(r.needs)) return 'Brakuje składników' + (I.horseNear() ? '.' : ' (juki są przy Chabrze).');
+    if (!zna(id)) return 'Nie znasz przepisu. Nauczy Cię ' + WHO[r.from] + '.';
+    if (id === 'strawa') { if (Object.values(sklad(id)).reduce((a, b) => a + b, 0) < 3) return 'Potrzebujesz trzech dowolnych składników.'; }
+    else if (!have(r.needs)) return 'Brakuje składników' + (I.horseNear() ? '.' : ' (juki są przy Chabrze).');
     if (r.gives && !I.room('juki', I.foodItem(r.gives, 1)) && !I.room('bag', I.foodItem(r.gives, 1))) return 'Nie masz gdzie schować porcji.';
     return '';
   }
@@ -162,26 +182,70 @@
     f.toxic = Math.max(0, t);
     return bad;
   }
-  function cook(id) {
+  // ile = liczba porcji, tylko dla jedzenia na drogę. Pusty tekst = udało się, inaczej powód.
+  function cook(id, ile = 1) {
     const why = cookWhy(id); if (why) return why;
     const r = R[id];
-    const bad = r.needs.mushroom ? toxicUsed(r.needs.mushroom) : 0;
-    for (const [k, n] of Object.entries(r.needs)) I.takeFood(k, n);
     addTime(r.camp ? 30 : 20);
     if (r.camp) {
-      log('Ognisko, kociołek, chwila czekania: ' + r.name.toLowerCase() + ' gotowy.', 'info');
+      const bad = zuzyj(id);
+      log('Ognisko, kociołek, chwila czekania. Gotowe: ' + r.name.toLowerCase() + '.', 'info');
       meal(id);
       if (bad && window.Forage43) Forage43.poisonNow();
     } else {
-      const where = I.addFood(r.gives, 1);
-      if (bad && window.Forage43) Forage43.fs().tainted++;
-      log(r.name + ': gotowe na drogę' + (where ? '' : ', ale nie zmieściło się') + '.', where ? 'heal' : 'miss');
+      let n = 0;
+      while (n < ile && !cookWhy(id)) {
+        const bad = zuzyj(id);
+        I.addFood(r.gives, 1);
+        if (bad && window.Forage43) Forage43.fs().tainted++;
+        n++;
+      }
+      log(r.name + ': gotowe na drogę' + (n > 1 ? ', porcje: ' + n : '') + '.', 'heal');
     }
+    ms().ost = id;
     Exp67.raz('gotowanie');
     save(); return '';
   }
+  // Zdejmuje składniki. Zwraca, ile z grzybów było trujących.
+  function zuzyj(id) {
+    const s = sklad(id), bad = s.mushroom ? toxicUsed(s.mushroom) : 0;
+    for (const [k, n] of Object.entries(s)) I.takeFood(k, n);
+    return bad;
+  }
 
-  /* ── Sen, walka, marsz, głód (wołane z survival-v37) ──────────── */
+  /* ── Miska strawy w karczmie u Bogdana (v70) ──────────────────── */
+  const MISKA = 3;
+  function karczma(n) {
+    const d = open(n.name), pelny = S.p.hp >= total('hp', S.p), powrot = () => { closeDialog(); render(); };
+    say(d, n.name, n.type, n.text);
+    say(d, n.name, n.type, 'W garnku jest strawa. Nic wymyślnego, ale na nogi stawia.');
+    choices(d, [
+      {
+        text: 'Poproszę miskę.',
+        meta: pelny ? 'Masz pełnię życia.' : 'Koszt: ' + coins(MISKA) + '. +' + leczy('strawa') + ' życia, bez bonusu, +1 sytości.',
+        disabled: pelny || S.p.gold < MISKA,
+        fn: () => {
+          if (S.p.gold < MISKA) return;
+          S.p.gold -= MISKA;
+          log('Miska strawy u Bogdana. −' + coins(MISKA) + '.', 'info');
+          meal('strawa');
+          save();
+          const d2 = open(n.name);
+          say(d2, n.name, n.type, 'Miskę zostaw na ławie. Hanka zabierze.');
+          progress('Zakończ rozmowę', powrot);
+        },
+      },
+      { text: 'Może później.', fn: powrot },
+    ]);
+  }
+  Hooks.wrap('talk', function (next, n = null) {
+    if (!S || !canAct() || tutorialLock() || fighting() || asMaster()) return next(n);
+    const a = hero(), obok = x => Math.abs(x.x - a.x) + Math.abs(x.y - a.y) <= 1;
+    const kto = n && n.id ? n : map().npcs.find(obok);
+    return kto && kto.id === 'bogdan' && obok(kto) ? karczma(kto) : next(n);
+  });
+
+  /* ── Sen, walka, marsz (wołane z survival-v37) ──────────── */
   // Sen nie kasuje bonusu ani sytości (posiłki 2); zostaje dla zgodności z survival-v37.
   function sleep() { clamp(S.p); }
   // Odnawianie STA w turze walki: rosół +0,5 (co drugą turę +1), przejedzenie −2 / −3 / brak odnawiania.
@@ -206,7 +270,6 @@
   applyEnemyStrike = blockGain(applyEnemyStrike);
   const noFatigue = () => bonus('march');
   const guard = () => bonus('guard');
-  const starving = () => S.minutes - ms().fed >= 1440;
   function satLabel() { const n = ms().sat; return n ? 'Sytość ' + n + (n >= 3 ? ': przejedzenie' : '') : ''; }
   function hud() {
     const r = lastR();
@@ -240,8 +303,8 @@
     const r = R[id]; return 'Posiłek na drogę: +25% życia, przez 12 godzin ' + r.txt + '. Zastępuje bonus z poprzedniego posiłku, +1 sytości.';
   }
 
-  // Stan przy wczytaniu zapisu: S.meals; posiłek „teraz”, żeby stary zapis nie budził się głodny.
-  Hooks.wrap('upgradeState33', function (_up, st) { const r = _up(st); if (st && !st.meals) st.meals = { v: 2, known: START.slice(), last: null, until: 0, sat: 0, satAt: st.minutes || 0, fed: st.minutes || 0, frac: 0 }; return r; });
+  // Stan przy wczytaniu zapisu: S.meals; dla zapisów sprzed v44.
+  Hooks.wrap('upgradeState33', function (_up, st) { const r = _up(st); if (st && !st.meals) st.meals = { v: 2, known: START.slice(), last: null, until: 0, sat: 0, satAt: st.minutes || 0, frac: 0 }; return r; });
 
-  window.Meals44 = { R, ORDER, ING, WHO, SNACK, ms, canEat, eatFood, eatAny, cook, cookWhy, have, needsTxt, sleep, turnRegen, noFatigue, guard, starving, hud, satLabel, satTxt, hoursLeft, npcOptions, foodInfo, last: lastR };
+  window.Meals44 = { R, ORDER, HOURS, MISKA, sklad, zna, naIle, leczy, ING, WHO, SNACK, ms, canEat, eatFood, eatAny, cook, cookWhy, have, needsTxt, sleep, turnRegen, noFatigue, guard, hud, satLabel, satTxt, hoursLeft, npcOptions, foodInfo, last: lastR };
 })();

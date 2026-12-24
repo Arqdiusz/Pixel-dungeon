@@ -11,7 +11,7 @@ Uruchom po każdej zmianie warstw, ikon albo portretów w design/, potem bump-ve
 """
 import pathlib
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -74,6 +74,34 @@ def tunika_ikona(t):
     return t
 
 
+# Rękawica z karwaszem i nogawice z trzewikami Dobromira: obrysy na jego karcie (osobnych obrazów nie ma).
+DOBROMIR = {
+    'rekawice': [[(128, 145), (132, 145), (136, 141), (148, 141), (152, 145), (153, 150), (152, 156), (151, 161), (149, 170), (147, 178),
+                  (147, 181), (148, 184), (149, 195), (146, 198), (143, 201), (140, 203), (133, 203), (132, 199), (129, 195), (126, 191),
+                  (125, 188), (127, 183), (129, 180), (128, 172)]],
+    'nogawice': [[(58, 263), (61, 260), (80, 259), (81, 261), (81, 280), (80, 286), (79, 300), (80, 303), (80, 318), (68, 320), (58, 324),
+                  (40, 324), (38, 321), (38, 317), (50, 311), (60, 300), (60, 284), (58, 270)],
+                 [(100, 257), (110, 258), (116, 257), (121, 255), (124, 252), (124, 260), (127, 260), (131, 269), (131, 272), (127, 271),
+                  (126, 289), (125, 303), (128, 305), (128, 318), (131, 320), (130, 327), (127, 329), (109, 329), (105, 325), (106, 305),
+                  (107, 290), (104, 282), (101, 272), (100, 262)]],
+}
+
+
+def wytnij(a, obrysy):
+    """Część obrazu w podanych obrysach; tam, gdzie cięcie idzie przez środek postaci, dochodzi ciemny kontur."""
+    m = Image.new('1', (a.shape[1], a.shape[0]))
+    for o in obrysy:
+        ImageDraw.Draw(m).polygon(o, fill=1, outline=1)
+    pelne = a[..., 3] > 0
+    m = np.asarray(m) & pelne
+    brzeg = m & ndimage.binary_dilation(pelne & ~m)
+    a = a.copy()
+    a[brzeg] = (33, 16, 18, 255)
+    a[~m] = 0
+    ys, xs = np.where(m)
+    return a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+
+
 def main():
     for n in ['dobromir', 'dobromir_ranny', 'chaber', 'kupiec_wojciech', 'wilk_basior', 'wilk_siwy', 'wilk_szary', 'wilk_wadera']:
         zapisz(czytaj(PRO / f'natyw/{n}_lewo.png'), f'postacie/{n}.png')
@@ -98,6 +126,8 @@ def main():
 
     for n in ['miecz', 'sztylet', 'tarcza', 'helm', 'zbroja']:
         zapisz(czytaj(PRO / f'eq/EQ_{n}_dobromira.png'), f'eq/{n}_dobromira.png')
+    for n, obrysy in DOBROMIR.items():
+        zapisz(wytnij(czytaj(PRO / 'natyw/dobromir_lewo.png'), obrysy), f'eq/{n}_dobromira.png')
     zapisz(czytaj(PRO / 'eq/drzewo_orez_dobromira.png'), 'eq/drzewo_orez_dobromira.png')
     for n in ['miecz', 'tarcza']:  # z PNG Arka do karty Ekwipunek
         zapisz(czytaj(D / f'ui-zlota-kuta/grafiki/{n}.png'), f'eq/{n}.png')
@@ -105,6 +135,7 @@ def main():
         zapisz(czytaj(p), f'eq/{p.name}')
     for n in ['plotno', 'skora', 'zelazo', 'mosiadz', 'stal']:  # materiały 16×16 (design/misje-wsi/ikony.py)
         zapisz(czytaj(D / f'misje-wsi/ikony/{n}.png'), f'eq/mat_{n}.png')
+    zapisz(czytaj(D / 'misje-wsi/ikony/owies.png'), 'eq/owies.png')  # pokarm Chabra
     t = tunika_ikona(t)
     ys, xs = np.where(t[..., 3] > 0)
     zapisz(t[ys.min():ys.max() + 1, xs.min():xs.max() + 1], 'eq/tunika.png')
