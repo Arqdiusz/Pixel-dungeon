@@ -150,7 +150,7 @@
     const puste = '<div class="sw61"><button class="fr40 empty" data-flaszka="" aria-label="Wzmocnienie: pusto"></button><span>Fiolka</span></div>';
     const l = maPas() ? sloty().map(flaszka) : [];
     if (l.length < 3) l.push(puste);
-    sec.innerHTML = `<header><h3>Pas</h3><span>${maPas() ? lykow() + ' / ' + lyk(m) : 'brak'}</span></header><div class="pas61">${l.join('')}<i class="sep61"></i>${ramka('belt')}${ramka('ring')}</div>`;
+    sec.innerHTML = `${Okno74.naglowek('belt', 'Pas', maPas() ? lykow() + ' / ' + lyk(m) : 'brak')}<div class="pas61">${l.join('')}<i class="sep61"></i>${ramka('belt')}${ramka('ring')}</div>`;
     sec.querySelectorAll('[data-flaszka]').forEach(b => b.onclick = () => kartaFlaszki(b.dataset.flaszka));
   }
   window.Pas53 = { pokaz: pokazPas };

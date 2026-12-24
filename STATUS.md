@@ -2,8 +2,9 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v74.0)
+## Status (v75.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
+v75.0 (`okno-v74.js`, `okno-v74.css`, `karta-v65.js`, projekt `design/eq-v2/`): nowy wygląd zakładek Postać, Ekwipunek i Chaber, „Porównaj” w szufladzie, awans z „Potwierdź”, karmienie z zakładki Chaber, okno juk (`Okno74.juki`) także po dotknięciu konia na planszy. Stara karta `itemCard` z `eq-v40.js` jest już tylko zapasowa.
 v73.0 (`maruderzy-v73.js`): „Maruderzy spod palisady” u Radosza, trzej ludzie Brunona na wschodniej polanie przy strażnicy, wybór losu Wróbla i list do Mateusza. Próbne walki: 1. poziom wygrywa 19%, 2. poziom 84%, 3. poziom 98%. Portret Wróbla to wariant Olka, tymczasowy.
 v72.0 (`radosz-v72.js`, `stach-v72.js`): „Zupa dla strażnicy” (Radosz, gotowanie przy jego ognisku, potem darmowa miska raz dziennie) i „Dzik w kapuście” (Stach, ślady do legowiska nad rzeką, łuk albo walka, trzy wybory mięsa, tanie warzywa). Portret Radosza tymczasowy (zbój w hełmie), karta dzika rysowana kodem.
 v71.0 (`kowal-v70.js`): „Stare graty” i „Prawdziwa robota” u Gniewosza, poziom 2 broni i ubioru od 3. poziomu postaci (Gniewosz, Anna, Bartosz). Bez poziomu 2: pasy, pierścienie, łapcie, broń podręczna i unikaty. Poziom 3 i specjalizacja czekają na gród.

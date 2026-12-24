@@ -542,7 +542,7 @@
     // Sakwa
     const bag = p.bag.map((it, i) => [it, i]).filter(([it]) => it.kind !== 'quest');
     const free = Math.max(0, cap() - bag.length);
-    let sakwa = `<section class="sec40" id="sakwa40"><header><h3>${m ? 'Niesie Zbyszko' : 'Sakwa'}</h3><span>${bag.length} / ${cap()}</span></header><div class="grid40">`;
+    let sakwa = `<section class="sec40" id="sakwa40">${Okno74.naglowek('bag', m ? 'Niesie Zbyszko' : 'Sakwa', `${bag.length} / ${cap()}`)}<div class="grid40">`;
     sakwa +=
       bag.map(([it, i]) => tile(it, 'bag:' + i)).join('') +
       Array.from({ length: free }, () => tile(null, '')).join('');
@@ -552,13 +552,13 @@
     const jk = I.jukiList()
       .map((it, i) => [it, i])
       .filter(([it]) => it.kind !== 'quest');
-    s += `<section class="sec40${near ? '' : ' away'}" id="juki40"><header><h3>Juki przy siodle</h3><span><i class="dot40 ${near ? 'on' : ''}"></i>${near ? 'Chaber obok' : 'Chaber daleko'} · ${I.jukiUsed()} / ${I.JUKI_SLOTS}</span></header>`;
+    s += `<section class="sec40${near ? '' : ' away'}" id="juki40">${Okno74.naglowek('bag', 'Juki przy siodle', `<i class="dot40 ${near ? 'on' : ''}"></i>${near ? 'Chaber obok' : 'Chaber daleko'} · ${I.jukiUsed()} / ${I.JUKI_SLOTS}`)}`;
     s += `<div class="grid40">${jk.map(([it, i]) => tile(it, 'juki:' + i, { noCmp: it.kind !== 'gear' })).join('')}${Array.from({ length: Math.max(0, I.JUKI_SLOTS - I.jukiUsed()) }, () => tile(null, '')).join('')}</div>`;
     s += `<p class="hint40">${near ? 'Prowiant, składniki, mikstury i zapasowa broń. W walce sięgniesz tu tylko z siodła, za turę.' : 'Gdy Chabra nie ma obok, juki są niedostępne.'}</p></section>`;
     // Fabularne
     const q = p.bag.map((it, i) => [it, i]).filter(([it]) => it.kind === 'quest');
     if (m) q.unshift([book(), 'ksiega']);
-    s += `<section class="sec40" id="fab40"><header><h3>Przedmioty fabularne</h3><span>nie zajmują miejsca</span></header>${q.length ? `<div class="grid40 row">${q.map(([it, i]) => tile(it, 'bag:' + i, { noCmp: true })).join('')}</div>` : '<p class="hint40">Na razie nic.</p>'}</section>`;
+    s += `<section class="sec40" id="fab40">${Okno74.naglowek('star', 'Przedmioty fabularne')}${q.length ? `<div class="grid40 row">${q.map(([it, i]) => tile(it, 'bag:' + i, { noCmp: true })).join('')}</div>` : '<p class="hint40">Na razie nic.</p>'}</section>`;
     if (m) s += sakwa;
     d.insertAdjacentHTML('beforeend', s);
     if (window.Pas53 && !m) window.Pas53.pokaz(document.getElementById('pas40'), frame);
@@ -598,50 +598,13 @@
   }
 
   /* ── Postać ───────────────────────────────────────────────────── */
-  // v61.1: układ zakładki z design/ui-zlota-kuta/ (A1): karta przed drzewem, obok imię, tytuł i cechy, niżej paski i ataki.
-  const ZN = {
-    'Życie': '<path d="M12 20C5 15 3 11 3 8.2a4.2 4.2 0 0 1 9-1.6 4.2 4.2 0 0 1 9 1.6C21 11 19 15 12 20z"/>',
-    Stamina: '<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>',
-    Moc: '<path d="M4 18C6 9 13 4 21 4"/><path d="M15 3l6 1-2 5"/>',
-    Chaber: '<path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M4.5 4h3M16.5 4h3M8.6 8.5h.01M15.4 8.5h.01M10 14.6h.01M14 14.6h.01"/>',
-    'SIŁA': '<path d="M4 5h10v6H4z"/><path d="M9 11v10M14 8h5"/>',
-    KONCENTRACJA: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',
-    PAROWANIE: '<path d="M4 4l16 16M20 4 4 20"/><path d="M4 16l4 4M16 20l4-4"/>',
-    'REGEN. STA': '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
-    tytul: '<path d="M12 21V9"/><path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5zM12 12c3 0 5-2 5-5-3 0-5 2-5 5zM12 17c-3 0-5-2-5-5 3 0 5 2 5 5zM12 17c3 0 5-2 5-5-3 0-5 2-5 5z"/>',
-    EXP: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/>',
-    cel: '<path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0z"/><circle cx="12" cy="12" r="3"/>',
-  };
-  const zn = (k) => `<svg class="zn61" viewBox="0 0 24 24" aria-hidden="true">${ZN[k] || ZN.cel}</svg>`;
-  function pasekExp() {
-    const e = Exp67.pasek();
-    return `<div class="pasek61 exp67">${zn('EXP')}<div class="c39Bar"><b>${Card38.help(e.tip, 'EXP')}</b><span><i style="width:${Math.round((e.v / e.max) * 100)}%"></i></span></div><em>${e.opis}</em></div>`;
-  }
-  function kartaPostaci(d) {
-    const o = Card38.hero(), a = hero(), m = asMaster(), H = Card38.help, bron = a.eq && a.eq.weapon;
-    const tytul = m ? 'Rycerz' : Zadania.tytul(S.slawa ? S.slawa.pkt : 0);
-    const karta = el('div', 'c39 card inpanel hero post61', `<div class="c39Fig">${C.svgFor('hero', 'karta')}</div>
-<div class="cechy61"><h3 class="imie61">${m ? 'Dobromir' : 'Zbyszko'}</h3><${m ? 'span' : 'button'} class="tytul61">${zn('tytul')}<span>${esc(tytul)}</span></${m ? 'span' : 'button'}>
-${o.tiles.map((t) => `<div class="c39Tile">${zn(t.label)}<b>${t.v}</b><small>${H(t.tip, t.label)}</small></div>`).join('')}</div>`);
-    const walka = el('div', 'c39 inpanel walka61', `<div class="paski61">${o.bars.filter((b) => b.max > 0).map((b) => `<div class="pasek61">${zn(b.label)}<div class="c39Bar"><b>${H(b.tip, b.label)}</b><span><i style="width:${Math.round((Math.max(0, b.v) / b.max) * 100)}%;background:${b.col}"></i></span></div><em>${Math.max(0, b.v)}/${b.max}</em></div>`).join('')}${m ? '' : pasekExp()}</div>
-<header class="atakiH61"><h3>Ataki</h3>${bron ? `<small>Broń główna: <button class="zkLink">${esc(bron.name)}</button></small>` : ''}</header>
-${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span class="c39AtkIc">${icon(r.name === 'Szarża' ? 'charge' : { normal: 'weapon', special: 'strong', power: 'special', react: 'shield' }[r.dot] || 'weapon')}</span><div><b>${H(r.tip, r.name)}</b><small>${[r.range !== '—' && 'Zasięg ' + r.range, `<span class="${r.short ? 'bad40' : ''}">${r.cost}</span>`, r.dmg !== '—' && 'obrażenia ' + r.dmg].filter(Boolean).join(' · ')}</small>${r.sub ? `<small>${r.sub}</small>` : ''}</div></div>`).join('')}`);
-    d.append(karta, walka);
-    const t = karta.querySelector('button.tytul61');
-    if (t)
-      t.onclick = () => {
-        const box = Card39.show(`<h3 class="c39Title">Sława</h3><div class="sl61"></div><p class="hint40">Sławę dają ukończone zadania i dobre imię. Zła sława ją odbiera. Szczegóły są w dzienniku zadań na mapie świata.</p>`, 'info');
-        Zadania.slawaBox(box.querySelector('.sl61'));
-      };
-    const w = walka.querySelector('.zkLink');
-    if (w) w.onclick = () => itemCard(bron, { from: m ? 'mistrz' : 'eq', slot: 'weapon', back: () => refresh('character') });
-  }
+  // Treść karty (postać, tabliczka poziomu, cechy, ataki): okno-v74.js.
   function characterPanel40() {
     const d = open('Postać', 'character');
     if (!d) return;
     tabs(d, 'character');
     const a = hero();
-    kartaPostaci(d);
+    Okno74.postac(d);
     const rows = [
       ['hp', 'Życie'],
       ['sta', 'Stamina'],
@@ -652,7 +615,7 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
     ];
     const base = (k) => bazaCechy(k, a);
     const sum = (l) => l.reduce((x, y) => x + y.value, 0);
-    let t = `<section class="sec40"><header><h3>Cechy</h3><span>${a.name} · poziom ${a.level}</span></header><table class="tbl40"><thead><tr><th>Cecha</th><th>Baza</th><th>Ekwipunek</th><th>Chwilowe</th><th>Razem</th></tr></thead><tbody>`;
+    let t = `<details class="sec40 ok-skad"><summary>Skąd się biorą cechy</summary><table class="tbl40"><thead><tr><th>Cecha</th><th>Baza</th><th>Ekwipunek</th><th>Chwilowe</th><th>Razem</th></tr></thead><tbody>`;
     for (const [k, l] of rows) {
       const e = sum(equipment(k, a)),
         f = sum(effects(k, a));
@@ -666,42 +629,19 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
         k = koncentracja(a);
       t += `<tr><th>Unik</th><td>${k}%</td><td class="${u < Math.min(15, k) ? 'down' : ''}">${u < Math.min(15, k) ? sgn(u - Math.min(15, k)) + '%' : '—'}</td><td>—</td><td><b>${u}%</b></td></tr>`;
     }
-    t += `</tbody></table><p class="hint40">Parowanie działa w obronie, najwyżej 60%${koncentracja(a) ? '. Unik działa zawsze, najwyżej 15%' : ''}. Po udanym parowaniu zwykły atak +${kontraProc(a)}%.</p></section>`;
-    d.insertAdjacentHTML('beforeend', t);
-    if (S.p.points && !asMaster()) {
-      const sec = el(
-        'section',
-        'sec40',
-        `<header><h3>Punkty rozwoju</h3><span>${S.p.points} do rozdania</span></header>`,
-      );
-      d.querySelector('.walka61').after(sec); // zaraz pod kartą, żeby punkt nie umknął
-      choices(sec, [
-        {
-          text: 'Siła.',
-          meta: 'Koszt: 1 punkt. +1 do Siły: mocniejsze ciosy i cięższa broń.',
-          disabled: fighting(),
-          fn: () => spendPoint('str'),
-        },
-        {
-          text: 'Koncentracja.',
-          meta: 'Koszt: 1 punkt. +3% parowania, +1% uniku, mocniejsza odpowiedź po parowaniu' + (S.p.base.kon % 2 ? ' i +1 regeneracji staminy.' : '. Co drugi punkt: +1 regeneracji staminy.'),
-          disabled: fighting(),
-          fn: () => spendPoint('kon'),
-        },
-      ]);
-    }
+    t += `</tbody></table><p class="hint40">Parowanie działa w obronie, najwyżej 60%${koncentracja(a) ? '. Unik działa zawsze, najwyżej 15%' : ''}. Po udanym parowaniu zwykły atak +${kontraProc(a)}%.</p></details>`;
     // v60.1: efekty (np. krwawienie) i rzeczy Dobromira w prologu (samouczek 2.4a, design/PROLOG.md)
     const ef = (a.effects || []).filter((e) => e.turns > 0 && !e.boost53);
     if (ef.length)
       d.insertAdjacentHTML(
         'beforeend',
-        `<section class="sec40" id="efekty40"><header><h3>Efekty</h3><span>${ef.length}</span></header><ul class="list40">${ef.map((e) => `<li><b>${esc(e.name)}</b>${e.opis ? ': ' + esc(e.opis) : ''}</li>`).join('')}</ul><p class="hint40">Efekty widać w karcie. Część mija sama, część trzeba opatrzyć.</p></section>`,
+        `<section class="sec40" id="efekty40">${Okno74.naglowek('star', 'Efekty', ef.length)}<ul class="list40">${ef.map((e) => `<li><b>${esc(e.name)}</b>${e.opis ? ': ' + esc(e.opis) : ''}</li>`).join('')}</ul><p class="hint40">Efekty widać w karcie. Część mija sama, część trzeba opatrzyć.</p></section>`,
       );
     if (asMaster()) {
       const sec = el(
         'section',
         'sec40',
-        `<header><h3>Rzeczy Dobromira</h3></header><p class="hint40">Miecz, tarczę i zbroję obejrzysz w zakładce Ekwipunek. Swoich rzeczy Dobromir nie zmienia. Juki wiszą przy siodle Chabra: sięgniesz do nich, gdy koń stoi obok.</p>`,
+        `${Okno74.naglowek('gear', 'Rzeczy Dobromira')}<p class="hint40">Miecz, tarczę i zbroję obejrzysz w zakładce Ekwipunek. Swoich rzeczy Dobromir nie zmienia. Juki wiszą przy siodle Chabra: sięgniesz do nich, gdy koń stoi obok.</p>`,
       );
       d.append(sec);
       choices(sec, [
@@ -709,11 +649,8 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
           text: 'Juki Chabra.',
           meta: I.horseNear() ? 'Chaber stoi obok.' : 'Chabra nie ma obok: podejdź do konia.',
           fn: () => {
-            panel('gear');
-            requestAnimationFrame(() => {
-              const j = document.getElementById('juki40');
-              if (j) j.scrollIntoView({ block: 'start' });
-            });
+            panel('horse');
+            Okno74.juki();
           },
         },
       ]);
@@ -722,9 +659,10 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
     if (ls.length && !asMaster())
       d.insertAdjacentHTML(
         'beforeend',
-        `<section class="sec40"><header><h3>Lekcje mistrza</h3></header><ul class="list40">${ls.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`,
+        `<section class="sec40">${Okno74.naglowek('star', 'Lekcje mistrza')}<ul class="list40">${ls.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`,
       );
-    for (const k of d.children) if (!k.matches('.post61,.tabs40')) k.dataset.kol = 'p';
+    d.insertAdjacentHTML('beforeend', t);
+    for (const k of d.children) if (!k.matches('.ok-bo,.ok-poz,.tabs40')) k.dataset.kol = 'p';
     restoreScroll();
     scheduleScroll();
   }
@@ -734,37 +672,8 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
     const d = open('Chaber', 'horse');
     if (!d) return;
     tabs(d, 'horse');
-    const h = S.p.horse,
-      near = I.horseNear(),
-      k = Chaber69.stan(),
-      doszlo = Math.min(h.maxPower - h.power, k.zostalo);
-    const card = el('div', 'c39 card inpanel horse40');
-    card.innerHTML = `<div class="c39Head"><div><h3 class="c39Title">${esc(h.name || 'Chaber')}</h3><p class="c39Sub">Koń bojowy · poziom ${h.level} · wprawa ${h.training}/3 · ${mounted() ? 'w siodle' : near ? 'stoi obok' : 'daleko'}</p></div></div>
-<div class="c39Bars"><div class="c39Bar"><b>Energia</b><span><i style="width:${Math.round((h.power / h.maxPower) * 100)}%;background:var(--horse)"></i>${doszlo > 0 ? `<i class="wdrodze69" style="left:${(h.power / h.maxPower) * 100}%;width:${(doszlo / h.maxPower) * 100}%"></i>` : ''}</span><em>${Math.round(h.power)}/${h.maxPower}</em></div>${k.zostalo ? `<p class="karma69">+${k.zostalo} w drodze, jeszcze ${Math.floor(k.minuty / 60)} godz. ${k.minuty % 60} min</p>` : ''}</div>
-<div class="c39Body"><div class="c39Fig horseFig40">${C.svgFor('chaber', 'full')}</div><div class="c39Side">
-<div class="c39Tile"><b>${22 + 2 * h.level}–${30 + 2 * h.level}</b><small>Szarża</small></div>
-<div class="c39Tile"><b>2</b><small>Ruchy w siodle</small></div>
-<div class="c39Tile"><b>${I.jukiUsed()}/${I.JUKI_SLOTS}</b><small>Juki</small></div></div></div>`;
-    d.append(card);
-    d.insertAdjacentHTML(
-      'beforeend',
-      `<section class="sec40"><header><h3>Jazda i szarża</h3></header><ul class="list40">
-<li><b>Stęp:</b> 1 pole na krok, Chaber odpoczywa po drodze.</li>
-<li><b>Galop:</b> kilka pól na krok, męczy Chabra.</li>
-<li><b>Szarża:</b> 15 energii i 6 STA, cel dokładnie 2 pola po prostej, potem bezpieczny odjazd o 2 pola.</li>
-<li><b>Obrona w siodle:</b> do +3 energii konia; Twoja stamina po turze rośnie jak przy obronie pieszo.</li>
-<li><b>Karmienie:</b> owoce, warzywa i owies oddają energię powoli, w drodze i w obozie. Najwyżej 2 razy na dobę. Wybierz jedzenie w Ekwipunku.</li>
-<li><b>Rozwój:</b> 3 trafione szarże dają poziom, +5 maks. energii i +2 obrażeń.</li>
-<li><b>Juki:</b> ${I.JUKI_SLOTS} miejsc przy siodle, także na broń. Sięgasz do nich, gdy Chaber stoi najwyżej 3 pola od Ciebie albo z siodła. W walce tylko z siodła, za turę.</li></ul></section>`,
-    );
-    const acts = el('div', 'acts40');
-    const b = el('button', 'b40 p', mounted() ? 'Zsiądź' : near ? 'Dosiądź' : 'Gwizdnij na Chabra');
-    b.onclick = () => {
-      closeDialog();
-      toggleMount();
-    };
-    acts.append(b);
-    d.append(acts);
+    Okno74.chaber(d);
+    for (const k of d.children) if (!k.matches('.ok-ko,.ok-poz,.tabs40')) k.dataset.kol = 'p';
     restoreScroll();
     scheduleScroll();
   }
@@ -1217,5 +1126,6 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
     slotCard,
     characterPanel40,
     horsePanel40,
+    odswiez: refresh,
   };
 })();

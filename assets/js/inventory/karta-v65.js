@@ -16,8 +16,6 @@
   const ROWS = [['hp', 'Życie', ''], ['sta', 'Stamina', ''], ['str', 'Siła', ''], ['parry', 'Parowanie', '%'], ['regen', 'Regeneracja', '']];
   const RNAME = { hp: 'Życie', sta: 'Stamina', str: 'Siła', parry: 'Parowanie', regen: 'Regen.' };
   const UNIT = k => (k === 'parry' ? '%' : '');
-  const MAIN = { weapon: 'str', left: 'parry', helm: 'hp', armor: 'hp', gloves: 'parry', boots: 'sta', ring: null, belt: null };
-  const WAGA = { weapon: 2, left: 1, helm: 1, armor: 1, gloves: .5, boots: 1, ring: 1, belt: .5 };
   const SCORE = { str: 2, hp: .5, sta: .5, parry: 1, regen: 1.5 };
   const MIEJSCE = { eq: 'Założone', bag: 'W sakwie', juki: 'W jukach', belt: 'Na pasie', drop: 'W worku' };
   // przedmiot fabularny → zadanie w dzienniku (Zadania.DEF)
@@ -45,7 +43,6 @@
   // W prologu gracz prowadzi Dobromira: karty jego rzeczy tylko do oglądania, bez porównań z giermkiem i bez zakładania.
   const nosi = () => hero().eq || {};
   const info = it => { const i = I.info(it); return asMaster() && i ? { ...i, desc: Dobromir62.opis(it) || i.desc, src: '' } : i; };
-  const mainKey = it => { const m = MAIN[it.slot]; if (m && it.stats && it.stats[m] != null) return m; return I.STAT_ORDER.find(k => it.stats && it.stats[k] > 0) || null; };
   const rodzaj = it => {
     if (!gear(it)) return it.kind === 'potion' ? 'Mikstura' : it.kind === 'food' ? 'Prowiant' : it.kind === 'mat' ? 'Materiał' : it.kind === 'quest' ? 'Przedmiot fabularny' : it.kicker || 'Przedmiot';
     if (it.slot === 'weapon') return it.hands === 2 ? 'Broń dwuręczna' : 'Broń jednoręczna';
@@ -70,8 +67,9 @@
 
   /* ── kawałki kart ──────────────────────────────────────────────── */
   const ikona = (it, kadr) => `<div class="pk-ic" style="--rc:${RC(it.rarity)}">${C.itemSVG(it, kadr || (gear(it) && it.slot === 'weapon' ? 'slot' : 'tile'))}</div>`;
-  const wstazka = ctx => `<div class="pk-wst"><span>${MIEJSCE[ctx.from] || 'Przedmiot'}</span></div>`;
-  const tarczka = n => `<span class="pk-lvl" title="Wymagany poziom">${zn('lvl')}<b>${n}</b></span>`;
+  const liczba = (it, k) => { const v = eff(it)[k] || 0; return v ? sgn(v) + UNIT(k) : '0'; };
+  // Jedna linijka o rzeczy (okno juk): premie albo co to jest
+  const wSkrocie = it => (gear(it) ? I.STAT_ORDER.filter(k => it.stats && it.stats[k]).map(k => liczba(it, k) + ' ' + I.STAT[k].toLowerCase()).join(', ') : '') || rodzaj(it);
   const tagi = it => `<div class="pk-tagi"><span>${rodzaj(it)}</span>${gear(it) ? `<span style="--rc:${RC(it.rarity)}" class="rar">${I.RAR5[it.rarity || 0]}</span>` : ''}${it.cudzy ? '<span class="zly">cudzy −20%</span>' : it.ulep ? `<span>poziom ${it.ulep}</span>` : ''}</div>`;
   function wymagania(it) {
     if (!gear(it) || asMaster()) return '';
@@ -144,11 +142,15 @@
     }
     return out;
   }
-  function podepnij(box, it, ctx) {
-    const lista = czynnosci(it, ctx), acts = box.querySelector('.pk-acts'), err = box.querySelector('.pk-err');
+  // W szufladzie główna czynność jest dużym przyciskiem, reszta małymi napisami pod spodem (.ok-male).
+  function podepnij(box, it, ctx, tylkoGlowna) {
+    const acts = box.querySelector('.pk-acts'), male = box.querySelector('.ok-male'), err = box.querySelector('.pk-err');
+    let lista = czynnosci(it, ctx);
     if (!acts) return;
+    const glowna = lista.find(a => a.p) || lista.find(a => !a.warn);
+    if (tylkoGlowna) lista = lista.filter(a => a === glowna);
     lista.forEach(a => {
-      const b = el('button', 'b40' + (a.p ? ' p' : '') + (a.warn ? ' pk-warn' : ''), (a.ic ? zn(a.ic) : '') + esc(a.l) + (a.k ? `<kbd>${a.k}</kbd>` : ''));
+      const b = el('button', (male && a !== glowna ? 'ok-maly' : 'b40' + (a.p ? ' p' : '')) + (a.warn ? ' pk-warn' : ''), (a.ic ? zn(a.ic) : '') + esc(a.l) + (a.k ? `<kbd>${a.k}</kbd>` : ''));
       b.disabled = !!a.off;
       b.onclick = () => {
         if (a.warn && !b.dataset.sure) { b.dataset.sure = 1; b.innerHTML = 'Na pewno?'; return; }
@@ -158,8 +160,9 @@
         if (ctx.po) { zamknijPelna(); save(); render(); ctx.po(); return; } // karta otwarta z worka
         zamknij(); save(); render(); panel('gear');
       };
-      acts.append(b);
+      (male && a !== glowna ? male : acts).append(b);
     });
+    if (male && !male.children.length) male.remove();
     if (!acts.children.length) acts.remove();
     box.querySelectorAll('[data-zamien]').forEach(b => b.onclick = () => {
       const [src, i] = b.dataset.zamien.split(':'), cel = (src === 'juki' ? I.jukiList() : S.p.bag)[+i];
@@ -185,25 +188,32 @@
   }
 
   /* ── C: Szuflada ───────────────────────────────────────────────── */
-  function kartaC(it, ctx) {
+  const obraz = it => (gear(it) ? `<div class="ok-ob" style="--rc:${RC(it.rarity)}">${Grafiki61.gablota(it)}</div>` : ikona(it));
+  // Jedna rzecz: obraz, nazwa, cechy ze strzałkami względem `inny`, wymagania
+  function artykul(it, inny, gdzie, klucze, por) {
+    const g = gear(it), m = g ? I.missStr(it) : 0;
+    const cechy = klucze.map(k => { const d = inny ? (eff(it)[k] || 0) - (eff(inny)[k] || 0) : 0; return `<span><small>${I.STAT[k]}</small><b class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${liczba(it, k)}${Okno74.strzalka(d)}</b></span>`; }).join('');
+    return `<article class="ok-k${por ? ' por' : ''}"><span class="ok-g">${gdzie}</span>${obraz(it)}<div class="ok-t"><h3 class="pk-name" style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h3><small>${rodzaj(it)}${g ? ' · ' + I.RAR5[it.rarity || 0] + (it.cudzy ? ' · <b class="down">cudzy −20%</b>' : it.ulep ? ' · poziom ' + it.ulep : '') : ''}</small>${g ? `<div class="ok-c">${cechy || '<small>Bez premii do cech.</small>'}</div>` : opis(it)}</div>${g && !asMaster() ? `<div class="ok-wym"><small>Wymaga</small><span class="${I.lockedLvl(it) ? 'zle' : ''}">Poziom <b>${it.lvl || 1}</b>${I.lockedLvl(it) ? ` <em>(masz ${S.p.level || 1})</em>` : ''}</span>${it.str ? `<span class="${m ? 'zle' : ''}">Siła <b>${it.str}</b>${m ? ` <em>(masz ${I.baseStr()})</em>` : ''}</span>` : ''}<span class="ok-waga">Waga <b>${esc(info(it).weight || '—').toLowerCase()}</b></span></div>` : ''}</article>`;
+  }
+  // por = widok „Porównaj”: nowa rzecz i pod nią założona, cechy w tych samych miejscach
+  function kartaC(it, ctx, por = false) {
     const d = document.querySelector('dialog#dialog[open]');
     if (!d) return;
     zamknijSzuflade(false);
-    const g = gear(it), dl = g ? delta(it) : {}, k = g ? mainKey(it) : null, e = eff(it);
-    const chipy = g ? I.STAT_ORDER.filter(x => it.stats[x] || dl[x]).map(x => `<span class="pkc-ch${x === k ? ' gl' : ''}">${zn(x)}<b>${sgn(e[x] || 0)}${UNIT(x)}</b>${ctx.from !== 'eq' && dl[x] ? `<em class="${dl[x] > 0 ? 'up' : 'down'}">${sgn(dl[x])}</em>` : ''}</span>`).join('') : '';
-    sheet = el('section', 'pkc', `<div class="pkc-uchwyt" aria-hidden="true"></div>
-<button class="pkc-x" aria-label="Zamknij">${zn('no')}</button>
-<div class="pkc-g">${ikona(it)}<div class="pkc-t"><span class="pk-mini">${MIEJSCE[ctx.from] || ''} · ${rodzaj(it)}${g ? ' · <b style="color:' + RC(it.rarity) + '">' + I.RAR5[it.rarity || 0] + '</b>' : ''}</span><h3 class="pk-name" style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h3>${g ? `<div class="pkc-chipy">${chipy}</div>` : ''}</div></div>
-${g && (I.lockedLvl(it) || I.missStr(it)) ? wymagania(it) : ''}
+    const g = gear(it), zal = g ? nosi()[it.slot] : null, cur = ctx.from !== 'eq' && !asMaster() && zal && zal !== it ? zal : null;
+    const klucze = g ? I.STAT_ORDER.filter(x => (it.stats && it.stats[x]) || (cur && eff(cur)[x])) : [];
+    sheet = el('section', 'pkc ok-sz', `${por ? '' : `<button class="pkc-x" aria-label="Zamknij">${zn('no')}</button>`}
+${artykul(it, cur, MIEJSCE[ctx.from] || (g ? 'Rynsztunek' : 'Przedmiot'), klucze, por)}${por ? artykul(cur, null, 'Założone', klucze, true) : ''}
+${g && !por ? (wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0] : ''}
 ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
-<p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">Więcej</button></div>`);
+<p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">${por ? 'Wróć' : 'Więcej'}</button>${cur && !por ? '<button class="b40 pkc-por">Porównaj</button>' : ''}</div>${por ? '' : '<div class="ok-male"></div>'}`);
     d.append(sheet);
-    sheet.querySelector('.pkc-x').onclick = () => zamknijSzuflade();
-    sheet.querySelector('.pkc-more').onclick = () => pelna(it, ctx);
-    podepnij(sheet, it, ctx);
+    const na = (sel, fn) => { const b = sheet.querySelector(sel); if (b) b.onclick = fn; };
+    na('.pkc-x', () => zamknijSzuflade());
+    na('.pkc-more', () => (por ? kartaC(it, ctx) : pelna(it, ctx)));
+    na('.pkc-por', () => kartaC(it, ctx, true));
+    podepnij(sheet, it, ctx, por);
     // podświetl miejsce, w które trafi przedmiot, i pokaż zmianę na pasku cech
-    d.querySelectorAll('.fr40.pk-cel').forEach(x => x.classList.remove('pk-cel'));
-    d.querySelectorAll('.t40.pk-wyb').forEach(x => x.classList.remove('pk-wyb'));
     if (ctx.key) { const t = d.querySelector(`.t40[data-k="${ctx.key}"]`); if (t) t.classList.add('pk-wyb'); }
     if (g) { const f = d.querySelector(`.fr40[data-slot="${it.slot}"]`); if (f) f.classList.add('pk-cel'); }
     pasek(d, g && !asMaster() && ctx.from !== 'eq' && !I.lockedLvl(it) ? it : null);
@@ -249,7 +259,8 @@ ${wym}${obrazDuzy(it)}
 <p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">${ctx.host ? 'Wróć' : 'Mniej'}</button></div>`);
     d.append(pkp);
     const tabs = d.querySelector('.tabs40'), rd = d.getBoundingClientRect();
-    pkp.style.top = ctx.host ? '10px' : ((tabs ? tabs.getBoundingClientRect().bottom : rd.top + 60) - rd.top + 4) + 'px';
+    if (ctx.host) Object.assign(pkp.style, { left: '8px', right: '8px', bottom: '8px' });
+    pkp.style.top = ctx.host ? '0' : ((tabs ? tabs.getBoundingClientRect().bottom : rd.top + 60) - rd.top + 4) + 'px';
     pkp.querySelector('.pkc-more').onclick = () => zamknijPelna();
     podepnij(pkp, it, ctx);
     if (sheet) sheet.hidden = true;
@@ -311,7 +322,7 @@ ${wym}${obrazDuzy(it)}
     if (!p) return;
     const a = hero(), teraz = () => ({ hp: total('hp', a), sta: total('sta', a), str: total('str', a), regen: total('regen', a), parry: parryChance(a) });
     const t = asMaster() ? { before: teraz(), after: teraz() } : I.totalsWith(it || null);
-    p.innerHTML = ROWS.map(([k, l, u]) => { const a = t.before[k] || 0, b = t.after[k] || 0, dd = b - a; return `<span class="${dd > 0 ? 'up' : dd < 0 ? 'down' : ''}" title="${l}">${zn(k)}<small>${RNAME[k]}</small><b>${it && dd ? `${a}${u}<i>→</i>${b}` : a}${u}</b></span>`; }).join('');
+    p.innerHTML = ROWS.map(([k, l, u]) => { const a = t.before[k] || 0, b = t.after[k] || 0, dd = b - a; return `<span class="${dd > 0 ? 'up' : dd < 0 ? 'down' : ''}" title="${l}"><small>${RNAME[k]}</small><b>${it && dd ? `${b}${u}${Okno74.strzalka(dd)}` : a + u}</b></span>`; }).join('');
     p.classList.toggle('podglad', !!it);
   }
   const GRUPY = [['all', 'Wszystko', () => true], ['gear', 'Oręż i strój', it => gear(it)], ['potion', 'Mikstury', it => it.kind === 'potion'], ['food', 'Jadło', it => it.kind === 'food'], ['mat', 'Materiały', it => it.kind === 'mat']];
@@ -328,12 +339,13 @@ ${wym}${obrazDuzy(it)}
     // 3. filtr sakwy i juk
     const sak = d.querySelector('#sakwa40'), jk = d.querySelector('#juki40');
     const licz = (sel, f) => [...(sel ? sel.querySelectorAll('.t40[data-k]') : [])].filter(t => f(item(t.dataset.k))).length;
-    const fb = el('div', 'pk-filtr', GRUPY.map(([id, l, f]) => `<button data-f="${id}" class="${filtr === id ? 'on' : ''}">${l}<small>${licz(sak, f) + licz(jk, f)}</small></button>`).join(''));
-    sak.before(fb);
+    const fb = el('div', 'pk-filtr', GRUPY.map(([id, l]) => `<button data-f="${id}" title="${l}" aria-label="${l}">${Okno74.svg(id)}</button>`).join('') + '<span class="ok-fo" aria-live="polite"></span>');
+    sak.querySelector('.ok-h').after(fb);
     const zastosuj = () => {
-      const f = GRUPY.find(g => g[0] === filtr)[2];
+      const [, nazwa, f] = GRUPY.find(g => g[0] === filtr);
+      fb.querySelector('.ok-fo').textContent = nazwa + ' · ' + (licz(sak, f) + licz(jk, f));
       d.querySelectorAll('#sakwa40 .t40,#juki40 .t40').forEach(t => { t.classList.toggle('pk-ukryj', !!(filtr !== 'all' && (!t.dataset.k || !f(item(t.dataset.k))))); });
-      fb.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.f === filtr));
+      fb.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.f === filtr); b.setAttribute('aria-pressed', b.dataset.f === filtr); });
     };
     fb.querySelectorAll('button').forEach(b => b.onclick = () => { filtr = b.dataset.f; zastosuj(); });
     zastosuj();
@@ -377,9 +389,10 @@ ${wym}${obrazDuzy(it)}
     podepnij(sheet, { kind: 'none' }, { from: 'none' });
   }
   // Każde otwarcie Ekwipunku dostaje udogodnienia; dziennik po „Pokaż zadanie” dostaje powrót.
+  $('dialog').addEventListener('close', () => zamknijSzuflade(false));
   Hooks.wrap('panel', function (_panel, type, opt) {
+    zamknijSzuflade(false); // karta nie może zostać nad inną zakładką
     const r = _panel(type, opt);
-    sheet = null;
     if (type === 'gear' || type === 'bag') { wrocDo = null; requestAnimationFrame(ulepsz); }
     if (type === 'quest' && wrocDo) requestAnimationFrame(() => {
       const d = document.querySelector('dialog#dialog[open]'); if (!d) return;
@@ -390,5 +403,5 @@ ${wym}${obrazDuzy(it)}
     return r;
   });
 
-  window.Karta65 = { pokaz, pokazZadanie, pelna, zamknijPelna, zn, ikona, rodzaj, gear, eff, delta, wynik };
+  window.Karta65 = { pokaz, pokazZadanie, obraz, pelna, zamknijPelna, zn, ikona, rodzaj, wSkrocie, gear, eff, delta, wynik };
 })();

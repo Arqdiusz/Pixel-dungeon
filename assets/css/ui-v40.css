@@ -186,8 +186,6 @@ body.v40 .tbl40 thead th{font:700 12px var(--body);font-variant:small-caps;lette
 body.v40 .tbl40 thead th:first-child{text-align:left}
 body.v40 .tbl40 td.up{color:var(--good);font-weight:700}body.v40 .tbl40 td.down{color:var(--bad);font-weight:700}
 body.v40 #dialogBody .c39.inpanel{margin:0;padding:12px}
-body.v40 .horseFig40 canvas{width:128px;height:140px;image-rendering:pixelated}
-body.v40 .horse40 .c39Fig{width:150px;height:170px}
 
 /* Kronika */
 body.v40 .logEntry{margin:0!important;padding:6px 10px 7px!important;background:var(--parch2)!important;border:0!important;border-left:3px solid var(--line)!important;border-radius:0 2px 2px 0}
@@ -314,6 +312,3 @@ html.poziom .wyb60grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 html.poziom .c39Fig:has(>.karta61){height:220px}
 
 /* v69: energia Chabra, która jeszcze spłynie z karmienia (chaber-v69.js) */
-body.v40 .horse40 .c39Bar span:has(>i)>i.wdrodze69{position:absolute;top:1px;bottom:1px;height:auto;background:var(--horse);opacity:.4;clip-path:none;box-shadow:none}
-body.v40 .horse40 .c39Bars:has(.karma69){flex-wrap:wrap}
-body.v40 .horse40 .karma69{flex:0 0 100%;grid-column:1/-1;margin:2px 0 0;font-size:14px;text-align:right}

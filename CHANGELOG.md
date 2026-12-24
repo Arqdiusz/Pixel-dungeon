@@ -11,6 +11,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v75.0 — Nowy Ekwipunek, Postać i Chaber ✅
+
+**Data:** 2026-12-24
+
+- **Ekwipunek:** karta rzeczy pokazuje obraz, cechy ze strzałkami i wymagania (niespełnione na czerwono). Nowy przycisk „Porównaj” stawia nową rzecz nad założoną. Filtry sakwy to ikony, a puste miejsca nie rzucają się w oczy.
+- **Ramki slotów** według wzoru Arka: cienka ramka i chorągiewka w kolorze rzadkości, puste miejsca z plusem. Romby i kropki z v74.0 usunięte, broń zostaje po skosie.
+- **Postać:** duża postać, pod nią tabliczka poziomu z cienkimi paskami życia, staminy, Chabra i EXP. Przy awansie najpierw widać, co da cecha, a wybór zatwierdza „Potwierdź”. Tabela „Skąd się biorą cechy” jest zwinięta na dole.
+- **Chaber:** koń na całą szerokość okna, karmienie jednym dotknięciem, zasady jazdy pod przyciskiem.
+- **Juki:** nowe okno z jukami i sakwą. Otwiera je przycisk w zakładce Chaber albo dotknięcie konia na planszy, gdy stoi blisko. Jadło i materiały można przełożyć do juk jednym przyciskiem.
+
 ## v74.0 — Karta Dobromira w prologu, sloty Rękawice i Buty ✅
 
 **Data:** 2026-12-24

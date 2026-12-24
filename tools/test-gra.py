@@ -211,7 +211,7 @@ def run():
                   applyFarewell(); S.scene = null; S.flags.wybor60 = 1; closeDialog(); panel('gear');
                   const po = opisy(), lalkaPo = document.querySelector('.lalka61').innerHTML.includes('giermek/');
                   closeDialog(); panel('character');
-                  const imie = document.querySelector('.imie61').textContent;
+                  const imie = document.querySelector('.ok-im h3').textContent;
                   closeDialog();
                   return { nowe, stary, prolog, pusty, lalka, bezZmian, po, lalkaPo, imie };
                 })()"""
@@ -500,7 +500,7 @@ def run():
             flaszka = f.evaluate("Card39.isOpen()")
             f.evaluate("Card39.close(); panel('character')")
             page.wait_for_timeout(200)
-            f.click("button.tytul61")
+            f.click("button.ok-tytul")
             slawa = f.evaluate("!!document.querySelector('#card39 .slawa49')")
             f.evaluate("Card39.close(); closeDialog()")
             check(
@@ -508,6 +508,28 @@ def run():
                 and eqt["pas"] == 5 and flaszka and slawa,
                 f"Karta postaci: sloty po bokach, pas, flaszka i sława ({eqt}, {flaszka}, {slawa})",
             )
+
+            # 9c2. Awans z „Potwierdź”, karmienie z zakładki Chaber, okno juk (okno-v74.js)
+            f.evaluate(
+                """window.__kopia74 = JSON.stringify(S); locked = false; S.scene = null; closeDialog();
+                const h = S.p.horse; S.p.mounted = false; Object.assign(h, { map: S.map, x: S.p.x + 1, y: S.p.y, power: 5 });
+                S.karma69 = null; S.p.points = 1; S.p.juki = []; S.p.bag = [Items40.make('weapon', 'club', { q: 0 }), Items40.foodItem('fruit', 2)];
+                panel('character')"""
+            )
+            kon0 = f.evaluate("S.p.base.kon")
+            f.click("[data-cecha='kon']")
+            f.click("[data-potwierdz]")
+            awans = f.evaluate("S.p.base.kon + '/' + S.p.points") == f"{kon0 + 1}/0"
+            f.click(".tabs40 button:nth-child(3)")
+            f.click("[data-karm='fruit']")
+            karm = f.evaluate("Chaber69.stan().zostalo > 0 && Items40.countFood('fruit') === 1")
+            f.click(".ok-juki")
+            f.click("[data-rzecz='bag:0']")
+            f.click("[data-przeloz]")
+            f.click("[data-wszystko]")
+            juki = f.evaluate("S.p.juki.map(i => i.kind).join() + '|' + S.p.bag.length")
+            f.evaluate("Card39.close(); closeDialog(); S = JSON.parse(__kopia74); render()")
+            check(awans and karm and juki == "gear,food|0", f"Zakładki: awans, karmienie i okno juk ({awans}, {karm}, {juki})")
 
             # 9d. Materiały: stosy, migracja skór, rozbiórka, handel i dopasowanie u rzemieślników (materialy-v66.js)
             mat = f.evaluate(
@@ -569,7 +591,7 @@ def run():
                   spendPoint('kon'); closeDialog();
                   w.cechy = [S.p.points, total('regen', S.p), parryChance(S.p), unikChance(S.p), kontraProc(S.p)].join(' ');
                   S = JSON.parse(kopia); render(); panel('character');
-                  w.pasek = !!document.querySelector('.exp67'); closeDialog();
+                  w.pasek = [...document.querySelectorAll('.ok-pas > span')].some(x => /EXP/.test(x.textContent)); closeDialog();
                   return w;
                 })()"""
             )
