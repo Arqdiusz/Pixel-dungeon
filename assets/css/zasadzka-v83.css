@@ -1,24 +1,9 @@
-/* v83: zasadzka (zasadzka-v83.js): pas „ZASADZKA!” przelatujący przez środek okna gry, błysk, drżenie planszy. */
-.zs83{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;align-items:center;overflow:hidden}
-.zs83-tasma{position:relative;left:0;width:100%;display:flex;align-items:center;justify-content:center;gap:calc(10px * var(--zs-skala,1));padding:calc(8px * var(--zs-skala,1)) 10px;
-  background:var(--zs-tlo);border-top:2px solid var(--zs-brzeg);border-bottom:2px solid var(--zs-brzeg);
-  box-shadow:0 0 0 1px var(--zs-cien),0 6px 22px var(--zs-cien);transform:translateX(110%) skewY(-4deg);
-  animation:zs83-lot var(--zs-czas,1500ms) cubic-bezier(.2,.7,.3,1) forwards}
-.zs83-wrogowie{height:calc(76px * var(--zs-skala,1));width:auto;image-rendering:pixelated;flex:none}
-.zs83-tekst{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
-.zs83-tekst strong{font:700 calc(40px * var(--zs-skala,1))/1 var(--s,Georgia,serif);letter-spacing:.06em;color:var(--zs-napis);text-shadow:2px 2px 0 var(--zs-cien)}
-.zs83-tekst span{font:calc(14px * var(--zs-skala,1))/1.3 var(--s,Georgia,serif);color:var(--zs-podpis);margin-top:4px}
-@keyframes zs83-lot{
-  0%{transform:translateX(110%) skewY(-4deg)}
-  20%{transform:translateX(3%) skewY(-4deg)}
-  72%{transform:translateX(-3%) skewY(-4deg);opacity:1}
-  100%{transform:translateX(-115%) skewY(-4deg);opacity:.9}}
-.zs83-blysk{position:absolute;inset:0;z-index:5;pointer-events:none;background:var(--zs-blysk);opacity:0;animation:zs83-blysk 360ms ease-out}
+/* v83: zasadzka (zasadzka-v83.js, baner-v83.js): płótno banera, błysk i drżenie planszy. */
+.zs83{position:absolute;inset:0;z-index:6;width:100%;height:100%;pointer-events:none}
+.zs83-blysk{position:absolute;inset:0;z-index:5;pointer-events:none;background:var(--zs-blysk);opacity:0;animation:zs83-blysk 420ms 180ms ease-out}
 .zs83-blysk.zwierz{background:var(--zs-blysk-zwierz)}
-@keyframes zs83-blysk{0%{opacity:.75}100%{opacity:0}}
-#view.zs83-drzy #world{animation:zs83-drzy 480ms linear}
+@keyframes zs83-blysk{0%{opacity:.5}100%{opacity:0}}
+#view.zs83-drzy #world{animation:zs83-drzy 480ms 180ms linear}
 @keyframes zs83-drzy{
   0%,100%{transform:translate(0,0)}10%{transform:translate(-6px,3px)}20%{transform:translate(5px,-4px)}30%{transform:translate(-5px,-2px)}
   40%{transform:translate(4px,4px)}55%{transform:translate(-3px,1px)}70%{transform:translate(2px,-2px)}85%{transform:translate(-1px,1px)}}
-@media (prefers-reduced-motion:reduce){.zs83-tasma{animation:zs83-cicho var(--zs-czas,900ms) linear forwards;transform:none}
-  @keyframes zs83-cicho{0%,100%{opacity:0}15%,80%{opacity:1}}}

@@ -1,11 +1,11 @@
 'use strict';
-/* zasadzka-v83.js — wejście zasadzki: błysk, drżenie planszy, pas „ZASADZKA!” przelatujący przez środek
- * okna gry z napastnikami w biegu, a wrogowie wbiegają na swoje pola zamiast pojawiać się od razu.
+/* zasadzka-v83.js — wejście zasadzki: błysk, drżenie planszy, baner „ZASADZKA!” przelatujący przez środek
+ * okna gry (rysuje go baner-v83.js), a wrogowie wbiegają na swoje pola, gdy baner odlatuje.
  *
  * Owija: spawnWolves (wilki w prologu), spawnBandits (napad Brunona), enterCampBattle (napad na obóz),
  * startCombat z powodem „Dzik wypada z trzcin.” (zadanie Stacha). Zasady walki bez zmian.
  * Na czas wejścia: canAct() = false, resumeScene() czeka (rozmowa otwiera się po animacji).
- * Kolory: --zs-* w theme.css, wygląd pasa w assets/css/zasadzka-v83.css. API: window.Zasadzka83.start(opcje). */
+ * Kolory: --zs-* w theme.css, warstwy w assets/css/zasadzka-v83.css. API: window.Zasadzka83.start(opcje). */
 (() => {
   const TEMPO = { spokojne: 1.35, zwykle: 1, szybkie: 0.7 };
   const ODLEGLOSC = 4.5; // z ilu pól wbiegają
@@ -20,6 +20,7 @@
     const v = next(a, id);
     const w = gra && gra.wejscia.get(id);
     if (!w) return v;
+    if (performance.now() < w.t0) return { ...v, x: v.x + 999 }; // jeszcze za krawędzią, pod banerem nikogo nie widać
     const p = Math.max(0, Math.min(1, (performance.now() - w.t0) / w.dl)),
       r = 1 - wygladz(p);
     return { x: v.x + w.dx * r, y: v.y + w.dy * r, phase: p < 1 ? p * Math.PI * 6 : v.phase };
@@ -35,41 +36,20 @@
     return next(...a);
   });
 
-  /* ── Pas z napisem ─────────────────────────────────────────────────── */
-  function zrobPas(napis, podpis, wrogowie) {
-    const pas = document.createElement('div');
-    pas.className = 'zs83';
-    pas.setAttribute('role', 'alert');
-    const tasma = document.createElement('div');
-    tasma.className = 'zs83-tasma';
-    const cv = document.createElement('canvas');
-    cv.className = 'zs83-wrogowie';
-    const n = Math.min(5, wrogowie.length);
-    cv.width = Math.max(1, n) * 30 + 8;
-    cv.height = 40;
-    const tekst = document.createElement('div');
-    tekst.className = 'zs83-tekst';
-    const h = document.createElement('strong');
-    h.textContent = napis;
-    const s = document.createElement('span');
-    s.textContent = podpis;
-    tekst.append(h, s);
-    tasma.append(cv, tekst);
-    pas.append(tasma);
-    // Napastnicy biegną w lewo, tak jak przelatuje pas.
-    const kopie = wrogowie.slice(0, n).map((e) => ({ ...e, dir: 'left', mounted: false }));
-    const rysuj = (t) => {
-      const c = cv.getContext('2d');
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.clearRect(0, 0, cv.width, cv.height);
-      c.imageSmoothingEnabled = false;
-      kopie.forEach((e, i) => {
-        try {
-          Ludziki.postac(c, 19 + i * 30, 35 + (i % 2) * 2, e, (t / 90 + i * 1.7) % (Math.PI * 2) || 0.01);
-        } catch (err) {}
-      });
+  /* ── Kto jest na banerze ───────────────────────────────────────────── */
+  const ZBOJE = ['zboj_osilek', 'zboj_drwal', 'zboj_klusownik', 'zboj_zlodziejka', 'zboj_mlocarz', 'zboj_procarz', 'zboj_przybleda', 'zboj_wyrostek', 'kolek', 'pniak', 'szczurek', 'dlugi', 'zbojca_koscielny'];
+  const WILKI = ['wilk_szary', 'wilk_siwy', 'wilk_wadera'];
+  // Prawdziwi napastnicy, najgroźniejszy pierwszy; tłum w tle jest losowy, ale tego samego rodzaju.
+  function obsada(wrogowie) {
+    const ranga = (e) => (e.boss || e.prologueBoss || e.basior ? 1000 : 0) + e.max;
+    const klucz = (e) => {
+      const k = Grafiki61.ktoTo(e) || 'typ' + e.type;
+      if (!Baner83.POSTAC[k]) Baner83.dodaj(k, Chars39.svgFor(e, 'portrait'));
+      return k;
     };
-    return { el: pas, rysuj };
+    const sklad = [...wrogowie].sort((a, b) => ranga(b) - ranga(a)).map(klucz);
+    const tlum = [...(sklad.some((k) => !/^(wilk|typ)/.test(k)) ? ZBOJE : []), ...(sklad.some((k) => /^wilk/.test(k)) ? WILKI : [])];
+    return { sklad: [...new Set(sklad)], tlum };
   }
 
   /* ── Start i pętla ─────────────────────────────────────────────────── */
@@ -84,37 +64,35 @@
       wrogowie = map().enemies.filter((e) => ids.includes(e.id)),
       t0 = performance.now(),
       wejscia = new Map();
+    const obs = obsada(wrogowie),
+      baner = obs.sklad.length ? Baner83.pokaz(widok, { napis: o.napis || 'ZASADZKA!', podpis: o.podpis || '', ...obs, tempo: k, cicho }) : null,
+      start = baner ? baner.dl * (cicho ? 0.5 : Baner83.WYLOT - 0.06) : 260 * k;
     wrogowie.forEach((e, i) => {
-      let dx = e.x - a.x,
-        dy = e.y - a.y;
-      const d = Math.hypot(dx, dy) || 1;
-      if (!dx && !dy) dx = 1;
+      const dx = e.x - a.x || (e.y === a.y ? 1 : 0),
+        dy = e.y - a.y,
+        d = Math.hypot(dx, dy) || 1;
       wejscia.set(e.id, {
         dx: (dx / d) * ODLEGLOSC,
         dy: (dy / d) * ODLEGLOSC,
-        t0: t0 + (cicho ? 0 : (260 + i * 110) * k),
-        dl: (cicho ? 200 : 620) * k,
+        t0: t0 + start + (cicho ? 0 : i * 90 * k),
+        dl: cicho ? 1 : 560 * k,
       });
     });
     const ostatni = Math.max(0, ...[...wejscia.values()].map((w) => w.t0 + w.dl - t0));
-    const pas = zrobPas(o.napis || 'ZASADZKA!', o.podpis || '', wrogowie);
-    pas.el.style.setProperty('--zs-skala', Math.max(0.45, Math.min(1, widok.clientWidth / 520)).toFixed(2));
-    pas.el.style.setProperty('--zs-czas', Math.round((cicho ? 900 : 1500) * k) + 'ms');
-    widok.append(pas.el);
+    let blysk = null;
     if (!cicho) {
+      // Błysk i drżenie w chwili, gdy baner uderza w środek okna.
+      blysk = document.createElement('div');
+      blysk.className = 'zs83-blysk' + (o.rodzaj === 'zwierz' ? ' zwierz' : '');
+      widok.append(blysk);
       widok.classList.remove('zs83-drzy');
       void widok.offsetWidth;
       widok.classList.add('zs83-drzy');
-      const blysk = document.createElement('div');
-      blysk.className = 'zs83-blysk' + (o.rodzaj === 'zwierz' ? ' zwierz' : '');
-      widok.append(blysk);
-      pas.blysk = blysk;
     }
-    gra = { t0, dl: Math.max(ostatni, (cicho ? 900 : 1500) * k) + 120, wejscia, pas, scena: false };
+    gra = { t0, dl: Math.max(ostatni, baner ? baner.dl : 0) + 120, wejscia, baner, blysk, scena: false };
     if (typeof stopHold === 'function') stopHold();
     const krok = (t) => {
       if (!gra) return;
-      pas.rysuj(t);
       draw();
       if (t - gra.t0 >= gra.dl) koniec();
       else gra.raf = requestAnimationFrame(krok);
@@ -127,8 +105,8 @@
     const g = gra;
     gra = null;
     cancelAnimationFrame(g.raf);
-    g.pas.el.remove();
-    g.pas.blysk && g.pas.blysk.remove();
+    g.baner && g.baner.usun();
+    g.blysk && g.blysk.remove();
     $('view')?.classList.remove('zs83-drzy');
     if (cicho) return;
     render();
