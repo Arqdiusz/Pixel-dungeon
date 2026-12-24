@@ -5,7 +5,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v83.2 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem ✅
+## v83.3 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem ✅
 
 **Data:** 2026-12-24
 
@@ -14,6 +14,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Dziennik:** wpis „Rozbity wóz” pojawia się dopiero za mostkiem, kończy się zdaniem, że kupiec został przy wozie.
 - Pliki: `prolog-v60.js` (rozmowa otwiera scenę, znacznik, linijka za mostkiem), `woz-v78.js` (trzy wersje wraku na mapie, dym i kurz), `story.js` (teksty sceny), `world-1.js` (bez samoczynnego startu), `zadania-v49.js`, `theme.css` (`--kr-dym1..3`, `--kr-kurz`).
 - Testy: `tools/test-gra.py` 57/57, zero błędów w konsoli; scena sprawdzona zrzutami.
+## v83.1 — Po zwierzętach zostaje mały worek ✅
+
+**Data:** 2026-12-24
+
+- **Łup na planszy:** po wilkach, niedźwiedziach i innych zwierzętach leży mały płócienny worek zamiast plecaka. Plecak zostaje po ludziach, a skrzynia kryje łup rzadki i fabularny.
+
+---
 
 ## v83.0 — Zasadzki z animacją, naprawiony zamach w lekcji Dobromira ✅
 
