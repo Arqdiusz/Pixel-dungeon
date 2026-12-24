@@ -204,7 +204,7 @@ body.v40 #dialog:has(.mp64Tabs) .mp64Tabs{margin-right:52px}
 body.v40 #dialog:has(.mp64Tabs) .pk-wroc{margin-right:52px!important}
 body.v40 #dialog .mp64Tabs button{white-space:nowrap;letter-spacing:.04em!important}
 
-/* ═══ v72: broń w slocie po skosie, rzecz duża, z cieniem; sama ramka jak w zlota-v57 (wzór Arka 24.12) ═══ */
+/* ═══ v74: broń w slocie po skosie, rzecz duża, z cieniem; sama ramka jak w zlota-v57 (wzór Arka 24.12) ═══ */
 body.v40 dialog#dialog .kol61 .fr40>svg{overflow:visible;z-index:1;filter:drop-shadow(0 3px 3px var(--zk-sh)) drop-shadow(0 0 7px color-mix(in srgb,var(--zk-glow) 75%,transparent))!important}
 body.v40 dialog#dialog.pk-eq .kol61 .fr40>svg.bron67,body.v40 dialog#dialog .kol61 .fr40>svg.bron67{left:0!important;top:0!important;width:100%!important;height:100%!important}
 .kol61 .lv40{z-index:2}

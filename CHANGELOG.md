@@ -11,17 +11,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v74.0 — Nowy Ekwipunek, Postać i Chaber 🔧
+## v75.0 — Nowy Ekwipunek, Postać i Chaber ✅
 
 **Data:** 2026-12-24
 
 - **Ekwipunek:** karta rzeczy pokazuje obraz, cechy ze strzałkami i wymagania (niespełnione na czerwono). Nowy przycisk „Porównaj” stawia nową rzecz nad założoną. Filtry sakwy to ikony, a puste miejsca nie rzucają się w oczy.
-- **Ramki slotów** według wzoru Arka: cienka ramka i chorągiewka w kolorze rzadkości, puste miejsca z plusem. Romby i kropki z v72.0 usunięte, broń zostaje po skosie.
+- **Ramki slotów** według wzoru Arka: cienka ramka i chorągiewka w kolorze rzadkości, puste miejsca z plusem. Romby i kropki z v74.0 usunięte, broń zostaje po skosie.
 - **Postać:** duża postać, pod nią tabliczka poziomu z cienkimi paskami życia, staminy, Chabra i EXP. Przy awansie najpierw widać, co da cecha, a wybór zatwierdza „Potwierdź”. Tabela „Skąd się biorą cechy” jest zwinięta na dole.
 - **Chaber:** koń na całą szerokość okna, karmienie jednym dotknięciem, zasady jazdy pod przyciskiem.
 - **Juki:** nowe okno z jukami i sakwą. Otwiera je przycisk w zakładce Chaber albo dotknięcie konia na planszy, gdy stoi blisko. Jadło i materiały można przełożyć do juk jednym przyciskiem.
 
-## v72.0 — Karta Dobromira w prologu, sloty Rękawice i Buty 🔧
+## v74.0 — Karta Dobromira w prologu, sloty Rękawice i Buty ✅
 
 **Data:** 2026-12-24
 
@@ -36,6 +36,21 @@ Karta przedmiotu C działa też dla rzeczy Dobromira, tylko do oglądania.
 Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szerokości), krótsze i niższe wiersze ataków. Przyciski na szerokość napisu. W pionie niższe kafle cech i ataków.
 
 ---
+
+## v73.0 — Maruderzy spod palisady ✅
+- Nowe zadanie u Radosza po „Zupie dla strażnicy”: trzej ludzie Brunona siedzą przy ognisku pod starą palisadą, na wschód od strażnicy. Kto zaczepi jednego, walczy ze wszystkimi. 60 EXP oraz siekiera, miecz, mosiądz ×2, płótno ×2 i 15 monet.
+- Przy ognisku zostaje młody Wróbel. Możesz oddać go pod sąd (sława +2, 10 monet), puścić (zdradzi, kto ma tarczę Pana Dobromira) albo zabić (sława −1, Radosz przestaje żartować).
+- List Radosza do księdza Mateusza.
+- Mapa strażnicy: na wschodniej polanie stoi resztka palisady z namiotem. Stare zapisy przebudują się same.
+- Poprawka: zbój z siekierą ma siekierę także na mapie, a nie tylko na karcie.
+
+## v72.0 — Zupa dla strażnicy i dzik w kapuście ✅
+- Nowe zadanie „Zupa dla strażnicy”: strażnik traktu ma imię Radosz i od trzech dni je suchary. Gotujesz z nim przy jego ognisku zupę grzybową, a potem gulasz. Obu przepisów uczy za darmo. 20 i 40 EXP oraz pęknięty kapalin do rozebrania u Gniewosza (żelazo ×1, stal ×1).
+- Po zadaniu Radosz raz dziennie daje darmową miskę strawy. Obóz pod wieżą jest bezpieczny.
+- W lesie przy strażnicy rosną teraz grzyby i warzywa.
+- Nowe zadanie „Dzik w kapuście” u Stacha: idziesz po śladach racic do legowiska nad rzeką i strzelasz do dzika z łuku albo walczysz z nim wręcz. 50 EXP, sława +3 i skóry ×2.
+- Mięso z dzika możesz zatrzymać, oddać wsi albo zanieść Radoszowi na gulasz. Stach sprzedaje odtąd warzywa po 2 monety, a jeśli oddasz mięso wsi, po 1.
+- Nowy przeciwnik: dzik.
 
 ## v71.0 — Zadania Gniewosza i poziom 2 sprzętu ✅
 - Nowe zadanie „Stare graty”: Gniewosz rozbiera miecz treningowy i starą tunikę na żelazo i płótno, a potem dopasowuje broń za jedno żelazo zamiast monet. 30 EXP.

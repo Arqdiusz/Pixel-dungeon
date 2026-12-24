@@ -1,5 +1,7 @@
-v74.0 — Nowy Ekwipunek, Postać i Chaber
-v72.0 — Karta Dobromira w prologu, okazalszy ekwipunek i rękawice
+v75.0 — Nowy Ekwipunek, Postać i Chaber
+v74.0 — Karta Dobromira w prologu, okazalszy ekwipunek i rękawice
+v73.0 — Maruderzy spod palisady
+v72.0 — Zupa dla strażnicy i dzik w kapuście
 v71.0 — Zadania Gniewosza i poziom 2 sprzętu
 v70.0 — Nowy obóz i matowe złoto
 v69.0 — Chaber je: karmienie w drodze

@@ -259,6 +259,16 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
 
+## Radosz i Stach (v72)
+
+| Co | Gdzie |
+|---|---|
+| „Zupa dla strażnicy”: rozmowy, gotowanie przy ognisku, kapalin, miska (`S.flags.zupa72`, `S.flags.miska72`), zbiory przy wieży (`S.flags.las72`) | `assets/js/story/radosz-v72.js` |
+| „Dzik w kapuście”: ślady, legowisko (`dzik72` w `m.hunt43`), typ wroga Dzik, podział mięsa, warzywa (`S.flags.dzik72`, `S.flags.mieso72`, `S.stach72`) | `assets/js/story/stach-v72.js` |
+| „Maruderzy spod palisady” (v73): rozstawienie, łup, Wróbel, list, wpis „Tarcza Pana Dobromira” (`S.flags.marud73`, `S.flags.wrobel73`, `S.flags.tarcza73`) | `assets/js/story/maruderzy-v73.js` |
+| Dzik w mini-grze polowania (pole `ground.dzik72`) | `assets/js/world/forage-v43.js`, `Hunt` |
+| Otwarcie kuchni obozowej z wybraną potrawą: `Oboz70.panel(potrawa)` | `assets/js/world/oboz-v70.js` |
+
 ## Gniewosz i poziom 2 sprzętu (v71)
 
 | Co | Plik |
