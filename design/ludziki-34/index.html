@@ -247,9 +247,9 @@ function nowe(D, K) {
 
   /* Broń w dłoni, zawsze po stronie marszu (z prawej; lewa strona to odbicie):
    * 'jedna' = łokieć zgięty, broń skosem w górę i do przodu; 'dwie' = drzewce oburącz skosem przed ciałem, głowica z przodu;
-   * 'pion' = drzewce oparte o ziemię, dłoń w połowie; 'luz' = zwisa z dłoni.
+   * 'pion' = drzewce oparte o ziemię, dłoń w połowie.
    * x0…x1 = tułów, by = jego górny rząd, bh = wysokość, tyl = widok zza pleców (tułów zasłania drzewce). */
-  const NOSI = { miecz: 'jedna', kord: 'jedna', noz: 'jedna', palka: 'jedna', buzdygan: 'jedna', siekiera: 'jedna', proca: 'luz', mlot: 'dwie', topor: 'dwie', cep: 'dwie', wlocznia: 'pion', kij: 'pion' };
+  const NOSI = { miecz: 'jedna', kord: 'jedna', noz: 'jedna', palka: 'jedna', buzdygan: 'jedna', siekiera: 'jedna', proca: 'jedna', mlot: 'dwie', topor: 'dwie', cep: 'dwie', wlocznia: 'pion', kij: 'pion' };
   const DR = K('drewno'), KL = K('klinga'), KJ = K('klinga-jasna'), ZL = K('zloto');
   function bron(r, k, { x0, x1, by, bh, bob, tyl, rekaw }) {
     const n = NOSI[k], ax = x1 + 1, hy = by + 2;
@@ -277,7 +277,7 @@ function nowe(D, K) {
     if (k === 'palka') { d(0, -2, K('palka'), 1, 2); d(1, -3, K('palka')); d(1, -5, K('palka'), 2, 2); d(2, -6, K('palka')); d(2, -4, ST); d(1, -5, dk(K('sznur'), .85)) }
     if (k === 'buzdygan') { d(0, -2, DR, 1, 2); d(1, -3, DR); d(0, -5, STD, 3, 2); d(1, -6, ST); d(1, -5, ST); d(3, -5, ST) }
     if (k === 'siekiera') { d(0, -2, DR, 1, 2); d(1, -5, DR, 1, 3); d(2, -5, ST, 1, 2); d(3, -5, KJ, 1, 3) }
-    if (k === 'proca') { d(0, 1, DR, 1, 3); d(1, 3, DR); d(0, 4, ST) }
+    if (k === 'proca') { const L = K('sznur'); d(0, -1, L); d(1, -2, L); d(1, -3, L); d(2, -5, DR, 2, 2); d(3, -5, ST) } // zakręcona w górze, z kamieniem
     d(0, 0, SK);
   }
   /* Dzisiejszy ludzik (przód, bok, tył) z nowym chwytem. */
