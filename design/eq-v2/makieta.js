@@ -86,5 +86,32 @@ ${naglowek('body', 'Ciało')}<dl class="mk-dl">${st('Życie', a.hp, total('hp', 
 ${naglowek('gear', 'Walka')}<dl class="mk-dl">${st('Parowanie', parryChance(a) + '%')}${st('Unik', unikChance(a) + '%')}${st('Celność', cel ? cel.textContent : '90%')}${st('Odpowiedź', '+' + kontraProc(a) + '%')}</dl>`);
     body.append(ataki);
   }
-  window.Makieta = { eq, szuflada, postac };
+  /* ── Chaber ────────────────────────────────────────────────────── */
+  const kaf = (it, wyb, tag = 'button') => it ? `<${tag} class="t40 r${it.rarity || 0}${wyb ? ' pk-wyb' : ''}" aria-label="${esc(it.name)}">${Chars39.itemSVG(it, 'tile')}${it.qty > 1 ? `<b class="q40">×${it.qty}</b>` : ''}</${tag}>` : '<span class="t40 free"></span>';
+  function chaber() {
+    const d = dlg(), body = d.querySelector('#dialogBody'), tabs = body.querySelector('.tabs40'), h = S.p.horse, k = Chaber69.stan(), j = I.jukiList();
+    d.classList.add('mk', 'mk-ch');
+    [...body.children].forEach(e => { if (e !== tabs) e.remove(); });
+    const st = (l, v) => `<div><dt>${l}</dt><dd>${v}</dd></div>`, pc = v => v / h.maxPower * 100, dojdzie = Math.min(h.maxPower - h.power, k.zostalo);
+    body.insertAdjacentHTML('beforeend', `<div class="mk-ko">${Chars39.svgFor('chaber', 'full')}<div class="mk-im"><h3>Chaber</h3><small>Stoi obok</small></div></div>
+<section class="mk-poz"><div class="mk-tab"><span>Poziom</span><b>${h.level}</b></div>
+<p class="mk-ro">Do następnego: trafione szarże ${[0, 1, 2].map(i => `<i class="${i < h.training ? 'on' : ''}"></i>`).join('')}</p>
+<div class="mk-en"><span>Energia</span><div class="mk-pa"><i style="width:${pc(h.power)}%"></i>${dojdzie ? `<i style="left:${pc(h.power)}%;width:${pc(dojdzie)}%"></i>` : ''}</div><b>${h.power}<small>/${h.maxPower}</small></b>${k.zostalo ? `<p>+${k.zostalo} w drodze, jeszcze ${Math.floor(k.minuty / 60)} godz. ${k.minuty % 60} min</p>` : ''}</div><dl class="mk-dl">${st('Szarża', `${22 + 2 * h.level}–${30 + 2 * h.level}`)}${st('Ruchy w siodle', 2)}</dl></section>
+${naglowek('bag', 'Juki', `${I.jukiUsed()} / ${I.JUKI_SLOTS} ›`)}<button class="mk-pj" aria-label="Otwórz juki">${j.slice(0, 5).map(it => kaf(it, 0, 'span')).join('')}<span class="wie">+${j.length - 5}</span></button>
+${naglowek('food', 'Nakarm', `dziś ${k.dzis} z ${k.naDobe}`)}<div class="mk-ka">${Chaber69.pokarmy().map(p => `<button${p.masz ? '' : ' disabled'}><i>${Chars39.itemSVG(I.foodItem(p.id), 'tile')}${p.masz ? `<b class="q40">×${p.masz}</b>` : ''}</i><span><b>${p.nazwa}</b><small>${p.masz ? `+${p.razem} · ${p.godziny} godz.` : 'nie masz'}</small></span></button>`).join('')}</div>
+
+<div class="mk-dos"><button class="mk-lek">Zasady jazdy</button><button class="b40 mk-gl">Dosiądź</button></div>`);
+  }
+  // Szuflada juk: ta sama z zakładki Chaber i z planszy (dotknięcie Chabra)
+  function juki(ktory) {
+    const j = I.jukiList(), b = S.p.bag.filter(i => i.kind !== 'quest'), it = j[ktory];
+    const pelne = (l, n) => [...l, ...Array(Math.max(0, n - l.length)).fill(null)];
+    const co = gear(it) ? klucze(it).map(k => '+' + ile(it, k) + U(k) + ' ' + I.STAT[k].toLowerCase()).join(', ') : K.rodzaj(it);
+    Card39.show(`<div class="mk-szg">${naglowek('bag', 'Juki Chabra', `${I.jukiUsed()} / ${I.JUKI_SLOTS}`)}</div><div class="grid40">${pelne(j, I.JUKI_SLOTS).map((x, i) => kaf(x, i === ktory)).join('')}</div>
+${naglowek('bag', 'Sakwa', `${I.bagCount()} / ${cap()}`)}<div class="grid40">${pelne(b, cap()).map(x => kaf(x)).join('')}</div>
+<button class="mk-lek">Przełóż jadło i materiały do juk</button>
+<div class="mk-wy">${obraz(it).replace(/gablota/, '')}<span><b style="color:${it.rarity ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ' ×' + it.qty : ''}</b><small>${esc(co)}</small></span><button class="b40 mk-gl">Do sakwy</button></div>`, 'worek66 mk-ju');
+    Card39.el.classList.add('wk-dol', 'mk');
+  }
+  window.Makieta = { eq, szuflada, postac, chaber, juki };
 })();

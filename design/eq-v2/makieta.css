@@ -1,14 +1,14 @@
 /* Makieta (nie gra): style do makieta.js. Kolory tylko ze zmiennych theme.css. */
 .mk-i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* 1. zakładki jako sam tekst, pod aktywną złota kreska z rombami */
-body.v40 dialog#dialog.mk .tabs40{border-bottom:0;align-items:end}
-body.v40 dialog#dialog.mk .tabs40 button{background:none!important;letter-spacing:.02em!important;text-transform:none!important;font-size:15px!important;font-weight:600!important;color:var(--zk-mut)!important;opacity:.85}
-body.v40 dialog#dialog.mk .tabs40 button.on{font-size:19px!important;opacity:1;color:var(--zk-tx)!important;text-shadow:0 0 14px color-mix(in srgb,var(--zk-ln) 55%,transparent)}
-body.v40 dialog#dialog.mk .tabs40 button.on::after{left:6px;right:6px;bottom:2px;height:2px;background:var(--zk-ln);box-shadow:0 2px 10px var(--zk-ln)}
-body.v40 dialog#dialog.mk .tabs40 button.on::before{left:6px;right:6px;bottom:-1px;width:auto;height:8px;transform:none;background:var(--zk-ln);clip-path:polygon(0 50%,4px 0,8px 50%,8px 50%,calc(100% - 8px) 50%,calc(100% - 4px) 0,100% 50%,calc(100% - 4px) 100%,calc(100% - 8px) 50%,8px 50%,4px 100%)}
+body.v40 dialog:is(#dialog,#card39).mk .tabs40{border-bottom:0;align-items:end}
+body.v40 dialog:is(#dialog,#card39).mk .tabs40 button{background:none!important;letter-spacing:.02em!important;text-transform:none!important;font-size:15px!important;font-weight:600!important;color:var(--zk-mut)!important;opacity:.85}
+body.v40 dialog:is(#dialog,#card39).mk .tabs40 button.on{font-size:19px!important;opacity:1;color:var(--zk-tx)!important;text-shadow:0 0 14px color-mix(in srgb,var(--zk-ln) 55%,transparent)}
+body.v40 dialog:is(#dialog,#card39).mk .tabs40 button.on::after{left:6px;right:6px;bottom:2px;height:2px;background:var(--zk-ln);box-shadow:0 2px 10px var(--zk-ln)}
+body.v40 dialog:is(#dialog,#card39).mk .tabs40 button.on::before{left:6px;right:6px;bottom:-1px;width:auto;height:8px;transform:none;background:var(--zk-ln);clip-path:polygon(0 50%,4px 0,8px 50%,8px 50%,calc(100% - 8px) 50%,calc(100% - 4px) 0,100% 50%,calc(100% - 4px) 100%,calc(100% - 8px) 50%,8px 50%,4px 100%)}
 /* 2. nagłówek sekcji: ikona, nazwa, zanikająca linia */
-body.v40 dialog#dialog.mk .mk-h{display:flex!important;align-items:center;gap:8px;margin:0 0 8px;padding:0!important;border:0!important;color:var(--zk-ln)}
-body.v40 dialog#dialog.mk .mk-h h3{margin:0;font:600 17px/1.2 'Cinzel',serif!important;letter-spacing:.02em!important;text-transform:none!important;color:var(--zk-ln)!important}
+body.v40 dialog:is(#dialog,#card39).mk .mk-h{display:flex!important;align-items:center;gap:8px;margin:0 0 8px;padding:0!important;border:0!important;color:var(--zk-ln)}
+body.v40 dialog:is(#dialog,#card39).mk .mk-h h3{margin:0;font:600 17px/1.2 'Cinzel',serif!important;letter-spacing:.02em!important;text-transform:none!important;color:var(--zk-ln)!important}
 .mk-h>i{flex:1;height:1px;margin-left:6px;position:relative;background:linear-gradient(90deg,var(--zk-ln),transparent)}
 .mk-h>i::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;transform:rotate(45deg);background:var(--zk-ln)}
 .mk-h>span{font:600 14px 'Alegreya Sans',sans-serif!important;color:var(--zk-mut)!important}
@@ -21,18 +21,18 @@ body.v40 dialog#dialog.mk .mk-h h3{margin:0;font:600 17px/1.2 'Cinzel',serif!imp
 .mk-s .mk-i{width:13px;height:13px;stroke-width:2.8}
 /* 4. filtry jako ikony */
 .mk .pk-filtr{gap:4px;align-items:center;flex-wrap:nowrap;margin:0 0 10px}
-body.v40 dialog#dialog.mk .pk-filtr button{width:46px;min-height:44px!important;padding:0!important;justify-content:center;background:none!important;border:0!important;color:var(--zk-mut)!important;box-shadow:none!important;opacity:.75}
-body.v40 dialog#dialog.mk .pk-filtr button.on{color:var(--zk-ln)!important;opacity:1;filter:drop-shadow(0 0 6px var(--zk-ln))}
+body.v40 dialog:is(#dialog,#card39).mk .pk-filtr button{width:46px;min-height:44px!important;padding:0!important;justify-content:center;background:none!important;border:0!important;color:var(--zk-mut)!important;box-shadow:none!important;opacity:.75}
+body.v40 dialog:is(#dialog,#card39).mk .pk-filtr button.on{color:var(--zk-ln)!important;opacity:1;filter:drop-shadow(0 0 6px var(--zk-ln))}
 .mk .pk-filtr .mk-i{width:24px;height:24px}
 .mk-fo{margin-left:auto;font:600 15px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
 /* 5. puste miejsca prawie znikają */
-body.v40 dialog#dialog.mk .t40.free{background:none!important;border-color:color-mix(in srgb,var(--zk-ln2) 28%,transparent)!important}
-body.v40 dialog#dialog.mk .t40.free::before{display:none}
+body.v40 dialog:is(#dialog,#card39).mk .t40.free{background:none!important;border-color:color-mix(in srgb,var(--zk-ln2) 28%,transparent)!important}
+body.v40 dialog:is(#dialog,#card39).mk .t40.free::before{display:none}
 /* przycisk główny: matowe złoto, wybór Arka z makiety obozu */
-body.v40 dialog#dialog.mk .mk-gl{min-height:48px;margin:0;font:700 17px 'Alegreya Sans',sans-serif!important;color:var(--zk-tx)!important;background:color-mix(in srgb,var(--zk-b2) 38%,var(--zk-pan2))!important;border:1px solid var(--zk-ln)!important;box-shadow:none!important}
-html.ciemny body.v40 dialog#dialog.mk .mk-gl{background:color-mix(in srgb,var(--zk-b2) 34%,var(--zk-pan2))!important}
+body.v40 dialog:is(#dialog,#card39).mk .mk-gl{min-height:48px;margin:0;font:700 17px 'Alegreya Sans',sans-serif!important;color:var(--zk-tx)!important;background:color-mix(in srgb,var(--zk-b2) 38%,var(--zk-pan2))!important;border:1px solid var(--zk-ln)!important;box-shadow:none!important}
+html.ciemny body.v40 dialog:is(#dialog,#card39).mk .mk-gl{background:color-mix(in srgb,var(--zk-b2) 34%,var(--zk-pan2))!important}
 /* ramki slotów jak dziś w grze (v68): cienka ramka w kolorze rzadkości, bez rombów i kropek; .ramki95 = ramki z PR 95 */
-body.v40 dialog#dialog.mk:not(.ramki95) .kol61 .fr40:not(.empty){background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)!important;border-color:color-mix(in srgb,var(--zg) 50%,transparent)!important;box-shadow:none!important}
+body.v40 dialog:is(#dialog,#card39).mk:not(.ramki95) .kol61 .fr40:not(.empty){background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)!important;border-color:color-mix(in srgb,var(--zg) 50%,transparent)!important;box-shadow:none!important}
 .mk:not(.ramki95) .kol61 .fr40:not(.empty)::after{display:none}
 /* karty */
 .pkc.mk-sz{max-height:76%;gap:10px;padding:14px 12px 12px;background:var(--zk-pan)}
@@ -57,16 +57,16 @@ body.v40 dialog#dialog.mk:not(.ramki95) .kol61 .fr40:not(.empty){background:radi
 .mk-wym em{font-style:normal;font-size:14px}
 .mk-waga{margin-left:auto}
 .mk-a{display:flex;gap:10px;align-items:center}
-body.v40 dialog#dialog.mk .mk-a .mk-gl{flex:1.5}
-body.v40 dialog#dialog.mk .mk-cichy{flex:1;margin:0;min-height:48px;padding:4px!important;font-size:16px!important;background:none!important;border:1px solid var(--zk-ln2)!important;box-shadow:none!important}
+body.v40 dialog:is(#dialog,#card39).mk .mk-a .mk-gl{flex:1.5}
+body.v40 dialog:is(#dialog,#card39).mk .mk-cichy{flex:1;margin:0;min-height:48px;padding:4px!important;font-size:16px!important;background:none!important;border:1px solid var(--zk-ln2)!important;box-shadow:none!important}
 .mk-male{display:flex;justify-content:center;gap:26px;margin:-4px 0 -4px}
-body.v40 dialog#dialog.mk .mk-male button{min-height:40px;margin:0;padding:0 8px!important;font:500 15px 'Alegreya Sans',sans-serif!important;color:var(--zk-mut)!important;background:none!important;border:0!important;box-shadow:none!important}
+body.v40 dialog:is(#dialog,#card39).mk .mk-male button{min-height:40px;margin:0;padding:0 8px!important;font:500 15px 'Alegreya Sans',sans-serif!important;color:var(--zk-mut)!important;background:none!important;border:0!important;box-shadow:none!important}
 /* Postać */
 .mk-bo{position:relative;height:318px;margin:-2px 0 0;overflow:hidden;background:radial-gradient(ellipse 46% 52% at 50% 52%,var(--zk-glow),transparent 75%)}
 .mk-fig{position:absolute;left:50%;top:-30px;margin-left:32px;width:226px;height:370px;transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(#000 86%,transparent);mask-composite:intersect}
 .mk-fig svg{width:100%;height:100%;display:block}
 .mk-im{position:absolute;left:2px;top:12px}
-body.v40 dialog#dialog.mk .mk-im h3{margin:0;font:600 24px/1.1 'Cinzel',serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--zk-tx)!important}
+body.v40 dialog:is(#dialog,#card39).mk .mk-im h3{margin:0;font:600 24px/1.1 'Cinzel',serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--zk-tx)!important}
 .mk-im small{font:500 15px 'Alegreya Sans',sans-serif;color:var(--zk-ln)}
 .mk-poz{position:relative;margin:-16px 0 18px;padding:34px 14px 14px;background:linear-gradient(color-mix(in srgb,var(--zk-ln) 13%,var(--zk-pan)),var(--zk-pan));border:1px solid var(--zk-ln);border-bottom-color:transparent;-webkit-mask:none}
 .mk-tab{position:absolute;left:50%;top:-25px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:12px;width:220px;height:50px;isolation:isolate}
@@ -80,13 +80,13 @@ body.v40 dialog#dialog.mk .mk-im h3{margin:0;font:600 24px/1.1 'Cinzel',serif!im
 .mk-exo{margin:3px 0 8px!important;text-align:center;font:500 14px 'Alegreya Sans',sans-serif!important;color:var(--zk-mut)}
 .mk-exo b{color:var(--zk-tx)}
 .mk-dwie{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-body.v40 dialog#dialog.mk .mk-ce{display:flex;align-items:center;gap:6px;min-height:46px;margin:0;padding:2px 10px!important;background:none!important;border:0!important;box-shadow:none!important;text-align:left}
+body.v40 dialog:is(#dialog,#card39).mk .mk-ce{display:flex;align-items:center;gap:6px;min-height:46px;margin:0;padding:2px 10px!important;background:none!important;border:0!important;box-shadow:none!important;text-align:left}
 .mk-ce small{flex:1;font:500 16px 'Alegreya Sans',sans-serif;color:var(--zk-ln)}
 .mk-ce b{display:flex;align-items:center;font:600 24px/1 'Cinzel',serif;color:var(--zk-tx)}
 .mk-ce b i:not(.mk-s){margin:0 4px;font-style:normal;font-size:16px;color:var(--zk-mut)}
 .mk-ce u{text-decoration:none;font:700 20px/1 'Alegreya Sans',sans-serif;color:var(--zk-ln)}
 .awans .mk-dwie{grid-template-columns:1fr;gap:4px}
-body.v40 dialog#dialog.mk .mk-ce.on{background:linear-gradient(90deg,color-mix(in srgb,var(--zk-ln) 42%,transparent),color-mix(in srgb,var(--zk-ln) 12%,transparent))!important;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+body.v40 dialog:is(#dialog,#card39).mk .mk-ce.on{background:linear-gradient(90deg,color-mix(in srgb,var(--zk-ln) 42%,transparent),color-mix(in srgb,var(--zk-ln) 12%,transparent))!important;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
 .mk-ce.on b{padding-right:12px}
 .mk-aw{margin:0 0 4px!important;text-align:center;font:600 16px 'Alegreya Sans',sans-serif!important;color:var(--zk-tx)}
 .mk-zy{margin:8px 0 12px!important;text-align:center;font:500 15px/1.3 'Alegreya Sans',sans-serif!important;color:var(--zk-mut)}
@@ -98,8 +98,48 @@ body.v40 dialog#dialog.mk .mk-ce.on{background:linear-gradient(90deg,color-mix(i
 .mk-dl dd small{font-size:14px;color:var(--zk-mut)}
 
 .mk-bo,.mk-poz,.mk-dl,.mk-h{flex:none}
-body.v40 dialog#dialog.mk .tabs40{background:none}
-body.v40 dialog#dialog.mk.mk-scr .pk-pasek,body.v40 dialog#dialog.mk.mk-scr .tabs40{background:var(--zk-pan)!important;box-shadow:0 0 10px 6px var(--zk-pan)!important}
+body.v40 dialog:is(#dialog,#card39).mk .tabs40{background:none}
+body.v40 dialog:is(#dialog,#card39).mk.mk-scr .pk-pasek,body.v40 dialog:is(#dialog,#card39).mk.mk-scr .tabs40{background:var(--zk-pan)!important;box-shadow:0 0 10px 6px var(--zk-pan)!important}
 .mk-poz.awans{display:flex;flex-direction:column}
-body.v40 dialog#dialog.mk .awans .mk-gl{align-self:center;justify-content:center;margin:0!important}
-body.v40 dialog#dialog.mk .mk-h .zkLink{min-height:0;margin:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font:600 15px 'Alegreya Sans',sans-serif!important;color:var(--zk-tx)!important}
+body.v40 dialog:is(#dialog,#card39).mk .awans .mk-gl{align-self:center;justify-content:center;margin:0!important}
+body.v40 dialog:is(#dialog,#card39).mk .mk-h .zkLink{min-height:0;margin:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font:600 15px 'Alegreya Sans',sans-serif!important;color:var(--zk-tx)!important}
+
+/* ═══ Chaber: duży koń, tabliczka, pasek juk, karmienie ═══ */
+.mk-ko{position:relative;flex:none;height:300px;margin:-4px -4px 0;overflow:hidden;background:radial-gradient(ellipse 52% 50% at 50% 56%,var(--zk-glow),transparent 76%)}
+.mk-ko>svg{position:absolute;left:50%;bottom:-6px;width:auto;height:306px;transform:translateX(-50%);filter:drop-shadow(0 6px 8px var(--zk-lo))}
+.mk-ko .mk-im{z-index:1;left:auto;right:12px;top:2px;text-align:right}
+.mk-en{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;font:500 16px 'Alegreya Sans',sans-serif;color:var(--zk-ln)}
+.mk-en b{font:600 20px 'Cinzel',serif;color:var(--zk-tx)}.mk-en b small{font-size:14px;color:var(--zk-mut)}
+.mk-pa{position:relative;height:8px;background:var(--zk-pan3)}
+.mk-pa i{position:absolute;top:0;bottom:0;left:0;background:var(--horse)}
+.mk-pa i+i{opacity:.45;background:repeating-linear-gradient(115deg,var(--horse) 0 4px,transparent 4px 7px)}
+.mk-en p{grid-column:1/-1;margin:0!important;font:500 14px 'Alegreya Sans',sans-serif!important;color:var(--zk-mut)}
+.mk-ro{display:flex;justify-content:center;align-items:center;gap:7px;margin:0 0 10px!important;font:500 14px 'Alegreya Sans',sans-serif!important;color:var(--zk-mut)}
+.mk-ro i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--zk-ln)}.mk-ro i.on{background:var(--zk-ln)}
+body.v40 dialog.mk .mk-pj{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:7px!important;width:100%!important;max-width:none!important;margin:0 0 18px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.mk-pj>*{aspect-ratio:1;width:auto!important;min-height:0!important;margin:0!important}
+.mk-pj .t40{pointer-events:none}
+.mk-pj .wie{display:grid;place-items:center;font:600 18px 'Cinzel',serif;color:var(--zk-ln);border:1px solid var(--zk-ln2)}
+.mk-ka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px}
+body.v40 dialog.mk .mk-ka button{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:0 6px;min-height:58px;margin:0;padding:4px 6px!important;text-align:left;background:none!important;border:1px solid var(--zk-ln2)!important;box-shadow:none!important}
+.mk-ka svg{width:38px;height:38px}
+.mk-ka b{display:block;font:700 15px/1.1 'Alegreya Sans',sans-serif;color:var(--zk-tx)}
+.mk-ka small{font:500 14px/1.1 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+body.v40 dialog.mk .mk-ka button:disabled{opacity:.45!important}
+.mk-dos{position:sticky;bottom:0;margin-top:auto;padding:8px 0 2px;background:linear-gradient(transparent,var(--zk-pan) 12px)}
+body.v40 dialog:is(#dialog,#card39).mk .mk-dos .mk-gl{width:100%}
+/* szuflada juk */
+.c39.mk-ju .grid40{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px}
+.c39.mk-ju .grid40 .t40{aspect-ratio:1;min-height:0;margin:0}
+.mk-wy{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0 0;border-top:1px solid var(--zk-ln2)}
+.mk-wy .mk-ob{width:62px;height:62px}
+.mk-wy b{display:block;font:700 17px/1.15 'Alegreya Sans',sans-serif}
+.mk-wy small{font:500 15px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+body.v40 dialog:is(#dialog,#card39).mk .mk-wy .mk-gl{padding:4px 16px!important}
+body.v40 dialog:is(#dialog,#card39).mk .mk-lek{width:100%;margin:0;min-height:44px;font:600 15px 'Alegreya Sans',sans-serif!important;color:var(--zk-tx)!important;background:none!important;border:1px solid var(--zk-ln2)!important;box-shadow:none!important}
+.mk-szg{padding-right:52px}
+.mk-ka i{position:relative;width:38px;height:38px}.mk-ka .q40{position:absolute;right:-5px;bottom:-3px;font:700 13px 'Alegreya Sans',sans-serif}
+.mk-ch .mk-poz .mk-dl{margin:8px 0 0!important}
+.mk-ch .mk-ka,.mk-ch .mk-pj{margin-bottom:12px!important}
+.mk-dos{display:grid;grid-template-columns:1fr 1.7fr;gap:8px}
+body.v40 dialog#dialog.mk .mk-dos .mk-lek{min-height:48px}
