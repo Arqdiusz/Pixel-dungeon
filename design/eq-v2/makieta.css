@@ -28,20 +28,19 @@ body.v40 dialog#dialog.mk .pk-filtr button.on{color:var(--zk-ln)!important;opaci
 /* 5. puste miejsca prawie znikają */
 body.v40 dialog#dialog.mk .t40.free{background:none!important;border-color:color-mix(in srgb,var(--zk-ln2) 28%,transparent)!important}
 body.v40 dialog#dialog.mk .t40.free::before{display:none}
-body.v40 dialog#dialog.mk .grid40:not(.row){grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px}
-body.v40 dialog#dialog.mk .t40:not(.free){background:radial-gradient(circle at 56% 42%,color-mix(in srgb,var(--zk-glow) 60%,var(--zk-pan2)),var(--zk-pan3) 85%)!important;border-color:color-mix(in srgb,var(--rc,var(--zk-ln)) 55%,var(--zk-ln))!important}
-/* przycisk główny: półprzezroczysty, podwójna złota ramka, poświata */
-body.v40 dialog#dialog.mk .mk-gl{position:relative;min-height:52px;margin:0;font:600 18px 'Cinzel',serif!important;letter-spacing:.02em;color:var(--zk-tx)!important;border:0!important;background:none!important;box-shadow:none!important;isolation:isolate;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--zk-ln) 45%,transparent))}
-.mk-gl::before,.mk-gl::after{content:"";position:absolute;z-index:-1}
-.mk-gl::before{inset:0;background:var(--zk-ln);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
-.mk-gl::after{inset:1.5px 2px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);background:linear-gradient(color-mix(in srgb,var(--zk-ln) 22%,var(--zk-pan)),color-mix(in srgb,var(--zk-ln) 46%,var(--zk-pan)));box-shadow:inset 0 4px 0 -3px var(--zk-ln),inset 0 -4px 0 -3px var(--zk-ln)}
+/* przycisk główny: matowe złoto, wybór Arka z makiety obozu */
+body.v40 dialog#dialog.mk .mk-gl{min-height:48px;margin:0;font:700 17px 'Alegreya Sans',sans-serif!important;color:var(--zk-tx)!important;background:color-mix(in srgb,var(--zk-b2) 38%,var(--zk-pan2))!important;border:1px solid var(--zk-ln)!important;box-shadow:none!important}
+html.ciemny body.v40 dialog#dialog.mk .mk-gl{background:color-mix(in srgb,var(--zk-b2) 34%,var(--zk-pan2))!important}
+/* ramki slotów jak dziś w grze (v68): cienka ramka w kolorze rzadkości, bez rombów i kropek; .ramki95 = ramki z PR 95 */
+body.v40 dialog#dialog.mk:not(.ramki95) .kol61 .fr40:not(.empty){background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)!important;border-color:color-mix(in srgb,var(--zg) 50%,transparent)!important;box-shadow:none!important}
+.mk:not(.ramki95) .kol61 .fr40:not(.empty)::after{display:none}
 /* karty */
 .pkc.mk-sz{max-height:76%;gap:10px;padding:14px 12px 12px;background:var(--zk-pan)}
 .mk-k{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;padding:2px 0 0}
 .mk-g{grid-column:1/-1;font:600 14px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
 .mk-k.por{padding:10px 12px;border:1px solid var(--zk-ln2)}
-.mk-k.por:first-of-type{border-color:var(--zk-ln);box-shadow:0 0 0 3px var(--zk-pan),0 0 0 4px var(--zk-ln2)}
-.mk-ob{width:96px;height:96px;border:1px solid var(--zk-ln);background:radial-gradient(circle at 56% 42%,color-mix(in srgb,var(--zk-glow) 70%,var(--zk-pan2)),var(--zk-pan3) 85%);box-shadow:0 0 12px color-mix(in srgb,var(--rc) 40%,transparent)}
+.mk-k.por:first-of-type{border-color:var(--zk-ln)}
+.mk-ob{width:96px;height:96px;border:1px solid color-mix(in srgb,var(--rc) 50%,transparent);background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)}
 .mk-ob svg{width:100%;height:100%;display:block;overflow:visible}
 .mk-t{min-width:0}
 .mk-sz h4{margin:0;padding-right:8px;font:600 18px/1.12 'Cinzel',serif!important;letter-spacing:0;text-transform:none}
