@@ -107,7 +107,7 @@
     }
 
     // Napisy klatki walki.
-    if (fx && fx.frame.kind !== 'move') {
+    if (fx && fx.frame.kind !== 'move' && !window.WALKA77) {  // v77: napisy rysuje walka-v77.js
       const f = fx.frame, p = fx.progress, fade = p > .86 ? (1 - p) / .14 : 1;
       if (f.label && f.from && p < .92) {
         const [x, y] = screen(f.from.x * T + 16, f.from.y * T);

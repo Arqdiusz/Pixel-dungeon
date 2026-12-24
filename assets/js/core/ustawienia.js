@@ -1,7 +1,8 @@
 /* ustawienia.js — jedno miejsce na ustawienia gracza i klucze localStorage.
  *
  * Ustawienia (motyw, układ, zoom, start w oknie) leżą razem pod kluczem 'giermekUstawienia' jako JSON:
- *   { v: 1, motyw: 'auto'|'jasny'|'ciemny', uklad: 'auto'|'pion'|'poziom', zoom: 0|1|2, wOknie: true|false }
+ *   { v: 1, motyw: 'auto'|'jasny'|'ciemny', uklad: 'auto'|'pion'|'poziom', zoom: 0|1|2, wOknie: true|false,
+ *     tempoWalki: 'spokojne'|'zwykle'|'szybkie', liczbyWalki: 'proste'|'szczegolowe' }
  * Zapis gry (stan S, historia) ma osobny klucz KLUCZ_ZAPISU, format bez zmian.
  *
  * Migracja: dawne osobne klucze (giermekMotyw, giermekUklad, giermek-zoom, giermek-windowed) są czytane przy każdym
@@ -15,13 +16,15 @@
   'use strict';
   const KLUCZ = 'giermekUstawienia';
   const KLUCZ_ZAPISU = 'giermek-brunon-v29';
-  const DOMYSLNE = { motyw: 'auto', uklad: 'auto', zoom: 1, wOknie: false };
+  const DOMYSLNE = { motyw: 'auto', uklad: 'auto', zoom: 1, wOknie: false, tempoWalki: 'zwykle', liczbyWalki: 'proste' };
   // Dozwolone wartości; zła wartość w zapisie = domyślna.
   const WAZNE = {
     motyw: v => ['auto', 'jasny', 'ciemny'].includes(v),
     uklad: v => ['auto', 'pion', 'poziom'].includes(v),
     zoom: v => Number.isInteger(v) && v >= 0 && v <= 2,
     wOknie: v => typeof v === 'boolean',
+    tempoWalki: v => ['spokojne', 'zwykle', 'szybkie'].includes(v), // v77: walka-v77.js
+    liczbyWalki: v => ['proste', 'szczegolowe'].includes(v),
   };
   // Dawne klucze: nazwa → [pole, zamiana tekstu z localStorage na wartość pola].
   const STARE = {

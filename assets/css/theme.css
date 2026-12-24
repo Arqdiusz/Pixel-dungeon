@@ -665,6 +665,10 @@ html.ciemny{color-scheme:dark;
 /* ciemny:end */
 /* ręczne:start — zmienne używane z JS (Kolor('--nazwa')) i poprawki ciemnego motywu. Generator tego nie rusza. */
 :root{
+/* v77: walka (walka-v77.js, Kolor('--wk-…')): napisy, błyski i paski na planszy. Grafika świata, wartość ciemna = jasna. */
+--wk-zadane:#fff0a9;--wk-otrzymane:#ff8a72;--wk-pudlo:#b9d4e6;--wk-parowanie:#cdb8ff;--wk-unik:#8fe8e0;--wk-leczenie:#a9efb3;
+--wk-obrys:#140d08;--wk-blysk:#ffffff;--wk-iskra:#ffe08a;--wk-kurz:#d9c9a0;--wk-tlo:#140d08e6;--wk-tekst:#f3ead0;--wk-szczegol:#eadfc4;
+--wk-pasek-bohater:#ffd76a;--wk-pasek-wrog:#ff8f7a;--wk-pasek-spokoj:#8fd07a;--wk-duch:#fff6d8;--wk-celownik:#ffe2a0;
 --rar0:#5d5a50;--rar1:#2f6b2a;--rar2:#24518a;--rar3:#5f3389;--rar4:#8a5d0c;
 --mapa-tlo:var(--parch);--mapa-las:#8f9466;--mapa-las2:#6f7a4c;--mapa-droga:#d6bf8c;--mapa-budynek:var(--parch2);--mapa-obrys:var(--frame);--mapa-napis:var(--ink);
 /* v52: zasłona przy przyciemnieniu scen (romans-v52.js) */
@@ -764,6 +768,10 @@ html.ciemny{color-scheme:dark;
 --kr-trawa-jasna:#a9d860;--kr-trawa-ciemna:#4d8526;--kr-woda-blysk:#8cc3dd;--kr-woda-jasna:#6fb0d2;--kr-piana:#cfe6ef;--kr-brzeg-piasek:#d9c48a;--kr-brzeg-ziel:#5f9a8a;--kr-pustka:#343849;--kr-pien:#5b3f27;--kr-pien-brzozy:#e9e3d0;--kr-brzoza-pasek:#3a3028;--kr-pien-sosny:#4a3322;--kr-skala-rysa:#4a4e40;--kr-os:#3e2b1c;--kr-ciecie:#c49a62;--kr-plotno-rysa:#7d705a;--kr-towar1:#d9534a;--kr-towar2:#e8c87c;--kr-towar3:#8fc46a;--kr-kon:#7a4e2c;--kr-kon-ciemny:#5b3a20;--kr-kon-jasny:#8f6038;--kr-czern:#2a1f16;--kr-jama:#1d1a17;--slad-dzika:#4a3322;--kr-kosc1:#e9e3d0;--kr-kosc2:#d8cfb8;--kr-mech1:#5a8b3d;--kr-mech2:#73ad38;
 }
 html.ciemny{
+/* v77: walka (walka-v77.js, Kolor('--wk-…')): napisy, błyski i paski na planszy. Grafika świata, wartość ciemna = jasna. */
+--wk-zadane:#fff0a9;--wk-otrzymane:#ff8a72;--wk-pudlo:#b9d4e6;--wk-parowanie:#cdb8ff;--wk-unik:#8fe8e0;--wk-leczenie:#a9efb3;
+--wk-obrys:#140d08;--wk-blysk:#ffffff;--wk-iskra:#ffe08a;--wk-kurz:#d9c9a0;--wk-tlo:#140d08e6;--wk-tekst:#f3ead0;--wk-szczegol:#eadfc4;
+--wk-pasek-bohater:#ffd76a;--wk-pasek-wrog:#ff8f7a;--wk-pasek-spokoj:#8fd07a;--wk-duch:#fff6d8;--wk-celownik:#ffe2a0;
 --leather2:#24180f;
 --zaslona:#050302;
 --mik-sila:#8a3a2a;--mik-wytrw:#5f8a3a;--mik-skup:#3f6fb8;

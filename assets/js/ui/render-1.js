@@ -367,6 +367,7 @@ function draw() {
       dx = 0;
     if (
       fx?.frame.kind === 'hit' &&
+      !window.WALKA77 && // v77: drżenie celu w walka-v77.js
       !matchMedia('(prefers-reduced-motion: reduce)').matches &&
       fx.progress > 0.34 &&
       fx.progress < 0.7 &&
@@ -417,7 +418,8 @@ function draw() {
     V41.over(c);
     V41.silhouette(c);
   }
-  if (fx && fx.frame.kind !== 'move') {
+  if (fx && fx.frame.kind !== 'move' && !window.WALKA77) {
+    // v77: błyski i ślady ciosów rysuje walka-v77.js
     let f = fx.frame,
       p = fx.progress;
     c.save();

@@ -159,7 +159,30 @@ function applyEnemyStrike(e, reaction = false) {
     {
       kind: 'hit',
       from: { x: e.x, y: e.y },
-      targets: [{ x: a.x, y: a.y, damage: d, miss: !hit.hit, parry: parried, unik }],
+      targets: [
+        {
+          x: a.x,
+          y: a.y,
+          damage: d,
+          miss: !hit.hit,
+          parry: parried,
+          unik,
+          kill: a.hp <= 0,
+          max: total('hp'),
+          info: {
+            chance: hit.chance,
+            roll: hit.roll,
+            raw,
+            range,
+            guard: !!a.guard,
+            parryChance: a.guard && !reaction ? parryChance(a) : 0,
+            unikChance: unikChance(a),
+            special,
+            reaction,
+            mounted: a.mounted && !mountedCounter32(e),
+          },
+        },
+      ],
       enemy: true,
     },
     before,
@@ -511,7 +534,16 @@ function attack(i) {
     e.hp -= d;
     e.state = 'alert';
     if (!S.combat.ids.includes(e.id)) S.combat.ids.push(e.id);
-    results.push({ x: e.x, y: e.y, damage: d, miss: !hit.hit });
+    // v77: szczegóły rzutu dla napisów walki (walka-v77.js); na zasady nie wpływają.
+    results.push({
+      x: e.x,
+      y: e.y,
+      damage: d,
+      miss: !hit.hit,
+      kill: e.hp <= 0,
+      max: e.max,
+      info: { chance: hit.chance, roll: hit.roll, raw, range, armor: e.armor || 0, guard: !!e.guard, boost: boost ? kontraProc(a) : 0 },
+    });
     log(
       (boost ? 'Odpowiedź +' + kontraProc(a) + '%' : area ? 'Zamach' : 'Atak') +
         ' → ' +
