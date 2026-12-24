@@ -11,6 +11,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v70.0 — Nowy obóz i matowe złoto ✅
+- Okno Obóz od nowa, trzy zakładki: Odpoczynek, Gotowanie, Chaber. Stan sił stoi u góry i od razu pokazuje, co się zmieni.
+- Odpoczynek: oś najbliższych 12 godzin z ryzykiem napadu, cztery tryby (drzemka, postój, nocleg, do pełna), podgląd skutków, a po przebudzeniu podsumowanie. Gra pamięta ostatni tryb.
+- Gotowanie: potrawy jak dania z karty, składniki „masz / potrzeba”, bonus teraz i po zjedzeniu, spiżarnia, kilka porcji na drogę naraz, ostatnia potrawa od razu zaznaczona. O przejedzeniu gra mówi tylko wtedy, gdy grozi.
+- Strawa z resztek: trzy dowolne składniki, 20% życia, bez bonusu (poprzedni zostaje).
+- Głodu już nie ma: bez jedzenia nic się nie traci, a sen leczy zawsze tak samo.
+- Bogdan w karczmie sprzedaje miskę strawy za 3 monety.
+- Chabra można nakarmić w obozie.
+- Główne przyciski w całej grze (okna, rozmowy, ekran startowy, walka) są w matowym złocie zamiast błyszczącego złota i czerwieni.
+
 ## v69.0 — Chaber je: karmienie w drodze ✅
 - Chabra można karmić z karty jedzenia („Nakarm Chabra”), gdy stoi obok albo giermek siedzi w siodle, poza walką. Owoce dają 6 energii w 3 godziny, warzywa 8 w 4 godziny, owies 12 w 4 godziny.
 - Energia wraca z czasem gry: w marszu, w obozie i w rozmowach. W walce się zatrzymuje. Nowe karmienie zastępuje resztę poprzedniego, trzeciego w tej samej dobie Chaber nie chce. Mięsa i grzybów nie zje.

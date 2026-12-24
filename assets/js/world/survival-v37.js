@@ -1,4 +1,4 @@
-/* survival-v37.js — regeneracja staminy, zmęczenie marszem, głód, prowiant, obóz
+/* survival-v37.js — regeneracja staminy, zmęczenie marszem, prowiant, obóz
  * Ładowany po combat.js i travel-v36.js w game.html.
  * Nie modyfikuje travel-v36.js ani combat.js bezpośrednio — nadpisuje wybrane funkcje
  * przez przechowanie oryginałów w obiekcie _sv37 i zastąpienie globalnych referencji.
@@ -7,9 +7,8 @@
  *   – regeneracja staminy w walce: 100/150/200% statystyki regen zależnie od obrony/parowania
  *   – stałe +6 STA z obrony zastąpione tym systemem
  *   – marsz pieszo: −1 STA co 20 pól (gracza), spokojna jazda nadal +1 STA co 2 pola
- *   – głód przy zmianie pory dnia: −1 HP jeśli bez prowiantu, min. 25% maxHP
+ *   – v70: głodu nie ma. Jedzenie leczy i daje bonus, ale brak posiłku nic nie zabiera
  *   – v44: prowiant, gotowanie i posiłki przeniesione do items-v40 i meals-v44
- *   – odpoczynek głodnego jest awaryjny (bez leczenia życia), także do pełna i po obronie obozu (v46)
  */
 
 (function(){
@@ -32,10 +31,6 @@
     const st = S;
     if(!st.survival){
       st.survival = {
-        // głód
-        hunger:       'full',   // 'full' | 'hungry'
-        lastFedPhase: timePhase(), // faza pory dnia przy ostatnim posiłku/inicjalizacji
-        lastFedDay:   Math.floor(st.minutes / 1440),
         // porcje jedzenia (przetworzone, gotowe do jedzenia)
         food: 0,
         // surowce do przetworzenia
@@ -56,10 +51,6 @@
 
   /* ── 4. Pomocnicze ──────────────────────────────────────────────────────── */
   function sv(){ initSurvival(); return S.survival; }
-  function currentDay(){ return Math.floor(S.minutes / 1440); }
-
-  // Zwraca numer kolejnej pory dnia (0-Noc, 1-Poranek, 2-Dzień, 3-Wieczór)
-  function phaseIndex(){ const h=Math.floor(S.minutes/60)%24; return h>=6&&h<12?1:h>=12&&h<18?2:h>=18&&h<22?3:0; }
 
   function regenValue(){ return total('regen'); }
 
@@ -147,13 +138,6 @@
   // travel-v36 wywołuje orig.step (oryginalny ruch) — wewnątrz niego zmienia S.p.{x,y}.
   // Obserwujemy to przez patch step-funkcji z v36 (która sama jest już patchem).
 
-  const _origAddTime37 = addTime; // aktualny addTime (może być już patched przez v36)
-  addTime = function(n){
-    _origAddTime37(n);
-    // Po każdej minucie sprawdź zmianę pory dnia
-    _checkDayPhase();
-  };
-
   // Rejestracja kroku pieszego — wywoływana przez travel-v36 po ruchu
   // Travel-v36 używa orig.step do faktycznego ruchu; my podpinamy się przez zdarzenie po ruchu.
   // Bezpieczna metoda: obserwujemy zmianę S.p.x/S.p.y po każdym ruchu pieszo.
@@ -195,104 +179,17 @@
     }
   }
 
-  /* ── 7. Głód — zmiana pory dnia ─────────────────────────────────────────── */
-  let _lastPhaseIndex = -1;
-
-  function _checkDayPhase(){
-    const idx = phaseIndex();
-    if(idx === _lastPhaseIndex) return;
-    if(_lastPhaseIndex === -1){ _lastPhaseIndex = idx; return; } // init
-    _lastPhaseIndex = idx;
-    _applyHunger();
-  }
-
-  // v44: głód dopiero po dobie bez posiłku (Meals44.starving). Głodny traci 1 HP co porę dnia.
-  function _applyHunger(){
-    const s = sv(), a = hero();
-    if(window.Meals44 && !Meals44.starving()){ s.hunger = 'full'; return; }
-    if(s.hunger === 'hungry'){
-      const minHp = Math.max(1, Math.ceil(total('hp') * 0.25));
-      if(a.hp > minHp){
-        a.hp = Math.max(minHp, a.hp - 1);
-        log('Głód: −1 HP. Zjedz coś.', 'enemy');
-      } else {
-        log('Głód: jesteś wyczerpany, ale nie padniesz z głodu samego. Zjedz coś!', 'enemy');
-      }
-    } else {
-      s.hunger = 'hungry';
-      log('Od doby nic nie jadłeś. Kiszki marsza grają: zjedz coś.', 'miss');
-    }
-    save();
-  }
-
-  /* ── 8–10. Prowiant i obóz (v44, ujednolicone w etapie 3a obozu) ─────────
-   * Jedzenie to przedmioty w sakwie i jukach (items-v40), posiłki w meals-v44.js.
-   * Odpoczynek nie zjada już porcji. Odpoczynek od 6 godzin to sen: kończy bonus z posiłku i przejedzenie.
-   * Głodny w KAŻDYM trybie odpoczywa awaryjnie (_emergencyRest): stamina pełna,
-   * Chaber co najmniej 50% (nigdy nie traci), życie i moc bez zmian.
-   * Czas dolicza funkcja wołająca (restAtCamp itd.), tu go nie dodajemy. */
-  const hungry = () => !!(S && S.survival && S.survival.hunger === 'hungry');
-  const NOTE_HUNGRY = 'Odpoczynek o pustym brzuchu: wraca stamina i część sił Chabra, ale życie się nie goi. Zjedz coś.';
-
+  /* ── 7. Prowiant i obóz ──────────────────────────────────────────────────
+   * Jedzenie to przedmioty w sakwie i jukach (items-v40), posiłki w meals-v44.js, okno w oboz-v70.js.
+   * Odpoczynek nie zjada porcji i nie zależy od tego, kiedy gracz ostatnio jadł (v70). */
   recoverHours = function(hours){
-    if(hours <= 0) return orig.recoverHours(hours);
-    let out;
-    if(hungry()){
-      log(NOTE_HUNGRY, 'miss');
-      out = _emergencyRest(() => orig.recoverHours(hours));
-    } else out = orig.recoverHours(hours);
+    const out = orig.recoverHours(hours);
     if(hours >= 6 && window.Meals44) Meals44.sleep();
-    save();
+    if(hours > 0) save();
     return out;
   };
 
-  // „Odpocznij do pełna” (także po obronie obozu): głodny dostaje to samo co w awaryjnym.
-  const _sv37full = forceFullRecovery;
-  forceFullRecovery = function(...args){
-    if(!hungry()) return _sv37full.apply(this, args);
-    log(NOTE_HUNGRY, 'miss');
-    const out = _emergencyRest(() => _sv37full.apply(this, args));
-    save();
-    return out;
-  };
-
-  // „Bezpieczne dwie godziny” po obronie obozu: głodny też jak w awaryjnym.
-  const _sv37safe = safeRecoveryAfterDefense;
-  safeRecoveryAfterDefense = function(...args){
-    if(!hungry() || S.campSession?.stage !== 'afterDefense') return _sv37safe.apply(this, args);
-    log(NOTE_HUNGRY, 'miss');
-    const g = _emergencyRest(() => orig.recoverHours(2));
-    addTime(120);
-    finishCamp('Bezpieczne 2 godziny o pustym brzuchu. ' + resourceText(g) + '. Życie się nie goi.');
-  };
-
-  // Głodnemu „do pełna” liczy tylko godziny potrzebne na staminę i 50% Chabra,
-  // bo życie i moc i tak nie wracają (wcześniej marnował godziny bez efektu).
-  const _sv37hours = fullRestHours;
-  fullRestHours = function(...args){
-    if(!hungry()) return _sv37hours.apply(this, args);
-    const r = hourlyRates(), a = S.p, h = a.horse, m = total('sta', a);
-    const half = Math.ceil(h.maxPower * 0.5);
-    return Math.max(0,
-      m > 0 ? Math.ceil(Math.max(0, m - a.sta) / (m * r.sta) - 1e-10) : 0,
-      Math.ceil(Math.max(0, half - h.power) / (h.maxPower * 0.35) - 1e-10));
-  };
-
-  // Awaryjny odpoczynek: stamina do maks., Chaber do co najmniej 50%, życie i moc bez zmian.
-  // `base` to zwykły odpoczynek, wołany dla skutków ubocznych (np. reset zapasu Chabra
-  // w travel-v36); jego zmiany zasobów cofamy. Zwraca przyrosty jak recoverHours.
-  function _emergencyRest(base){
-    const a = S.p, h = a.horse;
-    const before = { hp: a.hp, sta: a.sta, power: a.power, horse: h.power };
-    if(base) base();
-    a.hp = before.hp;
-    a.power = before.power;
-    a.sta = total('sta', a);
-    h.power = Math.min(h.maxPower, Math.max(before.horse, Math.ceil(h.maxPower * 0.5)));
-    return { hp: 0, sta: a.sta - before.sta, power: 0, horse: h.power - before.horse, emergency: true };
-  }
-
-  /* ── 11. Karta postaci — info o głodzie i prowiancie ────────────────────── */
+  /* ── 11. Karta postaci — bonus z posiłku i sytość ────────────────────── */
   // Dorzucamy do panelu statystyk jeśli panel('stats') istnieje
   // Robimy to przez zdarzenie render — bezpieczne rozszerzenie UI
 
@@ -305,8 +202,7 @@
     // Szukamy elementu z ID survivalStatus; jeśli nie ma — tworzymy w #bars
     let el = document.getElementById('survivalStatus');
     if(!S || !active()) return;
-    const s = sv(), M = window.Meals44;
-    const info = (s.hunger === 'hungry' ? '🍖 GŁODNY' : '🍖 Najedzony') + (M ? ' · ' + M.hud() : '');
+    const info = window.Meals44 ? '🍖 ' + Meals44.hud() : '';
     if(!el){
       el = document.createElement('div');
       el.id = 'survivalStatus';
@@ -335,13 +231,9 @@
     sv,
     initSurvival,
     applyWalkFatigue: _applyWalkFatigue,
-    applyHunger: _applyHunger,
     applyTurnRegen: _applyTurnRegen,
-    emergencyRest: _emergencyRest,
-    phaseIndex,
-    currentDay,
   };
 
-  console.log('[survival-v37] załadowany — regeneracja, zmęczenie, głód, prowiant, obóz.');
+  console.log('[survival-v37] załadowany — regeneracja, zmęczenie, prowiant, obóz.');
 
 })();

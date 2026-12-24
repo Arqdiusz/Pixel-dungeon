@@ -2,8 +2,9 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v69.0)
+## Status (v70.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
+v70.0 (`oboz-v70.js`, `oboz-v70.css`, projekt `design/oboz-v70/`): okno Obóz z zakładkami Odpoczynek, Gotowanie i Chaber oraz podsumowaniem po śnie; strawa z resztek, zapamiętana potrawa i tryb, porcje na drogę (`meals-v44.js`); głód usunięty (`survival-v37.js`, `oboz-v57.js`); miska strawy u Bogdana. Główny przycisk w całej grze to matowe złoto (`--zk-mat`, `zlota-v57.css`).
 v69.0 (`chaber-v69.js`): karmienie Chabra (owoce, warzywa, owies) z energią w czasie gry i zadanie Wojtka „Koń to nie wóz”. Owsa jeszcze nie ma skąd wziąć: dojdzie z M4 razem z drugą częścią zadania (+2 maks. energii). Zakładkę Chabra w obozie robi wątek o obozie.
 v68.0 (`trakt-v68.js`): kraina Trakt zamkowy (`capital`) do bramy zamku, przejezdni kupcy Gerard, Tomko i Mira z nagrodą do wyboru, zniżka po pierwszej pomocy. Portrety kupców tymczasowe, czekają na grafiki; wnętrze zamku zamknięte.
 v67.0 (`exp-v67.js`): EXP z walki, zadań i „pierwszego razu”, poziomy 1–6, pasek na karcie postaci, Koncentracja (parowanie, unik, regeneracja STA, odpowiedź po parowaniu; `combat.js`, `core.js`), budżet band dobrany do nowych poziomów.
@@ -66,9 +67,11 @@ Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na z
 
 ## Do zrobienia
 
+**Obóz** (v70.0): darmowa miska raz na dobę u Radosza dojdzie z zadaniem M2 (Radosza i zupy jeszcze nie ma w grze), użyć `Meals44` jak u Bogdana. Podsumowanie po obronie obozu (`finishCamp`) ma jeszcze stary, tekstowy wygląd.
+
 **Bandy i okazje** (v66.0, `design/MISJE-WSI.md` sekcja 12): Trakt zamkowy z przejezdnymi kupcami; drugie zadania tych samych osób.
 
-**Karta przedmiotu C** (v65.0, `karta-v65.js`): przenieść tę samą pełną kartę do obozu i juk przy Chabrze (worek z łupem ma ją od v66.1) (tam nadal stara `itemCard()`); zestaw w pełnej karcie ma ciasny nagłówek.
+**Karta przedmiotu C** (v65.0, `karta-v65.js`): przenieść tę samą pełną kartę do juk przy Chabrze (worek z łupem ma ją od v66.1) (tam nadal stara `itemCard()`); zestaw w pełnej karcie ma ciasny nagłówek.
 **Prolog na nowych krainach** (po v58.0): sceny według `design/PROLOG.md` (ucieczka Basiora do jamy, wypadek kupca, przysięga, wybór sprzętu i kopiec przy zasadzce), szybka podróż od kamieni milowych.
 
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.

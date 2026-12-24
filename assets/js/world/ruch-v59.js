@@ -25,6 +25,7 @@
     merchant: [/kupc|kupiec|Wojciech/i, true],
     gniewosz: [/Gniewosz/i, true],
     c0: [/Mart[aęy]/i, true],
+    bogdan: [/Bogdan/i, true],
     hunter: [/Bartosz/i, true],
     bogna: [/Bogn/i, true],
     jagna48: [/Jagn/i, false],
