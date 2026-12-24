@@ -2,7 +2,7 @@
 
 Jedno zadanie na sesję. Po wykonaniu przenieś je do „Zrobione” (jedna linijka). Po każdym wdrożeniu w grze: bump wersji, `CHANGELOG.md`, `VERSION.txt`, Status i Do zrobienia w `STATUS.md`, commit, push.
 
-Uporządkowana 24.12.2026 (stan gry: v78.0). Numery kroków fabuły (1–4) zostały, bo odwołują się do nich inne pliki. Gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy.
+Uporządkowana 24.12.2026 (stan gry: v80.0). Numery kroków fabuły (1–4) zostały, bo odwołują się do nich inne pliki. Gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy.
 
 ## Co brać teraz
 
@@ -29,6 +29,8 @@ Pierwszy nieodhaczony punkt = co brać teraz. Na start powiedz, który to punkt 
 
 ## Zrobione
 
+- [x] v80.0: mapa świata w jednej skali, dziennik i sława Dobromira w prologu.
+- [x] v79.0: drugie zadania Anny, Radosza i Bartosza.
 - [x] v78.0: sześć zadań wsi („Koło stoi”, „Ule Marty”, „Barwnik Anny”, „Dłużnik Bogdana”, „Wóz Wojciecha”, „Wilcza jama”) i proca.
 - [x] v77.0: czytelniejsza walka (przybliżenie, rytm ciosu, liczby, tempo).
 - [x] v76.0: okno gry, ekran startowy, Opcje i kronika „Dziennik dni”.
