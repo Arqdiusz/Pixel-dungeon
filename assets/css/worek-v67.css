@@ -1,0 +1,58 @@
+/* worek-v67.css — worek z łupem jako szuflada od dołu (worek-v67.js). Kolory tylko ze zmiennych theme.css. */
+dialog#card39.wk-dol[open]{align-items:flex-end;padding:0 8px 8px}
+dialog#card39.wk-dol::backdrop{background:linear-gradient(transparent 20%,var(--k-rgba-20-12-6-p62-bg) 60%)}
+body.v40 dialog#card39 .c39.worek67{width:min(420px,100%);max-height:74dvh;padding:12px 14px 14px;gap:8px;overflow:hidden;animation:pkc .16s ease-out}
+@media (prefers-reduced-motion:reduce){.c39.worek67{animation:none}}
+.wk-g{display:flex;align-items:baseline;gap:10px;padding-right:48px}
+.wk-g h3{margin:0;font:700 20px/1.1 'Cinzel',serif!important;letter-spacing:.04em!important;text-transform:none!important;color:var(--zk-tx)!important}
+.wk-g span{font:600 15px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.wk-poj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-right:48px}
+.wk-poj span{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:1px 4px;font:14px 'Alegreya Sans',sans-serif;white-space:nowrap}
+.wk-poj small{font-size:13px;color:var(--zk-mut)}
+.wk-poj b{font-variant-numeric:tabular-nums;color:var(--zk-tx)}
+.wk-poj i{grid-column:1/-1;height:4px;background:linear-gradient(90deg,var(--zk-ln) var(--wk-p),var(--zk-pan3) var(--wk-p))}
+.wk-poj .pelna b{color:var(--bad)}
+.wk-poj .pelna i{background:var(--bad)}
+.wk-s{flex:0 1 auto;min-height:0;overflow:auto;margin:0 -4px;padding:0 4px}
+.wk-l{list-style:none;margin:0;padding:0}
+.wk-w{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--zk-ln2)}
+.wk-w.lep{background:linear-gradient(90deg,color-mix(in srgb,var(--good) 13%,transparent),transparent 75%)}
+.wk-o{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left}
+body.v40 dialog button.wk-o{min-height:0;margin:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer}
+body.v40 dialog button.wk-o:focus-visible{outline:2px solid var(--zk-ln)}
+.wk-o .pk-ic{width:58px;height:58px;padding:3px}
+.wk-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.wk-n{font:700 16px/1.15 'Alegreya Sans',sans-serif}
+.wk-n small{color:var(--zk-mut);font-size:14px}
+.wk-co{display:flex;flex-wrap:wrap;gap:0 9px;font:700 15px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.wk-co span{display:inline-flex;align-items:center;gap:3px}
+.wk-co .pk-zn{width:14px;height:14px}
+.wk-co .no{color:var(--bad)}
+.wk-wz{font:14px/1.2 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.wk-p{flex:none;display:flex;gap:6px}
+.wk-g:focus{outline:none}
+.wk-p .b40{min-height:44px;min-width:58px;max-width:78px;margin:0;padding:4px 6px!important;font-size:15px!important;line-height:1.05}
+.wk-p .wk-brak{color:var(--bad)!important;font-size:14px!important}
+.wk-h{margin:10px 0 4px;font:700 13px 'Cinzel',serif;color:var(--zk-mut)}
+.wk-info{display:flex;align-items:center;gap:8px;margin:0!important;font:600 15px/1.25 'Alegreya Sans',sans-serif!important;color:var(--zk-tx)}
+.wk-info span{flex:1}
+.wk-info.ok .pk-zn{color:var(--good)}.wk-info.zle .pk-zn{color:var(--bad)}
+.wk-info .b40{flex:none;min-height:44px;margin:0;padding:4px 10px!important;font-size:15px!important}
+.wk-a{display:flex;gap:8px}
+.wk-a .b40{flex:1;min-height:50px;margin:0;font-size:16px!important}
+.wk-a .b40.p{flex:2}
+/* B: kratki */
+.wk-pod{display:flex;align-items:center;gap:10px;padding:8px 0 10px;border-top:1px solid var(--zk-ln2);border-bottom:1px solid var(--zk-ln2)}
+.wk-pod .pk-ic{width:92px;height:92px}
+.wk-pod .wk-n{font-size:18px}
+.wk-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 2px 4px}
+body.v40 dialog button.wk-kr{position:relative;aspect-ratio:1;min-height:0;margin:0;padding:4px!important;background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)!important;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent)!important;box-shadow:none!important}
+body.v40 dialog button.wk-kr.on{outline:2px solid var(--zk-ln);outline-offset:2px}
+.wk-kr svg:not(.pk-zn){width:100%;height:100%;display:block}
+.wk-kr b{position:absolute;right:4px;bottom:2px;font:800 15px 'Alegreya Sans',sans-serif;color:var(--zk-tx)}
+.wk-kr i{position:absolute;left:3px;top:3px;display:flex;background:var(--zk-pan);border:1px solid currentColor;padding:2px}
+.wk-kr i .pk-zn{width:12px;height:12px}.wk-kr i.up .pk-zn{fill:currentColor;stroke:none}.wk-kr i.no{color:var(--bad)}
+/* pełna karta nad workiem */
+#card39 .pkp{top:auto!important;max-height:calc(100% - 20px);box-sizing:border-box;color:var(--zk-tx)}
+.wk-dymek{position:fixed;left:50%;top:22%;z-index:80;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:8px 14px;font:700 16px/1.25 'Alegreya Sans',sans-serif;color:var(--zk-tx);background:var(--zk-pan);border:1px solid var(--zk-ln);box-shadow:0 4px 16px var(--zk-lo);pointer-events:none}
+.wk-dymek .pk-zn{color:var(--good)}

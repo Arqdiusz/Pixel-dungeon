@@ -481,7 +481,7 @@
   }
   function take(drop) {
     const i = drop.item, q = i.qty || 1;
-    if (i.kind === 'potion') { const n = addPotion(i.potion, q); if (!n) return 'Brak miejsca.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
+    if (i.kind === 'potion') { const n = Items40.addPotion(i.potion, q); if (!n) return 'Brak miejsca.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
     else if (i.kind === 'food') { const n = addFood(i.food, q); if (!n) return horseNear() ? 'Brak miejsca w jukach i sakwie.' : 'Sakwa jest pełna, a juki są przy Chabrze.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
     else if (i.kind === 'mat') { const n = addMat(i.mat, q, false); if (!n) return 'Brak miejsca.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
     else if (i.kind === 'gold') S.p.gold += i.qty;
@@ -535,7 +535,7 @@
     if (m.drops.some(d => d.x === a.x && d.y === a.y) && !fighting()) Items40.onLoot && Items40.onLoot();
   };
   addBag = function (i) {
-    if (i.kind === 'potion') { const n = addPotion(i.potion, i.qty || 1); if (n < (i.qty || 1)) map().drops.push({ x: hero().x, y: hero().y, item: potion(i.potion, (i.qty || 1) - n) }); return; }
+    if (i.kind === 'potion') { const n = Items40.addPotion(i.potion, i.qty || 1); if (n < (i.qty || 1)) map().drops.push({ x: hero().x, y: hero().y, item: potion(i.potion, (i.qty || 1) - n) }); return; }
     if (i.kind === 'food') { const n = addFood(i.food, i.qty || 1); if (n < (i.qty || 1)) map().drops.push({ x: hero().x, y: hero().y, item: foodItem(i.food, (i.qty || 1) - n) }); return; }
     if (i.kind === 'mat') { addMat(i.mat, i.qty || 1); return; }
     if (i.kind === 'quest' || bagFree() > 0) S.p.bag.push(i);

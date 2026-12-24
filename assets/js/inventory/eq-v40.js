@@ -910,48 +910,8 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
   };
 
   /* ── Worek z łupem ───────────────────────────────────────────── */
-  const ORDER = { gear: 0, potion: 1, food: 2, mat: 3, quest: 4, gold: 5 };
-  function lootCard(msg) {
-    const drops = I.dropsHere().sort(
-      (a, b) =>
-        (ORDER[a.item.kind] ?? 9) - (ORDER[b.item.kind] ?? 9) ||
-        (b.item.rarity || 0) - (a.item.rarity || 0),
-    );
-    if (!drops.length) {
-      if (Card39.isOpen()) Card39.close();
-      return;
-    }
-    const all = map().drops;
-    let h = `<div class="ic40Head"><div class="ic40Icon r0">${C.miscSVG('sack')}</div><div class="ic40Name"><span class="c39Kicker">Łup</span><h3 class="c39Title">Worek</h3><p class="c39Sub">${drops.length} ${drops.length === 1 ? 'przedmiot' : drops.length < 5 ? 'przedmioty' : 'przedmiotów'} · stuknij, aby obejrzeć</p></div></div>`;
-    h += `<div class="lrows40">${drops
-      .map((d) => {
-        const it = d.item,
-          cmp = better(it);
-        return `<button class="lr40" data-j="${all.indexOf(d)}">${tile(it, 'x', { noCmp: true }).replace('<button', '<span').replace('</button>', '</span>')}<span><b style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : '#2b1d12'}">${esc(it.name)}${it.qty > 1 ? ' ×' + it.qty : ''}</b><small>${esc(summary(it))}</small></span>${cmp === 'up' ? '<i class="ar40 up">▲</i>' : cmp === 'down' ? '<i class="ar40 down">▼</i>' : cmp === 'lock' ? `<span class="lk40">${icon('lock')}</span>` : ''}</button>`;
-      })
-      .join('')}</div>`;
-    h += `<p class="hint40">Sakwa ${I.bagCount()}/${cap()} · Pas ${S.p.belt.length}/${I.beltCap()} · Juki ${I.horseNear() ? I.jukiUsed() + '/' + I.JUKI_SLOTS : 'daleko'}</p>`;
-    h += `<p class="err40" role="alert"${msg ? '' : ' hidden'}>${esc(msg || '')}</p><div class="acts40"><button class="b40 p" data-a="all">Zabierz wszystko</button><button class="b40" data-a="leave">Zostaw</button></div>`;
-    const box = Card39.show(h, 'item40 loot40');
-    box.querySelectorAll('.lr40').forEach(
-      (b) =>
-        (b.onclick = () => {
-          const d = map().drops[+b.dataset.j];
-          if (d) itemCard(d.item, { from: 'drop', drop: d, back: () => lootCard() });
-        }),
-    );
-    box.querySelector('[data-a="all"]').onclick = () => {
-      const fails = [];
-      for (const d of I.dropsHere().slice()) {
-        const m = I.take(d);
-        if (m) fails.push(d.item.name + ': ' + m);
-      }
-      render();
-      if (fails.length) lootCard('Nie wszystko się zmieściło. ' + fails[0]);
-      else Card39.close();
-    };
-    box.querySelector('[data-a="leave"]').onclick = () => Card39.close();
-  }
+  // Wygląd i obsługa worka: worek-v67.js.
+  const lootCard = () => window.Worek67.otworz();
   // Po wejściu na worek: karta, gdy animacja ruchu się skończy.
   let lootTimer = null;
   I.onLoot = () => {
