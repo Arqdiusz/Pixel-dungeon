@@ -6,7 +6,6 @@
     rideRegenEvery: 2,
     rideRegen: 1,
     combatUpkeep: 1,
-    defendSta: 4,
     defendHorse: 1,
     recoveryPool: 3,
     parrySta: 1,
@@ -23,7 +22,6 @@
     exit: useExit,
     time: addTime,
     strike: applyEnemyStrike,
-    defend,
     recover: recoverHours,
     full: forceFullRecovery,
     returnCamp: returnFromCamp,
@@ -213,34 +211,6 @@
       if (rng(1, 100) <= chance) flee(TYPES[e.type].name + ' strąca Cię z siodła!');
     }
     frame.after = snapshot();
-  };
-  defend = function () {
-    if (!canAct() || tutorialLock()) return;
-    if (!fighting() || !mounted()) return old.defend();
-    state();
-    begin();
-    const a = hero(),
-      before = snapshot(),
-      sta = a.sta;
-    a.counter = false;
-    a.sta = Math.min(total('sta', a), a.sta + cfg.defendSta);
-    a.guard = true;
-    const gain = regainHorse();
-    log(
-      'Obrona konna: +' +
-        (a.sta - sta) +
-        ' STA, +' +
-        gain +
-        ' energii Chabra. Pozostały zapas regeneracji w walce: ' +
-        S.p.horse.recoveryLeft36 +
-        '.',
-      'heal',
-    );
-    record(
-      { kind: 'rest', from: { x: a.x, y: a.y }, targets: [{ x: a.x, y: a.y }], value: a.sta - sta },
-      before,
-    );
-    enemyPhase();
   };
   recoverHours = function (hours) {
     const g = old.recover(hours);
@@ -521,50 +491,6 @@
         attackCost(0) +
         ' STA i 4 energii Chabra. Koniec tury w siodle zużywa dodatkowo 1 energii.';
     }
-  });
-  Hooks.wrap('panel', function (oldPanel, type) {
-    if (type !== 'horse') return oldPanel(type);
-    if (busy || !S) return;
-    state();
-    const d = open('Chaber — v36', 'horse36'),
-      h = S.p.horse;
-    para(
-      d,
-      'Energia ' +
-        h.power +
-        '/' +
-        h.maxPower +
-        '. Spokojna jazda: 1 pole = 1 minuta; galop: do 2 pól = 1 minuta.',
-      'numeric',
-    );
-    para(
-      d,
-      '1 energii co ' +
-        cfg.travelStepsPerEnergy +
-        ' przejechanych pól. Spokojna jazda odnawia 1 STA co 2 pola do maksimum. Galop nie odnawia STA. Na pełnym początkowym pasku: 10 godzin spokojnej jazdy albo 5 godzin ciągłego galopu.',
-      'fine',
-    );
-    para(
-      d,
-      'W siodle: 2 ruchy + akcja, obrażenia +100%. Cios: 4 energii i normalny koszt STA. Każda zakończona tura w siodle: 1 energii. Obrona: +4 STA, do +1 energii konia. Łączny pozostały zapas regeneracji bojowej do obozu: ' +
-        h.recoveryLeft36 +
-        '.',
-      'fine',
-    );
-    para(
-      d,
-      'Ryzyko strącenia po nieodpartym trafieniu: zwykły wróg 8%, włócznik 30%, olbrzym 20%, wilk 5%. Reakcje: połowa tych szans. Koń po strąceniu lub wyczerpaniu nie wraca do tej walki. Szarża na razie zablokowana.',
-      'fine',
-    );
-    para(
-      d,
-      'Po zsiadaniu koń zostaje na miejscu. Poza walką: H przywołuje go i od razu dosiadasz. Koszt 1 minuty, bez odnawiania zasobów.',
-      'fine',
-    );
-    btn(d, mounted() ? 'Zsiądź' : 'Przywołaj i dosiądź', () => {
-      closeDialog();
-      toggleMount();
-    });
   });
   HELP.controls[1] =
     'WASD/strzałki: 1 pole. G: galop do 2 pól za minutę. H: przywołaj konia i wsiądź poza walką. R: zsiądź / dosiądź. 1: atak, 2: ciężki pieszo (szarża zablokowana), 3: specjalny pieszo. E: obrona/obóz. Z: cofnij. Konno: 2 ruchy + akcja, pieszo: 1 ruch + akcja. Nie musisz zużywać wszystkich ruchów.';

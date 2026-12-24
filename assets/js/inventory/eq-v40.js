@@ -696,25 +696,6 @@
     if (type === 'camp') return Oboz70.panel();
     return _panel(type, opt);
   });
-  inspect = function (n) {
-    if (busy || !S.p.bag[n]) return;
-    gearPanel();
-    itemCard(S.p.bag[n], { from: 'bag', idx: n, back: () => refresh('gear') });
-  };
-  equip = function (n) {
-    const it = S.p.bag[n];
-    if (!it) return;
-    if (it.kind === 'potion') {
-      const m = I.drink('bag', n);
-      if (m) log(m, 'miss');
-      return;
-    }
-    if (it.kind === 'gear') {
-      const m = I.wear(it, 'bag');
-      if (m) log(m, 'miss');
-    }
-  };
-
   /* ── Worek z łupem ───────────────────────────────────────────── */
   // Wygląd i obsługa worka: worek-v66.js.
   const lootCard = () => window.Worek66.otworz();

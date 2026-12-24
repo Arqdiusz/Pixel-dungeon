@@ -300,63 +300,8 @@ function localPOIs() {
   return out;
 }
 
-function localMapPanel(d) {
-  para(d, 'Jesteś: ' + map().name + ' · ' + timeText(), 'fine');
-  let cv = document.createElement('canvas');
-  cv.id = 'localMap';
-  let m = map();
-  cv.width = m.w * 8;
-  cv.height = m.h * 8;
-  let c = cv.getContext('2d');
-  for (let y = 0; y < m.h; y++)
-    for (let x = 0; x < m.w; x++)
-      rect(
-        c,
-        x * 8,
-        y * 8,
-        8,
-        8,
-        blocked(x, y) ? '#304832' : y >= 10 && y <= 14 ? '#9c8c5c' : '#50743a',
-      );
-  for (let o of m.obstacles)
-    if (['church', 'mill', 'tower'].includes(o.type)) {
-      rect(c, o.x * 8, o.y * 8, o.w * 8, o.h * 8, o.type === 'church' ? '#e6dfb6' : '#9eb29d');
-      if (o.type === 'church') {
-        c.fillStyle = '#fff1b4';
-        c.font = '8px system-ui';
-        c.fillText('Kościół', o.x * 8, o.y * 8 - 3);
-      }
-    }
-  for (let e of m.exits) rect(c, e.x * 8, e.y * 8, 8, 8, '#e7c671');
-  for (let n of m.npcs) rect(c, n.x * 8 + 1, n.y * 8 + 1, 6, 6, '#7ac3cf');
-  for (let e of m.enemies) rect(c, e.x * 8 + 1, e.y * 8 + 1, 6, 6, e.boss ? '#ffb463' : '#e76d61');
-  rect(c, hero().x * 8, hero().y * 8, 8, 8, '#fff596');
-  d.append(cv);
-  let details = document.createElement('div');
-  d.append(details);
-  para(details, 'Wskaż kościół, NPC albo wyjście. Czerwony to wróg, pomarańczowy boss.', 'fine');
-  let pois = localPOIs();
-  function point(e) {
-    let r = cv.getBoundingClientRect(),
-      x = ((e.clientX - r.left) / r.width) * m.w,
-      y = ((e.clientY - r.top) / r.height) * m.h;
-    return [...pois].reverse().find((p) => x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h);
-  }
-  cv.onpointermove = (e) => {
-    if (e.pointerType === 'touch') return;
-    let p = point(e);
-    if (p) tooltip(p.name + '\n' + p.text, e.clientX, e.clientY);
-    else hideTip();
-  };
-  cv.onpointerleave = hideTip;
-  cv.onclick = (e) => {
-    let p = point(e);
-    if (p) {
-      details.replaceChildren();
-      para(details, p.name + '\n' + p.text);
-    }
-  };
-}
+// Właściwa mapa lokalna: eq-v40.js (nadpisuje tę deklarację).
+function localMapPanel() {}
 
 function helpPanel(d) {
   let layout = document.createElement('div');
@@ -436,7 +381,6 @@ function panel(type) {
     }[type],
     type,
   );
-  if (type === 'character') characterPanel(d);
   if (type === 'map') mapPanel(d);
   if (type === 'help') helpPanel(d);
   if (type === 'quest') {
@@ -461,75 +405,6 @@ function panel(type) {
       mapTab = 'world';
       panel('map');
     });
-  }
-  if (type === 'horse') {
-    let h = S.p.horse,
-      cv = document.createElement('canvas');
-    cv.width = 64;
-    cv.height = 70;
-    cv.className = 'portrait';
-    cv.style.width = '128px';
-    cv.style.height = '140px';
-    portrait(cv, 7);
-    d.append(cv);
-    para(d, 'Chaber · poziom ' + h.level + ' · wprawa ' + h.training + '/3');
-    para(
-      d,
-      'Energia: ' +
-        h.power +
-        '/' +
-        h.maxPower +
-        '\nSzarża: ' +
-        (22 + 2 * h.level) +
-        '–' +
-        (30 + 2 * h.level) +
-        ' obrażeń. Koszt: 15 energii i 6 STA.\nDystans: cel dokładnie 2 pola po prostej, potem bezpieczny odjazd 2 pola.\nRuch w siodle: 2 kroki na turę.\nObrona w siodle: +3 energii konia i +6 Twojej staminy.\nZa 3 trafione szarże: +1 poziom, +5 maks. energii i +2 do obrażeń.',
-      'numeric',
-    );
-    btn(d, mounted() ? 'Zsiądź (w walce kończy turę)' : 'Dosiądź (w walce kończy turę)', () => {
-      closeDialog();
-      toggleMount();
-    });
-  }
-  if (type === 'bag') {
-    para(
-      d,
-      'Sloty ' +
-        S.p.bag.filter((i) => i.kind !== 'quest').length +
-        '/' +
-        cap() +
-        ' · ' +
-        S.p.gold +
-        ' monet.',
-      'fine',
-    );
-    let g = document.createElement('div');
-    g.className = 'inventory';
-    d.append(g);
-    S.p.bag.forEach((i, n) => tile(g, i, () => inspect(n)));
-  }
-  if (type === 'gear') {
-    let g = document.createElement('div');
-    g.className = 'bodyGrid';
-    d.append(g);
-    let labels = {
-      helm: 'Głowa',
-      weapon: 'Prawa ręka',
-      armor: 'Tors',
-      left: 'Lewa ręka',
-      pants: 'Nogi',
-      ring: 'Pierścień',
-      backpack: 'Torba',
-    };
-    for (let s of ['helm', 'weapon', 'armor', 'left', 'pants', 'ring', 'backpack']) {
-      let i = hero().eq[s],
-        b = tile(g, i, () => slot(s), !i, s, labels[s]);
-      b.style.gridArea = s;
-    }
-    let b = btn(g, '', () => panel('camp'));
-    b.className = 'tile';
-    b.style.gridArea = 'camp';
-    b.innerHTML = icon('camp') + 'Obóz P' + S.p.camp.level;
   }
   if (type === 'logs') {
     para(d, 'Ostatnie 300 wpisów. Kolor wyróżnia tylko liczby i ważne zdarzenia.', 'fine');

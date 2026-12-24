@@ -5,7 +5,7 @@
  *   nagłówek (imię, znaczniki, odznaka LVL, ×) → paski + portret → wiersz stanu
  *   → 4 kafelki → tabela ataków (kropka, nazwa z opisem, zasięg, koszt, obrażenia).
  * Card38.hero() — dane karty bohatera. Karta bohatera stoi na górze okna postaci
- * (characterPanel) i otwiera się po podwójnym kliknięciu bohatera na mapie.
+ * i otwiera się po podwójnym kliknięciu bohatera na mapie.
  */
 (() => {
   'use strict';
@@ -107,18 +107,6 @@ ${tags ? `<div class="gcTags">${tags}</div>` : ''}
   }
 
   window.Card38 = { build, hero: hero38, help, esc, fields, plural };
-
-  // Okno postaci: karta bohatera na górze, szczegółowa tabela statystyk pod nią.
-  const oldPanel = characterPanel;
-  characterPanel = function (d) {
-    oldPanel(d);
-    d.querySelector('.heroPanel')?.remove();
-    const box = document.createElement('div');
-    if (window.Card39) box.innerHTML = '<div class="c39 card inpanel">' + Card39.build(hero38(), 'hero') + '</div>';
-    else { box.innerHTML = build(hero38()); portrait(box.querySelector('.gcPortrait'), asMaster() ? 10 : -1); }
-    const h = document.createElement('h3'); h.className = 'gcSection'; h.textContent = 'Statystyki szczegółowe';
-    d.prepend(box.firstElementChild, h);
-  };
 
   console.log('[cards-v38] załadowany — wspólny wzór karty bohatera i przeciwnika.');
 })();
