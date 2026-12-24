@@ -1,0 +1,93 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T20:50:00Z"
+ },
+ "title": "Mapa i dziennik zadań: propozycje",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 420,
+   "h": 860,
+   "title": "1. Mapa lokalna (nowa)",
+   "is_interactive": true
+  },
+  "Swiat.dc.html": {
+   "x": 500,
+   "y": 0,
+   "w": 420,
+   "h": 860,
+   "title": "2. Mapa świata: archipelag krain",
+   "is_interactive": true
+  },
+  "ZadaniaA.dc.html": {
+   "x": 1000,
+   "y": 0,
+   "w": 420,
+   "h": 860,
+   "title": "3A. Zadania jako trzecia zakładka",
+   "is_interactive": true
+  },
+  "ZadaniaB.dc.html": {
+   "x": 1500,
+   "y": 0,
+   "w": 420,
+   "h": 860,
+   "title": "3B. Zadania jako nakładka na mapę",
+   "is_interactive": true
+  },
+  "ZadaniaC.dc.html": {
+   "x": 0,
+   "y": 1140,
+   "w": 900,
+   "h": 420,
+   "title": "3C. Poziom: mapa i dziennik obok siebie",
+   "is_interactive": true
+  },
+  "Ciemny.dc.html": {
+   "x": 980,
+   "y": 1140,
+   "w": 1340,
+   "h": 860,
+   "title": "Ciemny motyw: 1, 2 i 3B"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Swiat.dc.html",
+  "ZadaniaA.dc.html",
+  "ZadaniaB.dc.html",
+  "ZadaniaC.dc.html",
+  "Ciemny.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Mapa i zadania: propozycje (bez zmian w grze)",
+   "kind": "title1",
+   "maxW": 1920
+  },
+  "s1": {
+   "x": 0,
+   "y": -190,
+   "w": 900,
+   "text": "Mapa lokalna to prawdziwy teren krainy pomniejszony 4 razy (ten sam pędzel co w oknie gry), z mgłą tam, gdzie jeszcze nie byłeś. Mapa świata to wyspy krain połączone drogami. Znaczniki jak nad NPC: zielony = nowe, żółty = w toku, szary = usługi. Dotknij znacznika albo zadania. Treść zadań jest przykładowa.",
+   "size": "m"
+  },
+  "t2": {
+   "x": 0,
+   "y": 900,
+   "text": "Układ poziomy i ciemny motyw",
+   "kind": "title1",
+   "maxW": 1920
+  }
+ },
+ "designSystems": []
+}

@@ -254,7 +254,7 @@
     const S0 = S; S = st;
     try {
       for (let i = 0; i < 2; i++) { const p = F.randomTile(m, false); if (p) m.forage43.push({ x: p.x, y: p.y, k: 'rumianek', used: null }); }
-      const rocks = m.obstacles.filter(o => o.type === 'rock').sort(() => Math.random() - .5);
+      const rocks = m.obstacles.filter(o => o.type === 'rock' || o.skala).sort(() => Math.random() - .5);
       let n = 0;
       for (const o of rocks) { if (n >= 2) break; const p = F.near(m, o.x, o.y, 2); if (p) { m.forage43.push({ x: p.x, y: p.y, k: 'szarotka', used: null }); n++; } }
       for (; n < 2; n++) { const p = F.randomTile(m, false); if (p) m.forage43.push({ x: p.x, y: p.y, k: 'szarotka', used: null }); }
@@ -413,8 +413,10 @@
   }
 
   /* ── 5. Zbroja po dziadku ──────────────────────────────────────── */
-  function ileSkor() { const r = R(); return r.skory + ((S.hunt && S.hunt.skins) || 0); }
-  const gotowe5 = () => { const r = R(); return r.zelazo >= 3 && ileSkor() >= 2 && S.p.gold >= ROBOTA; };
+  // v66: żelazo i skóry to materiały (Items40.countMat); r.zelazo i r.skory to zapas ze starych zapisów.
+  function ileSkor() { return R().skory + Items40.countMat('skora'); }
+  const ileZel = () => R().zelazo + Items40.countMat('zelazo');
+  const gotowe5 = () => { const r = R(); return ileZel() >= 3 && ileSkor() >= 2 && S.p.gold >= ROBOTA; };
   function gdzieNapiersnik() {
     const p = S.p;
     if (p.eq && p.eq.armor && p.eq.armor.uniq === 'armor_d') return ['eq', 'armor'];
@@ -424,7 +426,7 @@
   function gniewoszOpcje() {
     const r = R(), o = [];
     if (r.krok >= 3 && !r.zbroja && gdzieNapiersnik()) o.push({ text: 'Zbroja Dobromira jest na mnie za duża.', fn: krok5 });
-    if (r.zbroja === 1) o.push({ text: 'Mam żelazo, skóry i monety.', meta: 'Żelazo ' + Math.min(3, r.zelazo) + '/3, skóry ' + Math.min(2, ileSkor()) + '/2, monety ' + S.p.gold + '/' + ROBOTA + '.', disabled: !gotowe5() || !gdzieNapiersnik(), fn: krok5b });
+    if (r.zbroja === 1) o.push({ text: 'Mam żelazo, skóry i monety.', meta: 'Żelazo ' + Math.min(3, ileZel()) + '/3, skóry ' + Math.min(2, ileSkor()) + '/2, monety ' + S.p.gold + '/' + ROBOTA + '.', disabled: !gotowe5() || !gdzieNapiersnik(), fn: krok5b });
     return o;
   }
   function krok5() {
@@ -457,8 +459,9 @@
   function krok5b() {
     const r = R(), at = gdzieNapiersnik();
     if (!gotowe5() || !at || r.zbroja !== 1) return;
-    let need = 2 - Math.min(2, r.skory); r.skory = Math.max(0, r.skory - 2); if (need > 0) S.hunt.skins -= need;
-    r.zelazo -= 3; S.p.gold -= ROBOTA; r.zbroja = 2;
+    let need = 2 - Math.min(2, r.skory); r.skory = Math.max(0, r.skory - 2); if (need > 0) Items40.takeMat('skora', need);
+    const zel = 3 - Math.min(3, r.zelazo); r.zelazo = Math.max(0, r.zelazo - 3); if (zel > 0) Items40.takeMat('zelazo', zel);
+    S.p.gold -= ROBOTA; r.zbroja = 2;
     const it = Items40.makeUnique('napiersnik');
     if (at[0] === 'eq') S.p.eq.armor = it; else S.p[at[0]][at[1]] = it;
     addTime(360); Zadania.slawa(3, 'Gniewosz przekuł zbroję Dobromira');
@@ -475,14 +478,14 @@
   // v60: cena u Kupca Wojciecha (zniżka za pomoc przy wozie w prologu, prolog-v60.js)
   const cenaKupca = n => (window.Prolog60 ? Prolog60.cena(n) : n);
   function kupiecOpcje() {
-    const r = R(), need = 3 - r.zelazo, CENA_ZELAZA = cenaKupca(CENA_Z);
+    const r = R(), need = 3 - ileZel(), CENA_ZELAZA = cenaKupca(CENA_Z);
     if (r.zbroja !== 1 || need <= 0) return [];
     return [{ text: 'Potrzebuję żelaza dla Gniewosza.', fn: () => {
       const d = open(N2.kupiec);
       s2(d, 'kupiec', 'Żelazo mam, w sztabach z miejskiej kuźni. Cztery monety za sztukę.');
       choices(d, [{ text: 'Kup ' + need + ' ' + pl(need) + '.', meta: 'Koszt: ' + need * CENA_ZELAZA + ' monet. Masz ' + S.p.gold + '.', disabled: S.p.gold < need * CENA_ZELAZA, fn: () => {
-        const r2 = R(), n2 = 3 - r2.zelazo; if (n2 <= 0 || S.p.gold < n2 * CENA_ZELAZA) return;
-        S.p.gold -= n2 * CENA_ZELAZA; r2.zelazo = 3; log('Kupiono ' + n2 + ' ' + pl(n2) + ' żelaza za ' + n2 * CENA_ZELAZA + ' monet.', 'heal'); closeDialog(); done();
+        const r2 = R(), n2 = 3 - ileZel(); if (n2 <= 0 || S.p.gold < n2 * CENA_ZELAZA) return;
+        S.p.gold -= n2 * CENA_ZELAZA; r2.zelazo += n2; log('Kupiono ' + n2 + ' ' + pl(n2) + ' żelaza za ' + n2 * CENA_ZELAZA + ' monet.', 'heal'); closeDialog(); done();
       } }, { text: 'Wrócę później.', fn: closeDialog }]);
     } }];
   }
@@ -616,7 +619,7 @@
       if (!r.bognaWpis && r.zaufanieBogny >= 2) o.push('Możesz powiedzieć Bognie o wpisie w księdze.');
     }
     if (r.krok >= 3) {
-      if (r.zbroja === 1) o.push('Gniewosz przekuje zbroję: żelazo ' + Math.min(3, r.zelazo) + '/3 (kupiec Wojciech), skóry ' + Math.min(2, r.skory + ((st.hunt && st.hunt.skins) || 0)) + '/2 (Bartosz albo własne z polowań), 20 monet.');
+      if (r.zbroja === 1) o.push('Gniewosz przekuje zbroję: żelazo ' + Math.min(3, r.zelazo + Items40.countMat('zelazo', st.p)) + '/3 (kupiec Wojciech albo rozbiórka), skóry ' + Math.min(2, r.skory + Items40.countMat('skora', st.p)) + '/2 (Bartosz albo własne z polowań), 20 monet.');
       else if (!r.zbroja) o.push('Gniewosz może przekuć na Ciebie zbroję Dobromira.');
       if (!r.grob) o.push('Odwiedź kopiec Dobromira pod dębem przy trakcie (zachodni skraj wsi, wyjście „Trakt”).');
       else if (r.grob === 'bogna' && r.grobEtap < 2) o.push(r.grobEtap ? 'Porozmawiaj z Bogną przy łaźni.' : 'Powiedz Bognie, gdzie leży jej ojciec.');

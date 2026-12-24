@@ -1,6 +1,6 @@
 /* items-v40.js — arsenał, ekwipunek, pas, juki i łup (v40)
  *
- * Dane przedmiotów (bronie, tarcze, hełmy, zbroje, spodnie, buty, pasy, pierścienie),
+ * Dane przedmiotów (bronie, tarcze, hełmy, zbroje, rękawice, buty ze spodniami, pasy, pierścienie),
  * losowanie (jakość, przydomki, rzadkość), wymagania (poziom = blokada, Siła = −25%
  * bonusów za każdy brakujący punkt), zestawy, przedmioty unikatowe.
  *
@@ -19,9 +19,9 @@
   // Kolory rzadkości z motywu (--rar0…--rar4 w theme.css): odczyt na żywo, więc zmiana motywu działa bez przeładowania.
   const RCOL = [];
   for (let i = 0; i < 5; i++) Object.defineProperty(RCOL, i, { get: () => window.Kolor('--rar' + i), enumerable: true });
-  const SLOTS40 = ['weapon', 'left', 'helm', 'armor', 'belt', 'pants', 'boots', 'ring'];
-  const SLOTNAME = { weapon: 'Broń', left: 'Tarcza', helm: 'Głowa', armor: 'Tułów', belt: 'Pas', pants: 'Nogi', boots: 'Buty', ring: 'Pierścień' };
-  const KINDNAME = { weapon: 'Broń', left: 'Tarcza', helm: 'Hełm', armor: 'Zbroja', belt: 'Pas', pants: 'Spodnie', boots: 'Buty', ring: 'Pierścień' };
+  const SLOTS40 = ['weapon', 'left', 'helm', 'armor', 'gloves', 'belt', 'boots', 'ring'];
+  const SLOTNAME = { weapon: 'Broń', left: 'Tarcza', helm: 'Głowa', armor: 'Tors', gloves: 'Rękawice', belt: 'Pas', boots: 'Buty', ring: 'Pierścień' };
+  const KINDNAME = { weapon: 'Broń', left: 'Tarcza', helm: 'Hełm', armor: 'Zbroja', gloves: 'Rękawice', belt: 'Pas', boots: 'Buty', ring: 'Pierścień' };
   const STAT = { hp: 'Życie', sta: 'Stamina', str: 'Siła', regen: 'Regeneracja', parry: 'Parowanie' };
   const STAT_ORDER = ['str', 'hp', 'sta', 'regen', 'parry'];
 
@@ -62,13 +62,8 @@
       mail: ['Kolczuga', 'f', 3, 'Ciężka', '', { hp: 10, regen: -1 }, 'Tysiące kółek, ciężka, ale pewna.', 5, 7],
       plate: ['Napierśnik płytowy', 'm', 3, 'Ciężka', '', { hp: 14, regen: -2, sta: -3 }, 'Stalowa płyta na kaftanie.', 7, 9]
     },
-    pants: {
-      linen: ['Lniane portki', 'p', 0, 'Lekka', '', { sta: 1 }, 'Najprostsze, jasne.', 1, 0],
-      worn: ['Wełniane portki', 'p', 0, 'Lekka', '', { sta: 2 }, 'Z łatą na kolanie.', 1, 0],
-      leather: ['Skórzane spodnie', 'p', 1, 'Średnia', '', { hp: 2, sta: 2 }, 'Odporne, pasują do skórzni.', 2, 4],
-      quilt: ['Pikowane nogawice', 'p', 2, 'Średnia', '', { hp: 3, sta: 3 }, 'Do zbroi, miękkie jak kaftan.', 3, 4],
-      chausses: ['Nogawice kolcze', 'p', 3, 'Ciężka', '', { hp: 5, regen: -1 }, 'Kolczy pancerz na nogi.', 5, 6],
-      plate: ['Nagolenniki płytowe', 'p', 3, 'Ciężka', '', { hp: 6, regen: -2 }, 'Stalowe płyty na łydki i kolana.', 7, 8]
+    gloves: {
+      work: ['Rękawice bez palców', 'p', 0, 'Lekka', '', { sta: 1, parry: 1 }, 'Robocza skóra, obcięta przy palcach. Dłoń nie ślizga się na rękojeści.', 1, 0]
     },
     boots: {
       lapcie: ['Łapcie', 'p', 0, 'Lekka', '', { sta: 1 }, 'Plecione z łyka. Dla tych, których nie stać na skórę.', 1, 0],
@@ -107,10 +102,10 @@
   };
   // Zestawy: części to pary slot:podstawa.
   const SETS = [
-    { id: 'wedrowiec', name: 'Strój wędrowca', parts: { helm: 'hood', armor: 'tunic', pants: 'leather', weapon: 'staff', boots: 'boots' }, b2: { regen: 1 }, b4: { sta: 3, parry: 3 } },
-    { id: 'zboj', name: 'Zbójnicki ekwipunek', parts: { helm: 'cap', armor: 'leather', pants: 'leather', weapon: 'club', left: 'round', boots: 'boots' }, b2: { str: 1 }, b4: { str: 3, regen: -1 } },
-    { id: 'straz', name: 'Straż Dobromira', parts: { helm: 'nasal', armor: 'mail', pants: 'chausses', weapon: 'sword', left: 'heater', boots: 'riding' }, b2: { hp: 4 }, b4: { hp: 10, parry: 5 } },
-    { id: 'zakon', name: 'Rycerz zakonny', parts: { helm: 'great', armor: 'plate', pants: 'plate', weapon: 'great', boots: 'steel' }, b2: { hp: 4 }, b4: { hp: 12, str: 2 } }
+    { id: 'wedrowiec', name: 'Strój wędrowca', parts: { helm: 'hood', armor: 'tunic', weapon: 'staff', boots: 'boots' }, b2: { regen: 1 }, b4: { sta: 3, parry: 3 } },
+    { id: 'zboj', name: 'Zbójnicki ekwipunek', parts: { helm: 'cap', armor: 'leather', gloves: 'work', weapon: 'club', left: 'round', boots: 'boots' }, b2: { str: 1 }, b4: { str: 3, regen: -1 } },
+    { id: 'straz', name: 'Straż Dobromira', parts: { helm: 'nasal', armor: 'mail', weapon: 'sword', left: 'heater', boots: 'riding' }, b2: { hp: 4 }, b4: { hp: 10, parry: 5 } },
+    { id: 'zakon', name: 'Rycerz zakonny', parts: { helm: 'great', armor: 'plate', weapon: 'great', boots: 'steel' }, b2: { hp: 4 }, b4: { hp: 12, str: 2 } }
   ];
   const ADJ = { worn: ['Zużyty', 'Zużyta', 'Zużyte', 'Zużyte'], good: ['Dobry', 'Dobra', 'Dobre', 'Dobre'], master: ['Mistrzowski', 'Mistrzowska', 'Mistrzowskie', 'Mistrzowskie'] };
   const GI = { m: 0, f: 1, n: 2, p: 3 };
@@ -242,8 +237,8 @@
   const bagFree = () => cap() - bagCount();
   const jukiUsed = () => used(jukiList());
   const jukiFree = () => JUKI_SLOTS - jukiUsed();
-  const stackable = i => !!i && (i.kind === 'food' || i.kind === 'potion');
-  const sameStack = (a, b) => a.kind === b.kind && (a.kind === 'food' ? a.food === b.food : a.potion === b.potion);
+  const stackable = i => !!i && (i.kind === 'food' || i.kind === 'potion' || i.kind === 'mat');
+  const sameStack = (a, b) => a.kind === b.kind && (a.kind === 'food' ? a.food === b.food : a.kind === 'mat' ? a.mat === b.mat : a.potion === b.potion);
   const listOf = w => w === 'juki' ? jukiList() : S.p.bag;
   const capOf = w => w === 'juki' ? JUKI_SLOTS : cap();
   const whereIs = it => S.p.bag.includes(it) ? 'bag' : jukiList().includes(it) ? 'juki' : '';
@@ -381,6 +376,32 @@
     }
     return n - left;
   }
+  /* ── Materiały do ulepszeń (v66, design/MISJE-WSI.md sekcja 2) ──── */
+  const MAT = {
+    plotno: ['Płótno', 'Na podszewki, tuniki i owijki. Daje je rozebrane ubranie po zbójach, sprzedaje je Anna.'],
+    skora: ['Skóra', 'Na rękojeści, obicia i buty. Z wilków, niedźwiedzia i polowań, sprzedaje ją Bartosz.'],
+    zelazo: ['Żelazo', 'Na ostrza, groty i okucia. Gniewosz odzyska je z broni i hełmów po zbójach.'],
+    mosiadz: ['Mosiądz', 'Na klamry i ozdobne okucia. Rzadki: czasem mają go zbóje, wozi go też Kupiec Wojciech.'],
+    stal: ['Stal', 'Na najlepsze ostrza. W Brzezinach prawie jej nie ma.']
+  };
+  const matItem = (k, qty = 1) => ({ kind: 'mat', mat: k, name: MAT[k][0], qty, rarity: 0, desc: MAT[k][1] });
+  // Ile sztuk masz w sakwie i jukach razem. Rzemieślnik bierze z obu, także gdy Chaber stoi dalej.
+  const countMat = (k, p = S.p) => [...(p.bag || []), ...(p.juki || [])].reduce((n, i) => n + (i && i.kind === 'mat' && i.mat === k ? i.qty : 0), 0);
+  // Wkłada materiał do juk (gdy Chaber obok) i sakwy, nadmiar zostawia na ziemi. Zwraca liczbę zabranych sztuk.
+  function addMat(k, qty = 1, naZiemie = true) {
+    const it = matItem(k, qty); let left = qty;
+    for (const w of horseNear() && !fighting() ? ['juki', 'bag'] : ['bag']) { const n = left > 0 ? room(w, it, left) : 0; if (n) left -= put(w, it, n); }
+    if (left && naZiemie) { map().drops.push({ x: hero().x, y: hero().y, item: matItem(k, left) }); log(MAT[k][0] + ' ×' + left + ' nie mieści się i zostaje na ziemi.', 'miss'); }
+    return qty - left;
+  }
+  function takeMat(k, n) {
+    let left = n;
+    for (const list of [jukiList(), S.p.bag]) for (let i = list.length - 1; i >= 0 && left > 0; i--) {
+      const it = list[i]; if (!it || it.kind !== 'mat' || it.mat !== k) continue;
+      const q = Math.min(left, it.qty); it.qty -= q; left -= q; if (it.qty <= 0) list.splice(i, 1);
+    }
+    return n - left;
+  }
   function eat(src, idx) {
     if (fighting()) return 'Nie w trakcie walki.';
     if (src === 'juki') { const w = jukiAccess(); if (w) return w; }
@@ -457,6 +478,7 @@
     const i = drop.item, q = i.qty || 1;
     if (i.kind === 'potion') { const n = addPotion(i.potion, q); if (!n) return 'Brak miejsca.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
     else if (i.kind === 'food') { const n = addFood(i.food, q); if (!n) return horseNear() ? 'Brak miejsca w jukach i sakwie.' : 'Sakwa jest pełna, a juki są przy Chabrze.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
+    else if (i.kind === 'mat') { const n = addMat(i.mat, q, false); if (!n) return 'Brak miejsca.'; if (n < q) { i.qty -= n; save(); return 'Zmieściło się ' + n + '.'; } }
     else if (i.kind === 'gold') S.p.gold += i.qty;
     else if (i.kind === 'quest') S.p.bag.push(i);
     else if (bagFree() > 0) S.p.bag.push(i);
@@ -510,6 +532,7 @@
   addBag = function (i) {
     if (i.kind === 'potion') { const n = addPotion(i.potion, i.qty || 1); if (n < (i.qty || 1)) map().drops.push({ x: hero().x, y: hero().y, item: potion(i.potion, (i.qty || 1) - n) }); return; }
     if (i.kind === 'food') { const n = addFood(i.food, i.qty || 1); if (n < (i.qty || 1)) map().drops.push({ x: hero().x, y: hero().y, item: foodItem(i.food, (i.qty || 1) - n) }); return; }
+    if (i.kind === 'mat') { addMat(i.mat, i.qty || 1); return; }
     if (i.kind === 'quest' || bagFree() > 0) S.p.bag.push(i);
     else if (horseNear() && !fighting() && jukiFree() > 0) jukiList().push(i);
     else map().drops.push({ x: hero().x, y: hero().y, item: i });
@@ -521,20 +544,21 @@
     if (i.kind === 'gold') return 'Monety ' + i.qty;
     if (i.kind === 'potion') return i.name + (i.qty > 1 ? ' ×' + i.qty : '') + '\nPrzywraca ' + POTGAIN[i.potion] + ' ' + { hp: 'życia', sta: 'staminy', power: 'mocy' }[i.potion] + '.';
     if (i.kind === 'food') return i.name + (i.qty > 1 ? ' ×' + i.qty : '') + '\n' + FOOD[i.food][1];
+    if (i.kind === 'mat') return i.name + (i.qty > 1 ? ' ×' + i.qty : '') + '\n' + MAT[i.mat][1];
     const st = Object.entries(i.stats || {}).map(([k, v]) => (STAT[k] || k) + ': ' + (v > 0 ? '+' : '') + v + (k === 'parry' ? '%' : ''));
     return i.name + '\n' + RAR5[i.rarity || 0] + ' · ' + (KINDNAME[i.slot] || '') + (st.length ? '\n' + st.join('\n') : '');
   };
   // Stary generator zwraca teraz przedmiot z arsenału.
   gear = function (slot) { return gear40(SLOTS40.includes(slot) ? slot : 'weapon', 2); };
 
-  // Łup zależny od rodzaju wroga.
+  // Łup zależny od rodzaju wroga. Nowe typy (bandy-v66.js) mają swój łup w polu `lup`.
   const LOOT = {
-    'Leśny napastnik': { gold: [2, 5], gear: 45, pool: ['weapon:club', 'weapon:dagger', 'weapon:hatchet', 'helm:cap', 'helm:hood', 'armor:shirt', 'armor:leather', 'pants:linen', 'pants:leather', 'boots:lapcie', 'boots:boots', 'left:round', 'left:buckler'], potion: 30, food: ['roast', 25] },
-    'Oskrzydlający': { gold: [3, 6], gear: 45, pool: ['weapon:short', 'weapon:dagger', 'weapon:hatchet', 'helm:hood', 'armor:tunic', 'armor:leather', 'pants:worn', 'pants:leather', 'boots:shoes', 'boots:riding', 'left:buckler'], potion: 30, food: ['ration', 20] },
-    'Włócznik': { gold: [4, 8], gear: 50, pool: ['weapon:spear', 'weapon:staff', 'helm:nasal', 'helm:coif', 'armor:gambeson', 'pants:quilt', 'boots:boots', 'boots:fur', 'left:kite'], potion: 30, food: ['ration', 20] },
-    'Zbójca kościelny': { gold: [3, 7], gear: 45, pool: ['weapon:mace', 'weapon:club', 'helm:coif', 'helm:cap', 'armor:gambeson', 'armor:leather', 'pants:leather', 'pants:quilt', 'boots:boots', 'left:round', 'left:kite'], potion: 30, food: ['roast', 25] },
-    'Wygłodniały wilk': { gold: [0, 0], gear: 0, pool: [], potion: 0, food: ['meat', 75] },
-    'Brunon Żelazny': { gold: [15, 25], gear: 100, pool: ['armor:leather', 'helm:nasal', 'boots:boots', 'pants:leather', 'left:round'], potion: 100, food: ['roast', 60], uniq: 'maul' }
+    'Leśny napastnik': { gold: [2, 5], gear: 45, pool: ['weapon:club', 'weapon:dagger', 'weapon:hatchet', 'helm:cap', 'helm:hood', 'armor:shirt', 'armor:leather', 'gloves:work', 'boots:lapcie', 'boots:boots', 'left:round', 'left:buckler'], potion: 30, food: ['roast', 25], mat: [['plotno', 45, 1], ['zelazo', 20, 1]] },
+    'Oskrzydlający': { gold: [3, 6], gear: 45, pool: ['weapon:short', 'weapon:dagger', 'weapon:hatchet', 'helm:hood', 'armor:tunic', 'armor:leather', 'gloves:work', 'boots:shoes', 'boots:riding', 'left:buckler'], potion: 30, food: ['ration', 20], mat: [['plotno', 45, 1], ['skora', 20, 1], ['mosiadz', 5, 1]] },
+    'Włócznik': { gold: [4, 8], gear: 50, pool: ['weapon:spear', 'weapon:staff', 'helm:nasal', 'helm:coif', 'armor:gambeson', 'gloves:work', 'boots:boots', 'boots:fur', 'left:kite'], potion: 30, food: ['ration', 20], mat: [['plotno', 45, 1], ['zelazo', 25, 1], ['mosiadz', 8, 1]] },
+    'Zbójca kościelny': { gold: [3, 7], gear: 45, pool: ['weapon:mace', 'weapon:club', 'helm:coif', 'helm:cap', 'armor:gambeson', 'armor:leather', 'gloves:work', 'boots:boots', 'left:round', 'left:kite'], potion: 30, food: ['roast', 25], mat: [['plotno', 45, 1], ['zelazo', 20, 1], ['mosiadz', 5, 1]] },
+    'Wygłodniały wilk': { gold: [0, 0], gear: 0, pool: [], potion: 0, food: ['meat', 75], mat: [['skora', 60, 1]] },
+    'Brunon Żelazny': { gold: [15, 25], gear: 100, pool: ['armor:leather', 'helm:nasal', 'boots:boots', 'gloves:work', 'left:round'], potion: 100, food: ['roast', 60], uniq: 'maul', mat: [['stal', 100, 1], ['mosiadz', 100, 1]] }
   };
   const tierFor = lvl => lvl <= 1 ? 1 : lvl === 2 ? 2 : 3;
   const _defeat = defeat;
@@ -546,16 +570,18 @@
     // Usuń stary łup (złoto + mikstura/losowy przedmiot), zostaw kielich.
     const extra = m.drops.splice(had).filter(d => d.item.kind === 'quest');
     m.drops.push(...extra);
-    const t = TYPES[e.type] || {}, L = LOOT[t.name] || LOOT['Leśny napastnik'];
+    const t = TYPES[e.type] || {}, L = LOOT[t.name] || t.lup || LOOT['Leśny napastnik'];
     const at = it => m.drops.push({ x: e.x, y: e.y, item: it });
     const g = L.gold[1] ? rng(L.gold[0], L.gold[1]) : 0;
     if (g) at({ kind: 'gold', name: 'Monety', qty: g });
     if (L.uniq && !S.flags['uniq_' + L.uniq]) { S.flags['uniq_' + L.uniq] = true; at(makeUnique(L.uniq)); log('Brunon upuszcza swój maul. Leży w worku obok kielicha.', 'hit'); }
     if (L.pool.length && r100() < L.gear) at(roll(L.pool, tierFor(e.level || 1)));
-    if (r100() < 6 && t.name !== 'Wygłodniały wilk') at(roll(['belt:leather', 'belt:soldier', 'belt:rope'], tierFor(e.level || 1)));
-    if (r100() < 5 && t.name !== 'Wygłodniały wilk') at(roll(['ring:copper', 'ring:amber', 'ring:sapphire'], tierFor(e.level || 1)));
+    const zwierz = t.beast || t.name === 'Wygłodniały wilk';
+    if (r100() < 6 && !zwierz) at(roll(['belt:leather', 'belt:soldier', 'belt:rope'], tierFor(e.level || 1)));
+    if (r100() < 5 && !zwierz) at(roll(['ring:copper', 'ring:amber', 'ring:sapphire'], tierFor(e.level || 1)));
     if (r100() < L.potion) at(potion(pick(['hp', 'hp', 'sta']), 1));
-    if (L.food && r100() < L.food[1]) at(foodItem(L.food[0], 1));
+    if (L.food && r100() < L.food[1]) at(foodItem(L.food[0], L.food[2] || 1));
+    for (const [k, szansa, ile] of L.mat || []) if (r100() < szansa) at(matItem(k, ile));
   };
   // Nagroda od księdza: Buzdygan Proboszcza.
   const _complete = completeQuest;
@@ -587,14 +613,13 @@
     'Miecz treningowy': () => make('weapon', 'short', { name: 'Miecz treningowy', stats: null, lvl: 1, str: 0, rarity: 0, desc: 'Tępy miecz do ćwiczeń, z którym zaczynał każdy giermek Dobromira.' }),
     'Wysłużony miecz Dobromira': () => make('weapon', 'sword', { name: 'Wysłużony miecz Dobromira', lvl: 1, str: 0, rarity: 1, desc: 'Ostatni dar mistrza. Wyszczerbiony, ale trzyma linię.' }),
     'Łatany kaftan': () => make('armor', 'tunic', { name: 'Łatana tunika', lvl: 1, str: 0, rarity: 0, desc: 'Wełna z łatą na piersi. Trochę grzeje, mało chroni.' }),
-    'Znoszone spodnie': () => make('pants', 'worn', { name: 'Znoszone portki', lvl: 1, str: 0, rarity: 0 }),
     'Miecz Dobromira': () => makeUnique('sword_d'),
     'Hełm weterana': () => make('helm', 'nasal', { name: 'Hełm weterana', lvl: 1, str: 0, rarity: 1 }),
     'Stara zbroja': () => make('armor', 'mail', { name: 'Stara zbroja', lvl: 1, str: 0, rarity: 1 })
   };
   // Stałe statystyki przedmiotów startowych (balans jak przed v40).
-  const LEGACY_STATS = { 'Miecz treningowy': { str: 1 }, 'Wysłużony miecz Dobromira': { str: 2, parry: 2 }, 'Łatana tunika': { hp: 1 }, 'Znoszone portki': { sta: 1 } };
-  const BYRAR = { weapon: ['club', 'short', 'sword', 'mace', 'axe'], left: ['buckler', 'round', 'kite', 'heater', 'heater'], helm: ['hood', 'cap', 'nasal', 'kettle', 'great'], armor: ['shirt', 'leather', 'gambeson', 'mail', 'plate'], pants: ['linen', 'leather', 'quilt', 'chausses', 'plate'], ring: ['copper', 'amber', 'sapphire', 'gold', 'gold'] };
+  const LEGACY_STATS = { 'Miecz treningowy': { str: 1 }, 'Wysłużony miecz Dobromira': { str: 2, parry: 2 }, 'Łatana tunika': { hp: 1 } };
+  const BYRAR = { weapon: ['club', 'short', 'sword', 'mace', 'axe'], left: ['buckler', 'round', 'kite', 'heater', 'heater'], helm: ['hood', 'cap', 'nasal', 'kettle', 'great'], armor: ['shirt', 'leather', 'gambeson', 'mail', 'plate'], ring: ['copper', 'amber', 'sapphire', 'gold', 'gold'] };
   function convert(it, keepStats) {
     if (!it || it.v40 || it.kind !== 'gear') return it;
     let n = null;
@@ -602,9 +627,38 @@
     else if (BYRAR[it.slot]) n = make(it.slot, BYRAR[it.slot][Math.max(0, Math.min(4, it.rarity || 0))], { lvl: 1, str: 0 });
     return n;
   }
+  // v67: slotu „Nogi” nie ma, buty decydują o spodniach (design/giermek/karta/WARSTWY.md). Spodnie ze starych zapisów
+  // stają się butami z tymi samymi cechami, a założone razem z butami dodają swoje cechy do butów.
+  const SPODNIE = { linen: 'lapcie', worn: 'shoes', leather: 'boots', quilt: 'fur', chausses: 'steel', plate: 'steel' };
+  const PORTKI = 'Znoszone portki i trzewiki';
+  const startowe = it => /^Znoszone (portki|spodnie)$/.test(it.name);
+  function zeSpodni(it) {
+    if (!it || it.kind !== 'gear' || it.slot !== 'pants') return it;
+    const base = it.v40 ? SPODNIE[it.base] || 'shoes' : startowe(it) ? 'shoes' : ['lapcie', 'boots', 'fur', 'steel', 'steel'][it.rarity || 0] || 'shoes';
+    const o = { q: it.q, aff: it.aff, lvl: it.lvl || 1, str: it.str || 0, rarity: it.rarity || 0 };
+    if (startowe(it)) Object.assign(o, { name: PORTKI, desc: 'Wełniane portki z łatą na kolanie i zwykłe skórzane trzewiki.' });
+    const n = make('boots', base, o);
+    if (it.v40) n.stats = { ...it.stats };
+    else if (startowe(it)) n.stats = { sta: 1 };
+    if (it.cudzy) n.cudzy = it.cudzy;
+    return n;
+  }
+  function bezSpodni(p, isMaster) {
+    for (const l of [p.bag, p.juki]) if (Array.isArray(l)) l.forEach((it, i) => { if (it && it.slot === 'pants') l[i] = zeSpodni(it); });
+    const s = p.eq.pants, b = p.eq.boots;
+    if (!('pants' in p.eq)) return;
+    delete p.eq.pants;
+    if (!s) return;
+    const n = zeSpodni(s);
+    if (!b) { p.eq.boots = n; if (!p.v40 && !isMaster) n.stats.sta = (n.stats.sta || 0) + CAT.boots.shoes[5].sta; return; } // zapis sprzed v40 dostawał trzewiki osobno
+    b.stats = { ...b.stats };
+    for (const [k, v] of Object.entries(n.stats)) b.stats[k] = (b.stats[k] || 0) + v;
+    if (startowe(s) && b.name === CAT.boots.shoes[0]) Object.assign(b, { name: PORTKI, desc: n.desc });
+  }
   function fix(p, isMaster) {
     if (!p) return p;
     if (!p.eq) p.eq = {};
+    bezSpodni(p, isMaster);
     for (const k of Object.keys(p.eq)) {
       const it = p.eq[k];
       if (!it || it.v40) continue;
@@ -644,7 +698,10 @@
     if (!Array.isArray(st.p.juki)) migrateJuki(st);
     if (st.master) fix(st.master, true);
     if (!st.flags) st.flags = {};
-    for (const m of Object.values(st.maps || {})) for (const d of (m.drops || [])) if (d.item && d.item.kind === 'gear' && !d.item.v40) d.item = convert(d.item) || d.item;
+    for (const m of Object.values(st.maps || {})) for (const d of (m.drops || [])) {
+      d.item = zeSpodni(d.item);
+      if (d.item && d.item.kind === 'gear' && !d.item.v40) d.item = convert(d.item) || d.item;
+    }
     return st;
   }
   Hooks.wrap('upgradeState33', function (_up, st) { const r = _up(st); fixState(st); return r; });
@@ -663,6 +720,7 @@
     beltCap, bagCount, bagFree, addPotion, toBelt, fromBelt, drink,
     horseNear, jukiAccess, jukiList, jukiQty, jukiUsed, jukiFree, room, put, listOf, whereIs, inTurn, moveItem,
     addFood, takeFood, countFood, foodIn, eat, foodItem,
+    MAT, matItem, addMat, takeMat, countMat,
     canWear, wear, unwear, take, discard, gearLock, dropsHere, reach, fix, fixState,
     onGold: null, onLoot: null
   };

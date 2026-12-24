@@ -132,7 +132,7 @@
     if (!who || Math.abs(who.x - a.x) + Math.abs(who.y - a.y) > 1) return _talk(n);
     const r = Z();
     // Kupiec: wstążka, dopóki jej nie kupiono (żelazo dla Gniewosza ma pierwszeństwo, rodzina-v50.js).
-    if (who.id === 'merchant' && mozna(r) && !r.wstazka && !(r.zbroja === 1 && r.zelazo < 3)) return kupiec(who, n);
+    if (who.id === 'merchant' && mozna(r) && !r.wstazka && !(r.zbroja === 1 && r.zelazo + Items40.countMat('zelazo') < 3)) return kupiec(who, n);
     return _talk(n);
   };
 

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Mapa lokalna</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Alegreya+Sans:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+.th{--bg:#2a2017;--ln:#8a6a32;--ln2:#b8995e;--pan:#efe4cb;--pan2:#e6d8b8;--pan3:#d8c7a3;--b1:#f3e2b8;--b2:#c9a364;--btx:#2a1d12;--tx:#2a1d12;--mut:#6a553a;--ic:#7a5a26;--nowe:#3f7a35;--toku:#a8791a;--usl:#6d685c;--wyj:#2b5f9a;--teren:none}
+.th.ciemny{--bg:#070504;--ln:#c9a463;--ln2:#6f5839;--pan:#1b1410;--pan2:#231a14;--pan3:#2d2219;--b1:#e9cf98;--b2:#9a7440;--btx:#1b130c;--tx:#efe3c6;--mut:#b9a27c;--ic:#d1b072;--nowe:#6fbf68;--toku:#e0b23a;--usl:#9d968a;--wyj:#6ea0e0;--teren:brightness(.78) saturate(.85)}
+.notch{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.fog{-webkit-mask-image:url(/_blob/6edaf82fc9566c04fb186fc95ca76b9a);mask-image:url(/_blob/6edaf82fc9566c04fb186fc95ca76b9a);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.pin{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pin i{display:flex;align-items:center;justify-content:center;width:18px;height:18px;font:800 12px/1 'Alegreya Sans',sans-serif;font-style:normal;color:#fff;border:2px solid var(--pan);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.pin.nowe i{background:var(--nowe);border-radius:50%}.pin.toku i{background:var(--toku);transform:rotate(45deg)}.pin.toku i b{transform:rotate(-45deg)}.pin.usl i{background:var(--usl);width:14px;height:14px}
+.pin.wyj i{background:var(--wyj);width:16px;height:16px;clip-path:polygon(50% 0,100% 100%,0 100%);border:0}
+.pin.r90 i{transform:rotate(90deg)}.pin.r180 i{transform:rotate(180deg)}.pin.r270 i{transform:rotate(270deg)}
+.pin.sel i{outline:2px solid var(--ln);outline-offset:3px}
+.hero{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff6dc;border:3px solid #a93a2b;box-shadow:0 0 0 6px rgba(255,240,190,.45)}
+.lbl{position:absolute;transform:translate(-50%,-50%);font:700 10px/1 'Cinzel',serif;letter-spacing:.06em;color:#2a1d12;background:rgba(243,232,205,.86);padding:2px 4px;white-space:nowrap;pointer-events:none}
+.leg{display:flex;align-items:center;gap:6px;border:0;background:none;padding:2px 0;font:500 11px/1.1 'Alegreya Sans',sans-serif;color:var(--tx);cursor:pointer;text-align:left}.leg.off{opacity:.38}
+.sym{width:9px;height:9px;flex:none}.sym.nowe{background:var(--nowe);border-radius:50%}.sym.toku{background:var(--toku);transform:rotate(45deg) scale(.85)}.sym.usl{background:var(--usl)}.sym.wyj{background:var(--wyj);clip-path:polygon(50% 0,100% 100%,0 100%)}.sym.nazwy{border:1px solid var(--ln);background:var(--pan)}
+.chip{font:700 11px/1 'Alegreya Sans',sans-serif;padding:0 10px;height:30px;border:1px solid var(--ln2);background:var(--pan2);color:var(--mut);cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip.on{background:linear-gradient(var(--b1),var(--b2));color:var(--btx);border-color:var(--ln)}
+.btn{font:700 13px/1 'Alegreya Sans',sans-serif;height:40px;padding:0 14px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--tx);background:var(--pan2);border:2px solid var(--ln2);cursor:pointer}
+.btn.p{background:linear-gradient(var(--b1),var(--b2));color:var(--btx);border-color:var(--ln)}
+@media (prefers-reduced-motion:no-preference){.hero{animation:pul 1.6s ease-in-out infinite}}
+@keyframes pul{50%{box-shadow:0 0 0 10px rgba(255,240,190,.15)}}
+</style>
+</helmet>
+<div class="th {{tema}}" style="width: 420px; height: 860px; position: relative; background: var(--bg); font-family: 'Alegreya Sans', sans-serif; color: var(--tx); overflow: hidden">
+<div class="notch" style="position: absolute; inset: 10px; background: var(--ln)">
+<div class="notch" style="position: absolute; inset: 1.5px; background: linear-gradient(var(--pan2), var(--pan))">
+<div class="notch" style="position: absolute; inset: 5px; border: 1px solid var(--ln2); pointer-events: none"></div>
+<div style="position: relative; padding: 16px 12px 12px; display: flex; flex-direction: column; gap: 10px; height: 100%; box-sizing: border-box">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 6px">
+<h1 style="margin: 0; font: 700 26px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase">Mapa</h1>
+<button aria-label="Zamknij" class="notch" style="width: 40px; height: 40px; border: 0; background: var(--ln); padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span class="notch" style="width: 37px; height: 37px; background: var(--pan2); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="var(--ln)" stroke-width="2.2"/></svg></span></button>
+</div>
+<div style="display: flex; border-bottom: 1px solid var(--ln2)">
+<span style="flex: 1; text-align: center; padding: 10px 0; font: 700 12px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; border-bottom: 3px solid var(--ln); margin-bottom: -1px">Mapa lokalna</span>
+<a href="Swiat.dc.html" style="flex: 1; text-align: center; padding: 10px 0; font: 700 12px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); text-decoration: none">Świat</a>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px; font-size: 13px; color: var(--mut)">
+<span><b style="color: var(--tx); font-size: 15px">Brzeziny</b> · Dzień 1 · 08:00, poranek</span>
+<a href="ZadaniaB.dc.html" style="color: var(--tx); font-weight: 700; text-decoration: underline dotted var(--ln); text-underline-offset: 3px">Zadania (3)</a>
+</div>
+<a href="ZadaniaB.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--ln2); background: color-mix(in srgb, var(--pan3) 45%, transparent); text-decoration: none; color: var(--tx)">
+<span style="width: 14px; height: 14px; background: var(--toku); transform: rotate(45deg); flex: none; border: 2px solid var(--pan)"></span>
+<span style="flex: 1; min-width: 0; font-size: 13px; line-height: 1.3"><b style="font-family: 'Cinzel', serif; font-size: 13px">Kielich i księga</b><br><span style="color: var(--mut)">Odbierz kielich Brunonowi. Las zbójców, 2 krainy stąd.</span></span>
+<span style="font: 800 11px/1 'Alegreya Sans', sans-serif; color: var(--mut); text-transform: uppercase; letter-spacing: .06em">Śledzisz</span>
+</a>
+<div style="position: relative; width: 384px; height: 384px; align-self: center; outline: 1px solid var(--ln2); outline-offset: 2px; overflow: hidden; background: var(--pan3)">
+<img src="/_blob/12c27d82467bd9ed5229800865654b19" alt="Teren Brzezin" style="position: absolute; inset: 0; width: 384px; height: 384px; image-rendering: pixelated; filter: var(--teren)">
+<div class="fog" style="position: absolute; inset: 0; background: repeating-linear-gradient(135deg, var(--pan2) 0 6px, var(--pan3) 6px 7px)"></div>
+<sc-if value="{{nazwy}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{lbls}}" as="l" hint-placeholder-count="6"><span class="lbl" style="left: {{l.x}}px; top: {{l.y}}px">{{l.t}}</span></sc-for>
+</sc-if>
+<div style="position: absolute; left: 116px; top: 324px; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 2px dashed var(--toku); border-radius: 50%; background: rgba(224,178,58,.12)"></div>
+<sc-for list="{{pins}}" as="p" hint-placeholder-count="10">
+<button class="pin {{p.k}} {{p.s}}" style="left: {{p.x}}px; top: {{p.y}}px" aria-label="{{p.n}}" onClick="{{p.pick}}"><i><b style="font-weight: 800">{{p.g}}</b></i></button>
+</sc-for>
+<div style="position: absolute; right: 6px; bottom: 6px; background: color-mix(in srgb, var(--pan) 85%, transparent); border: 1px solid var(--ln2); padding: 4px 8px; display: flex; flex-direction: column">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button class="leg {{c.on}}" onClick="{{c.tog}}" aria-pressed="{{c.pr}}"><span class="sym {{c.k}}"></span>{{c.t}}</button></sc-for>
+</div>
+<div class="hero" style="left: 164px; top: 196px"></div>
+<div style="position: absolute; left: 6px; top: 150px; display: flex; align-items: center; gap: 4px; background: var(--toku); color: #2a1d12; font: 800 11px/1 'Alegreya Sans', sans-serif; padding: 4px 7px 4px 4px; clip-path: polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)"><span style="padding-left: 8px">Do celu: zachód</span></div>
+</div>
+<div style="border: 1px solid var(--ln2); background: color-mix(in srgb, var(--pan3) 45%, transparent); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+<span style="font: 700 17px/1.2 'Cinzel', serif">{{sel.n}}</span>
+<span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: {{sel.col}}">{{sel.tag}}</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.4">{{sel.d}}</p>
+<div style="display: flex; gap: 8px">
+<sc-if value="{{sel.zad}}" hint-placeholder-val="{{ true }}"><a class="btn p" href="ZadaniaA.dc.html" style="flex: 1">Pokaż zadanie</a></sc-if>
+<sc-if value="{{sel.wyj}}" hint-placeholder-val="{{ false }}"><a class="btn p" href="Swiat.dc.html" style="flex: 1">Pokaż na mapie świata</a></sc-if>
+<sc-if value="{{sel.zad}}" hint-placeholder-val="{{ true }}"><button class="btn" style="flex: 1">Śledź na mapie</button></sc-if>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ciemny":{"editor":"boolean","default":false},"$preview":{"width":420,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = [
+      { id: 'bogdan', k: 'nowe', g: '!', x: 18, y: 23, n: 'Bogdan, karczmarz', tag: 'Nowe zadanie', d: 'Karczmarz szuka kogoś, kto zaniesie garnek gulaszu strażnikowi na wieży. Przykładowe zadanie.', zad: true },
+      { id: 'mateusz', k: 'toku', g: '!', x: 21, y: 11, n: 'Ksiądz Mateusz', tag: 'Zadanie w toku', d: 'Kielich i księga: odzyskaj kielich od Brunona w Lesie zbójców i wróć do kościoła.', zad: true },
+      { id: 'stach', k: 'toku', g: '?', x: 14, y: 40, n: 'Pola Stacha (nieodkryte)', tag: 'Cel w mgle', d: 'Stach mówił o dzikach, które ryją mu zboże na polach na południu wsi. Dokładne miejsce poznasz, gdy tam dojdziesz.', zad: true },
+      { id: 'gniewosz', k: 'usl', g: '', x: 29, y: 22, n: 'Gniewosz, kowal', tag: 'Usługi', d: 'Przekuwa oręż i naprawia zbroje.' },
+      { id: 'wojciech', k: 'usl', g: '', x: 26, y: 23, n: 'Kupiec Wojciech', tag: 'Usługi', d: 'Kupuje i sprzedaje. Stoi przy placu.' },
+      { id: 'marta', k: 'usl', g: '', x: 12, y: 15, n: 'Marta, zielarka', tag: 'Usługi', d: 'Mikstury i zioła.' },
+      { id: 'w1', k: 'wyj', g: '', r: 'r270', x: 1, y: 23, n: 'Kamienny zakręt', tag: 'Wyjście na zachód', d: 'Droga do Kamiennego zakrętu i dalej na Wilczy trakt.', wyj: true },
+      { id: 'w2', k: 'wyj', g: '', r: 'r90', x: 46, y: 23, n: 'Stary młyn', tag: 'Wyjście na wschód', d: 'Za mostem droga do młyna Rocha.', wyj: true },
+      { id: 'w3', k: 'wyj', g: '', r: 'r180', x: 23, y: 46, n: 'Południowe łąki', tag: 'Wyjście na południe', d: 'Łąki, pasterz i wędrowcy.', wyj: true },
+      { id: 'w4', k: 'wyj', g: '', x: 9, y: 1, n: 'Droga do stolicy', tag: 'Zamknięte', d: 'Brama zamknięta. Stolica będzie dalszym etapem.', wyj: true }
+    ];
+    const off = this.state.off || {};
+    const selId = this.state.sel || 'bogdan';
+    const col = { nowe: 'var(--nowe)', toku: 'var(--toku)', usl: 'var(--usl)', wyj: 'var(--wyj)' };
+    const pins = P.filter(p => !off[p.k]).map(p => ({ ...p, x: p.x * 8 + 4, y: p.y * 8 + 4, s: (p.id === selId ? 'sel ' : '') + (p.r || ''), pick: () => this.setState({ sel: p.id }) }));
+    const s = P.find(p => p.id === selId);
+    const tog = k => () => this.setState({ off: { ...off, [k]: !off[k] } });
+    const chips = [['nowe', 'Nowe'], ['toku', 'W toku'], ['usl', 'Usługi'], ['wyj', 'Wyjścia'], ['nazwy', 'Nazwy']].map(([k, t]) => ({ k, t, on: off[k] ? 'off' : '', pr: off[k] ? 'false' : 'true', tog: tog(k) }));
+    const L = [['Kościół', 22, 7], ['Zielarka', 12, 12], ['Karczma', 19, 19], ['Kuźnia', 30, 19], ['Łaźnia', 32, 25], ['Stajnia', 16, 30], ['Plac', 22, 26]];
+    return {
+      tema: this.props.ciemny ? 'ciemny' : '',
+      pins, chips, nazwy: !off.nazwy,
+      lbls: L.map(([t, x, y]) => ({ t, x: x * 8 + 4, y: y * 8 + 4 })),
+      sel: { ...s, col: col[s.k], zad: !!s.zad, wyj: !!s.wyj }
+    };
+  }
+}
+</script>
+</body>
+</html>

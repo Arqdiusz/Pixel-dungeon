@@ -1,17 +1,79 @@
 # CHANGELOG — Giermek / Ostatnia droga
 
-Format: `## vXX — opis (data lub status)`
+Format: `## v64.1 — Mapa: trzy zakładki i przejścia między nimi
+- Okno Mapa ma trzy zakładki: Mapa lokalna, Świat, Zadania.
+- Zadania: lista wszystkich zadań (zwinięte, Sława, ukończone), przy zadaniu „Pokaż na mapie świata” i „Pokaż na mapie lokalnej”.
+- Świat: zwijana lista zadań zostaje; przy zadaniu „Pokaż na mapie lokalnej” działa dla każdej znanej krainy.
+- Mapa lokalna: panel „Zadania w tej krainie” włączony od razu; podgląd innej krainy z przyciskiem „Wróć tam, gdzie jesteś”.
+
+## vXX — opis (data lub status)`
 Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie wgrane; 🔧 = w toku
 
 ---
 
-## v62.0 — Karta Dobromira w prologu, smukłe okna 🔧
+## v67.0 — Karta Dobromira w prologu, sloty Rękawice i Buty 🔧
+
+**Data:** 2026-12-24
+
+Do śmierci Dobromira Ekwipunek pokazuje jego sylwetkę (po wilkach ranną) i rzeczy: miecz, Tarczę Rodu, sztylet, hełm, zbroję, rękawice z karwaszami i nogawice kolcze z trzewikami, a także juki i księgę. Rzeczy mają te same premie co później u giermka, ale baza Dobromira jest o tyle niższa, więc razem ma dokładnie tyle co wcześniej. Sakwa giermka stoi niżej jako „Niesie Zbyszko”; pas z flaszkami w prologu jest nieczynny. Prowiant zjedzony w prologu leczy Dobromira, nie giermka. Po śmierci mistrza wraca Zbyszko ze swoimi rzeczami. W starszych zapisach z prologu Dobromir dostaje te rzeczy przy wczytaniu.
+
+Sloty ubioru zgodnie z ustaleniami karty giermka: Głowa, Tors, Rękawice, Buty. Slotu Nogi już nie ma, bo buty są razem ze spodniami. Zbyszko zaczyna w „Znoszonych portkach i trzewikach”, a rękawice bez palców wypadają ze zbójów, dają staminę i parowanie i widać je na postaci. Spodnie ze starych zapisów przechodzą w buty z tymi samymi cechami, a założone dodają swoje cechy do noszonych butów. Zestawy i rozbiórka u rzemieślników są dostosowane.
+
+Karta przedmiotu C działa też dla rzeczy Dobromira, tylko do oglądania.
+
+Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szerokości), zakładki w wierszu tytułu, krótsze i niższe wiersze ataków. Przyciski na szerokość napisu. W pionie niższe kafle cech i ataków.
+
+---
+
+## v66.0 — Materiały, rozbiórka u rzemieślników i bandy w lasach ✅
+
+**Data:** 2026-12-24
+
+- Pięć materiałów: płótno, skóra, żelazo, mosiądz, stal. Leżą w sakwie i jukach w stosach po 5, mają własne ikony i grupę „Materiały” w filtrze sakwy. Wypadają z wrogów.
+- Rozbiórka po 2 monety za rzecz: Gniewosz (metal), Anna (płótno), Bartosz (skóra). Można rozebrać jedną rzecz albo wszystko naraz. Założonych i unikatowych rzeczy nikt nie rozbierze.
+- Handel materiałami: Anna, Bartosz i Kupiec Wojciech mają zapas na dany dzień. Gniewosz, Anna i Bartosz skupują.
+- „Dopasuj do mnie”: rzemieślnik usuwa karę −20% z cudzej rzeczy (broń i tarcza 5 monet, strój 10 monet i 1 materiał).
+- Skóry z polowania i żelazo od Wojciecha są teraz materiałami (stare skóry przechodzą do juk). Zadanie rodziny z łaźni liczy oba.
+- Zbóje z Kruczego Jaru: 10 nowych typów, banda od 2 do 5 osób, siłą dobrana do samotnego giermka. Pojawiają się losowo w lesie i na traktach, tak jak wilki i niedźwiedź. Komunikat uprzedza, ilu ich jest. Wszyscy mają własne karty, portrety i ludziki na mapie (`design/wrogowie/BANDA-LESNA.md`).
+- Poprawka: wilki i niedźwiedź na pasku kolejki walki nie mają już ludzkich twarzy.
+
+## v65.0 — Nowa karta przedmiotu i wygodniejszy Ekwipunek ✅
+
+**Data:** 2026-12-24
+
+- Karta przedmiotu „C Szuflada” (projekt `design/eq-karty/`, wybór Arka): mała karta wysuwa się od dołu Ekwipunku, a giermek, sloty i pasek cech zostają widoczne. Slot, w który trafi rzecz, mruga, a pasek cech pokazuje zmianę (np. Siła 6 → 7). Dotknięcie innej rzeczy od razu podmienia kartę.
+- „Więcej” otwiera pełną kartę pod zakładkami: duży obraz (broń po skosie), nazwa, rodzaj i rzadkość, wymagania i waga, cechy z różnicą do założonej rzeczy, „Po założeniu”, opis i zestaw. Przy założonej rzeczy jest „Lepsze w sakwie i jukach”: przy każdej cesze widać rzecz, która ją podniesie. Ten sam układ ma broń, strój, jadło, mikstury i przedmioty fabularne.
+- Ekwipunek: pasek cech pod zakładkami, zielona strzałka na slocie, gdy w sakwie albo jukach leży coś lepszego, lista „Zamień na…” z „Załóż” jednym dotknięciem, filtr sakwy i juk (Wszystko, Oręż i strój, Mikstury, Jadło), większe sloty i ikony.
+- Przedmiot fabularny: przycisk „Pokaż zadanie” otwiera zakładkę Zadania na mapie z rozwiniętym zadaniem, a przycisk „Wróć do ekwipunku” prowadzi z powrotem.
+- Okna z zakładkami (Postać, Ekwipunek, Chaber, Mapa) bez dużego tytułu: zakładki stoją na górze obok krzyżyka i zostają widoczne przy przewijaniu.
+- Pliki: `assets/js/inventory/karta-v65.js`, `assets/css/karta-v65.css` (ładowane po `eq-v40.js` i `mapa-v64.js`). Logika przedmiotów bez zmian.
+
+## v64.0 — Nowa mapa i zadania na mapie ✅
 
 **Data:** 2026-12-23
 
-Do śmierci Dobromira Ekwipunek pokazuje jego sylwetkę (po wilkach ranną) i rzeczy: miecz, Tarczę Rodu, sztylet, hełm, zbroję, nogawice kolcze i trzewiki, a także juki i księgę. Rzeczy mają te same premie co później u giermka, ale baza Dobromira jest o tyle niższa, więc razem ma dokładnie tyle co wcześniej. Sakwa giermka stoi niżej jako „Niesie Zbyszko”; pas z flaszkami w prologu jest nieczynny. Prowiant zjedzony w prologu leczy Dobromira, nie giermka. Po śmierci mistrza wraca Zbyszko ze swoimi rzeczami. W starszych zapisach z prologu Dobromir dostaje te rzeczy przy wczytaniu.
+- Okno Mapa od nowa (projekt `design/mapa-zadania/`, wybór Arka: wariant B w pionie, C w poziomie). Plik `assets/js/ui/mapa-v64.js`, style `assets/css/mapa-v64.css`, kolory `--mp-…` w `theme.css`.
+- Mapa lokalna pokazuje prawdziwy teren krainy pomniejszony 4 razy, z mgłą nad nieodkrytym terenem (dawne odkrycia `S.world.explored`), podpisami budynków i znacznikami jak nad NPC: zielony = coś nowego, żółty = zadanie w toku, szary = usługi. Wyjście prowadzące do celu zadania w innej krainie ma żółty znak „Do celu”. Delikatna legenda w rogu mapy ukrywa i pokazuje grupy.
+- Świat: krainy jako wyspy z ich terenu połączone drogami. Odwiedzone są w kolorze, znane tylko z rozmów w sepii, a stolica ma zarys „Zamknięte”. Cele zadań mają numerowane znaczniki, a wybrane zadanie pokazuje trasę.
+- Zadania na mapie świata: w pionie zwijany panel na mapie, w poziomie kolumna obok. Wszystkie wiersze są zwinięte i rozwija się tylko dotknięty albo ten, do którego przeszło się ze znacznika. Dziennik zadań otwiera to samo okno.
+- Cel zadania jako punkt: NPC pasujący do treści etapu na mapie z `znak`, Brunon dla kielicha albo nowe opcjonalne pole etapu `cel: { map, x, y }`.
 
-Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szerokości), zakładki w wierszu tytułu, krótsze i niższe wiersze ataków. Przyciski na szerokość napisu. W pionie niższe kafle cech i ataków.
+## v63.0 — Nowe ludziki, zwierzęta i krainy ✅
+
+**Data:** 2026-12-23
+
+- Bohater, NPC, wrogowie, konie i zwierzęta na mapie narysowane od nowa: smukłe pikselowe ludziki z chodem w czterech klatkach. Pod bohaterem miękka poświata zamiast kwadratu.
+- Znacznik nad głową NPC, który coś dla gracza ma: zielony to coś nowego, żółty to zadanie w toku, szary to usługi.
+- Las, Leśna strażnica, Stary młyn, Południowe łąki i zasadzka w obozie w wyglądzie wsi: rzeka, jezioro, pola, sad, palisada i namioty, płonące ogniska, obracające się koło młyńskie, zwierzęta w tle. Rozmiar map i przejścia bez zmian, stare zapisy przechodzą same.
+- Gra łowiecka: nowe tło i zasłony, zwierzęta te same co na mapie, a część z nich przebiega przez polanę.
+
+---
+
+## v61.6 — Zbieranie z dwóch pól ✅
+
+**Data:** 2026-12-23
+
+Znacznik z listkiem pojawia się nad każdą rośliną, którą można dziś zebrać lub kupić, już z odległości dwóch pól: w lesie, na łąkach i we wsi. Z tej samej odległości działa przycisk „zbierz” i dotknięcie rośliny; łowiska działają tak samo. Podskakuje znacznik tej rośliny, którą weźmie przycisk. Obrane krzaki nie mają znacznika. Przez ścianę ani płot sięgnąć się nie da. Projekt nowych ludzików, zwierząt i znaczników NPC: `design/ludziki/` (jeszcze nie w grze).
 
 ---
 

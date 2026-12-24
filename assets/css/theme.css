@@ -681,6 +681,8 @@ html.ciemny{color-scheme:dark;
 --pg-giermek-skora:#e8bb92;--pg-giermek-wlosy:#6b4528;
 /* v57: styl UI Złota kuta (zlota-v57.css/js): złote linie, przyciski, tła okien, poświata */
 --zk-ln:#8a6a32;--zk-ln2:#b8995e;--zk-pan:#efe4cb;--zk-pan2:#e6d8b8;--zk-pan3:#d8c7a3;--zk-b1:#f3e2b8;--zk-b2:#c9a364;--zk-btx:#2a1d12;--zk-glow:#fff6dc;--zk-sh:#5a4020;--zk-tx:#2a1d12;--zk-mut:#6a553a;--zk-ic:#7a5a26;--zk-hi:rgba(255,255,255,.35);--zk-lo:rgba(0,0,0,.25);
+/* v64: mapa (mapa-v64.js/css): znaczniki nowe / w toku / usługi / wyjścia, wrogowie, ludzie */
+--mp-nowe:#3f7a35;--mp-toku:#a8791a;--mp-usl:#6d685c;--mp-wyj:#2b5f9a;--mp-wrog:#9a2c22;--mp-lud:#4e5f78;--mp-ty:#a93a2b;--mp-ty2:#fff6dc;--mp-znak:#fff;--mp-cel-tx:#2a1d12;--mp-etykieta:#f3e8cdde;--mp-cien:#0000007a;
 --mapa-wyjscie:#d9b55a;--mapa-worek:#a8844f;--mapa-kontur:#2a1d12;--mapa-npc:#24518a;--mapa-wrog:#9a2c22;--mapa-boss:#8a5d0c;--mapa-kon:#5f4a33;--mapa-ty:#8e2b20;--mapa-ty-kontur:#fbf1dc;
 /* v48: grafiki z kroku 2 (postacie-v48.js, Kolor('--pg-…')). Grafika świata nie zmienia się z motywem, więc ciemny motyw ich nie nadpisuje (wartość ciemna = jasna). */
 --pg-atrament:#3b2a1e;--pg-bogna-a-gorset:#3e2018;--pg-bogna-a-pas:#2a1d14;--pg-bogna-a-suknia:#7a3a2c;--pg-bogna-skora:#e3b48e;--pg-bogna-wlosy:#4a3020;--pg-but-czerwien:#9a3b2f;--pg-chlop-skora:#c99470;
@@ -690,6 +692,52 @@ html.ciemny{color-scheme:dark;
 --pg-olek-skora:#e8bb92;--pg-perg:#eadcb9;--pg-pieczec:#9a2c22;--pg-rod-oczy:#5b6e78;--pg-rzemien:#6b4426;--pg-skora-braz:#7a4d2a;--pg-skorzany:#6b4a2e;--pg-slomka:#d9b964;
 --pg-stach-a-odzienie:#d8ccab;--pg-stach-a-wlosy:#8a8478;--pg-stal:#b9c2c6;--pg-stal-j:#e4eaec;--pg-trawa-j:#648d47;--pg-usta:#a9534a;--pg-usta2:#c0605a;--pg-wilk:#8f8c86;
 --pg-wilk-d:#5e5b57;--pg-wilk-j:#c9c5bb;--pg-zelazo:#8b8f8a;--pg-zelazo-d:#5d625f;--pg-ziemia:#6b4f33;--pg-ziemia-j:#93744e;--pg-ziemia2:#7d5e3e;--pg-zloto:#d2b25c;
+/* v63: ludziki na mapie (ludziki-v63.js, Kolor('--lu-…')): ludzie, konie, zwierzęta, znaczniki. Grafika świata: wartość ciemna = jasna. */
+--lu-skora:#e3b48a;--lu-obrys:#2a1c14;--lu-stal:#aeb6bd;--lu-stal2:#6f7882;--lu-drewno:#7a5128;--lu-giermek-top:#9a6434;--lu-giermek-legs:#4a3a2a;--lu-giermek-hair:#6b3f1f;
+--lu-dobromir-top:#2f4f8f;--lu-dobromir-legs:#7d858e;--lu-dobromir-hair:#d9d6cf;--lu-dobromir-beard:#e6e2d8;--lu-dobromir-trim:#d8a830;--lu-kupiec-top:#a32f28;
+--lu-kupiec-legs:#4a3222;--lu-kupiec-hair:#8a7a68;--lu-kupiec-beard:#8a7a68;--lu-kupiec-collar:#6b4226;--lu-jagna-top:#3f8a4a;--lu-jagna-legs:#5a3a26;--lu-jagna-hair:#d9a441;
+--lu-jagna-trim:#efe6d2;--lu-brunon-top:#5f6a74;--lu-brunon-legs:#4a3222;--lu-brunon-belt:#6b4226;--lu-ksiadz-top:#2f2a30;--lu-ksiadz-legs:#1d191e;--lu-ksiadz-hair:#b9b2a6;
+--lu-ksiadz-collar:#efe6d2;--lu-marta-top:#6a7a3a;--lu-marta-legs:#5a3a26;--lu-marta-hair:#8a7a68;--lu-marta-trim:#efe6d2;--lu-marysia-top:#a9b45a;--lu-marysia-legs:#5a3a26;
+--lu-marysia-hair:#9a5a2a;--lu-marysia-trim:#efe6d2;--lu-hanka-top:#a34a38;--lu-hanka-legs:#5a3a26;--lu-hanka-hair:#6b3f1f;--lu-hanka-trim:#efe6d2;--lu-zosia-top:#4f7fa8;
+--lu-zosia-legs:#5a3a26;--lu-zosia-hair:#e0b85a;--lu-zosia-trim:#efe6d2;--lu-anna-top:#7a4a78;--lu-anna-legs:#5a3a26;--lu-anna-hair:#4a2f1c;--lu-anna-trim:#d8a830;
+--lu-bogna-top:#8a3a34;--lu-bogna-legs:#5a3a26;--lu-bogna-hair:#efe6d2;--lu-bogna-trim:#efe6d2;--lu-dorota-top:#5f8f9a;--lu-dorota-legs:#5a3a26;--lu-dorota-hair:#6b3f1f;
+--lu-dorota-trim:#efe6d2;--lu-agata-top:#c08a5a;--lu-agata-legs:#5a3a26;--lu-agata-hair:#2b211b;--lu-agata-trim:#efe6d2;--lu-kasia-top:#7f9a5a;--lu-kasia-legs:#5a3a26;
+--lu-kasia-hair:#b5562a;--lu-kasia-trim:#efe6d2;--lu-ewa-top:#a87a9a;--lu-ewa-legs:#5a3a26;--lu-ewa-hair:#d9a441;--lu-ewa-trim:#efe6d2;--lu-gniewosz-top:#6a4a30;
+--lu-gniewosz-legs:#3a322c;--lu-gniewosz-hair:#2b211b;--lu-gniewosz-beard:#2b211b;--lu-gniewosz-sleeve:#c9b48a;--lu-bartosz-top:#4f6a3a;--lu-bartosz-legs:#4a3a2a;
+--lu-bartosz-hair:#6b4a2c;--lu-bartosz-cap:#3f5530;--lu-bartosz-beard:#6b4a2c;--lu-bartosz-sleeve:#6e5232;--lu-stach-top:#b08a4a;--lu-stach-legs:#4a3a2a;--lu-stach-hair:#8a6a3a;
+--lu-stach-cap:#e0c068;--lu-stach-beard:#8a6a3a;--lu-olek-top:#7f8a5a;--lu-olek-legs:#5b4630;--lu-olek-hair:#c9853a;--lu-jakub-top:#7a5a3a;--lu-jakub-legs:#3f3a30;
+--lu-jakub-hair:#5a4632;--lu-jakub-beard:#5a4632;--lu-jakub-sleeve:#c9b48a;--lu-bogdan-top:#c9b48a;--lu-bogdan-legs:#4a3222;--lu-bogdan-hair:#4a2f1c;--lu-bogdan-beard:#4a2f1c;
+--lu-bogdan-vest:#8a3a34;--lu-roch-top:#e4dcc8;--lu-roch-legs:#6b5a48;--lu-roch-hair:#d9d6cf;--lu-roch-cap:#efe6d2;--lu-roch-beard:#d9d6cf;--lu-janek-top:#4f6f9a;
+--lu-janek-legs:#4a3a2a;--lu-janek-hair:#9a5a2a;--lu-wojtek-top:#8a6a3a;--lu-wojtek-legs:#4a3a2a;--lu-wojtek-hair:#d9a441;--lu-pasterz-top:#8a8a72;--lu-pasterz-legs:#4a3a2a;
+--lu-pasterz-hair:#b9b2a6;--lu-pasterz-cap:#b08a4a;--lu-pasterz-beard:#b9b2a6;--lu-straznik-top:#7a2f2a;--lu-straznik-legs:#5b4630;--lu-straznik-hair:#4a2f1c;
+--lu-straznik-trim:#d8a830;--lu-chlop-top:#5c7a45;--lu-chlop-legs:#4a3a2a;--lu-chlop-hair:#6b3f1f;--lu-mieszczanin-top:#8a3b2e;--lu-mieszczanin-legs:#4a3222;
+--lu-mieszczanin-hair:#4a3724;--lu-mieszczanin-cap:#6b2a22;--lu-kolek-top:#cbb68c;--lu-kolek-legs:#5b4630;--lu-kolek-hair:#2b211b;--lu-kolek-beard:#2b211b;
+--lu-kolek-sleeve:#6e5232;--lu-kolek-vest:#6e5232;--lu-pniak-top:#7a4a2a;--lu-pniak-legs:#3f3a30;--lu-pniak-beard:#4a2f1c;--lu-pniak-sleeve:#e4d9c0;--lu-szczurek-top:#8a4a28;
+--lu-szczurek-legs:#4c4230;--lu-szczurek-hair:#4a2f1c;--lu-szczurek-cap:#7a4a26;--lu-szczurek-sleeve:#ddd0b4;--lu-dlugi-top:#e2d6b8;--lu-dlugi-legs:#4a4232;--lu-dlugi-hair:#efe6d0;
+--lu-dlugi-cap:#efe6d0;--lu-dlugi-sleeve:#d3c5a2;--lu-jar-szary:#5a5a5c;--lu-jar-szary2:#8a8072;--lu-jar-braz:#6b4d33;--lu-jar-zielen:#56662f;--lu-jar-kaptur:#465526;--lu-jar-skora:#5e4029;--lu-jar-plaszcz:#453427;--lu-jar-granat:#46587a;--lu-jar-spodnie:#3d352c;--lu-jar-chusta:#23252a;--lu-jar-futro:#a89a86;--lu-jar-siwy:#a9a69e;--lu-jar-ciemny:#26211f;--lu-jar-rudy:#b4501f;--lu-jar-szatyn:#5b3d24;--lu-jar-pas:#2e2118;--lu-jar-deska:#94683a;
+--lu-koscielny-top:#54402a;--lu-koscielny-legs:#3a2c1e;--lu-koscielny-hair:#4a3724;--lu-koscielny-hood:#4a3724;
+--lu-koscielny-sleeve:#4a3724;--lu-chaber-a:#b3a48e;--lu-chaber-c:#d6c9b2;--lu-chaber-b:#857663;--lu-chaber-h:#4f4336;--lu-chaber-t:#4f4336;--lu-chaber-n:#8d6f64;
+--lu-chaber-k:#3a2c22;--lu-kary-a:#4a3f3a;--lu-kary-c:#6b5d55;--lu-kary-b:#332a27;--lu-kary-h:#1f1816;--lu-kary-t:#1f1816;--lu-kary-o:#e8d8b0;--lu-kary-n:#6d5a52;
+--lu-kary-k:#181210;--lu-gniady-a:#8f5230;--lu-gniady-c:#b87445;--lu-gniady-b:#67381f;--lu-gniady-h:#2f1d14;--lu-gniady-t:#2f1d14;--lu-gniady-n:#4a2c1c;--lu-gniady-k:#2f1d14;
+--lu-siwy-a:#d9d6cf;--lu-siwy-c:#f3f1ec;--lu-siwy-b:#a7a49d;--lu-siwy-h:#8d8a85;--lu-siwy-t:#9a9791;--lu-siwy-n:#a89a96;--lu-siwy-k:#5a5550;--lu-wilk-a:#77726e;--lu-wilk-h:#4d4947;
+--lu-wilk-c:#c4bbac;--lu-wilk-o:#ffd34a;--lu-wilk-n:#1b1410;--lu-wadera-a:#c9b08a;--lu-wadera-h:#94795a;--lu-wadera-c:#efe2c8;--lu-wadera-o:#2a1c14;--lu-wadera-n:#1b1410;
+--lu-basior-a:#5a5452;--lu-basior-h:#332f2e;--lu-basior-c:#a89d8e;--lu-basior-o:#ffcf3a;--lu-basior-n:#120d0b;--lu-basior-r:#a8322a;--lu-basior-w:#f2ead8;--lu-pies-a:#a8743c;
+--lu-pies-h:#6b4420;--lu-pies-b:#a8743c;--lu-pies-c:#e6cfa4;--lu-pies-n:#1b1410;--lu-dzik-a:#6a4e3a;--lu-dzik-h:#3b2a20;--lu-dzik-t:#3b2a20;--lu-dzik-b:#4b3628;--lu-dzik-o:#120d0b;
+--lu-dzik-n:#a07866;--lu-dzik-w:#fff6e0;--lu-jelen-a:#a86a38;--lu-jelen-b:#7c4a26;--lu-jelen-c:#e2c391;--lu-jelen-r:#d9c39a;--lu-jelen-n:#1b1410;--lu-lania-a:#b87c46;
+--lu-lania-c:#ecd3a4;--lu-lania-n:#1b1410;--lu-niedzwiedz-a:#6e4526;--lu-niedzwiedz-h:#8c5c35;--lu-niedzwiedz-b:#4d2f19;--lu-niedzwiedz-c:#c49a6a;--lu-niedzwiedz-o:#120d0b;
+--lu-niedzwiedz-n:#120d0b;--lu-niedzwiedz-pazur:#3a2313;--lu-krowa-a:#8f4f2c;--lu-krowa-b:#6b3a20;--lu-krowa-w:#f3ead8;--lu-krowa-t:#6b3a20;--lu-krowa-r:#e8dcc0;
+--lu-krowa-p:#e2a79a;--lu-krowa2-a:#ddd5c0;--lu-krowa2-b:#b3a98f;--lu-krowa2-w:#2b2622;--lu-krowa2-t:#2b2622;--lu-krowa2-r:#d9cfae;--lu-krowa2-p:#e8a9a3;--lu-lis-a:#c4602a;
+--lu-lis-h:#3a2a20;--lu-lis-c:#efe6d6;--lu-lis-w:#efe6d6;--lu-lis-n:#1b1410;--lu-lis-k:#3a2a20;--lu-wiewiorka-a:#b5582a;--lu-wiewiorka-t:#c4683a;--lu-wiewiorka-h:#8f3f1c;
+--lu-wiewiorka-c:#e2c49a;--lu-wiewiorka-n:#6b3a30;--lu-sojka-a:#b79a84;--lu-sojka-b:#4f7fc0;--lu-sojka-w:#f4efe3;--lu-sojka-t:#2a2624;--lu-sojka-c:#d8c3b0;--lu-sojka-n:#3a3028;
+--lu-sojka-k:#6b4a3a;--lu-kot-a:#c9783a;--lu-kot-t:#a85f2a;--lu-kot-c:#e6c39a;--lu-kot-o:#3f6a2a;--lu-kot-n:#6b3a30;--lu-owca-w:#f2ecdc;--lu-owca-v:#cfc4ab;--lu-owca-k:#4a3c33;
+--lu-owca-o:#f2ecdc;--lu-swinia-a:#e8a898;--lu-swinia-b:#c98474;--lu-swinia-h:#c98474;--lu-swinia-t:#c98474;--lu-swinia-n:#b86a5e;--lu-zajac-a:#a88a64;--lu-zajac-h:#6b5238;
+--lu-zajac-c:#e8dcc4;--lu-zajac-w:#fbf6ea;--lu-zajac-n:#6b3a30;--lu-kura-w:#f6efdf;--lu-kura-t:#c9b894;--lu-kura-r:#c23a2c;--lu-kura-y:#e8a72c;--lu-kura-k:#e8a72c;
+--lu-zloto:#d8a830;--lu-klinga:#dfe6ea;--lu-klinga-jasna:#f4f8fa;--lu-palka:#6a441f;--lu-grot:#e6edf1;--lu-sznur:#b99a61;--lu-len:#e4d9c0;--lu-skora-ciemna:#c4905f;
+--lu-skora-jasna:#f3cda6;--lu-blask:#eef3f6;--lu-granat:#2f4f8f;--lu-krzyz:#e8eef2;--lu-guz:#fff1c0;--lu-sakiewka:#d9b060;--lu-rzemien:#8a4a28;--lu-siodlo:#6b3518;
+--lu-juki:#a67c3c;--lu-juki-jasne:#c99b4a;--lu-derka:#d3b272;--lu-derka-rzemien:#8a6a38;--lu-kopia-biel:#efe6d2;--lu-cien:#141905;--lu-poswiata:#fff4b4;--lu-znak-nowe:#5fd35a;
+--lu-znak-nowe-obrys:#1f4a1c;--lu-znak-zadanie:#ffd65a;--lu-znak-zadanie-obrys:#7a4a12;--lu-znak-usluga:#c9c6bd;--lu-znak-usluga-obrys:#4b4843;
+/* v63: tło gry łowieckiej (forage-v43.js) */
+--low-niebo-dzien:#a9d0d8;--low-niebo-gora-dzien:#8fc0d0;--low-slonce-dzien:#fff0b0;--low-niebo-wieczor:#e8b98a;--low-niebo-gora-wieczor:#d4946a;--low-slonce-wieczor:#ffd890;--low-niebo-noc:#3a4a5e;--low-niebo-gora-noc:#2c3a4e;--low-slonce-noc:#e8e4c8;--low-dal:#6f9f70;
 /* v58: krainy prologu (kraina-v58.js, Kolor('--kr-…')): teren w stylu B. Grafika świata nie zmienia się z motywem (wartość ciemna = jasna). */
 --kr-trawa1:#5b962c;--kr-trawa2:#679f31;--kr-trawa3:#73ad38;--kr-trawa4:#80b93f;--kr-trawa5:#8dc447;--kr-trawa6:#9bce52;
 --kr-ziemia1:#b3955c;--kr-ziemia2:#bea064;--kr-ziemia3:#c9ab6f;--kr-ziemia4:#d3b77c;--kr-ziemia5:#dcc188;
@@ -704,8 +752,7 @@ html.ciemny{color-scheme:dark;
 --kr-deska1:#4a3322;--kr-deska2:#5b3f27;--kr-deska3:#6b4a2e;--kr-deska4:#7d5835;--kr-deska5:#8f6a40;
 --kr-plotno1:#a89a7c;--kr-plotno2:#c2b593;--kr-plotno3:#d8cdb0;--kr-plotno4:#e9e1cb;--kr-plotno5:#f3eedf;
 --kr-kopiec1:#5d4830;--kr-kopiec2:#6c5538;--kr-kopiec3:#7b6240;--kr-kopiec4:#8a7048;--kr-kopiec5:#9a8058;
-/* v59: kropki statusu nad NPC (ruch-v59.js): zielona = coś nowego, żółta = usługi albo przypomnienie zadania. Grafika świata: wartość ciemna = jasna. */
---npc-kropka-nowe:#5fd35a;--npc-kropka-usluga:#f2c63c;--npc-kropka-obrys:#2a1f16;--npc-kropka-blask:#fffbe6;
+--kr-ogien1:#d9571e;--kr-ogien2:#f09a34;--kr-ogien3:#ffe08a;--kr-snop1:#b8902f;--kr-snop2:#d4ae48;--kr-snop3:#e8cb6a;--kr-dach1:#5a2f22;--kr-dach2:#7a3f2c;--kr-dach3:#8e4d34;--kr-dach4:#a5603f;--kr-trzcina:#6f8f3a;--kr-palka:#5b3a24;--kr-pien-sloj:#c69a62;
 --kr-trawa-jasna:#a9d860;--kr-trawa-ciemna:#4d8526;--kr-woda-blysk:#8cc3dd;--kr-woda-jasna:#6fb0d2;--kr-piana:#cfe6ef;--kr-brzeg-piasek:#d9c48a;--kr-brzeg-ziel:#5f9a8a;--kr-pustka:#343849;--kr-pien:#5b3f27;--kr-pien-brzozy:#e9e3d0;--kr-brzoza-pasek:#3a3028;--kr-pien-sosny:#4a3322;--kr-skala-rysa:#4a4e40;--kr-os:#3e2b1c;--kr-ciecie:#c49a62;--kr-plotno-rysa:#7d705a;--kr-towar1:#d9534a;--kr-towar2:#e8c87c;--kr-towar3:#8fc46a;--kr-kon:#7a4e2c;--kr-kon-ciemny:#5b3a20;--kr-kon-jasny:#8f6038;--kr-czern:#2a1f16;--kr-jama:#1d1a17;--kr-kosc1:#e9e3d0;--kr-kosc2:#d8cfb8;--kr-mech1:#5a8b3d;--kr-mech2:#73ad38;
 }
 html.ciemny{
@@ -720,6 +767,7 @@ html.ciemny{
 --mapa-npc:#6ea0e0;--mapa-wrog:#e0685d;--mapa-boss:#e0a83a;--mapa-kon:#cdb48a;--mapa-ty:#c23a2a;
 --k-6b5236-sh:#6b5236;
 --zk-ln:#c9a463;--zk-ln2:#6f5839;--zk-pan:#1b1410;--zk-pan2:#231a14;--zk-pan3:#2d2219;--zk-b1:#e9cf98;--zk-b2:#9a7440;--zk-btx:#1b130c;--zk-glow:#5a3f22;--zk-sh:#000;--zk-tx:#efe3c6;--zk-mut:#b9a27c;--zk-ic:#d1b072;
+--mp-nowe:#6fbf68;--mp-toku:#e0b23a;--mp-usl:#9d968a;--mp-wyj:#6ea0e0;--mp-wrog:#e0685d;--mp-lud:#a9b8cf;--mp-ty:#c0473a;--mp-ty2:#fff6dc;--mp-znak:#1b130c;--mp-cel-tx:#1b130c;--mp-etykieta:#231a14e6;--mp-cien:#000000b0;
 }
 /* ciemny motyw: wyłączone elementy mają jasny tekst, więc przezroczystość .5 jest za słaba (kontrast < 4,5:1) */
 html.ciemny body.v40 dialog button:disabled,html.ciemny body.v40 .b40:disabled,html.ciemny .lr40:disabled{opacity:.8}

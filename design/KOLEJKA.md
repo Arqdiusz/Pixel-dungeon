@@ -40,4 +40,5 @@ Uporządkowana 9.12.2026. Numery kroków fabuły (1–4) zostały, bo odwołują
 Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, ocena polszczyzny Basalem i inne) są w `design/POMYSLY.md`.
 
 ### [ ] Zadania wioski A–F (Opus, po akceptacji dialogów)
+Nowa wersja (23.12): `design/MISJE-WSI.md` (M1–M12, materiały, EXP, karmienie Chabra), plan wdrożenia w sekcji 11.
 Czytaj: design/DIALOGI-ZADANIA.md (dialogi, wybory, skutki) i design/ZADANIA.md (tabela). Najpierw plan do akceptacji: stan `S.quest43`, dziennik zadań (krok 3 kolejki), nowi NPC (Stach, Olek, Jakub Bednarz), mechaniki: czuwanie w nocy (A), eskorta (C), wilk alfa (F). Każde zadanie można wdrożyć osobno.

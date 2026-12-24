@@ -108,7 +108,7 @@
 | `loop` | `assets/js/ui/render-2.js` |
 | `makeCampMap` | `assets/js/world/world-1.js` |
 | `makeMaps` | `assets/js/world/world-1.js` |
-| `mapPanel` | `assets/js/ui/ui.js` |
+| `mapPanel` | `assets/js/ui/ui.js` (podmieniony w `assets/js/ui/mapa-v64.js`) |
 | `menuChoice` | `assets/js/ui/ui.js` |
 | `miniBar` | `assets/js/ui/render-1.js` |
 | `mounted` | `assets/js/core/core.js` |
@@ -202,7 +202,11 @@
 | `visible` | `assets/js/world/world-1.js` |
 | `wanderNPCs` | `assets/js/world/world-1.js` (nieużywane od v59) |
 | `heroBlocked` | `assets/js/world/world-1.js` |
-| `Ruch59` (ruch NPC i wrogów na zegarze, kropki statusu) | `assets/js/world/ruch-v59.js` |
+| `Ludziki` (ludziki, konie, zwierzęta, poświata, znaczniki NPC; też `little`, `horseDraw`) | `assets/js/ui/ludziki-v63.js` |
+| `KR` (malarz krain z mapy tekstowej, `KR.PLAN`, `KR.apply`) | `assets/js/world/kraina-v58.js` |
+| Las, strażnica, młyn, łąki, zasadzka: budynki, zwierzęta w tle (`KR.zycie`), migracja (`KR.rev63`) | `assets/js/world/krainy-v63.js` |
+| Mapy tekstowe tych krain (nie poprawiać ręcznie, generator `design/krainy/gen.py`) | `assets/js/world/krainy-mapy-v63.js` |
+| `Ruch59` (ruch NPC i wrogów na zegarze, status do znaczników) | `assets/js/world/ruch-v59.js` |
 | `Wydajnosc61` (jeden render/draw na krok, zapis w marszu odkładany, `VW`/`VH` z pamięci, spacer NPC ~30 kl./s) | `assets/js/core/wydajnosc-v61.js` (ładowany ostatni) |
 | `weakArea` | `assets/js/combat/combat.js` |
 | `worldMapPanel` | `assets/js/ui/ui.js` |
@@ -257,6 +261,14 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 4. `#controls` — `#pad` po lewej, `#actions` (`#attackRow` + `#toolRow`) po prawej
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
+
+## Materiały i wędrowne bandy (v66)
+
+| Co | Gdzie |
+|---|---|
+| Stosy materiałów, łup (`MAT`, `matItem`, `addMat`, `takeMat`, `countMat`, `LOOT`) | `items-v40.js` |
+| Rozbiórka, handel, dopasowanie, opcje w rozmowach (`RZEM`, `ROZBIORKA`, `window.Materialy66`) | `materialy-v66.js` |
+| Bandy, wilki, niedźwiedź: szanse, typy, skład, rozstawienie (`KRAINY`, `JAR`, `BUDZET`, `window.Bandy66`) | `bandy-v66.js` |
 
 ## Zbieractwo i polowanie (v43) — `assets/js/world/forage-v43.js`
 

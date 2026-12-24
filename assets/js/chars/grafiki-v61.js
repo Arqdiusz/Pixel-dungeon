@@ -26,6 +26,16 @@
     pniak: [103, 237, 1.4, [16, 0, 56]],
     szczurek: [90, 225, 1.4, [17, 0, 56]],
     zbojca_koscielny: [89, 223, 1.4, [8, 0, 56]],
+    zboj_wyrostek: [104, 223, 1.4, [13, 0, 56]],
+    zboj_przybleda: [149, 237, 1.4, [49, 0, 60]],
+    zboj_procarz: [113, 201, 1.4, [28, 0, 58]],
+    zboj_zlodziejka: [134, 223, 1.4, [26, 0, 56]],
+    zboj_drwal: [150, 223, 1.4, [36, 0, 60]],
+    zboj_mlocarz: [110, 231, 1.4, [9, 0, 56]],
+    zboj_osilek: [156, 231, 1.4, [44, 0, 62]],
+    zboj_klusownik: [175, 221, 1.4, [68, 0, 60]],
+    zboj_dezerter: [127, 230, 1.4, [30, 0, 56]],
+    zboj_herszt: [133, 242, 1.4, [42, 0, 62]],
     wilk_basior: [230, 147, 1, [0, 10, 78]],
     wilk_siwy: [194, 127, 1, [0, 0, 62]],
     wilk_szary: [196, 139, 1, [0, 0, 62]],
@@ -47,6 +57,7 @@
     if (ent.basior) return 'wilk_basior';
     if (t.name === 'Wygłodniały wilk') return WILKI[suma(ent.id) % WILKI.length];
     if (t.name === 'Brunon Żelazny') return 'brunon';
+    if (t.graf) return t.graf;
     return BRON[t.name] ? ZBOJ[ent.bron || BRON[t.name]] || null : null;
   }
 
@@ -57,9 +68,9 @@
   const GLOWA = { hood: 'kaptur', cap: 'kolpak' };
   function warstwy(q) {
     const l = ['cialo-lysy'], g = q.helm && !q.helm.uniq && GLOWA[q.helm.base];
-    if (q.boots || q.pants) l.push((q.boots && BUTY[q.boots.base]) || 'portki-trzewiki');
+    if (q.boots) l.push(BUTY[q.boots.base] || 'portki-trzewiki');
     if (q.armor) l.push(q.armor.graf || TORS[q.armor.base] || 'przeszywanica');
-    l.push('dlon-tylna', 'dlon-przednia');
+    l.push(...(q.gloves ? ['rekawica-tylna', 'rekawica-przednia'] : ['dlon-tylna', 'dlon-przednia']));
     if (g) l.push('glowa-' + g, 'wlosy-' + g);
     else l.push('wlosy');
     return l;
@@ -155,19 +166,20 @@
     'armor:gambeson': ['przeszywanica', 110, 167],
     'helm:hood': ['kaptur', 98, 109],
     'helm:cap': ['kolpak', 49, 37],
-    'pants:worn': ['portki-trzewiki', 91, 177, '0 0 91 132'],
-    'boots:shoes': ['portki-trzewiki', 91, 177, '0 126 91 51'],
-    'boots:boots': ['buty-zboja', 92, 178, '0 104 92 74'],
+    'gloves:work': ['rekawice', 55, 39],
+    'boots:shoes': ['portki-trzewiki', 91, 177], // buty razem ze spodniami
+    'boots:boots': ['buty-zboja', 92, 178],
   };
   const GRAF = {
     kozuszek: ['kozuszek', 106, 126],
-    // v62: nogi Dobromira to wycinki z jego karty, osobnych obrazów nie ma
-    nogawice_d: ['../postacie/dobromir', 165, 330, '56 259 74 48'],
-    trzewiki_d: ['../postacie/dobromir', 165, 330, '36 300 98 30'],
+    // v67: rękawice i nogi Dobromira wycina z jego karty tools/grafiki.py
+    rekawice_d: ['rekawice_dobromira', 29, 63],
+    nogawice_d: ['nogawice_dobromira', 94, 78],
   };
   const _itemSVG = C.itemSVG;
   const danePliku = (it) => it && it.kind === 'gear' && (it.uniq ? UNIKAT[it.uniq] : GRAF[it.graf] || (it.look ? null : RZECZ[it.slot + ':' + it.base]));
   C.itemSVG = function (it, mode) {
+    if (it && it.kind === 'mat') return svg('-1 -1 18 18', obraz('eq/mat_' + it.mat, 0, 0, 16, 16), 'mat66');
     const d = danePliku(it);
     if (!d) return _itemSVG.call(this, it, mode === 'kadr' ? 'tile' : mode);
     const [plik, w, h, kadr] = d;

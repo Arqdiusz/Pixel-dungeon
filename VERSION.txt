@@ -1,4 +1,9 @@
-v62.0 — Karta Dobromira w prologu i smuklejsze okna
+v67.0 — Karta Dobromira w prologu, rękawice w ekwipunku
+v66.0 — Materiały, rozbiórka u rzemieślników i bandy w lasach
+v65.0 — Nowa karta przedmiotu i wygodniejszy Ekwipunek
+v64.1 — Mapa: trzy zakładki (Mapa lokalna, Świat, Zadania) i przejścia między nimi
+v63.0 — Nowe ludziki, zwierzęta i krainy, ładniejsza gra łowiecka
+v61.6 — Zbieranie roślin z dwóch pól, znacznik nad każdą rośliną
 v61.5 — Okno rozmowy z dużymi portretami
 v61.4 — Nowa wersja gry ładuje się od razu, bez starej z pamięci przeglądarki
 v61.3 — Prolog: korekta językowa, sztylet po mistrzu, pasowanie klingą

@@ -385,7 +385,7 @@ def run():
             # 9. Ekwipunek: zdjęcie części rynsztunku do sakwy i ponowne założenie
             #    (rynsztunek startowy jest losowy, więc bierzemy pierwszy zajęty slot)
             slot = f.evaluate(
-                "['left', 'armor', 'pants', 'boots', 'helm'].find(k => S.p.eq[k])"
+                "['left', 'armor', 'gloves', 'boots', 'helm'].find(k => S.p.eq[k])"
             )
             check(slot is not None, f"Ekwipunek: jest założona część rynsztunku ({slot})")
             if slot:
@@ -414,6 +414,25 @@ def run():
                 eq2 = f.evaluate(f"S.p.eq['{slot}'] ? S.p.eq['{slot}'].name : null")
                 check(eq2 == item0, f"Ekwipunek: „{item0}” założony z powrotem ({eq2})")
                 f.evaluate("try { closeDialog(); } catch (e) {}")
+
+            # 9a. Zapis sprzed v67: slot „Nogi” znika, spodnie przechodzą w buty z tymi samymi cechami
+            nogi = f.evaluate(
+                """(() => {
+                  const sp = (o) => ({ kind: 'gear', slot: 'pants', base: 'leather', name: 'Skórzane spodnie', rarity: 1, stats: { hp: 2, sta: 2 }, lvl: 2, str: 4, q: 0, aff: [], v40: 1, ...o });
+                  const st = JSON.parse(JSON.stringify(S));
+                  st.p.eq.boots = Items40.make('boots', 'shoes');
+                  st.p.eq.pants = sp({ base: 'worn', name: 'Znoszone portki', stats: { sta: 1 } });
+                  st.p.bag.push(sp()); st.p.juki.push(sp());
+                  upgradeState33(st); upgradeState33(st);
+                  return { pants: 'pants' in st.p.eq, but: st.p.eq.boots.name, sta: st.p.eq.boots.stats.sta,
+                           bag: st.p.bag.at(-1), juki: st.p.juki.at(-1).slot, start: S.p.eq.boots && S.p.eq.boots.name };
+                })()"""
+            )
+            check(
+                not nogi["pants"] and nogi["but"] == "Znoszone portki i trzewiki" and nogi["sta"] == 3
+                and nogi["bag"]["slot"] == "boots" and nogi["bag"]["stats"] == {"hp": 2, "sta": 2} and nogi["juki"] == "boots",
+                f"Stary zapis: spodnie przechodzą w buty bez straty cech ({nogi})",
+            )
 
             # 9b. Grafiki (grafiki-v61.js): kolejność warstw giermka, migracja nazw, wszystkie obrazy się wczytują
             graf = f.evaluate(
@@ -454,9 +473,87 @@ def run():
             slawa = f.evaluate("!!document.querySelector('#card39 .slawa49')")
             f.evaluate("Card39.close(); closeDialog()")
             check(
-                eqt["kol"] == ["weapon left podreczna", "helm armor pants boots"] and eqt["lalka"] > 3
+                eqt["kol"] == ["weapon left podreczna", "helm armor gloves boots"] and eqt["lalka"] > 3
                 and eqt["pas"] == 5 and flaszka and slawa,
                 f"Karta postaci: sloty po bokach, pas, flaszka i sława ({eqt}, {flaszka}, {slawa})",
+            )
+
+            # 9d. Materiały: stosy, migracja skór, rozbiórka, handel i dopasowanie u rzemieślników (materialy-v66.js)
+            mat = f.evaluate(
+                """(() => {
+                  const kopia = JSON.stringify(S), I = Items40, M = Materialy66, w = {};
+                  S.p.bag = S.p.bag.filter(i => i.kind === 'quest'); S.p.juki = []; S.p.gold = 100;
+                  I.addMat('plotno', 7);
+                  w.stosy = [...S.p.bag, ...S.p.juki].filter(i => i.kind === 'mat').map(i => i.qty).join('+');
+                  const st = JSON.parse(JSON.stringify(S)); st.hunt = { ...(st.hunt || {}), skins: 6 };
+                  upgradeState33(st); w.skory = I.countMat('skora', st.p) + '/' + st.hunt.skins;
+                  S.p.bag.push(I.make('weapon', 'spear'), I.make('armor', 'gambeson'));
+                  M.rozbierz(M.doRozbiorki('gniewosz')); M.rozbierz(M.doRozbiorki('c3'));
+                  w.poRozbiorce = [I.countMat('zelazo'), I.countMat('plotno'), S.p.gold].join(' ');
+                  w.kupno = [1, 2, 3, 4, 5].map(() => M.kup('c3', 'plotno')).join(' ');
+                  const c = I.make('armor', 'gambeson'); c.cudzy = 1; S.p.eq.armor = c;
+                  w.dopasowanie = M.dopasuj(c) && !c.cudzy;
+                  w.wszystko = Object.entries(I.CAT).filter(([s]) => s !== 'ring').flatMap(([s, b]) => Object.keys(b).map(k => s + ':' + k)).filter(k => !M.ROZBIORKA[k] && !k.startsWith('podreczna'));
+                  S = JSON.parse(kopia); upgradeState33(S); render();
+                  return w;
+                })()"""
+            )
+            check(
+                mat == {"stosy": "5+2", "skory": "6/0", "poRozbiorce": "1 11 96", "kupno": "true true true true false", "dopasowanie": True, "wszystko": []},
+                f"Materiały: stosy, skóry ze starego zapisu, rozbiórka, zapas dzienny, dopasowanie ({mat})",
+            )
+            f.evaluate("S.p.gold = 50; S.p.bag.push(Items40.make('weapon', 'club'))")
+            rozm = {}
+            for npc, tekst in [("gniewosz", "Rozbierz rzeczy"), ("c3", "materiały na handel"), ("merchant", "materiały na handel")]:
+                f.evaluate(
+                    f"(() => {{ closeDialog(); const n = map().npcs.find(n => n.id === '{npc}'); hero().x = n.x; hero().y = n.y; talk(n); }})()"
+                )
+                for _ in range(8):
+                    page.wait_for_timeout(80)
+                    nx = f.query_selector("dialog[open] button.cv45next:not([disabled])")
+                    if not nx or f.query_selector("dialog[open] .choices button"):
+                        break
+                    nx.click()
+                ok = click_text(f, tekst)
+                page.wait_for_timeout(150)
+                rozm[npc] = ok and f.evaluate("$('dialog').open")
+            f.evaluate("closeDialog()")
+            check(all(rozm.values()), f"Materiały: opcje w rozmowach z rzemieślnikami ({rozm})")
+
+            # 9e. Wędrowne bandy (bandy-v66.js): każda grupa staje daleko od bohatera i daje łup z materiałami
+            bandy = f.evaluate(
+                """(() => {
+                  const kopia = JSON.stringify(S), w = { grupy: 0, blisko: 0, mapy: [] }, los = Math.random;
+                  for (const id of Object.keys(Bandy66.KRAINY)) {
+                    const we = Object.values(S.maps).flatMap(m => m.exits).find(e => e.to === id);
+                    S.map = id; hero().x = we.tx; hero().y = we.ty; let ok = true;
+                    for (const g of Bandy66.KRAINY[id].grupy) {
+                      map().enemies = map().enemies.filter(e => !e.banda66);
+                      const typy = typeof g[2] === 'function' ? Bandy66.bandaZJaru(5) : g[2];
+                      const ids = Bandy66.postaw(map(), typy); if (!ids) { ok = false; continue; }
+                      w.grupy++;
+                      const es = map().enemies.filter(e => e.banda66);
+                      if (es.length !== typy.length || es.some(e => blocked(e.x, e.y) || Math.abs(e.x - hero().x) + Math.abs(e.y - hero().y) < 9)) w.blisko++;
+                    }
+                    w.mapy.push(id + ':' + ok);
+                    map().enemies = map().enemies.filter(e => !e.banda66);
+                  }
+                  w.sklad = [1, 2, 3, 4, 5].every(p => Array.from({ length: 200 }, () => Bandy66.bandaZJaru(p)).every(t => t.length >= 2 && t.length <= 5
+                    && t.reduce((n, x) => n + Bandy66.JAR.find(j => j.typ === x).cena, 0) <= Bandy66.BUDZET[p]));
+                  S.map = 'forest'; map().drops = [];
+                  defeat(enemy('mis', Bandy66.NIEDZWIEDZ, 5, 5));
+                  w.mis = map().drops.map(d => d.item.name + d.item.qty).join(' ');
+                  map().enemies = []; hero().mounted = false;
+                  const pole = [[2, 0], [-2, 0], [0, 2], [0, -2]].map(([x, y]) => [hero().x + x, hero().y + y]).find(([x, y]) => !blocked(x, y));
+                  const mis = enemy('mis66', Bandy66.NIEDZWIEDZ, pole[0], pole[1]); map().enemies.push(mis);
+                  startCombat([mis.id]); render(); w.walka = fighting();
+                  S = JSON.parse(kopia); closeDialog(); render();
+                  return w;
+                })()"""
+            )
+            check(
+                bandy['walka'] and bandy['sklad'] and bandy["blisko"] == 0 and all(m.endswith("true") for m in bandy["mapy"]) and bandy["mis"] == "Mięso4 Skóra3",
+                f"Bandy: rozstawienie w krainach i łup z niedźwiedzia ({bandy})",
             )
 
             # 10. Motyw jasny/ciemny z panelu Opcje i zapis ustawienia

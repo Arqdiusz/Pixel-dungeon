@@ -134,6 +134,7 @@
         '+' + I.POTGAIN[it.potion] + ' ' + { hp: 'życia', sta: 'staminy', power: 'mocy' }[it.potion]
       );
     if (it.kind === 'food') return I.FOOD[it.food][1];
+    if (it.kind === 'mat') return I.MAT[it.mat][1];
     if (it.kind === 'gold') return 'Trafia prosto do sakiewki.';
     if (it.kind === 'quest') return 'Przedmiot fabularny';
     return '';
@@ -155,6 +156,8 @@
         ? 'Mikstura'
         : it.kind === 'food'
           ? 'Prowiant'
+          : it.kind === 'mat'
+            ? 'Materiał'
           : it.kind === 'quest'
             ? 'Przedmiot fabularny'
             : it.kicker || 'Przedmiot';
@@ -237,6 +240,8 @@
       h += `<div class="chips40"><span class="ch40">+${I.POTGAIN[it.potion]} ${{ hp: 'życia', sta: 'staminy', power: 'mocy' }[it.potion]}</span></div><p class="desc40">${ctx.from === 'belt' ? 'Łyk z pasa w walce nie kosztuje tury.' : ctx.from === 'juki' ? 'Z juk pijesz poza walką albo w walce z siodła, za turę.' : 'Z sakwy pijesz w walce za turę. Z pasa łyk nic nie kosztuje.'}</p>`;
     } else if (it.kind === 'food') {
       h += `<p class="desc40">${esc(I.FOOD[it.food][1])}</p><p class="roll40">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : '')}</p><p class="roll40">${S.survival && S.survival.hunger === 'hungry' ? '<b>Jesteś głodny.</b> ' : ''}Stos do ${I.STACK} sztuk · Sakwa ${I.bagCount()}/${cap()} · Juki ${I.jukiUsed()}/${I.JUKI_SLOTS}</p>`;
+    } else if (it.kind === 'mat') {
+      h += `<p class="desc40">${esc(I.MAT[it.mat][1])}</p><p class="roll40">Masz razem ${I.countMat(it.mat)} · Stos do ${I.STACK} sztuk</p>`;
     } else if (it.kind === 'quest') {
       h += `<p class="desc40">${mistrz ? esc(Dobromir62.KSIEGA) : it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinach. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || '')}</p><p class="roll40">Nie zajmuje miejsca w sakwie i nie da się jej wyrzucić.</p>`;
     } else if (it.desc) {
@@ -403,10 +408,10 @@
           },
           true,
         );
-    } else if (it.kind === 'food') {
+    } else if (it.kind === 'food' || it.kind === 'mat') {
       if (ctx.from === 'bag' || ctx.from === 'juki') {
         const M = window.Meals44,
-          edible = M && !M.canEat(it.food);
+          edible = it.kind === 'food' && M && !M.canEat(it.food);
         if (edible)
           add(
             it.food === 'fruit' ? 'Przekąś' : 'Zjedz',
@@ -481,7 +486,7 @@
   // Pas i pierścień leżą w sekcji Pas (mikstury-v53.js), juki mają własną sekcję.
   const KOLUMNY = [
     ['weapon', 'left', 'podreczna'],
-    ['helm', 'armor', 'pants', 'boots'],
+    ['helm', 'armor', 'gloves', 'boots'],
   ];
   function frame(slot) {
     const a = hero(), // v62: w prologu rzeczy Dobromira
@@ -914,7 +919,7 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
   };
 
   /* ── Worek z łupem ───────────────────────────────────────────── */
-  const ORDER = { gear: 0, potion: 1, food: 2, quest: 3, gold: 4 };
+  const ORDER = { gear: 0, potion: 1, food: 2, mat: 3, quest: 4, gold: 5 };
   function lootCard(msg) {
     const drops = I.dropsHere().sort(
       (a, b) =>
@@ -1205,7 +1210,7 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
         const z = m.kr ? KR.zona(m.kr, x, y) : null; // v58: krainy prologu mają własny układ
         if (z === 'void') continue;
         const b = blocked(x, y),
-          road = z ? z === 'road' || z === 'bridge' || z === 'path' : y >= 10 && y <= 14;
+          road = m.kr ? z === 'road' || z === 'bridge' || z === 'path' : y >= 10 && y <= 14;
         if (b) {
           c.fillStyle = K('--mapa-las');
           c.fillRect(x * Z, y * Z, Z, Z);
