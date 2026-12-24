@@ -69,5 +69,5 @@ Stopa budynku jest ciemniejsza (`rgba(30,18,6,.12)`) i zablokowana. Pas pod okap
 
 ## Ręce i zwrot postaci (Arek, 24.12.2026)
 - Wszystkie postacie są praworęczne: broń w prawej ręce, tarcza na lewym ramieniu.
-- Karty postaci i wrogów są zawsze zwrócone w lewo. Obrazu z bronią nie odbijamy w lustrze; leworęczne poprawia `design/wrogowie/skrypty/praworeczni.py`.
+- Karty postaci i wrogów są zawsze zwrócone w lewo. Obrazu z bronią nie odbijamy w lustrze. Leworęczne karty (ośmiu zbójów i Dobromir) wygenerujemy od nowa w Gemini.
 - Ludziki na mapie mają osobny układ broni dla marszu w lewo i w prawo.
