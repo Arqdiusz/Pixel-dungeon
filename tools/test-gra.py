@@ -18,7 +18,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHROME_PATH = "/usr/bin/google-chrome"
+CHROME_PATH = next((p for p in ("/usr/bin/google-chrome", "/opt/pw-browsers/chromium") if os.path.exists(p)), "")
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -301,45 +301,76 @@ def run():
             camp0 = f.evaluate("({ open: $('dialog').open, title: $('dialogTitle').textContent, "
                                "min: S.minutes, sta: hero().sta })")
             check(camp0["open"] and camp0["title"] == "Obóz", "Obóz: panel otwiera się przyciskiem „Obóz”")
-            rest = f.query_selector("#dialogBody .choices button")
+            f.click("#dialogBody [data-tryb='postoj']")
+            rest = f.query_selector("#dialogBody [data-spij]")
             rest_label = rest.text_content().strip() if rest else ""
             if rest:
                 rest.click()
             wait_idle(page, f)
-            camp1 = f.evaluate("({ min: S.minutes, sta: hero().sta, open: $('dialog').open })")
+            camp1 = f.evaluate("({ min: S.minutes, sta: hero().sta, view: $('dialog').dataset.view, "
+                               "txt: $('dialogBody').textContent })")
             check(
-                "dwie godziny" in rest_label
+                "Postój 2 godz." in rest_label
                 and camp1["min"] == camp0["min"] + 120
                 and camp1["sta"] > camp0["sta"],
-                f"Obóz: odpoczynek 2 h (czas {camp0['min']} → {camp1['min']} min, STA {camp0['sta']} → {camp1['sta']})",
+                f"Obóz: postój 2 h (czas {camp0['min']} → {camp1['min']} min, STA {camp0['sta']} → {camp1['sta']})",
+            )
+            check(
+                camp1["view"] == "campEnd" and "Postój, 2 godz." in camp1["txt"] and "Flaszki" in camp1["txt"],
+                "Obóz: po odpoczynku pokazuje się podsumowanie",
             )
             f.evaluate("try { closeDialog(); } catch (e) {}")
 
-            # 8b. Obóz o pustym brzuchu: oba tryby jak awaryjny (STA pełna, Chaber ≥ 50%,
-            #     życie i moc bez zmian, czas liczony raz, Chaber nie traci energii)
-            hungry = f.evaluate("""(() => {
-                const a = hero(), h = S.p.horse, out = {};
-                const fed = Meals44.ms().fed;
-                const prep = (horse) => { Meals44.ms().fed = S.minutes - 2000; S.survival.hunger = 'hungry'; a.hp = 3; a.power = 1; a.sta = 1; h.power = horse; };
-                for (const [mode, horse] of [['short', 1], ['full', h.maxPower]]) {
-                    prep(horse);
-                    const m0 = S.minutes, hrs = mode === 'full' ? fullRestHours() : 2;
-                    restAtCamp(mode);
-                    out[mode] = { hp: a.hp, power: a.power, staFull: a.sta === total('sta'),
-                                  horse: h.power, dt: S.minutes - m0, hrs };
-                }
-                out.half = Math.ceil(h.maxPower * 0.5); out.max = h.maxPower;
-                Meals44.ms().fed = fed; S.survival.hunger = 'full'; forceFullRecovery(); render();
-                return out;
+            # 8b. Głodu nie ma (v70): po dwóch dobach bez posiłku nic nie ubywa, a sen leczy życie i moc jak zwykle.
+            glod = f.evaluate("""(() => {
+                const a = hero(), hp0 = a.hp = 5;
+                addTime(2 * 1440 + 300);
+                const poCzasie = a.hp;
+                a.sta = 1; S.p.horse.power = 1;
+                recoverHours(2);
+                const poSnie = a.hp;
+                forceFullRecovery(); render();
+                return { hp0, poCzasie, poSnie, pelnia: a.hp === total('hp') };
             })()""")
-            hs, hf = hungry["short"], hungry["full"]
             check(
-                hs["hp"] == 3 and hs["power"] == 1 and hs["staFull"]
-                and hs["horse"] == hungry["half"] and hs["dt"] == 120
-                and hf["hp"] == 3 and hf["power"] == 1 and hf["staFull"]
-                and hf["horse"] == hungry["max"] and hf["dt"] == hf["hrs"] * 60,
-                f"Obóz głodny: jak awaryjny w obu trybach ({hungry})",
+                glod["poCzasie"] == glod["hp0"] and glod["poSnie"] > glod["hp0"] and glod["pelnia"],
+                f"Bez jedzenia: życie nie ubywa, a sen leczy ({glod})",
             )
+
+            # 8c. Gotowanie: strawa z resztek, zapamiętana potrawa, porcje na drogę, bonus zostaje po strawie
+            f.evaluate("""(() => {
+                Items40.takeFood('meat', 99); Items40.takeFood('veggie', 99); Items40.takeFood('mushroom', 99); Items40.takeFood('fruit', 99); Items40.takeFood('roast', 99); Items40.takeFood('ration', 99);
+                Items40.addFood('meat', 4); Items40.addFood('veggie', 3); S.meals.sat = 0; hero().hp = 5; panel('camp');
+            })()""")
+            f.click("#dialogBody [data-zak='g']")
+            f.click("#dialogBody [data-dan='roast']")
+            f.click("#dialogBody [data-ile='1']")
+            f.click("#dialogBody [data-gotuj]")
+            page.wait_for_timeout(100)
+            g1 = f.evaluate("({ porcje: Items40.countFood('roast'), mieso: Items40.countFood('meat') })")
+            f.click("#dialogBody [data-zjedz]")
+            page.wait_for_timeout(100)
+            g2 = f.evaluate("({ hp: hero().hp, bonus: S.meals.last })")
+            f.click("#dialogBody [data-dan='strawa']")
+            f.click("#dialogBody [data-gotuj]")
+            page.wait_for_timeout(100)
+            g3 = f.evaluate("({ hp: hero().hp, bonus: S.meals.last, warzywa: Items40.countFood('veggie'), sat: S.meals.sat, ost: S.meals.ost })")
+            check(g1 == {"porcje": 2, "mieso": 0}, f"Gotowanie: dwie porcje pieczonego mięsa naraz ({g1})")
+            check(
+                g2["hp"] > 5 and g2["bonus"] == "roast" and g3["hp"] > g2["hp"] and g3["bonus"] == "roast"
+                and g3["warzywa"] == 0 and g3["sat"] == 2 and g3["ost"] == "strawa",
+                f"Gotowanie: porcja daje bonus, strawa leczy i go nie rusza ({g2} → {g3})",
+            )
+            f.evaluate("closeDialog(); S.meals.sat = 0; S.meals.last = null; forceFullRecovery(); render()")
+
+            # 8d. Chaber w obozie: karmienie idzie przez Chaber69
+            f.evaluate("Items40.addFood('fruit', 1); S.p.horse.power = 5; S.karma69 = null; panel('camp')")
+            f.click("#dialogBody [data-zak='c']")
+            f.click("#dialogBody [data-pasza='fruit']")
+            page.wait_for_timeout(100)
+            ch = f.evaluate("({ z: Chaber69.stan(), owoce: Items40.countFood('fruit') })")
+            check(ch["z"]["zostalo"] == 6 and ch["z"]["dzis"] == 1 and ch["owoce"] == 0, f"Obóz: karmienie Chabra ({ch})")
+            f.evaluate("closeDialog(); S.karma69 = null; forceFullRecovery(); render()")
 
             # 9. Ekwipunek: zdjęcie części rynsztunku do sakwy i ponowne założenie
             #    (rynsztunek startowy jest losowy, więc bierzemy pierwszy zajęty slot)

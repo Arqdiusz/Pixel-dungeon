@@ -23,13 +23,12 @@ const U = 'http://127.0.0.1:8765/index.html';
     locked = false; S.scene = null; $('dialog').close();
     S.prologue.done = true; S.campSession = null; S.map = c.map; S.p.camp.level = c.poziom || 1;
     S.minutes = 3 * 1440 + c.godz * 60;
-    addTime(0); // zgranie pory w nakładkach czasu (głód, zatrucie) z nowym czasem
+    addTime(0); // zgranie pory w nakładkach czasu (zatrucie) z nowym czasem
     const a = S.p;
     a.eq.belt = Items40.make('belt', 'leather');
     const z = Mikstury53.P(); z.hp.l = 0; z.sta.l = 1; z.boost = { k: 'str', q: 0, l: 0 };
     S.meals = { v: 2, known: ['roast'], last: c.posilek || null, until: S.minutes + (c.bonusH || 0) * 60,
-      sat: c.sat || 0, satAt: S.minutes - (c.satWiek || 0) * 60, fed: S.minutes - (c.glodH || 2) * 60, frac: 0 };
-    S.survival.hunger = c.glodny ? 'hungry' : 'full';
+      sat: c.sat || 0, satAt: S.minutes - (c.satWiek || 0) * 60, frac: 0 };
     if (c.trucie) { Forage43.fs().poison = S.minutes + c.trucie * 60; }
     a.hp = Math.max(1, Math.floor(total('hp') * (c.hpPct || 0.3))); a.sta = 2; a.power = 0;
     a.horse.power = Math.floor(a.horse.maxPower * 0.2);
@@ -39,7 +38,7 @@ const U = 'http://127.0.0.1:8765/index.html';
     const w = previewRest(c.tryb);
     const bezZmian = JSON.stringify(S) === przed;
     const st = () => { const m = Meals44.ms(), q = S.p; return { hp: q.hp, sta: q.sta, power: q.power, chaber: q.horse.power,
-      min: S.minutes, lyki: Mikstury53.lykow(), glod: S.survival.hunger, sat: m.sat, bonus: m.last ? Meals44.R[m.last].name : null }; };
+      min: S.minutes, lyki: Mikstury53.lykow(), sat: m.sat, bonus: m.last ? Meals44.R[m.last].name : null }; };
     const s0 = st(), _rng = rng;
     rng = (x, y) => y; // bez napadu
     try {
@@ -50,10 +49,9 @@ const U = 'http://127.0.0.1:8765/index.html';
   }, c);
 
   const PRZ = [
-    { n: 'las, 22:00, najedzony', map: 'forest', godz: 22 },
+    { n: 'las, 22:00', map: 'forest', godz: 22 },
     { n: 'pole, 12:00, P2', map: 'road1', godz: 12, poziom: 2 },
-    { n: 'wieś, 20:00, głodny', map: 'village', godz: 20, glodny: 1, glodH: 30, hpPct: 0.6 },
-    { n: 'las, 17:30, zgłodnieje w trakcie', map: 'forest', godz: 17.5, glodH: 23.5 },
+    { n: 'wieś, 20:00', map: 'village', godz: 20, hpPct: 0.6 },
     { n: 'pole, 11:00, grzybowa wygasa za 1 h', map: 'road1', godz: 11, posilek: 'grzybowa', bonusH: 1, sat: 4, satWiek: 11 },
     { n: 'las, 17:00, zatruty', map: 'forest', godz: 17, trucie: 5 },
   ];
@@ -66,7 +64,6 @@ const U = 'http://127.0.0.1:8765/index.html';
     ok(zgodne, nazwa + ': zyski zgodne (' + JSON.stringify(w.zyski) + ' vs ' +
       JSON.stringify({ hp: d('hp'), sta: d('sta'), power: d('power'), chaber: d('chaber'), h: d('min') / 60 }) + ')');
     ok(w.lyki && w.lyki.po === r.s1.lyki, nazwa + ': łyki ' + (w.lyki && w.lyki.przed) + '→' + (w.lyki && w.lyki.po) + ' (gra: ' + r.s1.lyki + ')');
-    ok((w.glodny || w.zgloduje) === (r.s1.glod === 'hungry'), nazwa + ': głód po odpoczynku zgodny');
     ok(w.sytoscPo === r.s1.sat && (w.bonusPo ? w.bonusPo.nazwa : null) === r.s1.bonus,
       nazwa + ': sytość ' + w.sytoscPo + ', bonus ' + (w.bonusPo ? w.bonusPo.nazwa + ' ' + w.bonusPo.godziny + ' h' : 'brak'));
     if (c0 === PRZ[0] || c0 === PRZ[2]) tabela.push([nazwa, w]);

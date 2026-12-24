@@ -55,7 +55,7 @@ const U = 'http://127.0.0.1:8765/index.html';
   // E2: cztery tryby odpoczynku. Wieś (ryzyko 0%), żeby nie było napadu.
   const tryb = (mode, opt = {}) => F.evaluate(([mode, opt]) => {
     closeDialog(); if ($('dialog').open) $('dialog').close(); S.prologue.done = true; S.campSession = null; S.map = 'village'; S.scene = null;
-    S.survival.hunger = 'fed'; S.p.camp.level = 1; S.minutes = 12 * 60;
+    S.p.camp.level = 1; S.minutes = 12 * 60;
     for (const k of ['hp', 'sta', 'power']) S.p[k] = Math.max(1, Math.floor(total(k, S.p) * (opt.zasoby ?? 0.5)));
     S.p.horse.power = Math.floor(S.p.horse.maxPower * (opt.zasoby ?? 0.5));
     const z = Mikstury53.P(); z.hp.l = 0; z.sta.l = 0;
@@ -81,10 +81,6 @@ const U = 'http://127.0.0.1:8765/index.html';
   ok(r.zasobyPelne, "stare 'full' = do pełna");
   ok(await F.evaluate(() => { const z = Mikstury53.P(); z.hp.l = 0; forceFullRecovery(); return z.hp.l === Mikstury53.maxL('hp', z.hp.q); }),
     'forceFullRecovery() bez godzin (noc u Jagny, po obronie): flaszki pełne');
-  r = await tryb('drzemka', { zasoby: 0.5 });
-  const glod = await F.evaluate(() => { S.survival.hunger = 'hungry'; S.minutes = 12 * 60; if ($('dialog').open) $('dialog').close(); const hp = S.p.hp = 5; restAtCamp('drzemka'); return { hp: S.p.hp === hp, sta: S.p.sta === total('sta', S.p) }; });
-  ok(glod.hp && glod.sta, 'głodny, drzemka: życie bez zmian, STA pełna');
-
   ok(errs.length === 0, 'konsola bez błędów' + (errs.length ? ': ' + errs.join(' | ') : ''));
   await b.close();
 })();

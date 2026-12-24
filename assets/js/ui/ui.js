@@ -413,64 +413,6 @@ function mapPanel(d) {
   show(mapTab);
 }
 
-function campPanel(d) {
-  let l = S.p.camp.level,
-    r = hourlyRates(),
-    hours = fullRestHours();
-  para(d, 'Stały zestaw obozowy P' + l + '. Bez slotu sakwy.');
-  para(
-    d,
-    'Na godzinę: ' +
-      Math.round(r.hp * 100) +
-      '% maks. HP, ' +
-      Math.round(r.sta * 100) +
-      '% staminy, ' +
-      Math.round(r.power * 100) +
-      '% mocy, 35% energii konia. Do pełna: ' +
-      hours +
-      ' godz. Ryzyko: ' +
-      campRiskAt() +
-      '%.',
-    'numeric',
-  );
-  if (S.campSession) {
-    btn(d, 'Wróć do obozowego zdarzenia', () => {
-      closeDialog();
-      resumeScene();
-    });
-    return;
-  }
-  if (fighting() || !S.prologue.done) {
-    para(d, 'Obóz dostępny giermkiem poza walką.', 'fine');
-    return;
-  }
-  choices(d, [
-    {
-      text: 'Odpocznij dwie godziny.',
-      meta: 'Koszt: 2 godz. Ryzyko: ' + campRiskAt() + '%.',
-      fn: () => {
-        closeDialog();
-        restAtCamp('short');
-      },
-    },
-    {
-      text: 'Odpocznij do pełna.',
-      meta: 'Koszt: ' + hours + ' godz. Ryzyko: ' + campRiskAt() + '%.',
-      disabled: hours === 0,
-      fn: () => {
-        closeDialog();
-        restAtCamp('full');
-      },
-    },
-    {
-      text: l >= 3 ? 'Maksymalna jakość obozu.' : 'Ulepsz zestaw.',
-      meta: l >= 3 ? 'Koszt: brak.' : 'Koszt: ' + l * 12 + ' monet.',
-      disabled: l >= 3 || S.p.gold < l * 12,
-      fn: upgradeCamp,
-    },
-  ]);
-}
-
 function menuChoice(d, k, t, fn) {
   let b = btn(d, '', fn);
   b.innerHTML = icon(k);
@@ -485,7 +427,6 @@ function panel(type) {
       character: 'Karta postaci',
       bag: 'Sakwa',
       gear: 'Strój i oręż',
-      camp: 'Obóz',
       horse: 'Chaber — jazda i szarża',
       logs: 'Kronika',
       menu: 'Opcje',
@@ -498,7 +439,6 @@ function panel(type) {
   if (type === 'character') characterPanel(d);
   if (type === 'map') mapPanel(d);
   if (type === 'help') helpPanel(d);
-  if (type === 'camp') campPanel(d);
   if (type === 'quest') {
     if (!S.quest.discovered) para(d, 'Nie odkryłeś jeszcze żadnego zadania.');
     else {

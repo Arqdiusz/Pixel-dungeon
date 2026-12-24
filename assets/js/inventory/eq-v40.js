@@ -236,7 +236,7 @@
     } else if (it.kind === 'potion') {
       h += `<div class="chips40"><span class="ch40">+${I.POTGAIN[it.potion]} ${{ hp: 'życia', sta: 'staminy', power: 'mocy' }[it.potion]}</span></div><p class="desc40">${ctx.from === 'belt' ? 'Łyk z pasa w walce nie kosztuje tury.' : ctx.from === 'juki' ? 'Z juk pijesz poza walką albo w walce z siodła, za turę.' : 'Z sakwy pijesz w walce za turę. Z pasa łyk nic nie kosztuje.'}</p>`;
     } else if (it.kind === 'food') {
-      h += `<p class="desc40">${esc(I.FOOD[it.food][1])}</p><p class="roll40">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : '')}</p><p class="roll40">${S.survival && S.survival.hunger === 'hungry' ? '<b>Jesteś głodny.</b> ' : ''}Stos do ${I.STACK} sztuk · Sakwa ${I.bagCount()}/${cap()} · Juki ${I.jukiUsed()}/${I.JUKI_SLOTS}</p>`;
+      h += `<p class="desc40">${esc(I.FOOD[it.food][1])}</p><p class="roll40">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : '')}</p><p class="roll40">Stos do ${I.STACK} sztuk · Sakwa ${I.bagCount()}/${cap()} · Juki ${I.jukiUsed()}/${I.JUKI_SLOTS}</p>`;
     } else if (it.kind === 'mat') {
       h += `<p class="desc40">${esc(I.MAT[it.mat][1])}</p><p class="roll40">Masz razem ${I.countMat(it.mat)} · Stos do ${I.STACK} sztuk</p>`;
     } else if (it.kind === 'quest') {
@@ -759,128 +759,6 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
     scheduleScroll();
   }
 
-  /* ── Obóz: odpoczynek i posiłki (v44) ─────────────────────────── */
-  function campPanel40() {
-    const d = open('Obóz', 'camp');
-    if (!d) return;
-    const M = window.Meals44,
-      m = M.ms(),
-      near = I.horseNear();
-    const hungry = S.survival && S.survival.hunger === 'hungry',
-      r = M.last();
-    // Nagłówek (E5a): miejsce, godzina i pora, zestaw, ryzyko napadu na godzinę.
-    // campRisk(mapa, minuta, godziny, poziom) przychodzi z E1; do tego czasu campRiskAt().
-    const lvl = S.p.camp.level,
-      hh = String(Math.floor(S.minutes / 60) % 24).padStart(2, '0') + ':' + String(S.minutes % 60).padStart(2, '0');
-    const risk =
-      typeof campRisk === 'function' ? campRisk(S.map, S.minutes, 1, lvl) : campRiskAt();
-    const pct = (+risk).toFixed(risk % 1 ? 1 : 0).replace('.', ',');
-    d.append(
-      el(
-        'div',
-        'campHead40',
-        `<p><b>${esc(map().name)}</b> · ${esc(timePhase())} ${hh} · zestaw P${lvl}</p><p>Ryzyko napadu na godzinę: <b class="${risk ? '' : 'good40'}">${pct}%</b></p>`,
-      ),
-    );
-    // Stan: cztery paski, bonus i sytość, głód.
-    const h = S.p.horse;
-    const bar = (lab, v, max, col) =>
-      !(max > 0) ? '' : `<div class="c39Bar"><b>${lab}</b><span><i style="width:${Math.round((Math.max(0, v) / max) * 100)}%;background:var(${col})"></i></span><em>${Math.round(Math.max(0, v))}/${max}</em></div>`;
-    const left = Math.max(0, Math.ceil((m.fed + 1440 - S.minutes) / 60));
-    const stan = el(
-      'section',
-      'sec40 campStan40',
-      `<header><h3>Stan</h3></header><div class="c39Bars campBars40">${bar('Życie', S.p.hp, total('hp', S.p), '--hp')}${bar('STA', S.p.sta, total('sta', S.p), '--sta')}${bar('Moc', S.p.power, total('power', S.p), '--blue')}${bar('Chaber', h.power, h.maxPower, '--horse')}</div>
-<p class="hint40">${esc(M.hud())}</p>
-<p class="hint40"><b>Głód:</b> ${hungry ? '<b class="bad40">głodny</b>, życie się nie goi. Zjedz coś przed snem.' : 'najedzony, głód za ' + left + ' godz.'}</p>`,
-    );
-    d.append(stan);
-    const rest = el(
-      'section',
-      'sec40 camp40',
-      '<header><h3>Odpoczynek</h3></header>',
-    );
-    d.append(rest);
-    campPanel(rest);
-    const cnt = (k) => I.countFood(k);
-    const sec = el(
-      'section',
-      'sec40',
-      `<header><h3>Posiłki</h3><span>${hungry ? '<b class="bad40">głodny</b>' : 'najedzony'}${m.sat ? ' · sytość ' + m.sat : ''}</span></header>
-<div class="stats40 four"><div><b>${cnt('meat')}</b><small>mięso</small></div><div><b>${cnt('veggie')}</b><small>warzywa</small></div><div><b>${cnt('mushroom')}</b><small>grzyby</small></div><div><b>${cnt('fruit')}</b><small>owoce</small></div></div>
-<p class="hint40">${r ? '<b>Bonus:</b> ' + esc(r.name) + ', ' + esc(r.txt) + ', jeszcze ' + M.hoursLeft() + ' godz.' : 'Brak bonusu z posiłku.'}${m.sat >= 3 ? ' <b class="bad40">Sytość ' + m.sat + '</b>: ' + esc(M.satTxt(m.sat)) + '.' : ''} Bonus działa tylko z ostatniego posiłku: z obozu 24 godziny, na drogę 12. Każdy posiłek to +1 sytości, schodzi o 1 co 12 godzin. Od sytości 3 przejedzenie.${near ? '' : ' Juki są przy Chabrze: liczą się tylko składniki z sakwy.'}</p>`,
-    );
-    sec.dataset.kol = 'p';
-    d.append(sec);
-    // Na drogę: zjedz z sakwy lub juk
-    const ready = ['roast', 'dshroom', 'ration', 'fruit', 'veggie'].filter((k) => cnt(k) > 0);
-    if (ready.length) {
-      const acts = el('div', 'acts40');
-      for (const k of ready) {
-        const snack = !!M.SNACK[k];
-        const b = el(
-          'button',
-          'b40' + (snack ? '' : ' p'),
-          (k === 'fruit'
-            ? 'Przekąś owoc'
-            : k === 'veggie'
-              ? 'Przekąś warzywo'
-              : 'Zjedz: ' + I.FOOD[k][0].toLowerCase()) +
-            ' (' +
-            cnt(k) +
-            ')',
-        );
-        b.disabled = fighting();
-        b.onclick = () => {
-          const e = M.eatAny(k);
-          if (e) log(e, 'miss');
-          render();
-          refresh('camp');
-        };
-        acts.append(b);
-      }
-      sec.append(acts);
-    }
-    const ck = el(
-      'section',
-      'sec40',
-      `<header><h3>Gotuj</h3><span>z sakwy${near ? ' i juk' : ''}</span></header>`,
-    );
-    ck.dataset.kol = 'p';
-    d.append(ck);
-    for (const camp of [1, 0]) {
-      ck.insertAdjacentHTML(
-        'beforeend',
-        `<p class="hint40"><b>${camp ? 'W obozie' : 'Na drogę'}</b>: ${camp ? 'zjadasz od razu, odnawia 50% życia.' : 'porcja trafia do juk lub sakwy, odnawia 25% życia.'}</p>`,
-      );
-      const list = el('div', 'lrows40');
-      for (const id of M.ORDER.filter((id) => !!M.R[id].camp === !!camp)) {
-        const rc = M.R[id],
-          known = m.known.includes(id),
-          why = M.cookWhy(id);
-        const ico =
-          rc.gives || (rc.needs.mushroom ? 'mushroom' : rc.needs.meat ? 'ration' : 'fruit');
-        const b = el(
-          'button',
-          'lr40 recipe40',
-          `<span class="t40 r0">${C.miscSVG(ico)}</span><span><b>${esc(rc.name)}</b><small>${known ? esc(M.needsTxt(rc.needs)) + ' → ' + esc(rc.txt) : 'Przepis zna ' + esc(M.WHO[rc.from])}</small></span>`,
-        );
-        b.disabled = !!why;
-        if (why && known) b.title = why;
-        b.onclick = () => {
-          const e = M.cook(id);
-          if (e) log(e, 'miss');
-          render();
-          refresh('camp');
-        };
-        list.append(b);
-      }
-      ck.append(list);
-    }
-    restoreScroll();
-    scheduleScroll();
-  }
-
   /* ── panel(): nowe okna ───────────────────────────────────────── */
   Hooks.wrap('panel', function (_panel, type, opt) {
     if (busy) return;
@@ -896,7 +774,7 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
     if (type === 'gear') return gearPanel();
     if (type === 'character') return characterPanel40();
     if (type === 'horse') return horsePanel40();
-    if (type === 'camp') return campPanel40();
+    if (type === 'camp') return Oboz70.panel();
     return _panel(type, opt);
   });
   inspect = function (n) {
@@ -1329,6 +1207,5 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
     slotCard,
     characterPanel40,
     horsePanel40,
-    campPanel40,
   };
 })();

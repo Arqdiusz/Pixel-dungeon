@@ -1,6 +1,6 @@
 'use strict';
 /* kowal-v70.js — poziom 2 sprzętu i zadania Gniewosza: „Stare graty” (M1) i „Prawdziwa robota” (M12)
- * (v70.0, design/MISJE-WSI.md, sekcje 3.4, 3.5 i 5). Dopasowanie (0 → 1), rozbiórka i handel są w materialy-v66.js.
+ * (v71.0, design/MISJE-WSI.md, sekcje 3.4, 3.5 i 5). Dopasowanie (0 → 1), rozbiórka i handel są w materialy-v66.js.
  * Poziom 2: 15 monet i materiał, od 3. poziomu postaci. Gniewosz robi metal, a po „Prawdziwej robocie” Anna płótno i Bartosz skórę.
  * Ulepszona rzecz ma it.ulep = 2 i co najmniej niebieską poświatę (rarity 2); premie są dopisane do it.stats.
  * Stan: S.flags.graty70 = null → 'zlom' (rozebrane, zostało dopasowanie) → 'koniec'; S.flags.robota70 = null → 'materialy' → 'koniec'. */
