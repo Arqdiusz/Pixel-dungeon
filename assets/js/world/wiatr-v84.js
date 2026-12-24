@@ -282,7 +282,7 @@
     function rysuj(t, dt) {
       const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(VW() * dpr), H = Math.round(VH() * dpr);
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-      else g.clearRect(0, 0, W, H);
+      else { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); } // v84.1: czyścimy bez przesunięcia kamery, inaczej ptaki zostawiały smugi
       const s = cam.scale || 1;
       g.setTransform(dpr * s, 0, 0, dpr * s, -Math.round(cam.x) * dpr * s, -Math.round(cam.y) * dpr * s);
       // smugi wiatru i liście lecą z falą podmuchu
