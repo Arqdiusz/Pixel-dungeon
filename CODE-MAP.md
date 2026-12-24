@@ -255,6 +255,7 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 | „Dzik w kapuście”: ślady, legowisko (`dzik72` w `m.hunt43`), typ wroga Dzik, podział mięsa, warzywa (`S.flags.dzik72`, `S.flags.mieso72`, `S.stach72`) | `assets/js/story/stach-v72.js` |
 | Wspólne części zadań wsi (v78): dopisywanie odpowiedzi NPC, przedmioty fabularne, stawianie NPC i wrogów, sprzedaż jedzenia, ikony | `assets/js/story/misje-v78.js` (`Misje78.dodaj`, `Misje78.pilnuj`, `Misje78.okno`) |
 | Zadania wsi (v78): młyn i owies, ule, barwnik, dłużnik, wóz, wilcza jama (`S.flags.<id>78`, `S.misje78`) | `assets/js/story/mlyn-v78.js`, `ule-v78.js`, `barwnik-v78.js`, `dluznik-v78.js`, `woz-v78.js`, `jama-v78.js` |
+| Drugie zadania (v79): sznur Anny i Mila, list Radosza do zamku, niedźwiedź Bartosza (`S.flags.sznur79`, `list79`, `mis79`) | `assets/js/story/sznur-v79.js`, `list-v79.js`, `mis-v79.js` |
 | Wilczy trakt z wrakiem albo bez (po naprawie wozu), wóz na placu | `assets/js/story/woz-v78.js` (`BEZ_WOZU`, `MIEJSCE`) |
 | „Maruderzy spod palisady” (v73): rozstawienie, łup, Wróbel, list, wpis „Tarcza Pana Dobromira” (`S.flags.marud73`, `S.flags.wrobel73`, `S.flags.tarcza73`) | `assets/js/story/maruderzy-v73.js` |
 | Dzik w mini-grze polowania (pole `ground.dzik72`) | `assets/js/world/forage-v43.js`, `Hunt` |

@@ -4,12 +4,13 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v78.0)
-
+## Status (v80.0)
 Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, EXP i poziomy, zadania wsi i okolicy, dziennik i sława, wieś Brzeziny i krainy, mapa, obóz i gotowanie, Chaber, jasny i ciemny motyw. Testy: `python3 tools/test-gra.py`.
 
 ### Od v56 (od najnowszej)
 
+- **v80.0** (`mapa-v64.js`, `zadania-v49.js`): mapa świata w jednej stałej skali (położenie krain w `SWIAT`, nieznane szare), legenda i zadania pod mapą, w prologu dziennik i sława Dobromira (zadania z `prolog: true`; wpisy z `impuls: true` to zdarzenia, widoczne dopiero w „Ukończonych”).
+- **v79.0** (`sznur-v79.js`, `list-v79.js`, `mis-v79.js`): drugie zadania z `design/MISJE-WSI.md` 12.3 dla Anny („Ktoś kradnie ze sznura”, przybłęda Mila), Radosza („List do zamku”, termin doba) i Bartosza („Niedźwiedź nie winien”, kłusownicy w lesie, niedźwiedź do ubicia albo zostawienia). Zostały drugie zadania Stacha, Rocha, Marty i Gniewosza. Mila ma ogólny portret dziewczyny, tymczasowy.
 - **v78.0** (`misje-v78.js` i sześć plików `*-v78.js`): „Koło stoi” z owsem dla Chabra, „Ule Marty”, „Barwnik Anny”, „Dłużnik Bogdana”, „Wóz Wojciecha”, „Wilcza jama”; proca jako broń podręczna. Zadania M1–M12 z `design/MISJE-WSI.md` są komplet. Próbne walki w sprzęcie startowym: dwa wilki przy wozie na 1. poziomie 41%, na 2. 79%; Basior z dwoma młodymi na 2. poziomie 26%, na 3. 68%, na 4. 91%. Portrety Rocha i Siemka tymczasowe. Talizman z kła jest pierścieniem, bo w Ekwipunku nie ma miejsca na talizmany.
 - **v77.0** (`walka-v77.js`): czytelniejsza walka bez zmian zasad: przybliżenie, ciosy w fazach (1,1 s), kolorowe liczby, szansa i obrażenia przy celu, Opcje → Walka (Tempo, Liczby).
 - **v76.0** (`okno-gry-v76.js`): wyższe okno gry, dymki zamiast kroniki na planszy, pionowy pasek przycisków, nowy ekran startowy, Opcje bez wiersza „Układ” (Panel DEV tylko z `?dev=1`), kronika „Dziennik dni”.

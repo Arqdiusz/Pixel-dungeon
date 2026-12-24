@@ -250,6 +250,7 @@ Wieś: lista `V.NPCS` w `village-v41.js` (pozycje na mapie 48×48) plus `NPC` w 
 | Radosz, strażnik traktu (`guard`) | strażnica | 6 | losowy zbój w hełmie z nosalem (tymczasowy) | Zadanie „Zupa dla strażnicy”: zupa i gulasz przy jego ognisku, potem miska raz dziennie. Żołnierz spod Głogowa, mówi krótko i z humorem. `radosz-v72.js`. Zleca też „Maruderów spod palisady” (`maruderzy-v73.js`). |
 | Wróbel, młody zbój (`wrobel73`) | strażnica, ognisko maruderów | 7 | `HEROES.wrobel73`: wariant Olka (tymczasowo) | Stoi tylko po walce w zadaniu „Maruderzy spod palisady”: oddać, puścić albo zabić. Przestraszony, poszedł za Brunonem dla jedzenia. |
 | Młynarz Roch (`miller`) | stary młyn | 9 | `H.roch78`, tymczasowy wariant Kupca | „Koło stoi” (v78), sprzedaje owies. |
+| Mila (`mila79`) | wieś, nocą przy sznurze Anny | 4 | ogólny portret dziewczyny, tymczasowy | Przybłęda z Kruczego Jaru, „Ktoś kradnie ze sznura” (v79). |
 | Siemek, pasterz (`shepherd`) | południowe łąki | 9 | `H.siemek78`, tymczasowy wariant Stacha | „Wilcza jama” (v78). |
 | Gerard, sukiennik (`gerard68`) | wieś (północne wyjście) albo plac pod bramą zamku | 9 | `HEROES.gerard68`: wariant Kupca z pełną brodą (tymczasowy) | „Wóz do zamku” (`trakt-v68.js`): prosi o przejazd przodem, płaci do wyboru, potem sprzedaje płótno i skóry. Spokojny, bez straży. |
 | Tomko, żelaźnik (`tomko68`) | jak wyżej | 9 | `HEROES.tomko68`: wariant Stacha (tymczasowy) | Jak wyżej, sprzedaje żelazo i stal. Mówi krótko, wszystko liczy. |

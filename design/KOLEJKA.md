@@ -9,7 +9,7 @@ Uporządkowana 24.12.2026 (stan gry: v78.0). Numery kroków fabuły (1–4) zost
 Pierwszy nieodhaczony punkt = co brać teraz. Na start powiedz, który to punkt i jaki model jest zalecany.
 
 - [ ] **Naprawy po audycie** (Sonnet): klawisz Z jednocześnie cofa i zmienia przybliżenie; zapas energii Chabra z obrony w siodle nigdy się nie odnawia (`horseRegenUsed`); zakładka Chaber pokazuje obrażenia i licznik wyłączonej szarży; ekran wyboru broni w poziomie nie mieści czterech kolumn.
-- [ ] **Drugie zadania tych samych osób** (Opus; `design/MISJE-WSI.md`, sekcja 12.3): najpierw dialogi do akceptacji, każde zadanie można wdrożyć osobno.
+- [ ] **Drugie zadania tych samych osób** (Opus; `design/MISJE-WSI.md`, sekcja 12.3; Anna, Radosz i Bartosz w grze od v79.0, zostali Stach, Roch, Marta i Gniewosz): najpierw dialogi do akceptacji, każde zadanie można wdrożyć osobno.
 - [ ] **Portrety i grafiki zamiast tymczasowych** (Sonnet, nowy wygląd najpierw jako projekt): Radosz, Roch, Siemek, Wróbel, kupcy Gerard, Tomko i Mira, dzik, ikony potraw.
 - [ ] **Prolog** (Opus; `design/PROLOG.md`, sekcja 7): okazje „unik” i „dobicie”, szybka podróż od kamieni milowych.
 - [ ] **Rodzina z łaźni** (Opus): rozkopany grób i wizyty Bogny przy kopcu.
