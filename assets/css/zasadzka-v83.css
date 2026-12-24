@@ -1,0 +1,9 @@
+/* v83: zasadzka (zasadzka-v83.js, baner-v83.js): płótno banera, błysk i drżenie planszy. */
+.zs83{position:absolute;inset:0;z-index:6;width:100%;height:100%;pointer-events:none}
+.zs83-blysk{position:absolute;inset:0;z-index:5;pointer-events:none;background:var(--zs-blysk);opacity:0;animation:zs83-blysk 420ms 180ms ease-out}
+.zs83-blysk.zwierz{background:var(--zs-blysk-zwierz)}
+@keyframes zs83-blysk{0%{opacity:.5}100%{opacity:0}}
+#view.zs83-drzy #world{animation:zs83-drzy 480ms 180ms linear}
+@keyframes zs83-drzy{
+  0%,100%{transform:translate(0,0)}10%{transform:translate(-6px,3px)}20%{transform:translate(5px,-4px)}30%{transform:translate(-5px,-2px)}
+  40%{transform:translate(4px,4px)}55%{transform:translate(-3px,1px)}70%{transform:translate(2px,-2px)}85%{transform:translate(-1px,1px)}}

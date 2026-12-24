@@ -447,6 +447,8 @@
           label: 'Zamach',
           sub: 'zamach',
           help: a2?.dataset.help,
+          // v83: lekcja Dobromira — podświetlony i przepuszczany przez blokadę (init-02.js)
+          cls: tutorialLock() ? 'tutorial' : '',
           locked: a2?.classList.contains('lockedAtk'),
           disabled: a2?.disabled,
           run: clickOld(a2),

@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v83.0 — Zasadzki z animacją, naprawiony zamach w lekcji Dobromira ✅
+
+**Data:** 2026-12-24
+
+- **Lekcja Dobromira (wilki):** przycisk „Zamach” na pasku akcji znowu działa. Zamiast ciosu otwierała się instrukcja, bo blokada lekcji przepuszczała tylko stary, ukryty przycisk. Teraz „Zamach” świeci w czasie lekcji, a inne akcje nadal przypominają instrukcję.
+- **Wejście zasadzki:** od lewej wpada poszarpany baner „ZASADZKA!” z podartymi brzegami i smugami pędu. Są na nim ścięte portrety napastników: największy w środku, dwa mniejsze po bokach, reszta przygaszona w tle. Układ i tło losują się za każdym razem. Gdy baner uderza, plansza drży i błyska (przy zwierzętach na czerwono). Potem wylatuje w prawo, a wrogowie wbiegają na swoje pola jeden po drugim. Rozmowa otwiera się dopiero po wejściu, a do tego czasu nie da się wykonać akcji.
+- Gdzie: wilki w prologu („Wilki i ich herszt”), napad Brunona („Brunon Żelazny odcina trakt”), napad na obóz („NAPAD NA OBÓZ!”, także druga fala) i dzik Stacha („DZIK!”). Tempo idzie za ustawieniem Opcje → Walka → Tempo; gdy system ma włączone ograniczenie ruchu, baner tylko się pojawia i znika.
+- Dzik nie ma jeszcze grafiki, więc na banerze jest rysunek z karty.
+- Nowe pliki: `assets/js/combat/zasadzka-v83.js`, `assets/js/combat/baner-v83.js`, `assets/css/zasadzka-v83.css`; kolory `--zs-*` w `theme.css`. Test „Prolog: zasadzka wilków z animacją, Zamach w lekcji działa” (57 sprawdzeń).
+
 ## v82.0 — Koncentracja, talizmany i krzyżyk Dobromira ✅
 
 **Data:** 2026-12-24
