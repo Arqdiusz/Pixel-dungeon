@@ -473,6 +473,8 @@ Trafiają się **Zbóje z Kruczego Jaru** (10 typów, 2–5 osób, `design/wrogo
 
 ### 12.3. Te same osoby, zupełnie inne zadania
 
+W grze od v79.0 (24.12): Anna, Radosz, Bartosz. List do zamku zleca Radosz dopiero po M7, a niedźwiedź po walce z kłusownikami: ubić (skóra ×3 z łupu) albo zostawić; w obu wypadkach znika z lasu.
+
 Pojawiają się po pierwszym zadaniu danej osoby. Każde jest innego rodzaju niż pierwsze.
 
 | Kto | Pierwsze zadanie | Drugie, inne | Nagroda |
