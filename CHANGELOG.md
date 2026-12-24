@@ -11,6 +11,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v67.0 — EXP i poziomy postaci ✅
+- EXP za wygrane walki (4 + 2 × poziom wroga; niedźwiedź 15, Herszt 25, Brunon 50), za zadania (kielich 80, sprawy rodziny z łaźni razem 120) i po 10 za pierwszą potrawę, pierwszą zwierzynę i pierwszą rzecz dopasowaną u rzemieślnika.
+- Progi poziomów: 100, 300, 600, 1000, 1500 EXP łącznie. Awans daje punkt rozwoju, jak dotąd.
+- Pasek EXP na karcie postaci; gdy czeka punkt rozwoju, poziom w nagłówku robi się złoty, a wybór stoi zaraz pod atakami.
+- Stare zapisy: zdobyty poziom zostaje, wcześniej ukończone sprawy rodziny dają EXP od razu.
+- Banda z Kruczego Jaru rośnie do poziomu postaci także na 4. i 5. poziomie; Herszt może się pojawić od 4.
+
 ## v66.1 — Nowy worek z łupem ✅
 
 **Data:** 2026-12-24

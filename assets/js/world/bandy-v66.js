@@ -10,7 +10,7 @@
    * wzór: design/wrogowie/BANDA-LESNA.md, opis: podpowiedź ciosu, lup: jak LOOT w items-v40.js. */
   const nowy = (t) => TYPES.push({ range: 1, color: '#7a5a3a', ...t }) - 1;
   const NIEDZWIEDZ = nowy({
-    name: 'Niedźwiedź', level: 3, hp: 34, sta: 30, cost: 9, d: [4, 7], color: '#6e4526', beast: 'bear', special: 'Cios łapą', opis: 'Staje na tylnych łapach i spada całym ciężarem.',
+    name: 'Niedźwiedź', level: 3, hp: 34, sta: 30, cost: 9, d: [4, 7], color: '#6e4526', beast: 'bear', exp: 15, special: 'Cios łapą', opis: 'Staje na tylnych łapach i spada całym ciężarem.',
     lup: { gold: [0, 0], gear: 0, pool: [], potion: 0, food: ['meat', 100, 4], mat: [['skora', 100, 3]] },
   });
   const lup = (gold, gear, pool, mat, food = ['roast', 20]) => ({ gold, gear, pool, potion: 20, food, mat });
@@ -34,16 +34,16 @@
       lup: lup([3, 6], 45, ['weapon:spear', 'boots:fur', 'pants:leather', 'armor:leather'], [['skora', 70, 1]], ['meat', 45]) },
     { cena: 4, name: 'Dezerter', level: 3, hp: 22, sta: 28, cost: 7, d: [3, 5], pancerz: 0.15, graf: 'zboj_dezerter', ludzik: 'jar_dezerter', special: 'Żołnierskie cięcie', opis: 'Tnie krótko i pewnie. Ktoś go tego uczył.',
       lup: lup([5, 9], 55, ['weapon:sword', 'left:kite', 'armor:gambeson', 'belt:soldier', 'helm:nasal'], [['zelazo', 50, 1], ['mosiadz', 25, 1]], ['ration', 40]) },
-    { cena: 5, name: 'Herszt', level: 4, hp: 30, sta: 30, cost: 8, d: [3, 6], pancerz: 0.1, graf: 'zboj_herszt', ludzik: 'jar_herszt', special: 'Topór z góry', opis: 'Oburącz, z rozmachem, aż świszczy.',
+    { cena: 5, name: 'Herszt', level: 4, exp: 25, hp: 30, sta: 30, cost: 8, d: [3, 6], pancerz: 0.1, graf: 'zboj_herszt', ludzik: 'jar_herszt', special: 'Topór z góry', opis: 'Oburącz, z rozmachem, aż świszczy.',
       lup: lup([9, 16], 80, ['weapon:axe', 'armor:leather', 'boots:riding', 'belt:soldier'], [['zelazo', 60, 2], ['mosiadz', 40, 1]], ['roast', 50]) },
   ].map((t) => ({ ...t, typ: nowy(t) }));
   const HERSZT = JAR[JAR.length - 1];
 
   /* Skład bandy z Kruczego Jaru: 2–5 osób. Bohater jest sam, więc im więcej ludzi, tym słabsi:
    * suma cen nie przekracza budżetu dla jego poziomu. Herszt chodzi tylko z co najmniej trzema ludźmi. */
-  // Dobrane próbnymi walkami: prosty gracz w startowym sprzęcie, bez mikstur i pieszo, wygrywa na 1. i 2. poziomie
-  // większość walk. Podnieść razem ze wzrostem statystyk z EXP (MISJE-WSI.md, sekcja 3).
-  const BUDZET = [0, 3, 5, 6, 7, 8];
+  // Dobrane próbnymi walkami: prosty gracz w startowym sprzęcie, bez mikstur i pieszo, z punktami rozwoju za poziom
+  // (exp-v67.js), wygrywa większość walk na każdym poziomie.
+  const BUDZET = [0, 3, 5, 6, 8, 9];
   function bandaZJaru(poziom = S.p.level || 1) {
     const budzet = BUDZET[Math.min(BUDZET.length - 1, Math.max(1, poziom))], typy = [];
     const ile = 2 + Math.floor(Math.random() * (Math.min(5, budzet) - 1));

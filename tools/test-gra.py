@@ -460,6 +460,28 @@ def run():
             f.evaluate("closeDialog()")
             check(all(rozm.values()), f"Materiały: opcje w rozmowach z rzemieślnikami ({rozm})")
 
+            # 9f. EXP: walka, awans z punktem, „pierwszy raz” tylko raz, stare zapisy (exp-v67.js)
+            exp = f.evaluate(
+                """(() => {
+                  const kopia = JSON.stringify(S), w = {};
+                  S.p.xp = 95; S.p.level = 1; S.p.points = 0; S.flags.exp67 = {};
+                  const e = enemy('exp1', 0, 1, 1); map().enemies.push(e); defeat(e);
+                  w.walka = [S.p.xp, S.p.level, S.p.points].join(' ');
+                  Exp67.raz('polowanie'); Exp67.raz('polowanie'); w.raz = S.p.xp;
+                  Exp67.daj(500, 'test'); w.dwa = [S.p.level, S.p.points].join(' ');
+                  const st = JSON.parse(kopia); delete st.p.xp; delete st.flags.exp67; st.p.level = 2; st.p.points = 0;
+                  st.flags.milestones = { chalice: true }; st.quest.stage = 'completed'; st.flags.rodz = null;
+                  upgradeState33(st); upgradeState33(st); w.stary = [st.p.xp, st.p.level, st.p.points].join(' ');
+                  S = JSON.parse(kopia); render(); panel('character');
+                  w.pasek = !!document.querySelector('.exp67'); closeDialog();
+                  return w;
+                })()"""
+            )
+            check(
+                exp == {"walka": "101 2 1", "raz": 111, "dwa": "4 3", "stary": "100 2 0", "pasek": True},
+                f"EXP: walka, awans, pierwszy raz, stary zapis, pasek ({exp})",
+            )
+
             # 9e. Wędrowne bandy (bandy-v66.js): każda grupa staje daleko od bohatera i daje łup z materiałami
             bandy = f.evaluate(
                 """(() => {

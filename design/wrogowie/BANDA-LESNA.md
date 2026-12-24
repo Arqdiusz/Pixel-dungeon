@@ -23,7 +23,7 @@ Cena = ile ktoś „waży” przy składaniu bandy.
 
 ## 2. Żeby jeden giermek dał radę
 
-- Suma cen nie przekracza budżetu poziomu postaci: poziom 1 = 3 (2–3 osoby), 2 = 5 (2–5 osób), 3 = 6, 4 = 7, 5 = 8. Im więcej ludzi, tym słabsi. Herszt mieści się dopiero od 5. poziomu.
+- Suma cen nie przekracza budżetu poziomu postaci: poziom 1 = 3 (2–3 osoby), 2 = 5 (2–5 osób), 3 = 6, 4 = 8, 5 = 9. Im więcej ludzi, tym słabsi. Herszt mieści się dopiero od 4. poziomu.
 - Banda staje co najmniej 12 pól od wejścia i 7 od wyjść, z dala od innych wrogów. Komunikat mówi, ilu ich jest, więc można ją obejść.
 - Próbne walki w kodzie gry (80 na przypadek, prosty gracz: startowy sprzęt, pieszo, otwarte pole, bez mikstur i cofania tury):
 
@@ -36,7 +36,16 @@ Cena = ile ktoś „waży” przy składaniu bandy.
 | niedźwiedź | nie występuje | 96% |
 | dwa wilki | nie występuje (jeden wilk) | 48% |
 
-Od 3. poziomu wynik takiego gracza spada (banda 5 osób: 43% na 3., 23% na 5. poziomie), bo postać nie dostaje jeszcze statystyk za poziom. Dziś najwyższy poziom to 2, więc to nie przeszkadza; budżet trzeba przeliczyć razem z EXP.
+Powyższa tabela jest sprzed EXP. Od v67.0 poziom daje punkt rozwoju, próby powtórzono z punktami wydanymi na przemian w siłę i życie (po 80 walk, losowy skład bandy):
+
+| Poziom | wygrane z bandą | w tym z 5 osobami |
+|---|---|---|
+| 2 (budżet 5) | 93% | 85% |
+| 3 (budżet 6) | 88% | 75% |
+| 4 (budżet 8) | 84% | 53% |
+| 5 (budżet 9) | 83% | 60% |
+
+Trzy wilki naraz to dla pieszego nadal prawie pewna przegrana (3–16%).
 
 ## 3. Prompty do Nano Banana
 

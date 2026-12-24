@@ -85,7 +85,6 @@
 | `fullRecoveryAfterDefense` | `assets/js/world/world-1.js` |
 | `fullRestHours` | `assets/js/world/world-1.js` |
 | `gear` | `assets/js/inventory/equipment.js` |
-| `grantMilestone` | `assets/js/story/story.js` |
 | `hasQuestItem` | `assets/js/inventory/equipment.js` |
 | `hash` | `assets/js/core/core.js` |
 | `helpPanel` | `assets/js/ui/ui.js` |
@@ -261,6 +260,13 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 4. `#controls` — `#pad` po lewej, `#actions` (`#attackRow` + `#toolRow`) po prawej
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
+
+## EXP i poziomy (v67)
+
+| Co | Plik |
+|---|---|
+| Progi, EXP za zadania, walkę i pierwszy raz, stare zapisy (`PROGI`, `KAMIENIE`, `daj`, `raz`, `sync`, `window.Exp67`) | `assets/js/story/exp-v67.js` |
+| Pasek EXP na karcie (`pasekExp`) | `assets/js/inventory/eq-v40.js` |
 
 ## Materiały i wędrowne bandy (v66)
 

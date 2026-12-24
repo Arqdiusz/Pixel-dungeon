@@ -119,7 +119,7 @@ Przy wszystkich zadaniach i kilku walkach gracz zbierze mniej więcej: żelazo 1
 
 ## 3. EXP i poziomy postaci
 
-Dziś awans daje tylko kamień milowy (`grantMilestone`, `story.js`), w grze jest jeden (kielich). EXP zastępuje kamienie milowe, a awans daje to samo co dziś: **punkt rozwoju** w karcie postaci (po wdrożeniu cech z `EQ-GIERMEK.md`: +3 życia i +2 staminy same, punkt do Siły albo Koncentracji).
+Stan: w grze od v67.0 (`exp-v67.js`), poniżej projekt. Przed v67.0 awans dawał tylko kamień milowy (`grantMilestone`, `story.js`), w grze jest jeden (kielich). EXP zastępuje kamienie milowe, a awans daje to samo co dziś: **punkt rozwoju** w karcie postaci (po wdrożeniu cech z `EQ-GIERMEK.md`: +3 życia i +2 staminy same, punkt do Siły albo Koncentracji).
 
 ### 3.1. Progi (łącznie)
 
@@ -421,7 +421,7 @@ W grze ikony przejdą przez `tools/grafiki.py` jak reszta, a kolory tła karty i
 ## 11. Wdrożenie (małe kroki, po decyzjach)
 
 1. ✅ v66.0 (24.12). Materiały jako przedmioty (stosy, sprzedaż, schowek), migracja `rodz.zelazo` i `hunt.skins`, rozbiórka u Gniewosza, Anny i Bartosza. Ikony.
-2. EXP: `S.p.xp`, progi, EXP z walki i „pierwszego razu”, kielich na EXP zamiast kamienia milowego (migracja: kto ma kamień milowy kielicha, dziś poziom 2, dostaje 100 EXP). Pasek EXP w karcie postaci (wątek karty).
+2. ✅ v67.0 (24.12). EXP: `S.p.xp`, progi, EXP z walki i „pierwszego razu”, kielich na EXP zamiast kamienia milowego (migracja: kto ma kamień milowy kielicha, dziś poziom 2, dostaje 100 EXP). Pasek EXP w karcie postaci (wątek karty).
 3. Chaber je: pokarmy, efekt w czasie, przejedzenie, nakładka paska. M5.
 4. M1 (już zaplanowane w `PROLOG.md`), M12 i poziomy sprzętu (razem z wdrożeniem `OREZ.md`).
 5. M2 (gotowanie przy ognisku Radosza), M3, M7.

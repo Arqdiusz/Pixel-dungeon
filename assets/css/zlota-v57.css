@@ -176,3 +176,6 @@ html.poziom .post61 .c39Tile{min-height:44px;padding:4px 10px}
 html.poziom .cechy61{gap:5px}
 /* — w poziomie sloty stoją ciasno: rzecz nie zachodzi na podpis pod spodem — */
 html.poziom body.v40 .kol61 .fr40>svg:not(.kadr61){left:0;top:0;width:100%;height:100%}
+/* v67: EXP na karcie postaci i znaczek poziomu, gdy czeka punkt rozwoju */
+.pasek61.exp67 .c39Bar i{background:var(--zk-ln)}
+body.v39 .lvlTag39.awans67{background:var(--zk-ln);border-color:var(--zk-ln);color:var(--zk-btx)}
