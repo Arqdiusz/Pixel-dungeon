@@ -4,7 +4,7 @@
  *   nieodkrytym terenem, podpisy budynków, znaczniki jak nad NPC (Ruch59.status: nowe / zadanie / usluga), wyjścia,
  *   cele zadań; wyjście prowadzące do celu w innej krainie ma żółtą obwódkę. Legenda pod mapą (dotknięcie ukrywa grupę).
  * Świat (v79): jedna przewijana mapa w stałej skali; widziany teren w kolorze, nieznane całkiem szare, nazwy tylko
- *   krain znanych i celów zadań. Zadania: panel pod mapą (w poziomie kolumna obok); wszystkie wiersze zwinięte,
+ *   tam, gdzie się było (cel zadania w nieznanym to sam numer). Zadania: panel pod mapą (w poziomie kolumna obok); wszystkie wiersze zwinięte,
  *   rozwija się tylko dotknięty albo ten, do którego przeszło się ze znacznika.
  * Cel zadania jako punkt: etap.cel = { map, x, y } (opcjonalnie), inaczej NPC z Ruch59.AKTYWNI pasujący do tekstu etapu
  *   na mapie z etap.znak, dla kielicha Brunon w lesie; bez punktu znacznik stoi na wyspie krainy.
@@ -251,7 +251,7 @@
   const rog = id => SWIAT[id] || [((REGIONS[id] && REGIONS[id].x) || 0) * 56, ((REGIONS[id] && REGIONS[id].y) || 0) * 50];
   const srodek = id => { const m = S.maps[id], [x, y] = rog(id); return [x + (m ? m.w : 48) / 2, y + (m ? m.h : 34) / 2]; };
   const pktSwiata = (id, x, y) => { const [ox, oy] = rog(id); return x == null ? srodek(id) : [ox + x + .5, oy + y + .5]; };
-  const znana = id => id === S.map || !!(S.world.visited[id] || S.world.known[id] || (S.world.explored && S.world.explored[id] && S.world.explored[id].some(Boolean)));
+  const znana = id => id === S.map || !!(S.world.visited[id] || (S.world.explored && S.world.explored[id] && S.world.explored[id].some(Boolean)));
   // Kraina wycięta do tego, co widziane: pod terenem pustka, reszta przezroczysta (spod spodu szarość).
   function widziane(id) {
     const m = S.maps[id], img = m && obrazy(id);
@@ -303,13 +303,13 @@
     pole.insertAdjacentHTML('beforeend', `<svg class="mp64Drogi" viewBox="0 0 ${SW} ${SH}" aria-hidden="true">${drogi}</svg>`);
     const warstwa = el('div', 'mp64Warstwa'); pole.append(warstwa);
     const ustaw = (e, x, y) => { e.style.left = (x / SW * 100) + '%'; e.style.top = (y / SH * 100) + '%'; };
-    // nazwy: tylko krainy znane i cele zadań; nieznane zostają szare bez śladu
+    // nazwy: tylko tam, gdzie się było; reszta szara bez nazw (cel zadania to sam numer)
     for (const id of ids) {
-      if (!znana(id) && !celem(id)) continue;
+      if (!znana(id)) continue;
       const b = el('button', 'mp64WNazwa' + (ST.wyspa === id ? ' sel' : ''), esc(REGIONS[id].name));
       b.type = 'button';
       const [x] = srodek(id), [, y] = rog(id);
-      ustaw(b, x, znana(id) ? y - 7 : srodek(id)[1] + 11);
+      ustaw(b, x, y - 7);
       b.onclick = () => { ST.wyspa = ST.wyspa === id ? null : id; rysuj(); };
       warstwa.append(b);
     }

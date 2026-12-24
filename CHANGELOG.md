@@ -15,7 +15,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 **Data:** 2026-12-24
 
-- **Mapa świata:** jedna przewijana mapa w stałej skali. Widać to, co bohater już widział; reszta jest szara. Nazwy mają tylko znane krainy i cele zadań. W prologu nie jest już pusta.
+- **Mapa świata:** jedna przewijana mapa w stałej skali. Widać to, co bohater już widział; reszta jest szara. Nazwy mają tylko krainy, w których bohater był; cel zadania w szarym to sam numer. W prologu nie jest już pusta.
 - **Mapa lokalna:** legenda i lista zadań leżą pod mapą i nie zasłaniają terenu.
 - **Prolog:** dziennik i sława należą do Dobromira („Sędziwy rycerz”). Zadania: „Droga do Brzezin”, „Wilki przy trakcie”, „Rana po Basiorze”, „Rozbity wóz”. Po jego śmierci znikają z dziennika.
 
