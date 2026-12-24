@@ -11,6 +11,18 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v77.0 — Walka: krótsze ciosy, większe postacie, czytelne liczby ✅
+
+**Data:** 2026-12-24
+
+- **Przybliżenie w walce:** plansza sama przybliża się do 8 pól szerokości (przy bliskim zoomie do 6), a po walce płynnie wraca do zoomu gracza. Postacie są mniej więcej dwa razy większe.
+- **Cios ma rytm:** zamach, wypad do celu, krótkie zatrzymanie, biały błysk i odrzut celu, powrót. Pudło wzbija kurz, parowanie sypie iskrami i odbija napastnika, przy uniku cel odskakuje. Pokonany wróg blednie i osuwa się, zamiast znikać. Na pasku życia wroga ubytek przez chwilę świeci jasno.
+- **Tempo:** cios trwa 1,1 s zamiast 1,9 s. Liczby żyją własnym czasem, więc następny cios nie musi na nie czekać. Dotknięcie planszy w czasie animacji przyspiesza resztę tury trzykrotnie.
+- **Liczby:** wyskakują z odbiciem i rosną z siłą ciosu. Złote: Ty trafiasz, czerwone: Ciebie trafiają. Nazwa ciosu znika po uderzeniu, a gdy napastnik stoi nad celem, liczba wyskakuje obok.
+- **Przed ciosem:** przy wybranym celu w zasięgu plakietka z szansą i obrażeniami, np. „90% · 6–8”, z dopiskiem „dobije” albo „może dobić”.
+- **Opcje → Walka:** Tempo (Spokojne, Zwykłe, Szybkie) i Liczby (Proste, Szczegółowe). Szczegółowe: pod liczbą szansa i rzut, zakres ciosu i mnożniki (kontra, obrona, pancerz, specjalny, reakcja, siodło), przy pasku wroga życie liczbami.
+- Zasady i balans bez zmian. Pliki: `assets/js/combat/walka-v77.js`, w `combat.js` dane o rzucie w klatkach walki, `ustawienia.js` (`tempoWalki`, `liczbyWalki`), `theme.css` (`--wk-…`); stare napisy w `combatfx-v38.js` i błyski w `render-1.js` wyłączone flagą `WALKA77`.
+
 ## v76.0 — Okno gry, ekran startowy, Opcje i nowa kronika ✅
 
 **Data:** 2026-12-24

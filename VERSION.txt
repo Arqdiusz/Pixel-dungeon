@@ -1,3 +1,4 @@
+v77.0 — Walka: krótsze ciosy, większe postacie, czytelne liczby
 v76.0 — Okno gry, ekran startowy i nowa kronika
 v75.0 — Nowy Ekwipunek, Postać i Chaber
 v74.0 — Karta Dobromira w prologu, okazalszy ekwipunek i rękawice
