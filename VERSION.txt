@@ -1,3 +1,4 @@
+v83.1 — Po zwierzętach zostaje mały worek
 v83.0 — Zasadzki z animacją, naprawiony zamach w lekcji Dobromira
 v82.0 — Koncentracja, talizmany i krzyżyk Dobromira
 v81.2 — Łup w plecakach i skrzyniach, nowe okno łupu
