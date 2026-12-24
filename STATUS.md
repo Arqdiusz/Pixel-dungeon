@@ -2,7 +2,9 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v76.0)
+## Status (v77.0)
+v77.0 (`walka-v77.js`): walka czytelniejsza bez zmian zasad: przybliżenie w walce (8 pól, bliski zoom 6), cios w fazach (zamach, wypad, błysk, odrzut, powrót) 1,1 s zamiast 1,9 s, liczby z odbiciem i kolorem (złote zadane, czerwone otrzymane), kurz/iskry/unik, pokonani blakną, jasny ubytek na pasku wroga, plakietka „szansa · obrażenia” przy celu, dotknięcie planszy ×3, Opcje → Walka (Tempo, Liczby proste/szczegółowe z rzutem i mnożnikami). Dane rzutu w klatkach (`info` w celach z `combat.js`).
+
 v76.0 (`okno-gry-v76.js`, `okno-gry-v76.css`): kamera przy krawędzi mapy, okno gry na całą wolną wysokość, kronika z planszy zastąpiona dymkami (czekają na koniec animacji walki) i podpowiedzią samouczka, przyciski planszy w pionowym pasku, nagłówek „Zbyszko” + tytuł, „Poz. N”, pasek EXP, plakietki stanów, podpisy wszystkich akcji, w walce 4–5 kolumn, nowy ekran startowy z „Opcjami”, Opcje bez Panelu DEV (tylko `?dev=1`) i bez Układu, kronika „Dziennik dni” (dni, godziny, filtry, zwinięta walka; wpisy mają `m` i `w` z `log()`). Ikony bez zmian (decyzja Arka).
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 v75.0 (`okno-v74.js`, `okno-v74.css`, `karta-v65.js`, projekt `design/eq-v2/`): nowy wygląd zakładek Postać, Ekwipunek i Chaber, „Porównaj” w szufladzie, awans z „Potwierdź”, karmienie z zakładki Chaber, okno juk (`Okno74.juki`) także po dotknięciu konia na planszy. Stara karta `itemCard` z `eq-v40.js` jest już tylko zapasowa.
@@ -72,6 +74,8 @@ Krainy prologu i nowa wieś (v58.0, 22.12, wdrożone): `kraina-v58.js` (Wilczy t
 Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na zegarze losowymi ścieżkami koło domu (NPC z usługami 2 pola, przechodnie 4, wrogowie 4, Brunon 2), krok gracza nie przesuwa już świata. Przez NPC można przejść (`heroBlocked`). Kropki nad NPC z usługami i zadaniami (lista `AKTYWNI`): zielona = coś nowego, żółta = usługi albo przypomnienie zadania (pamięć `S.npc59`). Do oceny Arka: tempo (stałe `NPC`, `WROG` na górze pliku) i lista osób z kropkami.
 
 ## Do zrobienia
+
+**Walka** (v77.0): Arek ocenia w grze trzy domyślne ustawienia (zoom w walce 8 pól, tempo Zwykłe, liczby Proste). Pomysły na później: podsumowanie tury, osobne animacje dla broni (pchnięcie włócznią, zamach buławą), szarża konia z dłuższym rozbiegiem.
 
 **Obóz** (v70.0): darmowa miska raz na dobę u Radosza dojdzie z zadaniem M2 (Radosza i zupy jeszcze nie ma w grze), użyć `Meals44` jak u Bogdana. Podsumowanie po obronie obozu (`finishCamp`) ma jeszcze stary, tekstowy wygląd.
 
