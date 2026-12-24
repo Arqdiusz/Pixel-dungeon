@@ -83,7 +83,7 @@ ${pkt ? `<p class="ok-zy">${fighting() ? 'Punkt rozdasz po walce.' : wybor ? zys
 <li><b>Stęp:</b> 1 pole na krok, co 2 pola odzyskujesz 1 STA.</li>
 <li><b>Galop:</b> do 2 pól na krok, bez odnawiania STA.</li>
 <li><b>Energia:</b> Chaber traci 1 co 20 przejechanych pól.</li>
-<li><b>Cios z siodła:</b> +100% obrażeń, 4 energii i STA. Każda tura w siodle kosztuje 1 energii.</li>
+<li><b>Cios z siodła:</b> +100% obrażeń, kosztuje 4 energii i STA. Każda tura w siodle kosztuje 1 energii.</li>
 <li><b>Szarża:</b> na razie niedostępna, nauczy jej stajenny w zamku.</li>
 <li><b>Obrona w siodle:</b> do +3 energii konia. Twoja stamina po turze rośnie jak przy obronie pieszo.</li>
 <li><b>Karmienie:</b> owoce, warzywa i owies oddają energię powoli, w drodze i w obozie. Najwyżej 2 razy na dobę.</li>

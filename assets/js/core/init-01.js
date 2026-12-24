@@ -264,7 +264,7 @@ const HELP = {
   ],
   world: [
     'Mapy i odkrycia',
-    'Gra jest pomyślana do pionu, a w poziomie układ dopasowuje się sam.\nOkno Mapa (klawisz M) ma trzy zakładki: Mapa lokalna, Świat i Zadania. Mapa lokalna pokazuje teren krainy, budynki, rozmówców i wyjścia. Teren odkrywasz w promieniu 12 pól (w walce 6), a resztę przykrywa mgła. Świat pokazuje krainy i drogi między nimi, a Zadania pełną listę zadań; z zadania przejdziesz do jego celu na mapie. Mapa nie przenosi bohatera.\nMasz 5 cofnięć ruchów i tur. Zatwierdzone sceny fabularne są punktami kontrolnymi.',
+    'Gra powstała z myślą o pionie, a w poziomie układ dopasowuje się sam.\nOkno Mapa (klawisz M) ma trzy zakładki: Mapa lokalna, Świat i Zadania. Mapa lokalna pokazuje teren krainy, budynki, rozmówców i wyjścia. Teren odkrywasz w promieniu 12 pól (w walce 6), a resztę przykrywa mgła. Świat pokazuje krainy i drogi między nimi, a Zadania pełną listę zadań; z zadania przejdziesz do jego celu na mapie. Mapa nie przenosi bohatera.\nMasz 5 cofnięć ruchów i tur. Zatwierdzone sceny fabularne są punktami kontrolnymi.',
   ],
 };
 
