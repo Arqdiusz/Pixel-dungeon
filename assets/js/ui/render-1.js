@@ -548,7 +548,7 @@ function render() {
             '#7779a5',
           )
         : '');
-  $('counterLabel').textContent = a.counter ? 'PAROWANIE: zwykły atak +20%' : '';
+  $('counterLabel').textContent = a.counter ? 'PAROWANIE: zwykły atak +' + kontraProc(a) + '%' : '';
   $('busyLabel').textContent = busy ? 'Rozstrzyganie akcji…' : '';
   $('recentLines').replaceChildren();
   for (let e of S.messages.slice(-3)) {
@@ -593,7 +593,7 @@ function render() {
             : i === 1
               ? 'Ciężki atak'
               : a.counter
-                ? 'Zwykły atak +20%'
+                ? 'Zwykły atak +' + kontraProc(a) + '%'
                 : 'Zwykły atak') +
           '\nObrażenia ' +
           damage(i).join('–') +

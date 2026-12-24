@@ -593,6 +593,7 @@
     Moc: '<path d="M4 18C6 9 13 4 21 4"/><path d="M15 3l6 1-2 5"/>',
     Chaber: '<path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M4.5 4h3M16.5 4h3M8.6 8.5h.01M15.4 8.5h.01M10 14.6h.01M14 14.6h.01"/>',
     'SIŁA': '<path d="M4 5h10v6H4z"/><path d="M9 11v10M14 8h5"/>',
+    KONCENTRACJA: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',
     PAROWANIE: '<path d="M4 4l16 16M20 4 4 20"/><path d="M4 16l4 4M16 20l4-4"/>',
     'REGEN. STA': '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
     tytul: '<path d="M12 21V9"/><path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5zM12 12c3 0 5-2 5-5-3 0-5 2-5 5zM12 17c-3 0-5-2-5-5 3 0 5 2 5 5zM12 17c3 0 5-2 5-5-3 0-5 2-5 5z"/>',
@@ -634,10 +635,10 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
       ['sta', 'Stamina'],
       ['power', 'Moc'],
       ['str', 'Siła'],
+      ...(koncentracja(a) ? [['kon', 'Koncentracja']] : []),
       ['regen', 'Regeneracja'],
     ];
-    const base = (k) =>
-      k === 'power' && a === S.p ? (a.specialUnlocked ? 20 + a.level - 1 : 0) : a.base[k];
+    const base = (k) => bazaCechy(k, a);
     const sum = (l) => l.reduce((x, y) => x + y.value, 0);
     let t = `<section class="sec40"><header><h3>Cechy</h3><span>${a.name} · poziom ${a.level}</span></header><table class="tbl40"><thead><tr><th>Cecha</th><th>Baza</th><th>Ekwipunek</th><th>Chwilowe</th><th>Razem</th></tr></thead><tbody>`;
     for (const [k, l] of rows) {
@@ -647,8 +648,13 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
     }
     const pi = parryItems(a),
       pe = sum(pi);
-    t += `<tr><th>Parowanie</th><td>${a.parryBase}%</td><td class="${pe ? 'up' : ''}">${pe ? sgn(pe) + '%' : '—'}</td><td>${a.parryTraining ? '+' + a.parryTraining + '%' : '—'}</td><td><b>${parryChance(a)}%</b></td></tr>`;
-    t += `</tbody></table><p class="hint40">Parowanie: baza, rozwój i ekwipunek, najwyżej 50%. Po udanym parowaniu zwykły atak +20%.</p></section>`;
+    t += `<tr><th>Parowanie</th><td>${a.parryBase + 3 * koncentracja(a)}%</td><td class="${pe ? 'up' : ''}">${pe ? sgn(pe) + '%' : '—'}</td><td>—</td><td><b>${parryChance(a)}%</b></td></tr>`;
+    if (koncentracja(a)) {
+      const u = unikChance(a),
+        k = koncentracja(a);
+      t += `<tr><th>Unik</th><td>${k}%</td><td class="${u < Math.min(15, k) ? 'down' : ''}">${u < Math.min(15, k) ? sgn(u - Math.min(15, k)) + '%' : '—'}</td><td>—</td><td><b>${u}%</b></td></tr>`;
+    }
+    t += `</tbody></table><p class="hint40">Parowanie działa w obronie, najwyżej 60%${koncentracja(a) ? '. Unik działa zawsze, najwyżej 15%' : ''}. Po udanym parowaniu zwykły atak +${kontraProc(a)}%.</p></section>`;
     d.insertAdjacentHTML('beforeend', t);
     if (S.p.points && !asMaster()) {
       const sec = el(
@@ -659,22 +665,16 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
       d.querySelector('.walka61').after(sec); // zaraz pod kartą, żeby punkt nie umknął
       choices(sec, [
         {
-          text: 'Wytrzymałość.',
-          meta: 'Koszt: 1 punkt. +4 do maks. życia.',
-          disabled: fighting(),
-          fn: () => spendPoint('hp'),
-        },
-        {
           text: 'Siła.',
-          meta: 'Koszt: 1 punkt. +1 Siły (liczy się też do wymagań broni).',
+          meta: 'Koszt: 1 punkt. +1 do Siły: mocniejsze ciosy i cięższa broń.',
           disabled: fighting(),
           fn: () => spendPoint('str'),
         },
         {
-          text: 'Parowanie.',
-          meta: 'Koszt: 1 punkt. +4 pp. Limit 50%.',
-          disabled: fighting() || parryChance(S.p) >= 50,
-          fn: () => spendPoint('parry'),
+          text: 'Koncentracja.',
+          meta: 'Koszt: 1 punkt. +3% parowania, +1% uniku, mocniejsza odpowiedź po parowaniu' + (S.p.base.kon % 2 ? ' i +1 regeneracji staminy.' : '. Co drugi punkt: +1 regeneracji staminy.'),
+          disabled: fighting(),
+          fn: () => spendPoint('kon'),
         },
       ]);
     }

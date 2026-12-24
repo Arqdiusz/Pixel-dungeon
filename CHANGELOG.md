@@ -11,11 +11,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v67.0 — EXP i poziomy postaci ✅
+## v67.0 — EXP, poziomy postaci i Koncentracja ✅
 - EXP za wygrane walki (4 + 2 × poziom wroga; niedźwiedź 15, Herszt 25, Brunon 50), za zadania (kielich 80, sprawy rodziny z łaźni razem 120) i po 10 za pierwszą potrawę, pierwszą zwierzynę i pierwszą rzecz dopasowaną u rzemieślnika.
-- Progi poziomów: 100, 300, 600, 1000, 1500 EXP łącznie. Awans daje punkt rozwoju, jak dotąd.
+- Progi poziomów: 100, 300, 600, 1000, 1500 EXP łącznie. Awans daje +3 życia, +2 staminy i punkt do Siły albo Koncentracji (dawne punkty w życie i parowanie znikają).
+- Koncentracja (start 4): każdy punkt to +3% parowania, +1% uniku i +2% siły odpowiedzi po parowaniu, a dwa punkty to +1 regeneracji staminy. Parowanie na starcie 22% zamiast 15%, limit 60%.
+- Unik działa zawsze, także bez obrony, najwyżej 15%. Kolczuga zabiera 2%, w płycie uniku nie ma.
 - Pasek EXP na karcie postaci; gdy czeka punkt rozwoju, poziom w nagłówku robi się złoty, a wybór stoi zaraz pod atakami.
-- Stare zapisy: zdobyty poziom zostaje, wcześniej ukończone sprawy rodziny dają EXP od razu.
+- Stare zapisy: zdobyty poziom zostaje (z życiem i staminą za niego), trening parowania przechodzi na Koncentrację, wcześniej ukończone sprawy rodziny dają EXP od razu.
 - Banda z Kruczego Jaru rośnie do poziomu postaci także na 4. i 5. poziomie; Herszt może się pojawić od 4.
 
 ## v66.1 — Nowy worek z łupem ✅

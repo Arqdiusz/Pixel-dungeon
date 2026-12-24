@@ -1,7 +1,7 @@
 'use strict';
 /* exp-v67.js — EXP i poziomy postaci (v67.0, design/MISJE-WSI.md, sekcja 3).
  * Stan: S.p.xp (łącznie), S.flags.exp67 = { id: 1 } — za co EXP już było (zadania i „pierwszy raz”).
- * Awans daje to samo co dawny kamień milowy: poziom i punkt rozwoju (S.p.points, zakładka Postać).
+ * Awans: +3 życia, +2 staminy i punkt do Siły albo Koncentracji (S.p.points, zakładka Postać; design/EQ-GIERMEK.md, sekcja 3).
  * Zadania: wpis w KAMIENIE z warunkiem na stanie gry. sync() sprawdza je przy każdym upgradeState33 (render, wczytanie),
  * więc nowe zadanie potrzebuje tylko wpisu. Walka: defeat(), liczy się tylko giermek, nie Dobromir w prologu. */
 (() => {
@@ -22,6 +22,13 @@
 
   const poziomZa = (xp) => { let l = 1; while (l < MAX && xp >= PROGI[l + 1]) l++; return l; };
 
+  function rosnij(p, poziomy) {
+    p.base.hp += 3 * poziomy;
+    p.hp += 3 * poziomy;
+    p.base.sta += 2 * poziomy;
+    p.sta += 2 * poziomy;
+  }
+
   function daj(ile, za, st = S) {
     if (!st || !st.p || !(ile > 0)) return;
     const p = st.p, moje = st === S;
@@ -30,7 +37,8 @@
     for (const cel = poziomZa(p.xp); (p.level || 1) < cel; ) {
       p.level = (p.level || 1) + 1;
       p.points = (p.points || 0) + 1;
-      if (moje) log('AWANS na poziom ' + p.level + '! Punkt rozwoju czeka w zakładce Postać.', 'hit');
+      rosnij(p, 1);
+      if (moje) log('AWANS na poziom ' + p.level + ': +3 życia, +2 staminy. Punkt do Siły albo Koncentracji czeka w zakładce Postać.', 'hit');
     }
   }
   function raz(id) {
@@ -44,6 +52,15 @@
    * Ukończone wcześniej kroki rodziny z łaźni dostają EXP od razu. */
   function sync(st) {
     if (!st || !st.p || !st.flags) return;
+    // Zapis sprzed Koncentracji: trening parowania przechodzi na nią (4% = punkt), życie i stamina za zdobyte poziomy.
+    if (st.p.base.kon == null) {
+      const p = st.p;
+      p.base.kon = 4 + Math.round((p.parryTraining || 0) / 4);
+      p.parryTraining = 0;
+      p.parryBase = 10;
+      p.base.regen = Math.max(0, p.base.regen - 2);
+      rosnij(p, (p.level || 1) - 1);
+    }
     if (st.p.xp == null) {
       st.p.xp = PROGI[Math.min(MAX, st.p.level || 1)];
       st.flags.exp67 = st.flags.exp67 || {};
@@ -77,7 +94,7 @@
     const l = S.p.level || 1, xp = S.p.xp || 0;
     if (l >= MAX) return { v: 1, max: 1, opis: String(xp), tip: 'EXP\nNajwyższy poziom. Razem masz ' + xp + ' EXP.' };
     const od = PROGI[l], v = Math.max(0, xp - od), max = PROGI[l + 1] - od;
-    return { v, max, opis: v + '/' + max, tip: 'EXP\nDo poziomu ' + (l + 1) + ' brakuje ' + (max - v) + '.\nDają je zadania, wygrane walki i rzeczy zrobione pierwszy raz. Awans to punkt rozwoju.' };
+    return { v, max, opis: v + '/' + max, tip: 'EXP\nDo poziomu ' + (l + 1) + ' brakuje ' + (max - v) + '.\nDają je zadania, wygrane walki i rzeczy zrobione pierwszy raz. Awans: +3 życia, +2 staminy i punkt do Siły albo Koncentracji.' };
   }
   // Punkt do wydania: złoty znaczek poziomu w nagłówku.
   Hooks.wrap('render', function (next, ...args) {

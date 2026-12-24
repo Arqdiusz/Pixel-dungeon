@@ -17,7 +17,24 @@ function parryItems(a = hero()) {
 }
 
 function parryChance(a = hero()) {
-  return Math.min(50, (a.parryBase ?? 15) + (a.parryTraining || 0) + sum(parryItems(a)));
+  return Math.min(60, (a.parryBase ?? 10) + 3 * koncentracja(a) + sum(parryItems(a)));
+}
+
+// Koncentracja (design/EQ-GIERMEK.md, sekcja 3). Dobromir i wrogowie jej nie mają: 0.
+function koncentracja(a = hero()) {
+  return a.base?.kon ? total('kon', a) : 0;
+}
+
+// Unik: 1% za punkt Koncentracji, także bez obrony. Kolczuga −2%, w płycie nie ma uniku.
+function unikChance(a = hero()) {
+  const z = a.eq?.armor,
+    kara = !z || z.weight !== 'Ciężka' ? 0 : z.base === 'plate' && !z.uniq ? 100 : 2;
+  return Math.max(0, Math.min(15, koncentracja(a) - kara));
+}
+
+// Odpowiedź po parowaniu: o ile procent mocniejszy jest następny zwykły atak.
+function kontraProc(a = hero()) {
+  return 20 + 2 * koncentracja(a);
 }
 
 function dismountFree() {
@@ -115,7 +132,9 @@ function applyEnemyStrike(e, reaction = false) {
   if (special) cost = t.cost * 2;
   e.sta -= cost;
   let hit = rollHit(e, a),
-    range = t.d.map((v) => Math.max(1, Math.floor(v * (e.damageScale || 1)))),
+    unik = hit.hit && unikChance(a) > 0 && rng(1, 100) <= unikChance(a);
+  if (unik) hit.hit = false;
+  let range = t.d.map((v) => Math.max(1, Math.floor(v * (e.damageScale || 1)))),
     raw = hit.hit ? rng(...range) : 0;
   if (special) raw = Math.ceil(raw * 1.5);
   if (reaction) raw = Math.ceil(raw * 0.5);
@@ -129,18 +148,18 @@ function applyEnemyStrike(e, reaction = false) {
       ' — ' +
       (reaction ? 'reakcja' : special ? t.special : 'atak') +
       ': ' +
-      (parried ? 'PAROWANIE' : hit.hit ? d + ' obrażeń' : 'PUDŁO') +
+      (parried ? 'PAROWANIE' : unik ? 'UNIK' : hit.hit ? d + ' obrażeń' : 'PUDŁO') +
       '; Koszt: ' +
       cost +
       ' STA' +
-      (parried ? '. Następny zwykły atak +20%.' : ''),
+      (parried ? '. Następny zwykły atak +' + kontraProc(a) + '%.' : ''),
     parried ? 'parry' : hit.hit ? 'enemy' : 'miss',
   );
   record(
     {
       kind: 'hit',
       from: { x: e.x, y: e.y },
-      targets: [{ x: a.x, y: a.y, damage: d, miss: !hit.hit, parry: parried }],
+      targets: [{ x: a.x, y: a.y, damage: d, miss: !hit.hit, parry: parried, unik }],
       enemy: true,
     },
     before,
@@ -385,7 +404,7 @@ function damage(i) {
           [s * 2, s * 2 + 3],
           [s, s + 3],
         ][i];
-  return i === 0 && hero().counter ? r.map((v) => Math.round(v * 1.2)) : r;
+  return i === 0 && hero().counter ? r.map((v) => Math.round(v * (1 + kontraProc() / 100))) : r;
 }
 
 function weakArea(a) {
@@ -494,7 +513,7 @@ function attack(i) {
     if (!S.combat.ids.includes(e.id)) S.combat.ids.push(e.id);
     results.push({ x: e.x, y: e.y, damage: d, miss: !hit.hit });
     log(
-      (boost ? 'Odpowiedź +20%' : area ? 'Zamach' : 'Atak') +
+      (boost ? 'Odpowiedź +' + kontraProc(a) + '%' : area ? 'Zamach' : 'Atak') +
         ' → ' +
         TYPES[e.type].name +
         ': ' +

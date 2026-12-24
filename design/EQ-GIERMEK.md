@@ -112,6 +112,8 @@ Razem w grze około 25 wyglądów zamiast ponad 40 przedmiotów z losowanymi war
 
 ## 3. Dwie cechy: Siła i Koncentracja
 
+Stan: Koncentracja, unik, życie i stamina za poziom są w grze od v67.0. Siła działa po staremu (obrażenia = Siła, w obronie stałe 50%); ½ S i zastaw czekają na przeliczenie broni.
+
 Gracz rozwija tylko dwie cechy. Życie i stamina rosną same z poziomem (+3 życia, +2 staminy na awans).
 
 **Siła (S)**: tępa moc.
@@ -273,7 +275,7 @@ Uwaga (Arek, 21.12): prolog bez zmian, rzeczy Dobromira nadal jadą w jukach (`r
 
 ## 9. Wdrożenie (po decyzjach, małe kroki)
 
-1. Cechy S i K, unik, zastaw, regeneracja z K (migracja zapisu: Siła zostaje, trening parowania przechodzi na K).
+1. (v67.0: K, unik i regeneracja ✅, zastaw czeka) Cechy S i K, unik, zastaw, regeneracja z K (migracja zapisu: Siła zostaje, trening parowania przechodzi na K).
 2. Jedna rzecz na miejsce i ścieżki ulepszeń, wyłączenie losowania, schowek u księdza, sprzedaż i rozbiórka u kowala (migracja: założone rzeczy przechodzą na najbliższy poziom ścieżki, reszta zostaje w sakwie i jukach jako łup).
 3. Kowal wiejski: przekuwanie miecza i ubioru, koszty, biegłość.
 4. Pas: talizmany, pierścienie.

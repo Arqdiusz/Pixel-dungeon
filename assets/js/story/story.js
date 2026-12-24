@@ -39,14 +39,9 @@ function start(skip = false) {
 }
 
 function spendPoint(kind) {
-  if (!S.p.points || fighting() || (kind === 'parry' && parryChance(S.p) >= 50)) return;
+  if (!S.p.points || fighting() || !['str', 'kon'].includes(kind)) return;
   S.p.points--;
-  if (kind === 'hp') {
-    S.p.base.hp += 4;
-    S.p.hp = Math.min(total('hp', S.p), S.p.hp + 4);
-  }
-  if (kind === 'str') S.p.base.str++;
-  if (kind === 'parry') S.p.parryTraining += 4;
+  S.p.base[kind]++;
   save();
   panel('character');
   render();

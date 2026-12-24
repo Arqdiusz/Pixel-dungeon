@@ -119,7 +119,7 @@ Przy wszystkich zadaniach i kilku walkach gracz zbierze mniej więcej: żelazo 1
 
 ## 3. EXP i poziomy postaci
 
-Stan: w grze od v67.0 (`exp-v67.js`), poniżej projekt. Przed v67.0 awans dawał tylko kamień milowy (`grantMilestone`, `story.js`), w grze jest jeden (kielich). EXP zastępuje kamienie milowe, a awans daje to samo co dziś: **punkt rozwoju** w karcie postaci (po wdrożeniu cech z `EQ-GIERMEK.md`: +3 życia i +2 staminy same, punkt do Siły albo Koncentracji).
+Stan: w grze od v67.0 (`exp-v67.js`), od razu z wyborem Siła albo Koncentracja; poniżej projekt. Przed v67.0 awans dawał tylko kamień milowy (`grantMilestone`, `story.js`), w grze jest jeden (kielich). EXP zastępuje kamienie milowe, a awans daje to samo co dziś: **punkt rozwoju** w karcie postaci (po wdrożeniu cech z `EQ-GIERMEK.md`: +3 życia i +2 staminy same, punkt do Siły albo Koncentracji).
 
 ### 3.1. Progi (łącznie)
 

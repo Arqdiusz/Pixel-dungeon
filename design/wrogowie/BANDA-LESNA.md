@@ -36,16 +36,18 @@ Cena = ile ktoś „waży” przy składaniu bandy.
 | niedźwiedź | nie występuje | 96% |
 | dwa wilki | nie występuje (jeden wilk) | 48% |
 
-Powyższa tabela jest sprzed EXP. Od v67.0 poziom daje punkt rozwoju, próby powtórzono z punktami wydanymi na przemian w siłę i życie (po 80 walk, losowy skład bandy):
+Powyższa tabela jest sprzed EXP. Od v67.0 poziom daje punkt rozwoju, próby powtórzono z punktami wydanymi na przemian w Siłę i Koncentrację (po 80 walk, losowy skład bandy):
 
 | Poziom | wygrane z bandą | w tym z 5 osobami |
 |---|---|---|
-| 2 (budżet 5) | 93% | 85% |
-| 3 (budżet 6) | 88% | 75% |
-| 4 (budżet 8) | 84% | 53% |
-| 5 (budżet 9) | 83% | 60% |
+| 2 (budżet 5) | 91% | 94% |
+| 3 (budżet 6) | 100% | 89% |
+| 4 (budżet 8) | 94% | 83% |
+| 5 (budżet 9) | 98% | 83% |
 
-Trzy wilki naraz to dla pieszego nadal prawie pewna przegrana (3–16%).
+Na 5. poziomie sama Siła daje 99%, sama Koncentracja 78%. Próbny gracz broni się tylko wtedy, gdy brakuje mu staminy, więc Koncentracja wypada w próbach słabiej niż w rękach kogoś, kto się zasłania.
+
+Trzy wilki naraz to dla pieszego nadal zwykle przegrana (1–13% wygranych do 4. poziomu, 43% na 5.).
 
 ## 3. Prompty do Nano Banana
 

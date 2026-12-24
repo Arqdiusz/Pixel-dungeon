@@ -470,16 +470,21 @@ def run():
                   Exp67.raz('polowanie'); Exp67.raz('polowanie'); w.raz = S.p.xp;
                   Exp67.daj(500, 'test'); w.dwa = [S.p.level, S.p.points].join(' ');
                   const st = JSON.parse(kopia); delete st.p.xp; delete st.flags.exp67; st.p.level = 2; st.p.points = 0;
+                  delete st.p.base.kon; st.p.base.regen = 4; st.p.base.hp = 32; st.p.base.sta = 28; st.p.parryBase = 15; st.p.parryTraining = 4;
                   st.flags.milestones = { chalice: true }; st.quest.stage = 'completed'; st.flags.rodz = null;
                   upgradeState33(st); upgradeState33(st); w.stary = [st.p.xp, st.p.level, st.p.points].join(' ');
+                  w.kon = [st.p.base.kon, st.p.base.regen, st.p.base.hp, st.p.base.sta, st.p.parryTraining].join(' ');
+                  S.p.points = 1; S.p.base.kon = 5; S.p.base.regen = 1; S.p.eq = {}; S.p.effects = [];
+                  spendPoint('kon'); closeDialog();
+                  w.cechy = [S.p.points, total('regen', S.p), parryChance(S.p), unikChance(S.p), kontraProc(S.p)].join(' ');
                   S = JSON.parse(kopia); render(); panel('character');
                   w.pasek = !!document.querySelector('.exp67'); closeDialog();
                   return w;
                 })()"""
             )
             check(
-                exp == {"walka": "101 2 1", "raz": 111, "dwa": "4 3", "stary": "100 2 0", "pasek": True},
-                f"EXP: walka, awans, pierwszy raz, stary zapis, pasek ({exp})",
+                exp == {"walka": "101 2 1", "raz": 111, "dwa": "4 3", "stary": "100 2 0", "kon": "5 2 35 30 0", "cechy": "0 4 28 6 32", "pasek": True},
+                f"EXP: walka, awans, Koncentracja, pierwszy raz, stary zapis, pasek ({exp})",
             )
 
             # 9e. Wędrowne bandy (bandy-v66.js): każda grupa staje daleko od bohatera i daje łup z materiałami

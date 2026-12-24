@@ -249,7 +249,7 @@ const HELP = {
   ],
   parry: [
     'Obrona i parowanie',
-    'Obrona daje +6 staminy i 50% redukcji podczas odpowiedzi. Giermek ma bazowo 15% parowania. Sukces zeruje cios i daje następny zwykły atak +20%. Premia nie kumuluje się, wygasa po innej akcji i zużywa także przy pudle. Ruch jej nie zabiera. Reakcji nie parujemy.\nPrzedmioty i rozwój zwiększają szansę do 50%. Punkt rozwoju za misję z kielichem: +4 HP / +1 siły / +4 pp parowania.',
+    'Obrona daje +6 staminy i 50% redukcji podczas odpowiedzi. Giermek zaczyna od 22% parowania (10% i 3% za punkt Koncentracji). Sukces zeruje cios i wzmacnia następny zwykły atak o 20% i 2% za punkt Koncentracji. Premia nie kumuluje się, wygasa po innej akcji i zużywa także przy pudle. Ruch jej nie zabiera. Reakcji nie parujemy.\nUnik, 1% za punkt Koncentracji, działa też bez obrony (limit 15%, ciężka zbroja go zmniejsza). Przedmioty i Koncentracja zwiększają parowanie do 60%. Każdy poziom daje +3 życia, +2 staminy i punkt do Siły albo Koncentracji.',
   ],
   camp: [
     'Obóz',
