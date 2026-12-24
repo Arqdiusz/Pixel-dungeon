@@ -199,6 +199,14 @@ def straznica():
     m.rozrzuc('o', 26, 'q.', 3)
     m.rozrzuc('z', 5, 'q', 3)
     m.put(17, 11, '=')
+    # obóz maruderów: resztka palisady na polanie na wschodzie (maruderzy-v73.js)
+    m.rect(43, 9, 50, 14, '.')
+    for x in range(45, 52):
+        m.put(x, 8, 'p')
+    for y in range(8, 13):
+        m.put(51, y, 'p')
+    for x, y, c in [(47, 11, 'F'), (49, 9, 'n'), (50, 11, 'c'), (45, 10, 'e')]:
+        m.put(x, y, c)
     m.wyspa([(16, 47)])
     m.spojnosc((16, 40))
     return m

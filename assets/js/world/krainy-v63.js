@@ -39,7 +39,7 @@
       name: 'Zasadzka w obozie', start: { x: 3, y: 4 }, wolne: () => true,
     },
   });
-  KR.rev63 = 1;
+  KR.rev63 = 2; // 2 (v73): obóz maruderów na mapie strażnicy
   const ID = ['forest', 'tower', 'mill', 'meadow', 'capital'];
 
   // Luki między drzewami, do których nie ma dojścia, też blokujemy: nic się tam nie wylosuje.
@@ -155,12 +155,14 @@
     const s = cam.scale;
     return x > cam.x - 70 && x < cam.x + VW() / s + 70 && y > cam.y - 60 && y < cam.y + VH() / s + 90;
   };
+  // Ognisko maruderów przy strażnicy pali się tylko w trakcie zadania (maruderzy-v73.js).
+  const ogniska = (id, M) => (M.ogniska || []).filter(([x]) => id !== 'tower' || x < 40 * T || Maruderzy73.pali());
   const kr63 = () => { const m = S && map(); return m && m.kr && KR.PLAN[m.kr] ? m.kr : null };
   KR.zycie = function (c, walka) {
     const id = kr63();
     if (!id) return;
     const M = KR.kraina(id), t = performance.now() / 1000;
-    for (const [x, y] of M.ogniska || []) if (wOknie(x, y)) M.ogien(c, x, y, t);
+    for (const [x, y] of ogniska(id, M)) if (wOknie(x, y)) M.ogien(c, x, y, t);
     if (M.koloXY && wOknie(...M.koloXY)) M.kolo(c, M.koloXY[0], M.koloXY[1], t);
     if (walka) return; // w walce zwierzyna ucieka
     for (const z of stado(id)) {
@@ -179,7 +181,7 @@
       const id = kr63(), M = id && KR.kraina(id);
       if (M) {
         const t = now / 1000, walka = fighting();
-        if ((M.ogniska || []).some((o) => wOknie(...o)) || (M.koloXY && wOknie(...M.koloXY)) || (!walka && stado(id).some((z) => { const g = gdzie(z, t); return g.idzie && wOknie(g.x, z.y) }))) {
+        if (ogniska(id, M).some((o) => wOknie(...o)) || (M.koloXY && wOknie(...M.koloXY)) || (!walka && stado(id).some((z) => { const g = gdzie(z, t); return g.idzie && wOknie(g.x, z.y) }))) {
           ostatnio = now;
           draw();
         }

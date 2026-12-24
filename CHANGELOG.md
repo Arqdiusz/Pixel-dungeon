@@ -11,7 +11,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v73.0 — Karta Dobromira w prologu, sloty Rękawice i Buty ✅
+## v74.0 — Karta Dobromira w prologu, sloty Rękawice i Buty ✅
 
 **Data:** 2026-12-24
 
@@ -26,6 +26,13 @@ Karta przedmiotu C działa też dla rzeczy Dobromira, tylko do oglądania.
 Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szerokości), krótsze i niższe wiersze ataków. Przyciski na szerokość napisu. W pionie niższe kafle cech i ataków.
 
 ---
+
+## v73.0 — Maruderzy spod palisady ✅
+- Nowe zadanie u Radosza po „Zupie dla strażnicy”: trzej ludzie Brunona siedzą przy ognisku pod starą palisadą, na wschód od strażnicy. Kto zaczepi jednego, walczy ze wszystkimi. 60 EXP oraz siekiera, miecz, mosiądz ×2, płótno ×2 i 15 monet.
+- Przy ognisku zostaje młody Wróbel. Możesz oddać go pod sąd (sława +2, 10 monet), puścić (zdradzi, kto ma tarczę Pana Dobromira) albo zabić (sława −1, Radosz przestaje żartować).
+- List Radosza do księdza Mateusza.
+- Mapa strażnicy: na wschodniej polanie stoi resztka palisady z namiotem. Stare zapisy przebudują się same.
+- Poprawka: zbój z siekierą ma siekierę także na mapie, a nie tylko na karcie.
 
 ## v72.0 — Zupa dla strażnicy i dzik w kapuście ✅
 - Nowe zadanie „Zupa dla strażnicy”: strażnik traktu ma imię Radosz i od trzech dni je suchary. Gotujesz z nim przy jego ognisku zupę grzybową, a potem gulasz. Obu przepisów uczy za darmo. 20 i 40 EXP oraz pęknięty kapalin do rozebrania u Gniewosza (żelazo ×1, stal ×1).

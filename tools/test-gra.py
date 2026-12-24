@@ -689,6 +689,33 @@ def run():
                 f"Radosz i Stach: zupa, dzik, gulasz, miska i podział mięsa ({zupa})",
             )
 
+            # 9k. Radosz: maruderzy spod palisady, list do Mateusza i los Wróbla (maruderzy-v73.js)
+            marud = f.evaluate(
+                """(async () => {
+                  const kopia = JSON.stringify(S), w = {}, spij = (ms) => new Promise((r) => setTimeout(r, ms));
+                  const klik = async (t) => { for (let i = 0; i < 9; i++) { await spij(40); const b = [...document.querySelectorAll('#dialogBody button')].find((x) => x.textContent.includes(t)); if (b) { b.click(); await spij(40); return !b.disabled; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
+                  const gadaj = (mapa, id) => { closeDialog(); S.map = mapa; const n = map().npcs.find((x) => x.id === id), a = hero(); a.x = n.x; a.y = n.y; a.mounted = false; talk(n); };
+                  const zeruj = () => { for (const k of ['marud73', 'wrobel73', 'tarcza73']) delete S.flags[k]; delete S.flags.exp67.marud73; };
+                  closeDialog(); S.flags.zupa72 = 'koniec'; S.meals.known = ['roast']; S.p.bag = []; S.p.juki = []; S.p.level = 1; S.quest.stage = 'completed'; w.los = [];
+                  for (const [los, opcja] of [['oddany', 'Pójdziesz ze mną'], ['puszczony', 'Idź i nie wracaj'], ['zabity', 'Zabij go']]) {
+                    zeruj(); S.story.bossDefeated = false; S.p.bag = []; S.maps.tower.drops = [];
+                    gadaj('tower', 'guard'); await klik('Co to za dym'); await klik('Pójdę tam'); await klik('Zakończ');
+                    const es = map().enemies.filter(Maruderzy73.maruder); w.trzech = es.length === 3 && es.every((e) => !blocked(e.x, e.y)) && Maruderzy73.pali(); w.kto = es.map((e) => Ludziki.kto(e)).join();
+                    startCombat([es[0].id]); w.razem = S.combat.ids.length; es.forEach(defeat); S.combat.active = false; w.lup = map().drops.some((d) => d.item.mat === 'mosiadz') && S.flags.marud73;
+                    const xp = S.p.xp || 0, sl = S.slawa.pkt, zl = S.p.gold; gadaj('tower', 'wrobel73'); await klik(opcja); await klik('Zakończ');
+                    gadaj('tower', 'guard'); await klik('Zakończ'); render();
+                    w.los.push([S.flags.wrobel73 === los, S.flags.marud73, S.p.xp - xp, S.slawa.pkt - sl, S.p.gold - zl, (S.zadania.tarcza73 || {}).etap || '', map().npcs.some((n) => n.id === 'wrobel73')].join(' '));
+                  }
+                  gadaj('village', 'priest'); await klik('Dobrze.'); w.list = S.p.bag.some((i) => i.questId === 'list73');
+                  closeDialog(); S = JSON.parse(kopia); render();
+                  return w;
+                })()"""
+            )
+            check(
+                marud == {"los": ["true koniec 60 2 10  false", "true koniec 60 0 0 szukaj false", "true koniec 60 -1 0 szukaj false"], "trzech": True, "kto": "kolek,pniak,szczurek", "razem": 3, "lup": "wrobel", "list": False},
+                f"Maruderzy: walka, trzy losy Wróbla i list do Mateusza ({marud})",
+            )
+
             # 9e. Wędrowne bandy (bandy-v66.js): każda grupa staje daleko od bohatera i daje łup z materiałami
             bandy = f.evaluate(
                 """(() => {

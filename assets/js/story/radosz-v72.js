@@ -74,10 +74,14 @@
     else map().drops.push({ x: hero().x, y: hero().y, item: it });
     log('Radosz daje Ci pęknięty kapalin.' + (w ? '' : ' Nie mieści się i leży u Twoich stóp.'), 'heal');
   }
+  // Dalszy ciąg u Radosza: maruderzy-v73.js.
   function przyjaciel(n) {
+    if (Maruderzy73.raport(n)) return;
+    const dym = Maruderzy73.opcja(n);
     const dzis = S.flags.miska72 === dzien(), pelny = S.p.hp >= total('hp', S.p), d = open(n.name);
-    say(d, n.name, n.type, 'Trakt spokojny, ogień się pali. Siadaj, giermku.');
+    say(d, n.name, n.type, Maruderzy73.powitanie() || 'Trakt spokojny, ogień się pali. Siadaj, giermku.');
     choices(d, [
+      ...(dym ? [dym] : []),
       { text: 'Poproszę miskę strawy.', disabled: dzis || pelny,
         meta: dzis ? 'Dziś już jadłeś. Wróć jutro.' : pelny ? 'Masz pełnię życia.' : 'Za darmo, raz dziennie. +' + M.leczy('strawa') + ' życia, bez bonusu, +1 sytości.',
         fn: () => {
