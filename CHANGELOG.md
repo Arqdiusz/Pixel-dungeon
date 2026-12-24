@@ -5,6 +5,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v81.1 — Droga do celu w nieznanej krainie ✅
+
+**Data:** 2026-12-24
+
+- **Mapa:** gdy cel zadania leży w krainie, której jeszcze nie znasz, zamiast „Pokaż na mapie lokalnej” jest „Pokaż drogę”. Otwiera mapę miejsca, w którym jesteś, z wyjściem „Do celu” i jego nazwą. Czarnej, pustej mapy już nie ma.
+
+---
+
 ## v81.0 — Trzy rodzaje koni, juczny koń w prologu ✅
 
 **Data:** 2026-12-24
