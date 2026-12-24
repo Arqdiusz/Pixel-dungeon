@@ -240,7 +240,7 @@ Wieś: lista `V.NPCS` w `village-v41.js` (pozycje na mapie 48×48) plus `NPC` w 
 | Zosia, córka młynarza (`zosia`) | wieś | 4 | `GIRLS.zosia`: złote włosy, wianek, niebieska suknia | Kwestia domyślna. |
 | Anna, tkaczka (`c3`) | wieś | 9 | portret Kupca | Kwestia domyślna, ogródek (zbieractwo). |
 | Janek, wędrowiec (`c1`) | wieś | 9 | portret Kupca | Plotka o Brunonie i kościele. |
-| Wojtek, stajenny (`c2`) | wieś | 9 | portret Kupca | Rada o szarży Chabra. |
+| Wojtek, stajenny (`c2`) | wieś | 9 | portret Kupca | Zadanie „Koń to nie wóz” (`chaber-v69.js`): trzy jabłka i nauka karmienia. Potem rada o szarży Chabra. |
 | Stach, rolnik (`stach`) | wieś | 9 | `H.stach`: barczysty, broda, słomkowy kapelusz, widły | Kwestia o dziku w kapuście. Wzorzec męskiej sylwetki w edytorze v2. |
 | Olek (`olek`) | wieś | 9 | `H.olek`: chudy chłopak, piegi, zmartwiona mina | „Ja tu tylko przechodzę.” Planowany winowajca w zadaniu z ulami Marty (`design/ZADANIA.md`). |
 | Jakub Bednarz (`jakub`) | wieś | 9 | `H.jakub`: krępy, broda, fartuch, młotek | Kwestia o beczkach. |

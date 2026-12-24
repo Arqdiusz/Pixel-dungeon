@@ -515,6 +515,33 @@ def run():
                 f"Trakt zamkowy: kupiec, dojazd, nagroda, obrany wóz, wieczór, ludziki NPC ({trakt})",
             )
 
+            # 9h. Chaber je: zadanie Wojtka, energia z czasem, pauza w walce, limit, obóz (chaber-v69.js)
+            chaber = f.evaluate(
+                """(async () => {
+                  const kopia = JSON.stringify(S), w = {}, C = Chaber69, h = () => S.p.horse, I = Items40;
+                  const klik = async (t) => { for (let i = 0; i < 8; i++) { await new Promise((r) => setTimeout(r, 40)); const b = [...document.querySelectorAll('#dialogBody .choices button')].find((x) => x.textContent.includes(t)); if (b) { b.click(); return !b.disabled; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
+                  closeDialog(); S.map = 'village'; S.minutes = 40 * 1440 + 480; S.p.bag = []; S.p.juki = []; delete S.karma69; delete S.flags.kon69; S.flags.exp67.kon69 = S.flags.exp67.karmienie = 0;
+                  const n = map().npcs.find((x) => x.id === 'c2'), a = hero(); a.x = n.x; a.y = n.y; a.mounted = false; Object.assign(h(), { map: 'village', x: n.x, y: n.y, power: 5, maxPower: 30 });
+                  const xp = S.p.xp; talk(n); w.jablka = I.countFood('fruit') + S.flags.kon69; w.klik = await klik('Daj Chabrowi'); closeDialog(); render();
+                  w.zadanie = S.flags.kon69 + ' ' + S.zadania.kon69.etap + ' ' + (S.p.xp - xp) + ' ' + I.countFood('fruit');
+                  w.odrazu = h().power; addTime(29); w.m29 = h().power; addTime(1); w.m30 = h().power;
+                  S.combat.active = true; addTime(60); S.combat.active = false; w.walka = h().power;
+                  w.zapowiedz = C.zaCzas(120); addTime(300); w.koniec = h().power + ' ' + C.stan().zostalo;
+                  I.addFood('owies', 1); w.owies = C.nakarm('owies') + C.stan().zostalo; w.trzecie = C.nakarm('fruit') + I.countFood('fruit');
+                  I.addFood('meat', 1); w.mieso = C.nakarm('meat').slice(0, 14) + I.countFood('meat');
+                  h().power = 0; S.meals.fed = S.minutes; S.survival.hunger = 'full'; const p = previewRest('drzemka'); w.podglad = p.zyski.chaber - Math.ceil(30 * 0.35 * p.godziny) === C.zaCzas(p.godziny * 60);
+                  addTime(1440); w.jutro = C.nakarm('fruit') + C.stan().dzis;
+                  h().map = 'forest'; w.daleko = C.nakarm('fruit').slice(0, 21);
+                  S = JSON.parse(kopia); render();
+                  return w;
+                })()"""
+            )
+            check(
+                chaber == {"jablka": "3karm", "klik": True, "zadanie": "koniec koniec 30 2", "odrazu": 5, "m29": 5, "m30": 6, "walka": 6, "zapowiedz": 4, "koniec": "11 0",
+                           "owies": "12", "trzecie": "Chaber odwraca łeb, na dziś jest syty.2", "mieso": "Chaber parska 1", "podglad": True, "jutro": "1", "daleko": "Chaber jest za daleko"},
+                f"Chaber je: zadanie Wojtka, energia z czasem, walka, limit, obóz ({chaber})",
+            )
+
             # 9e. Wędrowne bandy (bandy-v66.js): każda grupa staje daleko od bohatera i daje łup z materiałami
             bandy = f.evaluate(
                 """(() => {

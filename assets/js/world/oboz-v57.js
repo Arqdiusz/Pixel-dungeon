@@ -123,15 +123,16 @@
     const po = naKoniec(koniec, () => {
       const max = { hp: total('hp', a), sta: total('sta', a), power: total('power', a) };
       const r = hourlyRates(), pelna = tryb === 'pelna';
-      const z = { hp, sta: a.sta, power: a.power, chaber: h.power };
+      const kon = Math.min(h.maxPower, h.power + (window.Chaber69 ? Chaber69.zaCzas(godziny * 60) : 0)); // z karmienia (chaber-v69.js)
+      const z = { hp, sta: a.sta, power: a.power, chaber: kon };
       if (glodnyPrzy) {
         z.sta = max.sta;
-        z.chaber = Math.min(h.maxPower, Math.max(h.power, Math.ceil(h.maxPower * 0.5)));
+        z.chaber = Math.min(h.maxPower, Math.max(kon, Math.ceil(h.maxPower * 0.5)));
         return z;
       }
       for (const k of ['hp', 'sta', 'power'])
         z[k] = pelna ? max[k] : Math.min(max[k], z[k] + Math.ceil(max[k] * r[k] * godziny));
-      z.chaber = pelna ? h.maxPower : Math.min(h.maxPower, h.power + Math.ceil(h.maxPower * 0.35 * godziny));
+      z.chaber = pelna ? h.maxPower : Math.min(h.maxPower, kon + Math.ceil(h.maxPower * 0.35 * godziny));
       return z;
     });
     wynik.zyski = { hp: po.hp - a.hp, sta: po.sta - a.sta, power: po.power - a.power, chaber: po.chaber - h.power };
