@@ -50,7 +50,7 @@
         koniec: { t: 'Kupiec ruszył do Brzezin.', wpis: 'Spotkałeś kupca Wojciecha przy rozbitym wozie.', koniec: true }
         }
       },
-    // Pierwszy wpis po prologu (v78.1): ostatnia wola Dobromira. Kończy go pierwsza rozmowa z księdzem
+    // Pierwszy wpis po prologu (v80.1): ostatnia wola Dobromira. Kończy go pierwsza rozmowa z księdzem
     // (S.quest.discovered ustawia tylko priestDialog i jego nakładki). Stary zapis z odbytą już rozmową,
     // ale bez wpisu w dzienniku: zadanie zostaje ukryte (null), żeby nie pojawiało się po fakcie.
     wola: {

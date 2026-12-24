@@ -1,4 +1,4 @@
-/* v36: całkowite minuty i energia; zastępuje travel-v35.js. */
+/* v36: całkowite minuty i energia. */
 (() => {
   'use strict';
   const cfg = {
