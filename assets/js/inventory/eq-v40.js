@@ -855,68 +855,6 @@
     const sx = (x) => (x * T - Math.round(cam.x)) * cam.scale,
       sy = (y) => (y * T - Math.round(cam.y)) * cam.scale;
     if (showVision && !replay) heroCone(c, dpr, s, sx, sy, m);
-    if (!m.drops || !m.drops.length) return r;
-    const groups = {};
-    for (const d of m.drops) (groups[d.x + ',' + d.y] ??= []).push(d);
-    c.save();
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    for (const [k, ds] of Object.entries(groups)) {
-      const [x, y] = k.split(',').map(Number);
-      const a = hero();
-      if (a.x === x && a.y === y) continue;
-      if (
-        m.enemies.some((e) => e.x === x && e.y === y) ||
-        m.npcs.some((n) => n.x === x && n.y === y)
-      )
-        continue;
-      const X = sx(x),
-        Y = sy(y),
-        u = s / 32;
-      const best = Math.max(...ds.map((d) => d.item.rarity || 0)),
-        quest = ds.some((d) => d.item.kind === 'quest');
-      c.fillStyle = 'rgba(0,0,0,.28)';
-      c.beginPath();
-      c.ellipse(X + 16 * u, Y + 27 * u, 10 * u, 3 * u, 0, 0, 7);
-      c.fill();
-      c.lineWidth = Math.max(1, 1.6 * u);
-      c.strokeStyle = '#2a1d12';
-      c.lineJoin = 'round';
-      c.fillStyle = '#a8844f';
-      c.beginPath();
-      c.moveTo(X + 11 * u, Y + 12 * u);
-      c.quadraticCurveTo(X + 4 * u, Y + 18 * u, X + 6 * u, Y + 24 * u);
-      c.quadraticCurveTo(X + 8 * u, Y + 28 * u, X + 16 * u, Y + 28 * u);
-      c.quadraticCurveTo(X + 24 * u, Y + 28 * u, X + 26 * u, Y + 24 * u);
-      c.quadraticCurveTo(X + 28 * u, Y + 18 * u, X + 21 * u, Y + 12 * u);
-      c.closePath();
-      c.fill();
-      c.stroke();
-      c.fillStyle = '#8a6a3a';
-      c.beginPath();
-      c.moveTo(X + 12 * u, Y + 12 * u);
-      c.lineTo(X + 20 * u, Y + 12 * u);
-      c.lineTo(X + 22 * u, Y + 7 * u);
-      c.lineTo(X + 10 * u, Y + 7 * u);
-      c.closePath();
-      c.fill();
-      c.stroke();
-      c.strokeStyle = quest || best >= 3 ? '#d9b55a' : '#5a3d24';
-      c.lineWidth = Math.max(1, 2 * u);
-      c.beginPath();
-      c.moveTo(X + 11 * u, Y + 13 * u);
-      c.lineTo(X + 21 * u, Y + 13 * u);
-      c.stroke();
-      if (quest || best >= 2) {
-        c.fillStyle = quest ? '#f2c14e' : RC(best);
-        c.beginPath();
-        c.arc(X + 25 * u, Y + 8 * u, 3.2 * u, 0, 7);
-        c.fill();
-        c.lineWidth = Math.max(1, 1.2 * u);
-        c.strokeStyle = '#2a1d12';
-        c.stroke();
-      }
-    }
-    c.restore();
     return r;
   };
 

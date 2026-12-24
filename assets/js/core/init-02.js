@@ -132,6 +132,7 @@ world.addEventListener('pointerup', (e) => {
     target = h.e.id;
     render();
   } else if (h.npc) talk(h.npc);
+  else if (h.lup) Lupy82.klik(h.lup);
   else {
     let d = open('Na szlaku');
     para(d, h.text);

@@ -333,17 +333,10 @@ function draw() {
   let groups = {};
   for (let d of m.drops) (groups[d.x + ',' + d.y] ??= []).push(d);
   for (let ds of Object.values(groups)) {
-    let d = ds[0],
-      i = d.item;
-    rect(
-      c,
-      d.x * T + 10,
-      d.y * T + 10,
-      12,
-      12,
-      i.questId === 'chalice' ? '#dfd9b6' : i.kind === 'gold' ? '#e2bf67' : COL[i.rarity],
-    );
-    hits.push({ x: d.x * T, y: d.y * T, text: ds.map((d) => desc(d.item)).join('\n\n') });
+    let d = ds[0];
+    // v82: grafika i okno łupu w lupy-v82.js
+    window.Lupy82?.rysuj(c, d.x, d.y, ds);
+    hits.push({ x: d.x * T, y: d.y * T, lup: { x: d.x, y: d.y }, text: ds.map((d) => d.item.name + (d.item.qty > 1 ? ' ×' + d.item.qty : '')).join('\n') });
   }
   let h = replay?.horse || S.p.horse;
   if (!actor.mounted && h.map === S.map) {
