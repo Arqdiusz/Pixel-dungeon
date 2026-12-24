@@ -1,90 +1,281 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cztery konie — propozycje</title>
-<meta name="claude:search" content="Propozycje wyglądu czterech rodzajów koni do pikselowej gry RPG: zwykły, podróżny, bojowy i mieszanka obu. Dwa warianty, widok z boku, z przodu, z tyłu i z jeźdźcem, z animacją chodu.">
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trzy konie: wygląd i balans</title>
+<meta name="claude:search" content="Propozycja trzech rodzajów koni do pikselowej gry RPG: zwykły, wytrwały i bojowy. Obecny wygląd z gry, nowe rysunki z animacją chodu, kolorowe tagi i porównanie statystyk.">
 <style>
-:root{--bg:#efe6d2;--karta:#f8f1e0;--txt:#2a1c14;--mniej:#6d5a45;--linia:#c9b48a;--ak:#8e2b20}
-@media (prefers-color-scheme:dark){:root{--bg:#1d1512;--karta:#2a1f1a;--txt:#f0e4cc;--mniej:#b7a488;--linia:#57432f;--ak:#e2a25a}}
-body{margin:0;padding:16px;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,sans-serif;max-width:760px;margin:auto}
-h1{font-size:21px;margin:0 0 4px}h2{font-size:17px;margin:0}p{margin:4px 0 10px;color:var(--mniej)}
-nav{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}
-button{font:inherit;padding:8px 14px;border:1px solid var(--linia);background:var(--karta);color:var(--txt);border-radius:4px;cursor:pointer}
-button[aria-pressed=true]{background:var(--ak);color:var(--bg);border-color:var(--ak)}
-section{background:var(--karta);border:1px solid var(--linia);border-radius:6px;padding:12px;margin-bottom:12px}
-canvas{display:block;width:100%;image-rendering:pixelated;border-radius:4px}
+:root{--bg:#efe6d2;--karta:#f8f1e0;--txt:#2a1c14;--mniej:#655240;--linia:#c9b48a;--tor:#ddcfae;--zw:#7a5836;--wy:#3f6a2c;--bo:#2b4c8c;--natag:#fff8e8}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1512;--karta:#2a1f1a;--txt:#f0e4cc;--mniej:#c0ad90;--linia:#57432f;--tor:#46362a;--zw:#c09a72;--wy:#8abf6c;--bo:#86a9e6;--natag:#1d1512}}
+*{box-sizing:border-box}body{margin:0 auto;padding:16px;background:var(--bg);color:var(--txt);font:16px/1.45 "Alegreya Sans",system-ui,sans-serif;max-width:680px}
+h1{font:700 24px/1.2 Cinzel,Georgia,serif;margin:0 0 4px}h2{font:700 18px/1.2 Cinzel,Georgia,serif;margin:26px 0 6px}h3{font:700 18px/1.2 Cinzel,Georgia,serif;margin:0}
+p{margin:4px 0 10px;color:var(--mniej)}section{background:var(--karta);border:1px solid var(--linia);padding:12px;margin:0 0 14px}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.gl{display:flex;align-items:center;gap:10px;margin-bottom:8px}.tag{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;color:var(--natag);background:var(--k)}
+.zwykly{--k:var(--zw)}.wytrwaly{--k:var(--wy)}.bojowy{--k:var(--bo)}
+.st{display:grid;grid-template-columns:auto 1fr auto;gap:5px 10px;align-items:center;margin-top:10px}.st i{height:8px;background:var(--tor);display:block}.st i b{display:block;height:100%;background:var(--k)}.st span:nth-child(3n){font-weight:700;text-align:right}
 </style></head><body>
-<h1>Cztery rodzaje koni</h1>
-<p>Na każdym pasku od lewej: człowiek dla skali, koń z boku (stoi), w ruchu, z jeźdźcem, z przodu i z tyłu. Ten sam styl i piksel co na mapie.</p>
-<nav><button id="vA" aria-pressed="true">A: różnią się sylwetką</button><button id="vB" aria-pressed="false">B: sylwetka, maść i rząd</button></nav>
-<section><h2>Wszystkie obok siebie</h2><p>Od lewej: zwykły, krzepki, bojowy, mieszanka. Na dole w pomniejszeniu jak na mapie.</p><canvas id="all" width="440" height="150"></canvas></section>
-<div id="list"></div>
+<h1>Trzy konie</h1><p>Rodzaj poznasz po sylwetce, kolorze czapraka i tagu w tym samym kolorze.</p>
+<h2>Teraz w grze</h2><section><canvas id="teraz"></canvas><p style="margin:8px 0 0">Od lewej: Chaber, Chaber z Dobromirem, Chaber z przodu i z tyłu, a na końcu tymczasowy juczny z PR 115. Dziś każdy ma tę samą sylwetkę.</p></section>
+<h2>Nowe, obok siebie</h2><section><canvas id="razem"></canvas><p style="margin:8px 0 0">Od lewej: zwykły, wytrwały, bojowy.</p></section>
+<h2>Każdy z osobna</h2><div id="karty"></div>
+<h2>Ten sam rodzaj, inna maść</h2><section><canvas id="masci"></canvas><p style="margin:8px 0 0">W rzędach: zwykły, wytrwały, bojowy. Kolor sierści może być dowolny, rodzaj i tak widać po czapraku i sylwetce.</p></section>
 <script>
-const OL='#2a1c14',SK='#e3b48a',ST='#aeb6bd',ST2='#6f7882';
-const M={kasz:{a:'#a5643a',c:'#c98a57',b:'#7c4526',h:'#4a2a18',t:'#4a2a18',n:'#5d3722',k:'#2f1d14'},
- gniady:{a:'#8f5230',c:'#b87445',b:'#67381f',h:'#2f1d14',t:'#2f1d14',n:'#4a2c1c',k:'#2f1d14'},
- siwy:{a:'#b3a48e',c:'#d6c9b2',b:'#857663',h:'#4f4336',t:'#4f4336',n:'#8d6f64',k:'#3a2c22'},
- kary:{a:'#4a3f3a',c:'#6b5d55',b:'#332a27',h:'#1f1816',t:'#1f1816',n:'#6d5a52',k:'#181210',o:'#e8d8b0'},
- srok:{a:'#3b302c',c:'#57473f',b:'#2a211e',h:'#e9ddc2',t:'#e9ddc2',n:'#8d6f64',k:'#181210',o:'#e8d8b0'}};
-/* m: kadłub z szyją i głową (patrzy w prawo); L: długość nóg; G: grubość; nogi: [tył dalsza, tył bliższa, przód dalsza, przód bliższa] */
-const K={
- zwykly:{nazwa:'Zwykły',opis:'Chudszy i niższy, krótka grzywa. Koń z gospodarstwa albo juczny: dowiezie, ale się nie popisze.',masc:'kasz',maA:'kasz',L:5,G:1,nogi:[4,2,11,13],
-  m:["...............h....","..............haa...",".............hhaca..","............h.aaoaa.","............h.aaaaca","...........h.aaa.ann","...........haaa...n.",".tacccccccaaaaa.....","ttaaaaaaaaaaaaa.....","t.aaaaaaaaaaaaa.....","t..abbbbbbbbaa......"],przod:5},
- krzepki:{nazwa:'Krzepki (podróżny)',opis:'Długi, okrągły kadłub, krótkie grube nogi ze szczotkami, gęsta grzywa i ogon. Widać, że przejdzie cały dzień.',masc:'kasz',maA:'kasz',L:4,G:2,szczotki:1,nogi:[5,2,13,16],
-  m:["..................h.....",".................haa....","...............hhhaaca..","..............hhhaaaoaa.",".............hhhaaaaaaca","............hhhaaaaa.ann","....cccccccchhhaaaa...n.","..tcccaaaaaaahaaaaa.....",".ttaaaaaaaaaaaaaaaa.....","tttaaaaaaaaaaaaaaaa.....","ttaaaaaaaaaaaaaaaaa.....","tt.aaabbbbbbbbaaaa......","tt..abbbbbbbbbbaa......."],przod:7},
- bojowy:{nazwa:'Bojowy',opis:'Wysoki, na długich nogach, wygięta szyja z postawioną grzywą, szeroka pierś, ogon niesiony wysoko.',masc:'gniady',maA:'kasz',L:7,G:1,udo:1,nogi:[5,2,13,16],
-  m:["................h.h...","..............hhhaa...",".............hhaaaaa..","............hhaaaaoaa.","...........hhaaaaaaaca","...........hhaaaaa.aan","..........hhaaaa....nn","...ccc...hhaaaac......",".ttcaaaccccaaaaaa.....","tttaaaaaaaaaaaaac.....","tt.aaaaaaaaaaaaac.....","t..aaaaaaaaaaaaac.....","t..aaabbbbbbbaaaa.....","....abb......bbaa....."],przod:7},
- gigant:{nazwa:'Mieszanka („giga chad”)',opis:'Największy: wysoki jak bojowy i gruby jak krzepki. Grzywa za łopatki, grzywka na oczy, potężne szczotki. Jeździec siedzi wyraźnie wyżej niż na innych.',masc:'kary',maA:'kasz',L:7,G:2,szczotki:2,nogi:[6,2,16,20],
-  m:["....................h.h.....","..................hhhhaa....",".................hhhhaahh...","...............hhhhhaaaahaa.","..............hhhhhaaaaaoaaa","............hhhhhaaaaaaaaaca","...........hhhhhaaaaaaaa.aaa","..........hhhhaaaaaaaa....nn","....ccccc.hhhaaaaaaac.......","..tccaaaaccchaaaaaaaac......",".ttaaaaaaaaaaaaaaaaaaac.....","tttaaaaaaaaaaaaaaaaaaac.....","tttaaaaaaaaaaaaaaaaaaac.....","ttt.aaaaaaaaaaaaaaaaaaa.....","ttt.aaabbbbbbbbbbbaaaaa.....","tt...abbbb.......bbaaa......"],przod:9}};
-let wariant='A';
-const dk=(c,k=.66)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*k).toString(16).padStart(2,'0')).join('');
-const maść=id=>{const k=K[id];return M[wariant==='A'?k.maA:{zwykly:'kasz',krzepki:'gniady',bojowy:'siwy',gigant:'srok'}[id]]};
-function P(c,ox,oy,S){return (x,y,w,h,col)=>{c.fillStyle=col;c.fillRect((ox+x)*S,(oy+y)*S,w*S,h*S)}}
-/* człowiek 11 px; y = stopy */
-function ludz(r,x,y,rider){const top='#9a6434',legs='#4a3a2a',hair='#6b3f1f';
- r(x,y-11,3,1,hair);r(x,y-10,3,2,SK);r(x+2,y-10,1,1,OL);r(x,y-8,3,4,top);r(x+1,y-7,1,2,SK);
- if(rider){r(x+1,y-4,2,2,legs);r(x+2,y-2,1,3,legs);r(x+2,y+1,2,1,OL);r(x+3,y-7,2,1,SK)}else{r(x,y-4,1,3,legs);r(x+2,y-4,1,3,legs);r(x,y-1,1,1,OL);r(x+2,y-1,2,1,OL)}}
-const POZY=[[0,0,0,0],[-1,1,1,-1],[0,0,0,0],[1,-1,-1,1]];
-function bok(r,id,cx,base,f,o={}){const k=K[id],p={o:OL,...maść(id)},w=Math.max(...k.m.map(s=>s.length)),x0=cx-(w>>1),L=k.L,G=k.G,bob=(f%2)?-1:0,y0=base-L-k.m.length+1+bob;
- const noga=(i,blizsza)=>{const ax=x0+k.nogi[i],s=f<0?0:POZY[f%4][i],col=blizsza?p.a:p.b,unies=f>=0&&f%2&&s?1:0;
-  r(ax,base-L+bob,G+(k.udo?1:0),2,col);
-  for(let j=1;j<L-unies;j++){const d=j>L/2?s:0;r(ax+d,base-L+j,G,1,col)}
-  const sx=ax+s,dol=base-1-unies;r(sx,dol,G,1,p.k);
-  if(k.szczotki){const jasne=wariant==='B'&&id==='gigant'?p.h:blizsza?p.c:p.a;r(sx-1,dol-k.szczotki,G+2,k.szczotki,jasne)}};
- noga(0,0);noga(2,0);
- k.m.forEach((s,j)=>[...s].forEach((ch,i)=>{if(p[ch])r(x0+i,y0+j,1,1,p[ch])}));
- noga(1,1);noga(3,1);
- /* siodło: pierwszy rząd grzbietu */
- const gr=k.m.findIndex(s=>/^\.*t?[ct]*c{2,}/.test(s)),gy=y0+(gr<0?7:gr),sx=x0+Math.round(w*.34);
- if(id==='gigant'){r(x0+22,y0+4,3,1,p.h);r(x0+23,y0+5,1,1,p.h)}
- const siodlo=()=>{if(wariant==='B'&&id==='zwykly'){r(sx,gy,4,3,'#d3b272');r(sx,gy+1,4,1,'#8a6a38');return}
-  const czaprak={zwykly:'#2f4f8f',krzepki:'#4f6b3a',bojowy:wariant==='B'?'#8e2b20':'#2f4f8f',gigant:wariant==='B'?'#2f4f8f':'#2f4f8f'}[id];
-  r(sx-1,gy+1,7,4,czaprak);r(sx-1,gy+4,7,1,'#d8a830');r(sx,gy,5,1,'#8a4a28');r(sx,gy-1,1,1,'#6b3518');r(sx+4,gy-1,1,1,'#6b3518');r(sx+2,gy+5,1,2,ST);
-  if(wariant==='B'){
-   if(id==='krzepki'){r(sx-6,gy-2,5,2,'#d3b272');r(sx-4,gy-2,1,2,'#8a6a38');r(sx-5,gy+1,4,5,'#a67c3c');r(sx-5,gy+1,4,1,'#c99b4a')}
-   if(id==='bojowy'){r(sx-1,gy-2,1,2,'#6b3518');r(sx+6,gy+3,w-(sx-x0)-12,1,'#8a4a28');r(x0+w-9,gy+3,2,2,ST)}
-   if(id==='gigant'){r(sx-4,gy+1,3,7,'#2f4f8f');r(sx-4,gy+7,3,1,'#d8a830');r(sx+6,gy+2,6,6,'#2f4f8f');r(sx+6,gy+7,6,1,'#d8a830');r(sx+8,gy+4,2,2,'#d8a830');r(x0+w-4,y0+3,3,2,ST)}}};
- if(!o.goly)siodlo();
- if(o.jezdziec)ludz(r,sx+1,gy+1,1)}
-function fb(r,id,cx,base,tyl){const k=K[id],p={o:OL,...maść(id)},W=k.przod,x=cx-(W>>1),L=k.L,G=k.G,H=k.m.length-5,y=base-L-H+1;
- const noga=(X,col)=>{r(X,base-L,G,L,col);r(X,base-1,G,1,p.k);if(k.szczotki)r(X-(X<cx?1:0),base-1-k.szczotki,G+1,k.szczotki,p.c)};
- noga(x,p.b);noga(x+W-G,p.b);
- if(!tyl){r(x,y,W,H,p.b);r(x+1,y+H-4,W-2,3,p.a);noga(x+1,p.a);noga(x+W-G-1,p.a);
-  const hw=id==='zwykly'?3:5,hx=cx-(hw>>1),hy=y-6;r(hx,hy+1,hw,7,p.a);r(hx-(k.szczotki?1:0),hy+2,1,5,p.h);if(k.szczotki)r(hx+hw,hy+2,1,5,p.h);r(hx,hy,1,1,p.a);r(hx+hw-1,hy,1,1,p.a);r(cx,hy,1,k.szczotki===2?5:3,p.h);r(hx,hy+3,1,1,p.o);r(hx+hw-1,hy+3,1,1,p.o);r(hx+(hw>3?1:0),hy+7,hw>3?3:3,2,p.n)}
- else{r(cx-1,y-5,3,6,p.a);r(cx,y-5,1,6,p.h);r(cx-1,y-6,1,1,p.a);r(cx+1,y-6,1,1,p.a);r(x,y,W,H,p.a);r(x+1,y-1,W-2,1,p.c);noga(x,p.a);noga(x+W-G,p.a);const tw=k.szczotki?3:2;r(cx-1,y+1,tw,H+(k.szczotki===2?3:1),p.t)}}
-function trawa(c,w,h){c.fillStyle='#6f8f3f';c.fillRect(0,0,w,h);c.fillStyle='#769746';for(let i=0;i<w*h/90;i++)c.fillRect((i*47)%w,(i*29)%h,2,1)}
-const ids=Object.keys(K);
-const list=document.getElementById('list');
-ids.forEach(id=>{const s=document.createElement('section');s.innerHTML=`<h2>${K[id].nazwa}</h2><p>${K[id].opis}</p><canvas id="c-${id}" width="190" height="38"></canvas>`;list.appendChild(s)});
-function duzy(cv){const S=5;if(cv.dataset.s)return cv.getContext('2d');cv.dataset.s=1;cv.width*=S;cv.height*=S;return cv.getContext('2d')}
-function rysuj(f){
- ids.forEach(id=>{const c=duzy(document.getElementById('c-'+id)),r=P(c,0,0,5),base=33;trawa(c,950,190);
-  c.fillStyle='rgba(20,25,5,.22)';[25,66,108].forEach(x=>c.fillRect((x-10)*5,(base-1)*5,100,15));
-  ludz(r,4,base);bok(r,id,27,base,-1,{goly:false});bok(r,id,66,base,f);bok(r,id,108,base,f,{jezdziec:1});fb(r,id,146,base,0);fb(r,id,170,base,1)});
- const a=document.getElementById('all'),c=a.getContext('2d');trawa(c,440,150);
- const r=P(c,0,0,3);ids.forEach((id,i)=>bok(r,id,18+i*36+(i===3?2:0),28,-1));
- const r2=P(c,0,0,2);ids.forEach((id,i)=>bok(r2,id,30+i*52,72,f,{jezdziec:1}))}
-let f=0;rysuj(f);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{f=(f+1)%4;rysuj(f)},180);
-for(const v of ['A','B'])document.getElementById('v'+v).onclick=()=>{wariant=v;document.getElementById('vA').setAttribute('aria-pressed',v==='A');document.getElementById('vB').setAttribute('aria-pressed',v==='B');rysuj(f)};
+const KOL={"skora": "#e3b48a", "obrys": "#2a1c14", "stal": "#aeb6bd", "stal2": "#6f7882", "drewno": "#7a5128", "giermek-top": "#9a6434", "giermek-legs": "#4a3a2a", "giermek-hair": "#6b3f1f", "dobromir-top": "#2f4f8f", "dobromir-legs": "#7d858e", "dobromir-hair": "#d9d6cf", "dobromir-beard": "#e6e2d8", "dobromir-trim": "#d8a830", "kupiec-top": "#a32f28", "kupiec-legs": "#4a3222", "kupiec-hair": "#8a7a68", "kupiec-beard": "#8a7a68", "kupiec-collar": "#6b4226", "jagna-top": "#3f8a4a", "jagna-legs": "#5a3a26", "jagna-hair": "#d9a441", "jagna-trim": "#efe6d2", "brunon-top": "#5f6a74", "brunon-legs": "#4a3222", "brunon-belt": "#6b4226", "ksiadz-top": "#2f2a30", "ksiadz-legs": "#1d191e", "ksiadz-hair": "#b9b2a6", "ksiadz-collar": "#efe6d2", "marta-top": "#6a7a3a", "marta-legs": "#5a3a26", "marta-hair": "#8a7a68", "marta-trim": "#efe6d2", "marysia-top": "#a9b45a", "marysia-legs": "#5a3a26", "marysia-hair": "#9a5a2a", "marysia-trim": "#efe6d2", "hanka-top": "#a34a38", "hanka-legs": "#5a3a26", "hanka-hair": "#6b3f1f", "hanka-trim": "#efe6d2", "zosia-top": "#4f7fa8", "zosia-legs": "#5a3a26", "zosia-hair": "#e0b85a", "zosia-trim": "#efe6d2", "anna-top": "#7a4a78", "anna-legs": "#5a3a26", "anna-hair": "#4a2f1c", "anna-trim": "#d8a830", "bogna-top": "#8a3a34", "bogna-legs": "#5a3a26", "bogna-hair": "#efe6d2", "bogna-trim": "#efe6d2", "dorota-top": "#5f8f9a", "dorota-legs": "#5a3a26", "dorota-hair": "#6b3f1f", "dorota-trim": "#efe6d2", "agata-top": "#c08a5a", "agata-legs": "#5a3a26", "agata-hair": "#2b211b", "agata-trim": "#efe6d2", "kasia-top": "#7f9a5a", "kasia-legs": "#5a3a26", "kasia-hair": "#b5562a", "kasia-trim": "#efe6d2", "ewa-top": "#a87a9a", "ewa-legs": "#5a3a26", "ewa-hair": "#d9a441", "ewa-trim": "#efe6d2", "gniewosz-top": "#6a4a30", "gniewosz-legs": "#3a322c", "gniewosz-hair": "#2b211b", "gniewosz-beard": "#2b211b", "gniewosz-sleeve": "#c9b48a", "bartosz-top": "#4f6a3a", "bartosz-legs": "#4a3a2a", "bartosz-hair": "#6b4a2c", "bartosz-cap": "#3f5530", "bartosz-beard": "#6b4a2c", "bartosz-sleeve": "#6e5232", "stach-top": "#b08a4a", "stach-legs": "#4a3a2a", "stach-hair": "#8a6a3a", "stach-cap": "#e0c068", "stach-beard": "#8a6a3a", "olek-top": "#7f8a5a", "olek-legs": "#5b4630", "olek-hair": "#c9853a", "jakub-top": "#7a5a3a", "jakub-legs": "#3f3a30", "jakub-hair": "#5a4632", "jakub-beard": "#5a4632", "jakub-sleeve": "#c9b48a", "bogdan-top": "#c9b48a", "bogdan-legs": "#4a3222", "bogdan-hair": "#4a2f1c", "bogdan-beard": "#4a2f1c", "bogdan-vest": "#8a3a34", "roch-top": "#e4dcc8", "roch-legs": "#6b5a48", "roch-hair": "#d9d6cf", "roch-cap": "#efe6d2", "roch-beard": "#d9d6cf", "janek-top": "#4f6f9a", "janek-legs": "#4a3a2a", "janek-hair": "#9a5a2a", "wojtek-top": "#8a6a3a", "wojtek-legs": "#4a3a2a", "wojtek-hair": "#d9a441", "pasterz-top": "#8a8a72", "pasterz-legs": "#4a3a2a", "pasterz-hair": "#b9b2a6", "pasterz-cap": "#b08a4a", "pasterz-beard": "#b9b2a6", "straznik-top": "#7a2f2a", "straznik-legs": "#5b4630", "straznik-hair": "#4a2f1c", "straznik-trim": "#d8a830", "chlop-top": "#5c7a45", "chlop-legs": "#4a3a2a", "chlop-hair": "#6b3f1f", "mieszczanin-top": "#8a3b2e", "mieszczanin-legs": "#4a3222", "mieszczanin-hair": "#4a3724", "mieszczanin-cap": "#6b2a22", "kolek-top": "#cbb68c", "kolek-legs": "#5b4630", "kolek-hair": "#2b211b", "kolek-beard": "#2b211b", "kolek-sleeve": "#6e5232", "kolek-vest": "#6e5232", "pniak-top": "#7a4a2a", "pniak-legs": "#3f3a30", "pniak-beard": "#4a2f1c", "pniak-sleeve": "#e4d9c0", "szczurek-top": "#8a4a28", "szczurek-legs": "#4c4230", "szczurek-hair": "#4a2f1c", "szczurek-cap": "#7a4a26", "szczurek-sleeve": "#ddd0b4", "dlugi-top": "#e2d6b8", "dlugi-legs": "#4a4232", "dlugi-hair": "#efe6d0", "dlugi-cap": "#efe6d0", "dlugi-sleeve": "#d3c5a2", "jar-szary": "#5a5a5c", "jar-szary2": "#8a8072", "jar-braz": "#6b4d33", "jar-zielen": "#56662f", "jar-kaptur": "#465526", "jar-skora": "#5e4029", "jar-plaszcz": "#453427", "jar-granat": "#46587a", "jar-spodnie": "#3d352c", "jar-chusta": "#23252a", "jar-futro": "#a89a86", "jar-siwy": "#a9a69e", "jar-ciemny": "#26211f", "jar-rudy": "#b4501f", "jar-szatyn": "#5b3d24", "jar-pas": "#2e2118", "jar-deska": "#94683a", "koscielny-top": "#54402a", "koscielny-legs": "#3a2c1e", "koscielny-hair": "#4a3724", "koscielny-hood": "#4a3724", "koscielny-sleeve": "#4a3724", "chaber-a": "#b3a48e", "chaber-c": "#d6c9b2", "chaber-b": "#857663", "chaber-h": "#4f4336", "chaber-t": "#4f4336", "chaber-n": "#8d6f64", "chaber-k": "#3a2c22", "kary-a": "#4a3f3a", "kary-c": "#6b5d55", "kary-b": "#332a27", "kary-h": "#1f1816", "kary-t": "#1f1816", "kary-o": "#e8d8b0", "kary-n": "#6d5a52", "kary-k": "#181210", "gniady-a": "#8f5230", "gniady-c": "#b87445", "gniady-b": "#67381f", "gniady-h": "#2f1d14", "gniady-t": "#2f1d14", "gniady-n": "#4a2c1c", "gniady-k": "#2f1d14", "siwy-a": "#d9d6cf", "siwy-c": "#f3f1ec", "siwy-b": "#a7a49d", "siwy-h": "#8d8a85", "siwy-t": "#9a9791", "siwy-n": "#a89a96", "siwy-k": "#5a5550", "wilk-a": "#77726e", "wilk-h": "#4d4947", "wilk-c": "#c4bbac", "wilk-o": "#ffd34a", "wilk-n": "#1b1410", "wadera-a": "#c9b08a", "wadera-h": "#94795a", "wadera-c": "#efe2c8", "wadera-o": "#2a1c14", "wadera-n": "#1b1410", "basior-a": "#5a5452", "basior-h": "#332f2e", "basior-c": "#a89d8e", "basior-o": "#ffcf3a", "basior-n": "#120d0b", "basior-r": "#a8322a", "basior-w": "#f2ead8", "pies-a": "#a8743c", "pies-h": "#6b4420", "pies-b": "#a8743c", "pies-c": "#e6cfa4", "pies-n": "#1b1410", "dzik-a": "#6a4e3a", "dzik-h": "#3b2a20", "dzik-t": "#3b2a20", "dzik-b": "#4b3628", "dzik-o": "#120d0b", "dzik-n": "#a07866", "dzik-w": "#fff6e0", "jelen-a": "#a86a38", "jelen-b": "#7c4a26", "jelen-c": "#e2c391", "jelen-r": "#d9c39a", "jelen-n": "#1b1410", "lania-a": "#b87c46", "lania-c": "#ecd3a4", "lania-n": "#1b1410", "niedzwiedz-a": "#6e4526", "niedzwiedz-h": "#8c5c35", "niedzwiedz-b": "#4d2f19", "niedzwiedz-c": "#c49a6a", "niedzwiedz-o": "#120d0b", "niedzwiedz-n": "#120d0b", "niedzwiedz-pazur": "#3a2313", "krowa-a": "#8f4f2c", "krowa-b": "#6b3a20", "krowa-w": "#f3ead8", "krowa-t": "#6b3a20", "krowa-r": "#e8dcc0", "krowa-p": "#e2a79a", "krowa2-a": "#ddd5c0", "krowa2-b": "#b3a98f", "krowa2-w": "#2b2622", "krowa2-t": "#2b2622", "krowa2-r": "#d9cfae", "krowa2-p": "#e8a9a3", "lis-a": "#c4602a", "lis-h": "#3a2a20", "lis-c": "#efe6d6", "lis-w": "#efe6d6", "lis-n": "#1b1410", "lis-k": "#3a2a20", "wiewiorka-a": "#b5582a", "wiewiorka-t": "#c4683a", "wiewiorka-h": "#8f3f1c", "wiewiorka-c": "#e2c49a", "wiewiorka-n": "#6b3a30", "sojka-a": "#b79a84", "sojka-b": "#4f7fc0", "sojka-w": "#f4efe3", "sojka-t": "#2a2624", "sojka-c": "#d8c3b0", "sojka-n": "#3a3028", "sojka-k": "#6b4a3a", "kot-a": "#c9783a", "kot-t": "#a85f2a", "kot-c": "#e6c39a", "kot-o": "#3f6a2a", "kot-n": "#6b3a30", "owca-w": "#f2ecdc", "owca-v": "#cfc4ab", "owca-k": "#4a3c33", "owca-o": "#f2ecdc", "swinia-a": "#e8a898", "swinia-b": "#c98474", "swinia-h": "#c98474", "swinia-t": "#c98474", "swinia-n": "#b86a5e", "zajac-a": "#a88a64", "zajac-h": "#6b5238", "zajac-c": "#e8dcc4", "zajac-w": "#fbf6ea", "zajac-n": "#6b3a30", "kura-w": "#f6efdf", "kura-t": "#c9b894", "kura-r": "#c23a2c", "kura-y": "#e8a72c", "kura-k": "#e8a72c", "zloto": "#d8a830", "klinga": "#dfe6ea", "klinga-jasna": "#f4f8fa", "palka": "#6a441f", "grot": "#e6edf1", "sznur": "#b99a61", "len": "#e4d9c0", "skora-ciemna": "#c4905f", "skora-jasna": "#f3cda6", "blask": "#eef3f6", "granat": "#2f4f8f", "krzyz": "#e8eef2", "guz": "#fff1c0", "sakiewka": "#d9b060", "rzemien": "#8a4a28", "siodlo": "#6b3518", "juki": "#a67c3c", "juki-jasne": "#c99b4a", "derka": "#d3b272", "derka-rzemien": "#8a6a38", "kopia-biel": "#efe6d2", "cien": "#141905", "poswiata": "#fff4b4", "znak-nowe": "#5fd35a", "znak-nowe-obrys": "#1f4a1c", "znak-zadanie": "#ffd65a", "znak-zadanie-obrys": "#7a4a12", "znak-usluga": "#c9c6bd", "znak-usluga-obrys": "#4b4843"};
+function buduj(K) {
+const SK=K('skora'),OL=K('obrys'),ST=K('stal'),STD=K('stal2'),WOOD=K('drewno');
+const W=52,H=42,CX=24,BASE=38;
+const dk=(c,k=.72)=>'#'+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(c.substr(i,2),16)*k)).toString(16).padStart(2,'0')).join('');
+function grid(){const g=Array.from({length:H},()=>Array(W).fill(null));
+ g.r=(x,y,w,h,c)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(g[j]&&i>=0&&i<W)g[j][i]=c};
+ g.m=(x,y,m,p)=>m.forEach((s,j)=>[...s].forEach((c,i)=>{if(p[c])g.r(x+i,y+j,1,1,p[c])}));return g}
+/* ── ludzie ── */
+const L={
+ giermek:{top:K('giermek-top'),legs:K('giermek-legs'),hair:K('giermek-hair')},
+ dobromir:{top:K('dobromir-top'),legs:K('dobromir-legs'),hair:K('dobromir-hair'),helm:1,beard:K('dobromir-beard'),shield:1,w:'miecz',trim:K('dobromir-trim')},
+ kupiec:{top:K('kupiec-top'),legs:K('kupiec-legs'),hair:K('kupiec-hair'),beard:K('kupiec-beard'),robe:1,collar:K('kupiec-collar'),pouch:1},
+ jagna:{top:K('jagna-top'),legs:K('jagna-legs'),hair:K('jagna-hair'),dress:1,trim:K('jagna-trim')},
+ brunon:{top:K('brunon-top'),legs:K('brunon-legs'),hair:SK,bald:1,bare:1,big:1,w:'mlot',belt:K('brunon-belt')},
+ ksiadz:{top:K('ksiadz-top'),legs:K('ksiadz-legs'),hair:K('ksiadz-hair'),robe:1,collar:K('ksiadz-collar')},
+ marta:{top:K('marta-top'),legs:K('marta-legs'),hair:K('marta-hair'),dress:1,trim:K('marta-trim')},
+ marysia:{top:K('marysia-top'),legs:K('marysia-legs'),hair:K('marysia-hair'),dress:1,trim:K('marysia-trim')},
+ hanka:{top:K('hanka-top'),legs:K('hanka-legs'),hair:K('hanka-hair'),dress:1,trim:K('hanka-trim')},
+ zosia:{top:K('zosia-top'),legs:K('zosia-legs'),hair:K('zosia-hair'),dress:1,trim:K('zosia-trim')},
+ anna:{top:K('anna-top'),legs:K('anna-legs'),hair:K('anna-hair'),dress:1,trim:K('anna-trim')},
+ bogna:{top:K('bogna-top'),legs:K('bogna-legs'),hair:K('bogna-hair'),dress:1,trim:K('bogna-trim')},
+ dorota:{top:K('dorota-top'),legs:K('dorota-legs'),hair:K('dorota-hair'),dress:1,trim:K('dorota-trim')},
+ agata:{top:K('agata-top'),legs:K('agata-legs'),hair:K('agata-hair'),dress:1,trim:K('agata-trim')},
+ kasia:{top:K('kasia-top'),legs:K('kasia-legs'),hair:K('kasia-hair'),dress:1,trim:K('kasia-trim')},
+ ewa:{top:K('ewa-top'),legs:K('ewa-legs'),hair:K('ewa-hair'),dress:1,trim:K('ewa-trim')},
+ mira:{top:K('roch-legs'),legs:K('ewa-legs'),hair:K('bogdan-hair'),dress:1,trim:K('mieszczanin-top')},
+ gniewosz:{top:K('gniewosz-top'),legs:K('gniewosz-legs'),hair:K('gniewosz-hair'),beard:K('gniewosz-beard'),sleeve:K('gniewosz-sleeve'),apron:1},
+ bartosz:{top:K('bartosz-top'),legs:K('bartosz-legs'),hair:K('bartosz-hair'),cap:K('bartosz-cap'),beard:K('bartosz-beard'),sleeve:K('bartosz-sleeve')},
+ stach:{top:K('stach-top'),legs:K('stach-legs'),hair:K('stach-hair'),cap:K('stach-cap'),beard:K('stach-beard')},
+ olek:{top:K('olek-top'),legs:K('olek-legs'),hair:K('olek-hair')},
+ jakub:{top:K('jakub-top'),legs:K('jakub-legs'),hair:K('jakub-hair'),beard:K('jakub-beard'),sleeve:K('jakub-sleeve'),apron:1},
+ bogdan:{top:K('bogdan-top'),legs:K('bogdan-legs'),hair:K('bogdan-hair'),beard:K('bogdan-beard'),vest:K('bogdan-vest')},
+ roch:{top:K('roch-top'),legs:K('roch-legs'),hair:K('roch-hair'),cap:K('roch-cap'),beard:K('roch-beard')},
+ janek:{top:K('janek-top'),legs:K('janek-legs'),hair:K('janek-hair'),long:1},
+ wojtek:{top:K('wojtek-top'),legs:K('wojtek-legs'),hair:K('wojtek-hair')},
+ pasterz:{top:K('pasterz-top'),legs:K('pasterz-legs'),hair:K('pasterz-hair'),cap:K('pasterz-cap'),beard:K('pasterz-beard'),long:1,w:'kij'},
+ straznik:{top:K('straznik-top'),legs:K('straznik-legs'),hair:K('straznik-hair'),helm:1,trim:K('straznik-trim'),w:'wlocznia'},
+ chlop:{top:K('chlop-top'),legs:K('chlop-legs'),hair:K('chlop-hair')},
+ mieszczanin:{top:K('mieszczanin-top'),legs:K('mieszczanin-legs'),hair:K('mieszczanin-hair'),cap:K('mieszczanin-cap')},
+ kolek:{top:K('kolek-top'),legs:K('kolek-legs'),hair:K('kolek-hair'),beard:K('kolek-beard'),sleeve:K('kolek-sleeve'),vest:K('kolek-vest'),w:'palka'},
+ pniak:{top:K('pniak-top'),legs:K('pniak-legs'),hair:SK,bald:1,beard:K('pniak-beard'),sleeve:K('pniak-sleeve'),apron:1,w:'siekiera'},
+ szczurek:{top:K('szczurek-top'),legs:K('szczurek-legs'),hair:K('szczurek-hair'),cap:K('szczurek-cap'),sleeve:K('szczurek-sleeve'),w:'kord'},
+ dlugi:{top:K('dlugi-top'),legs:K('dlugi-legs'),hair:K('dlugi-hair'),cap:K('dlugi-cap'),sleeve:K('dlugi-sleeve'),long:1,w:'wlocznia'},
+ koscielny:{top:K('koscielny-top'),legs:K('koscielny-legs'),hair:K('koscielny-hair'),hood:K('koscielny-hood'),robe:1,sleeve:K('koscielny-sleeve'),rope:1,w:'buzdygan'},
+ /* Zbóje z Kruczego Jaru (bandy-v66.js, wzór: design/wrogowie/banda-lesna/): czarna chusta (collar, hood) = znak bandy */
+ jar_wyrostek:{top:K('jar-szary'),legs:K('jar-spodnie'),hair:SK,bald:1,collar:K('jar-chusta'),rope:1,w:'noz'},
+ jar_przybleda:{top:K('jar-braz'),legs:K('jar-spodnie'),hair:K('jar-siwy'),beard:K('jar-siwy'),hood:K('jar-chusta'),long:1,rope:1,w:'kij'},
+ jar_procarz:{top:K('jar-zielen'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),beard:K('jar-chusta'),hood:K('jar-kaptur'),collar:K('jar-chusta'),w:'proca'},
+ jar_zlodziejka:{top:K('jar-skora'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),collar:K('jar-chusta'),sleeve:K('jar-szary2'),pouch:1,w:'kord'},
+ jar_drwal:{top:K('jar-szary2'),legs:K('jar-spodnie'),hair:K('jar-rudy'),beard:K('jar-rudy'),vest:K('jar-skora'),opaska:K('jar-chusta'),w:'siekiera'},
+ jar_mlocarz:{top:K('jar-szary'),legs:K('jar-spodnie'),hair:K('jar-szatyn'),collar:K('jar-chusta'),vest:K('jar-skora'),rope:1,w:'cep'},
+ jar_osilek:{top:K('jar-skora'),legs:K('jar-spodnie'),hair:SK,bald:1,bare:1,big:1,blacha:K('jar-chusta'),belt:K('jar-pas'),tarcza:K('jar-deska'),w:'palka'},
+ jar_klusownik:{top:K('jar-zielen'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),beard:K('jar-ciemny'),hood:K('jar-chusta'),collar:K('jar-futro'),w:'wlocznia'},
+ jar_dezerter:{top:K('jar-granat'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),collar:K('jar-chusta'),tarcza:K('jar-deska'),w:'miecz'},
+ jar_herszt:{top:K('jar-plaszcz'),legs:K('jar-spodnie'),hair:K('jar-siwy'),beard:K('jar-siwy'),collar:K('jar-chusta'),opaska:K('jar-chusta'),long:1,w:'topor'}};
+function weapon(r,k,x,y,side){ /* x,y = dłoń */
+ if(k==='miecz'){r(x,y-1,1,1,K('zloto'));for(let i=0;i<5;i++)r(x+(side?i>>1:0),y+i,1,1,K('klinga'))}
+ if(k==='kord'){r(x,y,1,1,WOOD);r(x+1,y-1,1,1,K('klinga'));r(x+2,y-2,1,1,K('klinga'));r(x+2,y-3,1,1,K('klinga-jasna'))}
+ if(k==='kij')r(x,y-6,1,10,WOOD);
+ if(k==='palka'){r(x,y,1,1,WOOD);r(x,y-1,1,1,WOOD);r(x,y-4,2,3,K('palka'));r(x,y-3,2,1,STD)}
+ if(k==='siekiera'){r(x,y-5,1,7,WOOD);r(x+1,y-5,2,2,ST);r(x+2,y-3,1,1,ST)}
+ if(k==='wlocznia'){r(x,y-9,1,13,WOOD);r(x,y-11,1,2,K('grot'))}
+ if(k==='mlot'){r(x,y-6,1,8,WOOD);r(x-1,y-8,4,3,STD);r(x-1,y-8,4,1,ST)}
+ if(k==='noz'){r(x,y,1,1,WOOD);r(x+1,y,1,1,K('klinga'));r(x+2,y-(side?0:1),1,1,K('klinga-jasna'))}
+ if(k==='proca'){r(x,y,1,3,WOOD);r(x+1,y+1,1,2,WOOD);r(x,y+3,2,1,ST)}
+ if(k==='cep'){r(x,y-6,1,9,WOOD);r(x+1,y-6,1,1,STD);r(x+2,y-5,1,4,K('palka'))}
+ if(k==='topor'){r(x,y-7,1,10,WOOD);r(x+1,y-7,2,3,ST);r(x+3,y-8,1,5,K('klinga-jasna'))}
+ if(k==='buzdygan'){r(x,y-3,1,4,WOOD);r(x-1,y-5,3,2,STD);r(x,y-6,1,1,ST);r(x,y-4,1,1,ST)}
+}
+/* dir: down/up/side, f 0..3, rider: bez nóg; g i (cx,base) można podać z zewnątrz */
+function person(c,dir,f,o={}){
+ const g=o.g||grid(),r=g.r,cx=o.cx??CX,base=o.base??BASE,rider=o.rider,step=f%2,bob=step&&!rider?-1:0,side=dir==='side',back=dir==='up';
+ const BW=c.big?5:3,bh=c.big?5:4,lh=rider?0:4,bw=side?(c.big?5:2):BW,bx=cx-(bw>>1),ly=base-lh,by=ly-bh+bob,hx=cx-1,hy=by-3,sl=c.bare?SK:c.sleeve||(c.helm?STD:dk(c.top,.82));
+ const swing=f===1?1:f===3?-1:0;
+ if(!rider){
+  const l2=dk(c.legs,.7);
+  if(side&&c.big){const q=step?2:0;r(cx-1-q,ly+bob,2,4-bob,l2);r(cx-1-q,ly+3,2,1,OL);r(cx+(step?1:0),ly+bob,2,4-bob,c.legs);r(cx+(step?1:0),ly+3,3,1,OL);if(step)r(cx-1,ly+bob,2,1,c.legs)}
+  else if(side){if(step){r(cx-1,ly+bob,1,3,l2);r(cx-2,ly+2,1,1,l2);r(cx-2,ly+3,1,1,OL);r(cx,ly+bob,1,3,c.legs);r(cx+1,ly+2,1,1,c.legs);r(cx+1,ly+3,1,1,OL)}
+   else{r(cx-1,ly,1,4,l2);r(cx,ly,1,4,c.legs);r(cx,ly+3,1,1,OL)}}
+  else{const a=bx,b=bx+bw-1,w=c.big?2:1;r(a,ly+bob,w,4-bob-(f===1?1:0),c.legs);r(b-w+1,ly+bob,w,4-bob-(f===3?1:0),c.legs);r(a,ly+3-(f===1?1:0),w,1,OL);r(b-w+1,ly+3-(f===3?1:0),w,1,OL)}}
+ r(bx,by,bw,bh,c.top);
+ if(!rider&&(c.dress||c.robe||c.long)){const n=c.long?1:3;r(bx,by+bh,bw,n,c.top);if(c.dress||c.robe)r(bx-(side?0:c.dress?1:0),by+bh+1,bw+(side?1:c.dress?2:0),2,c.dress?c.top:dk(c.top,.88))}
+ if(c.trim){if(c.dress){if(!back)r(cx,by+1,1,3,c.trim)}else{r(bx,by+bh-1,bw,1,c.trim);if(!back)r(cx,by+1,1,1,c.trim)}}
+ else if(c.rope)r(bx,by+bh-1,bw,1,K('sznur'));
+ else if(!c.dress&&!c.robe)r(bx,by+bh-1,bw,1,c.belt||dk(c.top,.55));
+ if(c.collar)r(bx,by,bw,1,c.collar);
+ if(c.vest&&!back)r(side?cx:cx,by,1,bh-1,c.vest);
+ if(c.apron&&!back&&!rider){r(cx-(side?0:1),by,1,1,K('len'));if(!side)r(cx+1,by,1,1,K('len'));r(bx,by+bh,bw,2,c.top)}
+ if(c.big&&!back){r(bx,by+(c.blacha?0:1),bw,1,c.blacha||ST);r(bx,by+bh-1,bw,1,c.belt)}
+ /* ręce */
+ let hxr,hyr=by+bh-1;
+ if(side&&c.big){r(cx-2,by,4,1,K('skora-ciemna'));r(cx-1,by+1,2,3,SK);r(cx+1,by+1,1,2,OL);r(cx-1+swing,by+3,2,2,SK);r(cx-1,by+1,1,1,K('skora-jasna'));hxr=cx+3;hyr=by+3;r(cx+1,by+3,2,1,SK)}
+ else if(side){const ax=cx+(rider?0:0);hxr=ax+1+(rider?1:swing>0?1:0);r(ax,by+1,1,2,sl);if(rider){r(ax+1,by+2,1,1,sl);r(ax+2,by+2,1,1,SK);hxr=ax+2;hyr=by+2}else r(ax+swing,by+3,1,1,SK)}
+ else{r(bx-1,by,1,bh-1,sl);r(bx+bw,by,1,bh-1,sl);r(bx-1,by+bh-1-(swing>0?1:0),1,1,SK);r(bx+bw,by+bh-1-(swing<0?1:0),1,1,SK);if(c.big){r(bx-1,by,1,1,SK);r(bx+bw,by,1,1,SK)}hxr=bx+bw+(c.w==='wlocznia'||c.w==='siekiera'||c.w==='mlot'||c.w==='cep'||c.w==='topor'?1:0)}
+ /* głowa */
+ r(hx,hy,3,3,back&&!c.bald?c.hair:SK);
+ if(!c.bald)r(hx,hy,3,1,c.hair);else r(hx+(side?1:1),hy,1,1,K('skora-jasna'));
+ if(c.dress){r(hx,hy,1,4,c.hair);if(!side)r(hx+2,hy,1,4,c.hair)}else if(side&&!c.bald)r(hx,hy,1,2,c.hair);
+ if(!back){if(side)r(hx+2,hy+1,1,1,OL);else{r(hx,hy+1,1,1,OL);r(hx+2,hy+1,1,1,OL)}}
+ if(c.beard&&!back){r(hx+(side?1:0),hy+2,side?2:3,1,c.beard);if(c.helm)r(hx+1,hy+3,side?2:1,1,c.beard)}
+ if(c.helm){r(hx,hy,3,1,STD);r(hx,hy-1,3,1,ST);r(hx+1,hy-2,1,1,ST);r(hx+(side?1:0),hy-1,1,1,K('blask'));if(back)r(hx,hy+1,3,2,STD);else if(side)r(hx,hy+1,1,2,STD)}
+ if(c.opaska)r(hx,hy+(back?1:0),3,1,c.opaska);
+ if(c.opaska&&!back)r(hx,hy-1,3,1,c.hair);
+ if(c.cap){r(hx,hy-1,3,1,c.cap);r(hx,hy,3,1,dk(c.cap,.85));if(back)r(hx,hy+1,3,1,c.cap)}
+ if(c.hood){r(hx,hy-1,3,1,c.hood);r(hx,hy,3,1,c.hood);if(back)r(hx,hy,3,3,c.hood);else{r(hx-(side?0:1),hy,1,3,c.hood);if(!side)r(hx+3,hy,1,3,c.hood)}}
+ if(c.w&&!o.bezBroni)weapon(r,c.w,hxr,hyr,side);
+ if(c.shield){if(back){r(cx-2,by,5,4,K('granat'));r(cx-2,by+1,5,2,K('zloto'));r(cx-1,by+1,3,2,K('granat'));r(cx,by+1,1,2,K('krzyz'))}
+  else{const x=side?bx-2:bx-4,y=by+(rider?1:1);r(x+1,y,2,4,K('granat'));r(x,y+1,4,2,K('granat'));r(x+1,y+1,2,2,K('zloto'));r(x+1,y+1,1,1,K('guz'))}}
+ if(c.tarcza&&!back){const x=side?bx-1:bx-3,y=by+1;r(x,y,3,4,c.tarcza);r(x,y,3,1,STD);r(x+1,y+2,1,1,STD)}
+ if(c.pouch&&!back)r(bx+(side?1:0),by+3,1,2,K('sakiewka'));
+ return g}
+/* ── koń ── */
+const KON=[
+"...............h....",
+"..............haa...",
+".............hhaca..",
+"............hhaaoaa.",
+"...........hhaaaaaca",
+"...........hhaaa.ann",
+"..........hhhaaa..n.",
+".tacccccccchaaaa....",
+"ttaaaaaaaaaaaaca....",
+"tthaaaaaaaaaaaaa....",
+"t.aaaaaaaaaaaab.....",
+"t.aabbbbbbbbaab....."];
+const POZY=[[[0,-1,-1,-2,-2],[0,0,1,1,1],[0,1,1,1,2],[0,0,0,-1,-1]],
+ [[0,-1,0,-1,null],[0,0,0,0,0],[0,0,0,0,0],[0,1,1,0,null]],
+ [[0,0,1,1,1],[0,-1,-1,-2,-2],[0,0,0,-1,-1],[0,1,1,1,2]],
+ [[0,0,0,0,0],[0,-1,0,-1,null],[0,1,1,0,null],[0,0,0,0,0]]];
+const COAT={
+ chaber:{a:K('chaber-a'),c:K('chaber-c'),b:K('chaber-b'),h:K('chaber-h'),t:K('chaber-t'),o:OL,n:K('chaber-n'),k:K('chaber-k')},
+ kary:{a:K('kary-a'),c:K('kary-c'),b:K('kary-b'),h:K('kary-h'),t:K('kary-t'),o:K('kary-o'),n:K('kary-n'),k:K('kary-k')},
+ gniady:{a:K('gniady-a'),c:K('gniady-c'),b:K('gniady-b'),h:K('gniady-h'),t:K('gniady-t'),o:OL,n:K('gniady-n'),k:K('gniady-k')},
+ siwy:{a:K('siwy-a'),c:K('siwy-c'),b:K('siwy-b'),h:K('siwy-h'),t:K('siwy-t'),o:OL,n:K('siwy-n'),k:K('siwy-k')}};
+function horse(coat,f,o={}){
+ const g=grid(),r=g.r,p=COAT[coat],x0=CX-10,bob=f%2&&!o.stoi?-1:0,y0=BASE-17+bob,pz=o.stoi?[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]]:POZY[f];
+ const leg=(ax,q,near)=>{const col=near?p.a:p.b;if(bob)r(x0+ax,BASE-6,2,1,col);q.forEach((d,i)=>{if(d===null)return;r(x0+ax+d,BASE-5+i,i<2?2:1,1,i===4?p.k:i===3&&near?p.c:col)});};
+ leg(4,pz[1],0);leg(11,pz[3],0);
+ g.m(x0,y0,KON,p);
+ leg(2,pz[0],1);leg(13,pz[2],1);
+ if(o.kropierz){const [k1,k2]=o.kropierz;r(x0+2,y0+7,14,7,k1);r(x0+11,y0+5,5,3,k1);r(x0+12,y0+3,2,2,k1);r(x0+2,y0+13,14,1,k2);for(let i=0;i<14;i+=4)r(x0+2+i+(f%2),y0+14,2,1,k1);r(x0+4,y0+10,2,2,k2);r(x0+13,y0+9,2,2,k2);r(x0+15,y0+2,2,2,ST);r(x0+17,y0+4,2,1,ST)}
+ if(o.siodlo!==false){
+  if(!o.kropierz){r(x0+6,y0+7,5,4,o.tobol?K('derka-rzemien'):o.czaprak||K('granat'));r(x0+6,y0+10,5,1,o.tobol?K('rzemien'):o.lam||K('zloto'));r(x0+15,y0+5,1,1,K('rzemien'))}
+  r(x0+6,y0+6,5,1,K('rzemien'));r(x0+6,y0+5,1,1,K('siodlo'));r(x0+10,y0+5,1,1,K('siodlo'));
+  if(!o.kropierz){r(x0+17,y0+3,1,3,K('rzemien'));r(x0+15,y0+4,2,1,K('rzemien'))}
+  if(o.juki){r(x0+3,y0+7,3,4,K('juki'));r(x0+3,y0+7,3,1,K('juki-jasne'));r(x0+3,y0+5,3,2,K('derka'));r(x0+4,y0+5,1,2,K('derka-rzemien'))}
+  if(o.tobol){r(x0+1,y0+5,4,6,K('juki'));r(x0+1,y0+5,4,1,K('juki-jasne'));r(x0+1,y0+3,4,2,K('derka'));r(x0+2,y0+3,1,8,K('derka-rzemien'));r(x0+4,y0+10,2,3,K('stal2'))}
+  if(!o.jezdziec)r(x0+8,y0+11,1,2,ST)}
+ if(o.jezdziec){const c=o.jezdziec;
+  person(c,'side',0,{g,cx:x0+9,base:y0+6,rider:1,bezBroni:1});
+  r(x0+8,y0+6,2,1,c.legs);r(x0+9,y0+7,2,3,c.legs);r(x0+9,y0+10,1,2,c.legs);r(x0+9,y0+12,2,1,OL);
+  r(x0+11,y0+4,3,1,K('siodlo'));r(x0+14,y0+6,1,1,K('siodlo'));
+  if(o.kopia){for(let i=0;i<17;i++)r(x0+6+i,y0+6-(i>>2),1,1,i%4<2?o.kopia:K('kopia-biel'));r(x0+23,y0+1,2,1,K('blask'))}}
+ return g}
+function horseFB(coat,dir,f,o={}){
+ const g=grid(),r=g.r,p=COAT[coat],x=CX-2,y=BASE-13,b=f%2?-1:0,up=dir==='up',c=o.jezdziec;
+ const l=(X,lift,col)=>{r(X,BASE-5+b,1,5-lift-b,col);r(X,BASE-1-lift,1,1,p.k)};
+ const nogi=()=>{if(!c)return;for(const X of [x,x+4]){r(X,y+3+b,1,3,c.legs);r(X,y+6+b,1,1,OL)}};
+ if(!up){
+  l(x,f===3?1:0,p.b);l(x+4,f===1?1:0,p.b);
+  if(c)person(c,'down',0,{g,cx:x+2,base:y+3+b,rider:1,bezBroni:1});
+  r(x,y+3+b,5,6,p.b);r(x+1,y+7+b,3,2,p.a);nogi();
+  if(o.tobol){r(x-1,y+4+b,1,5,K('juki'));r(x+5,y+4+b,1,5,K('juki'))}
+  l(x+1,f===1?1:0,p.a);l(x+3,f===3?1:0,p.a);
+  const hy=y+(c?1:-2)+b;r(x+1,hy+1,3,6,p.a);r(x+1,hy,1,1,p.a);r(x+3,hy,1,1,p.a);r(x+2,hy,1,2,p.h);r(x+2,hy+2,1,3,p.c);r(x+1,hy+2,1,1,OL);r(x+3,hy+2,1,1,OL);r(x+1,hy+5,3,2,p.n);r(x+1,hy+4,1,1,K('rzemien'));r(x+3,hy+4,1,1,K('rzemien'))
+ }else{
+  l(x+1,f===1?1:0,p.b);l(x+3,f===3?1:0,p.b);
+  if(!c){r(x+1,y-2+b,3,5,p.a);r(x+1,y-3+b,1,1,p.a);r(x+3,y-3+b,1,1,p.a);r(x+2,y-2+b,1,5,p.h)}
+  r(x,y+3+b,5,6,p.a);r(x+1,y+2+b,3,1,K('rzemien'));r(x,y+3+b,5,1,p.c);
+  if(c)person(c,'up',0,{g,cx:x+2,base:y+3+b,rider:1,bezBroni:1});nogi();
+  if(o.tobol){r(x-1,y+4+b,2,5,K('juki'));r(x+4,y+4+b,2,5,K('juki'));r(x-1,y+4+b,2,1,K('derka'));r(x+4,y+4+b,2,1,K('derka'))}
+  l(x,f===3?1:0,p.a);l(x+4,f===1?1:0,p.a);
+  r(x+2,y+4+b,1,2,p.t);r(x+1+(f===1?1:0),y+6+b,2,4,p.t);r(x+2,y+10+b,1,1,p.t)
+ }
+ return g}
+/* ── zwierzęta: kadłub + cztery nogi [x, bliższa?], długość nogi, grubość ── */
+const Z={
+ wilk:{m:["............h.h...","............haa...","...........hhaoaan","..........hhaacccc","...hhhhhhhhaac....","..haaaaaaaaaac....","hhaaaaaaaacc......","h..aac..caaa......"],p:{a:K('wilk-a'),h:K('wilk-h'),c:K('wilk-c'),o:K('wilk-o'),n:K('wilk-n')},n:[[3,1],[5,0],[9,0],[11,1]],l:3},
+ wadera:{m:["............h.h...","............aaa...","...........aaaoaan","..........aaaacccc","...aaaaaaaaaac....","..haaaaaaaaaac....","hhaaaaaaaacc......","h..aac..caaa......"],p:{a:K('wadera-a'),h:K('wadera-h'),c:K('wadera-c'),o:K('wadera-o'),n:K('wadera-n')},n:[[3,1],[5,0],[9,0],[11,1]],l:3},
+ basior:{m:[".............h..h...",".............hhaa...","............hhaoaa..","..........hhhhaaaaan",".........hhhhhaacwr.","...hhhhhhhhhhhac....","..haaaaahhhhhha.....","hhhaaaaaaahhhhc.....","hh.aaahhhaahhh......","h..aaa....aaaa......"],p:{a:K('basior-a'),h:K('basior-h'),c:K('basior-c'),o:K('basior-o'),n:K('basior-n'),r:K('basior-r'),w:K('basior-w')},n:[[3,1],[6,0],[9,0],[12,1]],l:3,g:2},
+ pies:{m:["b........hh.","b.......haoa","bb.....aaacn",".aaaaaaaacc.",".aaaaaaaa...",".aacccaaa..."],p:{a:K('pies-a'),h:K('pies-h'),b:K('pies-b'),c:K('pies-c'),o:OL,n:K('pies-n')},n:[[1,1],[3,0],[6,0],[8,1]],l:3},
+ dzik:{m:[".....hhhhh....","...hhhhhhhhh..","t.haaaahhhhah.",".thaaaaahhaaoa.","..aaaaaaaaaaaan","..aaaaaaaaaaawn","..aabbbbbaaaa..","...ab....aab..."],p:{a:K('dzik-a'),h:K('dzik-h'),t:K('dzik-t'),b:K('dzik-b'),o:K('dzik-o'),n:K('dzik-n'),w:K('dzik-w')},n:[[3,1],[5,0],[9,0],[11,1]],l:2},
+ jelen:{m:["..........r..r.r.","..........r.rr.r.","..........rrr.rr.","............rrr..","............aar..","...........aaaoa.","............aaaan","...........aaac..","..........aaaa...",".aaaaaaaaaaaaa...","ccaaaaaaaaaaaa...",".aaaaaaaaaaaaa...","..aaaaaaaaaac....","..aabccccccaa...."],p:{a:K('jelen-a'),b:K('jelen-b'),c:K('jelen-c'),r:K('jelen-r'),o:OL,n:K('jelen-n')},n:[[2,1],[4,0],[10,0],[12,1]],l:6},
+ lania:{m:["..........a.a..","..........aaa..","..........aaoa.","..........aaaan","..........aac..",".........aaa...",".aaaaaaaaaaa...","ccaaaaaaaaaa...","..aaaaaaaaaa...","..aaccccccaa..."],p:{a:K('lania-a'),c:K('lania-c'),o:OL,n:K('lania-n')},n:[[2,1],[4,0],[9,0],[11,1]],l:5},
+ niedzwiedz:{m:["..............h..h","........hhhhhaaaa.","....hhhhaaaaaaaoa.","..hhaaaaaaaaaaaccn",".haaaaaaaaaaaaacc.",".aaaaaaaaaaaaaa...",".aaaaaaaaaaaaaa...",".aaaabbbbbbaaaa...",".aaabb...bbaaab..."],p:{a:K('niedzwiedz-a'),h:K('niedzwiedz-h'),b:K('niedzwiedz-b'),c:K('niedzwiedz-c'),o:K('niedzwiedz-o'),n:K('niedzwiedz-n')},n:[[1,1],[5,0],[9,0],[12,1]],l:3,g:3,pazur:K('niedzwiedz-pazur')},
+ krowa:{m:["............r..r..","............raar..",".............aaoa.","t.aaawwwwaaaaaaaa.","taaaawwwwwaaaaapp.","taaaaawwwaaaaa....","t.aaaaaaaaawwa....","t.aawwaaaawwwa....","..aawwaaaaawaa....","..aabppbbbbaa....."],p:{a:K('krowa-a'),b:K('krowa-b'),w:K('krowa-w'),t:K('krowa-t'),r:K('krowa-r'),p:K('krowa-p'),o:OL},n:[[2,1],[4,0],[10,0],[12,1]],l:4},
+ krowa2:{m:["............r..r..","............raar..",".............aaoa.","t.aaawwwwaaaaaaaa.","taaaawwwwwaaaaapp.","taaaaawwwaaaaa....","t.aaaaaaaaawwa....","t.aawwaaaawwwa....","..aawwaaaaawaa....","..aabppbbbbaa....."],p:{a:K('krowa2-a'),b:K('krowa2-b'),w:K('krowa2-w'),t:K('krowa2-t'),r:K('krowa2-r'),p:K('krowa2-p'),o:OL},n:[[2,1],[4,0],[10,0],[12,1]],l:4},
+ lis:{m:["...........h.h.","...........aaa.","..........aaoaa","..........accccn",".waa..aaaaaac...","waaaaaaaaaac....",".aaa.aaccaaa...."],p:{a:K('lis-a'),h:K('lis-h'),c:K('lis-c'),w:K('lis-w'),o:OL,n:K('lis-n')},n:[[6,1],[7,0],[10,0],[11,1]],l:2,k:K('lis-k')},
+ wiewiorka:{m:[".tt.....","tttt..a.","ttht.aaa","tth..aoa",".tt.aaan",".ttaacc.","..aaacc.","..aaaa.."],p:{a:K('wiewiorka-a'),t:K('wiewiorka-t'),h:K('wiewiorka-h'),c:K('wiewiorka-c'),o:OL,n:K('wiewiorka-n')},n:[[2,1],[5,1]],l:1},
+ sojka:{m:["......aa..",".....aaoan","t.wbbaaa..","ttbbbbaa..","..tcccc..."],p:{a:K('sojka-a'),b:K('sojka-b'),w:K('sojka-w'),t:K('sojka-t'),c:K('sojka-c'),o:OL,n:K('sojka-n')},n:[[4,1],[5,0]],l:1,k:K('sojka-k')},
+ kot:{m:["......a.a","t.....aaa","t.....aoa",".aaaaaaan",".aaaaaa..",".aaccaa.."],p:{a:K('kot-a'),t:K('kot-t'),c:K('kot-c'),o:K('kot-o'),n:K('kot-n')},n:[[1,1],[2,0],[5,0],[6,1]],l:1},
+ owca:{m:["...wwwww.....","..wwwwwwww.k.",".wwwwwwwwwkkk","wwwwwwwwwwkok",".wwvwwvwwwkk.",".vwwwwwwww...","..vvvvvvv...."],p:{w:K('owca-w'),v:K('owca-v'),k:K('owca-k'),o:K('owca-o')},n:[[2,1],[4,0],[7,0],[8,1]],l:2,k:K('owca-k')},
+ swinia:{m:["..........h.",".aaaaaaaaaa.","taaaaaaaaaoa",".aaaaaaaaaan",".aaaaaaaaaa.",".aabbbbbaa.."],p:{a:K('swinia-a'),b:K('swinia-b'),h:K('swinia-h'),t:K('swinia-t'),o:OL,n:K('swinia-n')},n:[[1,1],[3,0],[7,0],[9,1]],l:2},
+ zajac:{m:["....h.h.","....a.a.","....aaa.","..aaaaoa",".aaaaaan","waaaac.."],p:{a:K('zajac-a'),h:K('zajac-h'),c:K('zajac-c'),w:K('zajac-w'),o:OL,n:K('zajac-n')},n:[[1,1],[2,0],[5,0],[5,1]],l:1,hop:1},
+ kura:{m:["....r.","t..wwo","tw.wwy","wwwwr.",".wwww."],p:{w:K('kura-w'),t:K('kura-t'),r:K('kura-r'),o:OL,y:K('kura-y')},n:[[2,1],[3,0]],l:1,k:K('kura-k')}};
+function beast(n,f,stoi){const z=Z[n],g=grid(),r=g.r,w=Math.max(...z.m.map(s=>s.length)),x0=CX-(w>>1),L=z.l,th=z.g||1;
+ let up=z.hop&&!stoi?(f%2?3:0):0;const y0=BASE-L-z.m.length-up,near=z.k||z.p.a,far=dk(near,.66);
+ const P=stoi?[[0,0],[0,0]]:[[-1,1],[0,0],[1,-1],[0,0]].map((q,i)=>q);
+ const leg=([ax,nr],idx)=>{const s=stoi?0:(P[f][(idx%2)]*(L>1?1:0)),lift=!stoi&&f%2&&((f===1)===(idx%2===0))&&L>1?1:0,wd=th-(nr?0:th>1?1:0);
+  if(!nr)r(x0+ax,BASE-L-2-up,wd,2,far);
+  for(let i=0;i<L-lift;i++){const d=L>2?Math.round(s*i/(L-1)*(L>4?2:1)):(i?s:0);r(x0+ax+d,BASE-L+i-up,Math.max(1,wd),1,nr?near:far)}if(z.pazur)r(x0+ax+(L>2?s:0),BASE-lift-1-up,wd+1,1,z.pazur)};
+ z.n.forEach((q,i)=>{if(!q[1])leg(q,i)});g.m(x0,y0,z.m,z.p);z.n.forEach((q,i)=>{if(q[1])leg(q,i)});return g}
+/* ── trzy rodzaje koni: kadłub, nogi i kolor czapraka ── */
+const NOWA={
+ kasztan:{a:'#a5643a',c:'#c98a57',b:'#7c4526',h:'#6a3a1e',t:'#6a3a1e',o:OL,n:'#5d3722',k:'#2f1d14'},
+ bulany:{a:'#cda45f',c:'#e6c78a',b:'#9c7840',h:'#33241a',t:'#33241a',o:OL,n:'#6b4d33',k:'#241812'}};
+Object.assign(COAT,NOWA);
+const TYP={
+ zwykly:{masc:'kasztan',gb:6,nogi:[2,4,11,13],L:5,cz:'#8a6a48',lam:'#6a4c30',
+  m:["................h...","...............haa..","..............hhaoa.",".............hhaaaaa","............hhaaa.nn","...........hhaaa....",".taccccccccaaaa.....","ttaaaaaaaaaaaaa.....","t.aaaaaaaaaaaaa.....","t.aaaaaaaaaaaab.....","t..bbbbbbbbbaa......"],og:[17,2]},
+ wytrwaly:{masc:'bulany',gb:7,nogi:[2,4,11,13],L:6,cz:'#4f7a3a',lam:'#dcd08a',czarneNogi:1,juki:1,
+  m:["...............h....","..............haa...",".............hhaca..","............hhaaoaa.","...........hhaaaaaca","..........hhhaaa.nn.","..........hhaaa.....",".ttccccccccaaaa.....","tthaaaaaaaaaaaa.....","tt.aaaaaaaaaaaa.....","tt.aaabbbbbaaab.....","t..aa......baa......"],og:[16,3]},
+ bojowy:{masc:'chaber',gb:7,nogi:[3,5,13,15],L:5,gruba:1,cz:'#2f4f8f',lam:'#d8a830',pas:1,
+  m:["................h.h...","...............haaa...",".............hhhaaca..","............hhhaaaoaa.","...........hhhaaaaaaca","..........hhhhaaaa.ann","..........hhhaaaaa..n.","..tccccccchhaaaaa.....",".ttaaaaaaaaaaaaaac....","tthaaaaaaaaaaaaaac....","tt.aaaaaaaaaaaaaac....","tt.aaaaaaaaaaaaaa.....","t..aabbbbbbbaaab......"],og:[18,3]}};
+function konTyp(typ,f,o={}){
+ const T=TYP[typ],g=grid(),r=g.r,p=COAT[o.masc||T.masc],x0=CX-10,bob=f%2&&!o.stoi?-1:0,y0=BASE-T.L-T.m.length+bob,zero=[0,0,0,0,0];
+ const leg=(ax,q,near)=>{const col=near?p.a:p.b;if(bob)r(x0+ax,BASE-T.L-1,2,1,col);
+  const d=T.L>5?[0,...q]:q,n=d.length;
+  d.forEach((v,i)=>{if(v===null)return;const e=n-1-i;r(x0+ax+v,BASE-n+i,i<n-3||(T.gruba&&e!==1)?2:1,1,e===0?p.k:T.czarneNogi&&e<3?p.h:e===1&&near?p.c:col)})};
+ const pz=o.stoi?[zero,zero,zero,zero]:POZY[f],[tb,td,pd,pb]=T.nogi;
+ leg(td,pz[1],0);leg(pd,pz[3],0);g.m(x0,y0,T.m,p);leg(tb,pz[0],1);leg(pb,pz[2],1);
+ const y=y0+T.gb,[ox,oy]=T.og;
+ r(x0+6,y,5,4,T.cz);r(x0+6,y+3,5,1,T.lam);r(x0+6,y-1,5,1,K('rzemien'));r(x0+6,y-2,1,1,K('siodlo'));r(x0+10,y-2,1,1,K('siodlo'));
+ r(x0+ox,y0+oy,1,3,K('rzemien'));
+ if(T.juki){r(x0+3,y,3,4,K('juki'));r(x0+3,y,3,1,K('juki-jasne'));r(x0+3,y-2,3,2,K('derka'));r(x0+4,y-2,1,2,K('derka-rzemien'))}
+ if(T.pas){r(x0+11,y+2,6,1,K('rzemien'));r(x0+14,y+2,1,1,T.lam);r(x0+6,y-3,1,1,K('siodlo'))}
+ if(!o.jezdziec)r(x0+8,y+4,1,2,ST);
+ else{const c=o.jezdziec,q=y-7;person(c,'side',0,{g,cx:x0+9,base:q+6,rider:1,bezBroni:1});
+  r(x0+8,q+6,2,1,c.legs);r(x0+9,q+7,2,3,c.legs);r(x0+9,q+10,1,2,c.legs);r(x0+9,q+12,2,1,OL);r(x0+11,q+4,3,1,K('siodlo'))}
+ return g}
+function konTypFB(typ,dir,f,o={}){
+ const T=TYP[typ],g=horseFB(o.masc||T.masc,dir,f,o),r=g.r,p=COAT[o.masc||T.masc],x=CX-2,y=BASE-13+(f%2?-1:0);
+ if(T.gruba){r(x-1,y+4,1,4,p.b);r(x+5,y+4,1,4,p.b)}
+ r(x-1,y+4,1,3,T.cz);r(x+5,y+4,1,3,T.cz);r(x-1,y+6,1,1,T.lam);r(x+5,y+6,1,1,T.lam);
+ return g}
+
+return { L, Z, konTyp, konTypFB, person, horse, horseFB, beast, W, H, CX, BASE };
+}
+
+
+const D=buduj(n=>KOL[n]||'#ff00ff');
+const ST=[['Energia','en',40,''],['Cios z siodła','cios',25,'%'],['Szarża (1. poziom)','sz',32,''],['Pól na 1 energię','pola',30,''],['Miejsca w jukach','juki',20,''],['Mniej obrażeń w siodle','osl',20,'%']];
+const T={
+ zwykly:{n:'Zwykły',o:'Tani koń z gospodarstwa. Lżejszy, z nisko niesionym łbem. Taki jest juczny giermka.',en:24,cios:10,sz:[18,26],pola:20,juki:16,osl:10},
+ wytrwaly:{n:'Wytrwały',o:'Smukły, na dłuższych nogach, z ciemnymi pęcinami i jukami. Najwięcej energii, ale cios z siodła nic nie zyskuje.',en:40,cios:0,sz:[14,22],pola:30,juki:20,osl:10},
+ bojowy:{n:'Bojowy',o:'Trochę grubszy, z szeroką piersią, wygiętą szyją i mocnymi nogami. To rodzaj Chabra, liczby ma takie jak dziś.',en:30,cios:25,sz:[24,32],pola:20,juki:16,osl:20}};
+const ids=Object.keys(T);
+function plotno(id,w,h,S){const c=document.getElementById(id);c.width=w*S;c.height=h*S;const q=c.getContext('2d');
+ return{trawa(){q.fillStyle='#6f8f3f';q.fillRect(0,0,w*S,h*S);q.fillStyle='#7a9a49';for(let i=0;i<w*h/50;i++)q.fillRect((i*47%w)*S,(i*31%h)*S,2*S,S)},
+  g(g,x,y,cien=9){q.fillStyle='rgba(20,25,5,.22)';q.fillRect((x-cien)*S,(y-1)*S,cien*2*S,2*S);g.forEach((row,j)=>row.forEach((k,i)=>{if(k){q.fillStyle=k;q.fillRect((x+i-D.CX)*S,(y+j-D.BASE)*S,S,S)}}))}}}
+document.getElementById('karty').innerHTML=ids.map(k=>`<section class="${k}"><div class="gl"><h3>${k==='bojowy'?'Chaber':T[k].n+' koń'}</h3><span class="tag">${T[k].n}</span></div><canvas id="c-${k}"></canvas><p style="margin-top:8px">${T[k].o}</p><div class="st">${ST.map(([l,p,m,j])=>{const v=T[k][p],a=Array.isArray(v);return `<span>${l}</span><i><b style="width:${(a?v[1]:v)/m*100}%"></b></i><span>${a?v.join('–'):(p==='cios'?'+':'')+v+j}</span>`}).join('')}</div></section>`).join('');
+const P={t:plotno('teraz',148,34,6),r:plotno('razem',96,32,8),m:plotno('masci',128,84,6)};ids.forEach(k=>P[k]=plotno('c-'+k,134,34,6));
+function rysuj(f){const gi=D.L.giermek,dob=D.L.dobromir,s={stoi:1};
+ P.t.trawa();P.t.g(D.horse('chaber',0,{juki:1,stoi:1}),16,29);P.t.g(D.horse('chaber',f,{juki:1,jezdziec:dob}),50,29);P.t.g(D.horseFB('chaber','down',f,{}),77,29,3);P.t.g(D.horseFB('chaber','up',f,{}),93,29,3);P.t.g(D.horse('gniady',0,{juki:1,tobol:1,stoi:1}),120,29);
+ P.r.trawa();ids.forEach((k,i)=>P.r.g(D.konTyp(k,0,s),16+i*31,26));
+ ids.forEach(k=>{const p=P[k];p.trawa();p.g(D.person(gi,'side',0),7,29,3);p.g(D.konTyp(k,0,s),26,29);p.g(D.konTyp(k,f,{jezdziec:k==='bojowy'?dob:gi}),60,29);p.g(D.konTypFB(k,'down',f,{}),88,29,3);p.g(D.konTypFB(k,'down',f,{jezdziec:gi}),104,29,3);p.g(D.konTypFB(k,'up',f,{}),121,29,3)});
+ P.m.trawa();ids.forEach((k,j)=>['kasztan','bulany','chaber','kary'].forEach((m,i)=>P.m.g(D.konTyp(k,0,{stoi:1,masc:m}),16+i*31,25+j*27)))}
+let f=0;rysuj(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>rysuj(f=(f+1)%4),190);
 </script></body></html>

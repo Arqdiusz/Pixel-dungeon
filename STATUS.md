@@ -3,7 +3,7 @@
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
 ## Status (v81.0)
-v81.0 (`prolog-v60.js`, `render-1.js`, `ludziki-v63.js`): w prologu giermek jedzie na jucznym koniu (maść `juczny`, wygląd tymczasowy), zapasy przepadają po walce z Brunonem, juki w prologu zawsze pod ręką, zakładka Ekwipunku „Koń”. Czeka wybór wyglądu czterech rodzajów koni (zwykły, krzepki, bojowy, mieszanka obu).
+v81.0 (`prolog-v60.js`, `render-1.js`, `ludziki-v63.js`): w prologu giermek jedzie na jucznym koniu (maść `juczny`, wygląd tymczasowy), zapasy przepadają po walce z Brunonem, juki w prologu zawsze pod ręką, zakładka Ekwipunku „Koń”. Czeka ocena trzech rodzajów koni (zwykły, wytrwały, bojowy; `design/konie/`).
 
 v80.0 (`mapa-v64.js`, `zadania-v49.js`): mapa świata w jednej stałej skali (położenie krain w `SWIAT`, nieznane szare), legenda i zadania pod mapą, w prologu dziennik i sława Dobromira (zadania z `prolog: true`; wpisy z `impuls: true` to zdarzenia, widoczne dopiero w „Ukończonych”).
 
