@@ -235,7 +235,7 @@ Wieś: lista `V.NPCS` w `village-v41.js` (pozycje na mapie 48×48) plus `NPC` w 
 | Gniewosz, kowal (`gniewosz`) | wieś | 9 | portret Kupca na razie (rozdz. 12) | Krok 1 rodziny: poznaje miecz Dobromira, sława +1. Krok 5: przekuwa zbroję (3 żelaza, 2 skóry, 20 monet; Bogna może dołożyć 15). |
 | Marta, zielarka (`c0`) | wieś | 9 | portret Kupca (rozdz. 12) | Zbieractwo i nauka ziół, odtrutka, przegląd grzybów, przepisy (`herbDialog` w `forage-v43.js`, `Meals44.npcOptions('herb')`). W kroku 3 rodziny: kupno ziół (12 monet), zbieranie albo pogodzenie z Bogną. |
 | Marysia, uczennica zielarki (`marysia`) | wieś | 4 | `GIRLS.marysia`: ruda, piegi, zielona suknia, koszyk | Kwestia domyślna. |
-| Bogdan, karczmarz (`bogdan`) | wieś, karczma „Pod Brzozą” | 9 | portret Kupca | Kwestia domyślna, jabłonie za karczmą (`forage-v43.js`). |
+| Bogdan, karczmarz (`bogdan`) | wieś, karczma „Pod Brzozą” | 9 | portret Kupca | Miska strawy za 3 monety (`meals-v44.js`), jabłonie za karczmą (`forage-v43.js`). |
 | Hanka, córka karczmarza (`hanka`) | wieś | 4 | `GIRLS.hanka`: ciemny warkocz, pieprzyk, czerwona suknia | Kwestia domyślna. |
 | Zosia, córka młynarza (`zosia`) | wieś | 4 | `GIRLS.zosia`: złote włosy, wianek, niebieska suknia | Kwestia domyślna. |
 | Anna, tkaczka (`c3`) | wieś | 9 | portret Kupca | Kwestia domyślna, ogródek (zbieractwo). |

@@ -681,6 +681,12 @@ html.ciemny{color-scheme:dark;
 --pg-giermek-skora:#e8bb92;--pg-giermek-wlosy:#6b4528;
 /* v57: styl UI Złota kuta (zlota-v57.css/js): złote linie, przyciski, tła okien, poświata */
 --zk-ln:#8a6a32;--zk-ln2:#b8995e;--zk-pan:#efe4cb;--zk-pan2:#e6d8b8;--zk-pan3:#d8c7a3;--zk-b1:#f3e2b8;--zk-b2:#c9a364;--zk-btx:#2a1d12;--zk-glow:#fff6dc;--zk-sh:#5a4020;--zk-tx:#2a1d12;--zk-mut:#6a553a;--zk-ic:#7a5a26;--zk-hi:rgba(255,255,255,.35);--zk-lo:rgba(0,0,0,.25);
+/* v70: matowe złoto, wspólne tło przycisku głównego (zlota-v57.css), --zk-mat2 = pod kursorem */
+--zk-mat:color-mix(in srgb,var(--zk-b2) 38%,var(--zk-pan2));--zk-mat2:color-mix(in srgb,var(--zk-b2) 50%,var(--zk-pan2));
+/* v70: obóz (oboz-v70.js/css): niebo czterech pór, ziemia, las, ognisko, ryzyko napadu, zupy w miskach */
+--ob-ranek:#cfe0e6;--ob-dzien:#a9cde0;--ob-wieczor:#e3a36a;--ob-noc:#2b3550;--ob-ziemia:#6d7a3a;--ob-las:#3e5a2c;--ob-dach:#7a3a2a;--ob-ogien:#d8502a;--ob-slonce:#f2c25a;--ob-ksiezyc:#e8e2c4;--ob-dym:#8f8c84;
+--ob-r1:#c9d7a8;--ob-r2:#e7c46a;--ob-r3:#d6836b;--ob-srednio:#7f560a;
+--ob-gulasz:#8a3b22;--ob-grzybowa:#cbb084;--ob-rosol:#dba83f;--ob-kompot:#b0364a;--ob-strawa:#9a8a55;
 /* v64: mapa (mapa-v64.js/css): znaczniki nowe / w toku / usługi / wyjścia, wrogowie, ludzie */
 --mp-nowe:#3f7a35;--mp-toku:#a8791a;--mp-usl:#6d685c;--mp-wyj:#2b5f9a;--mp-wrog:#9a2c22;--mp-lud:#4e5f78;--mp-ty:#a93a2b;--mp-ty2:#fff6dc;--mp-znak:#fff;--mp-cel-tx:#2a1d12;--mp-etykieta:#f3e8cdde;--mp-cien:#0000007a;
 --mapa-wyjscie:#d9b55a;--mapa-worek:#a8844f;--mapa-kontur:#2a1d12;--mapa-npc:#24518a;--mapa-wrog:#9a2c22;--mapa-boss:#8a5d0c;--mapa-kon:#5f4a33;--mapa-ty:#8e2b20;--mapa-ty-kontur:#fbf1dc;
@@ -767,6 +773,9 @@ html.ciemny{
 --mapa-npc:#6ea0e0;--mapa-wrog:#e0685d;--mapa-boss:#e0a83a;--mapa-kon:#cdb48a;--mapa-ty:#c23a2a;
 --k-6b5236-sh:#6b5236;
 --zk-ln:#c9a463;--zk-ln2:#6f5839;--zk-pan:#1b1410;--zk-pan2:#231a14;--zk-pan3:#2d2219;--zk-b1:#e9cf98;--zk-b2:#9a7440;--zk-btx:#1b130c;--zk-glow:#5a3f22;--zk-sh:#000;--zk-tx:#efe3c6;--zk-mut:#b9a27c;--zk-ic:#d1b072;
+--zk-mat:color-mix(in srgb,var(--zk-b2) 34%,var(--zk-pan2));
+--ob-ranek:#53687a;--ob-dzien:#3f6580;--ob-wieczor:#7a4a2e;--ob-noc:#141b2e;--ob-ziemia:#38401f;--ob-las:#1f2f17;--ob-dach:#5a2c20;
+--ob-r1:#3c4a2a;--ob-r2:#6e5a24;--ob-r3:#6e3428;--ob-srednio:#e2b45a;
 --mp-nowe:#6fbf68;--mp-toku:#e0b23a;--mp-usl:#9d968a;--mp-wyj:#6ea0e0;--mp-wrog:#e0685d;--mp-lud:#a9b8cf;--mp-ty:#c0473a;--mp-ty2:#fff6dc;--mp-znak:#1b130c;--mp-cel-tx:#1b130c;--mp-etykieta:#231a14e6;--mp-cien:#000000b0;
 }
 /* ciemny motyw: wyłączone elementy mają jasny tekst, więc przezroczystość .5 jest za słaba (kontrast < 4,5:1) */

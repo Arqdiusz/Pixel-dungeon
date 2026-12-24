@@ -2,7 +2,19 @@
 
 Ustalenia z rozmowy (grudzień 2026). Wdrożenie dopiero po zatwierdzeniu planu.
 
-## Decyzje z 17.12.2026: odpoczynek i okno Obóz (jeszcze niewdrożone)
+## Wdrożone w v70.0: nowe okno Obóz (decyzje Arka z 24.12.2026)
+
+Zastępuje starsze zapisy niżej tam, gdzie są sprzeczne. Projekt: `design/oboz-v70/`.
+
+- Trzy zakładki: **Odpoczynek** (oś 12 godzin z ryzykiem, cztery tryby, skutki), **Gotowanie**, **Chaber** (karmienie przez `Chaber69`). Jeden główny przycisk na dole, pasek sił u góry pokazuje „teraz → po”.
+- **Głodu nie ma.** Brak posiłku nic nie zabiera, a odpoczynek zawsze leczy tak samo. Gotowanie ma być przyjemne, nie obowiązkowe.
+- **Strawa z resztek**: 3 dowolne składniki (gra bierze te, których jest najwięcej), 30 min, 20% życia, +1 sytości, bez bonusu, poprzedni bonus zostaje. Trujaki działają jak w zupie.
+- **Miska u Bogdana**: 3 monety, działa jak strawa. Darmowa miska raz na dobę u Radosza dojdzie z zadaniem M2.
+- Ostatnia potrawa (`S.meals.ost`) i ostatni tryb odpoczynku (`S.p.camp.tryb`) są zaznaczone od razu. Na drogę do 5 porcji naraz (20 min łącznie).
+- Przejedzenie: komunikat tylko przy sytości 3+ albo gdy grozi po posiłku.
+- Po spokojnym odpoczynku podsumowanie. Napad i obrona bez zmian.
+
+## Decyzje z 17.12.2026: odpoczynek i okno Obóz (wdrożone, okno zmienione w v70.0)
 
 Zatwierdził Arek, na podstawie propozycji v2. Zastępują dotychczasowe zasady ryzyka i odpoczynku tam, gdzie są sprzeczne.
 
@@ -22,7 +34,7 @@ Zatwierdził Arek, na podstawie propozycji v2. Zastępują dotychczasowe zasady 
 | Nocleg | stałe 8 h | do pełna |
 | Do pełna | tyle godzin, ile brakuje (`fullRestHours`) | do pełna tylko od 6 h, krócej +1 |
 
-### Głodny
+### Głodny (nieaktualne od v70.0)
 W każdym trybie jak odpoczynek awaryjny (`_emergencyRest`): stamina do pełna, Chaber ustawiony na 50% (także w dół), życie i moc bez zmian. Okno pokazuje to przed decyzją.
 
 ### Okno Obóz
