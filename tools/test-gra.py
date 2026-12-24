@@ -806,6 +806,57 @@ def run():
                 f"Zadania wsi: młyn, ule, barwnik, dłużnik, wóz i wilcza jama do końca ({misje})",
             )
 
+            # 9m. Drugie zadania z v79.0: złodziejka u Anny, list do zamku, niedźwiedź nie winien
+            drugie = f.evaluate(
+                """(async () => {
+                  const kopia = JSON.stringify(S), w = {}, I = Items40, spij = (ms) => new Promise((r) => setTimeout(r, ms));
+                  const klik = async (t) => { for (let i = 0; i < 12; i++) { await spij(30); const b = [...document.querySelectorAll('#dialogBody button')].find((x) => x.textContent.includes(t)); if (b) { const ok = !b.disabled; b.click(); await spij(30); return ok; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
+                  const gadaj = (mapa, id) => { closeDialog(); S.map = mapa; S.p.horse.map = mapa; render(); const n = map().npcs.find((x) => x.id === id), a = hero(); if (!n) throw Error('brak NPC ' + id + ' na ' + mapa); a.x = n.x; a.y = n.y; a.mounted = false; talk(n); };
+                  const bij = (re) => { const es = map().enemies.filter((e) => re.test(e.id)); startCombat([es[0].id]); const n = S.combat.ids.length; [...es].forEach(defeat); S.combat.active = false; map().drops = []; render(); return n; };
+                  const zle = []; const krok = async (...t) => { for (const x of t) if (!(await klik(x))) zle.push(x + ' @' + $('dialogTitle').textContent); };
+                  const exp = () => S.p.xp || 0, od = [exp(), S.slawa ? S.slawa.pkt : 0];
+                  closeDialog(); S.p.bag = []; S.p.juki = []; S.p.gold = 100; S.quest.stage = 'completed';
+                  Object.assign(S.flags, { barwnik78: 'koniec', zosia78: 'przemilczana', marud73: 'koniec', wrobel73: 'oddany', zupa72: 'koniec', jama78: 'koniec', futro78: 'siemek' });
+                  for (const k of ['sznur79', 'mila79', 'list79', 'naCzas79', 'mis79', 'misLos79']) delete S.flags[k]; S.misje78 = {}; S.bandy66 = {};
+                  const doba = () => Math.floor(S.minutes / 1440) * 1440;
+                  try {
+                    // sznur
+                    gadaj('village', 'c3'); await krok('Coś cię trapi', 'Popilnuję', 'Zakończ'); S.minutes = doba() + 12 * 60; render(); w.dzien = S.maps.village.npcs.some((n) => n.id === 'mila79');
+                    S.minutes = doba() + 22 * 60; render(); w.noc = S.maps.village.npcs.some((n) => n.id === 'mila79');
+                    const k1 = JSON.stringify(S);
+                    gadaj('village', 'mila79'); w.bezJedzenia = await klik('Masz, zjedz'); closeDialog(); S = JSON.parse(k1);
+                    I.addFood('ration', 1); gadaj('village', 'mila79'); await krok('Masz, zjedz', 'Zakończ'); render(); gadaj('village', 'c3'); await krok('Zakończ');
+                    w.nakarm = [S.flags.sznur79, S.flags.mila79, I.countFood('ration'), I.countMat('plotno'), S.maps.village.npcs.some((n) => n.id === 'mila79')].join(' '); closeDialog(); S = JSON.parse(k1);
+                    gadaj('village', 'mila79'); await krok('Pogadam z Anną', 'Zakończ'); gadaj('village', 'c3'); await krok('Zakończ'); S.minutes = doba() + 1440 + 12 * 60; render();
+                    w.praca = [S.flags.sznur79, S.flags.mila79, I.countMat('plotno'), S.maps.village.npcs.some((n) => n.id === 'mila79'), Materialy66.RZEM.c3.sprzedaje.plotno[1]].join(' ');
+                    // list
+                    gadaj('tower', 'guard'); await krok('Potrzebujesz czegoś', 'Zaniosę', 'Zakończ'); w.list = [S.flags.list79, Misje78.ma('list79')].join(' ');
+                    const k2 = JSON.stringify(S);
+                    S.minutes += 600; gadaj('capital', 'brama68'); await krok('Mam meldunek', 'Zakończ'); gadaj('tower', 'guard'); await krok('Wezmę stal', 'Zakończ');
+                    w.naCzas = [S.flags.list79, S.flags.naCzas79, I.countMat('stal'), Misje78.ma('odp79')].join(' '); closeDialog(); const zl = S.p.gold; S = JSON.parse(k2);
+                    S.minutes += 2000; gadaj('capital', 'brama68'); await krok('Mam meldunek', 'Zakończ'); const g0 = S.p.gold; gadaj('tower', 'guard'); await krok('Zakończ');
+                    w.poCzasie = [S.flags.list79, S.flags.naCzas79, S.p.gold - g0].join(' ');
+                    // niedźwiedź
+                    gadaj('forest', 'hunter'); await krok('Jakieś wieści', 'Obejrzę', 'Zakończ'); gadaj('meadow', 'shepherd'); await krok('Pokaż, gdzie', 'Zakończ');
+                    closeDialog(); S.map = 'forest'; w.zlodzieje = map().enemies.filter((e) => /^mis79-z/.test(e.id)).map((e) => TYPES[e.type].name + blocked(e.x, e.y)).join(); w.grupa = bij(/^mis79-z/); w.mis = [S.flags.mis79, Misje78.ma('skora79')].join(' ');
+                    const k3 = JSON.stringify(S);
+                    gadaj('forest', 'hunter'); await krok('Zostawmy go', 'Zakończ'); render(); w.spokoj = [S.flags.mis79, S.flags.misLos79, Bandy66.KRAINY.forest.grupy.some((g) => Array.isArray(g[2]) && g[2].includes(Bandy66.NIEDZWIEDZ))].join(' '); closeDialog(); S = JSON.parse(k3);
+                    gadaj('forest', 'hunter'); await krok('Ubijmy go', 'Zakończ'); closeDialog(); S.map = 'forest'; const sk = I.countMat('skora'); bij(/^mis79-mis/); render();
+                    w.skory = [S.flags.mis79, S.flags.misLos79, Misje78.ma('skora79')].join(' ');
+                    w.exp = exp() - od[0]; w.slawa = S.slawa.pkt - od[1];
+                    w.dziennik = ['sznur79', 'list79', 'mis79'].map((k) => S.zadania[k] && S.zadania[k].etap).join();
+                  } catch (e) { w.BLAD = e.stack.slice(0, 400); }
+                  w.zle = zle; closeDialog(); S = JSON.parse(kopia); render();
+                  return w;
+                })()"""
+            )
+            check(
+                not drugie["zle"] and "BLAD" not in drugie and not drugie["dzien"] and drugie["noc"] and drugie["nakarm"] == "koniec nakarmiona 0 3 false"
+                and drugie["praca"] == "koniec praca 3 true 5" and drugie["naCzas"] == "koniec true 1 false" and drugie["poCzasie"] == "koniec false 5"
+                and drugie["grupa"] == 2 and drugie["spokoj"] == "koniec spokoj false" and drugie["skory"] == "koniec skory false" and drugie["dziennik"] == "koniec,koniec,koniec",
+                f"Drugie zadania: sznur Anny, list do zamku, niedźwiedź ({drugie})",
+            )
+
             # 9e. Wędrowne bandy (bandy-v66.js): każda grupa staje daleko od bohatera i daje łup z materiałami
             bandy = f.evaluate(
                 """(() => {

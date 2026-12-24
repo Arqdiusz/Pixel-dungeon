@@ -8,6 +8,7 @@
  * dopisuje historię i przy ukończeniu daje sławę. Działa przy każdym upgradeState33 (render, wczytanie),
  * więc nie trzeba opakowywać każdego miejsca, które zmienia etap. Nowe zadanie: wpis w DEF z własnym etap(st),
  * np. etap: st => st.q49 && st.q49.mojeZadanie (stan trzymać w osobnym obiekcie, z migracją).
+ * impuls: true = zdarzenie (wilki, rana, wóz): nie stoi na liście aktywnych, po zakończeniu w „Ukończonych” jako „Zdarzenia”.
  * Kielich: stan zostaje w S.quest (czytają go story.js, items-v40.js, mateusz-v48.js), dziennik tylko go odczytuje.
  * S.flags.zadania49: 1 = dziennik założony (stare zapisy: odtworzenie historii i sława za oddany kielich). */
 (() => {
@@ -26,7 +27,7 @@
       etapy: { droga: { t: 'Udaj się z giermkiem do Brzezin. Trakt prowadzi na wschód.', wpis: 'Ruszasz z giermkiem do Brzezin.', znak: 'village', cel: { map: 'village' } } }
     },
     wilki79: {
-      prolog: true, tytul: 'Wilki przy trakcie', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
+      prolog: true, impuls: true, tytul: 'Wilki przy trakcie', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
       etap: st => wProlog(st) && st.prologue.wolves ? (st.prologue.wolvesWon ? 'koniec' : 'walka') : null,
       etapy: {
         walka: { t: 'Rozpraw się z watahą.', wpis: 'Wilki zastąpiły wam drogę.', znak: 'road1' },
@@ -34,7 +35,7 @@
       }
     },
     rana79: {
-      prolog: true, tytul: 'Rana po Basiorze', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
+      prolog: true, impuls: true, tytul: 'Rana po Basiorze', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
       etap: st => wProlog(st) && st.prologue.opatrunek ? (st.prologue.opatrunek === 'zrobione' ? 'koniec' : 'juki') : null,
       etapy: {
         juki: { t: 'Weź opatrunek z juków Chabra i opatrz ranę.', wpis: 'Basior rozszarpał Ci udo.', znak: 'road1' },
@@ -42,7 +43,7 @@
       }
     },
     woz79: {
-      prolog: true, tytul: 'Rozbity wóz', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
+      prolog: true, impuls: true, tytul: 'Rozbity wóz', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
       etap: st => wProlog(st) && st.prologue.wolvesWon ? (st.prologue.traveller ? 'koniec' : 'idz') : null,
       etapy: {
         idz: { t: 'Zajrzyj do człowieka przy rozbitym wozie, dalej na wschód.', wpis: 'Dalej na trakcie stoi rozbity wóz.', znak: 'road1', cel: { map: 'road1', x: 52, y: 17 } },
@@ -212,10 +213,11 @@
     d.classList.add('dziennik49');
     if (naglowek) d.append(el('h3', '', 'Dziennik zadań'));
     slawaBox(d);
-    const all = lista(), akt = all.filter(q => !(q.e && q.e.koniec)), uk = all.filter(q => q.e && q.e.koniec);
+    const all = lista().filter(q => !q.def.impuls || (q.e && q.e.koniec)), akt = all.filter(q => !(q.e && q.e.koniec)), uk = all.filter(q => q.e && q.e.koniec);
     if (!all.length) { para(d, 'Nie odkryłeś jeszcze żadnego zadania.', 'fine'); return; }
     if (akt.length) { d.append(el('h4', 'zad49Sec', 'Aktywne')); akt.forEach(q => karta(d, q)); }
-    if (uk.length) { d.append(el('h4', 'zad49Sec', 'Ukończone')); uk.forEach(q => karta(d, q)); }
+    for (const [naglowekUk, grupa] of [['Ukończone zadania', uk.filter(q => !q.def.impuls)], ['Zdarzenia', uk.filter(q => q.def.impuls)]])
+      if (grupa.length) { d.append(el('h4', 'zad49Sec', naglowekUk)); grupa.forEach(q => karta(d, q)); }
   }
   renderQuestList = dziennik;
 

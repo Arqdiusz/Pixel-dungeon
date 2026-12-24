@@ -79,6 +79,7 @@ body.v40 dialog#dialog .mp64 .mp64ListaGl{display:flex;justify-content:space-bet
 .mp64ListaGl span{font:700 13px/1 'Cinzel',var(--s);letter-spacing:.08em;text-transform:uppercase}
 .mp64ListaGl em{font-style:normal;font-size:13px;font-weight:700;color:var(--zk-mut)}
 .mp64ListaTresc{padding:0 8px 8px;display:flex;flex-direction:column;gap:6px}
+.mp64Grupa{font:700 12px 'Cinzel',var(--s);letter-spacing:.06em;text-transform:uppercase;color:var(--zk-mut);padding:2px 2px 0}
 .mp64Slawa{font-size:13px;color:var(--zk-mut)}.mp64Slawa b{font:700 12px 'Cinzel',var(--s);text-transform:uppercase;letter-spacing:.06em;color:var(--zk-tx);margin-right:4px}.mp64Slawa em{font-style:normal;float:right}
 .mp64Q{border:1px solid var(--zk-ln2);background:var(--zk-pan2)}
 .mp64Q.otw{border-color:var(--zk-ln);background:color-mix(in srgb,var(--zk-b1) 40%,var(--zk-pan))}

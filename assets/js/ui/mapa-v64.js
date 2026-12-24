@@ -4,7 +4,7 @@
  *   nieodkrytym terenem, podpisy budynków, znaczniki jak nad NPC (Ruch59.status: nowe / zadanie / usluga), wyjścia,
  *   cele zadań; wyjście prowadzące do celu w innej krainie ma żółtą obwódkę. Legenda pod mapą (dotknięcie ukrywa grupę).
  * Świat (v79): jedna przewijana mapa w stałej skali; widziany teren w kolorze, nieznane całkiem szare, nazwy tylko
- *   tam, gdzie się było (cel zadania w nieznanym to sam numer). Zadania: panel pod mapą (w poziomie kolumna obok); wszystkie wiersze zwinięte,
+ *   tam, gdzie się było, i przy celach zadań. Zadania: panel pod mapą (w poziomie kolumna obok); wszystkie wiersze zwinięte,
  *   rozwija się tylko dotknięty albo ten, do którego przeszło się ze znacznika.
  * Cel zadania jako punkt: etap.cel = { map, x, y } (opcjonalnie), inaczej NPC z Ruch59.AKTYWNI pasujący do tekstu etapu
  *   na mapie z etap.znak, dla kielicha Brunon w lesie; bez punktu znacznik stoi na wyspie krainy.
@@ -82,7 +82,7 @@
   function aktywne() {
     if (!window.Zadania) return [];
     try { Zadania.sync(S); } catch (e) { /* stan w trakcie budowy */ }
-    return Zadania.lista().filter(q => q.e && !q.e.koniec).map((q, i) => ({ ...q, nr: i + 1, cel: punkt(q) }));
+    return Zadania.lista().filter(q => q.e && !q.e.koniec && !q.def.impuls).map((q, i) => ({ ...q, nr: i + 1, cel: punkt(q) }));
   }
   function punkt(q) {
     const e = q.e, region = e.znak || null;
@@ -303,13 +303,13 @@
     pole.insertAdjacentHTML('beforeend', `<svg class="mp64Drogi" viewBox="0 0 ${SW} ${SH}" aria-hidden="true">${drogi}</svg>`);
     const warstwa = el('div', 'mp64Warstwa'); pole.append(warstwa);
     const ustaw = (e, x, y) => { e.style.left = (x / SW * 100) + '%'; e.style.top = (y / SH * 100) + '%'; };
-    // nazwy: tylko tam, gdzie się było; reszta szara bez nazw (cel zadania to sam numer)
+    // nazwy: tam, gdzie się było, i przy celach zadań (cel to rzecz znana); reszta szara bez nazw
     for (const id of ids) {
-      if (!znana(id)) continue;
+      if (!znana(id) && !celem(id)) continue;
       const b = el('button', 'mp64WNazwa' + (ST.wyspa === id ? ' sel' : ''), esc(REGIONS[id].name));
       b.type = 'button';
       const [x] = srodek(id), [, y] = rog(id);
-      ustaw(b, x, y - 7);
+      ustaw(b, x, znana(id) ? y - 7 : srodek(id)[1] + 11);
       b.onclick = () => { ST.wyspa = ST.wyspa === id ? null : id; rysuj(); };
       warstwa.append(b);
     }
@@ -375,7 +375,11 @@
       const b = el('button', 'zkLink mp64Uk', 'Ukończone (' + uk.length + ') ' + (ST.ukonczone ? '▾' : '▸')); b.type = 'button';
       b.onclick = () => { ST.ukonczone = !ST.ukonczone; rysuj(); };
       tresc.append(b);
-      if (ST.ukonczone) for (const q of uk) tresc.append(wiersz(q, false, tryb));
+      if (ST.ukonczone) for (const [nazwa, grupa] of [['Zadania', uk.filter(q => !q.def.impuls)], ['Zdarzenia', uk.filter(q => q.def.impuls)]]) {
+        if (!grupa.length) continue;
+        tresc.append(el('div', 'mp64Grupa', nazwa));
+        for (const q of grupa) tresc.append(wiersz(q, false, tryb));
+      }
     }
     return L;
   }

@@ -11,13 +11,24 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v79.0 — Mapa świata w jednej skali, zadania i sława Dobromira ✅
+## v80.0 — Mapa świata w jednej skali, zdarzenia i zadania Dobromira ✅
 
 **Data:** 2026-12-24
 
-- **Mapa świata:** jedna przewijana mapa w stałej skali. Widać to, co bohater już widział; reszta jest szara. Nazwy mają tylko krainy, w których bohater był; cel zadania w szarym to sam numer. W prologu nie jest już pusta.
+- **Mapa świata:** jedna przewijana mapa w stałej skali. Widać to, co bohater już widział; reszta jest szara. Nazwy mają tylko krainy, w których bohater był; cel zadania ma nazwę także w szarym. W prologu nie jest już pusta.
 - **Mapa lokalna:** legenda i lista zadań leżą pod mapą i nie zasłaniają terenu.
-- **Prolog:** dziennik i sława należą do Dobromira („Sędziwy rycerz”). Zadania: „Droga do Brzezin”, „Wilki przy trakcie”, „Rana po Basiorze”, „Rozbity wóz”. Po jego śmierci znikają z dziennika.
+- **Prolog:** dziennik i sława należą do Dobromira („Sędziwy rycerz”). Zadanie: „Droga do Brzezin”. Po śmierci Dobromira jego wpisy znikają z dziennika.
+- **Zdarzenia:** „Wilki przy trakcie”, „Rana po Basiorze” i „Rozbity wóz” nie stoją na liście zadań. Po zakończeniu trafiają do „Ukończonych”, do osobnej grupy „Zdarzenia”.
+
+---
+
+## v79.0 — Trzy drugie zadania: Anna, Radosz i Bartosz ✅
+
+**Data:** 2026-12-24
+
+- **Ktoś kradnie ze sznura (Anna, po „Barwniku”):** nocą (21:00–5:00) przy sznurze za domem Anny stoi Mila, głodna przybłęda z Kruczego Jaru. Wydaj ją, nakarm i puść albo załatw jej pracę u Anny. Zawsze płótno ×3, a gdy Mila zostaje, Anna ma na sprzedaż jedno płótno dziennie więcej.
+- **List do zamku (Radosz, po „Maruderach”):** meldunek dla strażnika bramy na Trakcie zamkowym, w ciągu doby. Na czas: stal albo 15 monet, po czasie tylko 5 monet.
+- **Niedźwiedź nie winien (Bartosz, po „Wilczej jamie”):** owce Siemka kradną dwaj kłusownicy z lasu, nie niedźwiedź. Po walce z nimi: ubić niedźwiedzia dla skór albo zostawić go w spokoju. W obu wypadkach niedźwiedź przestaje chodzić po lesie.
 
 ---
 
