@@ -11,6 +11,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v79.0 — Trzy drugie zadania: Anna, Radosz i Bartosz ✅
+
+**Data:** 2026-12-24
+
+- **Ktoś kradnie ze sznura (Anna, po „Barwniku”):** nocą (21:00–5:00) przy sznurze za domem Anny stoi Mila, głodna przybłęda z Kruczego Jaru. Wydaj ją, nakarm i puść albo załatw jej pracę u Anny. Zawsze płótno ×3, a gdy Mila zostaje, Anna ma na sprzedaż jedno płótno dziennie więcej.
+- **List do zamku (Radosz, po „Maruderach”):** meldunek dla strażnika bramy na Trakcie zamkowym, w ciągu doby. Na czas: stal albo 15 monet, po czasie tylko 5 monet.
+- **Niedźwiedź nie winien (Bartosz, po „Wilczej jamie”):** owce Siemka kradną dwaj kłusownicy z lasu, nie niedźwiedź. Po walce z nimi: ubić niedźwiedzia dla skór albo zostawić go w spokoju. W obu wypadkach niedźwiedź przestaje chodzić po lesie.
+
+---
+
 ## v78.0 — Sześć zadań wsi: młyn, ule, barwnik, dłużnik, wóz i Wilcza jama ✅
 
 **Data:** 2026-12-24
