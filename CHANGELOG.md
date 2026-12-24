@@ -5,6 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v84.0 — Wiatr w trawie i drzewach, ptaki nad mapą ✅
+
+**Data:** 2026-12-24
+
+- **Podmuchy wiatru:** co 7–16 sekund przez okno gry przechodzi fala wiatru (ok. 5 s, częściej z zachodu). Kępki trawy i kwiaty uginają się o 1–2 piksele, korony drzew i czubki sosen kołyszą się, a z falą lecą dwie, trzy smugi i kilka liści.
+- **Szum drzew:** między podmuchami co kilka sekund jedno widoczne drzewo poszumi samo przez sekundę.
+- **Ptaki:** co 15–35 sekund nad planszą przelatuje stadko 1–4 ptaków z cieniem na ziemi, machają skrzydłami. Nocą ptaków nie ma.
+- Działa we wsi i we wszystkich krainach (prolog, las, strażnica, młyn, łąki, trakt). Nie działa w walce, w rozmowie i przy systemowym „ogranicz ruch”.
+- **Opcje → Mapa → Wiatr i ptaki:** Tak / Nie (domyślnie Tak), na słabsze telefony.
+- **Wydajność:** obraz terenu dalej malowany raz. Przy malowaniu wieś i krainy zapisują, gdzie stoi każda kępka, kwiat i drzewo; podmuch przerysowuje tylko małe wycinki tego obrazu przesunięte o 1–2 px (najwyżej 90 kępek i 16 koron na klatkę). Pomiar na procesorze spowolnionym 6×: średnia klatka we wsi 3,2 → 3,3 ms, w lesie 0,7 → 1,1 ms. Ptaki, liście i smugi rysuje osobne płótno nad planszą, tylko gdy coś leci.
+- Pliki: `assets/js/world/wiatr-v84.js` (nowy), zbiór w `kraina-v58.js` i `village-v41.js`, kolory `--wi-…` w `theme.css`, ustawienie `zycieMapy` w `ustawienia.js`.
+- Testy: `tools/test-gra.py` 56/56, zero błędów w konsoli.
+
 ## v83.1 — Po zwierzętach zostaje mały worek ✅
 
 **Data:** 2026-12-24
