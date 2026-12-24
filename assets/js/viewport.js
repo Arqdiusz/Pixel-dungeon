@@ -36,6 +36,8 @@
     stage.style.top = (innerHeight - H * k) / 2 + 'px';
     if (l !== cur) { cur = l; apply(); lock(); }
   }
+  // v84: Safari na iPhonie nie słucha user-scalable=no; powiększenie strony zatrzymujemy ręcznie (przybliża sama gra).
+  for (const t of ['gesturestart', 'gesturechange']) document.addEventListener(t, e => e.preventDefault(), { passive: false });
   addEventListener('resize', fit);
   addEventListener('orientationchange', fit);
   addEventListener('storage', e => { if (Ustawienia.dotyczy(e, 'uklad')) { fit(); lock(); } });

@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v83.1 — Przybliżanie palcami, strona się nie powiększa, tekst się nie zaznacza ✅
+
+**Data:** 2026-12-24
+
+- **Szczypanie w oknie gry:** dwa palce przybliżają i oddalają planszę. Poza walką obraz płynnie idzie za palcami, a po puszczeniu dochodzi do bliższego poziomu (×1 albo ×2, ten sam co na przycisku). W walce gest tylko przełącza poziom. Wcześniej pierwszy palec przesuwał mapę, a drugi przejmował przeciąganie, więc obraz skakał, a przybliżenia nie było. Puszczenie palców po szczypaniu nie jest już stuknięciem w pole.
+- **Strona się nie powiększa:** szczypanie poza planszą i dwuklik powiększały całą ramkę gry, co szarpało i zostawiało grę w połowie ekranu. Blokada w `meta viewport`, `touch-action` w CSS i `gesturestart` (Safari na iPhonie) w obu dokumentach.
+- **Tekst się nie zaznacza** przy przewijaniu okien i przytrzymaniu palca (cała gra `user-select: none`, pola do wpisywania bez zmian).
+- Kółko myszy na planszy też przybliża i oddala.
+- Nowy plik: `assets/js/ui/dotyk-v84.js`; `Zoom38` ma teraz `set`, `pola`, `ciagle`, `szczypanie` i zdarzenie `zoom38` (`layout-v38.js`); `walka-v77.js` nie opóźnia skali w czasie szczypania.
+
 ## v83.0 — Zasadzki z animacją, naprawiony zamach w lekcji Dobromira ✅
 
 **Data:** 2026-12-24

@@ -29,3 +29,5 @@
                 pointer-events: none;
             }
         
+/* v84: ramka nie powiększa się od szczypania ani dwukliku (przybliża sama gra), tekst się nie zaznacza. */
+html, body { touch-action: pan-x pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

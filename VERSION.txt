@@ -1,3 +1,4 @@
+v83.1 — Przybliżanie palcami, strona się nie powiększa, tekst się nie zaznacza
 v83.0 — Zasadzki z animacją, naprawiony zamach w lekcji Dobromira
 v82.0 — Koncentracja, talizmany i krzyżyk Dobromira
 v81.2 — Łup w plecakach i skrzyniach, nowe okno łupu
