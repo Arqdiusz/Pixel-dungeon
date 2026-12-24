@@ -17,6 +17,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Postać w Ekwipunku** stoi na środku między slotami, w pionie i w poziomie, i jest trochę większa.
 - **Karta „Więcej”:** X zamyka kartę i wraca do Ekwipunku, zamiast zamykać całe okno. Rzecz jest dużo większa: zbroja i broń wypełniają kartę i zanikają pod opisem, tarcza, hełm, rękawice i buty są średnie, a drobiazgi i jedzenie małe.
 - **Zbroja** pokazuje w cechach poziom oraz liczbę flaszek i talizmanów przy pasie, także w porównaniu z założoną.
+- **Tabliczka „Poziom”** w zakładkach Postać i Koń jest dużo mniejsza.
 - **Zakładka Postać:** pasek „Koń” zamiast „Chaber”, a pod paskami belka z liczbami jak w Ekwipunku (Siła, Koncentracja, Parowanie, Unik, Regeneracja). W zakładce Koń rysunek konia jest mniejszy.
 - **Stare zapisy:** Dobromir dostaje krzyżyk przy wczytaniu, a po prologu krzyżyk trafia raz do Zbyszka. Stare pasy zamieniają się w monety (3–12 za sztukę).
 - Ikonę krzyżyka rysuje `tools/grafiki.py`.
