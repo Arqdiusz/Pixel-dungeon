@@ -301,7 +301,8 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 |---|---|
 | Okno juk: juki i sakwa razem, skrót z planszy (`Okno74.juki`) | `okno-v74.js` |
 | Szuflada z kartą rzeczy, „Porównaj” (`kartaC`, `artykul`) | `karta-v65.js` |
-| Worek z łupem: okno, próba miejsca, „Zrób miejsce” (`Worek66.otworz`, `proba`) | `worek-v66.js` |
+| Łup na planszy: plecak, skrzynia, iskry, „Podejdź” (`Lupy82.rysuj`, `klik`, `idz`) | `lupy-v82.js` |
+| Okno łupu: kratki i karta, próba miejsca, „Zrób miejsce” (`Worek66.otworz`, `proba`) | `worek-v66.js` |
 | Stosy materiałów, łup (`MAT`, `matItem`, `addMat`, `takeMat`, `countMat`, `LOOT`) | `items-v40.js` |
 | Rozbiórka, handel, dopasowanie, opcje w rozmowach (`RZEM`, `ROZBIORKA`, `window.Materialy66`) | `materialy-v66.js` |
 | Bandy, wilki, niedźwiedź: szanse, typy, skład, rozstawienie (`KRAINY`, `JAR`, `BUDZET`, `window.Bandy66`) | `bandy-v66.js` |
