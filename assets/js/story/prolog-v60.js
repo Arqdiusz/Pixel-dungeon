@@ -220,7 +220,7 @@
 
   /* ── Samouczek 2.4a: opatrunek z juk Chabra ───────────────────── */
   // Po wilkach gracz sam opatruje Dobromira: karta postaci (efekty) → juki przy Chabrze → „Opatrz ranę”.
-  // S.prologue.opatrunek: 'karta' (otwórz kartę) → 'juki' (podejdź do Chabra) → 'zrobione'.
+  // S.prologue.opatrunek: 'karta' (otwórz kartę) → 'juki' (otwórz juki) → 'zrobione'.
   // Opatrunek zatrzymuje krwawienie i daje +5 HP; w napadzie Brunona rana otwiera się znowu.
   const OPATRUNEK_HP = 5;
   if (C && C.MISC && !C.MISC.opatrunek60) {
@@ -229,7 +229,7 @@
     C.MISC.derka60 = `<rect x="8" y="12" width="32" height="24" fill="${de}"/><path d="M8 20h32M8 28h32" stroke="${pas}" stroke-width="3"/><path d="M8 12h32v24H8z"/>`;
   }
   const opatrunek = () => ({ kind: 'opatrunek', name: 'Opatrunek', rarity: 0, kicker: 'Opatrunek', desc: 'Czyste płótno w rolce. Zatrzymuje krwawienie i daje +' + OPATRUNEK_HP + ' życia. Poza walką za darmo, w walce za turę.' });
-  const derka = () => ({ kind: 'rzecz', name: 'Derka', rarity: 0, kicker: 'Wyposażenie', desc: 'Gruba derka Chabra. Okrywa konia na postoju, w razie potrzeby także człowieka.' });
+  const derka = () => ({ kind: 'rzecz', name: 'Derka', rarity: 0, kicker: 'Wyposażenie', desc: 'Gruba derka. Okrywa konia na postoju, w razie potrzeby także człowieka.' });
   if (C && C.itemSVG) {
     const _svg2 = C.itemSVG;
     C.itemSVG = function (it, mode) {
@@ -297,7 +297,7 @@
     const r = next(type, ...rest);
     if (type === 'character' && etap() === 'karta') {
       S.prologue.opatrunek = 'juki';
-      podpowiedz('Samouczek: podejdź do Chabra i otwórz juki. Opatrunek leży w jukach.');
+      podpowiedz('Samouczek: otwórz Ekwipunek i zajrzyj do juk. Opatrunek leży w jukach jucznego konia.');
       save();
     }
     return r;
@@ -313,6 +313,22 @@
   Hooks.wrap('spawnBandits', function (next, ...args) {
     if (S.flags.opatrzony60 && S.master && S.master.alive) zran(S.master);
     return next(...args);
+  });
+
+  /* ── Juczny koń giermka (v81) ─────────────────────────────────── */
+  // W prologu giermek jedzie na jucznym koniu i na nim leżą zapasy. Po walce z Brunonem koń się płoszy i ucieka
+  // z jadłem, opatrunkami, derką i materiałami. Rzeczy po rycerzu i broń zostają przy Chabrze.
+  const ZAPASY = ['food', 'potion', 'mat', 'opatrunek', 'rzecz'];
+  const sploszJucznego = () => { if (S && S.p) S.p.juki = (S.p.juki || []).filter((i) => !ZAPASY.includes(i.kind)); };
+  Hooks.wrap('applyFarewell', function (next, ...args) {
+    if (S.prologue.done) return next(...args);
+    sploszJucznego();
+    return next(...args);
+  });
+  Hooks.wrap('start', function (next, skip, ...args) {
+    const r = next(skip, ...args);
+    if (skip) { sploszJucznego(); save(); }
+    return r;
   });
 
   window.Prolog60 = { krwawi, basior: () => !!(S && S.prologue && S.prologue.basior), cena, BASIOR, WYGLAD, zran };

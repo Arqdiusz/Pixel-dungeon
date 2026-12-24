@@ -184,7 +184,7 @@
   const MENU = [
     ['person', 'Postać', () => panel('character')],
     ['bag', 'Ekwipunek', () => panel('gear')],
-    ['horse', 'Chaber', () => panel('horse')],
+    ['horse', 'Koń', () => panel('horse')],
     ['menu', 'Opcje', () => panel('menu')],
   ];
   $('menu39').onclick = () => {

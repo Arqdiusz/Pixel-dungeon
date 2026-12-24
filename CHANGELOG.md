@@ -5,6 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v81.0 — Trzy rodzaje koni, juczny koń w prologu ✅
+
+**Data:** 2026-12-24
+
+- **Trzy rodzaje koni:** zwykły, wytrwały i bojowy. Każdy ma własną sylwetkę na mapie, kolor czapraka i tag w tym samym kolorze. Chaber jest koniem bojowym i zachowuje swoje liczby, także w starych zapisach.
+- **Liczby rodzajów** (`konie-v81.js`): energia 24/40/30, cios z siodła +75/+60/+100%, szarża 18–26/14–22/24–32 na 1. poziomie (szarża nadal czeka na naukę w zamku), pola na 1 energię 20/30/20, juki 16/20/16, osłona w siodle 10/10/20%. Drugiego konia nie da się jeszcze zdobyć.
+- **Zakładka „Koń”** (dawniej „Chaber”): tag rodzaju, cios z siodła, osłona i pola na 1 energię.
+- **Prolog:** giermek jedzie na jucznym koniu (rodzaj zwykły, z tobołami). Gdy Dobromir zsiada, koń stoi obok giermka.
+- **Zapasy:** jadło, opatrunki, derkę i materiały wiezie juczny. Po walce z Brunonem płoszy się i ucieka z nimi, a rzeczy po rycerzu zostają przy Chabrze. To samo przy pominiętym samouczku.
+- **Dialog:** w otwarciu prologu Dobromir mówi, że Chaber to stary koń bojowy.
+
+---
+
 ## v80.1 — Porządki po audycie ✅
 
 **Data:** 2026-12-24

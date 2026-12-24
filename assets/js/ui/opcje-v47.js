@@ -15,7 +15,7 @@
   if (bag) {
     bag.innerHTML = ico('bag');
     bag.setAttribute('aria-label', 'Ekwipunek');
-    bag.dataset.help = 'Ekwipunek\nStrój, oręż, sakwa i juki. Zakładki: Postać, Ekwipunek, Chaber.';
+    bag.dataset.help = 'Ekwipunek\nStrój, oręż, sakwa i juki. Zakładki: Postać, Ekwipunek, Koń.';
     bag.onclick = () => { if (canAct()) panel('gear'); };
   }
 

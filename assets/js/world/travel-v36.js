@@ -2,7 +2,6 @@
 (() => {
   'use strict';
   const cfg = {
-    travelStepsPerEnergy: 20,
     rideRegenEvery: 2,
     rideRegen: 1,
     combatUpkeep: 1,
@@ -176,7 +175,7 @@
   };
   damage = function (i) {
     let r = originalDamage32(i);
-    if (i === 0 && mounted()) r = r.map((n) => n * 2);
+    if (i === 0 && mounted()) r = r.map((n) => Math.round((n * (100 + Konie.cechy().cios)) / 100));
     return r;
   };
   charge = function () {
@@ -255,8 +254,8 @@
   function ridingStep() {
     const h = S.p.horse;
     h.travelWork36++;
-    if (h.travelWork36 >= cfg.travelStepsPerEnergy) {
-      h.travelWork36 -= cfg.travelStepsPerEnergy;
+    if (h.travelWork36 >= Konie.cechy().pola) {
+      h.travelWork36 -= Konie.cechy().pola;
       h.power = Math.max(0, h.power - 1);
     }
   }
@@ -487,7 +486,7 @@
       $('a1').textContent = 'NAUKA';
       $('attack1').dataset.help = 'Szarża — przyszła nauka u stajennego w zamku.';
       $('attack0').dataset.help =
-        'Cios z siodła: +100% obrażeń. Koszt ' +
+        'Cios z siodła: +' + Konie.cechy().cios + '% obrażeń. Koszt ' +
         attackCost(0) +
         ' STA i 4 energii Chabra. Koniec tury w siodle zużywa dodatkowo 1 energii.';
     }
@@ -495,7 +494,7 @@
   HELP.controls[1] =
     'WASD/strzałki: 1 pole. G: galop do 2 pól za minutę. H: przywołaj konia i wsiądź poza walką. R: zsiądź / dosiądź. 1: atak, 2: ciężki pieszo (szarża zablokowana), 3: specjalny pieszo. E: obrona/obóz. Z: cofnij. Konno: 2 ruchy + akcja, pieszo: 1 ruch + akcja. Nie musisz zużywać wszystkich ruchów.';
   HELP.mounted[1] =
-    'Spokojna jazda: 1 pole/1 minuta, +1 STA co 2 pola. Galop: 2 pola/1 minuta, bez STA. Chaber traci 1 energii co 20 przejechanych pól: 10 godzin jazdy lub 5 godzin galopu przy 30 energii. Energię przywraca obóz, a po trochu także karmienie (owoce, warzywa, owies). Koń po zsiadaniu stoi; H przywołuje go poza walką.\nWalka: 2 ruchy + akcja. Zwykły atak +100% obrażeń, koszt 4 energii + STA. Koniec tury w siodle kosztuje 1 energii. Obrona i udane parowanie mogą przywrócić Chabrowi trochę energii, a parowanie daje też +1 STA. Włócznicy najłatwiej strącają. Przy strąceniu albo zerze energii koń ucieka do końca tej walki. Wsiadanie nie resetuje budżetu ruchu.';
+    'Spokojna jazda: 1 pole/1 minuta, +1 STA co 2 pola. Galop: 2 pola/1 minuta, bez STA. Chaber traci 1 energii co 20 przejechanych pól: 10 godzin jazdy lub 5 godzin galopu przy 30 energii. Energię przywraca obóz, a po trochu także karmienie (owoce, warzywa, owies). Koń po zsiadaniu stoi; H przywołuje go poza walką.\nWalka: 2 ruchy + akcja. Zwykły atak na koniu bojowym: +100% obrażeń, koszt 4 energii + STA. Koniec tury w siodle kosztuje 1 energii. Obrona i udane parowanie mogą przywrócić Chabrowi trochę energii, a parowanie daje też +1 STA. Włócznicy najłatwiej strącają. Przy strąceniu albo zerze energii koń ucieka do końca tej walki. Wsiadanie nie resetuje budżetu ruchu.';
   HELP.charge[1] =
     'Szarża wyłączona. Naukę u stajennego w zamku i zadanie z nią związane dodamy później. Galop ma na razie 2 pola; kolejne poziomy szkolenia dopiero później.';
   HELP.time[1] =

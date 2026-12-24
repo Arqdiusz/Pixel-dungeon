@@ -1,7 +1,7 @@
 /* okno-v74.js — nowy wygląd zakładek Postać i Chaber oraz okno juk (projekt: design/eq-v2/).
  * Postać: duża postać, tabliczka poziomu z paskami, awans z „Potwierdź”, cechy jako lista.
  * Chaber: koń na całą szerokość, karmienie jednym dotknięciem (Chaber69), przycisk „Juki”.
- * Juki: jedno okno z jukami i sakwą, otwierane z zakładki Chaber albo dotknięciem konia na planszy.
+ * Juki: jedno okno z jukami i sakwą, otwierane z zakładki Koń albo dotknięciem konia na planszy.
  * Zakładki składa eq-v40.js (characterPanel40, horsePanel40), tu jest tylko ich treść. Ładowany po karta-v65.js.
  * Logika bez zmian: Items40.moveItem, Chaber69.nakarm, spendPoint. */
 (() => {
@@ -82,8 +82,10 @@ ${pkt ? `<p class="ok-zy">${fighting() ? 'Punkt rozdasz po walce.' : wybor ? zys
   const ZASADY = () => `<h3 class="c39Title">Zasady jazdy</h3><ul class="list40">
 <li><b>Stęp:</b> 1 pole na krok, co 2 pola odzyskujesz 1 STA.</li>
 <li><b>Galop:</b> do 2 pól na krok, bez odnawiania STA.</li>
-<li><b>Energia:</b> Chaber traci 1 co 20 przejechanych pól.</li>
-<li><b>Cios z siodła:</b> +100% obrażeń, kosztuje 4 energii i STA. Każda tura w siodle kosztuje 1 energii.</li>
+<li><b>Energia:</b> Chaber traci 1 co ${Konie.cechy().pola} przejechanych pól.</li>
+<li><b>Cios z siodła:</b> +${Konie.cechy().cios}% obrażeń, kosztuje 4 energii i STA. Każda tura w siodle kosztuje 1 energii.</li>
+<li><b>Rodzaje koni:</b> zwykły jest tani, wytrwały ma najwięcej energii i miejsca w jukach, bojowy najmocniej bije i najlepiej osłania.</li>
+<li><b>Ruch w walce:</b> 2 pola na turę w siodle.</li>
 <li><b>Szarża:</b> na razie niedostępna, nauczy jej stajenny w zamku.</li>
 <li><b>Obrona w siodle:</b> do +3 energii konia. Twoja stamina po turze rośnie jak przy obronie pieszo.</li>
 <li><b>Karmienie:</b> owoce, warzywa i owies oddają energię powoli, w drodze i w obozie. Najwyżej 2 razy na dobę.</li>
@@ -91,13 +93,13 @@ ${pkt ? `<p class="ok-zy">${fighting() ? 'Punkt rozdasz po walce.' : wybor ? zys
   const zajete = () => `${I.jukiUsed()} / ${I.JUKI_SLOTS}`;
 
   function chaber(d) {
-    const h = S.p.horse, near = I.horseNear(), k = Chaber69.stan(), jadlo = Chaber69.pokarmy();
+    const h = S.p.horse, kc = Konie.cechy(h), near = I.horseNear(), k = Chaber69.stan(), jadlo = Chaber69.pokarmy();
     const wDrodze = Math.min(h.maxPower - h.power, k.zostalo), powod = (jadlo.find(p => p.masz && p.nie) || {}).nie;
-    d.insertAdjacentHTML('beforeend', `<div class="ok-ko">${C.svgFor('chaber', 'full')}<div class="ok-im"><h3>${esc(h.name || 'Chaber')}</h3><small>${mounted() ? 'W siodle' : near ? 'Stoi obok' : 'Daleko'}</small></div></div>
+    d.insertAdjacentHTML('beforeend', `<div class="ok-ko">${C.svgFor('chaber', 'full')}<div class="ok-im"><h3>${esc(h.name || 'Chaber')}</h3>${Konie.tag(h)}<small>${mounted() ? 'W siodle' : near ? 'Stoi obok' : 'Daleko'}</small></div></div>
 <section class="ok-poz">${tabliczka(h.level)}
 <p class="ok-ro" aria-label="Trafione szarże do następnego poziomu: ${h.training} z 3">Do następnego: trafione szarże ${[0, 1, 2].map(i => `<i class="${i < h.training ? 'on' : ''}"></i>`).join('')}</p>
 <div class="ok-pas">${pasek('Energia', h.power, h.maxPower, '--horse', wDrodze)}${k.zostalo ? `<p>+${k.zostalo} w drodze, jeszcze ${Math.floor(k.minuty / 60)} godz. ${k.minuty % 60} min</p>` : ''}</div>
-<dl class="ok-dl">${cecha('Szarża', `${22 + 2 * h.level}–${30 + 2 * h.level}`)}${cecha('Ruchy w siodle', 2)}</dl></section>
+<dl class="ok-dl">${cecha('Szarża', Konie.szarza(h).join('–'))}${cecha('Cios z siodła', `+${kc.cios}%`)}${cecha('Osłona w siodle', `${kc.oslona}%`)}${cecha('Pola na 1 energię', kc.pola)}</dl></section>
 <button class="ok-juki">${svg('bag')}<b>Juki</b><span>${zajete()}</span>${svg('dalej')}</button>
 <section class="ok-sek">${naglowek('food', 'Nakarm', `dziś ${k.dzis} z ${k.naDobe}`)}<div class="ok-ka">${jadlo.map(p => `<button data-karm="${p.id}"${p.masz && !p.nie ? '' : ' disabled'}><i>${C.itemSVG(I.foodItem(p.id), 'tile')}${p.masz ? `<b>×${p.masz}</b>` : ''}</i><span><b>${p.nazwa}</b><small>${p.masz ? `+${p.razem} · ${p.godziny} godz.` : 'nie masz'}</small></span></button>`).join('')}</div>${powod ? `<p class="ok-powod">${powod}</p>` : ''}</section>
 <div class="ok-dol"><button class="b40" data-zasady>Zasady jazdy</button><button class="b40 p" data-siodlo>${mounted() ? 'Zsiądź' : near ? 'Dosiądź' : 'Gwizdnij na Chabra'}</button></div>`);

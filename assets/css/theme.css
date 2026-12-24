@@ -24,6 +24,7 @@
 --hp:#a93a2b;
 --sta:#b5851f;
 --horse:#2f6f7a;
+--kon-zwykly:#7a5836;--kon-wytrwaly:#3f6a2c;--kon-bojowy:#2b4c8c;--kon-napis:#fff8e8;
 /* — nazwane — */
 --amber:#8a5d0c;
 --amber-def:#8a5d0c;
@@ -357,6 +358,7 @@ html.ciemny{color-scheme:dark;
 --hp:#ae3f30;
 --sta:#ba8a24;
 --horse:#33737e;
+--kon-zwykly:#c09a72;--kon-wytrwaly:#8abf6c;--kon-bojowy:#86a9e6;--kon-napis:#1d1512;
 --amber:#f1bd5f;
 --amber-def:#f1bd5f;
 --bad-bg:#9f3127;
@@ -748,6 +750,9 @@ html.ciemny{color-scheme:dark;
 --lu-skora-jasna:#f3cda6;--lu-blask:#eef3f6;--lu-granat:#2f4f8f;--lu-krzyz:#e8eef2;--lu-guz:#fff1c0;--lu-sakiewka:#d9b060;--lu-rzemien:#8a4a28;--lu-siodlo:#6b3518;
 --lu-juki:#a67c3c;--lu-juki-jasne:#c99b4a;--lu-derka:#d3b272;--lu-derka-rzemien:#8a6a38;--lu-kopia-biel:#efe6d2;--lu-cien:#141905;--lu-poswiata:#fff4b4;--lu-znak-nowe:#5fd35a;
 --lu-znak-nowe-obrys:#1f4a1c;--lu-znak-zadanie:#ffd65a;--lu-znak-zadanie-obrys:#7a4a12;--lu-znak-usluga:#c9c6bd;--lu-znak-usluga-obrys:#4b4843;
+/* v81: rodzaje koni */
+--lu-kasztan-a:#a5643a;--lu-kasztan-c:#c98a57;--lu-kasztan-b:#7c4526;--lu-kasztan-h:#6a3a1e;--lu-kasztan-t:#6a3a1e;--lu-kasztan-n:#5d3722;--lu-kasztan-k:#2f1d14;--lu-bulany-a:#cda45f;--lu-bulany-c:#e6c78a;--lu-bulany-b:#9c7840;--lu-bulany-h:#33241a;--lu-bulany-t:#33241a;--lu-bulany-n:#6b4d33;--lu-bulany-k:#241812;
+--lu-czaprak-zwykly:#8a6a48;--lu-lamowka-zwykly:#6a4c30;--lu-czaprak-wytrwaly:#4f7a3a;--lu-lamowka-wytrwaly:#dcd08a;--lu-czaprak-bojowy:#2f4f8f;--lu-lamowka-bojowy:#d8a830;
 /* v63: tło gry łowieckiej (forage-v43.js) */
 --low-niebo-dzien:#a9d0d8;--low-niebo-gora-dzien:#8fc0d0;--low-slonce-dzien:#fff0b0;--low-niebo-wieczor:#e8b98a;--low-niebo-gora-wieczor:#d4946a;--low-slonce-wieczor:#ffd890;--low-niebo-noc:#3a4a5e;--low-niebo-gora-noc:#2c3a4e;--low-slonce-noc:#e8e4c8;--low-dal:#6f9f70;
 /* v58: krainy prologu (kraina-v58.js, Kolor('--kr-…')): teren w stylu B. Grafika świata nie zmienia się z motywem (wartość ciemna = jasna). */

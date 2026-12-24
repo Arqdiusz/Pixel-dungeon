@@ -167,7 +167,7 @@
     if (i.boost) mn.push('kontra +' + i.boost + '%');
     if (i.special) mn.push('specjalny ×1,5');
     if (i.reaction) mn.push('reakcja ×½');
-    if (i.mounted) mn.push('w siodle ×0,8');
+    if (i.mounted) mn.push('w siodle −' + Konie.cechy().oslona + '%');
     if (i.armor) mn.push('pancerz −' + proc(i.armor));
     if (i.guard) mn.push('obrona ×½');
     const zakres = i.range ? i.range[0] + '–' + i.range[1] : '';
