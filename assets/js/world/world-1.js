@@ -125,7 +125,7 @@ function makeMaps() {
   let t = emptyMap('Leśna strażnica');
   t.obstacles = [{ x: 17, y: 5, w: 5, h: 4, type: 'tower' }];
   t.npcs = [
-    { id: 'guard', name: 'Strażnik traktu', x: 17, y: 11, type: 6, dir: 'down', wander: false },
+    { id: 'guard', name: 'Radosz, strażnik traktu', x: 17, y: 11, type: 6, dir: 'down', wander: false },
   ];
   t.exits = [{ x: 16, y: 22, to: 'forest', tx: 16, ty: 2, label: 'Las' }];
   ms.tower = t;

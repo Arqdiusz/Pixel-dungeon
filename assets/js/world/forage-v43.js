@@ -712,6 +712,7 @@
     render();
   }
   function groundAction(g) {
+    if (g.dzik72) return Stach72.legowisko(g); // zadanie „Dzik w kapuście”
     const d = open('Łowisko');
     if (!d) return;
     if (!hs().learned) {
@@ -1322,7 +1323,9 @@
       q('.dodge').hidden = true;
       shotsRender();
       hlog(
-        g.tut
+        g.dzik72
+          ? 'Trzciny się ruszają. To on.'
+          : g.tut
           ? 'Bartosz szepcze zza pleców: „Cierpliwie. Patrz na krzaki.”'
           : 'Przyczaiłeś się przy tropach.',
       );
@@ -1336,13 +1339,15 @@
       hlog('Łuk naciągnięty. Cisza w lesie…');
     }
     function spawn(force) {
+      if (ground.dzik72 && st.peeks.some((p) => !p.dead)) return; // w legowisku jest jeden dzik
       const free = COVERS.filter((o) => !st.peeks.some((p) => p.o === o));
       if (!free.length) return;
       const o = pick(free),
         lv = hlvl(),
         bieg = !force && Math.random() < 0.35 && !st.peeks.some((p) => p.bieg);
       let t;
-      if (force) t = Math.random() < 0.5 ? 'zajac' : 'jelen';
+      if (ground.dzik72) t = 'dzik';
+      else if (force) t = Math.random() < 0.5 ? 'zajac' : 'jelen';
       else {
         const w = [
           ['zajac', 35],
@@ -1414,6 +1419,7 @@
       };
     }
     function reward(t) {
+      if (ground.dzik72) return { m: 0, s: 0, xp: 25 }; // mięso i skóry dzieli Stach
       const lv = hlvl(),
         bonus = Math.random() < 0.25 * (lv - 1) ? 1 : 0;
       let m = 0,
@@ -1455,8 +1461,9 @@
           st.bag.push(Sp.name);
           gainHunt(r.xp);
           const txt = (r.m ? '+' + r.m + ' mięsa' : '') + (r.s ? (r.m ? ', ' : '+') + 'skóra' : '');
-          st.fx.push({ k: 'txt', x: (g.x0 + g.x1) / 2, y: g.y0, s: txt, col: '#fff0a9', a: 0 });
-          hlog(Sp.name + ' trafiony! ' + txt + '.');
+          st.fx.push({ k: 'txt', x: (g.x0 + g.x1) / 2, y: g.y0, s: txt || 'TRAFIONY', col: '#fff0a9', a: 0 });
+          hlog(Sp.name + ' trafiony!' + (txt ? ' ' + txt + '.' : ''));
+          if (ground.dzik72) st.shots = 0;
           shotsRender();
         } else {
           st.fx.push({
@@ -1521,16 +1528,18 @@
     }
     function finish() {
       phase = 'end';
-      const rows = [];
+      const rows = [],
+        dzik = ground.dzik72;
       let fruit = 0;
-      if (!st.hits) {
+      if (dzik) rows.push(st.hits ? 'Dzik leży przy rzece. Wróć do Stacha.' : 'Dzik zaszył się w trzcinach. Wróci w to samo miejsce, możesz spróbować jeszcze raz.');
+      else if (!st.hits) {
         fruit = addFoodN('fruit', 2);
         hlog('Pusto. Ale w drodze powrotnej znalazłeś garść jagód.');
       }
       const meat = st.meat ? addFoodN('meat', st.meat) : 0;
       if (st.skin) Items40.addMat('skora', st.skin);
       if (st.hits) Exp67.raz('polowanie');
-      if (st.bag.length) rows.push('Upolowane: ' + st.bag.join(', '));
+      if (st.bag.length && !dzik) rows.push('Upolowane: ' + st.bag.join(', '));
       if (st.meat)
         rows.push(
           'Mięso: ' +
@@ -1542,14 +1551,14 @@
               : ''),
         );
       if (st.skin) rows.push('Skóry: ' + st.skin + ' (materiał, Bartosz też je skupuje)');
-      if (!st.hits)
+      if (!st.hits && !dzik)
         rows.push(
           fruit
             ? 'Jagody: ' + fruit + ' (nagroda pocieszenia)'
             : 'Jagody nie zmieściły się w sakwie.',
         );
       if (st.sta) rows.push('Stracona stamina: ' + st.sta);
-      q('.endT').textContent = st.hits ? 'Udane polowanie' : 'Las dziś skąpy';
+      q('.endT').textContent = dzik ? (st.hits ? 'Dzik ubity' : 'Dzik uciekł') : st.hits ? 'Udane polowanie' : 'Las dziś skąpy';
       q('.endB').replaceChildren(
         ...rows.map((t) => {
           const p = document.createElement('p');
@@ -1561,11 +1570,14 @@
       // skutki w świecie
       S.p.sta = Math.max(0, S.p.sta - st.sta);
       const m = map();
-      m.hunt43 = (m.hunt43 || []).filter((x) => x !== ground);
+      if (st.hits || !dzik) m.hunt43 = (m.hunt43 || []).filter((x) => x !== ground);
       busy = false;
       addTime(60);
       busy = true;
-      log(
+      if (dzik) {
+        if (st.hits) Stach72.ubity();
+        else log('Dzik uciekł w trzciny. Legowisko zostaje.', 'miss');
+      } else log(
         st.hits
           ? 'Polowanie: ' +
               st.bag.join(', ') +

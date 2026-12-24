@@ -306,5 +306,5 @@
   // Stan przy wczytaniu zapisu: S.meals; dla zapisów sprzed v44.
   Hooks.wrap('upgradeState33', function (_up, st) { const r = _up(st); if (st && !st.meals) st.meals = { v: 2, known: START.slice(), last: null, until: 0, sat: 0, satAt: st.minutes || 0, frac: 0 }; return r; });
 
-  window.Meals44 = { R, ORDER, HOURS, MISKA, sklad, zna, naIle, leczy, ING, WHO, SNACK, ms, canEat, eatFood, eatAny, cook, cookWhy, have, needsTxt, sleep, turnRegen, noFatigue, guard, hud, satLabel, satTxt, hoursLeft, npcOptions, foodInfo, last: lastR };
+  window.Meals44 = { meal, R, ORDER, HOURS, MISKA, sklad, zna, naIle, leczy, ING, WHO, SNACK, ms, canEat, eatFood, eatAny, cook, cookWhy, have, needsTxt, sleep, turnRegen, noFatigue, guard, hud, satLabel, satTxt, hoursLeft, npcOptions, foodInfo, last: lastR };
 })();

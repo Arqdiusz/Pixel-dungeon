@@ -424,7 +424,7 @@ W grze ikony przejdą przez `tools/grafiki.py` jak reszta, a kolory tła karty i
 2. ✅ v67.0 (24.12). EXP: `S.p.xp`, progi, EXP z walki i „pierwszego razu”, kielich na EXP zamiast kamienia milowego (migracja: kto ma kamień milowy kielicha, dziś poziom 2, dostaje 100 EXP). Pasek EXP w karcie postaci (wątek karty).
 3. ✅ v69.0 (24.12). Chaber je: pokarmy, efekt w czasie, przejedzenie, nakładka paska. M5 do pierwszego karmienia; owies, sprzedaż u Wojtka i +2 maks. energii dojdą z M4.
 4. ✅ v71.0 (24.12). M1, M12 i poziom 2 sprzętu. Liczby na dzisiejszych cechach (broń +1 siły i +1% parowania), wieść o czopie młyna dojdzie z M4.
-5. M2 (gotowanie przy ognisku Radosza), M3, M7.
+5. ✅ v72.0 (24.12): M2 i M3. Zostaje M7. Dzik leży w legowisku nad rzeką: strzał z łuku albo walka. Stach sprzedaje warzywa po 2 monety, po podziale mięsa ze wsią po 1.
 6. M4, M9, M10, M11.
 7. M6, M8 (Basior, talizman, proca).
 8. ✅ v68.0 (24.12). Trakt zamkowy i przejezdni kupcy (sekcja 12.2).

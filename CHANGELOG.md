@@ -11,7 +11,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v72.0 — Karta Dobromira w prologu, sloty Rękawice i Buty 🔧
+## v73.0 — Karta Dobromira w prologu, sloty Rękawice i Buty ✅
 
 **Data:** 2026-12-24
 
@@ -26,6 +26,14 @@ Karta przedmiotu C działa też dla rzeczy Dobromira, tylko do oglądania.
 Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szerokości), krótsze i niższe wiersze ataków. Przyciski na szerokość napisu. W pionie niższe kafle cech i ataków.
 
 ---
+
+## v72.0 — Zupa dla strażnicy i dzik w kapuście ✅
+- Nowe zadanie „Zupa dla strażnicy”: strażnik traktu ma imię Radosz i od trzech dni je suchary. Gotujesz z nim przy jego ognisku zupę grzybową, a potem gulasz. Obu przepisów uczy za darmo. 20 i 40 EXP oraz pęknięty kapalin do rozebrania u Gniewosza (żelazo ×1, stal ×1).
+- Po zadaniu Radosz raz dziennie daje darmową miskę strawy. Obóz pod wieżą jest bezpieczny.
+- W lesie przy strażnicy rosną teraz grzyby i warzywa.
+- Nowe zadanie „Dzik w kapuście” u Stacha: idziesz po śladach racic do legowiska nad rzeką i strzelasz do dzika z łuku albo walczysz z nim wręcz. 50 EXP, sława +3 i skóry ×2.
+- Mięso z dzika możesz zatrzymać, oddać wsi albo zanieść Radoszowi na gulasz. Stach sprzedaje odtąd warzywa po 2 monety, a jeśli oddasz mięso wsi, po 1.
+- Nowy przeciwnik: dzik.
 
 ## v71.0 — Zadania Gniewosza i poziom 2 sprzętu ✅
 - Nowe zadanie „Stare graty”: Gniewosz rozbiera miecz treningowy i starą tunikę na żelazo i płótno, a potem dopasowuje broń za jedno żelazo zamiast monet. 30 EXP.

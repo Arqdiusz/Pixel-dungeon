@@ -262,9 +262,10 @@
     s.firstElementChild.innerHTML = html ? '<i class="uchwyt"></i>' + html : '';
     s.firstElementChild.scrollTop = 0;
   }
-  function panel() {
+  // potrawa: otwiera od razu kuchnię z wybraną potrawą (np. ognisko Radosza).
+  function panel(potrawa) {
     const nowe = !okno();
-    if (nowe) { zakladka = 'o'; danie = null; ile = 1; tryb = null; }
+    if (nowe) { zakladka = potrawa ? 'g' : 'o'; danie = potrawa || null; ile = 1; tryb = null; }
     if (nowe) {
       const d = open('Obóz', 'camp');
       if (!d) return;

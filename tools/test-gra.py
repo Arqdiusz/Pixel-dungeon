@@ -660,6 +660,35 @@ def run():
                 f"Gniewosz: stare graty, dopasowanie za żelazo, poziom 2 od 3. poziomu ({kowal})",
             )
 
+            # 9j. Radosz: zupa, gulasz i miska (radosz-v72.js); Stach: dzik w kapuście (stach-v72.js)
+            zupa = f.evaluate(
+                """(async () => {
+                  const kopia = JSON.stringify(S), w = {}, I = Items40, spij = (ms) => new Promise((r) => setTimeout(r, ms));
+                  const klik = async (t) => { for (let i = 0; i < 9; i++) { await spij(40); const b = [...document.querySelectorAll('#dialogBody button')].find((x) => x.textContent.includes(t)); if (b) { b.click(); await spij(40); return !b.disabled; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
+                  const gadaj = (mapa, id) => { closeDialog(); S.map = mapa; S.p.horse.map = mapa; const n = map().npcs.find((x) => x.id === id), a = hero(); a.x = n.x; a.y = n.y; a.mounted = false; S.p.horse.x = n.x + 1; S.p.horse.y = n.y; talk(n); };
+                  closeDialog(); S.p.bag = []; S.p.juki = []; for (const k of ['zupa72', 'dzik72', 'mieso72', 'miska72']) delete S.flags[k];
+                  S.meals.known = ['roast']; S.flags.exp67.gotowanie = 1; S.p.level = 1; const xp = S.p.xp || 0, s0 = S.slawa.pkt;
+                  w.las = S.maps.tower.forage43.length >= 6; w.imie = S.maps.tower.npcs.find((n) => n.id === 'guard').name;
+                  gadaj('tower', 'guard'); await klik('Przyniosę');
+                  gadaj('tower', 'guard'); w.pusto = await klik('Gotujmy zupę');
+                  I.addFood('mushroom', 4); I.addFood('veggie', 4); gadaj('tower', 'guard'); await klik('Gotujmy zupę'); await klik('Do garnka'); await klik('Ugotuj'); w.zupa = S.flags.zupa72; await klik('Zakończ');
+                  gadaj('village', 'stach'); await klik('Zajmę się nim'); const g = map().hunt43.find((x) => x.dzik72); w.slady = g.slady.length > 5 && !g.slady.some(([x, y]) => blocked(x, y));
+                  Forage43.act({ g }); await klik('Wejdź w trzciny'); const e = map().enemies.find((x) => x.id === 'dzik72'); w.walka = fighting() && Ludziki.kto(e);
+                  defeat(e); S.combat.active = false; w.ubity = S.flags.dzik72; gadaj('village', 'stach'); await klik('Radosz pod wieżą'); w.lup = I.countFood('meat') + ' ' + I.countMat('skora') + ' ' + S.flags.mieso72;
+                  gadaj('tower', 'guard'); await klik('Gotujmy gulasz'); await klik('Do garnka'); await klik('Ugotuj'); w.gulasz = S.flags.zupa72; await klik('Zakończ'); render();
+                  w.kapalin = [...S.p.bag, ...S.p.juki].filter((i) => i.name === 'Pęknięty kapalin').map((i) => i.stats.hp).join(); w.exp = (S.p.xp || 0) - xp; w.slawa = S.slawa.pkt - s0;
+                  S.p.hp = 3; gadaj('tower', 'guard'); w.miska = await klik('Poproszę miskę') && S.p.hp > 3; gadaj('tower', 'guard'); w.druga = await klik('Poproszę miskę');
+                  S.flags.mieso72 = 'wies'; w.cena = Stach72.cena(); S.stach72 = null; gadaj('village', 'bogdan'); await spij(80); w.dzieki = document.querySelector('#dialogBody').textContent.includes('podzieliłeś się dzikiem');
+                  closeDialog(); S = JSON.parse(kopia); render();
+                  return w;
+                })()"""
+            )
+            check(
+                zupa == {"las": True, "imie": "Radosz, strażnik traktu", "pusto": False, "zupa": "gulasz", "slady": True, "walka": "dzik", "ubity": "ubity", "lup": "4 2 radosz", "gulasz": "koniec",
+                         "kapalin": "1", "exp": 118, "slawa": 3, "miska": True, "druga": False, "cena": 1, "dzieki": True},
+                f"Radosz i Stach: zupa, dzik, gulasz, miska i podział mięsa ({zupa})",
+            )
+
             # 9e. Wędrowne bandy (bandy-v66.js): każda grupa staje daleko od bohatera i daje łup z materiałami
             bandy = f.evaluate(
                 """(() => {
