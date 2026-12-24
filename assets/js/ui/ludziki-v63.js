@@ -243,8 +243,8 @@ function zwierz(c, x, y, n, f = null, lewo = false, s = 1) {
 }
 
 // ---------- kto jest kim ----------
-const NPC = { priest: 'ksiadz', merchant: 'kupiec', wojciech60: 'kupiec', c0: 'marta', c1: 'janek', c2: 'wojtek', c3: 'anna', hunter: 'bartosz', guard: 'straznik', miller: 'roch', shepherd: 'pasterz', jagna48: 'jagna', gerard68: 'mieszczanin', tomko68: 'bogdan', mira68: 'mira', brama68: 'straznik' };
-const BRON = { palka: 'kolek', siekiera: 'pniak', kord: 'szczurek', wlocznia: 'dlugi' };
+const NPC = { wrobel73: 'olek', priest: 'ksiadz', merchant: 'kupiec', wojciech60: 'kupiec', c0: 'marta', c1: 'janek', c2: 'wojtek', c3: 'anna', hunter: 'bartosz', guard: 'straznik', miller: 'roch', shepherd: 'pasterz', jagna48: 'jagna', gerard68: 'mieszczanin', tomko68: 'bogdan', mira68: 'mira', brama68: 'straznik' };
+const BRON = { club: 'kolek', hatchet: 'pniak', short: 'szczurek', spear: 'dlugi' }; // e.bron, jak na kartach (grafiki-v61.js)
 const TYP = { '-1': 'giermek', 0: 'kolek', 1: 'szczurek', 2: 'dlugi', 4: 'koscielny', 5: 'brunon', 6: 'straznik', 7: 'chlop', 8: 'ksiadz', 9: 'mieszczanin', 10: 'dobromir' };
 const suma = s => [...String(s)].reduce((a, b) => (a * 31 + b.charCodeAt(0)) >>> 0, 7);
 const ZWIERZ = { bear: 'niedzwiedz', boar: 'dzik' }; // TYPES[].beast → ludzik
