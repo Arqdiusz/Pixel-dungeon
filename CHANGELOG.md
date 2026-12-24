@@ -11,6 +11,20 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v76.0 — Okno gry, ekran startowy, Opcje i nowa kronika ✅
+
+**Data:** 2026-12-24
+
+- **Okno gry:** kamera zatrzymuje się na skraju mapy, więc przy krawędzi nie ma już czarnej pustki. Okno gry zajmuje całą wolną wysokość ekranu (do 1,4 szerokości).
+- **Kronika na planszy znika.** Nowe wpisy pokazują się jako krótkie dymki u góry okna gry i same gasną. W czasie animacji walki czekają, aż cios doleci. Wpisy samouczka to podpowiedź na dole okna z przyciskiem „Rozumiem”.
+- **Przyciski na planszy:** Opcje w prawym górnym rogu, a Kronika, pola widzenia, przybliżenie i Mapa w pionowym pasku po prawej.
+- **Nagłówek:** „Zbyszko” z tytułem ze sławy (w prologu „Dobromir · Rycerz”), „Poz. N” zamiast „LVL” i cienki pasek EXP. Stany pod paskami jako plakietki.
+- **Pas sterowania:** każdy przycisk ma podpis. W walce przyciski układają się w 4 lub 5 kolumn, więc okno gry nie podskakuje. Licznik cofnięć w rogu przycisku.
+- **Ekran startowy:** tytuł nad krajobrazem, „Kontynuuj” mówi, kogo, gdzie i w który dzień wczyta, przycisk „Opcje” (motyw, start na pełnym ekranie albo w oknie). Zniknęły napisy techniczne, kółka 1–5 i przełącznik „W oknie”.
+- **Opcje:** „Panel DEV” tylko z adresem `?dev=1`, „Ekran startowy” to teraz „Wyjdź do menu”, nowy wiersz „Start gry”, bez wiersza „Układ” (gra jest w pionie).
+- **Kronika „Dziennik dni”:** wpisy pogrupowane po dniach (najnowszy na górze), z godziną i ikoną rodzaju, filtry Opowieść, Walka, Łup, Nauka; walka zwinięta do jednej linii z „Szczegółami”. Wpisy mają od tej wersji dzień i godzinę, starsze trafiają do „Wcześniej”.
+- Pliki: `assets/js/ui/okno-gry-v76.js`, `assets/css/okno-gry-v76.css`, zmiany w `core.js` (log), `layout-v38.js`, `ui-v39.js`, `opcje-v47.js`, `fullscreen-v38.js`, `theme.css` (`--t76-…`).
+
 ## v75.0 — Nowy Ekwipunek, Postać i Chaber ✅
 
 **Data:** 2026-12-24

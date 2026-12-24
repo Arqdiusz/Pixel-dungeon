@@ -91,7 +91,9 @@ function clamp(a = hero()) {
 }
 
 function log(text, kind = 'info') {
-  S.messages.push({ turn: S.turn, place: map()?.name || 'Podróż', text, kind });
+  // v76: m = minuta świata (dzień i godzina w kronice), w = wpis z walki (zwijany w kronice).
+  const w = S.combat?.active ? 1 : 0;
+  S.messages.push({ turn: S.turn, place: map()?.name || 'Podróż', text, kind, m: S.minutes || 0, w });
   S.messages = S.messages.slice(-300);
 }
 

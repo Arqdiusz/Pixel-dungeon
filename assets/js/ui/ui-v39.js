@@ -377,6 +377,7 @@
         undoLeft() +
         ' z 5.',
       badge: undoLeft() + '<i>/5</i>',
+      sub: 'cofnij',
       cls: 'undo39',
       disabled: !undoLeft(),
       run: () => undo(),
@@ -399,6 +400,7 @@
       list.push({
         icon: 'weapon',
         label: horse ? 'Cios z siodła' : 'Zwykły atak',
+        sub: 'cios',
         help: a0?.dataset.help,
         cls: 'primary',
         disabled: a0?.disabled,
@@ -408,6 +410,7 @@
         list.push({
           icon: 'charge',
           label: 'Szarża',
+          sub: 'szarża',
           help: a1?.dataset.help,
           locked: a1?.classList.contains('lockedAtk'),
           disabled: a1?.disabled,
@@ -416,6 +419,7 @@
         list.push({
           icon: 'shield',
           label: 'Obrona',
+          sub: 'obrona',
           help: tool('shield')?.dataset.help,
           run: clickOld(tool('shield')),
         });
@@ -432,6 +436,7 @@
         list.push({
           icon: 'strong',
           label: 'Mocny cios',
+          sub: 'mocny',
           help: a1?.dataset.help,
           locked: a1?.classList.contains('lockedAtk'),
           disabled: a1?.disabled,
@@ -440,6 +445,7 @@
         list.push({
           icon: 'special',
           label: 'Zamach',
+          sub: 'zamach',
           help: a2?.dataset.help,
           locked: a2?.classList.contains('lockedAtk'),
           disabled: a2?.disabled,
@@ -448,6 +454,7 @@
         list.push({
           icon: 'shield',
           label: 'Obrona',
+          sub: 'obrona',
           help: tool('shield')?.dataset.help,
           run: clickOld(tool('shield')),
         });
@@ -467,6 +474,7 @@
       list.push({
         icon: 'talk',
         label: 'Rozmowa',
+        sub: 'rozmowa',
         help: 'Rozmowa [F]\nPorozmawiaj z kimś, kto stoi obok.',
         run: () => talk(),
       });
@@ -489,6 +497,7 @@
       list.push({
         icon: 'camp',
         label: 'Obóz',
+        sub: 'obóz',
         help: 'Obóz [E]\nOdpoczynek, posiłek, przygotowanie prowiantu.',
         run: () => panel('camp'),
       });
@@ -505,7 +514,9 @@
   }
   function renderGrid() {
     grid.replaceChildren(...specs().map(act));
-    grid.classList.toggle('rows3', grid.children.length > 6);
+    // v76: w walce więcej przycisków mieści się w 4 kolumnach (2 rzędy), więc okno gry nie podskakuje.
+    grid.classList.toggle('cols4', grid.children.length > 6 && grid.children.length <= 8);
+    grid.classList.toggle('cols5', grid.children.length > 8);
   }
 
   /* ── Poty: dymek nad przyciskiem ─────────────────────────────────── */

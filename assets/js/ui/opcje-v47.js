@@ -49,11 +49,21 @@
       t.textContent = ok ? 'Zapisano' : 'Zapis zablokowany';
       setTimeout(() => { if (t.isConnected) t.textContent = 'Zapisz'; }, 1600);
     };
-    for (const t of ['Zapisz', 'Wczytaj', 'Nowa gra', 'Ekran startowy', 'Pomoc', 'Panel DEV']) { const b = by(t); if (b) g1.append(b); }
+    // v76: Panel DEV tylko z adresem ?dev=1 (też w ramce index.html), „Ekran startowy” jako „Wyjdź do menu”.
+    let dev = /[?&]dev=1/.test(location.search);
+    try { dev = dev || /[?&]dev=1/.test(parent.location.search); } catch (e) { /* inna domena */ }
+    for (const t of ['Zapisz', 'Wczytaj', 'Nowa gra', 'Ekran startowy', 'Pomoc', 'Panel DEV']) {
+      const b = by(t);
+      if (!b) continue;
+      if (t === 'Panel DEV' && !dev) { b.remove(); continue; }
+      if (t === 'Ekran startowy') b.lastChild.textContent = 'Wyjdź do menu';
+      g1.append(b);
+    }
     gra.append(g1);
+    // v76: gra jest tylko w pionie, więc wiersza „Układ” nie pokazujemy (?uklad= nadal działa w testach).
     const motyw = body.querySelector('.motyw46:not(.uklad46)'), uklad = body.querySelector('.uklad46');
     if (motyw) ekran.append(motyw);
-    if (uklad) ekran.append(uklad);
+    if (uklad) uklad.remove();
     const full = by('Pełny ekran');
     if (full) {
       const r = mk('div', 'motyw46 full47'); r.append(mk('span', null, 'Pełny ekran'));
@@ -61,6 +71,17 @@
       const lab = () => { full.lastChild.textContent = isFull() ? 'Wyłącz' : 'Włącz'; };
       full.addEventListener('click', () => setTimeout(lab, 400));
       r.append(full); ekran.append(r);
+    }
+    // v76: jak gra ma się otwierać z ekranu startowego (dawny przełącznik „W oknie” pod przyciskami).
+    {
+      const r = mk('div', 'motyw46 start72'); r.append(mk('span', null, 'Start gry'));
+      for (const [v, t] of [[false, 'Pełny ekran'], [true, 'W oknie']]) {
+        const b = mk('button', null, t); b.type = 'button';
+        b.setAttribute('aria-pressed', String(Ustawienia.get('wOknie') === v));
+        b.onclick = () => { Ustawienia.set('wOknie', v); r.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); };
+        r.append(b);
+      }
+      ekran.append(r);
     }
     grid.remove();
     body.prepend(gra, ekran);
