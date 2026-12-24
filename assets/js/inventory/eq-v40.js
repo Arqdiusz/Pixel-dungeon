@@ -593,19 +593,25 @@
     Moc: '<path d="M4 18C6 9 13 4 21 4"/><path d="M15 3l6 1-2 5"/>',
     Chaber: '<path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M4.5 4h3M16.5 4h3M8.6 8.5h.01M15.4 8.5h.01M10 14.6h.01M14 14.6h.01"/>',
     'SIŁA': '<path d="M4 5h10v6H4z"/><path d="M9 11v10M14 8h5"/>',
+    KONCENTRACJA: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',
     PAROWANIE: '<path d="M4 4l16 16M20 4 4 20"/><path d="M4 16l4 4M16 20l4-4"/>',
     'REGEN. STA': '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
     tytul: '<path d="M12 21V9"/><path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5zM12 12c3 0 5-2 5-5-3 0-5 2-5 5zM12 17c-3 0-5-2-5-5 3 0 5 2 5 5zM12 17c3 0 5-2 5-5-3 0-5 2-5 5z"/>',
+    EXP: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/>',
     cel: '<path d="M2 12c4-6 16-6 20 0-4 6-16 6-20 0z"/><circle cx="12" cy="12" r="3"/>',
   };
   const zn = (k) => `<svg class="zn61" viewBox="0 0 24 24" aria-hidden="true">${ZN[k] || ZN.cel}</svg>`;
+  function pasekExp() {
+    const e = Exp67.pasek();
+    return `<div class="pasek61 exp67">${zn('EXP')}<div class="c39Bar"><b>${Card38.help(e.tip, 'EXP')}</b><span><i style="width:${Math.round((e.v / e.max) * 100)}%"></i></span></div><em>${e.opis}</em></div>`;
+  }
   function kartaPostaci(d) {
     const o = Card38.hero(), a = hero(), m = asMaster(), H = Card38.help, bron = a.eq && a.eq.weapon;
     const tytul = m ? 'Rycerz' : Zadania.tytul(S.slawa ? S.slawa.pkt : 0);
     const karta = el('div', 'c39 card inpanel hero post61', `<div class="c39Fig">${C.svgFor('hero', 'karta')}</div>
 <div class="cechy61"><h3 class="imie61">${m ? 'Dobromir' : 'Zbyszko'}</h3><${m ? 'span' : 'button'} class="tytul61">${zn('tytul')}<span>${esc(tytul)}</span></${m ? 'span' : 'button'}>
 ${o.tiles.map((t) => `<div class="c39Tile">${zn(t.label)}<b>${t.v}</b><small>${H(t.tip, t.label)}</small></div>`).join('')}</div>`);
-    const walka = el('div', 'c39 inpanel walka61', `<div class="paski61">${o.bars.filter((b) => b.max > 0).map((b) => `<div class="pasek61">${zn(b.label)}<div class="c39Bar"><b>${H(b.tip, b.label)}</b><span><i style="width:${Math.round((Math.max(0, b.v) / b.max) * 100)}%;background:${b.col}"></i></span></div><em>${Math.max(0, b.v)}/${b.max}</em></div>`).join('')}</div>
+    const walka = el('div', 'c39 inpanel walka61', `<div class="paski61">${o.bars.filter((b) => b.max > 0).map((b) => `<div class="pasek61">${zn(b.label)}<div class="c39Bar"><b>${H(b.tip, b.label)}</b><span><i style="width:${Math.round((Math.max(0, b.v) / b.max) * 100)}%;background:${b.col}"></i></span></div><em>${Math.max(0, b.v)}/${b.max}</em></div>`).join('')}${m ? '' : pasekExp()}</div>
 <header class="atakiH61"><h3>Ataki</h3>${bron ? `<small>Broń główna: <button class="zkLink">${esc(bron.name)}</button></small>` : ''}</header>
 ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span class="c39AtkIc">${icon(r.name === 'Szarża' ? 'charge' : { normal: 'weapon', special: 'strong', power: 'special', react: 'shield' }[r.dot] || 'weapon')}</span><div><b>${H(r.tip, r.name)}</b><small>${[r.range !== '—' && 'Zasięg ' + r.range, `<span class="${r.short ? 'bad40' : ''}">${r.cost}</span>`, r.dmg !== '—' && 'obrażenia ' + r.dmg].filter(Boolean).join(' · ')}</small>${r.sub ? `<small>${r.sub}</small>` : ''}</div></div>`).join('')}`);
     d.append(karta, walka);
@@ -629,10 +635,10 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
       ['sta', 'Stamina'],
       ['power', 'Moc'],
       ['str', 'Siła'],
+      ...(koncentracja(a) ? [['kon', 'Koncentracja']] : []),
       ['regen', 'Regeneracja'],
     ];
-    const base = (k) =>
-      k === 'power' && a === S.p ? (a.specialUnlocked ? 20 + a.level - 1 : 0) : a.base[k];
+    const base = (k) => bazaCechy(k, a);
     const sum = (l) => l.reduce((x, y) => x + y.value, 0);
     let t = `<section class="sec40"><header><h3>Cechy</h3><span>${a.name} · poziom ${a.level}</span></header><table class="tbl40"><thead><tr><th>Cecha</th><th>Baza</th><th>Ekwipunek</th><th>Chwilowe</th><th>Razem</th></tr></thead><tbody>`;
     for (const [k, l] of rows) {
@@ -642,8 +648,13 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
     }
     const pi = parryItems(a),
       pe = sum(pi);
-    t += `<tr><th>Parowanie</th><td>${a.parryBase}%</td><td class="${pe ? 'up' : ''}">${pe ? sgn(pe) + '%' : '—'}</td><td>${a.parryTraining ? '+' + a.parryTraining + '%' : '—'}</td><td><b>${parryChance(a)}%</b></td></tr>`;
-    t += `</tbody></table><p class="hint40">Parowanie: baza, rozwój i ekwipunek, najwyżej 50%. Po udanym parowaniu zwykły atak +20%.</p></section>`;
+    t += `<tr><th>Parowanie</th><td>${a.parryBase + 3 * koncentracja(a)}%</td><td class="${pe ? 'up' : ''}">${pe ? sgn(pe) + '%' : '—'}</td><td>—</td><td><b>${parryChance(a)}%</b></td></tr>`;
+    if (koncentracja(a)) {
+      const u = unikChance(a),
+        k = koncentracja(a);
+      t += `<tr><th>Unik</th><td>${k}%</td><td class="${u < Math.min(15, k) ? 'down' : ''}">${u < Math.min(15, k) ? sgn(u - Math.min(15, k)) + '%' : '—'}</td><td>—</td><td><b>${u}%</b></td></tr>`;
+    }
+    t += `</tbody></table><p class="hint40">Parowanie działa w obronie, najwyżej 60%${koncentracja(a) ? '. Unik działa zawsze, najwyżej 15%' : ''}. Po udanym parowaniu zwykły atak +${kontraProc(a)}%.</p></section>`;
     d.insertAdjacentHTML('beforeend', t);
     if (S.p.points && !asMaster()) {
       const sec = el(
@@ -651,25 +662,19 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
         'sec40',
         `<header><h3>Punkty rozwoju</h3><span>${S.p.points} do rozdania</span></header>`,
       );
-      d.append(sec);
+      d.querySelector('.walka61').after(sec); // zaraz pod kartą, żeby punkt nie umknął
       choices(sec, [
         {
-          text: 'Wytrzymałość.',
-          meta: 'Koszt: 1 punkt. +4 do maks. życia.',
-          disabled: fighting(),
-          fn: () => spendPoint('hp'),
-        },
-        {
           text: 'Siła.',
-          meta: 'Koszt: 1 punkt. +1 Siły (liczy się też do wymagań broni).',
+          meta: 'Koszt: 1 punkt. +1 do Siły: mocniejsze ciosy i cięższa broń.',
           disabled: fighting(),
           fn: () => spendPoint('str'),
         },
         {
-          text: 'Parowanie.',
-          meta: 'Koszt: 1 punkt. +4 pp. Limit 50%.',
-          disabled: fighting() || parryChance(S.p) >= 50,
-          fn: () => spendPoint('parry'),
+          text: 'Koncentracja.',
+          meta: 'Koszt: 1 punkt. +3% parowania, +1% uniku, mocniejsza odpowiedź po parowaniu' + (S.p.base.kon % 2 ? ' i +1 regeneracji staminy.' : '. Co drugi punkt: +1 regeneracji staminy.'),
+          disabled: fighting(),
+          fn: () => spendPoint('kon'),
         },
       ]);
     }

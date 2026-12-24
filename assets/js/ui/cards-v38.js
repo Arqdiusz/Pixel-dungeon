@@ -56,7 +56,7 @@ ${tags ? `<div class="gcTags">${tags}</div>` : ''}
 
     let state;
     if (a.guard) state = ['guard', 'Obrona.', 'Ciosy wroga zadają 50% obrażeń, parowanie ' + parryChance(a) + '%.'];
-    else if (a.counter) state = ['good', 'Kontra gotowa.', 'Po udanym parowaniu następny zwykły atak +20%.'];
+    else if (a.counter) state = ['good', 'Kontra gotowa.', 'Po udanym parowaniu następny zwykły atak +' + kontraProc(a) + '%.'];
     else if (a.sta < c0) state = ['tired', 'Zmęczony.', 'Za mało staminy na atak — użyj obrony (+' + (window.defenseSta40 ? defenseSta40(false) : 4) + ' STA po turze).'];
     else state = ['calm', combat ? 'Twoja tura.' : 'Gotowy.', (combat ? 'Ruch ' + S.combat.movesUsed + '/' + (S.combat.moveAllowance36 ?? (a.mounted ? 2 : 1)) + '. ' : '') + 'Stamina starcza na ' + n + ' ' + plural(n, 'zwykły atak', 'zwykłe ataki', 'zwykłych ataków') + '.'];
 
@@ -69,19 +69,22 @@ ${tags ? `<div class="gcTags">${tags}</div>` : ''}
 
     const tiles = [
       { v: total('str'), label: 'SIŁA', tip: 'Siła\nPodstawa obrażeń: zwykły atak to Siła do Siła+' + (master ? 6 : 2) + '.' },
-      { v: parryChance(a) + '%', label: 'PAROWANIE', tip: 'Parowanie\nSzansa na całkowite odbicie ciosu, gdy się bronisz.\nPo sukcesie zwykły atak +20%. Limit 50%.' },
+      { v: parryChance(a) + '%', label: 'PAROWANIE', tip: 'Parowanie\nSzansa na całkowite odbicie ciosu, gdy się bronisz.\nPo sukcesie zwykły atak +' + kontraProc(a) + '%. Limit 60%.' },
       { v: '+' + total('regen'), label: 'REGEN. STA', tip: 'Regeneracja staminy\nTyle STA odzyskujesz po każdej turze walki.' },
       foe ? { v: chance(a, foe) + '%', label: 'TY → CEL', tip: 'Twoja szansa trafienia w zaznaczony cel (' + TYPES[foe.type].name + ').\n90% przy równych poziomach, ±4 pkt za każdy poziom różnicy (65–98%).' }
         : { v: '90%', label: 'CELNOŚĆ', tip: 'Szansa trafienia\n90% przy równych poziomach, ±4 pkt za każdy poziom różnicy (65–98%).' }
     ];
+
+    if (koncentracja(a))
+      tiles.splice(1, 0, { v: koncentracja(a), label: 'KONCENTRACJA', tip: 'Koncentracja\nKażdy punkt: +3% parowania, +1% uniku i +2% siły odpowiedzi po parowaniu. Dwa punkty: +1 regeneracji staminy.\nTwój unik: ' + unikChance(a) + '% (działa zawsze, także bez obrony; ciężka zbroja go zmniejsza, limit 15%).' });
 
     const d0 = damage(0), d1 = damage(1), d2 = damage(2);
     const attacks = [
       {
         dot: 'normal', name: a.mounted ? 'Cios z siodła' : 'Zwykły atak', range: '1 pole',
         cost: c0 + ' STA' + (a.mounted ? ' +4 KOŃ' : ''), short: a.sta < c0, dmg: d0.join('–'),
-        sub: a.counter ? '⚡ kontra +20% wliczona' : '',
-        tip: (a.mounted ? 'Cios z siodła' : 'Zwykły atak') + '\nCios w sąsiednie pole przed Tobą.' + (a.mounted ? '\nW siodle kosztuje też 4 energii Chabra.' : '') + '\nPo udanym parowaniu następny taki atak ma +20%.'
+        sub: a.counter ? '⚡ kontra +' + kontraProc(a) + '% wliczona' : '',
+        tip: (a.mounted ? 'Cios z siodła' : 'Zwykły atak') + '\nCios w sąsiednie pole przed Tobą.' + (a.mounted ? '\nW siodle kosztuje też 4 energii Chabra.' : '') + '\nPo udanym parowaniu następny taki atak ma +' + kontraProc(a) + '%.'
       },
       a.mounted
         ? { dot: 'special', name: 'Szarża', range: '2–3 pola', cost: '15 KOŃ +6 STA', dmg: '—', locked: true, sub: '🔒 nauka u stajennego w zamku', subOff: true, tip: 'Szarża\nRozpędzony atak z siodła na wroga 2–3 pola dalej.\nTej techniki nauczy Cię stajenny w zamku.' }

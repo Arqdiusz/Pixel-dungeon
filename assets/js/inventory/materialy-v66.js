@@ -123,6 +123,7 @@
     clamp(S.p);
     if (window.Chars39 && Chars39.flush) Chars39.flush();
     addTime(60);
+    Exp67.raz('dopasowanie');
     log(it.name + ': dopasowane do ciebie. Działa teraz w pełni.', 'heal');
     save();
     return true;

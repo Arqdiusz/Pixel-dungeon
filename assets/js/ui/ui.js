@@ -55,7 +55,7 @@ function freshState() {
       name: 'Giermek',
       level: 1,
       points: 0,
-      parryBase: 15,
+      parryBase: 10,
       parryTraining: 0,
       counter: false,
       x: 2,
@@ -81,7 +81,7 @@ function freshState() {
         maxPower: 30,
       },
       camp: { level: 1 },
-      base: { hp: 32, sta: 28, power: 0, str: 4, regen: 3 },
+      base: { hp: 32, sta: 28, power: 0, str: 4, kon: 4, regen: 1 },
       eq: {
         weapon: {
           kind: 'gear',
