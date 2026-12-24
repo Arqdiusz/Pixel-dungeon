@@ -199,8 +199,8 @@ def run():
 
             # 5b. Karta Dobromira w prologu i powrót do giermka po jego śmierci (dobromir-v62.js)
             karta = frame2.evaluate(
-                """(() => {
-                  const cechy = () => [total('hp'), total('sta'), total('str'), total('regen'), parryChance(hero())].join();
+                """(async () => {
+                  const cechy = () => [total('hp'), total('sta'), total('str'), total('regen'), parryChance(hero()), koncentracja()].join();
                   const nowe = cechy(), eqGiermka = JSON.stringify(S.p.eq);
                   // zapis z prologu sprzed v62: bez rzeczy i premii Dobromira
                   const m = S.master;
@@ -212,19 +212,46 @@ def run():
                   const opisy = () => [...document.querySelectorAll('#dialogBody .board40 .fr40')].map(b => b.getAttribute('aria-label')).join('; ');
                   const prolog = opisy(), pusty = document.querySelectorAll('#dialogBody .board40 .fr40.empty').length;
                   const lalka = document.querySelector('.lalka61').innerHTML.includes('postacie/dobromir');
+                  // v82: ten sam zestaw slotów co u giermka, pas z flaszkami i krzyżyk; łyk bierze z flaszki Dobromira
+                  const rzad = () => [...document.querySelectorAll('#pas40 .fr40')].map(b => b.getAttribute('aria-label')).join('; ');
+                  const kon = async () => (await new Promise(r => setTimeout(r, 80)), /Koncentracja/.test(document.querySelector('.pk-pasek').textContent));
+                  const pas = { prolog: rzad(), kon: await kon() }, flaszkiGiermka = JSON.stringify(S.p.pas53);
+                  const hp0 = m.hp; Items40.drink('belt', 'hp');
+                  pas.lyk = [m.hp - hp0, m.pas53.hp.l, JSON.stringify(S.p.pas53) === flaszkiGiermka].join();
                   closeDialog();
                   S.scene = { kind: 'farewell', step: 1 };
                   const bezZmian = JSON.stringify(S.p.eq) === eqGiermka;
                   applyFarewell(); S.scene = null; S.flags.wybor60 = 1; closeDialog(); panel('gear');
+                  pas.po = rzad(); pas.konPo = await kon(); pas.giermek = koncentracja();
+                  // zapis po prologu sprzed v82: krzyżyk dochodzi raz
+                  delete S.p.eq.talizman; delete S.flags.krzyzyk82; upgradeState33(S); pas.stary = (S.p.eq.talizman || {}).uniq;
+                  delete S.p.eq.talizman; upgradeState33(S); pas.raz = !S.p.eq.talizman;
+                  // pasy ze starych zapisów na monety; trzy talizmany na trzech miejscach, czwarty wymienia pierwszy, zdejmowanie z właściwego
+                  const g0 = S.p.gold, pasek = r => ({ kind: 'gear', slot: 'belt', base: 'leather', name: 'Pas skórzany', rarity: r, stats: { sta: 1 }, pots: 3, v40: 1 });
+                  S.p.eq.belt = pasek(1); S.p.bag.push(pasek(0), Items40.make('ring', 'amber', { rarity: 1 }));
+                  S.p.eq.ring = { ...Items40.makeUnique('kiel78'), slot: 'ring' }; upgradeState33(S);
+                  pas.kiel = [S.p.eq.ring, S.p.eq.talizman2].map(i => i ? i.slot + ' ' + i.uniq : '-').join(); delete S.p.eq.talizman2;
+                  pas.pasy = [!!S.p.eq.belt, S.p.bag.some(i => i.slot === 'belt' || i.slot === 'ring'), S.p.gold - g0].join();
+                  const bag = S.p.bag, eq = S.p.eq; S.p.bag = []; S.p.eq = { ...eq, armor: Items40.make('armor', 'gambeson', { rarity: 0, lvl: 1 }) };
+                  const miejsca = u => { S.p.eq.armor.ulep = u; panel('gear'); return document.querySelectorAll('#pas40 [data-flaszka]').length + '+' + document.querySelectorAll('#pas40 .fr40[data-slot^=talizman]').length + '/' + document.querySelectorAll('#pas40 [data-zamek]').length; };
+                  pas.miejsca = [0, 2, 3].map(miejsca).join();
+                  S.p.eq.armor.ulep = 3;
+                  const T = [1, 2, 3, 4].map(n => Object.assign(Items40.makeUnique('krzyzyk_d'), { name: 'T' + n }));
+                  T.forEach(t => { S.p.bag.push(t); Items40.wear(t, 'bag'); });
+                  Items40.unwear(Items40.miejsce(T[1]));
+                  pas.trzy = ['talizman', 'talizman2', 'talizman3'].map(k => (S.p.eq[k] || {}).name || '-').join() + '/' + S.p.bag.map(i => i.name).join();
+                  // słabsza zbroja: trzeci talizman zostaje, ale nie działa
+                  const zyc = total('hp'); S.p.eq.armor.ulep = 0; pas.slabsza = (zyc - total('hp')) + (S.p.eq.talizman3 ? '+jest' : '');
+                  S.p.bag = bag; S.p.eq = eq; closeDialog();
                   const po = opisy(), lalkaPo = document.querySelector('.lalka61').innerHTML.includes('giermek/');
                   closeDialog(); panel('character');
                   const imie = document.querySelector('.ok-im h3').textContent;
                   closeDialog();
-                  return { nowe, stary, prolog, pusty, lalka, bezZmian, po, lalkaPo, imie };
+                  return { nowe, stary, prolog, pusty, lalka, bezZmian, po, lalkaPo, imie, pas };
                 })()"""
             )
             check(
-                karta["nowe"] == "110,90,18,8,35" and karta["stary"] == "110,90,18,8,35/61",
+                karta["nowe"] == "110,90,18,8,35,8" and karta["stary"] == "110,90,18,8,35,8/61",
                 f"Prolog: cechy Dobromira bez zmian, także w starym zapisie ({karta['nowe']}; {karta['stary']})",
             )
             check(
@@ -232,10 +259,35 @@ def run():
                 and "Tarcza Rodu Dobromira" in karta["prolog"],
                 "Prolog: Ekwipunek pokazuje rzeczy Dobromira",
             )
+            pas = karta["pas"]
+            check(
+                pas["prolog"].count("Talizman: ") == 3 and "Krzyżyk Pana Dobromira" in pas["prolog"] and pas["kon"]
+                and pas["lyk"] == "16,1,true" and "Krzyżyk Pana Dobromira" in pas["po"] and "Pas:" not in pas["po"]
+                and pas["konPo"] and pas["giermek"] == 5 and pas["stary"] == "krzyzyk_d" and pas["raz"]
+                and pas["miejsca"] == "2+1/3,3+2/1,3+3/0" and pas["slabsza"] == "3+jest"
+                and pas["pasy"] == "false,false,15" and pas["kiel"] == "-,talizman kiel78" and pas["trzy"] == "T4,-,T3/T1,T2",
+                f"Prolog: flaszki, talizmany i Koncentracja Dobromira, krzyżyk dla Zbyszka ({pas})",
+            )
             check(
                 karta["bezZmian"] and karta["lalkaPo"] and karta["imie"] == "Zbyszko"
                 and "Dobromira" not in karta["po"] and "Nóż" in karta["po"],
                 f"Po śmierci Dobromira wraca Zbyszko ze swoimi rzeczami ({karta['po']})",
+            )
+
+            # X na karcie „Więcej” wraca do Ekwipunku; zbroja pokazuje miejsca przy pasie; Postać ma belkę cech i pasek „Koń”.
+            frame2.evaluate("S.p.eq.armor = Items40.make('armor', 'gambeson'); panel('gear')")
+            frame2.click("[data-slot=armor]")
+            frame2.click(".pkc-more")
+            wiecej = frame2.evaluate("document.querySelector('.pkp').innerText")
+            frame2.click("#closeDialog")
+            po_x = frame2.evaluate("[document.querySelector('dialog#dialog').open, !document.querySelector('.pkp, .pkc'), !!document.querySelector('.board40')].join()")
+            frame2.evaluate("panel('character')")
+            postac = frame2.evaluate("[...document.querySelectorAll('.ok-pas>span, .ok-belka small')].map(x => x.textContent).join()")
+            frame2.evaluate("closeDialog()")
+            check(
+                po_x == "true,true,true" and "Flaszki" in wiecej and "Talizmany" in wiecej
+                and "Koń" in postac and "Chaber" not in postac and "Koncentracja" in postac,
+                f"X na karcie „Więcej” wraca do Ekwipunku, cechy pasa w zbroi, belka cech w Postaci ({po_x}, {postac})",
             )
 
             # Nowa gra we wsi do testów walki, rozmowy, obozu i ekwipunku.
@@ -513,7 +565,7 @@ def run():
             f.evaluate("Card39.close(); closeDialog()")
             check(
                 eqt["kol"] == ["weapon left podreczna", "helm armor gloves boots"] and eqt["lalka"] > 3
-                and eqt["pas"] == 5 and flaszka and slawa,
+                and eqt["pas"] == 6 and flaszka and slawa,
                 f"Karta postaci: sloty po bokach, pas, flaszka i sława ({eqt}, {flaszka}, {slawa})",
             )
 

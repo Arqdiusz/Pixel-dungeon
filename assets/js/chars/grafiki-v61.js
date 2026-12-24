@@ -154,6 +154,8 @@
     sztylet_d: ['sztylet_dobromira', 96, 94],
     helm_d: ['helm_dobromira', 146, 154],
     armor_d: ['zbroja_dobromira', 178, 339],
+    krzyzyk_d: ['krzyzyk_dobromira', 23, 30],
+    kiel78: ['kiel', 16, 16],
     napiersnik: ['zbroja_dobromira', 178, 339],
   };
   const RZECZ = {
@@ -229,14 +231,15 @@
     // v62: w prologu Dobromir (po wilkach ranny), miecz i tarczę ma już na obrazie
     if (mistrz()) {
       const kto = ktoTo('hero'), [w0, h0] = POSTAC[kto], h = 264, sz = (w0 * h) / h0;
-      return svg('0 0 200 274', obraz('postacie/' + kto, 100 - sz / 2, 270 - h, sz, h), 'lal61');
+      return svg('0 0 200 274', obraz('postacie/' + kto, 100 - sz * 0.522, 270 - h, sz, h), 'lal61'); // 0.522 = oś głowy i stóp, tarcza wystaje w lewo
     }
     const q = (S.p && S.p.eq) || {};
     const w = wstaw;
     const dluga = q.weapon && (q.weapon.hands === 2 || q.weapon.base === 'spear' || q.weapon.base === 'staff') ? 215 : 145;
-    return svg('0 0 200 274', w(svg('80 30 118 332', giermek(0, 0)), 14, 4, 95, 267) +
-      (q.weapon ? w(C.itemSVG(q.weapon, 'slot'), 104, 268 - dluga, 48, dluga) : '') +
-      (q.left ? w(C.itemSVG(q.left, 'slot'), q.weapon ? 126 : 116, 176, 70, 94) : ''), 'lal61');
+    const x = q.weapon || q.left ? 36 : 47; // 47 = tułów w osi kadru; z orężem obok trochę w lewo, żeby całość była na środku
+    return svg('0 0 200 274', w(svg('80 30 118 332', giermek(0, 0)), x, 4, 95, 267) +
+      (q.weapon ? w(C.itemSVG(q.weapon, 'slot'), x + 90, 268 - dluga, 48, dluga) : '') +
+      (q.left ? w(C.itemSVG(q.left, 'slot'), 116, 176, 70, 94) : ''), 'lal61');
   }
 
   /* ── Zapisy sprzed v61: nowe nazwy rzeczy ─────────────────────── */

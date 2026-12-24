@@ -20,7 +20,7 @@ function parryChance(a = hero()) {
   return Math.min(60, (a.parryBase ?? 10) + 3 * koncentracja(a) + sum(parryItems(a)));
 }
 
-// Koncentracja (design/EQ-GIERMEK.md, sekcja 3). Dobromir i wrogowie jej nie mają: 0.
+// Koncentracja (design/EQ-GIERMEK.md, sekcja 3). Wrogowie jej nie mają: 0.
 function koncentracja(a = hero()) {
   return a.base?.kon ? total('kon', a) : 0;
 }

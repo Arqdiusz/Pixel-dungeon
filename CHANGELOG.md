@@ -5,6 +5,23 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v82.0 — Koncentracja, talizmany i krzyżyk Dobromira ✅
+
+**Data:** 2026-12-24
+
+- **Koncentracja** wraca na pasek cech w Ekwipunku (między Siłą a Parowaniem) i na karty rzeczy. Dobromir też ją ma: 8. Jego życie, stamina, siła, regeneracja i parowanie zostają takie jak dotąd, bo baza jest o tyle niższa. Dochodzi mu 6% uniku, a odpowiedź po parowaniu rośnie z 20% do 36%.
+- **Miejsca przy pasie zależą od poziomu zbroi na tors**, tak samo u Dobromira i u Zbyszka. Poziom 1 (albo brak zbroi): dwie flaszki i jeden talizman. Poziom 2: trzecia flaszka, na wzmocnienie, i drugi talizman. Poziom 3: trzeci talizman. Zamknięte miejsca mają kłódkę i podpowiedź. Zbroja Pana Dobromira ma poziom 3, Kaftan z Basiora poziom 2. Gdy zmienisz zbroję na słabszą, wywar i nadmiarowe talizmany nie przepadają, tylko czekają nieczynne. Pas nie jest już rzeczą do noszenia: znika z Ekwipunku, łupów i rozbiórki.
+- **Flaszki Dobromira:** w prologu Dobromir pije z własnych (2 łyki życia i 2 staminy), a flaszki giermka zostają nietknięte.
+- **Bez pierścienia** (na razie): miejsce i łupy z pierścieniami znikają, stare pierścienie zamieniają się w monety. Kieł Basiora Bartosz oprawia teraz jako talizman, z tymi samymi premiami. Notatka o powrocie pierścienia i o naszyjniku jest w `items-v40.js`.
+- **Pierwszy talizman:** Krzyżyk Pana Dobromira (Koncentracja +1, życie +3, bez wymaganego poziomu). Zbyszko zawiesza go sobie po śmierci mistrza.
+- **Postać w Ekwipunku** stoi na środku między slotami, w pionie i w poziomie, i jest trochę większa.
+- **Karta „Więcej”:** X zamyka kartę i wraca do Ekwipunku, zamiast zamykać całe okno. Rzecz jest dużo większa: zbroja i broń wypełniają kartę i zanikają pod opisem, tarcza, hełm, rękawice i buty są średnie, a drobiazgi i jedzenie małe.
+- **Zbroja** pokazuje w cechach poziom oraz liczbę flaszek i talizmanów przy pasie, także w porównaniu z założoną.
+- **Tabliczka „Poziom”** w zakładkach Postać i Koń jest dużo mniejsza.
+- **Zakładka Postać:** pasek „Koń” zamiast „Chaber”, a pod paskami belka z liczbami jak w Ekwipunku (Siła, Koncentracja, Parowanie, Unik, Regeneracja). W zakładce Koń rysunek konia jest mniejszy.
+- **Stare zapisy:** Dobromir dostaje krzyżyk przy wczytaniu, a po prologu krzyżyk trafia raz do Zbyszka. Stare pasy zamieniają się w monety (3–12 za sztukę).
+- Ikonę krzyżyka rysuje `tools/grafiki.py`.
+
 ## v81.2 — Łup w plecakach i skrzyniach ✅
 
 **Data:** 2026-12-24

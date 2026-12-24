@@ -28,7 +28,7 @@ function sum(a) {
   return a.reduce((n, i) => n + i.value, 0);
 }
 
-// Sama postać, bez rzeczy i efektów. kon = Koncentracja (tylko giermek): pół Koncentracji to regeneracja staminy.
+// Sama postać, bez rzeczy i efektów. kon = Koncentracja (giermek i Dobromir): pół Koncentracji to regeneracja staminy.
 function bazaCechy(k, a = hero()) {
   if (k === 'power' && a === S.p) return a.specialUnlocked ? 20 + a.level - 1 : 0;
   if (k === 'regen' && a.base.kon) return a.base.regen + Math.floor(total('kon', a) / 2);

@@ -176,6 +176,8 @@ Od poziomu IV gracz wybiera gałąź, raz na grę:
 
 ## 5. Pas: talizmany i pierścienie
 
+> 24.12 Arek: pierścień na razie odpada, może wróci, może też dojdzie naszyjnik. Mają wzmacniać mechaniki. W grze zostają flaszki i talizmany, liczba miejsc zależy od poziomu torsu.
+
 **Talizmany**: 3 miejsca, zmiana poza walką. Na grafice postaci jeden wspólny pęk przy pasie, szczegóły w oknie Ekwipunku. Efekty małe i sytuacyjne.
 
 | Talizman | Skąd | Efekt |
@@ -186,7 +188,7 @@ Od poziomu IV gracz wybiera gałąź, raz na grę:
 | Kamień z dziurką | znaleziony w lesie | ryzyko napadu w obozie ×0,8 |
 | Podkowa Chabra | po awansie Chabra | szarża +2 obrażeń, Chaber +5 energii |
 | Różaniec od księdza Mateusza | zadanie | odporność na zatrucie, +1 łyk w obozie po Postoju |
-| Krzyżyk z grobu Dobromira | fabuła (unikat) | parowanie +5%, po parowaniu +2 STA |
+| Krzyżyk Pana Dobromira (w grze od v82.0) | po śmierci mistrza (unikat) | Koncentracja +1, życie +3 |
 | Kieł wilka alfy | rzadki wróg (unikat) | pierwszy cios w walce +30% |
 
 Trzy talizmany startowe: dwa od Arka (matka, ucho zająca), trzeci („brylok” był roboczą nazwą bez pomysłu) to brelok z wilczym kłem.

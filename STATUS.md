@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v81.2)
+## Status (v82.0)
+v82.0 (`dobromir-v62.js`, `mikstury-v53.js`, `rycerz-v47.js`, `items-v40.js`): Koncentracja (`kon`) jako cecha rzeczy i na pasku Ekwipunku, Dobromir z Koncentracją 8, własnymi flaszkami (`S.master.pas53`) i krzyżykiem; miejsca przy pasie zależą od poziomu torsu (`Items40.miejscaPasa`: 2 flaszki + 1 talizman, 3 + 2, 3 + 3; zbroja Dobromira = 3, Kaftan z Basiora = 2; klucze `talizman`, `talizman2`, `talizman3`), pasa jako rzeczy nie ma; Krzyżyk Pana Dobromira dla Zbyszka (`S.flags.krzyzyk82`). Karta „Więcej”: X wraca do Ekwipunku, wielkość obrazu z `WIELKOSC` w `karta-v65.js`; w Postaci belka cech (`.ok-belka`) i pasek „Koń”.
 v81.2 (`lupy-v82.js`, `worek-v66.js`): łup na planszy jako plecak albo skrzynia z iskrami (projekt `design/lupy/`), dotknięcie otwiera okno łupu w układzie Ekwipunku, „Podejdź” prowadzi do łupu.
 v81.1 (`mapa-v64.js`): dla celu w nieznanej krainie przycisk „Pokaż drogę” (mapa bieżąca z wyjściem „Do celu”) zamiast pustej mapy lokalnej.
 
@@ -87,7 +88,7 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 **Mechaniki**
 - „Odeślij konia z walki”.
 - Mikstury: lepsze flaszki w łupach.
-- Ekwipunek i cechy (`design/EQ-GIERMEK.md`, sekcja 8): otwarte decyzje Arka (talizmany, obrażenia i zastaw z Siły, biegłość).
+- Ekwipunek i cechy (`design/EQ-GIERMEK.md`, sekcja 8): otwarte decyzje Arka (dalsze talizmany, dziś są krzyżyk i Kieł Basiora; pierścień odłożony, może wróci razem z naszyjnikiem jako wzmocnienia mechanik, notatka przy `CAT.ring` w `items-v40.js`; obrażenia i zastaw z Siły, biegłość).
 - Poziom 3 sprzętu i specjalizacja (w grodzie), nauka szarży w zamku.
 - Polowanie, dalej: atak z ukrycia, łuk w walce (`design/POLOWANIE.md`), turniej strzelecki, wybór atak ręczny albo dystansowy.
 - Profesje NPC i podstawowe wytwarzanie bohatera. Liczba poziomów całej gry (dziś poziomy 1–6).

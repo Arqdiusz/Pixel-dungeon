@@ -101,6 +101,55 @@ def wytnij(a, obrysy):
     ys, xs = np.where(m)
     return a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 
+# Drobiazgi Dobromira rysowane piksel po pikselu: litera = kolor, kropka = pusto.
+FARBY = dict(o='#1c120b', d='#4a2d18', b='#71451f', m='#94602c', j='#bd8443', r='#5a3a22', R='#7d5432',
+             z='#7a5418', g='#c0913a', G='#efcf78', k='#3a2414', s='#54351d', S='#6f4828')
+
+
+def pikselami(mapa):
+    w = [x for x in mapa.split('\n') if x]
+    a = np.zeros((len(w), len(w[0]), 4), np.uint8)
+    for y, rzad in enumerate(w):
+        for x, k in enumerate(rzad):
+            if k != '.':
+                a[y, x] = [int(FARBY[k][i:i + 2], 16) for i in (1, 3, 5)] + [255]
+    return a
+
+
+def krzyzyk_dobromira():
+    """Krzyżyk 23×30: drewno z miedzianym okuciem na środku, na rzemieniu."""
+    r = [['.'] * 23 for _ in range(30)]
+
+    def pole(x0, y0, x1, y1, k):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                r[y][x] = k
+    for i in range(8):  # rzemień
+        for x in (3 + i, 19 - i):
+            r[i][x - 1] = r[i][x + 1] = 'o'
+    for i in range(8):
+        r[i][3 + i], r[i][19 - i] = 'R', 'r'
+    pole(8, 7, 14, 29, 'o')
+    pole(2, 12, 20, 18, 'o')
+    for x0, y0, x1, y1 in ((9, 8, 13, 28), (3, 13, 19, 17)):  # belki: światło z lewej i z góry
+        pole(x0, y0, x1, y1, 'm')
+        pole(x0, y1, x1, y1, 'b')
+        pole(x1, y0, x1, y1, 'b')
+        pole(x0, y0, x1, y0, 'j')
+        pole(x0, y0, x0, y1, 'j')
+    pole(9, 14, 13, 16, 'm')
+    for x, y in ((11, 10), (11, 11), (12, 20), (12, 21), (11, 23), (11, 24), (11, 25), (5, 15), (6, 15), (16, 16), (17, 16)):  # słoje
+        r[y][x] = 'b'
+    r[28][9] = r[28][13] = r[17][3] = r[17][19] = r[13][19] = 'd'
+    pole(9, 13, 13, 17, 'z')  # okucie
+    pole(9, 13, 12, 16, 'g')
+    pole(9, 13, 11, 13, 'G')
+    pole(9, 13, 9, 15, 'G')
+    r[15][11] = 'o'
+    pole(10, 7, 12, 8, 'g')  # uszko
+    r[7][10] = 'G'
+    return pikselami('\n'.join(''.join(x) for x in r))
+
 
 def main():
     for n in ['dobromir', 'dobromir_ranny', 'chaber', 'kupiec_wojciech', 'wilk_basior', 'wilk_siwy', 'wilk_szary', 'wilk_wadera']:
@@ -138,6 +187,7 @@ def main():
     zapisz(czytaj(D / 'misje-wsi/ikony/owies.png'), 'eq/owies.png')  # pokarm Chabra
     for n in ['czop', 'os', 'kolo', 'sakiewka', 'futro', 'kiel', 'proca']:  # rzeczy z zadań wsi (misje-v78.js)
         zapisz(czytaj(D / f'misje-wsi/ikony/{n}.png'), f'eq/{n}.png')
+    zapisz(krzyzyk_dobromira(), 'eq/krzyzyk_dobromira.png')
     t = tunika_ikona(t)
     ys, xs = np.where(t[..., 3] > 0)
     zapisz(t[ys.min():ys.max() + 1, xs.min():xs.max() + 1], 'eq/tunika.png')

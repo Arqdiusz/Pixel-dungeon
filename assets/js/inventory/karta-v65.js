@@ -13,10 +13,10 @@
   const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v);
   const RC = r => 'var(--rar' + Math.max(0, Math.min(4, r || 0)) + ')';
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-  const ROWS = [['hp', 'Życie', ''], ['sta', 'Stamina', ''], ['str', 'Siła', ''], ['parry', 'Parowanie', '%'], ['regen', 'Regeneracja', '']];
-  const RNAME = { hp: 'Życie', sta: 'Stamina', str: 'Siła', parry: 'Parowanie', regen: 'Regen.' };
+  const ROWS = [['hp', 'Życie', ''], ['sta', 'Stamina', ''], ['str', 'Siła', ''], ['kon', 'Koncentracja', ''], ['parry', 'Parowanie', '%'], ['regen', 'Regeneracja', '']];
+  const RNAME = { hp: 'Życie', sta: 'Stamina', str: 'Siła', kon: 'Koncentracja', parry: 'Parowanie', regen: 'Regen.' };
   const UNIT = k => (k === 'parry' ? '%' : '');
-  const SCORE = { str: 2, hp: .5, sta: .5, parry: 1, regen: 1.5 };
+  const SCORE = { str: 2, kon: 2, hp: .5, sta: .5, parry: 1, regen: 1.5 };
   const MIEJSCE = { eq: 'Założone', bag: 'W sakwie', juki: 'W jukach', belt: 'Na pasie', drop: 'Na ziemi' };
   // przedmiot fabularny → zadanie w dzienniku (Zadania.DEF)
   const ZADANIE = { chalice: 'kielich', book: 'kielich', ziola50: 'rodzina' };
@@ -25,6 +25,8 @@
     hp: '<path d="M12 20C5 15 3 11 3 8.2a4.2 4.2 0 0 1 9-1.6 4.2 4.2 0 0 1 9 1.6C21 11 19 15 12 20z"/>',
     sta: '<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>',
     str: '<path d="M4 5h10v6H4z"/><path d="M9 11v10M14 8h5"/>',
+    pas: '<path d="M2 9h20v6H2zM9 7h6v10H9zM12 12h5"/>',
+    kon: '<path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     parry: '<path d="M4 4l16 16M20 4 4 20"/><path d="M4 16l4 4M16 20l4-4"/>',
     regen: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
     lvl: '<path d="M12 2 20 5v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V5z"/>',
@@ -50,7 +52,7 @@
   };
   const eff = it => (it ? (asMaster() || I.lockedLvl(it) ? it.stats : I.eff(it)) : {}) || {};
   function delta(it) { // różnica pojedynczych przedmiotów: nowy − założony (z karą za Siłę)
-    const cur = nosi()[it.slot], a = cur && cur !== it ? eff(cur) : {}, b = eff(it), out = {};
+    const cur = nosi()[I.miejsce(it, nosi())], a = cur && cur !== it ? eff(cur) : {}, b = eff(it), out = {};
     for (const k of I.STAT_ORDER) { const d = (b[k] || 0) - (a[k] || 0); if (d || b[k] || a[k]) out[k] = d; }
     return out;
   }
@@ -61,7 +63,7 @@
     return s;
   }
   const kandydaci = slot => (asMaster() ? [] : [...S.p.bag.map((it, i) => [it, 'bag', i]), ...I.jukiList().map((it, i) => [it, 'juki', i])])
-    .filter(([it]) => gear(it) && it.slot === slot)
+    .filter(([it]) => gear(it) && it.slot === I.rodzajMiejsca(slot))
     .map(x => (x.push(wynik(x[0])), x)).sort((a, b) => b[3] - a[3]);
   const lepszeNa = slot => kandydaci(slot).filter(x => x[3] > .05).length;
 
@@ -98,7 +100,7 @@
   const stopka = it => gear(it) ? `<div class="pk-stopka"><span>${esc(I.info(it).weight || '')}</span><span>${esc(I.info(it).hands || '')}</span></div>` : '';
   // Ile zmienią się cechy bohatera (sumy z totalsWith): tylko to, co się zmienia
   function poZalozeniu(it) {
-    if (!gear(it) || asMaster() || I.lockedLvl(it) || S.p.eq[it.slot] === it) return '';
+    if (!gear(it) || asMaster() || I.lockedLvl(it) || S.p.eq[I.miejsce(it)] === it) return '';
     const t = I.totalsWith(it), zm = ROWS.filter(([k]) => (t.after[k] || 0) !== (t.before[k] || 0));
     if (!zm.length) return '<p class="pk-drob">Po założeniu cechy bez zmian.</p>';
     return `<div class="pk-po"><span class="pk-mini">Po założeniu</span>${zm.map(([k, l, u]) => { const d = t.after[k] - t.before[k]; return `<span class="${d > 0 ? 'up' : 'down'}">${zn(k)}${l} ${t.before[k]}${u} → <b>${t.after[k]}${u}</b></span>`; }).join('')}</div>`;
@@ -125,7 +127,7 @@
       P('Weź', () => I.take(ctx.drop), { p: !(g && wynik(it) > .05) });
     }
     if (g && f === 'eq' && !walka && !asMaster()) {
-      P('Zdejmij', () => I.unwear(it.slot));
+      P('Zdejmij', () => I.unwear(I.miejsce(it)));
     }
     if (it.kind === 'potion') {
       if (f === 'belt') { P('Wypij', () => { const m = I.drink('belt', ctx.idx); if (m) log(m, 'miss'); }, { p: 1, k: 'E' }); P('Do sakwy', () => I.fromBelt(ctx.idx)); }
@@ -187,24 +189,36 @@
     }).join('')}</div>`;
   }
 
+  // Poziom rzeczy; przy zbroi zawsze, bo od niego zależą miejsca przy pasie
+  const poziomTxt = it => it.slot === 'armor' || it.ulep ? ' · poziom ' + I.poziomRzeczy(it) : '';
+  /* Zbroja na tors: ile flaszek i talizmanów mieści się przy pasie (v82) */
+  const przyPasie = (it, cur) => {
+    if (it.slot !== 'armor') return [];
+    const m = I.miejscaPasa(it), c = cur ? I.miejscaPasa(cur) : m;
+    return [['Flaszki', m.flaszki, m.flaszki - c.flaszki], ['Talizmany', m.talizmany, m.talizmany - c.talizmany]];
+  };
+  const uwagaPasa = (it, ctx) => ctx.from === 'eq' && ctx.slot && !I.czynne(ctx.slot, nosi()) ? `<p class="pk-uw no">${Pas53.brak(I.TALIZMANY.indexOf(ctx.slot) + 1)}</p>` : '';
+
   /* ── C: Szuflada ───────────────────────────────────────────────── */
   const obraz = it => (gear(it) ? `<div class="ok-ob" style="--rc:${RC(it.rarity)}">${Grafiki61.gablota(it)}</div>` : ikona(it));
   // Jedna rzecz: obraz, nazwa, cechy ze strzałkami względem `inny`, wymagania
   function artykul(it, inny, gdzie, klucze, por) {
     const g = gear(it), m = g ? I.missStr(it) : 0;
-    const cechy = klucze.map(k => { const d = inny ? (eff(it)[k] || 0) - (eff(inny)[k] || 0) : 0; return `<span><small>${I.STAT[k]}</small><b class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${liczba(it, k)}${Okno74.strzalka(d)}</b></span>`; }).join('');
-    return `<article class="ok-k${por ? ' por' : ''}"><span class="ok-g">${gdzie}</span>${obraz(it)}<div class="ok-t"><h3 class="pk-name" style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h3><small>${rodzaj(it)}${g ? ' · ' + I.RAR5[it.rarity || 0] + (it.cudzy ? ' · <b class="down">cudzy −20%</b>' : it.ulep ? ' · poziom ' + it.ulep : '') : ''}</small>${g ? `<div class="ok-c">${cechy || '<small>Bez premii do cech.</small>'}</div>` : opis(it)}</div>${g && !asMaster() ? `<div class="ok-wym"><small>Wymaga</small><span class="${I.lockedLvl(it) ? 'zle' : ''}">Poziom <b>${it.lvl || 1}</b>${I.lockedLvl(it) ? ` <em>(masz ${S.p.level || 1})</em>` : ''}</span>${it.str ? `<span class="${m ? 'zle' : ''}">Siła <b>${it.str}</b>${m ? ` <em>(masz ${I.baseStr()})</em>` : ''}</span>` : ''}<span class="ok-waga">Waga <b>${esc(info(it).weight || '—').toLowerCase()}</b></span></div>` : ''}</article>`;
+    const cechy = klucze.map(k => { const d = inny ? (eff(it)[k] || 0) - (eff(inny)[k] || 0) : 0; return `<span><small>${I.STAT[k]}</small><b class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${liczba(it, k)}${Okno74.strzalka(d)}</b></span>`; }).join('')
+      + (g ? przyPasie(it, inny).map(([l, n, d]) => `<span><small>${l}</small><b class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${n}${Okno74.strzalka(d)}</b></span>`).join('') : '');
+    return `<article class="ok-k${por ? ' por' : ''}"><span class="ok-g">${gdzie}</span>${obraz(it)}<div class="ok-t"><h3 class="pk-name" style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h3><small>${rodzaj(it)}${g ? ' · ' + I.RAR5[it.rarity || 0] + (it.cudzy ? ' · <b class="down">cudzy −20%</b>' : poziomTxt(it)) : ''}</small>${g ? `<div class="ok-c">${cechy || '<small>Bez premii do cech.</small>'}</div>` : opis(it)}</div>${g && !asMaster() ? `<div class="ok-wym"><small>Wymaga</small><span class="${I.lockedLvl(it) ? 'zle' : ''}">Poziom <b>${it.lvl || 1}</b>${I.lockedLvl(it) ? ` <em>(masz ${S.p.level || 1})</em>` : ''}</span>${it.str ? `<span class="${m ? 'zle' : ''}">Siła <b>${it.str}</b>${m ? ` <em>(masz ${I.baseStr()})</em>` : ''}</span>` : ''}<span class="ok-waga">Waga <b>${esc(info(it).weight || '—').toLowerCase()}</b></span></div>` : ''}</article>`;
   }
   // por = widok „Porównaj”: nowa rzecz i pod nią założona, cechy w tych samych miejscach
   function kartaC(it, ctx, por = false) {
     const d = document.querySelector('dialog#dialog[open]');
     if (!d) return;
     zamknijSzuflade(false);
-    const g = gear(it), zal = g ? nosi()[it.slot] : null, cur = ctx.from !== 'eq' && !asMaster() && zal && zal !== it ? zal : null;
+    const g = gear(it), zal = g ? nosi()[I.miejsce(it, nosi())] : null, cur = ctx.from !== 'eq' && !asMaster() && zal && zal !== it ? zal : null;
     const klucze = g ? I.STAT_ORDER.filter(x => (it.stats && it.stats[x]) || (cur && eff(cur)[x])) : [];
     sheet = el('section', 'pkc ok-sz', `${por ? '' : `<button class="pkc-x" aria-label="Zamknij">${zn('no')}</button>`}
 ${artykul(it, cur, MIEJSCE[ctx.from] || (g ? 'Rynsztunek' : 'Przedmiot'), klucze, por)}${por ? artykul(cur, null, 'Założone', klucze, true) : ''}
 ${g && !por ? (wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0] : ''}
+${g && !por ? uwagaPasa(it, ctx) : ''}
 ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
 <p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">${por ? 'Wróć' : 'Więcej'}</button>${cur && !por ? '<button class="b40 pkc-por">Porównaj</button>' : ''}</div>${por ? '' : '<div class="ok-male"></div>'}`);
     d.append(sheet);
@@ -215,7 +229,7 @@ ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
     podepnij(sheet, it, ctx, por);
     // podświetl miejsce, w które trafi przedmiot, i pokaż zmianę na pasku cech
     if (ctx.key) { const t = d.querySelector(`.t40[data-k="${ctx.key}"]`); if (t) t.classList.add('pk-wyb'); }
-    if (g) { const f = d.querySelector(`.fr40[data-slot="${it.slot}"]`); if (f) f.classList.add('pk-cel'); }
+    if (g) { const f = d.querySelector(`.fr40[data-slot="${ctx.slot || I.miejsce(it, nosi())}"]`); if (f) f.classList.add('pk-cel'); }
     pasek(d, g && !asMaster() && ctx.from !== 'eq' && !I.lockedLvl(it) ? it : null);
     d.classList.add('pk-zszuf');
     ustawSzuflade(d);
@@ -223,15 +237,17 @@ ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
   let pkp = null;
   /* ── C: pełna karta przedmiotu („Więcej”): duży obraz, cechy, porównanie; zakładki zostają widoczne ── */
   const linia = t => `<p class="pkp-lin"><span>${t}</span><i></i></p>`;
+  // Wielkość obrazu według rzeczy: zbroja i broń wypełniają kartę i zanikają pod opisem, hełm jest średni, jabłko małe.
+  const WIELKOSC = { weapon: 'skos', armor: 'duza', left: 'tarcza', helm: 'srednia', gloves: 'srednia', boots: 'srednia', podreczna: 'srednia' };
   function obrazDuzy(it) {
     const bron = gear(it) && it.slot === 'weapon';
-    return `<div class="pkp-art${bron ? ' skos' : ''}" style="--rc:${RC(it.rarity)}"><div class="pkp-blask"></div><div class="pkp-obr">${C.itemSVG(it, bron ? 'slot' : 'tile')}</div></div>`;
+    return `<div class="pkp-art ${(gear(it) && WIELKOSC[it.slot]) || 'mala'}" style="--rc:${RC(it.rarity)}"><div class="pkp-blask"></div><div class="pkp-obr">${C.itemSVG(it, bron ? 'slot' : 'tile')}</div></div>`;
   }
   function sekcjaCechy(it, ctx) {
     if (gear(it)) {
-      const e = eff(it), d = delta(it), cur = nosi()[it.slot], por = ctx.from !== 'eq' && cur && cur !== it && !asMaster();
+      const e = eff(it), d = delta(it), cur = nosi()[I.miejsce(it, nosi())], por = ctx.from !== 'eq' && cur && cur !== it && !asMaster();
       const keys = I.STAT_ORDER.filter(k => it.stats[k] || (por && d[k]));
-      return `<section><h4>Cechy${por ? ` <small>względem: ${esc(cur.name)}</small>` : ''}</h4><dl class="pkp-dl">${keys.map(k => `<dt>${zn(k)}${I.STAT[k]}</dt><dd><b>${it.stats[k] ? sgn(e[k] || 0) + UNIT(k) : '—'}</b>${por && d[k] ? `<em class="${d[k] > 0 ? 'up' : 'down'}">${sgn(d[k])}</em>` : ''}</dd>`).join('')}${it.pots ? `<dt>Mikstury</dt><dd><b>${it.pots}</b></dd>` : ''}</dl>${!keys.length ? '<p class="pk-drob">Bez premii do cech.</p>' : ''}</section>`;
+      return `<section><h4>Cechy${por ? ` <small>względem: ${esc(cur.name)}</small>` : ''}</h4><dl class="pkp-dl">${keys.map(k => `<dt>${zn(k)}${I.STAT[k]}</dt><dd><b>${it.stats[k] ? sgn(e[k] || 0) + UNIT(k) : '—'}</b>${por && d[k] ? `<em class="${d[k] > 0 ? 'up' : 'down'}">${sgn(d[k])}</em>` : ''}</dd>`).join('')}${przyPasie(it, por ? cur : null).map(([l, n, r]) => `<dt>${zn('pas')}${l}</dt><dd><b>${n}</b>${r ? `<em class="${r > 0 ? 'up' : 'down'}">${sgn(r)}</em>` : ''}</dd>`).join('')}</dl>${uwagaPasa(it, ctx)}${!keys.length ? '<p class="pk-drob">Bez premii do cech.</p>' : ''}</section>`;
     }
     if (it.kind === 'potion') return `<section><h4>Działanie</h4><dl class="pkp-dl"><dt>${zn(it.potion === 'sta' ? 'sta' : 'hp')}${it.potion === 'sta' ? 'Stamina' : it.potion === 'hp' ? 'Życie' : 'Moc'}</dt><dd><b>+${I.POTGAIN[it.potion]}</b></dd></dl></section>`;
     if (it.kind === 'food') return `<section><h4>Działanie</h4><p class="pk-drob">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : I.FOOD[it.food][1])}</p></section>`;
@@ -253,7 +269,7 @@ ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
     const wym = g ? `<div class="pkp-wym">${asMaster() ? '' : `<h4>Wymagania</h4>${wymagania(it).replace(/<p class="pk-uw[\s\S]*$/, '')}`}<h4>Waga</h4><p>${esc(inf.weight || '—')}${inf.hands ? ' · ' + esc(inf.hands) : ''}</p></div>`
       : `<div class="pkp-wym"><h4>Ilość</h4><p>${it.qty || 1}${it.kind === 'food' || it.kind === 'potion' || it.kind === 'mat' ? ' <small>(stos do ' + I.STACK + ')</small>' : ''}</p><h4>Miejsce</h4><p>${MIEJSCE[ctx.from] || '—'}</p></div>`;
     const ops = g ? `<p class="pk-op">${esc(inf.desc)}</p>${inf.roll ? `<p class="pk-drob">${esc(inf.roll)}.</p>` : ''}${inf.src ? `<p class="pk-drob"><b>Skąd:</b> ${esc(inf.src)}</p>` : ''}` : it.kind === 'food' ? `<p class="pk-op">${esc(I.FOOD[it.food][1])}</p>` : opis(it);
-    pkp = el('section', 'pkp', `<header class="pkp-h"><h2 style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h2>${linia(rodzaj(it))}${g ? linia(`<b style="color:${RC(it.rarity)}">${I.RAR5[it.rarity || 0]}</b>${it.cudzy ? ' · <b class="down">cudzy −20%</b>' : it.ulep ? ' · poziom ' + it.ulep : ''}`) : linia(MIEJSCE[ctx.from] || '')}</header>
+    pkp = el('section', 'pkp', `<header class="pkp-h"><h2 style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h2>${linia(rodzaj(it))}${g ? linia(`<b style="color:${RC(it.rarity)}">${I.RAR5[it.rarity || 0]}</b>${it.cudzy ? ' · <b class="down">cudzy −20%</b>' : poziomTxt(it)}`) : linia(MIEJSCE[ctx.from] || '')}</header>
 ${wym}${obrazDuzy(it)}
 <div class="pkp-sek">${sekcjaCechy(it, ctx)}${sekcjaPor(it, ctx)}<section class="pkp-opis"><h4>Opis</h4>${ops}</section>${g && !asMaster() && I.setOf(it).length ? `<section><h4>Zestaw</h4>${zestaw(it)}</section>` : ''}${g && !asMaster() && (I.lockedLvl(it) || I.missStr(it)) ? `<section>${(wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0]}</section>` : ''}</div>
 <p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">${ctx.host ? 'Wróć' : 'Mniej'}</button></div>`);
@@ -291,6 +307,12 @@ ${wym}${obrazDuzy(it)}
     teraz = [it, ctx];
     return kartaC(it, ctx);
   }
+  // X okna przy otwartej karcie „Więcej” zamyka tylko kartę i wraca do Ekwipunku (w worku: do worka)
+  document.addEventListener('click', e => {
+    if (!pkp || !e.target.closest('#closeDialog, .x39')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (pkp.closest('dialog#dialog')) zamknijSzuflade(); else zamknijPelna();
+  }, true);
   document.addEventListener('keydown', e => {
     if (!teraz || e.target.closest('input,textarea')) return;
     const box = pkp || sheet;
@@ -320,7 +342,7 @@ ${wym}${obrazDuzy(it)}
   function pasek(d, it) {
     let p = d.querySelector('.pk-pasek');
     if (!p) return;
-    const a = hero(), teraz = () => ({ hp: total('hp', a), sta: total('sta', a), str: total('str', a), regen: total('regen', a), parry: parryChance(a) });
+    const a = hero(), teraz = () => ({ hp: total('hp', a), sta: total('sta', a), str: total('str', a), kon: koncentracja(a), regen: total('regen', a), parry: parryChance(a) });
     const t = asMaster() ? { before: teraz(), after: teraz() } : I.totalsWith(it || null);
     p.innerHTML = ROWS.map(([k, l, u]) => { const a = t.before[k] || 0, b = t.after[k] || 0, dd = b - a; return `<span class="${dd > 0 ? 'up' : dd < 0 ? 'down' : ''}" title="${l}"><small>${RNAME[k]}</small><b>${it && dd ? `${b}${u}${Okno74.strzalka(dd)}` : a + u}</b></span>`; }).join('');
     p.classList.toggle('podglad', !!it);

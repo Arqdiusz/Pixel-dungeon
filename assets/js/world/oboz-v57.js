@@ -53,15 +53,14 @@
 
   // Łyki w pasie po odpoczynku (mikstury-v53: napelnij(pelne) dla godzin > 0, poza rolą rycerza).
   function lykiPo(tryb, godziny) {
-    const K = window.Mikstury53, b = S.p.eq && S.p.eq.belt, pots = (b && b.pots) || 0;
-    if (!K || !pots || asMaster()) return null;
-    const z = K.P(), boost = pots >= 3, sloty = [['hp', z.hp], ['sta', z.sta]];
-    if (z.boost) sloty.push([z.boost.k, z.boost]);
+    const K = window.Mikstury53;
+    if (!K || asMaster()) return null;
+    const z = K.P(), sloty = [['hp', z.hp], ['sta', z.sta]];
+    if (z.boost && K.jestTrzecia()) sloty.push([z.boost.k, z.boost]);
     const pelne = tryb === 'nocleg' || (tryb === 'pelna' && godziny >= 6);
     const dolej = godziny > 0 && tryb !== 'drzemka';
     let przed = 0, po = 0, max = 0;
     for (const [k, f] of sloty) {
-      if (k !== 'hp' && k !== 'sta' && !boost) continue;
       const m = K.maxL(k, f.q);
       przed += f.l;
       po += !dolej ? f.l : pelne ? m : Math.min(m, f.l + 1);
