@@ -16,6 +16,22 @@
   const SPRZEDAZ_DOBROMIRA = -3; // liczba tymczasowa, do ustalenia razem z handlem
 
   const DEF = {
+    // Pierwszy wpis po prologu (v78.1): ostatnia wola Dobromira. Kończy go pierwsza rozmowa z księdzem
+    // (S.quest.discovered ustawia tylko priestDialog i jego nakładki). Stary zapis z odbytą już rozmową,
+    // ale bez wpisu w dzienniku: zadanie zostaje ukryte (null), żeby nie pojawiało się po fakcie.
+    wola: {
+      tytul: 'Ostatnia wola', kto: 'Pan Dobromir', gdzie: 'Brzeziny, kościół', slawa: 0,
+      etap: st => {
+        if (!st.prologue || !st.prologue.done) return null;
+        const z = st.zadania && st.zadania.wola;
+        if (st.quest && st.quest.discovered) return z ? 'koniec' : null;
+        return 'idz';
+      },
+      etapy: {
+        idz: { t: 'Idź do księdza Mateusza w Brzezinach.', wpis: 'Umierający Dobromir kazał Ci nauczyć się liter, żebyś przeczytał imiona z jego księgi. W Brzezinach jest kościół, a ksiądz zna litery.', znak: 'village' },
+        koniec: { t: 'Dotarłeś do księdza Mateusza.', wpis: 'Dotarłeś do kościoła w Brzezinach. Z pomocą księdza Mateusza przeczytasz księgę mistrza.', koniec: true }
+      }
+    },
     kielich: {
       tytul: 'Kielich i księga', kto: 'Ksiądz Mateusz', gdzie: 'Brzeziny, kościół', slawa: 5,
       etap: st => st.quest && (st.quest.discovered ? st.quest.stage : null),

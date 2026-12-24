@@ -445,7 +445,7 @@ function resumeScene() {
         para(d, 'Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.');
         para(
           d,
-          'Zapamiętany wróg: Brunon Żelazny. To on później pojawi się w sprawie skradzionego kielicha.',
+          'Zapamiętany wróg: Brunon Żelazny. Jeszcze się spotkacie.',
           'fine',
         );
         progress('Przejmij giermka', () => finishScene(true));

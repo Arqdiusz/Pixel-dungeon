@@ -405,7 +405,8 @@ def run():
             f.evaluate("closeDialog(); S.meals.sat = 0; S.meals.last = null; forceFullRecovery(); render()")
 
             # 8d. Chaber w obozie: karmienie idzie przez Chaber69
-            f.evaluate("Items40.addFood('fruit', 1); S.p.horse.power = 5; S.karma69 = null; panel('camp')")
+            # Chaber musi być przy giermku: wcześniejsze kroki czasem zostawiają go pieszo z koniem daleko (test był niestabilny).
+            f.evaluate("Items40.addFood('fruit', 1); S.p.horse.power = 5; S.karma69 = null; S.p.mounted = true; syncHorse(); panel('camp')")
             f.click("#dialogBody [data-zak='c']")
             f.click("#dialogBody [data-pasza='fruit']")
             page.wait_for_timeout(100)
