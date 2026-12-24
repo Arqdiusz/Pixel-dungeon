@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v83.1)
+## Status (v84.0)
+v84.0 (`wiatr-v84.js`, zbiór w `kraina-v58.js` i `village-v41.js`): podmuchy wiatru w trawie, kwiatach i koronach drzew (wycinki obrazu terenu przesunięte o 1–2 px), szum pojedynczego drzewa, stadka ptaków z cieniem i liście na płótnie `#niebo84` nad planszą; Opcje → Mapa → Wiatr i ptaki (`Ustawienia.zycieMapy`). Do zrobienia: ocena Arka (siła i częstość podmuchów, ptaki).
 v83.1 (`lupy-v82.js`, `items-v40.js`): łup po zwierzętach leży w małym worku (`drop.zwierz`).
 v83.0 (`zasadzka-v83.js`, `baner-v83.js`): wejście zasadzki (poszarpany baner z portretami napastników, drżenie, błysk, wrogowie wbiegają) przy wilkach, Brunonie, napadzie na obóz i dziku Stacha; naprawiony „Zamach” w lekcji Dobromira (blokada lekcji przepuszcza przycisk `.tutorial` z paska akcji).
 v82.0 (`dobromir-v62.js`, `mikstury-v53.js`, `rycerz-v47.js`, `items-v40.js`): Koncentracja (`kon`) jako cecha rzeczy i na pasku Ekwipunku, Dobromir z Koncentracją 8, własnymi flaszkami (`S.master.pas53`) i krzyżykiem; miejsca przy pasie zależą od poziomu torsu (`Items40.miejscaPasa`: 2 flaszki + 1 talizman, 3 + 2, 3 + 3; zbroja Dobromira = 3, Kaftan z Basiora = 2; klucze `talizman`, `talizman2`, `talizman3`), pasa jako rzeczy nie ma; Krzyżyk Pana Dobromira dla Zbyszka (`S.flags.krzyzyk82`). Karta „Więcej”: X wraca do Ekwipunku, wielkość obrazu z `WIELKOSC` w `karta-v65.js`; w Postaci belka cech (`.ok-belka`) i pasek „Koń”.
