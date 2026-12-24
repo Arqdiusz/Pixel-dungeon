@@ -11,6 +11,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v80.0 — Mapa świata w jednej skali, zdarzenia i zadania Dobromira ✅
+
+**Data:** 2026-12-24
+
+- **Mapa świata:** jedna przewijana mapa w stałej skali. Widać to, co bohater już widział; reszta jest szara. Nazwy mają tylko krainy, w których bohater był; cel zadania ma nazwę także w szarym. W prologu nie jest już pusta.
+- **Mapa lokalna:** legenda i lista zadań leżą pod mapą i nie zasłaniają terenu.
+- **Prolog:** dziennik i sława należą do Dobromira („Sędziwy rycerz”). Zadanie: „Droga do Brzezin”. Po śmierci Dobromira jego wpisy znikają z dziennika.
+- **Zdarzenia:** „Wilki przy trakcie”, „Rana po Basiorze” i „Rozbity wóz” nie stoją na liście zadań. Po zakończeniu trafiają do „Ukończonych”, do osobnej grupy „Zdarzenia”.
+
+---
+
 ## v79.0 — Trzy drugie zadania: Anna, Radosz i Bartosz ✅
 
 **Data:** 2026-12-24

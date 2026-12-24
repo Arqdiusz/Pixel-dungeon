@@ -2,7 +2,9 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v79.0)
+## Status (v80.0)
+v80.0 (`mapa-v64.js`, `zadania-v49.js`): mapa świata w jednej stałej skali (położenie krain w `SWIAT`, nieznane szare), legenda i zadania pod mapą, w prologu dziennik i sława Dobromira (zadania z `prolog: true`; wpisy z `impuls: true` to zdarzenia, widoczne dopiero w „Ukończonych”).
+
 v79.0 (`sznur-v79.js`, `list-v79.js`, `mis-v79.js`): drugie zadania z `design/MISJE-WSI.md` 12.3 dla Anny („Ktoś kradnie ze sznura”, przybłęda Mila), Radosza („List do zamku”, termin doba) i Bartosza („Niedźwiedź nie winien”, kłusownicy w lesie, niedźwiedź do ubicia albo zostawienia). Zostały drugie zadania Stacha, Rocha, Marty i Gniewosza. Mila ma ogólny portret dziewczyny, tymczasowy.
 v78.0 (`misje-v78.js` i sześć plików zadań `*-v78.js`): „Koło stoi” z owsem dla Chabra, „Ule Marty”, „Barwnik Anny”, „Dłużnik Bogdana”, „Wóz Wojciecha” i „Wilcza jama”, proca jako broń podręczna. Zadania M1–M12 z `design/MISJE-WSI.md` są komplet; zostały drugie zadania tych samych osób (sekcja 12.3). Próbne walki w sprzęcie startowym: dwa wilki przy wozie 1. poziom 41%, 2. poziom 79%; Basior z dwoma młodymi 2. poziom 26%, 3. poziom 68%, 4. poziom 91%. Portrety Rocha i Siemka tymczasowe. Talizman z kła jest pierścieniem, bo talizmany nie mają miejsca w Ekwipunku.
 v77.0 (`walka-v77.js`): walka czytelniejsza bez zmian zasad: przybliżenie w walce (8 pól, bliski zoom 6), cios w fazach (zamach, wypad, błysk, odrzut, powrót) 1,1 s zamiast 1,9 s, liczby z odbiciem i kolorem (złote zadane, czerwone otrzymane), kurz/iskry/unik, pokonani blakną, jasny ubytek na pasku wroga, plakietka „szansa · obrażenia” przy celu, dotknięcie planszy ×3, Opcje → Walka (Tempo, Liczby proste/szczegółowe z rzutem i mnożnikami). Dane rzutu w klatkach (`info` w celach z `combat.js`).
