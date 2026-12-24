@@ -2,9 +2,9 @@
  *
  * Mapa lokalna: prawdziwy teren krainy pomniejszony 4 razy (V41.ground + budynki, KR.kraina(id).bake()), mgła nad
  *   nieodkrytym terenem, podpisy budynków, znaczniki jak nad NPC (Ruch59.status: nowe / zadanie / usluga), wyjścia,
- *   cele zadań; wyjście prowadzące do celu w innej krainie ma żółtą obwódkę. Legenda w rogu mapy (dotknięcie ukrywa grupę).
- * Świat: krainy jako wyspy z ich terenu (1/16) połączone drogami, odwiedzone w kolorze, znane z rozmów w sepii.
- *   Zadania: panel na mapie świata (w pionie zwijany od dołu, w poziomie kolumna obok mapy); wszystkie wiersze zwinięte,
+ *   cele zadań; wyjście prowadzące do celu w innej krainie ma żółtą obwódkę. Legenda pod mapą (dotknięcie ukrywa grupę).
+ * Świat (v79): jedna przewijana mapa w stałej skali; widziany teren w kolorze, nieznane całkiem szare, nazwy tylko
+ *   krain znanych i celów zadań. Zadania: panel pod mapą (w poziomie kolumna obok); wszystkie wiersze zwinięte,
  *   rozwija się tylko dotknięty albo ten, do którego przeszło się ze znacznika.
  * Cel zadania jako punkt: etap.cel = { map, x, y } (opcjonalnie), inaczej NPC z Ruch59.AKTYWNI pasujący do tekstu etapu
  *   na mapie z etap.znak, dla kielicha Brunon w lesie; bez punktu znacznik stoi na wyspie krainy.
@@ -14,9 +14,9 @@
   'use strict';
   const T = 32;
   const NAZWY_B = { church: 'Kościół', inn: 'Karczma', smithy: 'Kuźnia', bath: 'Łaźnia', stable: 'Stajnia', zielarka: 'Zielarka', barn: 'Stodoła' };
-  // Układ wysp na mapie świata (współrzędne środka w polu 384×440); nowe krainy bez wpisu: z siatki REGIONS.
-  const WYSPY = { road1: [56, 300], road3: [142, 270], village: [234, 272], forest: [140, 162], tower: [156, 54], mill: [328, 240], meadow: [240, 384], capital: [262, 150] };
-  const SW = 384, SH = 440, SKALA_W = 1.7;
+  // Mapa świata w kaflach: położenie krain jak w terenie, jedna skala (SKALA px na kafel, PX w obrazie).
+  const SWIAT = { road1: [2, 107], road3: [60, 107], village: [110, 102], forest: [62, 57], tower: [62, 7], capital: [128, 52], mill: [160, 113], meadow: [96, 152] };
+  const SW = 224, SH = 202, SKALA = 2, PX = 4;
 
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -64,7 +64,7 @@
     let r = null;
     try {
       const src = pelny(id);
-      if (src) { const lok = bezPustki(pomniejsz(src, 4)); r = { lok, wys: pomniejsz(lok, 4) }; }
+      if (src) { const lok = bezPustki(pomniejsz(src, 4)); r = { lok }; }
     } catch (e) { console.warn('[mapa64] teren', id, e); }
     cache.set(k, r);
     return r;
@@ -214,14 +214,14 @@
     const kon = S.p.horse;
     if (kon && kon.map === id && !mounted()) { const p = el('span', 'mp64Kropka kon'); p.title = 'Chaber'; p.style.left = proc(kon.x, m.w); p.style.top = proc(kon.y, m.h); warstwa.append(p); }
     if (tu) { const a = hero(), ty = el('span', 'mp64Ty'); ty.title = 'Ty'; ty.style.left = proc(a.x, m.w); ty.style.top = proc(a.y, m.h); warstwa.append(ty); }
-    box.append(legenda([['nowe', 'Nowe'], ['toku', 'W toku'], ['usl', 'Usługi'], ['lud', 'Ludzie'], ['wyj', 'Wyjścia'], ['nazwy', 'Nazwy']]));
     if (ST.otwarte) warstwa.querySelectorAll('.mp64Pin').forEach(p => { if (p.dataset.zad === ST.otwarte) p.classList.add('sel'); });
     root.append(box);
+    root.append(legenda([['nowe', 'Nowe'], ['toku', 'W toku'], ['usl', 'Usługi'], ['lud', 'Ludzie'], ['wyj', 'Wyjścia'], ['nazwy', 'Nazwy']]));
     kartaEl = el('div', 'mp64Karta'); bok.append(kartaEl);
     pokazKarte();
     const tutaj = akt.filter(q => q.cel && q.cel.region === id);
     const lista = listaZadan(tutaj, 'Zadania w tej krainie', 'local');
-    if (poziomo()) bok.append(lista); else box.append(lista);
+    (poziomo() ? bok : root).append(lista);
   }
   function legenda(lista) {
     const l = el('div', 'mp64Leg');
@@ -237,95 +237,121 @@
     const k = kartaEl; if (!k) return;
     k.replaceChildren();
     const w = ST.wybor;
-    if (!w) { k.append(el('p', 'mp64Hint', 'Dotknij znacznika, aby zobaczyć opis. Legenda w rogu mapy ukrywa i pokazuje znaczniki.')); return; }
+    if (!w) { k.append(el('p', 'mp64Hint', 'Dotknij znacznika, aby zobaczyć opis. Legenda pod mapą ukrywa i pokazuje znaczniki.')); return; }
     k.append(el('div', 'mp64KartaTop', `<b>${esc(w.n)}</b><span style="color:var(${w.kol})">${esc(w.tag)}</span>`));
     k.append(el('p', '', esc(w.t)));
     const rz = el('div', 'mp64Btns');
     if (w.zad) { const b = el('button', 'b40 p', 'Pokaż zadanie'); b.type = 'button'; b.onclick = () => { ST.otwarte = w.zad; ST.kotwica = w.zad; ST.zw.local = false; ST.wybor = null; rysuj(); }; rz.append(b); }
-    if (w.wyjscie) { const b = el('button', 'b40', 'Pokaż na mapie świata'); b.type = 'button'; b.onclick = () => { mapTab = 'world'; ST.wyspa = w.wyjscie; ST.wybor = null; rysuj(); }; rz.append(b); }
+    if (w.wyjscie) { const b = el('button', 'b40', 'Pokaż na mapie świata'); b.type = 'button'; b.onclick = () => { mapTab = 'world'; ST.wyspa = w.wyjscie; ST.wybor = null; ST.sc = null; rysuj(); }; rz.append(b); }
     if (rz.children.length) k.append(rz);
   }
 
-  /* ── Świat: wyspy krain ─────────────────────────────────────────────── */
-  function pozycja(id) {
-    if (WYSPY[id]) return WYSPY[id];
-    const r = REGIONS[id] || { x: 0, y: 0 };
-    return [r.x * 96 + 48, r.y * 110 + 55];
+  /* ── Świat: jedna mapa w stałej skali (v79) ─────────────────────────── */
+  // Gdzie leży lewy górny róg krainy w kaflach świata; nowa kraina bez wpisu: z siatki REGIONS.
+  const rog = id => SWIAT[id] || [((REGIONS[id] && REGIONS[id].x) || 0) * 56, ((REGIONS[id] && REGIONS[id].y) || 0) * 50];
+  const srodek = id => { const m = S.maps[id], [x, y] = rog(id); return [x + (m ? m.w : 48) / 2, y + (m ? m.h : 34) / 2]; };
+  const pktSwiata = (id, x, y) => { const [ox, oy] = rog(id); return x == null ? srodek(id) : [ox + x + .5, oy + y + .5]; };
+  const znana = id => id === S.map || !!(S.world.visited[id] || S.world.known[id] || (S.world.explored && S.world.explored[id] && S.world.explored[id].some(Boolean)));
+  // Kraina wycięta do tego, co widziane: pod terenem pustka, reszta przezroczysta (spod spodu szarość).
+  function widziane(id) {
+    const m = S.maps[id], img = m && obrazy(id);
+    if (!img) return null;
+    const c = document.createElement('canvas'); c.width = m.w * PX; c.height = m.h * PX;
+    const g = c.getContext('2d'), b = maska(id);
+    g.fillStyle = Kolor('--zk-pan2');
+    if (!b) g.fillRect(0, 0, c.width, c.height);
+    else {
+      g.filter = 'blur(2px)';
+      g.beginPath();
+      for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (b[y * m.w + x]) g.rect(x * PX - 1, y * PX - 1, PX + 2, PX + 2);
+      g.fill(); g.filter = 'none';
+    }
+    g.globalCompositeOperation = 'source-atop'; g.imageSmoothingQuality = 'high';
+    g.drawImage(img.lok, 0, 0, c.width, c.height);
+    return c;
   }
-  function rozmiar(id) { const m = S.maps[id]; return m ? [m.w * SKALA_W, m.h * SKALA_W] : [90, 60]; }
   function swiat(root, bok) {
     const akt = aktywne();
-    const info = el('div', 'mp64Info', `<span>Jesteś: <b>${esc(nazwaKrainy(S.map === '_camp' ? (S.campSession && S.campSession.map) || 'village' : S.map))}</b> · ${esc(timeText())}</span>`);
-    root.append(info);
-    const box = el('div', 'mp64Mapa mp64Swiat');
-    const svg = `<svg class="mp64Drogi" viewBox="0 0 ${SW} ${SH}" aria-hidden="true">`;
-    const znane = id => S.world.visited[id] || S.world.known[id];
-    const ids = Object.keys(REGIONS);
+    const tuId = S.map === '_camp' ? (S.campSession && S.campSession.map) || 'village' : S.map;
+    root.append(el('div', 'mp64Info', `<span>Jesteś: <b>${esc(nazwaKrainy(tuId))}</b> · ${esc(timeText())}</span>`));
+    const box = el('div', 'mp64Mapa mp64Swiat'), pole = el('div', 'mp64Pole');
+    pole.style.width = SW * SKALA + 'px'; pole.style.height = SH * SKALA + 'px';
+    box.append(pole);
+    const cv = el('canvas', 'mp64Teren'); cv.width = SW * PX; cv.height = SH * PX; cv.setAttribute('aria-hidden', 'true');
+    const g = cv.getContext('2d');
+    const ids = Object.keys(REGIONS), celem = id => akt.some(q => q.cel && q.cel.region === id);
+    for (const id of ids) {
+      if (!znana(id)) continue;
+      const c = widziane(id), [x, y] = rog(id);
+      if (c) g.drawImage(c, x * PX, y * PX);
+    }
+    pole.append(cv);
+    // połączenia między znanymi krainami i trasa do celu wybranego zadania
     let drogi = '', bylo = new Set();
     for (const id of ids) for (const e of ((S.maps[id] && S.maps[id].exits) || [])) {
-      if (!e.to || !REGIONS[e.to]) continue;
+      if (!e.to || !REGIONS[e.to] || !S.maps[e.to]) continue;
       const k = [id, e.to].sort().join('-'); if (bylo.has(k)) continue; bylo.add(k);
-      if (!(znane(id) && znane(e.to)) && !(znane(id) && REGIONS[e.to].locked)) continue;
-      const [x1, y1] = pozycja(id), [x2, y2] = pozycja(e.to);
-      drogi += `<path d="M${x1} ${y1}L${x2} ${y2}" class="${REGIONS[e.to].locked || REGIONS[id].locked ? 'zamk' : ''}"/>`;
+      if (!(znana(id) && (znana(e.to) || celem(e.to)))) continue;
+      const [x1, y1] = pktSwiata(id, e.x, e.y), [x2, y2] = pktSwiata(e.to, e.tx, e.ty);
+      drogi += `<path d="M${x1} ${y1}L${x2} ${y2}"/>`;
     }
-    // trasa do celu wybranego zadania
-    let trasa = '';
     const wyb = akt.find(q => q.id === ST.otwarte);
-    if (wyb && wyb.cel) {
-      const tu = S.map === '_camp' ? null : S.map, d = tu && droga(tu, wyb.cel.region);
-      if (d && d.length > 1) trasa = `<path class="trasa" d="${d.map((r, i) => (i ? 'L' : 'M') + pozycja(r).join(' ')).join('')}"/>`;
+    if (wyb && wyb.cel && S.map !== '_camp') {
+      const d = droga(S.map, wyb.cel.region);
+      if (d && d.length > 1) { const a = hero(); drogi += `<path class="trasa" d="M${pktSwiata(S.map, a.x, a.y).join(' ')}${d.slice(1).map(r => 'L' + srodek(r).join(' ')).join('')}"/>`; }
     }
-    box.insertAdjacentHTML('beforeend', svg + drogi + trasa + `<g class="roza" transform="translate(350 30)"><path d="M0-20L5-5 0 0-5-5Z"/><path d="M0 20L5 5 0 0-5 5Z" opacity=".5"/><path d="M-20 0L-5-5 0 0-5 5Z" opacity=".5"/><path d="M20 0L5-5 0 0 5 5Z" opacity=".5"/></g></svg>`);
-    const warstwa = el('div', 'mp64Warstwa'); box.append(warstwa);
-    const P = (x, y) => [(x / SW * 100).toFixed(2) + '%', (y / SH * 100).toFixed(2) + '%'];
+    pole.insertAdjacentHTML('beforeend', `<svg class="mp64Drogi" viewBox="0 0 ${SW} ${SH}" aria-hidden="true">${drogi}</svg>`);
+    const warstwa = el('div', 'mp64Warstwa'); pole.append(warstwa);
+    const ustaw = (e, x, y) => { e.style.left = (x / SW * 100) + '%'; e.style.top = (y / SH * 100) + '%'; };
+    // nazwy: tylko krainy znane i cele zadań; nieznane zostają szare bez śladu
     for (const id of ids) {
-      const r = REGIONS[id], [cx, cy] = pozycja(id), [w, h] = rozmiar(id), byl = S.world.visited[id], zna = znane(id);
-      if (r.locked || !zna) { // zarys: zamknięte albo nieodkryte sąsiedztwo
-        if (!r.locked && !akt.some(q => q.cel && q.cel.region === id) && !ids.some(o => znane(o) && sasiedzi(o).some(e => e.to === id))) continue;
-        const celem = akt.some(q => q.cel && q.cel.region === id);
-        const z = el('div', 'mp64Zarys', r.locked ? 'Zamknięte' : celem ? esc(r.name) : '?'); z.title = r.locked ? r.name + ': zamknięte' : celem ? r.name : 'Nieodkryte';
-        const [l, t] = P(cx, cy); z.style.left = l; z.style.top = t; z.style.width = (Math.min(w, 96) / SW * 100) + '%'; z.style.height = (Math.min(h, 62) / SH * 100) + '%';
-        warstwa.append(z); continue;
-      }
-      const b = el('button', 'mp64Wyspa' + (byl ? '' : ' znana') + (ST.wyspa === id ? ' sel' : ''));
-      b.type = 'button'; b.setAttribute('aria-label', r.name);
-      const [l, t] = P(cx, cy); b.style.left = l; b.style.top = t; b.style.width = (w / SW * 100) + '%'; b.style.height = (h / SH * 100) + '%';
-      const im = obrazy(id);
-      if (im) { const c = el('canvas'); c.width = im.wys.width; c.height = im.wys.height; c.getContext('2d').drawImage(im.wys, 0, 0); b.append(c); }
-      else b.classList.add('pusta');
-      b.append(el('span', 'mp64WNazwa', esc(r.name)));
+      if (!znana(id) && !celem(id)) continue;
+      const b = el('button', 'mp64WNazwa' + (ST.wyspa === id ? ' sel' : ''), esc(REGIONS[id].name));
+      b.type = 'button';
+      const [x] = srodek(id), [, y] = rog(id);
+      ustaw(b, x, znana(id) ? y - 7 : srodek(id)[1] + 11);
       b.onclick = () => { ST.wyspa = ST.wyspa === id ? null : id; rysuj(); };
       warstwa.append(b);
-      if (id === S.map) { const a = hero(), m = S.maps[id], ty = el('span', 'mp64Ty'); ty.style.left = `calc(${l} + ${((a.x + .5) / m.w - .5) * w / SW * 100}%)`; ty.style.top = `calc(${t} + ${((a.y + .5) / m.h - .5) * h / SH * 100}%)`; warstwa.append(ty); }
     }
-    // numerowane cele zadań na wyspach
+    if (S.map !== '_camp' && S.maps[S.map]) { const a = hero(), ty = el('span', 'mp64Ty'); ty.title = 'Ty'; ustaw(ty, ...pktSwiata(S.map, a.x, a.y)); warstwa.append(ty); }
+    // numerowane cele zadań
+    const zajete = {};
     for (const q of akt) {
       const c = q.cel; if (!c || !REGIONS[c.region]) continue;
-      const [cx, cy] = pozycja(c.region), [w, h] = rozmiar(c.region), m = S.maps[c.region];
-      const fx = c.x != null && m ? (c.x + .5) / m.w - .5 : 0.38, fy = c.y != null && m ? (c.y + .5) / m.h - .5 : -0.3;
+      let [x, y] = pktSwiata(c.region, c.x, c.y);
+      if (c.x == null) { x += 9 * (zajete[c.region] || 0); zajete[c.region] = (zajete[c.region] || 0) + 1; }
       const p = znak('toku', q.nr, q.def.tytul);
-      p.style.left = ((cx + fx * w) / SW * 100) + '%'; p.style.top = ((cy + fy * h) / SH * 100) + '%';
+      ustaw(p, x, y);
       if (ST.otwarte === q.id) p.classList.add('sel'); else if (ST.otwarte) p.classList.add('przyg');
-      p.onclick = () => { ST.otwarte = q.id; ST.kotwica = q.id; ST.zw[mapTab === 'local' ? 'local' : 'world'] = false; rysuj(); };
+      p.onclick = () => { ST.otwarte = q.id; ST.kotwica = q.id; ST.zw.world = false; ST.sc = null; rysuj(); };
       warstwa.append(p);
     }
     root.append(box);
-    // karta wybranej wyspy
+    // przewinięcie: zapamiętane, a na początku na wybraną krainę, cel zadania albo bohatera
+    const gdzie = () => {
+      if (ST.wyspa && REGIONS[ST.wyspa]) return srodek(ST.wyspa);
+      if (wyb && wyb.cel) return pktSwiata(wyb.cel.region, wyb.cel.x, wyb.cel.y);
+      const a = hero(); return S.maps[S.map] && S.map !== '_camp' ? pktSwiata(S.map, a.x, a.y) : srodek(tuId);
+    };
+    ST.przewin = () => {
+      if (ST.sc) { box.scrollLeft = ST.sc[0]; box.scrollTop = ST.sc[1]; }
+      else { const [x, y] = gdzie(); box.scrollLeft = x * SKALA - box.clientWidth / 2; box.scrollTop = y * SKALA - box.clientHeight / 2; }
+      box.onscroll = () => { ST.sc = [box.scrollLeft, box.scrollTop]; };
+    };
+    // karta wybranej krainy
     if (ST.wyspa && REGIONS[ST.wyspa]) {
       const r = REGIONS[ST.wyspa], k = el('div', 'mp64Karta');
       k.append(el('div', 'mp64KartaTop', `<b>${esc(r.name)}</b><span>${ST.wyspa === S.map ? 'Tu jesteś' : S.world.visited[ST.wyspa] ? 'Odwiedzone' : 'Znane z rozmów'}</span>`));
       k.append(el('p', '', esc(r.desc)));
       for (const q of akt.filter(q => q.cel && q.cel.region === ST.wyspa)) {
         const b = el('button', 'zkLink mp64KZad', esc(q.nr + '. ' + q.def.tytul)); b.type = 'button';
-        b.onclick = () => { ST.otwarte = q.id; ST.kotwica = q.id; ST.zw[mapTab === 'local' ? 'local' : 'world'] = false; ST.wyspa = null; rysuj(); };
+        b.onclick = () => { ST.otwarte = q.id; ST.kotwica = q.id; ST.zw.world = false; ST.wyspa = null; ST.sc = null; rysuj(); };
         k.append(b);
       }
       bok.append(k);
     }
-    // lista zadań: w pionie panel na mapie, w poziomie kolumna obok
     const lista = listaZadan(akt, 'Zadania', 'world');
-    if (poziomo()) bok.append(lista); else box.append(lista);
+    (poziomo() ? bok : root).append(lista);
   }
   // Lista zadań: tryb 'world' i 'local' = panel na mapie (w pionie zwijany), 'zadania' = pełna zakładka.
   function listaZadan(akt, tytul, tryb) {
@@ -338,8 +364,8 @@
     if (zw) return L;
     const tresc = el('div', 'mp64ListaTresc'); L.append(tresc);
     if (tryb !== 'local' && window.Zadania && S.slawa) {
-      const s = S.slawa.pkt, nx = Zadania.PROGI.find(([p]) => p > s);
-      tresc.append(el('div', 'mp64Slawa', `<b>Sława</b> ${esc(Zadania.tytul(s))} <em>${s}${nx ? ' / ' + nx[0] : ''}</em>`));
+      const s = Zadania.slawaInfo();
+      tresc.append(el('div', 'mp64Slawa', `<b>Sława</b> ${esc(s.tytul)} <em>${s.pkt}${s.nx ? ' / ' + s.nx[0] : ''}</em>`));
     }
     if (!akt.length) tresc.append(el('p', 'mp64Hint', tryb === 'local' ? 'Żadne z Twoich zadań nie prowadzi do tej krainy.' : 'Nie masz zadań w toku. Rozmawiaj z ludźmi, zielony znacznik nad głową oznacza coś nowego.'));
     for (const q of akt) tresc.append(wiersz(q, true, tryb));
@@ -372,7 +398,7 @@
       const h = (q.z && q.z.hist) || [];
       if (h.length) { const ul = el('ul', 'mp64QHist'); for (const x of h.slice(-4)) ul.append(el('li', '', (x.d ? '<b>Dzień ' + x.d + '.</b> ' : '') + esc(x.t))); s.append(ul); }
       const rz = el('div', 'mp64Btns');
-      const idz = (tab, lok) => { mapTab = tab; ST.lok = lok || null; ST.otwarte = q.id; ST.kotwica = q.id; ST.wybor = null; if (tab === 'world') ST.wyspa = null; ST.zw[tab === 'local' ? 'local' : 'world'] = false; rysuj(); };
+      const idz = (tab, lok) => { mapTab = tab; ST.lok = lok || null; ST.otwarte = q.id; ST.kotwica = q.id; ST.wybor = null; if (tab === 'world') ST.wyspa = null; ST.zw[tab === 'local' ? 'local' : 'world'] = false; ST.sc = null; rysuj(); };
       if (aktywne && q.cel && tryb !== 'world') { const b = el('button', 'b40 p', 'Pokaż na mapie świata'); b.type = 'button'; b.onclick = () => idz('world'); rz.append(b); }
       if (aktywne && q.cel && tryb !== 'local' && S.maps[q.cel.region]) { const b = el('button', 'b40' + (tryb === 'world' ? ' p' : ''), 'Pokaż na mapie lokalnej'); b.type = 'button'; b.onclick = () => idz('local', q.cel.region); rz.append(b); }
       if (rz.children.length) s.append(rz);
@@ -399,6 +425,7 @@
       if (ST.kotwica) { const r = t.querySelector(`[data-q="${ST.kotwica}"]`); if (r) t.scrollTop = r.offsetTop - t.offsetTop - 4; ST.kotwica = null; }
       else t.scrollTop = sc;
     }
+    if (mapTab === 'world' && ST.przewin) ST.przewin();
     if (typeof scheduleScroll === 'function') scheduleScroll();
   }
   mapPanel = function (d) {
@@ -416,7 +443,7 @@
       mapTab = 'zadania'; ST.otwarte = null;
       return next('map', opt);
     }
-    if (type === 'map') { ST.wybor = null; ST.wyspa = null; ST.otwarte = null; ST.lok = null; ST.ukonczone = false; }
+    if (type === 'map') { ST.wybor = null; ST.wyspa = null; ST.otwarte = null; ST.lok = null; ST.ukonczone = false; ST.sc = null; }
     const r = next(type, opt);
     if (type === 'map' && $('dialogTitle')) $('dialogTitle').textContent = 'Mapa';
     return r;

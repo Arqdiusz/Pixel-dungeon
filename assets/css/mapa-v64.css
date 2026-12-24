@@ -1,5 +1,5 @@
 /* mapa-v64.css — okno Mapa (mapa-v64.js, projekt design/mapa-zadania/). Kolory: --mp-… i --zk-… z theme.css.
- * Pion: mapa na całą szerokość, lista zadań na mapie świata jako zwijany panel od dołu.
+ * Pion: mapa na całą szerokość, pod nią legenda i zwijana lista zadań.
  * Poziom: mapa po lewej (wysokość ekranu), zakładki, karta i lista zadań w kolumnie po prawej. */
 .mp64{display:flex;flex-direction:column;gap:8px;font:15px/1.4 'Alegreya Sans',sans-serif;color:var(--zk-tx)}
 .mp64L,.mp64Bok{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -8,7 +8,7 @@ body.v40 dialog#dialog .mp64 p{font:15px/1.4 'Alegreya Sans',sans-serif!importan
 body.v40 dialog#dialog .mp64 .mp64Hint{color:var(--zk-mut)!important;font-size:14px!important}
 
 /* przyciski-napisy i znaczniki: bez oprawy złotej sztabki */
-body.v40 dialog#dialog .mp64 :is(.mp64Pin,.mp64LegB,.mp64Wyspa,.mp64ListaGl,.mp64QGl,.zkLink){background:none!important;border:0!important;box-shadow:none!important;min-height:0;margin:0;padding:0;border-radius:0!important;color:var(--zk-tx)!important}
+body.v40 dialog#dialog .mp64 :is(.mp64Pin,.mp64LegB,.mp64ListaGl,.mp64QGl,.zkLink){background:none!important;border:0!important;box-shadow:none!important;min-height:0;margin:0;padding:0;border-radius:0!important;color:var(--zk-tx)!important}
 .mp64Tabs{display:flex}
 .mp64Tabs button{flex:1;min-height:40px!important;margin:0!important}
 .mp64Info{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--zk-mut);padding:0 2px}
@@ -47,9 +47,9 @@ html.ciemny .mp64Teren{filter:brightness(.8) saturate(.88)}
 @media (prefers-reduced-motion:no-preference){.mp64Ty{animation:mp64puls 1.6s ease-in-out infinite}}
 @keyframes mp64puls{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--mp-ty2) 12%,transparent)}}
 
-/* legenda: delikatna, w rogu mapy; dotknięcie ukrywa i pokazuje grupę */
-.mp64Leg{position:absolute;right:5px;bottom:5px;z-index:3;display:flex;flex-direction:column;padding:3px 8px;background:color-mix(in srgb,var(--zk-pan) 86%,transparent);border:1px solid var(--zk-ln2)}
-body.v40 dialog#dialog .mp64 .mp64LegB{display:flex;align-items:center;gap:6px;padding:2px 0;font:500 12px/1.15 'Alegreya Sans',sans-serif;text-align:left}
+/* legenda pod mapą (nie zasłania terenu); dotknięcie ukrywa i pokazuje grupę */
+.mp64Leg{display:flex;flex-wrap:wrap;justify-content:center;column-gap:12px;padding:2px 4px}
+body.v40 dialog#dialog .mp64 .mp64LegB{display:flex;align-items:center;gap:6px;padding:4px 0;font:500 12px/1.15 'Alegreya Sans',sans-serif;text-align:left}
 .mp64LegB.off{opacity:.4}
 .mp64Sym{width:9px;height:9px;flex:none;display:inline-block}
 .mp64Sym.nowe{background:var(--mp-nowe);border-radius:50%}.mp64Sym.toku{background:var(--mp-toku);transform:rotate(45deg) scale(.85)}.mp64Sym.usl{background:var(--mp-usl)}
@@ -64,29 +64,21 @@ body.v40 dialog#dialog .mp64 .mp64LegB{display:flex;align-items:center;gap:6px;p
 .mp64Btns button{flex:1;margin:0!important;min-height:40px}
 body.v40 dialog#dialog .mp64 .mp64KZad{display:block;font-size:14px;font-weight:700;padding:3px 0;text-align:left}
 
-/* świat: wyspy krain */
-.mp64Swiat{aspect-ratio:384/440;background:radial-gradient(circle at 50% 35%,var(--zk-pan2),var(--zk-pan3) 92%)}
+/* świat: jedna mapa w stałej skali, przewijana palcem; nieznane = szare tło */
+.mp64Swiat{height:min(404px,52vh);overflow:auto;overscroll-behavior:contain;background:var(--mp-nieznane)}
+.mp64Pole{position:relative;margin:0 auto}
 .mp64Drogi{position:absolute;inset:0;width:100%;height:100%}
-.mp64Drogi path{fill:none;stroke:var(--zk-ln);stroke-width:3;stroke-dasharray:6 5;stroke-linecap:round}
-.mp64Drogi path.zamk{stroke:var(--zk-mut);stroke-width:2;stroke-dasharray:2 5}
-.mp64Drogi path.trasa{stroke:var(--mp-toku);stroke-width:4;stroke-dasharray:1 8}
-.mp64Drogi .roza path{fill:var(--zk-ln);stroke:none}
-.mp64Wyspa{position:absolute;transform:translate(-50%,-50%);cursor:pointer}
-.mp64Wyspa canvas{display:block;width:100%;height:100%}
-html.ciemny .mp64Wyspa canvas{filter:brightness(.82) saturate(.88)}
-.mp64Wyspa.znana canvas{filter:grayscale(1) sepia(.7) contrast(.8) opacity(.5)}
-html.ciemny .mp64Wyspa.znana canvas{filter:grayscale(1) sepia(.6) brightness(.7) opacity(.55)}
-.mp64Wyspa.sel canvas{outline:2px solid var(--zk-ln);outline-offset:3px}
-.mp64Wyspa.pusta{border:2px dashed var(--zk-ln2)}
-.mp64WNazwa{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);white-space:nowrap;font:700 10px/1 'Cinzel',var(--s);letter-spacing:.04em;color:var(--zk-tx);background:var(--zk-pan);border:1px solid var(--zk-ln2);padding:2px 5px}
-.mp64Zarys{position:absolute;min-width:64px;min-height:40px;padding:2px 4px;box-sizing:border-box;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--zk-mut);border-radius:46% 54% 50% 50%;background:color-mix(in srgb,var(--zk-pan) 70%,transparent);font:700 10px/1.2 'Cinzel',var(--s);color:var(--zk-mut)}
+.mp64Drogi path{fill:none;stroke:var(--zk-ln);stroke-width:1;stroke-dasharray:2 1.6;stroke-linecap:round}
+.mp64Drogi path.trasa{stroke:var(--mp-toku);stroke-width:1.4;stroke-dasharray:.4 2.6}
+body.v40 dialog#dialog .mp64 .mp64WNazwa{min-height:0;width:auto;margin:0;box-shadow:none!important;border-radius:0!important;position:absolute;z-index:1;transform:translateX(-50%);white-space:nowrap;font:700 11px/1 'Cinzel',var(--s);letter-spacing:.04em;background:var(--zk-pan)!important;border:1px solid var(--zk-ln2)!important;padding:4px 6px}
+body.v40 dialog#dialog .mp64 .mp64WNazwa.sel{border-color:var(--zk-ln)!important;outline:2px solid var(--zk-ln)}
 
-/* lista zadań: w pionie panel na mapie świata */
-.mp64Lista{position:absolute;left:0;right:0;bottom:0;z-index:4;max-height:48%;display:flex;flex-direction:column;background:var(--zk-pan);border-top:2px solid var(--zk-ln);box-shadow:0 -8px 20px var(--mp-cien)}
+/* lista zadań: pod mapą */
+.mp64Lista{display:flex;flex-direction:column;background:var(--zk-pan);border:1px solid var(--zk-ln2)}
 body.v40 dialog#dialog .mp64 .mp64ListaGl{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;width:100%}
 .mp64ListaGl span{font:700 13px/1 'Cinzel',var(--s);letter-spacing:.08em;text-transform:uppercase}
 .mp64ListaGl em{font-style:normal;font-size:13px;font-weight:700;color:var(--zk-mut)}
-.mp64ListaTresc{overflow-y:auto;overscroll-behavior:contain;padding:0 8px 8px;display:flex;flex-direction:column;gap:6px}
+.mp64ListaTresc{padding:0 8px 8px;display:flex;flex-direction:column;gap:6px}
 .mp64Slawa{font-size:13px;color:var(--zk-mut)}.mp64Slawa b{font:700 12px 'Cinzel',var(--s);text-transform:uppercase;letter-spacing:.06em;color:var(--zk-tx);margin-right:4px}.mp64Slawa em{font-style:normal;float:right}
 .mp64Q{border:1px solid var(--zk-ln2);background:var(--zk-pan2)}
 .mp64Q.otw{border-color:var(--zk-ln);background:color-mix(in srgb,var(--zk-b1) 40%,var(--zk-pan))}
@@ -102,17 +94,15 @@ body.v40 dialog#dialog .mp64 :is(.mp64QDroga,.mp64QKto){font-size:13px!important
 .mp64QSz>button{margin:4px 0 0!important;width:100%}
 body.v40 dialog#dialog .mp64 .mp64Uk{font-size:14px;font-weight:700;padding:4px 2px;text-align:left}
 
-/* zakładka Zadania: pełna lista, bez panelu */
-.mp64Lista.pelna{position:static;max-height:none;box-shadow:none;border:1px solid var(--zk-ln2);background:transparent}
-.mp64Lista.pelna .mp64ListaTresc{overflow:visible}
-/* w pionie panel zadań leży na dole mapy, więc legenda przechodzi do górnego rogu */
-html:not(.poziom) .mp64Mapa:has(>.mp64Lista) .mp64Leg{bottom:auto;top:5px}
+/* zakładka Zadania: pełna lista */
+.mp64Lista.pelna{background:transparent}
 
 /* poziom: mapa po lewej na wysokość ekranu, kolumna po prawej */
 html.poziom body.v40 #dialogBody>.mp64{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;height:100%}
 html.poziom .mp64L{min-height:0}
-html.poziom .mp64L .mp64Mapa{height:calc(100vh - 104px);width:auto;max-width:58vw}
+html.poziom .mp64L .mp64Mapa{height:calc(100vh - 140px);width:auto;max-width:58vw}
+html.poziom .mp64L .mp64Mapa.mp64Swiat{height:calc(100vh - 104px);width:46vw}
 html.poziom .mp64Bok{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
-html.poziom .mp64Lista{position:static;max-height:none;box-shadow:none;border:1px solid var(--zk-ln2);background:transparent}
-html.poziom .mp64ListaTresc{overflow:visible}
+html.poziom .mp64Lista{background:transparent}
 html.poziom body.v40 #dialogBody>.mp64.zad{display:flex;flex-direction:column;overflow-y:auto}
+html.poziom body.v40 dialog#dialog .mp64Tabs button{font-size:12px!important;letter-spacing:0!important;padding:0!important}

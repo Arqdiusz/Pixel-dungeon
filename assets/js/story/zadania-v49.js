@@ -15,7 +15,40 @@
   const PROGI = [[0, 'Giermek'], [10, 'Zbrojny'], [25, 'Rycerz z Brzezin']];
   const SPRZEDAZ_DOBROMIRA = -3; // liczba tymczasowa, do ustalenia razem z handlem
 
+  // Prolog: gramy Dobromirem, więc dziennik i sława są jego. Po pożegnaniu te zadania znikają.
+  const wProlog = st => !!(st && st.master && st.master.alive && st.prologue && !st.prologue.done);
+  const SLAWA_DOBROMIRA = { tytul: 'Sędziwy rycerz', pkt: 40, nx: null };
+
   const DEF = {
+    brzeziny79: {
+      prolog: true, tytul: 'Droga do Brzezin', kto: 'Pan Dobromir', gdzie: 'Brzeziny', slawa: 0,
+      etap: st => wProlog(st) ? 'droga' : null,
+      etapy: { droga: { t: 'Udaj się z giermkiem do Brzezin. Trakt prowadzi na wschód.', wpis: 'Ruszasz z giermkiem do Brzezin.', znak: 'village', cel: { map: 'village' } } }
+    },
+    wilki79: {
+      prolog: true, tytul: 'Wilki przy trakcie', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
+      etap: st => wProlog(st) && st.prologue.wolves ? (st.prologue.wolvesWon ? 'koniec' : 'walka') : null,
+      etapy: {
+        walka: { t: 'Rozpraw się z watahą.', wpis: 'Wilki zastąpiły wam drogę.', znak: 'road1' },
+        koniec: { t: 'Wataha rozbita.', wpis: 'Rozbiłeś watahę.', koniec: true }
+      }
+    },
+    rana79: {
+      prolog: true, tytul: 'Rana po Basiorze', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
+      etap: st => wProlog(st) && st.prologue.opatrunek ? (st.prologue.opatrunek === 'zrobione' ? 'koniec' : 'juki') : null,
+      etapy: {
+        juki: { t: 'Weź opatrunek z juków Chabra i opatrz ranę.', wpis: 'Basior rozszarpał Ci udo.', znak: 'road1' },
+        koniec: { t: 'Rana opatrzona.', wpis: 'Opatrzyłeś ranę płótnem z juków.', koniec: true }
+      }
+    },
+    woz79: {
+      prolog: true, tytul: 'Rozbity wóz', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
+      etap: st => wProlog(st) && st.prologue.wolvesWon ? (st.prologue.traveller ? 'koniec' : 'idz') : null,
+      etapy: {
+        idz: { t: 'Zajrzyj do człowieka przy rozbitym wozie, dalej na wschód.', wpis: 'Dalej na trakcie stoi rozbity wóz.', znak: 'road1', cel: { map: 'road1', x: 52, y: 17 } },
+        koniec: { t: 'Kupiec ruszył do Brzezin.', wpis: 'Spotkałeś kupca Wojciecha przy rozbitym wozie.', koniec: true }
+      }
+    },
     kielich: {
       tytul: 'Kielich i księga', kto: 'Ksiądz Mateusz', gdzie: 'Brzeziny, kościół', slawa: 5,
       etap: st => st.quest && (st.quest.discovered ? st.quest.stage : null),
@@ -96,7 +129,7 @@
   const tekst = (e, st = S) => e ? (typeof e.t === 'function' ? e.t(st) : e.t) : '';
   // Wpis do historii spoza zmiany etapu (np. kilka wątków jednego zadania).
   function dopisz(id, t, st = S) { sync(st); const z = st.zadania && st.zadania[id]; if (z) z.hist.push({ d: dzien(st), t }); }
-  const lista = (st = S) => Object.keys(DEF).filter(id => st.zadania && st.zadania[id]).map(id => ({ id, def: DEF[id], z: st.zadania[id], e: DEF[id].etapy[st.zadania[id].etap] }));
+  const lista = (st = S) => Object.keys(DEF).filter(id => st.zadania && st.zadania[id] && !!DEF[id].prolog === wProlog(st)).map(id => ({ id, def: DEF[id], z: st.zadania[id], e: DEF[id].etapy[st.zadania[id].etap] }));
 
   /* ── Migracja i synchronizacja przy każdym upgradeState33 ─────────── */
   const _fresh = freshState;
@@ -142,13 +175,19 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const otwarte = new Set();
 
+  // To, co pokazuje dziennik: w prologu sława Dobromira, potem giermka.
+  function slawaInfo(st = S) {
+    if (wProlog(st)) return SLAWA_DOBROMIRA;
+    const pkt = (st.slawa && st.slawa.pkt) || 0;
+    return { tytul: tytul(pkt), pkt, nx: nastepny(pkt) };
+  }
   function slawaBox(d) {
     init(S);
-    const pkt = S.slawa.pkt, nx = nastepny(pkt), od = poprzedni(pkt);
+    const { tytul: nazwa, pkt, nx } = slawaInfo(), od = poprzedni(pkt);
     const proc = nx ? Math.round((pkt - od) / (nx[0] - od) * 100) : 100;
-    const box = el('div', 'slawa49', `<div class="slawa49Top"><b>Sława</b><span>${esc(tytul(pkt))}</span><em>${pkt}${nx ? ' / ' + nx[0] : ''}</em></div>
+    const box = el('div', 'slawa49', `<div class="slawa49Top"><b>Sława</b><span>${esc(nazwa)}</span><em>${pkt}${nx ? ' / ' + nx[0] : ''}</em></div>
 <div class="slawa49Bar" role="progressbar" aria-valuemin="${od}" aria-valuemax="${nx ? nx[0] : pkt}" aria-valuenow="${pkt}"><i style="width:${proc}%"></i></div>
-<p class="slawa49Hint">${nx ? 'Do tytułu „' + esc(nx[1]) + '” brakuje ' + (nx[0] - pkt) + '.' : 'Najwyższy tytuł.'}</p>`);
+<p class="slawa49Hint">${nx ? 'Do tytułu „' + esc(nx[1]) + '” brakuje ' + (nx[0] - pkt) + '.' : wProlog(S) ? 'Imię znane na wielu traktach.' : 'Najwyższy tytuł.'}</p>`);
     d.append(box);
   }
   function karta(d, q) {
@@ -192,5 +231,5 @@
     return _panel(type, opt);
   });
 
-  window.Zadania = { slawaBox, DEF, PROGI, sync, dopisz, tekst, slawa, przydomek, sprzedazDobromira, tytul, lista, dziennik };
+  window.Zadania = { slawaInfo, wProlog, slawaBox, DEF, PROGI, sync, dopisz, tekst, slawa, przydomek, sprzedazDobromira, tytul, lista, dziennik };
 })();

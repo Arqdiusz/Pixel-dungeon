@@ -190,6 +190,13 @@ def run():
                 f"Start prologu ({prolog})",
             )
 
+            # 5a. Dziennik i sława w prologu są Dobromira (zadania-v49.js)
+            dz = frame2.evaluate("(() => { upgradeState33(S); return { z: Zadania.lista().map(q => q.id), s: Zadania.slawaInfo().tytul }; })()")
+            check(
+                dz["z"] == ["brzeziny79"] and dz["s"] == "Sędziwy rycerz",
+                f"Prolog: zadania i sława Dobromira ({dz})",
+            )
+
             # 5b. Karta Dobromira w prologu i powrót do giermka po jego śmierci (dobromir-v62.js)
             karta = frame2.evaluate(
                 """(() => {
