@@ -569,13 +569,13 @@
   HELP.controls[1] =
     'WASD/strzałki: 1 pole. G: galop do 2 pól za minutę. H: przywołaj konia i wsiądź poza walką. R: zsiądź / dosiądź. 1: atak, 2: ciężki pieszo (szarża zablokowana), 3: specjalny pieszo. E: obrona/obóz. Z: cofnij. Konno: 2 ruchy + akcja, pieszo: 1 ruch + akcja. Nie musisz zużywać wszystkich ruchów.';
   HELP.mounted[1] =
-    'Spokojna jazda: 1 pole/1 minuta, +1 STA co 2 pola. Galop: 2 pola/1 minuta, bez STA. Chaber traci 1 energii co 20 przejechanych pól: 10 godzin jazdy lub 5 godzin galopu przy 30 energii. Obóz odnawia energię. Koń po zsiadaniu stoi; H przywołuje go poza walką.\nWalka: 2 ruchy + akcja. Atak +100% obrażeń, koszt 4 energii + STA. Koniec tury w siodle kosztuje 1 energii. Obrona +4 STA i do +1 energii konia; łącznie z parowaniem tylko 3 energii do następnego obozu. Włócznicy najłatwiej strącają. Przy strąceniu albo zerze energii koń ucieka do końca tej walki. Wsiadanie nie resetuje budżetu ruchu.';
+    'Spokojna jazda: 1 pole/1 minuta, +1 STA co 2 pola. Galop: 2 pola/1 minuta, bez STA. Chaber traci 1 energii co 20 przejechanych pól: 10 godzin jazdy lub 5 godzin galopu przy 30 energii. Energię przywraca obóz, a po trochu także karmienie (owoce, warzywa, owies). Koń po zsiadaniu stoi; H przywołuje go poza walką.\nWalka: 2 ruchy + akcja. Zwykły atak +100% obrażeń, koszt 4 energii + STA. Koniec tury w siodle kosztuje 1 energii. Obrona i udane parowanie mogą przywrócić Chabrowi trochę energii, a parowanie daje też +1 STA. Włócznicy najłatwiej strącają. Przy strąceniu albo zerze energii koń ucieka do końca tej walki. Wsiadanie nie resetuje budżetu ruchu.';
   HELP.charge[1] =
-    'Szarża wyłączona. Nauka u stajennego w zamku i quest zostaną dodane w przyszłości. Galop ma na razie 2 pola; kolejne poziomy szkolenia dopiero później.';
+    'Szarża wyłączona. Naukę u stajennego w zamku i zadanie z nią związane dodamy później. Galop ma na razie 2 pola; kolejne poziomy szkolenia dopiero później.';
   HELP.time[1] =
     'Pieszo: 1 pole = 1 minuta. Spokojnie konno: 1 pole = 1 minuta. Galop: do 2 pól = 1 minuta. Bez sekund i dziesiętnych części energii. Stanie i czytanie dialogów nie przesuwają zegara.';
   HELP.parry[1] =
-    'Obrona: po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), a po udanym parowaniu 2× (co najmniej 5). Konno dodatkowo do +3 energii Chabra. Udane parowanie konno: +1 STA oraz do +1 energii Chabra. Regeneracja konia z obrony i parowania wspólnie ograniczona do 3 energii między odpoczynkami. Redukcja przy obronie 50%. Każda zakończona tura w siodle zużywa 1 energii, więc nie można odnawiać konia bez końca.';
+    'Obrona: wrogowie zadają Ci o 50% mniej obrażeń i możesz parować. Po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), a po udanym parowaniu 2× (co najmniej 5).\nSzansa na parowanie to 10% i 3% za punkt Koncentracji (na początku 22%) oraz premie z przedmiotów, razem najwyżej 60%. Udane parowanie zeruje cios i wzmacnia następny zwykły atak o 20% i 2% za punkt Koncentracji. Reakcji wroga nie sparujesz.\nUnik, 1% za punkt Koncentracji, działa też bez obrony (najwyżej 15%; kolczuga go zmniejsza, w płycie go nie ma).\nKonno obrona i parowanie mogą też przywrócić Chabrowi trochę energii. Każda zakończona tura w siodle zużywa 1 energii.';
   document.addEventListener('keydown', (e) => {
     if (
       e.repeat ||

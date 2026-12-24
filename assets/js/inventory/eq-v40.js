@@ -1107,15 +1107,16 @@
     HELP.gear40 = [
       'Ekwipunek i łup',
       'Okno Ekwipunek (klawisz I) ma trzy zakładki: Postać, Ekwipunek, Chaber.\n' +
-        'Miejsca: głowa, tułów, pas, nogi, buty, broń, tarcza, pierścień. Broń dwuręczna zajmuje też miejsce tarczy.\n' +
+        'Miejsca: broń, tarcza, głowa, tors, rękawice, buty (razem ze spodniami), pas, pierścień i broń podręczna (nóż, sztylet albo proca). Broń dwuręczna zajmuje też miejsce tarczy.\n' +
         'Wymagania: poziom blokuje przedmiot całkiem (widzisz, co daje). Za każdy brakujący punkt Siły premie przedmiotu słabną o 25%. Liczy się Siła bez ekwipunku.\n' +
-        'Jakość i przydomki: Zużyty −1, Dobry +1, Mistrzowski +2 do głównej cechy. Przydomek Wilka, Niedźwiedzia, Dzika, Lisa albo Rysia dodaje staminę, życie, Siłę, parowanie albo regenerację.\n' +
+        'Cudze rzeczy działają o 20% słabiej, dopóki rzemieślnik ich nie dopasuje. Od 3. poziomu postaci Gniewosz może podnieść rzecz na poziom 2, a po jego zadaniu także Anna i Bartosz.\n' +
+        'Jakość i przydomki: Zużyty obniża główną cechę, Dobry i Mistrzowski ją podnoszą. Przydomek Wilka, Niedźwiedzia, Dzika, Lisa albo Rysia dodaje staminę, życie, Siłę, parowanie albo regenerację.\n' +
         'Rzadkość: Zwykły, Niezwykły, Rzadki, Epicki. Legendarne są tylko przedmioty unikatowe, np. Maul Brunona.\n' +
         'Zestawy: 2 i 4 części tego samego zestawu dają premię. Karta przedmiotu pokazuje, czego brakuje.\n' +
-        'Pas: w walce pijesz tylko mikstury z pasa. Lepszy pas ma więcej miejsc.\n' +
-        'Sakwa: 10 miejsc, mikstury tego samego rodzaju zajmują jedno. Jedzenie: najwyżej 2 sztuki.\n' +
-        'Juki: prowiant przy siodle Chabra, 6 miejsc. Dostępne, gdy Chaber jest najwyżej 3 pola od Ciebie.\n' +
-        'Łup: po walce zostaje worek. Monety zbierasz od razu, resztę wybierasz z karty worka albo bierzesz wszystko.',
+        'Pas z flaszkami: łyk w walce nie zajmuje tury (najwyżej jeden na turę). Pas sznurkowy ma flaszkę życia i staminy, skórzany także miejsce na wzmocnienie, a żołnierski ma to samo i po jednym łyku więcej w każdej flaszce. Sen (od 6 godzin) napełnia flaszki.\n' +
+        'Sakwa ma 8 miejsc, a juki przy siodle Chabra 16. Jedzenie, mikstury i materiały leżą w stosach po 5. Do juk sięgasz, gdy Chaber stoi najwyżej 3 pola od Ciebie albo gdy siedzisz w siodle.\n' +
+        'W walce sięgnięcie do sakwy zajmuje turę, a do juk sięgniesz tylko z siodła, również za turę. Z ekwipunku zmienisz wtedy tylko broń.\n' +
+        'Łup: po walce zostaje worek. Monety zbierasz od razu. Przy każdej rzeczy widzisz porównanie z założoną, możesz ją założyć albo wziąć, także wszystko naraz. Gdy brakuje miejsca, wybierz „Zrób miejsce”.',
     ];
   }
 
