@@ -5,6 +5,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v83.1 — Po zwierzętach zostaje mały worek ✅
+
+**Data:** 2026-12-24
+
+- **Łup na planszy:** po wilkach, niedźwiedziach i innych zwierzętach leży mały płócienny worek zamiast plecaka. Plecak zostaje po ludziach, a skrzynia kryje łup rzadki i fabularny.
+
+---
+
 ## v83.0 — Zasadzki z animacją, naprawiony zamach w lekcji Dobromira ✅
 
 **Data:** 2026-12-24
