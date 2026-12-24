@@ -473,9 +473,6 @@ HELP.controls[1] =
 HELP.mounted[1] =
   'Wykrycie przeciwnika nie powoduje zsiadania. Pierwsza tura pozwala na szarżę, jeśli cel jest 2 pola po prostej i istnieje bezpieczny odjazd.\nZwykły cios: +25% obrażeń, koszt 4 energii Chabra oraz normalnej staminy. Z siodła przyjmujesz o 20% mniej obrażeń od zwykłych wrogów. Włócznicy i olbrzymi ignorują te premie; szarża na nich zadaje połowę obrażeń i nie eliminuje automatycznie z zaskoczenia.\nObrona odnawia +3 energii Chabra. Przy 0 energii koń wycofuje się, a Ty walczysz pieszo. Nie dosiądziesz go ponownie w tej walce. Po walce odpocznij. Zsiadanie i wsiadanie w walce kończy turę. Chaber podąża za pieszym bohaterem po dostępnej drodze; wycofany koń nie wraca pod ostrza w trakcie walki.';
 
-HELP.world[1] =
-  'Gra ma stały pionowy obszar 420×840. Zmiana okna skaluje całość, ale nie odsłania większego fragmentu świata. Nie można przesuwać kamery.\nMapa lokalna odkrywa teren w promieniu 6 pól i zapamiętuje go w zapisie. Pokazuje drogi, budynki, przeszkody, rozmówców i wyjścia z odkrytej części lokacji. Wrogowie są pokazywani tylko w bieżącym zasięgu widzenia.\nMasz 5 cofnięć ruchów/tur. Zatwierdzone sceny fabularne nadal są punktami kontrolnymi.';
-
 HELP.charge[1] +=
   '\nWersja v32: wejście do walki nie zrzuca z siodła. Włócznicy i olbrzymi otrzymują połowę normalnego przedziału obrażeń szarży. Przy zerowej energii po akcji Chaber wycofuje się.';
 
