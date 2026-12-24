@@ -5,7 +5,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v83.1 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem ✅
+## v83.2 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem ✅
 
 **Data:** 2026-12-24
 

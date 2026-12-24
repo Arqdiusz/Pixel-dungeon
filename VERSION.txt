@@ -1,4 +1,4 @@
-v83.1 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem
+v83.2 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem
 v83.0 — Zasadzki z animacją, naprawiony zamach w lekcji Dobromira
 v82.0 — Koncentracja, talizmany i krzyżyk Dobromira
 v81.2 — Łup w plecakach i skrzyniach, nowe okno łupu
