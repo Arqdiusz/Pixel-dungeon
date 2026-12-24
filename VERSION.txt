@@ -1,4 +1,5 @@
-v67.0 — Karta Dobromira w prologu, rękawice w ekwipunku
+v67.0 — Karta Dobromira w prologu, okazalszy ekwipunek i rękawice
+v66.1 — Nowy worek z łupem
 v66.0 — Materiały, rozbiórka u rzemieślników i bandy w lasach
 v65.0 — Nowa karta przedmiotu i wygodniejszy Ekwipunek
 v64.1 — Mapa: trzy zakładki (Mapa lokalna, Świat, Zadania) i przejścia między nimi

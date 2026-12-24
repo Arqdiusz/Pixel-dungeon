@@ -185,11 +185,8 @@ html.poziom body.v40 .kol61 .fr40>svg:not(.kadr61){left:0;top:0;width:100%;heigh
 /* — przycisk na szerokość napisu, na środku, zamiast sztaby przez całe okno — */
 body.v40 #dialogBody:has(.tabs40) .acts40{justify-content:center}
 body.v40 #dialogBody:has(.tabs40) .acts40 .b40{flex:0 1 auto;min-width:150px}
-/* — poziom: okno na środku zamiast na całą szerokość ekranu, zakładki w wierszu tytułu — */
+/* — poziom: okno na środku zamiast na całą szerokość ekranu — */
 html.poziom body.v40 dialog#dialog.pz-wide:has(.tabs40){inset:0;margin:0 auto!important;width:min(724px,100vw)!important}
-html.poziom body.v40 dialog#dialog.pz-wide:has(.tabs40) #dialogTitle{font-size:21px!important;padding:12px 16px 6px!important}
-html.poziom body.v40 dialog#dialog.pz-wide:has(.tabs40) .tabs40{position:absolute;left:188px;right:64px;top:3px}
-html.poziom body.v40 dialog#dialog.pz-wide #dialogBody:has(.tabs40){padding-top:14px!important}
 html.poziom body.v40 #dialogBody:has(.tabs40) .pzCols{grid-template-columns:326px minmax(0,1fr);gap:14px}
 html.poziom body.v40 dialog#dialog.pz-wide:has(.tabs40) .pzR{padding-right:8px}
 html.poziom .post61 .c39Tile{min-height:42px;padding:3px 10px}

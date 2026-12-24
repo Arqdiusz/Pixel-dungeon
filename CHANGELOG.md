@@ -19,11 +19,23 @@ Do śmierci Dobromira Ekwipunek pokazuje jego sylwetkę (po wilkach ranną) i rz
 
 Sloty ubioru zgodnie z ustaleniami karty giermka: Głowa, Tors, Rękawice, Buty. Slotu Nogi już nie ma, bo buty są razem ze spodniami. Zbyszko zaczyna w „Znoszonych portkach i trzewikach”, a rękawice bez palców wypadają ze zbójów, dają staminę i parowanie i widać je na postaci. Spodnie ze starych zapisów przechodzą w buty z tymi samymi cechami, a założone dodają swoje cechy do noszonych butów. Zestawy i rozbiórka u rzemieślników są dostosowane.
 
+Sloty jak gabloty (wzór Arka): broń leży duża po skosie, głowicą w prawym górnym rogu, a ostrze albo drzewce zanika. Tors pokazuje górę stroju, Buty dół nogawek i też zanikają na brzegu. Za rzeczą jest ciepłe światło, ramka ma złote romby na rogach, a numer rzadkości stoi z lewej.
+
 Karta przedmiotu C działa też dla rzeczy Dobromira, tylko do oglądania.
 
-Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szerokości), zakładki w wierszu tytułu, krótsze i niższe wiersze ataków. Przyciski na szerokość napisu. W pionie niższe kafle cech i ataków.
+Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szerokości), krótsze i niższe wiersze ataków. Przyciski na szerokość napisu. W pionie niższe kafle cech i ataków.
 
 ---
+
+## v66.1 — Nowy worek z łupem ✅
+
+**Data:** 2026-12-24
+
+- Worek wysuwa się od dołu, a plansza zostaje widoczna (projekt `design/worek/`, wybór Arka: układ „Lista”).
+- Przy każdej rzeczy od razu widać, co daje w porównaniu z założoną. „Załóż” i „Weź” działają jednym dotknięciem, lepsze rzeczy są na górze. Dotknięcie rzeczy otwiera pełną kartę, tę samą co w Ekwipunku.
+- Worek z góry mówi, czy łup się zmieści i dokąd trafi. Gdy brakuje miejsca, „Zrób miejsce” pozwala zostawić coś z sakwy bez zamykania worka.
+- Rzeczy zostawione wcześniej leżą osobno i „Zabierz wszystko” ich nie rusza.
+- Poprawka: mikstury z łupu trafiają od razu do sakwy albo juk (wcześniej przechodziły przez starą listę pasa).
 
 ## v66.0 — Materiały, rozbiórka u rzemieślników i bandy w lasach ✅
 
