@@ -61,7 +61,15 @@
   rada.querySelector('button').onclick = () => { rada.hidden = true; };
   $('view').append(dymki, rada);
 
-  let stanS = null, ostatni = null;
+  let stanS = null, ostatni = null, radaGdzie = null;
+  const przytnij = () => { const max = fighting() ? 1 : 3; while (dymki.children.length > max) dymki.firstElementChild.remove(); };
+  // Podpowiedź znika sama, gdy przestaje pasować (v80.1): początek walki, zmiana krainy, zrobiony opatrunek z prologu.
+  const radaStan = () => ({ map: S.map, walka: fighting(), opatrunek: S.prologue && S.prologue.opatrunek });
+  function radaPilnuj() {
+    if (rada.hidden || !radaGdzie) return;
+    const t = radaStan();
+    if (t.map !== radaGdzie.map || (t.walka && !radaGdzie.walka) || (t.opatrunek === 'zrobione' && radaGdzie.opatrunek !== 'zrobione')) rada.hidden = true;
+  }
   const ruch = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
   function dymek(e) {
     const d = mk('div', 'dymek72 ' + kat(e) + (wazny(e) ? ' wazny' : ''));
@@ -70,8 +78,9 @@
     richLog(t, e);
     d.append(t);
     dymki.append(d);
-    while (dymki.children.length > 3) dymki.firstElementChild.remove();
-    const czas = (wazny(e) ? 7000 : 4500) + Math.min(3000, (e.text || '').length * 25);
+    przytnij();
+    // W walce (v80.1) dymek jest jeden, w jednej linii i gaśnie szybciej, żeby nie zasłaniał wrogów u góry planszy.
+    const czas = fighting() ? 2200 + Math.min(1200, (e.text || '').length * 15) : (wazny(e) ? 7000 : 4500) + Math.min(3000, (e.text || '').length * 25);
     setTimeout(() => {
       if (!d.isConnected) return;
       if (!ruch()) return d.remove();
@@ -96,6 +105,7 @@
       if (samouczek(e)) {
         rada.querySelector('p').innerHTML = '<b>Podpowiedź.</b> ' + esc(e.text.replace(/^Samouczek:\s*/, ''));
         rada.hidden = false;
+        radaGdzie = radaStan();
       } else dymek(e);
     }
   }
@@ -148,7 +158,10 @@
       exp.title = e.tip.replace(/\n/g, ' ');
     } else exp.hidden = true;
     plakietki();
+    dymki.classList.toggle('wWalce', fighting());
+    przytnij();
     noweWpisy();
+    radaPilnuj();
     return r;
   });
 

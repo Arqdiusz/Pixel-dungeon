@@ -20,7 +20,6 @@
 
   /* ── 2. Referencje do oryginałów (nadpisywane poniżej) ─────────────────── */
   const orig = {
-    defend,
     enemyPhase,
     addTime,
     recoverHours,

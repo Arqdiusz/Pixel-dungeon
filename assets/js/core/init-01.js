@@ -244,7 +244,7 @@ const HELP = {
   ],
   combat: [
     'Walka piesza',
-    'Pieszo masz 1 krok i 1 akcję. Atak, mikstura lub obrona kończą turę. Ruch w zasięgu wroga wywołuje słabszą reakcję, raz na wroga na turę.\nTrafienie: 90% przy równych poziomach, ±4 pp za poziom różnicy, minimum 65%, maksimum 98%. Pudło zużywa koszt i turę.\nCzerwony pasek HP wroga jest widoczny także w eksploracji. Reszta pasków pojawia się w walce. Nie ma popupów opisujących zwykłe akcje: efekty są na polach i w kronice.\nPrzeciwnicy mają przedni półokrąg widzenia; tył jest ślepą strefą. Drzewa i budynki zasłaniają.',
+    'Pieszo masz 1 krok i 1 akcję. Atak, obrona i mikstura z sakwy albo juk kończą turę. Łyk z flaszki przy pasie nie zajmuje tury (najwyżej jeden na turę). Broń podręczna daje dodatkowy cios bez utraty tury: nóż i sztylet po udanym parowaniu, proca w pierwszej turze walki. Ruch w zasięgu wroga wywołuje słabszą reakcję, raz na wroga na turę.\nTrafienie: 90% przy równych poziomach, ±4 pp za poziom różnicy, minimum 65%, maksimum 98%. Pudło zużywa koszt i turę.\nCzerwony pasek HP wroga jest widoczny także w eksploracji. Reszta pasków pojawia się w walce. Nie ma popupów opisujących zwykłe akcje: efekty są na polach i w kronice.\nPrzeciwnicy mają przedni półokrąg widzenia; tył jest ślepą strefą. Drzewa i budynki zasłaniają.',
   ],
   parry: [
     'Obrona i parowanie',
@@ -260,11 +260,11 @@ const HELP = {
   ],
   story: [
     'Brunon i kielich',
-    'Napad na trzeciej mapie prologu jest grywalny. Dobromir został wcześniej ranny bełtem. Możesz pokonać pomocników i zranić Brunona. To scena o ustalonym finale: po 3 odpowiedziach przeciwników lub wcześniejszym upadku mistrza następuje jego śmierć i przekazanie sterowania.\nBrunon w prologu ma ciężki napierśnik. Później w lesie jest ranny i bez niego. Obrażenia zadane mu w prologu obniżają jego późniejsze maksymalne HP o maksymalnie 12, do minimum 22.\nTo ten sam człowiek, który okradł kościół. Kielich wypada bezpośrednio z Brunona, nie z przypadkowego pomocnika. Nagroda księdza: słabszy dwupolowy atak pieszy, moc i punkt rozwoju.',
+    'Napad Brunona w prologu rozgrywasz do ustalonego finału: po kilku odpowiedziach przeciwników albo po wcześniejszym upadku mistrza Dobromir ginie, a giermek uchodzi z życiem. Możesz pokonać pomocników i zranić Brunona. Rany zadane mu w prologu obniżają jego późniejsze życie (najwyżej o 12).\nBrunon zabiera tarczę Dobromira i wraca do obozu w lesie. To ten sam człowiek, który okradł kościół. Kielich wypada z samego Brunona, nie z przypadkowego pomocnika.\nNagroda od księdza Mateusza: krótki zamach (piesza umiejętność), 80 EXP, dwie mikstury mocy i Buzdygan Proboszcza.',
   ],
   world: [
     'Mapy i odkrycia',
-    'Mapa lokalna ma opisy punktów. Osobna zakładka świata pokazuje nieliniową siatkę. Nie teleportuje.\n? oznacza nieodkrytą możliwość, ! cel znanego zadania. Obok mapy są tylko zadania odkryte w rozmowach. Stolica i królewska stajnia pozostają zamknięte.\nTa wersja ma nowy zapis v29, ponieważ zmienił się prolog i model postaci/konie. Poprzednie zapisy pozostają nietknięte.',
+    'Gra powstała z myślą o pionie, a w poziomie układ dopasowuje się sam.\nOkno Mapa (klawisz M) ma trzy zakładki: Mapa lokalna, Świat i Zadania. Mapa lokalna pokazuje teren krainy, budynki, rozmówców i wyjścia. Teren odkrywasz w promieniu 12 pól (w walce 6), a resztę przykrywa mgła. Świat pokazuje krainy i drogi między nimi, a Zadania pełną listę zadań; z zadania przejdziesz do jego celu na mapie. Mapa nie przenosi bohatera.\nMasz 5 cofnięć ruchów i tur. Zatwierdzone sceny fabularne są punktami kontrolnymi.',
   ],
 };
 

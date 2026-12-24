@@ -111,23 +111,8 @@ function autoTarget(enemies = map().enemies, a = hero()) {
   target = es[0]?.id ?? null;
 }
 
-function say(d, name, type, text) {
-  let row = document.createElement('div');
-  row.className = 'speaker';
-  let cv = document.createElement('canvas');
-  cv.width = 64;
-  cv.height = 70;
-  cv.className = 'portrait';
-  portrait(cv, type);
-  let body = document.createElement('div'),
-    n = document.createElement('div');
-  n.className = 'name';
-  n.textContent = name;
-  body.append(n);
-  para(body, text);
-  row.append(cv, body);
-  d.append(row);
-}
+// Właściwe kwestie w rozmowach: eq-v40.js i dialog-v45.js (nadpisują tę deklarację).
+function say() {}
 
 function nextScene(step) {
   S.scene.step = step;
@@ -445,7 +430,7 @@ function resumeScene() {
         para(d, 'Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.');
         para(
           d,
-          'Zapamiętany wróg: Brunon Żelazny. To on później pojawi się w sprawie skradzionego kielicha.',
+          'Zapamiętany wróg: Brunon Żelazny. Jeszcze się spotkacie.',
           'fine',
         );
         progress('Przejmij giermka', () => finishScene(true));
