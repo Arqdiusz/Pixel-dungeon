@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v83.1 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem ✅
+
+**Data:** 2026-12-24
+
+- **Wóz Wojciecha w prologu:** scena nie wyskakuje już tuż za mostkiem. Nad przewróconym wozem unosi się dym i kurz (gęsty do rozmowy, potem smużki), za mostkiem jedna linijka w kronice zwraca uwagę na wóz, a kupiec ma zielony znacznik nad głową. Rozmowę zaczyna gracz; można też przejechać obok.
+- **Pomoc = tylko postawienie wozu:** po pomocy wóz stoi na kołach (skrzynie dalej leżą w błocie), a Wojciech zostaje przy nim i sprząta. Do Brzezin dociera po prologu, a w zadaniu „Wóz Wojciecha” opowiada, że po dziesięciu krokach pękła mu oś i wóz znów leży. Nowa wersja jego słów dla gracza, który przejechał obok bez rozmowy.
+- **Dziennik:** wpis „Rozbity wóz” pojawia się dopiero za mostkiem, kończy się zdaniem, że kupiec został przy wozie.
+- Pliki: `prolog-v60.js` (rozmowa otwiera scenę, znacznik, linijka za mostkiem), `woz-v78.js` (trzy wersje wraku na mapie, dym i kurz), `story.js` (teksty sceny), `world-1.js` (bez samoczynnego startu), `zadania-v49.js`, `theme.css` (`--kr-dym1..3`, `--kr-kurz`).
+- Testy: `tools/test-gra.py` 57/57, zero błędów w konsoli; scena sprawdzona zrzutami.
+
 ## v83.0 — Zasadzki z animacją, naprawiony zamach w lekcji Dobromira ✅
 
 **Data:** 2026-12-24

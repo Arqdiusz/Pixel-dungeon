@@ -265,7 +265,7 @@ Postacie z `GIRLS` i `HEROES` mają w `note` krótki opis charakteru i wyglądu.
 
 | Postać | Gdzie | Skutek |
 |---|---|---|
-| Kupiec Wojciech na trakcie (v60, dawniej Woźnica) | prolog, scena `traveller` (wóz rozbity przez bandę Brunona, za mostkiem w krainie 1), NPC `wojciech60` | pomoc: −10 STA giermka, 20 minut, mikstura staminy, ukryta zniżka 20% w Brzezinach (`S.flags.kupiec60`) |
+| Kupiec Wojciech na trakcie (v60, dawniej Woźnica) | prolog, scena `traveller` (wóz rozbity przez bandę Brunona, za mostkiem w krainie 1), NPC `wojciech60`; od v83.1 gracz sam go zagaduje (zielony znacznik, dym nad wozem), po pomocy zostaje przy postawionym wozie | pomoc: −10 STA giermka, 20 minut, mikstura staminy, ukryta zniżka 20% w Brzezinach (`S.flags.kupiec60`) |
 | Złodziej | scena `thief` na rynku | pomoc: −15 STA, +6 monet od Kupca |
 | Maciek, parobek | zaczepka Jagny przed łaźnią (`przyslugi-v54.js`) | obrona: zażyłość Jagny +1, pchnięcie −4 STA |
 | Wiesława | tylko wspomniana w księdze (matka Bogny) | brak |

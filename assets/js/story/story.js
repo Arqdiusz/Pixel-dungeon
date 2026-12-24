@@ -208,10 +208,11 @@ function resumeScene() {
     }
     if (sc.kind === 'traveller') {
       // v60: Kupiec Wojciech i wóz rozbity przez bandę Brunona (design/PROLOG.md, 2.5). Nagroda za pomoc jest ukryta.
+      // v84: scenę otwiera rozmowa z kupcem (znacznik nad głową), nie sam krok za mostkiem.
       const krew = Prolog60.krwawi(S.master);
       para(
         d,
-        'Za mostkiem na poboczu leży wóz na boku. Koło wyrwane z osi, płótno pocięte, skrzynie rozbite. Przy koniu klęczy gruby kupiec w czerwonym.',
+        'Wóz leży na boku. Koło wyrwane z osi, płótno pocięte i jeszcze się tli, skrzynie rozbite. Gruby kupiec w czerwonym podnosi się z kolan.',
       );
       say(
         d,
@@ -230,7 +231,7 @@ function resumeScene() {
         10,
         'Nie dobili cię, kupcze, więc im się spieszyło. Zapamiętaj ten młot, młody.', 'gniew',
       );
-      say(d, 'Kupiec Wojciech', 9, 'Pomożecie postawić wóz? Sam go nie podniosę.');
+      say(d, 'Kupiec Wojciech', 9, 'Pomożecie postawić wóz? Sam go nie podniosę. Z resztą jakoś sobie poradzę.');
       choices(d, [
         {
           text: 'Postawmy wóz.',
@@ -526,8 +527,8 @@ function resolveTraveller(help) {
   S.outcome = {
     title: 'Wóz kupca',
     story: help
-      ? 'Podważasz wóz drągiem, kupiec ciągnie za lejce. Wóz staje na kołach. Kupiec dziękuje: „Niech wam Bóg wynagrodzi.” Mówi, że jedzie do Brzezin i że tam go znajdziecie. Na koniec wciska ci do ręki flaszkę.'
-      : 'Dobromir mówi, że do Brzezin niedaleko i że ktoś po kupca wróci. Kupiec spluwa w błoto.',
+      ? 'Podważasz wóz drągiem, kupiec ciągnie za lejce. Wóz staje na kołach, ale skrzynie dalej leżą w błocie, a płótno wisi w strzępach. Kupiec dziękuje: „Niech wam Bóg wynagrodzi. Pozbieram ten bałagan, załatam, co się da, i dopiero ruszę do Brzezin. Tam mnie znajdziecie.” Na koniec wciska ci do ręki flaszkę.'
+      : 'Dobromir mówi, że do Brzezin niedaleko i że ktoś po kupca wróci. Kupiec spluwa w błoto i zaczyna sam zbierać skrzynie.',
     changes: [help ? 'Koszt: 10 STA i 20 minut. Dostajesz miksturę staminy.' : 'Koszt: brak.'],
   };
   log(help ? 'Pomagasz postawić wóz Kupca Wojciecha.' : 'Jedziecie dalej bez kupca.');

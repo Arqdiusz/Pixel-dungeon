@@ -551,11 +551,8 @@ function move(dx, dy) {
       S.prologue.intro = true;
       S.scene = { kind: 'intro', step: 0 };
     } else if (S.map === 'road1' && x >= 20 && !S.prologue.wolves) spawnWolves();
-    else if (S.map === 'road1' && x >= 44 && S.prologue.wolvesWon && !S.prologue.traveller) {
-      // v58: wóz kupca za mostkiem, tuż przed granicą krainy (po wilkach)
-      S.prologue.traveller = true;
-      S.scene = { kind: 'traveller', step: 0 };
-    } else if (S.map === 'road3' && x >= 14 && !S.story.banditsStarted) spawnBandits();
+    // v84: wóz kupca za mostkiem nie zaczyna się sam; scenę otwiera rozmowa z kupcem (prolog-v60.js)
+    else if (S.map === 'road3' && x >= 14 && !S.story.banditsStarted) spawnBandits();
     if (S.scene) {
       stopHold();
       render();
