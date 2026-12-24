@@ -75,8 +75,11 @@
     const w = hud.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const h = hud.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     const used = $('hudHead').offsetHeight + $('top').offsetHeight + $('controls').offsetHeight + gap * 4;
+    // v76: okno gry zajmuje całą wolną wysokość (do 1,4 szerokości), więc na wysokich telefonach nie ma pustego pasa.
     const side = Math.max(160, Math.floor(Math.min(w, h - used)));
-    if ($('view').offsetWidth !== side) { $('view').style.width = $('view').style.height = side + 'px'; $('viewBox').style.height = side + 'px'; }
+    const wys = Math.max(side, Math.floor(Math.min(w * 1.4, h - used)));
+    const v = $('view');
+    if (v.offsetWidth !== side || v.offsetHeight !== wys) { v.style.width = side + 'px'; v.style.height = wys + 'px'; $('viewBox').style.height = wys + 'px'; }
   }
   window.fitView38 = fitView;
   addEventListener('resize', fitView);

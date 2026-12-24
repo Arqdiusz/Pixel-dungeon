@@ -2,7 +2,8 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v75.0)
+## Status (v76.0)
+v76.0 (`okno-gry-v76.js`, `okno-gry-v76.css`): kamera przy krawędzi mapy, okno gry na całą wolną wysokość, kronika z planszy zastąpiona dymkami (czekają na koniec animacji walki) i podpowiedzią samouczka, przyciski planszy w pionowym pasku, nagłówek „Zbyszko” + tytuł, „Poz. N”, pasek EXP, plakietki stanów, podpisy wszystkich akcji, w walce 4–5 kolumn, nowy ekran startowy z „Opcjami”, Opcje bez Panelu DEV (tylko `?dev=1`) i bez Układu, kronika „Dziennik dni” (dni, godziny, filtry, zwinięta walka; wpisy mają `m` i `w` z `log()`). Ikony bez zmian (decyzja Arka).
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
 v75.0 (`okno-v74.js`, `okno-v74.css`, `karta-v65.js`, projekt `design/eq-v2/`): nowy wygląd zakładek Postać, Ekwipunek i Chaber, „Porównaj” w szufladzie, awans z „Potwierdź”, karmienie z zakładki Chaber, okno juk (`Okno74.juki`) także po dotknięciu konia na planszy. Stara karta `itemCard` z `eq-v40.js` jest już tylko zapasowa.
 v73.0 (`maruderzy-v73.js`): „Maruderzy spod palisady” u Radosza, trzej ludzie Brunona na wschodniej polanie przy strażnicy, wybór losu Wróbla i list do Mateusza. Próbne walki: 1. poziom wygrywa 19%, 2. poziom 84%, 3. poziom 98%. Portret Wróbla to wariant Olka, tymczasowy.

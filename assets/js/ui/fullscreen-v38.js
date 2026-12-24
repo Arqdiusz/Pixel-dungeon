@@ -34,6 +34,8 @@
   updateTitleFullscreen = paint;
 
   function goFull() {
+    // v76: wybór zmienia się też w Opcjach (gra i ekran startowy), więc czytamy go przy każdym starcie.
+    windowed = Ustawienia.get('wOknie');
     if (!can || windowed || document.fullscreenElement) return;
     // Część przeglądarek (np. Safari, starsze WebView) nie zwraca obietnicy albo zna tylko wersję webkit.
     const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
