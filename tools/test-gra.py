@@ -274,6 +274,22 @@ def run():
                 f"Po śmierci Dobromira wraca Zbyszko ze swoimi rzeczami ({karta['po']})",
             )
 
+            # X na karcie „Więcej” wraca do Ekwipunku; zbroja pokazuje miejsca przy pasie; Postać ma belkę cech i pasek „Koń”.
+            frame2.evaluate("S.p.eq.armor = Items40.make('armor', 'gambeson'); panel('gear')")
+            frame2.click("[data-slot=armor]")
+            frame2.click(".pkc-more")
+            wiecej = frame2.evaluate("document.querySelector('.pkp').innerText")
+            frame2.click("#closeDialog")
+            po_x = frame2.evaluate("[document.querySelector('dialog#dialog').open, !document.querySelector('.pkp, .pkc'), !!document.querySelector('.board40')].join()")
+            frame2.evaluate("panel('character')")
+            postac = frame2.evaluate("[...document.querySelectorAll('.ok-pas>span, .ok-belka small')].map(x => x.textContent).join()")
+            frame2.evaluate("closeDialog()")
+            check(
+                po_x == "true,true,true" and "Flaszki" in wiecej and "Talizmany" in wiecej
+                and "Koń" in postac and "Chaber" not in postac and "Koncentracja" in postac,
+                f"X na karcie „Więcej” wraca do Ekwipunku, cechy pasa w zbroi, belka cech w Postaci ({po_x}, {postac})",
+            )
+
             # Nowa gra we wsi do testów walki, rozmowy, obozu i ekwipunku.
             frame2.evaluate("start(true)")
             page.wait_for_timeout(400)

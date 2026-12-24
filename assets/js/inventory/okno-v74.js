@@ -56,17 +56,21 @@
     const tip = l => (o.tiles.find(t => t.label === l) || {}).tip;
     const cel = o.tiles[o.tiles.length - 1]; // celność albo szansa na zaznaczony cel
     if (!pkt) wybor = null;
-    const wiersz = (k, l, t) => {
+    const wiersz = (k, l) => {
       const v = total(k, a), w = pkt && wybor === k;
-      const liczba = w ? `${v}<i>→</i>${v + 1}${strzalka(1)}` : v;
-      return pkt ? `<button class="ok-ce${w ? ' on' : ''}" data-cecha="${k}" aria-pressed="${!!w}"><small>${l}</small><b>${liczba}</b>${w ? '' : '<u aria-hidden="true">+</u>'}</button>` : `<div class="ok-ce"><small>${H(tip(t), l)}</small><b>${liczba}</b></div>`;
+      return `<button class="ok-ce${w ? ' on' : ''}" data-cecha="${k}" aria-pressed="${!!w}"><small>${l}</small><b>${w ? `${v}<i>→</i>${v + 1}${strzalka(1)}` : v}</b>${w ? '' : '<u aria-hidden="true">+</u>'}</button>`;
     };
+    // Pasek cech jak w Ekwipunku; Życie i Stamina są tuż nad nim na paskach, przy awansie Siła i Koncentracja mają przyciski
+    const belka = [...(pkt ? [] : [['Siła', total('str', a), tip('SIŁA')], ['Koncentracja', kon, tip('KONCENTRACJA')]]),
+      ['Parowanie', parryChance(a) + '%', tip('PAROWANIE')], ['Unik', unikChance(a) + '%', 'Unik\nDziała zawsze, także bez obrony. Ciężka zbroja go zmniejsza. Najwyżej 15%.'],
+      ['Regen.', total('regen', a), tip('REGEN. STA')]];
     d.insertAdjacentHTML('beforeend', `<div class="ok-bo"><div class="ok-fig">${C.svgFor('hero', 'karta')}</div><div class="ok-im"><h3>${m ? 'Dobromir' : 'Zbyszko'}</h3>${m ? `<small>${tytul}</small>` : `<button class="ok-tytul">${tytul}</button>`}</div></div>
 <section class="ok-poz${pkt ? ' awans' : ''}">${tabliczka(a.level || 1)}
-<div class="ok-pas">${o.bars.filter(b => b.max > 0).map(b => pasek(H(b.tip, b.label), b.v, b.max, KOLOR[b.label])).join('')}${m ? '' : pasek(H(exp.tip, 'EXP'), exp.v, exp.max, '--zk-ln')}</div>
-${pkt ? `<p class="ok-aw">Awans! Wybierz, co rośnie:${pkt > 1 ? ` <small>(punkty: ${pkt})</small>` : ''}</p>` : ''}<div class="ok-dwie">${wiersz('str', 'Siła', 'SIŁA')}${kon || pkt ? wiersz('kon', 'Koncentracja', 'KONCENTRACJA') : ''}</div>
+<div class="ok-pas">${o.bars.filter(b => b.max > 0).map(b => pasek(H(b.tip, b.label === 'Chaber' ? 'Koń' : b.label), b.v, b.max, KOLOR[b.label])).join('')}${m ? '' : pasek(H(exp.tip, 'EXP'), exp.v, exp.max, '--zk-ln')}</div>
+<div class="ok-belka">${belka.map(([l, v, t]) => `<span><small>${H(t, l)}</small><b>${v}</b></span>`).join('')}</div>
+${pkt ? `<p class="ok-aw">Awans! Wybierz, co rośnie:${pkt > 1 ? ` <small>(punkty: ${pkt})</small>` : ''}</p>` : ''}${pkt ? `<div class="ok-dwie">${wiersz('str', 'Siła')}${wiersz('kon', 'Koncentracja')}</div>` : ''}
 ${pkt ? `<p class="ok-zy">${fighting() ? 'Punkt rozdasz po walce.' : wybor ? zysk(wybor) : 'Dotknij cechy, a zobaczysz, co daje.'}</p><button class="b40 p" data-potwierdz${wybor && !fighting() ? '' : ' disabled'}>Potwierdź</button>` : ''}</section>
-<section class="ok-sek">${naglowek('gear', 'Walka')}<dl class="ok-dl">${cecha('Parowanie', parryChance(a) + '%', tip('PAROWANIE'))}${kon ? cecha('Unik', unikChance(a) + '%', 'Unik\nDziała zawsze, także bez obrony. Ciężka zbroja go zmniejsza. Najwyżej 15%.') : ''}${cecha('Regeneracja', '+' + total('regen', a), tip('REGEN. STA'))}${cecha(cel.label === 'CELNOŚĆ' ? 'Celność' : 'Ty → cel', cel.v, cel.tip)}${cecha('Odpowiedź', '+' + kontraProc(a) + '%', 'Odpowiedź\nTyle mocniejszy jest zwykły atak zaraz po udanym parowaniu.')}</dl></section>
+<section class="ok-sek">${naglowek('gear', 'Walka')}<dl class="ok-dl">${cecha(cel.label === 'CELNOŚĆ' ? 'Celność' : 'Ty → cel', cel.v, cel.tip)}${cecha('Odpowiedź', '+' + kontraProc(a) + '%', 'Odpowiedź\nTyle mocniejszy jest zwykły atak zaraz po udanym parowaniu.')}</dl></section>
 <section class="ok-sek ok-ataki">${naglowek('gear', 'Ataki', bron ? `<button class="zkLink">${esc(bron.name)}</button>` : '')}${o.attacks.map(r => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span class="c39AtkIc"><svg class="icon" aria-hidden="true"><use href="#ic-${r.name === 'Szarża' ? 'charge' : IKATAK[r.dot] || 'weapon'}"/></svg></span><div><b>${H(r.tip, r.name)}</b><small>${[r.range !== '—' && 'Zasięg ' + r.range, `<span class="${r.short ? 'bad40' : ''}">${r.cost}</span>`, r.dmg !== '—' && 'obrażenia ' + r.dmg].filter(Boolean).join(' · ')}</small>${r.sub ? `<small>${r.sub}</small>` : ''}</div></div>`).join('')}</section>`);
     const na = (sel, fn) => { const b = d.querySelector(sel); if (b) b.onclick = fn; };
     na('.ok-tytul', () => {

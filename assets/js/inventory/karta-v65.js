@@ -25,6 +25,7 @@
     hp: '<path d="M12 20C5 15 3 11 3 8.2a4.2 4.2 0 0 1 9-1.6 4.2 4.2 0 0 1 9 1.6C21 11 19 15 12 20z"/>',
     sta: '<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>',
     str: '<path d="M4 5h10v6H4z"/><path d="M9 11v10M14 8h5"/>',
+    pas: '<path d="M2 9h20v6H2zM9 7h6v10H9zM12 12h5"/>',
     kon: '<path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     parry: '<path d="M4 4l16 16M20 4 4 20"/><path d="M4 16l4 4M16 20l4-4"/>',
     regen: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
@@ -188,18 +189,24 @@
     }).join('')}</div>`;
   }
 
+  // Poziom rzeczy; przy zbroi zawsze, bo od niego zależą miejsca przy pasie
+  const poziomTxt = it => it.slot === 'armor' || it.ulep ? ' · poziom ' + I.poziomRzeczy(it) : '';
   /* Zbroja na tors: ile flaszek i talizmanów mieści się przy pasie (v82) */
-  const przyPasie = it => { const m = I.miejscaPasa(it); return `${m.flaszki} flaszki i ${m.talizmany} ${m.talizmany === 1 ? 'talizman' : 'talizmany'}`; };
-  const uwagaPasa = (it, ctx) => it.slot === 'armor' ? `<p class="pk-drob">Przy pasie: ${przyPasie(it)}.</p>`
-    : ctx.from === 'eq' && ctx.slot && !I.czynne(ctx.slot, nosi()) ? `<p class="pk-uw no">${Pas53.brak(I.TALIZMANY.indexOf(ctx.slot) + 1)}</p>` : '';
+  const przyPasie = (it, cur) => {
+    if (it.slot !== 'armor') return [];
+    const m = I.miejscaPasa(it), c = cur ? I.miejscaPasa(cur) : m;
+    return [['Flaszki', m.flaszki, m.flaszki - c.flaszki], ['Talizmany', m.talizmany, m.talizmany - c.talizmany]];
+  };
+  const uwagaPasa = (it, ctx) => ctx.from === 'eq' && ctx.slot && !I.czynne(ctx.slot, nosi()) ? `<p class="pk-uw no">${Pas53.brak(I.TALIZMANY.indexOf(ctx.slot) + 1)}</p>` : '';
 
   /* ── C: Szuflada ───────────────────────────────────────────────── */
   const obraz = it => (gear(it) ? `<div class="ok-ob" style="--rc:${RC(it.rarity)}">${Grafiki61.gablota(it)}</div>` : ikona(it));
   // Jedna rzecz: obraz, nazwa, cechy ze strzałkami względem `inny`, wymagania
   function artykul(it, inny, gdzie, klucze, por) {
     const g = gear(it), m = g ? I.missStr(it) : 0;
-    const cechy = klucze.map(k => { const d = inny ? (eff(it)[k] || 0) - (eff(inny)[k] || 0) : 0; return `<span><small>${I.STAT[k]}</small><b class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${liczba(it, k)}${Okno74.strzalka(d)}</b></span>`; }).join('');
-    return `<article class="ok-k${por ? ' por' : ''}"><span class="ok-g">${gdzie}</span>${obraz(it)}<div class="ok-t"><h3 class="pk-name" style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h3><small>${rodzaj(it)}${g ? ' · ' + I.RAR5[it.rarity || 0] + (it.cudzy ? ' · <b class="down">cudzy −20%</b>' : it.ulep ? ' · poziom ' + it.ulep : '') : ''}</small>${g ? `<div class="ok-c">${cechy || '<small>Bez premii do cech.</small>'}</div>` : opis(it)}</div>${g && !asMaster() ? `<div class="ok-wym"><small>Wymaga</small><span class="${I.lockedLvl(it) ? 'zle' : ''}">Poziom <b>${it.lvl || 1}</b>${I.lockedLvl(it) ? ` <em>(masz ${S.p.level || 1})</em>` : ''}</span>${it.str ? `<span class="${m ? 'zle' : ''}">Siła <b>${it.str}</b>${m ? ` <em>(masz ${I.baseStr()})</em>` : ''}</span>` : ''}<span class="ok-waga">Waga <b>${esc(info(it).weight || '—').toLowerCase()}</b></span></div>` : ''}</article>`;
+    const cechy = klucze.map(k => { const d = inny ? (eff(it)[k] || 0) - (eff(inny)[k] || 0) : 0; return `<span><small>${I.STAT[k]}</small><b class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${liczba(it, k)}${Okno74.strzalka(d)}</b></span>`; }).join('')
+      + (g ? przyPasie(it, inny).map(([l, n, d]) => `<span><small>${l}</small><b class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${n}${Okno74.strzalka(d)}</b></span>`).join('') : '');
+    return `<article class="ok-k${por ? ' por' : ''}"><span class="ok-g">${gdzie}</span>${obraz(it)}<div class="ok-t"><h3 class="pk-name" style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h3><small>${rodzaj(it)}${g ? ' · ' + I.RAR5[it.rarity || 0] + (it.cudzy ? ' · <b class="down">cudzy −20%</b>' : poziomTxt(it)) : ''}</small>${g ? `<div class="ok-c">${cechy || '<small>Bez premii do cech.</small>'}</div>` : opis(it)}</div>${g && !asMaster() ? `<div class="ok-wym"><small>Wymaga</small><span class="${I.lockedLvl(it) ? 'zle' : ''}">Poziom <b>${it.lvl || 1}</b>${I.lockedLvl(it) ? ` <em>(masz ${S.p.level || 1})</em>` : ''}</span>${it.str ? `<span class="${m ? 'zle' : ''}">Siła <b>${it.str}</b>${m ? ` <em>(masz ${I.baseStr()})</em>` : ''}</span>` : ''}<span class="ok-waga">Waga <b>${esc(info(it).weight || '—').toLowerCase()}</b></span></div>` : ''}</article>`;
   }
   // por = widok „Porównaj”: nowa rzecz i pod nią założona, cechy w tych samych miejscach
   function kartaC(it, ctx, por = false) {
@@ -230,15 +237,17 @@ ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
   let pkp = null;
   /* ── C: pełna karta przedmiotu („Więcej”): duży obraz, cechy, porównanie; zakładki zostają widoczne ── */
   const linia = t => `<p class="pkp-lin"><span>${t}</span><i></i></p>`;
+  // Wielkość obrazu według rzeczy: zbroja i broń wypełniają kartę i zanikają pod opisem, hełm jest średni, jabłko małe.
+  const WIELKOSC = { weapon: 'skos', armor: 'duza', left: 'tarcza', helm: 'srednia', gloves: 'srednia', boots: 'srednia', podreczna: 'srednia' };
   function obrazDuzy(it) {
     const bron = gear(it) && it.slot === 'weapon';
-    return `<div class="pkp-art${bron ? ' skos' : ''}" style="--rc:${RC(it.rarity)}"><div class="pkp-blask"></div><div class="pkp-obr">${C.itemSVG(it, bron ? 'slot' : 'tile')}</div></div>`;
+    return `<div class="pkp-art ${(gear(it) && WIELKOSC[it.slot]) || 'mala'}" style="--rc:${RC(it.rarity)}"><div class="pkp-blask"></div><div class="pkp-obr">${C.itemSVG(it, bron ? 'slot' : 'tile')}</div></div>`;
   }
   function sekcjaCechy(it, ctx) {
     if (gear(it)) {
       const e = eff(it), d = delta(it), cur = nosi()[I.miejsce(it, nosi())], por = ctx.from !== 'eq' && cur && cur !== it && !asMaster();
       const keys = I.STAT_ORDER.filter(k => it.stats[k] || (por && d[k]));
-      return `<section><h4>Cechy${por ? ` <small>względem: ${esc(cur.name)}</small>` : ''}</h4><dl class="pkp-dl">${keys.map(k => `<dt>${zn(k)}${I.STAT[k]}</dt><dd><b>${it.stats[k] ? sgn(e[k] || 0) + UNIT(k) : '—'}</b>${por && d[k] ? `<em class="${d[k] > 0 ? 'up' : 'down'}">${sgn(d[k])}</em>` : ''}</dd>`).join('')}</dl>${uwagaPasa(it, ctx)}${!keys.length ? '<p class="pk-drob">Bez premii do cech.</p>' : ''}</section>`;
+      return `<section><h4>Cechy${por ? ` <small>względem: ${esc(cur.name)}</small>` : ''}</h4><dl class="pkp-dl">${keys.map(k => `<dt>${zn(k)}${I.STAT[k]}</dt><dd><b>${it.stats[k] ? sgn(e[k] || 0) + UNIT(k) : '—'}</b>${por && d[k] ? `<em class="${d[k] > 0 ? 'up' : 'down'}">${sgn(d[k])}</em>` : ''}</dd>`).join('')}${przyPasie(it, por ? cur : null).map(([l, n, r]) => `<dt>${zn('pas')}${l}</dt><dd><b>${n}</b>${r ? `<em class="${r > 0 ? 'up' : 'down'}">${sgn(r)}</em>` : ''}</dd>`).join('')}</dl>${uwagaPasa(it, ctx)}${!keys.length ? '<p class="pk-drob">Bez premii do cech.</p>' : ''}</section>`;
     }
     if (it.kind === 'potion') return `<section><h4>Działanie</h4><dl class="pkp-dl"><dt>${zn(it.potion === 'sta' ? 'sta' : 'hp')}${it.potion === 'sta' ? 'Stamina' : it.potion === 'hp' ? 'Życie' : 'Moc'}</dt><dd><b>+${I.POTGAIN[it.potion]}</b></dd></dl></section>`;
     if (it.kind === 'food') return `<section><h4>Działanie</h4><p class="pk-drob">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : I.FOOD[it.food][1])}</p></section>`;
@@ -260,7 +269,7 @@ ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
     const wym = g ? `<div class="pkp-wym">${asMaster() ? '' : `<h4>Wymagania</h4>${wymagania(it).replace(/<p class="pk-uw[\s\S]*$/, '')}`}<h4>Waga</h4><p>${esc(inf.weight || '—')}${inf.hands ? ' · ' + esc(inf.hands) : ''}</p></div>`
       : `<div class="pkp-wym"><h4>Ilość</h4><p>${it.qty || 1}${it.kind === 'food' || it.kind === 'potion' || it.kind === 'mat' ? ' <small>(stos do ' + I.STACK + ')</small>' : ''}</p><h4>Miejsce</h4><p>${MIEJSCE[ctx.from] || '—'}</p></div>`;
     const ops = g ? `<p class="pk-op">${esc(inf.desc)}</p>${inf.roll ? `<p class="pk-drob">${esc(inf.roll)}.</p>` : ''}${inf.src ? `<p class="pk-drob"><b>Skąd:</b> ${esc(inf.src)}</p>` : ''}` : it.kind === 'food' ? `<p class="pk-op">${esc(I.FOOD[it.food][1])}</p>` : opis(it);
-    pkp = el('section', 'pkp', `<header class="pkp-h"><h2 style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h2>${linia(rodzaj(it))}${g ? linia(`<b style="color:${RC(it.rarity)}">${I.RAR5[it.rarity || 0]}</b>${it.cudzy ? ' · <b class="down">cudzy −20%</b>' : it.ulep ? ' · poziom ' + it.ulep : ''}`) : linia(MIEJSCE[ctx.from] || '')}</header>
+    pkp = el('section', 'pkp', `<header class="pkp-h"><h2 style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h2>${linia(rodzaj(it))}${g ? linia(`<b style="color:${RC(it.rarity)}">${I.RAR5[it.rarity || 0]}</b>${it.cudzy ? ' · <b class="down">cudzy −20%</b>' : poziomTxt(it)}`) : linia(MIEJSCE[ctx.from] || '')}</header>
 ${wym}${obrazDuzy(it)}
 <div class="pkp-sek">${sekcjaCechy(it, ctx)}${sekcjaPor(it, ctx)}<section class="pkp-opis"><h4>Opis</h4>${ops}</section>${g && !asMaster() && I.setOf(it).length ? `<section><h4>Zestaw</h4>${zestaw(it)}</section>` : ''}${g && !asMaster() && (I.lockedLvl(it) || I.missStr(it)) ? `<section>${(wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0]}</section>` : ''}</div>
 <p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">${ctx.host ? 'Wróć' : 'Mniej'}</button></div>`);
@@ -298,6 +307,12 @@ ${wym}${obrazDuzy(it)}
     teraz = [it, ctx];
     return kartaC(it, ctx);
   }
+  // X okna przy otwartej karcie „Więcej” zamyka tylko kartę i wraca do Ekwipunku (w worku: do worka)
+  document.addEventListener('click', e => {
+    if (!pkp || !e.target.closest('#closeDialog')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (pkp.closest('dialog#dialog')) zamknijSzuflade(); else zamknijPelna();
+  }, true);
   document.addEventListener('keydown', e => {
     if (!teraz || e.target.closest('input,textarea')) return;
     const box = pkp || sheet;

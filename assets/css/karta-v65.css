@@ -160,12 +160,15 @@ body.v40 dialog#dialog.pk-eq .t40>svg{transform:scale(1.18)}
 .pkp-wym h4+*{margin-bottom:6px}
 .pkp-wym p{margin:0;font-weight:700}
 .pkp-wym .pk-req{flex-direction:column;align-items:flex-end;gap:0;font-size:14px}
-.pkp-art{grid-area:a;position:relative;height:210px;display:grid;place-items:center;margin:-6px 0}
+.pkp-art{grid-area:a;position:relative;min-height:240px;display:grid;place-items:center;margin:-6px 0}
 .pkp-blask{position:absolute;inset:6% 18%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 30%,transparent),transparent);filter:blur(4px)}
-.pkp-obr{position:relative;width:150px;height:150px;filter:drop-shadow(0 6px 6px var(--zk-lo))}
+.pkp-obr{position:relative;width:min(40%,130px);aspect-ratio:1;filter:drop-shadow(0 6px 6px var(--zk-lo))}
 .pkp-obr svg{width:100%;height:100%;display:block}
-.pkp-art.skos .pkp-obr{width:64px;height:250px;transform:rotate(-56deg)}
-.pkp-sek{grid-area:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--zk-ln2)}
+.pkp-art.srednia .pkp-obr{width:min(62%,210px)}
+.pkp-art.tarcza .pkp-obr{width:min(78%,270px)}
+.pkp-art.duza .pkp-obr{position:absolute;inset:0 0 -14%;width:auto;aspect-ratio:auto;-webkit-mask:linear-gradient(#000 74%,transparent 97%);mask:linear-gradient(#000 74%,transparent 97%)}
+.pkp-art.skos .pkp-obr{width:112px;height:440px;aspect-ratio:auto;transform:rotate(-56deg)}
+.pkp-sek{grid-area:s;position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--zk-ln2)}
 .pkp-sek section{padding:8px 10px 10px;border-bottom:1px solid var(--zk-ln2)}
 .pkp-sek section:nth-child(odd){border-right:1px solid var(--zk-ln2);padding-left:0}
 .pkp-sek section:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
@@ -184,14 +187,13 @@ body.v40 dialog#dialog.pk-eq .t40>svg{transform:scale(1.18)}
 .pkp-zad{margin:4px 0 0;display:flex;flex-direction:column;font:14px 'Alegreya Sans',sans-serif}
 .pkp-zad span{color:var(--zk-mut);font-size:13px}
 .pkp .pk-err{grid-area:e}
-.pkp .pk-acts{grid-area:x;align-self:end;margin:0 -14px;padding:8px 14px 12px;bottom:0}
+.pkp .pk-acts{grid-area:x;z-index:2;align-self:end;margin:0 -14px;padding:8px 14px 12px;bottom:0}
 .pkp .pk-acts .pkc-more{flex:0 1 auto}
 .pkp .pk-zest{background:none;border:0;padding:0}
 /* poziom: obraz po lewej, opis i cechy po prawej (jak karta na komputerze) */
 html.poziom .pkp{left:10px!important;width:auto!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) auto;grid-template-rows:auto minmax(170px,1fr) auto auto;grid-template-areas:"h h w" "a s s" "e e e" "x x x"}
 html.poziom .pkp-art{height:100%;min-height:170px;margin:0}
-html.poziom .pkp-obr{width:120px;height:120px}
-html.poziom .pkp-art.skos .pkp-obr{width:46px;height:176px}
+html.poziom .pkp-art.skos .pkp-obr{width:74px;height:286px}
 html.poziom .pkp-wym{margin-top:0}
 html.poziom .pkp-sek{align-self:start}
 
