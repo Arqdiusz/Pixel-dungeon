@@ -1,17 +1,19 @@
 'use strict';
-/* lupy-v82.js — łup na planszy: plecak (zwykły) albo okuta skrzynia (rzadki od „Rzadki” w górę i fabularny),
+/* lupy-v82.js — łup na planszy: plecak (zwykły), mały lniany worek (po zwierzętach)
+ * albo okuta skrzynia (rzadki od „Rzadki” w górę i fabularny),
  * bez konturu, z poświatą i iskrami (projekt: design/lupy/). Skrzynia, do której gracz zajrzał, zostaje otwarta.
  * Dotknięcie łupu z daleka otwiera okno worka z zawartością i przyciskiem „Podejdź”.
  * Lupy82.rysuj(c, x, y, rzeczy) woła render-1.js, Lupy82.klik(pole) woła init-02.js. Kolory: --lup-* w theme.css. */
 (() => {
   // 1 znak = 1 piksel świata. L/M/D/X skóra (od jasnej do ciemnej), h pasek, s pas na ramię, E/e/f/B koc,
-  // O/Q/V/T deski, m/n żelazo, Z/z/y złoto, k wnętrze
+  // O/Q/V/T deski, m/n żelazo, Z/z/y złoto, k wnętrze, a/b/c/d len, r/R sznurek
   const WZORY = {
     plecak: ['EEhEEEehefB', 'eehefffhfBB', '.LLLLLMMMD.', '.LhLLMMhMD.', 'sLhLLMMhMDX', 'sLhLMMMhMDX', 'sXhXXXXhXDX', '.MzMMMMzDX.', '.MyMMMMyDX.', '.MMMMMDDDX.', '.DDDDDDDXX.'],
+    worek: ['...a..b....', '...abbc....', '....rR.....', '...abbc....', '..aabbcc...', '.aabbbbcc..', '.abbbbbccd.', '.abbbbbccd.', '..cccccdd..'],
     skrzynia: ['OOmOOOOOmQV', 'OQmQQQQQmVV', 'QQmQQQQQmVV', 'QVnVVVVVnVT', 'kknkZZzknkk', 'QQmQZzyQmVT', 'QQmQQyQQmVT', 'QQmQQQQQmVT', 'QQmQQQQVmVT', 'QVnVVVVVnTT', 'TTnTTTTTnTT'],
     otwarta: ['OOmOOOOOmQV', 'QTnTTTTTnTV', 'QTnTTTTTnTV', 'QkkkZZkkkkV', 'kkZZzZZzzkk', 'kZzZZzzZzyk', 'OOmOZZzOmQV', 'QQmQzyyQmVT', 'QQmQQQQQmVT', 'QQmQQQQVmVT', 'QVnVVVVVnTT', 'TTnTTTTTnTT'],
   };
-  const KOLOR = { L: 'skora1', M: 'skora2', D: 'skora3', X: 'skora4', h: 'pasek', s: 'pas', E: 'koc1', e: 'koc2', f: 'koc3', B: 'koc4', O: 'deska1', Q: 'deska2', V: 'deska3', T: 'deska4', m: 'zelazo1', n: 'zelazo2', Z: 'zloto1', z: 'zloto2', y: 'zloto3', k: 'wnetrze' };
+  const KOLOR = { L: 'skora1', M: 'skora2', D: 'skora3', X: 'skora4', h: 'pasek', s: 'pas', E: 'koc1', e: 'koc2', f: 'koc3', B: 'koc4', O: 'deska1', Q: 'deska2', V: 'deska3', T: 'deska4', m: 'zelazo1', n: 'zelazo2', Z: 'zloto1', z: 'zloto2', y: 'zloto3', k: 'wnetrze', a: 'len1', b: 'len2', c: 'len3', d: 'len4', r: 'sznurek1', R: 'sznurek2' };
   const PAMIEC = new Map();
   function plotno(klucz, w, h, maluj) {
     let cv = PAMIEC.get(klucz);
@@ -49,11 +51,13 @@
       c.fillRect(x + dx, Math.round(y - 3 - f * 17), 2, 2);
     }
   }
+  // Po zwierzętach: znacznik z defeat() (items-v40.js); w starszych zapisach poznajemy je po surowym mięsie i skórze.
+  const poZwierzu = l => l.every(d => d.zwierz) || (l.some(d => d.item.food === 'meat') && l.every(d => d.zwierz || d.item.food === 'meat' || d.item.mat === 'skora'));
   function rysuj(c, x, y, l) {
     const px = x * T + 16, stopy = y * T + 24;
     const rzadkosc = Math.max(0, ...l.map(d => d.item.rarity || 0)), fabula = l.some(d => d.item.kind === 'quest');
     const barwa = fabula ? 'fabula' : rzadkosc >= 4 ? 'legenda' : rzadkosc === 3 ? 'epicki' : rzadkosc === 2 ? 'rzadki' : 'zwykly';
-    const im = obraz(barwa === 'zwykly' ? 'plecak' : l.some(d => d.zajrzane) ? 'otwarta' : 'skrzynia');
+    const im = obraz(barwa === 'zwykly' ? (poZwierzu(l) ? 'worek' : 'plecak') : l.some(d => d.zajrzane) ? 'otwarta' : 'skrzynia');
     // Każdy łup miga w swoim rytmie; przy ograniczonym ruchu światło stoi.
     const t = spokojnie.matches ? 500 : performance.now() + (x * 37 + y * 91) % 11 * 230;
     c.save();

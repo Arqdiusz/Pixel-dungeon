@@ -583,12 +583,12 @@
     const extra = m.drops.splice(had).filter(d => d.item.kind === 'quest');
     m.drops.push(...extra);
     const t = TYPES[e.type] || {}, L = LOOT[t.name] || t.lup || LOOT['Leśny napastnik'];
-    const at = it => m.drops.push({ x: e.x, y: e.y, item: it });
+    const zwierz = !!t.beast || t.name === 'Wygłodniały wilk'; // łup po zwierzęciu leży w małym worku (lupy-v82.js)
+    const at = it => m.drops.push({ x: e.x, y: e.y, item: it, ...(zwierz && { zwierz }) });
     const g = L.gold[1] ? rng(L.gold[0], L.gold[1]) : 0;
     if (g) at({ kind: 'gold', name: 'Monety', qty: g });
-    if (L.uniq && !S.flags['uniq_' + L.uniq]) { S.flags['uniq_' + L.uniq] = true; at(makeUnique(L.uniq)); log('Brunon upuszcza swój maul. Leży w worku obok kielicha.', 'hit'); }
+    if (L.uniq && !S.flags['uniq_' + L.uniq]) { S.flags['uniq_' + L.uniq] = true; at(makeUnique(L.uniq)); log('Brunon upuszcza swój maul. Leży w skrzyni razem z kielichem.', 'hit'); }
     if (L.pool.length && r100() < L.gear) at(roll(L.pool, tierFor(e.level || 1)));
-    const zwierz = t.beast || t.name === 'Wygłodniały wilk';
     if (r100() < L.potion) at(potion(pick(['hp', 'hp', 'sta']), 1));
     if (L.food && r100() < L.food[1]) at(foodItem(L.food[0], L.food[2] || 1));
     for (const [k, szansa, ile] of L.mat || []) if (r100() < szansa) at(matItem(k, ile));

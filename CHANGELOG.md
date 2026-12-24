@@ -5,7 +5,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v83.1 — Przybliżanie palcami, strona się nie powiększa, tekst się nie zaznacza ✅
+## v83.2 — Przybliżanie palcami, strona się nie powiększa, tekst się nie zaznacza ✅
 
 **Data:** 2026-12-24
 
@@ -14,6 +14,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Tekst się nie zaznacza** przy przewijaniu okien i przytrzymaniu palca (cała gra `user-select: none`, pola do wpisywania bez zmian).
 - Kółko myszy na planszy też przybliża i oddala.
 - Nowy plik: `assets/js/ui/dotyk-v84.js`; `Zoom38` ma teraz `set`, `pola`, `ciagle`, `szczypanie` i zdarzenie `zoom38` (`layout-v38.js`); `walka-v77.js` nie opóźnia skali w czasie szczypania.
+## v83.1 — Po zwierzętach zostaje mały worek ✅
+
+**Data:** 2026-12-24
+
+- **Łup na planszy:** po wilkach, niedźwiedziach i innych zwierzętach leży mały płócienny worek zamiast plecaka. Plecak zostaje po ludziach, a skrzynia kryje łup rzadki i fabularny.
+
+---
 
 ## v83.0 — Zasadzki z animacją, naprawiony zamach w lekcji Dobromira ✅
 

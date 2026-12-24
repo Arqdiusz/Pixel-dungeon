@@ -1035,7 +1035,7 @@
         'Flaszki przy pasie: życie, stamina i wzmocnienie. Łyk w walce nie zajmuje tury (najwyżej jeden na turę). Sen (od 6 godzin) napełnia flaszki.\n' +
         'Sakwa ma 8 miejsc, a juki przy siodle Chabra 16. Jedzenie, mikstury i materiały leżą w stosach po 5. Do juk sięgasz, gdy Chaber stoi najwyżej 3 pola od Ciebie albo gdy siedzisz w siodle.\n' +
         'W walce sięgnięcie do sakwy zajmuje turę, a do juk sięgniesz tylko z siodła, również za turę. Z ekwipunku zmienisz wtedy tylko broń.\n' +
-        'Łup: po walce zostaje plecak, a na cenne i fabularne rzeczy skrzynia. Dotknij ich z daleka, żeby zajrzeć do środka. Monety zbierasz od razu. Przy każdej rzeczy widzisz porównanie z założoną, możesz ją założyć albo wziąć. Możesz też wziąć wszystko naraz. Gdy brakuje miejsca, wybierz „Zrób miejsce”.',
+        'Łup: po ludziach zostaje plecak, po zwierzętach mały worek, a cenne i fabularne rzeczy leżą w skrzyni. Dotknij ich z daleka, żeby zajrzeć do środka. Monety zbierasz od razu. Przy każdej rzeczy widzisz porównanie z założoną, możesz ją założyć albo wziąć. Możesz też wziąć wszystko naraz. Gdy brakuje miejsca, wybierz „Zrób miejsce”.',
     ];
   }
 
