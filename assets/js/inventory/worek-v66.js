@@ -57,7 +57,7 @@
   function karta(it) {
     const cur = zalozone(it);
     const klucze = gear(it) ? I.STAT_ORDER.filter(k => (it.stats && it.stats[k]) || (cur && K.eff(cur)[k])) : [];
-    return K.artykul(it, cur, cur ? 'Zamiast: ' + esc(cur.name) : gear(it) && !asMaster() ? 'To miejsce masz puste' : 'W worku', klucze, false);
+    return K.artykul(it, cur, cur ? 'Zamiast: ' + esc(cur.name) : gear(it) && !asMaster() ? 'To miejsce masz puste' : miejsce ? 'W sakwie' : 'Na ziemi', klucze, false);
   }
   function pojemniki() {
     const m = (l, u, c) => `<span class="${u >= c ? 'pelna' : ''}"><small>${l}</small><b>${u}/${c}</b><i style="--wk-p:${c ? Math.min(100, u / c * 100) : 100}%"></i></span>`;
@@ -77,6 +77,7 @@
   function otworz(blad) {
     const l = lup(), z = zostawione();
     wsz = [...l, ...z];
+    for (const d of wsz) d.zajrzane = true; // v82: skrzynia na planszy zostaje otwarta
     if (!wsz.length) { miejsce = false; if (Card39.isOpen()) Card39.close(); return; }
     // Przycisk przy rzeczy pyta o nią samą, „Zabierz” o cały łup po kolei.
     const pr = new Map(wsz.map(d => [d, proba([d]).get(d)])), prL = proba(l), nie = l.filter(d => prL.get(d).ile < prL.get(d).q), cel = l.length ? l : z;
@@ -97,7 +98,7 @@
     const stopka = daleko() ? `<button class="b40" data-a="zamknij">Zamknij</button><button class="b40 p" data-a="idz"${fighting() ? ' disabled' : ''}>Podejdź</button>`
       : miejsce ? '<button class="b40 p" data-a="wroc">Gotowe</button>'
       : `<button class="b40" data-a="zamknij">Zostaw</button><button class="b40 p" data-a="all"${cel.some(x => pr.get(x).ile) ? '' : ' disabled'}>${l.length ? 'Zabierz ' + (nie.length ? 'co się zmieści' : 'wszystko') : 'Weź z powrotem'}</button>`;
-    const box = Card39.show(`<div class="ok-gora" tabindex="-1">${naglowek('bag', miejsce ? 'Zrób miejsce' : 'Worek', miejsce ? '' : rzeczy(cel.length))}</div>${pojemniki()}<div class="wk-s">${tresc}${opisKarty}</div>${miejsce ? '' : info}<p class="pk-err" role="alert"${blad ? '' : ' hidden'}>${esc(blad || '')}</p><div class="wk-a">${stopka}</div>`, 'worek66 ok-ju');
+    const box = Card39.show(`<div class="ok-gora" tabindex="-1">${naglowek('bag', miejsce ? 'Zrób miejsce' : 'Łup', miejsce ? '' : rzeczy(cel.length))}</div>${pojemniki()}<div class="wk-s">${tresc}${opisKarty}</div>${miejsce ? '' : info}<p class="pk-err" role="alert"${blad ? '' : ' hidden'}>${esc(blad || '')}</p><div class="wk-a">${stopka}</div>`, 'worek66 ok-ju');
     Card39.el.classList.add('wk-dol', 'ok74');
     box.querySelector('.ok-gora').focus();
     podepnij(box, l, z);

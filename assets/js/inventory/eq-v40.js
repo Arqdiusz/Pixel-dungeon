@@ -471,7 +471,7 @@
     let h = `<span class="c39Kicker">Puste miejsce</span><h3 class="c39Title">${I.SLOTNAME[slot]}</h3>`;
     h += list.length
       ? `<p class="c39Sub">Wybierz z sakwy, co założyć.</p><div class="lrows40">${list.map(([it, i]) => `<button class="lr40" data-i="${i}">${tile(it, 'x', { noCmp: true }).replace('<button', '<span').replace('</button>', '</span>')}<span><b style="color:${RC(it.rarity)}">${esc(it.name)}</b><small>${esc(summary(it))}${I.lockedLvl(it) ? ' · wymaga poziomu ' + it.lvl : ''}</small></span></button>`).join('')}</div>`
-      : `<p>${slot === 'ring' ? 'Pierścienia jeszcze nie masz. Zdarzają się u zbójców.' : 'W sakwie nie ma nic na to miejsce. Łup z pokonanych wrogów leży w workach na mapie.'}</p>`;
+      : `<p>${slot === 'ring' ? 'Pierścienia jeszcze nie masz. Zdarzają się u zbójców.' : 'W sakwie nie ma nic na to miejsce. Łup z pokonanych wrogów leży na mapie w plecakach i skrzyniach.'}</p>`;
     const box = Card39.show(h, 'item40');
     box.querySelectorAll('.lr40').forEach(
       (b) =>
@@ -711,6 +711,7 @@
         if (performance.now() - t0 < 4000) lootTimer = setTimeout(tick, 150);
         return;
       }
+      if (window.Lupy82?.idzie()) return; // v82: mija inny łup w drodze do wybranego
       if (hero().x + ',' + hero().y !== pos || fighting() || S.scene || S.outcome) return;
       if (I.dropsHere().length) lootCard();
     };
@@ -952,7 +953,7 @@
     d.append(cv);
     d.insertAdjacentHTML(
       'beforeend',
-      '<div class="legend40"><span><i style="background:var(--mapa-ty)"></i>Ty</span><span><i style="background:var(--mapa-npc)"></i>Rozmówcy</span><span><i style="background:var(--mapa-wrog)"></i>Wrogowie</span><span><i style="background:var(--mapa-wyjscie)"></i>Wyjścia</span><span><i style="background:var(--mapa-worek)"></i>Worki</span><span><i style="background:var(--mapa-las)"></i>Las, przeszkody</span></div>',
+      '<div class="legend40"><span><i style="background:var(--mapa-ty)"></i>Ty</span><span><i style="background:var(--mapa-npc)"></i>Rozmówcy</span><span><i style="background:var(--mapa-wrog)"></i>Wrogowie</span><span><i style="background:var(--mapa-wyjscie)"></i>Wyjścia</span><span><i style="background:var(--mapa-worek)"></i>Łup</span><span><i style="background:var(--mapa-las)"></i>Las, przeszkody</span></div>',
     );
     const details = el('div', 'detail40');
     d.append(details);
@@ -1035,7 +1036,7 @@
         'Pas z flaszkami: łyk w walce nie zajmuje tury (najwyżej jeden na turę). Pas sznurkowy ma flaszkę życia i staminy, skórzany także miejsce na wzmocnienie, a żołnierski ma to samo i po jednym łyku więcej w każdej flaszce. Sen (od 6 godzin) napełnia flaszki.\n' +
         'Sakwa ma 8 miejsc, a juki przy siodle Chabra 16. Jedzenie, mikstury i materiały leżą w stosach po 5. Do juk sięgasz, gdy Chaber stoi najwyżej 3 pola od Ciebie albo gdy siedzisz w siodle.\n' +
         'W walce sięgnięcie do sakwy zajmuje turę, a do juk sięgniesz tylko z siodła, również za turę. Z ekwipunku zmienisz wtedy tylko broń.\n' +
-        'Łup: po walce zostaje worek. Monety zbierasz od razu. Przy każdej rzeczy widzisz porównanie z założoną, możesz ją założyć albo wziąć. Możesz też wziąć wszystko naraz. Gdy brakuje miejsca, wybierz „Zrób miejsce”.',
+        'Łup: po walce zostaje plecak, a na cenne i fabularne rzeczy skrzynia. Dotknij ich z daleka, żeby zajrzeć do środka. Monety zbierasz od razu. Przy każdej rzeczy widzisz porównanie z założoną, możesz ją założyć albo wziąć. Możesz też wziąć wszystko naraz. Gdy brakuje miejsca, wybierz „Zrób miejsce”.',
     ];
   }
 

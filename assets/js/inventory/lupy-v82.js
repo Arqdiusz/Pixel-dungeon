@@ -1,57 +1,72 @@
 'use strict';
-/* lupy-v82.js — łup na planszy: pikselowe zawiniątka z małą poświatą (piksel grafiki = 2×2 piksele świata,
- * jak ludziki-v63) i dotknięcie łupu z daleka: okno worka z zawartością i przyciskiem „Podejdź”.
+/* lupy-v82.js — łup na planszy: plecak (zwykły) albo okuta skrzynia (rzadki od „Rzadki” w górę i fabularny),
+ * bez konturu, z poświatą i iskrami (projekt: design/lupy/). Skrzynia, do której gracz zajrzał, zostaje otwarta.
+ * Dotknięcie łupu z daleka otwiera okno worka z zawartością i przyciskiem „Podejdź”.
  * Lupy82.rysuj(c, x, y, rzeczy) woła render-1.js, Lupy82.klik(pole) woła init-02.js. Kolory: --lup-* w theme.css. */
 (() => {
-  // o obrys, p/P/q płótno (jasne, środek, cień), s sznurek, z/Z złoto, m/M stal, d drewno, h/H skóra, r/R mięso, k kość
+  // 1 znak = 1 piksel świata. L/M/D/X skóra (od jasnej do ciemnej), h pasek, s pas na ramię, E/e/f/B koc,
+  // O/Q/V/T deski, m/n żelazo, Z/z/y złoto, k wnętrze
   const WZORY = {
-    worek: ['.o...o.', '..oPo..', '..oso..', '.opPPo.', 'opPPPqo', 'oPPPqqo', '.ooooo.'],
-    monety: ['.o...o..', '..oPo...', '..oso...', '.opPPo..', 'opPzPqo.', 'oPPPqoZo', '.oooooo.'],
-    orez: ['.....oz.', '.o..ozo.', '..oPmo..', '..osmo..', '.opPPo..', 'opPPPqo.', 'oPPPqqo.', '.ooooo..'],
-    skora: ['......ok', '..oorRo.', '.ohhoRo.', 'ohhhhhho', 'oHsHHsHo', '.oooooo.'],
-    kielich: ['ooooooo', 'oZzzzzo', '.ozzzo.', '..ozo..', '..ozo..', '.ozzzo.', '.ooooo.'],
+    plecak: ['EEhEEEehefB', 'eehefffhfBB', '.LLLLLMMMD.', '.LhLLMMhMD.', 'sLhLLMMhMDX', 'sLhLMMMhMDX', 'sXhXXXXhXDX', '.MzMMMMzDX.', '.MyMMMMyDX.', '.MMMMMDDDX.', '.DDDDDDDXX.'],
+    skrzynia: ['OOmOOOOOmQV', 'OQmQQQQQmVV', 'QQmQQQQQmVV', 'QVnVVVVVnVT', 'kknkZZzknkk', 'QQmQZzyQmVT', 'QQmQQyQQmVT', 'QQmQQQQQmVT', 'QQmQQQQVmVT', 'QVnVVVVVnTT', 'TTnTTTTTnTT'],
+    otwarta: ['OOmOOOOOmQV', 'QTnTTTTTnTV', 'QTnTTTTTnTV', 'QkkkZZkkkkV', 'kkZZzZZzzkk', 'kZzZZzzZzyk', 'OOmOZZzOmQV', 'QQmQzyyQmVT', 'QQmQQQQQmVT', 'QQmQQQQVmVT', 'QVnVVVVVnTT', 'TTnTTTTTnTT'],
   };
-  const KOLOR = { o: 'obrys', p: 'plotno-jasne', P: 'plotno', q: 'plotno-cien', s: 'sznur', z: 'zloto', Z: 'zloto-jasne', m: 'stal', M: 'stal-cien', h: 'skora-jasna', H: 'skora', r: 'mieso', R: 'mieso-cien', k: 'kosc' };
+  const KOLOR = { L: 'skora1', M: 'skora2', D: 'skora3', X: 'skora4', h: 'pasek', s: 'pas', E: 'koc1', e: 'koc2', f: 'koc3', B: 'koc4', O: 'deska1', Q: 'deska2', V: 'deska3', T: 'deska4', m: 'zelazo1', n: 'zelazo2', Z: 'zloto1', z: 'zloto2', y: 'zloto3', k: 'wnetrze' };
   const PAMIEC = new Map();
-  function obraz(nazwa) {
-    let cv = PAMIEC.get(nazwa);
-    if (cv) return cv;
-    const w = WZORY[nazwa];
-    cv = document.createElement('canvas');
-    cv.width = w[0].length * 2;
-    cv.height = w.length * 2;
-    const q = cv.getContext('2d');
-    w.forEach((wiersz, y) => [...wiersz].forEach((z, x) => { if (KOLOR[z]) { q.fillStyle = Kolor('--lup-' + KOLOR[z]); q.fillRect(x * 2, y * 2, 2, 2); } }));
-    PAMIEC.set(nazwa, cv);
+  function plotno(klucz, w, h, maluj) {
+    let cv = PAMIEC.get(klucz);
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.width = w;
+      cv.height = h;
+      maluj(cv.getContext('2d'));
+      PAMIEC.set(klucz, cv);
+    }
     return cv;
   }
-  // Co wystaje z worka: fabularne, oręż, skóra i mięso, same monety, reszta.
-  function rodzaj(l) {
-    if (l.some(d => d.item.questId === 'chalice')) return 'kielich';
-    if (l.some(d => d.item.slot === 'weapon' || d.item.slot === 'podreczna')) return 'orez';
-    if (l.some(d => d.item.food === 'meat' || d.item.mat === 'skora')) return 'skora';
-    if (l.some(d => d.item.kind === 'gold')) return 'monety';
-    return 'worek';
-  }
-  // Poświata z kwadratowych pikseli: ciepła dla zwykłego łupu, w kolorze rzadkości od „rzadkiego” w górę.
-  function poswiata(c, x, y, kolor, moc) {
-    c.save();
-    c.fillStyle = kolor;
-    for (const [rx, ry, a] of [[8, 6, .2], [6, 4, .24], [4, 3, .34]]) {
-      c.globalAlpha = Math.min(1, a * moc);
-      for (let j = -ry; j < ry; j++) { const w = Math.round(rx * Math.sqrt(1 - ((j + .5) / ry) ** 2)); c.fillRect(x - w * 2, y + j * 2, w * 4, 2); }
+  const obraz = nazwa => plotno(nazwa, 11, WZORY[nazwa].length, q => WZORY[nazwa].forEach((wiersz, y) => [...wiersz].forEach((z, x) => {
+    if (KOLOR[z]) { q.fillStyle = Kolor('--lup-' + KOLOR[z]); q.fillRect(x, y, 1, 1); }
+  })));
+  // Poświata na ziemi: siatka 2×2, jasna w środku, w kolorze łupu na brzegu.
+  const RX = 7, RY = 5;
+  const plama = barwa => plotno('plama-' + barwa, (RX * 2 + 1) * 2, (RY * 2 + 1) * 2, q => {
+    const srodek = Kolor(`--lup-${barwa}1`), brzeg = Kolor(`--lup-${barwa}2`);
+    for (let j = -RY; j <= RY; j++) for (let i = -RX; i <= RX; i++) {
+      const d = Math.hypot(i / (RX + .5), j / (RY + .5));
+      if (d >= 1) continue;
+      const t = Math.ceil((1 - d) * 5) / 5;
+      q.globalAlpha = barwa === 'zwykly' ? t * t * .75 + .07 : .16 + t * .5;
+      q.fillStyle = t > .55 ? srodek : brzeg;
+      q.fillRect((i + RX) * 2, (j + RY) * 2, 2, 2);
     }
-    c.restore();
+  });
+  const spokojnie = matchMedia('(prefers-reduced-motion: reduce)');
+  function iskry(c, x, y, barwa, t) {
+    for (let n = 0; n < 4; n++) {
+      const f = (t / 2200 + n / 4) % 1, dx = [-8, 5, -3, 9][n] + Math.round(Math.sin(f * 5 + n * 2));
+      c.globalAlpha = Math.sin(f * Math.PI);
+      c.fillStyle = Kolor(`--lup-${barwa}${1 + n % 2}`);
+      c.fillRect(x + dx, Math.round(y - 3 - f * 17), 2, 2);
+    }
   }
-  function iskra(c, x, y, kolor) { c.fillStyle = kolor; c.fillRect(x - 2, y, 6, 2); c.fillRect(x, y - 2, 2, 6); }
   function rysuj(c, x, y, l) {
-    const px = x * T + 16, stopy = y * T + 26;
-    const rzadkosc = Math.max(0, ...l.map(d => d.item.rarity || 0)), zadanie = l.some(d => d.item.kind === 'quest');
-    const kolor = zadanie ? Kolor('--lup-zadanie') : rzadkosc >= 2 ? Kolor('--rar' + Math.min(4, rzadkosc)) : Kolor('--lup-poswiata');
-    const mocny = zadanie || rzadkosc >= 2, im = obraz(rodzaj(l));
-    poswiata(c, px, stopy - 6, kolor, mocny ? 1.5 : 1);
-    c.drawImage(im, px - (im.width >> 1), stopy - im.height);
-    if (mocny) iskra(c, px + 8, stopy - 16, kolor);
+    const px = x * T + 16, stopy = y * T + 24;
+    const rzadkosc = Math.max(0, ...l.map(d => d.item.rarity || 0)), fabula = l.some(d => d.item.kind === 'quest');
+    const barwa = fabula ? 'fabula' : rzadkosc >= 4 ? 'legenda' : rzadkosc === 3 ? 'epicki' : rzadkosc === 2 ? 'rzadki' : 'zwykly';
+    const im = obraz(barwa === 'zwykly' ? 'plecak' : l.some(d => d.zajrzane) ? 'otwarta' : 'skrzynia');
+    // Każdy łup miga w swoim rytmie; przy ograniczonym ruchu światło stoi.
+    const t = spokojnie.matches ? 500 : performance.now() + (x * 37 + y * 91) % 11 * 230;
+    c.save();
+    c.globalAlpha = .86 + .14 * Math.sin(t / 520);
+    c.drawImage(plama(barwa), px - RX * 2 - 1, stopy - 4 - RY * 2);
+    c.globalAlpha = .26;
+    c.fillStyle = Kolor('--lup-cien');
+    c.fillRect(px - 4, stopy, 12, 1);
+    c.fillRect(px - 2, stopy + 1, 11, 1);
+    c.globalAlpha = 1;
+    c.drawImage(im, px - 5, stopy - im.height);
+    iskry(c, px, stopy, barwa, t);
+    c.restore();
   }
 
   /* ── dotknięcie łupu ───────────────────────────────────────────── */
@@ -88,7 +103,9 @@
       if (!d.length) return;
       const a = hero(), [x, y] = d[0], przed = a.x + ',' + a.y;
       move(x - a.x, y - a.y);
-      if (hero().x + ',' + hero().y !== przed) marsz = setTimeout(krok, 155);
+      const h = hero();
+      if (h.x === cel.x && h.y === cel.y) return; // na miejscu okno otwiera Items40.onLoot
+      if (h.x + ',' + h.y !== przed) marsz = setTimeout(krok, 155);
     };
     krok();
   }
@@ -96,5 +113,13 @@
   addEventListener('keydown', stop, true);
   addEventListener('pointerdown', stop, true);
 
-  window.Lupy82 = { rysuj, idz, klik: pole => window.Worek66.otworz(pole), stop };
+  /* Iskry żyją także tam, gdzie nic innego się nie rusza (we wsi planszę odświeża pętla gry). */
+  const widac = d => { const x = (d.x * T - cam.x) * cam.scale, y = (d.y * T - cam.y) * cam.scale, w = $('world'); return x > -40 && y > -40 && x < w.clientWidth + 40 && y < w.clientHeight + 40; };
+  setInterval(() => {
+    if (document.hidden || spokojnie.matches || !active() || busy || replay || $('dialog').open || Card39.isOpen()) return;
+    if (map().v41 && window.V41 && V41.live()) return;
+    if (map().drops.some(widac)) draw();
+  }, 110);
+
+  window.Lupy82 = { idzie: () => !!marsz, rysuj, idz, klik: pole => window.Worek66.otworz(pole) };
 })();
