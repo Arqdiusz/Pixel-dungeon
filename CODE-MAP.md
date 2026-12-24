@@ -85,7 +85,6 @@
 | `fullRecoveryAfterDefense` | `assets/js/world/world-1.js` |
 | `fullRestHours` | `assets/js/world/world-1.js` |
 | `gear` | `assets/js/inventory/equipment.js` |
-| `grantMilestone` | `assets/js/story/story.js` |
 | `hasQuestItem` | `assets/js/inventory/equipment.js` |
 | `hash` | `assets/js/core/core.js` |
 | `helpPanel` | `assets/js/ui/ui.js` |
@@ -261,6 +260,23 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 4. `#controls` — `#pad` po lewej, `#actions` (`#attackRow` + `#toolRow`) po prawej
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
+
+## Trakt zamkowy i kupcy (v68)
+
+| Co | Plik |
+|---|---|
+| Kupcy, zegar wozu, dojazd, nagrody, zniżka, dziennik, wóz na mapie, stare zapisy (`KUPCY`, `MIEJSCE`, `zegar`, `dojazd`, `cena`, `S.trakt68`, `window.Trakt68`) | `assets/js/world/trakt-v68.js` |
+| Mapa krainy `capital` (`trakt()`) | `design/krainy/gen.py` → `assets/js/world/krainy-mapy-v63.js` |
+| Brama i mur zamku (`BUD.brama`), brzegi rzeki (`plan.brzegi`) | `assets/js/world/kraina-v58.js` |
+
+## EXP i poziomy (v67)
+
+| Co | Plik |
+|---|---|
+| Progi, EXP za zadania, walkę i pierwszy raz, stare zapisy (`PROGI`, `KAMIENIE`, `daj`, `raz`, `sync`, `window.Exp67`) | `assets/js/story/exp-v67.js` |
+| Pasek EXP na karcie (`pasekExp`) | `assets/js/inventory/eq-v40.js` |
+| Koncentracja, unik, odpowiedź po parowaniu (`koncentracja`, `unikChance`, `kontraProc`, `parryChance`) | `assets/js/combat/combat.js` |
+| Baza cechy bez rzeczy, regeneracja z Koncentracji (`bazaCechy`) | `assets/js/core/core.js` |
 
 ## Materiały i wędrowne bandy (v66)
 

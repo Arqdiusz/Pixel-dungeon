@@ -38,23 +38,10 @@ function start(skip = false) {
   resumeScene();
 }
 
-function grantMilestone(id) {
-  if (S.flags.milestones[id]) return;
-  S.flags.milestones[id] = true;
-  S.p.level++;
-  S.p.points++;
-  log('AWANS: P' + S.p.level + '. Punkt rozwoju w karcie.', 'heal');
-}
-
 function spendPoint(kind) {
-  if (!S.p.points || fighting() || (kind === 'parry' && parryChance(S.p) >= 50)) return;
+  if (!S.p.points || fighting() || !['str', 'kon'].includes(kind)) return;
   S.p.points--;
-  if (kind === 'hp') {
-    S.p.base.hp += 4;
-    S.p.hp = Math.min(total('hp', S.p), S.p.hp + 4);
-  }
-  if (kind === 'str') S.p.base.str++;
-  if (kind === 'parry') S.p.parryTraining += 4;
+  S.p.base[kind]++;
   save();
   panel('character');
   render();
@@ -644,7 +631,8 @@ function completeQuest() {
   S.quest.stage = 'completed';
   S.quest.discovered = true;
   S.p.specialUnlocked = true;
-  grantMilestone('chalice');
+  const poziom = S.p.level;
+  Exp67.sync(S); // EXP za kielich (exp-v67.js)
   S.p.power = total('power', S.p);
   let b = S.p.bag.find((i) => i.questId === 'book');
   if (b) b.read = true;
@@ -662,12 +650,12 @@ function completeQuest() {
   );
   para(
     d,
-    'Zamach pieszy: 2 pola, siła do siła+3 obrażeń, Koszt: 12 STA i 8 mocy. Awans P' +
-      S.p.level +
-      ', 1 punkt rozwoju i dwie mikstury mocy. W siodle ten atak jest niedostępny.',
+    'Zamach pieszy: 2 pola, siła do siła+3 obrażeń, Koszt: 12 STA i 8 mocy. Nagroda: 80 EXP i dwie mikstury mocy.' +
+      (S.p.level > poziom ? ' Awans na poziom ' + S.p.level + ' i punkt rozwoju.' : '') +
+      ' W siodle ten atak jest niedostępny.',
     'numeric',
   );
-  btn(d, 'Wybierz rozwój', () => panel('character'));
+  if (S.p.points) btn(d, 'Wybierz rozwój', () => panel('character'));
   progress('Wracam na szlak', closeDialog);
   render();
 }

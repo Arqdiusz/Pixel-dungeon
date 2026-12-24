@@ -575,7 +575,7 @@
   HELP.time[1] =
     'Pieszo: 1 pole = 1 minuta. Spokojnie konno: 1 pole = 1 minuta. Galop: do 2 pól = 1 minuta. Bez sekund i dziesiętnych części energii. Stanie i czytanie dialogów nie przesuwają zegara.';
   HELP.parry[1] =
-    'Obrona: po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), a po udanym parowaniu 2× (co najmniej 5). Konno dodatkowo do +3 energii Chabra. Udane parowanie konno: +1 STA oraz do +1 energii Chabra. Regeneracja konia z obrony i parowania wspólnie ograniczona do 3 energii między odpoczynkami. Redukcja przy obronie 50%, bazowe szanse parowania bez zmian. Każda zakończona tura w siodle zużywa 1 energii, więc nie można odnawiać konia bez końca.';
+    'Obrona: po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), a po udanym parowaniu 2× (co najmniej 5). Konno dodatkowo do +3 energii Chabra. Udane parowanie konno: +1 STA oraz do +1 energii Chabra. Regeneracja konia z obrony i parowania wspólnie ograniczona do 3 energii między odpoczynkami. Redukcja przy obronie 50%. Każda zakończona tura w siodle zużywa 1 energii, więc nie można odnawiać konia bez końca.';
   document.addEventListener('keydown', (e) => {
     if (
       e.repeat ||

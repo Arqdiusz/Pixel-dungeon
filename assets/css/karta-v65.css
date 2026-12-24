@@ -204,7 +204,7 @@ body.v40 #dialog:has(.mp64Tabs) .mp64Tabs{margin-right:52px}
 body.v40 #dialog:has(.mp64Tabs) .pk-wroc{margin-right:52px!important}
 body.v40 #dialog .mp64Tabs button{white-space:nowrap;letter-spacing:.04em!important}
 
-/* ═══ v67: sloty jak gabloty (wzór Arka 24.12) ═══ */
+/* ═══ v70: sloty jak gabloty (wzór Arka 24.12) ═══ */
 /* ciepłe światło za rzeczą, złote romby na rogach i drobne kropki przy krawędziach; rzecz duża, z cieniem i blaskiem */
 body.v40 dialog#dialog .kol61 .fr40:not(.empty){background:radial-gradient(circle at 56% 42%,color-mix(in srgb,var(--zk-glow) 62%,var(--zk-pan2)),color-mix(in srgb,var(--zk-glow) 16%,var(--zk-pan3)) 78%)!important;border-color:color-mix(in srgb,var(--zg) 45%,var(--zk-ln))!important;box-shadow:0 0 12px 0 color-mix(in srgb,var(--zg) 34%,transparent),inset 0 0 14px -4px color-mix(in srgb,var(--zg) 45%,transparent)!important}
 .kol61 .fr40:not(.empty)::after{content:"";position:absolute;inset:-5px;pointer-events:none;background:var(--zk-ln);--romb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 0 8 4 4 8 0 4z'/%3E%3C/svg%3E");--kropki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 2'%3E%3Cpath d='M0 0h2v2H0zM8 0h2v2H8zM16 0h2v2h-2zM24 0h2v2h-2zM32 0h2v2h-2z'/%3E%3C/svg%3E");

@@ -1529,6 +1529,7 @@
       }
       const meat = st.meat ? addFoodN('meat', st.meat) : 0;
       if (st.skin) Items40.addMat('skora', st.skin);
+      if (st.hits) Exp67.raz('polowanie');
       if (st.bag.length) rows.push('Upolowane: ' + st.bag.join(', '));
       if (st.meat)
         rows.push(

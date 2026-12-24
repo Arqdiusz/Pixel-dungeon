@@ -11,7 +11,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v67.0 — Karta Dobromira w prologu, sloty Rękawice i Buty 🔧
+## v70.0 — Karta Dobromira w prologu, sloty Rękawice i Buty 🔧
 
 **Data:** 2026-12-24
 
@@ -26,6 +26,24 @@ Karta przedmiotu C działa też dla rzeczy Dobromira, tylko do oglądania.
 Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szerokości), krótsze i niższe wiersze ataków. Przyciski na szerokość napisu. W pionie niższe kafle cech i ataków.
 
 ---
+
+## v68.0 — Trakt zamkowy i przejezdni kupcy ✅
+- Nowa otwarta kraina na północ od Brzezin: Trakt zamkowy z rzeką, dwoma mostami, polami i placem pod bramą zamku. Główna droga jest krótsza, boczną ścieżką można obejść bandę. Zamek na razie jest zamknięty.
+- Co 2–3 dni przy północnym wyjściu z Brzezin staje wóz: sukiennik Gerard, żelaźnik Tomko albo handlarka Mira. Kupiec prosi, żeby pojechać przodem do bramy przed 18:00.
+- Na drodze bywa banda albo wilki (70% z wozem, 45% bez niego), a czasem nikogo nie ma.
+- Zapłata do wyboru: materiały, mikstury (u Miry) albo 18 monet. Jeśli banda została na trakcie, wóz dojeżdża obrany i nagroda jest mniejsza. Kto nie zdąży przed wieczorem, nie traci nic, a kupiec zawraca.
+- Pierwsza pomoc każdemu kupcowi daje 20 EXP i stałą zniżkę 20% na jego towar.
+- Zadanie „Wóz do zamku” w dzienniku i na mapie. Stare zapisy dostają nową krainę same.
+- Poprawka: ksiądz, kupiec Wojciech i strażnicy mają na mapie swój wygląd, a nie wygląd wroga o tym samym numerze.
+
+## v67.0 — EXP, poziomy postaci i Koncentracja ✅
+- EXP za wygrane walki (4 + 2 × poziom wroga; niedźwiedź 15, Herszt 25, Brunon 50), za zadania (kielich 80, sprawy rodziny z łaźni razem 120) i po 10 za pierwszą potrawę, pierwszą zwierzynę i pierwszą rzecz dopasowaną u rzemieślnika.
+- Progi poziomów: 100, 300, 600, 1000, 1500 EXP łącznie. Awans daje +3 życia, +2 staminy i punkt do Siły albo Koncentracji (dawne punkty w życie i parowanie znikają).
+- Koncentracja (start 4): każdy punkt to +3% parowania, +1% uniku i +2% siły odpowiedzi po parowaniu, a dwa punkty to +1 regeneracji staminy. Parowanie na starcie 22% zamiast 15%, limit 60%.
+- Unik działa zawsze, także bez obrony, najwyżej 15%. Kolczuga zabiera 2%, w płycie uniku nie ma.
+- Pasek EXP na karcie postaci; gdy czeka punkt rozwoju, poziom w nagłówku robi się złoty, a wybór stoi zaraz pod atakami.
+- Stare zapisy: zdobyty poziom zostaje (z życiem i staminą za niego), trening parowania przechodzi na Koncentrację, wcześniej ukończone sprawy rodziny dają EXP od razu.
+- Banda z Kruczego Jaru rośnie do poziomu postaci także na 4. i 5. poziomie; Herszt może się pojawić od 4.
 
 ## v66.1 — Nowy worek z łupem ✅
 

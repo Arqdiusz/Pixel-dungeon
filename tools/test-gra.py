@@ -520,6 +520,61 @@ def run():
             f.evaluate("closeDialog()")
             check(all(rozm.values()), f"Materiały: opcje w rozmowach z rzemieślnikami ({rozm})")
 
+            # 9f. EXP: walka, awans z punktem, „pierwszy raz” tylko raz, stare zapisy (exp-v67.js)
+            exp = f.evaluate(
+                """(() => {
+                  const kopia = JSON.stringify(S), w = {};
+                  S.p.xp = 95; S.p.level = 1; S.p.points = 0; S.flags.exp67 = {};
+                  const e = enemy('exp1', 0, 1, 1); map().enemies.push(e); defeat(e);
+                  w.walka = [S.p.xp, S.p.level, S.p.points].join(' ');
+                  Exp67.raz('polowanie'); Exp67.raz('polowanie'); w.raz = S.p.xp;
+                  Exp67.daj(500, 'test'); w.dwa = [S.p.level, S.p.points].join(' ');
+                  const st = JSON.parse(kopia); delete st.p.xp; delete st.flags.exp67; st.p.level = 2; st.p.points = 0;
+                  delete st.p.base.kon; st.p.base.regen = 4; st.p.base.hp = 32; st.p.base.sta = 28; st.p.parryBase = 15; st.p.parryTraining = 4;
+                  st.flags.milestones = { chalice: true }; st.quest.stage = 'completed'; st.flags.rodz = null;
+                  upgradeState33(st); upgradeState33(st); w.stary = [st.p.xp, st.p.level, st.p.points].join(' ');
+                  w.kon = [st.p.base.kon, st.p.base.regen, st.p.base.hp, st.p.base.sta, st.p.parryTraining].join(' ');
+                  S.p.points = 1; S.p.base.kon = 5; S.p.base.regen = 1; S.p.eq = {}; S.p.effects = [];
+                  spendPoint('kon'); closeDialog();
+                  w.cechy = [S.p.points, total('regen', S.p), parryChance(S.p), unikChance(S.p), kontraProc(S.p)].join(' ');
+                  S = JSON.parse(kopia); render(); panel('character');
+                  w.pasek = !!document.querySelector('.exp67'); closeDialog();
+                  return w;
+                })()"""
+            )
+            check(
+                exp == {"walka": "101 2 1", "raz": 111, "dwa": "4 3", "stary": "100 2 0", "kon": "5 2 35 30 0", "cechy": "0 4 28 6 32", "pasek": True},
+                f"EXP: walka, awans, Koncentracja, pierwszy raz, stary zapis, pasek ({exp})",
+            )
+
+            # 9g. Trakt zamkowy: kupiec we wsi, dojazd pod bramę, nagroda (pełna i obrana), wieczór, wygląd NPC (trakt-v68.js)
+            trakt = f.evaluate(
+                """(async () => {
+                  const kopia = JSON.stringify(S), w = {}, T8 = Trakt68, z = () => T8.Z();
+                  const idz = (map, x, y) => { S.map = map; hero().x = x; hero().y = y; hero().mounted = false; };
+                  const gada = () => talk(map().npcs.find((n) => T8.KUPCY[n.id]));
+                  const klik = async (t) => { for (let i = 0; i < 6; i++) { await new Promise((r) => setTimeout(r, 40)); const b = [...document.querySelectorAll('#dialogBody .choices button, #dialogBody .cv45choices button')].find((x) => x.textContent.includes(t)); if (b) { b.click(); return true; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
+                  const start = (dzien) => { closeDialog(); S.minutes = dzien * 1440 + 480; idz('village', 20, 24); S.trakt68 = { ...(S.trakt68 || {}), stan: null, nast: dzien, nr: 0, pomoc: (S.trakt68 || {}).pomoc || {} }; render(); };
+                  start(20); w.czeka = z().stan + ' ' + S.maps.village.npcs.filter((n) => T8.KUPCY[n.id]).length;
+                  idz('village', 10, 4); gada(); w.zgoda = await klik('Pojadę przodem'); closeDialog(); w.jedzie = z().stan;
+                  Zadania.sync(S); w.dziennik = S.zadania.trakt68.etap;
+                  const ex = map().exits.find((e) => e.to === 'capital'); useExit(ex); w.los = z().los + ' ' + S.map + ' ' + blocked(hero().x, hero().y);
+                  map().enemies = []; const p0 = Items40.countMat('plotno'), xp = S.p.xp; idz('capital', 33, 12); render();
+                  w.brama = z().stan + z().obrany; gada(); await klik('Płótno'); w.nagroda = Items40.countMat('plotno') - p0 + ' ' + (S.p.xp - xp) + ' ' + z().stan;
+                  start(23); w.taniej = T8.cena('gerard68', 10); z().stan = 'jedzie'; idz('capital', 16, 44); map().enemies = [enemy('t1', 0, 40, 30)]; idz('capital', 33, 13); render();
+                  w.obrany = z().stan + z().obrany;
+                  start(26); z().stan = 'jedzie'; S.minutes = 26 * 1440 + 18 * 60; render(); w.wieczor = z().stan + ' ' + S.maps.village.npcs.filter((n) => T8.KUPCY[n.id]).length;
+                  w.ludziki = ['priest', 'merchant'].map((i) => Ludziki.kto(S.maps.village.npcs.find((n) => n.id === i))).concat(Ludziki.kto(S.maps.tower.npcs[0])).join(' ');
+                  closeDialog(); S = JSON.parse(kopia); target = null; render();
+                  return w;
+                })()"""
+            )
+            check(
+                trakt == {"czeka": "czeka 1", "zgoda": True, "jedzie": "jedzie", "dziennik": "jedzie", "los": "1 capital false", "brama": "brama0", "nagroda": "4 20 handel",
+                          "taniej": 8, "obrany": "brama1", "wieczor": "zawrocil 0", "ludziki": "ksiadz kupiec straznik"},
+                f"Trakt zamkowy: kupiec, dojazd, nagroda, obrany wóz, wieczór, ludziki NPC ({trakt})",
+            )
+
             # 9e. Wędrowne bandy (bandy-v66.js): każda grupa staje daleko od bohatera i daje łup z materiałami
             bandy = f.evaluate(
                 """(() => {

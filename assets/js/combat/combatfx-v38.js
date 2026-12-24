@@ -7,7 +7,7 @@
  *   uderzenie 1900 ms, odpoczynek 1100 ms, krok 360 ms).
  * - Kropka statusu przy postaciach w walce: zielona = gotowy do ataku,
  *   niebieska = obrona, pomarańczowa = zmęczony, fioletowa = oszołomiony,
- *   złota (bohater) = kontra +20% po parowaniu.
+ *   złota (bohater) = kontra po parowaniu.
  * - Poza walką: obrys wroga zaznaczonego kliknięciem.
  */
 (() => {
@@ -22,7 +22,7 @@
     let x = /^.+? — (.+?):/.exec(m.text);
     if (x) return x[1] === 'atak' ? 'Zwykły atak' : x[1] === 'reakcja' ? 'Reakcja' : x[1];
     x = /^(.+?) → /.exec(m.text);
-    if (x) return { 'Atak': 'Zwykły atak', 'SZARŻA': 'Szarża', 'Odpowiedź +20%': 'Kontra +20%' }[x[1]] || x[1];
+    if (x) return { 'Atak': 'Zwykły atak', 'SZARŻA': 'Szarża' }[x[1]] || x[1].replace(/^Odpowiedź/, 'Kontra');
     return null;
   }
 
@@ -126,7 +126,7 @@
         for (const t of f.targets) {
           if (p < .22) continue;
           const [x, y] = screen(t.x * T + 16, t.y * T);
-          const s = t.scripted ? 'CIOS BRUNONA' : t.parry ? 'PAROWANIE' : t.miss ? 'PUDŁO' : t.instant ? 'ZASKOCZENIE' : '−' + t.damage;
+          const s = t.scripted ? 'CIOS BRUNONA' : t.parry ? 'PAROWANIE' : t.unik ? 'UNIK' : t.miss ? 'PUDŁO' : t.instant ? 'ZASKOCZENIE' : '−' + t.damage;
           const small = t.miss || t.parry || t.scripted || t.instant;
           // Atakujący w tej samej kolumnie (nad/pod celem) — liczba obok celu, żeby nie zasłaniać postaci.
           const side = f.from && t.x === f.from.x && t.y !== f.from.y, rise = (p - .22) * (side ? 12 : 22);

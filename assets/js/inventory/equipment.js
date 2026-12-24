@@ -238,7 +238,7 @@ function characterPanel(d) {
   let tb = document.createElement('tbody');
   for (let [k, n] of Object.entries(LAB)) {
     let tr = document.createElement('tr'),
-      base = k === 'power' && a === S.p ? (a.specialUnlocked ? 20 + a.level - 1 : 0) : a.base[k];
+      base = bazaCechy(k, a);
     for (let x of [n, base]) {
       let td = document.createElement('td');
       td.textContent = x;
@@ -264,35 +264,13 @@ function characterPanel(d) {
   b.dataset.help =
     'Parowanie\nBaza ' +
     a.parryBase +
-    '%\nRozwój +' +
-    a.parryTraining +
+    '%\nKoncentracja +' +
+    3 * koncentracja(a) +
     ' pp\n' +
     parryItems(a)
       .map((i) => i.name + ': +' + i.value + ' pp')
       .join('\n') +
-    '\nLimit 50%. Po sukcesie zwykły atak +20%.';
-  if (S.p.points && !asMaster())
-    choices(d, [
-      {
-        text: 'Wytrzymałość.',
-        meta: 'Koszt: 1 punkt. +4 HP.',
-        disabled: fighting(),
-        fn: () => spendPoint('hp'),
-      },
-      {
-        text: 'Siła.',
-        meta: 'Koszt: 1 punkt. +1 siły.',
-        disabled: fighting(),
-        fn: () => spendPoint('str'),
-      },
-      {
-        text: 'Parowanie.',
-        meta: 'Koszt: 1 punkt. +4 pp. Limit 50%.',
-        disabled: fighting() || parryChance(S.p) >= 50,
-        fn: () => spendPoint('parry'),
-      },
-    ]);
-  para(d, 'Próbny awans za misję z kielichem. Pełny system XP jeszcze nie istnieje.', 'fine');
+    '\nLimit 60%. Po sukcesie zwykły atak +' + kontraProc(a) + '%.';
 }
 
 function eqModel32(i) {
@@ -409,7 +387,7 @@ function eqApply32(i) {
 }
 
 function eqAfter32(k, a, eq) {
-  let base = k === 'power' && a === S.p ? (a.specialUnlocked ? 20 + a.level - 1 : 0) : a.base[k];
+  let base = bazaCechy(k, a);
   return Math.max(
     k === 'regen' || k === 'power' ? 0 : 1,
     base + Object.values(eq).reduce((n, i) => n + (i.stats[k] || 0), 0) + sum(effects(k, a)),

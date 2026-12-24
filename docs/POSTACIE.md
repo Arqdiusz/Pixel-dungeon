@@ -248,6 +248,10 @@ Wieś: lista `V.NPCS` w `village-v41.js` (pozycje na mapie 48×48) plus `NPC` w 
 | Strażnik traktu (`guard`) | strażnica | 6 | losowy zbój w hełmie z nosalem | Kwestia domyślna. |
 | Młynarz Roch (`miller`) | stary młyn | 9 | portret Kupca | Kwestia domyślna. |
 | Pasterz (`shepherd`) | południowe łąki | 9 | portret Kupca | Kwestia domyślna. |
+| Gerard, sukiennik (`gerard68`) | wieś (północne wyjście) albo plac pod bramą zamku | 9 | `HEROES.gerard68`: wariant Kupca z pełną brodą (tymczasowy) | „Wóz do zamku” (`trakt-v68.js`): prosi o przejazd przodem, płaci do wyboru, potem sprzedaje płótno i skóry. Spokojny, bez straży. |
+| Tomko, żelaźnik (`tomko68`) | jak wyżej | 9 | `HEROES.tomko68`: wariant Stacha (tymczasowy) | Jak wyżej, sprzedaje żelazo i stal. Mówi krótko, wszystko liczy. |
+| Mira, handlarka (`mira68`) | jak wyżej | 4 | `HEROES.mira68`: wariant Bogny (tymczasowy) | Jak wyżej, sprzedaje mosiądz i płótno. Raz już straciła towar na trakcie. |
+| Strażnik bramy (`brama68`) | Trakt zamkowy, brama | 6 | jak Strażnik traktu | Jedna kwestia: zamek zamknięty, kupcy handlują na placu. |
 
 Postacie z `GIRLS` i `HEROES` mają w `note` krótki opis charakteru i wyglądu. Warto go czytać przed pisaniem dialogów.
 

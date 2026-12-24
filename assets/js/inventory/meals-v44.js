@@ -177,6 +177,7 @@
       if (bad && window.Forage43) Forage43.fs().tainted++;
       log(r.name + ': gotowe na drogę' + (where ? '' : ', ale nie zmieściło się') + '.', where ? 'heal' : 'miss');
     }
+    Exp67.raz('gotowanie');
     save(); return '';
   }
 
