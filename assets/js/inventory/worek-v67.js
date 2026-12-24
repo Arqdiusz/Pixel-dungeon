@@ -103,7 +103,7 @@
     const tresc = miejsce ? zrobMiejsce()
       : (wariant === 'B' ? kratki(wsz, pr) : (l.length ? lista(l, pr) : '') + (z.length ? `<h4 class="wk-h">Zostawione wcześniej</h4>${lista(z, pr)}` : ''));
     const stopka = miejsce ? '<button class="b40 p" data-a="wroc">Gotowe</button>'
-      : `<button class="b40" data-a="zamknij">Zostaw</button><button class="b40 p" data-a="all">${l.length ? 'Zabierz ' + (nie.length ? 'co się zmieści' : 'wszystko') : 'Weź z powrotem'}</button>`;
+      : `<button class="b40" data-a="zamknij">Zostaw</button><button class="b40 p" data-a="all"${cel.some(d => pr.get(d).ile) ? '' : ' disabled'}>${l.length ? 'Zabierz ' + (nie.length ? 'co się zmieści' : 'wszystko') : 'Weź z powrotem'}</button>`;
     const box = Card39.show(`<header class="wk-g" tabindex="-1"><h3>${miejsce ? 'Zrób miejsce' : 'Worek'}</h3><span>${miejsce ? '' : rzeczy(cel.length)}</span></header>${pojemniki()}<div class="wk-s">${tresc}</div>${miejsce ? '' : info}<p class="pk-err" role="alert"${blad ? '' : ' hidden'}>${esc(blad || '')}</p><div class="wk-a">${stopka}</div>`, 'worek67 w' + wariant);
     Card39.el.classList.add('wk-dol');
     box.querySelector('.wk-g').focus();
