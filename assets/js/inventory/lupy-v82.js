@@ -5,11 +5,11 @@
 (() => {
   // o obrys, p/P/q płótno (jasne, środek, cień), s sznurek, z/Z złoto, m/M stal, d drewno, h/H skóra, r/R mięso, k kość
   const WZORY = {
-    worek: ['...oo..oo...', '...oppoppo..', '....oqPqo...', '....ossso...', '...opPPPqo..', '..opPPPPPqo.', '.opPPPPPPPqo', '.opPPPPPPPqo', '.oPPPPPPPqqo', '..oqqqqqqqo.', '...ooooooo..'],
-    monety: ['...oo..oo.....', '...oppoppo....', '....oqPqo.....', '....ossso.....', '...opPPPqo....', '..opPPPPPqo...', '.opPPzzPPPqo..', '.opPzZZzPPqo..', '.oPPPzzPPqqooo', '..oqqqqqqqozzo', '...oooooooozZo'],
-    orez: ['.........oo...', '.........ozo..', '.......oozzzo.', '...oo..omozoo.', '...oppoomMo...', '....oqPmMo....', '....ossMoo....', '...opPPPqo....', '..opPPPPPqo...', '.opPPPPPPPqo..', '.opPPPPPPPqo..', '.oPPPPPPPqqo..', '..oqqqqqqqo...', '...ooooooo....'],
-    skora: ['.......ooo....', '......orrRo...', '..ooooorRRo...', '.ohhhhhoRokk..', 'ohhhhhhhoookko', 'ohsHHHHHshhoo.', 'ohsHHHHHsHHho.', 'ohsHHHHHsHHho.', '.oHsHHHHsHHo..', '..ooooooooo...'],
-    kielich: ['.ooooooo.', 'ozZZzzzzo', 'ozZzzzzzo', '.ozzzzzo.', '..ozzzo..', '...ozo...', '...ozo...', '..ozzzo..', '.ozzzzzo.', '.ooooooo.'],
+    worek: ['.o...o.', '..oPo..', '..oso..', '.opPPo.', 'opPPPqo', 'oPPPqqo', '.ooooo.'],
+    monety: ['.o...o..', '..oPo...', '..oso...', '.opPPo..', 'opPzPqo.', 'oPPPqoZo', '.oooooo.'],
+    orez: ['.....oz.', '.o..ozo.', '..oPmo..', '..osmo..', '.opPPo..', 'opPPPqo.', 'oPPPqqo.', '.ooooo..'],
+    skora: ['......ok', '..oorRo.', '.ohhoRo.', 'ohhhhhho', 'oHsHHsHo', '.oooooo.'],
+    kielich: ['ooooooo', 'oZzzzzo', '.ozzzo.', '..ozo..', '..ozo..', '.ozzzo.', '.ooooo.'],
   };
   const KOLOR = { o: 'obrys', p: 'plotno-jasne', P: 'plotno', q: 'plotno-cien', s: 'sznur', z: 'zloto', Z: 'zloto-jasne', m: 'stal', M: 'stal-cien', h: 'skora-jasna', H: 'skora', r: 'mieso', R: 'mieso-cien', k: 'kosc' };
   const PAMIEC = new Map();
@@ -37,27 +37,21 @@
   function poswiata(c, x, y, kolor, moc) {
     c.save();
     c.fillStyle = kolor;
-    for (const [rx, ry, a] of [[8, 5, .14], [6, 4, .18], [4, 2, .26]]) {
-      c.globalAlpha = a * moc;
+    for (const [rx, ry, a] of [[8, 6, .2], [6, 4, .24], [4, 3, .34]]) {
+      c.globalAlpha = Math.min(1, a * moc);
       for (let j = -ry; j < ry; j++) { const w = Math.round(rx * Math.sqrt(1 - ((j + .5) / ry) ** 2)); c.fillRect(x - w * 2, y + j * 2, w * 4, 2); }
     }
     c.restore();
   }
   function iskra(c, x, y, kolor) { c.fillStyle = kolor; c.fillRect(x - 2, y, 6, 2); c.fillRect(x, y - 2, 2, 6); }
   function rysuj(c, x, y, l) {
-    const px = x * T + 16, stopy = y * T + 28;
+    const px = x * T + 16, stopy = y * T + 26;
     const rzadkosc = Math.max(0, ...l.map(d => d.item.rarity || 0)), zadanie = l.some(d => d.item.kind === 'quest');
     const kolor = zadanie ? Kolor('--lup-zadanie') : rzadkosc >= 2 ? Kolor('--rar' + Math.min(4, rzadkosc)) : Kolor('--lup-poswiata');
     const mocny = zadanie || rzadkosc >= 2, im = obraz(rodzaj(l));
-    poswiata(c, px, stopy - 6, kolor, mocny ? 1.7 : 1);
-    c.save();
-    c.globalAlpha = .28;
-    c.fillStyle = Kolor('--lup-obrys');
-    c.fillRect(px - im.width / 2 + 2, stopy - 2, im.width - 4, 4);
-    c.restore();
+    poswiata(c, px, stopy - 6, kolor, mocny ? 1.5 : 1);
     c.drawImage(im, px - (im.width >> 1), stopy - im.height);
-    iskra(c, px - 12, stopy - 18, mocny ? kolor : Kolor('--lup-poswiata'));
-    if (mocny) iskra(c, px + 10, stopy - 22, kolor);
+    if (mocny) iskra(c, px + 8, stopy - 16, kolor);
   }
 
   /* ── dotknięcie łupu ───────────────────────────────────────────── */

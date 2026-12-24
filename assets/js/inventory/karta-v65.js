@@ -403,5 +403,5 @@ ${wym}${obrazDuzy(it)}
     return r;
   });
 
-  window.Karta65 = { pokaz, pokazZadanie, obraz, pelna, zamknijPelna, zn, ikona, rodzaj, wSkrocie, gear, eff, delta, wynik };
+  window.Karta65 = { artykul, pokaz, pokazZadanie, obraz, pelna, zamknijPelna, zn, ikona, rodzaj, wSkrocie, gear, eff, delta, wynik };
 })();
