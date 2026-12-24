@@ -95,9 +95,11 @@
       desc: 'Poświęcony złoty buzdygan z krzyżem. Ksiądz Mateusz nie bije nim ludzi, chyba że bardzo trzeba.' },
     shield_d: { slot: 'left', draw: 'heater', name: 'Tarcza Rodu Dobromira', weight: 'Ciężka', stats: { parry: 10, hp: 8 }, lvl: 5, str: 6, src: 'Pan Dobromir, zadanie', look: 'dobromir',
       desc: 'Błękitna tarcza ze złotym polem. Herb rodu, który kiedyś strzegł tej krainy.' },
-    alpha: { slot: 'armor', draw: 'leather', name: 'Skóra Alfy', weight: 'Średnia', stats: { hp: 9, sta: 4, regen: 1 }, lvl: 4, str: 5, src: 'Wilk alfa (rzadki wróg)', col: '#8f9189',
-      desc: 'Szara skóra przewodnika stada. Pachnie lasem i niepokojem.' },
-    gonca: { slot: 'boots', draw: 'gonca', name: 'Trzewiki Gońca', weight: 'Lekka', stats: { sta: 8, regen: 3 }, lvl: 3, str: 4, src: 'Kupiec, eskorta',
+    alpha: { slot: 'armor', draw: 'leather', name: 'Kaftan z Basiora', weight: 'Średnia', stats: { hp: 9, sta: 4, regen: 1 }, lvl: 4, str: 5, src: 'Bartosz, z futra Basiora', col: '#8f9189',
+      desc: 'Uszyty z futra szefa watahy. Lekki, ciepły i trzyma cios. Pachnie lasem i niepokojem.' },
+    kiel78: { slot: 'ring', draw: 'copper', name: 'Pierścień z kłem Basiora', weight: 'Lekka', stats: { str: 1, sta: 4, regen: 1 }, lvl: 3, str: 0, src: 'Bartosz, z kła Basiora',
+      desc: 'Kieł szefa watahy w miedzianej obrączce. Ręka od razu mocniej ściska broń.' },
+    gonca: { slot: 'boots', draw: 'gonca', name: 'Trzewiki Gońca', weight: 'Lekka', stats: { sta: 8, regen: 3 }, lvl: 3, str: 4, src: 'Kupiec Wojciech, za naprawę wozu',
       desc: 'Czerwone, ze złotymi mankietami. Podobno nosił je goniec, który nigdy się nie spóźnił.' }
   };
   // Zestawy: części to pary slot:podstawa.

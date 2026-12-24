@@ -26,10 +26,10 @@
   const WOZ = { x: 52, y: 17 };
 
   const krwawi = (a) => !!(a && (a.effects || []).some((e) => e.krwawi60 && e.turns > 0));
-  function zran(a) {
+  function zran(a, tury = 9999) {
     if (krwawi(a)) return;
     a.effects = a.effects || [];
-    a.effects.push({ name: 'Krwawienie', opis: '−2 HP na rundę w walce, poza walką powoli', stats: {}, turns: 9999, krwawi60: true });
+    a.effects.push({ name: 'Krwawienie', opis: '−2 HP na rundę w walce, poza walką powoli', stats: {}, turns: tury, krwawi60: true });
   }
   const basior = () => map().enemies.find((e) => e.basior);
 
@@ -147,7 +147,8 @@
 
   /* ── Kupiec w Brzezinach: konsekwencja ────────────────────────── */
   function cena(n) {
-    return S && S.flags && S.flags.kupiec60 === 1 && S.flags.kupiecPoznal60 ? Math.max(1, Math.round(n * ZNIZKA)) : n;
+    const c = S && S.flags && S.flags.kupiec60 === 1 && S.flags.kupiecPoznal60 ? Math.max(1, Math.round(n * ZNIZKA)) : n, w = Woz78.ceny();
+    return w === 1 ? c : Math.max(1, w > 1 ? Math.ceil(c * w) : Math.floor(c * w)); // zapłata za wóz (woz-v78.js): co najmniej moneta różnicy
   }
   Hooks.wrap('talk', function (next, n = null) {
     if (!S || !canAct() || tutorialLock() || fighting() || S.map !== 'village' || !S.prologue.traveller || S.flags.kupiecPoznal60) return next(n);
@@ -314,5 +315,5 @@
     return next(...args);
   });
 
-  window.Prolog60 = { krwawi, basior: () => !!(S && S.prologue && S.prologue.basior), cena, BASIOR };
+  window.Prolog60 = { krwawi, basior: () => !!(S && S.prologue && S.prologue.basior), cena, BASIOR, WYGLAD, zran };
 })();

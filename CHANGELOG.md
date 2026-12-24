@@ -11,6 +11,21 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v78.0 — Sześć zadań wsi: młyn, ule, barwnik, dłużnik, wóz i Wilcza jama ✅
+
+**Data:** 2026-12-24
+
+- **Koło stoi (Roch, młyn):** pękł żelazny czop. Oddaj trzy sztaby albo kup je u Gniewosza, rano czop jest gotowy. Dopiero po naprawie koło na mapie się kręci. Roch sprzedaje owies, a miska strawy u Bogdana jest o monetę tańsza.
+- **Owies dla Chabra (Wojtek):** za worek owsa Chaber dostaje na stałe +2 do największej energii.
+- **Ule Marty:** ślady prowadzą do szopy przy młynie, gdzie po 20:00 śpi Olek. Trzy wyjścia: odpracuje szkody, zapłacisz za niego (tańsze flaszki) albo pójdzie do młyna (co trzy dni worek owsa).
+- **Barwnik Anny:** wydaj Zosię albo przemilcz i przynieś jagody. Od tego zależą ceny owsa u Rocha.
+- **Dłużnik Bogdana:** odbierz dług od Jakuba siłą albo znajdź mu robotę. Pobity Jakub nie zrobi koła do wozu.
+- **Wóz Wojciecha:** nowa oś i koło, dwa wilki przy wozie na Wilczym trakcie, wybór zapłaty wpływa na ceny u kupca. Naprawiony wóz znika z traktu i stoi na placu w Brzezinach, a Wojciech ma więcej towaru. W nagrodę Trzewiki Gońca.
+- **Wilcza jama (Siemek, pasterz):** Basior z prologu wraca i nie ucieka. Futro dla Bartosza (kaftan), Wojciecha (40 monet) albo Siemka (lepsza proca). Z kła Bartosz robi pierścień. Potem na traktach jest mniej wilków, a Wojciech ma stal.
+- **Proca:** nowa broń podręczna, rzuca kamieniem w pierwszej turze walki, do 5 pól, bez utraty tury.
+
+---
+
 ## v77.0 — Walka: krótsze ciosy, większe postacie, czytelne liczby ✅
 
 **Data:** 2026-12-24

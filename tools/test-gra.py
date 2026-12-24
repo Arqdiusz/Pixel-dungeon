@@ -738,6 +738,67 @@ def run():
                 f"Maruderzy: walka, trzy losy Wróbla i list do Mateusza ({marud})",
             )
 
+            # 9l. Sześć zadań wsi z v78.0: młyn i owies, ule, barwnik, dłużnik (siłą i robotą), wóz, wilcza jama, proca
+            misje = f.evaluate(
+                """(async () => {
+                  const kopia = JSON.stringify(S), w = {}, I = Items40, spij = (ms) => new Promise((r) => setTimeout(r, ms));
+                  const klik = async (t) => { for (let i = 0; i < 12; i++) { await spij(30); const b = [...document.querySelectorAll('#dialogBody button')].find((x) => x.textContent.includes(t)); if (b) { const ok = !b.disabled; b.click(); await spij(30); return ok; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
+                  const gadaj = (mapa, id) => { closeDialog(); S.map = mapa; S.p.horse.map = mapa; render(); const n = map().npcs.find((x) => x.id === id), a = hero(); if (!n) throw Error('brak NPC ' + id + ' na ' + mapa); a.x = n.x; a.y = n.y; a.mounted = false; talk(n); };
+                  const bij = (re) => { const es = map().enemies.filter((e) => re.test(e.id)); startCombat([es[0].id]); const n = S.combat.ids.length; [...es].forEach(defeat); S.combat.active = false; map().drops = []; render(); return n; };
+                  const zle = []; const krok = async (...t) => { for (const x of t) if (!(await klik(x))) zle.push(x + ' @' + $('dialogTitle').textContent); };
+                  const exp = () => S.p.xp || 0, od = [exp(), S.slawa ? S.slawa.pkt : 0];
+                  closeDialog(); S.p.bag = []; S.p.juki = []; S.p.gold = 200; S.quest.stage = 'completed'; S.flags.graty70 = 'koniec'; S.flags.kon69 = 'koniec'; S.flags.kupiecPoznal60 = 1; delete S.flags.zosia78;
+                  for (const k of ['mlyn78', 'owies78', 'ule78', 'olek78', 'barwnik78', 'dluznik78', 'jakub78', 'woz78', 'zaplata78', 'jama78', 'futro78']) delete S.flags[k]; S.misje78 = {}; S.bandy66 = {};
+                  try {
+                    // młyn
+                    gadaj('mill', 'miller'); await krok('Zajmę się tym', 'Zakończ'); w.stoi = !Mlyn78.chodzi();
+                    I.addMat('zelazo', 3); gadaj('village', 'gniewosz'); await krok('Roch potrzebuje', 'Weź moje', 'Zakończ'); w.zel = I.countMat('zelazo');
+                    gadaj('village', 'gniewosz'); w.wczesnie = await klik('Czop do młyna'); addTime(1440); gadaj('village', 'gniewosz'); await krok('Czop do młyna', 'Zakończ');
+                    gadaj('mill', 'miller'); await krok('Zakończ'); w.mlyn = [S.flags.mlyn78, I.countFood('owies'), M44()].join(' ');
+                    gadaj('mill', 'miller'); await krok('Sprzedaj mi owies', 'Kup: owies', 'Wróć'); w.owies = I.countFood('owies');
+                    const mx = S.p.horse.maxPower; gadaj('village', 'c2'); await krok('Roch miele', 'cały worek', 'Zakończ'); w.kon = [S.p.horse.maxPower - mx, I.countFood('owies')].join(' ');
+                    // ule
+                    gadaj('village', 'c0'); await krok('Masz jakąś robotę', 'Znajdę go', 'Zakończ'); gadaj('village', 'marysia'); await krok('Widziałaś kogoś', 'Zakończ'); gadaj('mill', 'miller'); await krok('Kręci się tu', 'Zakończ');
+                    S.minutes = Math.floor(S.minutes / 1440) * 1440 + 21 * 60; gadaj('mill', 'olek'); await krok('Roch potrzebuje rąk', 'Zakończ'); gadaj('village', 'c0'); await krok('Zakończ'); render();
+                    w.ule = [S.flags.ule78, S.maps.mill.npcs.some((n) => n.id === 'olek'), S.maps.village.npcs.some((n) => n.id === 'olek')].join(' ');
+                    S.minutes += 3 * 1440; gadaj('mill', 'miller'); await krok('Jak się sprawuje', 'Zakończ'); w.worek = I.countFood('owies');
+                    // barwnik
+                    gadaj('village', 'c3'); await krok('zmartwioną', 'Dowiem się', 'Zakończ'); gadaj('village', 'marysia'); await krok('Annie zginął', 'Zakończ'); gadaj('village', 'zosia'); await krok('Pokaż ręce', 'nowe jagody', 'Zakończ');
+                    I.addFood('fruit', 10); gadaj('village', 'c3'); await krok('mam dla ciebie jagody', 'Zakończ'); w.barwnik = [S.flags.barwnik78, I.countMat('plotno'), I.countFood('fruit'), Mlyn78.cenaOwsa()].join(' ');
+                    // wóz i dłużnik
+                    gadaj('village', 'merchant'); await krok('Co z twoim wozem', 'Pomogę', 'Zakończ'); gadaj('village', 'bogdan'); await krok('Ponuro', 'Pójdę', 'Zakończ');
+                    const kopia2 = JSON.stringify(S);
+                    gadaj('village', 'jakub'); await krok('Bogdan pyta', 'Oddasz dziś'); w.bojka = map().enemies.map((e) => Ludziki.kto(e)).join(); w.wWalce = fighting(); [...map().enemies].forEach(defeat); S.combat.active = false; render();
+                    w.sila = [S.flags.dluznik78, Misje78.ma('dlug78'), map().npcs.some((n) => n.id === 'jakub'), map().enemies.length].join(' '); gadaj('village', 'bogdan'); await krok('Zakończ'); w.sila += ' ' + S.flags.dluznik78;
+                    I.addMat('zelazo', 4); gadaj('village', 'jakub'); await krok('Odejdź'); gadaj('village', 'gniewosz'); await krok('Zrób też koło', 'Zakończ'); S.minutes += 2 * 1440; gadaj('village', 'gniewosz'); await krok('Koło gotowe', 'Zakończ'); w.kolo = Misje78.ma('kolo78');
+                    closeDialog(); S = JSON.parse(kopia2);
+                    gadaj('village', 'jakub'); await krok('Bogdan pyta', 'Kupiec Wojciech potrzebuje', 'Zakończ'); S.minutes += 3 * 1440; gadaj('village', 'bogdan'); await krok('Zakończ'); w.robota = [S.flags.dluznik78, Misje78.ma('kolo78')].join(' ');
+                    I.addMat('zelazo', 2); gadaj('village', 'gniewosz'); await krok('Wykuj oś', 'Zakończ'); w.woz = S.flags.woz78; closeDialog(); S.map = 'road1';
+                    w.wilki = bij(/^woz78-/) + ' ' + S.flags.woz78; gadaj('road1', 'wojciech60'); await krok('Zostaw monety', 'Wracaj'); render();
+                    w.woz += ' ' + S.flags.woz78 + ' ' + S.p.bag.some((i) => i.uniq === 'gonca') + ' ' + Prolog60.cena(4) + Prolog60.cena(12) + ' ' + S.maps.road1.obstacles.some((o) => o.x === 50 && o.y === 17) + ' ' + Misje78.ma('os78');
+                    // jama
+                    gadaj('meadow', 'shepherd'); w.siemek = map().npcs.find((n) => n.id === 'shepherd').name; await krok('Pójdę po niego', 'Zakończ'); gadaj('forest', 'hunter'); await krok('Idę na Basiora', 'Dobrze'); closeDialog(); S.map = 'road1';
+                    w.wataha = map().enemies.filter((e) => /^jama/.test(e.id)).map((e) => Ludziki.kto(e) + blocked(e.x, e.y)).join(); bij(/^jama78-/); w.jama = S.flags.jama78;
+                    const kopia3 = JSON.stringify(S); gadaj('meadow', 'shepherd'); await krok('Weź futro', 'Zakończ'); w.siemekFutro = S.flags.jama78 + ' ' + S.p.bag.filter((i) => i.base === 'proca').map((i) => i.ulep); closeDialog(); S = JSON.parse(kopia3);
+                    gadaj('village', 'merchant'); w.kupiec = await klik('Kupisz futro') && S.flags.futro78; closeDialog(); S = JSON.parse(kopia3);
+                    gadaj('forest', 'hunter'); await krok('Zrobisz coś z futra', 'Zakończ'); gadaj('forest', 'hunter'); await krok('Oprawisz mi', 'Dziękuję'); S.minutes += 3 * 1440; gadaj('forest', 'hunter'); await krok('Kaftan gotowy', 'Dziękuję'); gadaj('meadow', 'shepherd'); await krok('Zakończ');
+                    w.koniec = S.flags.jama78 + ' ' + S.p.bag.filter((i) => i.kind === 'gear').map((i) => i.uniq || i.base).join(); render();
+                    const pr = S.p.bag.find((i) => i.base === 'proca'); S.p.eq.podreczna = pr; S.map = 'forest'; const a = hero(); a.x = 16; a.y = 40; map().enemies = []; const p = Misje78.wolne('forest', 16, 37), e = Misje78.postawWroga('forest', 'proba', 0, p.x, p.y); startCombat([e.id]); w.proca = [S.combat.okazja === 'proba', AkcjeWalki()[0].disabled].join(' '); const h0 = e.hp; Okazja60.pchnij(); await spij(1200); w.proca += ' ' + (e.hp < h0) + ' ' + S.combat.okazjaUzyta; S.combat.active = false;
+                    w.exp = exp() - od[0]; w.slawa = S.slawa.pkt - od[1]; w.ikony = ['czop78', 'os78', 'kolo78', 'futro78', 'kiel78', 'dlug78'].every((q) => Chars39.itemSVG({ kind: 'quest', questId: q }).includes('images/eq/'));
+                  } catch (e) { w.BLAD = e.stack.slice(0, 400); }
+                  w.zle = zle; closeDialog(); S = JSON.parse(kopia); render();
+                  return w;
+                  function M44() { return Meals44.MISKA; }
+                })()"""
+            )
+            check(
+                not misje["zle"] and "BLAD" not in misje and misje["mlyn"] == "koniec 3 2" and misje["kon"] == "2 3" and misje["ule"] == "koniec true false"
+                and misje["barwnik"] == "koniec 2 0 2" and misje["sila"] == "oddaj true true 0 koniec" and misje["robota"] == "koniec true"
+                and misje["woz"] == "woz koniec true 310 false false" and misje["wilki"] == "2 naprawa" and misje["siemekFutro"] == "koniec 2" and misje["kupiec"] == "kupiec"
+                and misje["koniec"] == "koniec gonca,kiel78,alpha,proca" and misje["proca"] == "true false true true" and misje["slawa"] == 16 and misje["ikony"],
+                f"Zadania wsi: młyn, ule, barwnik, dłużnik, wóz i wilcza jama do końca ({misje})",
+            )
+
             # 9e. Wędrowne bandy (bandy-v66.js): każda grupa staje daleko od bohatera i daje łup z materiałami
             bandy = f.evaluate(
                 """(() => {

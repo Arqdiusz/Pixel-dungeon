@@ -425,8 +425,8 @@ W grze ikony przejdą przez `tools/grafiki.py` jak reszta, a kolory tła karty i
 3. ✅ v69.0 (24.12). Chaber je: pokarmy, efekt w czasie, przejedzenie, nakładka paska. M5 do pierwszego karmienia; owies, sprzedaż u Wojtka i +2 maks. energii dojdą z M4.
 4. ✅ v71.0 (24.12). M1, M12 i poziom 2 sprzętu. Liczby na dzisiejszych cechach (broń +1 siły i +1% parowania), wieść o czopie młyna dojdzie z M4.
 5. ✅ v72.0 i v73.0 (24.12): M2, M3 i M7. W M7 Wróbel mówi o tarczy leżącej przy Brunonie w obozie, bo tam jest od v60. Dzik leży w legowisku nad rzeką: strzał z łuku albo walka. Stach sprzedaje warzywa po 2 monety, po podziale mięsa ze wsią po 1.
-6. M4, M9, M10, M11.
-7. M6, M8 (Basior, talizman, proca).
+6. ✅ v78.0 (24.12). M4 z owsem (druga część M5), M9, M10, M11. Olek i Jakub stoją we wsi jak dotąd; mąka nie jest przedmiotem, jej skutek to tańsza miska u Bogdana.
+7. ✅ v78.0 (24.12). M6 i M8. Kieł jest pierścieniem, bo talizmany nie mają miejsca w Ekwipunku. Proca rzuca w pierwszej turze walki. Basior: 3. poziom, 29 PŻ, młode wilki słabsze (12 PŻ, 60% obrażeń).
 8. ✅ v68.0 (24.12). Trakt zamkowy i przejezdni kupcy (sekcja 12.2).
 9. Drugie zadania tych samych osób (sekcja 12.3).
 

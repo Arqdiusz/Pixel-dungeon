@@ -267,7 +267,8 @@ const PLAN = {
     start: { x: 3, y: 14 }, wolne: () => false }
 };
 const CACHE = {};
-function kraina(id) { if (CACHE[id]) return CACHE[id]; if (!C) C = kolory(); const M = budujMape(PLAN[id].tekst); maluj(M, PLAN[id]); return CACHE[id] = M }
+function kraina(id) { if (CACHE[id] && CACHE[id].tekst === PLAN[id].tekst) return CACHE[id]; // tekst może się zmienić po zadaniu (woz-v78.js)
+  if (!C) C = kolory(); const M = budujMape(PLAN[id].tekst); maluj(M, PLAN[id]); M.tekst = PLAN[id].tekst; return CACHE[id] = M }
 
 const KR = {
   PLAN, kraina,

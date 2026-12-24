@@ -214,9 +214,9 @@
   }
 
   /* ── Miska strawy w karczmie u Bogdana (v70) ──────────────────── */
-  const MISKA = 3;
+  const cenaMiski = () => (Mlyn78.chodzi() ? 2 : 3); // młyn miele, więc jest mąka (mlyn-v78.js)
   function karczma(n) {
-    const d = open(n.name), pelny = S.p.hp >= total('hp', S.p), powrot = () => { closeDialog(); render(); };
+    const MISKA = cenaMiski(), d = open(n.name), pelny = S.p.hp >= total('hp', S.p), powrot = () => { closeDialog(); render(); };
     say(d, n.name, n.type, n.text);
     say(d, n.name, n.type, 'W garnku jest strawa. Nic wymyślnego, ale na nogi stawia.');
     choices(d, [
@@ -306,5 +306,5 @@
   // Stan przy wczytaniu zapisu: S.meals; dla zapisów sprzed v44.
   Hooks.wrap('upgradeState33', function (_up, st) { const r = _up(st); if (st && !st.meals) st.meals = { v: 2, known: START.slice(), last: null, until: 0, sat: 0, satAt: st.minutes || 0, frac: 0 }; return r; });
 
-  window.Meals44 = { meal, R, ORDER, HOURS, MISKA, sklad, zna, naIle, leczy, ING, WHO, SNACK, ms, canEat, eatFood, eatAny, cook, cookWhy, have, needsTxt, sleep, turnRegen, noFatigue, guard, hud, satLabel, satTxt, hoursLeft, npcOptions, foodInfo, last: lastR };
+  window.Meals44 = { meal, R, ORDER, HOURS, get MISKA() { return cenaMiski(); }, sklad, zna, naIle, leczy, ING, WHO, SNACK, ms, canEat, eatFood, eatAny, cook, cookWhy, have, needsTxt, sleep, turnRegen, noFatigue, guard, hud, satLabel, satTxt, hoursLeft, npcOptions, foodInfo, last: lastR };
 })();
