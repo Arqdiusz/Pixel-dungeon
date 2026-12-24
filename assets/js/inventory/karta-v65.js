@@ -72,7 +72,7 @@
   const ikona = (it, kadr) => `<div class="pk-ic" style="--rc:${RC(it.rarity)}">${C.itemSVG(it, kadr || (gear(it) && it.slot === 'weapon' ? 'slot' : 'tile'))}</div>`;
   const wstazka = ctx => `<div class="pk-wst"><span>${MIEJSCE[ctx.from] || 'Przedmiot'}</span></div>`;
   const tarczka = n => `<span class="pk-lvl" title="Wymagany poziom">${zn('lvl')}<b>${n}</b></span>`;
-  const tagi = it => `<div class="pk-tagi"><span>${rodzaj(it)}</span>${gear(it) ? `<span style="--rc:${RC(it.rarity)}" class="rar">${I.RAR5[it.rarity || 0]}</span>` : ''}${it.cudzy ? '<span class="zly">cudzy −20%</span>' : ''}</div>`;
+  const tagi = it => `<div class="pk-tagi"><span>${rodzaj(it)}</span>${gear(it) ? `<span style="--rc:${RC(it.rarity)}" class="rar">${I.RAR5[it.rarity || 0]}</span>` : ''}${it.cudzy ? '<span class="zly">cudzy −20%</span>' : it.ulep ? `<span>poziom ${it.ulep}</span>` : ''}</div>`;
   function wymagania(it) {
     if (!gear(it) || asMaster()) return '';
     const lv = it.lvl || 1, okL = !I.lockedLvl(it), m = I.missStr(it), okS = !m;
@@ -243,7 +243,7 @@ ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
     const wym = g ? `<div class="pkp-wym">${asMaster() ? '' : `<h4>Wymagania</h4>${wymagania(it).replace(/<p class="pk-uw[\s\S]*$/, '')}`}<h4>Waga</h4><p>${esc(inf.weight || '—')}${inf.hands ? ' · ' + esc(inf.hands) : ''}</p></div>`
       : `<div class="pkp-wym"><h4>Ilość</h4><p>${it.qty || 1}${it.kind === 'food' || it.kind === 'potion' || it.kind === 'mat' ? ' <small>(stos do ' + I.STACK + ')</small>' : ''}</p><h4>Miejsce</h4><p>${MIEJSCE[ctx.from] || '—'}</p></div>`;
     const ops = g ? `<p class="pk-op">${esc(inf.desc)}</p>${inf.roll ? `<p class="pk-drob">${esc(inf.roll)}.</p>` : ''}${inf.src ? `<p class="pk-drob"><b>Skąd:</b> ${esc(inf.src)}</p>` : ''}` : it.kind === 'food' ? `<p class="pk-op">${esc(I.FOOD[it.food][1])}</p>` : opis(it);
-    pkp = el('section', 'pkp', `<header class="pkp-h"><h2 style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h2>${linia(rodzaj(it))}${g ? linia(`<b style="color:${RC(it.rarity)}">${I.RAR5[it.rarity || 0]}</b>${it.cudzy ? ' · <b class="down">cudzy −20%</b>' : ''}`) : linia(MIEJSCE[ctx.from] || '')}</header>
+    pkp = el('section', 'pkp', `<header class="pkp-h"><h2 style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h2>${linia(rodzaj(it))}${g ? linia(`<b style="color:${RC(it.rarity)}">${I.RAR5[it.rarity || 0]}</b>${it.cudzy ? ' · <b class="down">cudzy −20%</b>' : it.ulep ? ' · poziom ' + it.ulep : ''}`) : linia(MIEJSCE[ctx.from] || '')}</header>
 ${wym}${obrazDuzy(it)}
 <div class="pkp-sek">${sekcjaCechy(it, ctx)}${sekcjaPor(it, ctx)}<section class="pkp-opis"><h4>Opis</h4>${ops}</section>${g && !asMaster() && I.setOf(it).length ? `<section><h4>Zestaw</h4>${zestaw(it)}</section>` : ''}${g && !asMaster() && (I.lockedLvl(it) || I.missStr(it)) ? `<section>${(wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0]}</section>` : ''}</div>
 <p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">${ctx.host ? 'Wróć' : 'Mniej'}</button></div>`);

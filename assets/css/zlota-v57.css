@@ -16,10 +16,11 @@ body.v40 dialog#dialog h2,body.v40 #dialogTitle,.c39Title{font-family:'Cinzel',v
 body.v40 .sec40>h3,body.v40 .sec40 header h3,.c39 h3:not(.c39Title),body.v40 dialog#dialog section>h3{font-family:'Cinzel',var(--s)!important;font-weight:700!important;letter-spacing:.1em;text-transform:uppercase;font-size:13px!important;color:var(--zk-tx)!important}
 body.v40 #dialogTitle{border-bottom:0!important}
 
-/* — przyciski (A3: prostokątne, złota sztabka; zwykły = złota oprawa z tłem okna) — */
+/* — przyciski (prostokątne; główny = matowe złoto od v70, zwykły = złota oprawa z tłem okna) — */
 body.v40 dialog button,body.v40 .b40,.c39 .b40,body.v39 .hb39,body.v39 .a39,body.v40 #titleButtons button{border-radius:0!important;color:var(--zk-tx)!important;background:linear-gradient(var(--zk-pan2),var(--zk-pan2)) padding-box,linear-gradient(var(--zk-ln2),var(--zk-ln2)) border-box!important;border:2px solid transparent!important;box-shadow:inset 0 2px 0 var(--zk-hi,transparent)!important}
 body.v40 dialog button:hover,body.v40 .b40:hover,body.v39 .hb39:hover,body.v39 .a39:hover{background:linear-gradient(var(--zk-pan3),var(--zk-pan3)) padding-box,linear-gradient(var(--zk-ln),var(--zk-ln)) border-box!important}
-body.v40 dialog button.active,body.v40 dialog button.selected,body.v40 dialog button[aria-pressed="true"],body.v40 .b40.p,.c39 .b40.p,body.v40 #progressButton{color:var(--zk-btx)!important;background:linear-gradient(var(--zk-b1),var(--zk-b2) 55%,var(--zk-b2)) padding-box,linear-gradient(135deg,var(--zk-b1),var(--zk-b2) 50%,var(--zk-b1)) border-box!important;border:2px solid transparent!important;box-shadow:inset 0 2px 0 var(--zk-hi),inset 0 -2px 0 var(--zk-lo)!important}
+body.v40 dialog#dialog.cv45 button.cv45next,body.v40 #titleButtons #newGameButton,body.v40 #titleButtons button.primary,body.v40 dialog button.active,body.v40 dialog button.selected,body.v40 dialog button[aria-pressed="true"],body.v40 .b40.p,.c39 .b40.p,body.v40 #progressButton{color:var(--zk-tx)!important;background:var(--zk-mat)!important;border:2px solid var(--zk-ln)!important;box-shadow:none!important}
+body.v40 dialog#dialog.cv45 button.cv45next:hover,body.v40 #titleButtons #newGameButton:hover,body.v40 dialog button.active:hover,body.v40 dialog button.selected:hover,body.v40 dialog button[aria-pressed="true"]:hover,body.v40 .b40.p:hover,.c39 .b40.p:hover,body.v40 #progressButton:hover{background:var(--zk-mat2)!important}
 body.v40 .b40.warn{border-radius:0!important}
 body.v40 dialog button:disabled{opacity:.5}
 /* przyciski-tekst, kafle i sloty nie dostają oprawy przycisku */
@@ -69,7 +70,7 @@ body.v40 dialog#dialog .hasHelp,.c39 .hasHelp,.zkLink{text-decoration:underline 
 
 /* — rozmowa: numery i znaczniki odpowiedzi w złocie zamiast wosku — */
 body.v40 dialog#dialog .choices button{border-left-color:var(--zk-ln)!important}
-body.v40 dialog#dialog .choiceNo{background:linear-gradient(var(--zk-b1),var(--zk-b2))!important;color:var(--zk-btx)!important;border-color:var(--zk-ln)!important}
+body.v40 dialog#dialog .choiceNo{background:var(--zk-mat)!important;color:var(--zk-tx)!important;border-color:var(--zk-ln)!important}
 
 /* — dymek podpowiedzi: tło okna, złota linia (w jasnym motywie tekst był nieczytelny) — */
 #tip{background:var(--zk-pan)!important;color:var(--zk-tx)!important;border:1px solid var(--zk-ln)!important;border-radius:0!important;box-shadow:inset 0 0 0 3px var(--zk-pan),inset 0 0 0 4px var(--zk-ln2),0 6px 20px var(--k-0005-sh)!important}
@@ -94,7 +95,7 @@ html body.v39 #hud #pad .round,html body.v39 #act39 .a39{--zc:7px;--zf:var(--zk-
 html body.v39 #hud #pad .round::before,html body.v39 #act39 .a39::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--zf);clip-path:polygon(calc(var(--zc) - .6px) 0,calc(100% - var(--zc) + .6px) 0,100% calc(var(--zc) - .6px),100% calc(100% - var(--zc) + .6px),calc(100% - var(--zc) + .6px) 100%,calc(var(--zc) - .6px) 100%,0 calc(100% - var(--zc) + .6px),0 calc(var(--zc) - .6px))}
 html body.v39 #hud #pad .round:hover,html body.v39 #act39 .a39:hover{--zf:var(--zk-pan3)}
 html body.v39 #hud #pad .round:active,html body.v39 #act39 .a39:active{--zf:var(--zk-pan3);transform:translate(1px,1px)}
-html body.v39 #act39 .a39.primary{--zf:linear-gradient(var(--zk-b1),var(--zk-b2));color:var(--zk-btx)!important;--knock:var(--zk-b2)}
+html body.v39 #act39 .a39.primary{--zf:var(--zk-mat);color:var(--zk-tx)!important;--knock:var(--zk-mat)}
 html body.v39 #act39 .a39:has(.lock39){--zf:color-mix(in srgb,var(--zk-pan3) 60%,transparent)}
 html body.v39 #hud #pad .round .icon,html body.v39 #act39 .a39 .icon{color:var(--zk-ic,var(--zk-tx))}
 

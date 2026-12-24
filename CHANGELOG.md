@@ -11,13 +11,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v70.0 — Karta Dobromira w prologu, sloty Rękawice i Buty 🔧
+## v72.0 — Karta Dobromira w prologu, sloty Rękawice i Buty 🔧
 
 **Data:** 2026-12-24
 
 Do śmierci Dobromira Ekwipunek pokazuje jego sylwetkę (po wilkach ranną) i rzeczy: miecz, Tarczę Rodu, sztylet, hełm, zbroję, rękawice z karwaszami i nogawice kolcze z trzewikami, a także juki i księgę. Rzeczy mają te same premie co później u giermka, ale baza Dobromira jest o tyle niższa, więc razem ma dokładnie tyle co wcześniej. Sakwa giermka stoi niżej jako „Niesie Zbyszko”; pas z flaszkami w prologu jest nieczynny. Prowiant zjedzony w prologu leczy Dobromira, nie giermka. Po śmierci mistrza wraca Zbyszko ze swoimi rzeczami. W starszych zapisach z prologu Dobromir dostaje te rzeczy przy wczytaniu.
 
-Sloty ubioru zgodnie z ustaleniami karty giermka: Głowa, Tors, Rękawice, Buty. Slotu Nogi już nie ma, bo buty są razem ze spodniami. Zbyszko zaczyna w „Znoszonych portkach i trzewikach”, a rękawice bez palców wypadają ze zbójów, dają staminę i parowanie i widać je na postaci. Spodnie ze starych zapisów przechodzą w buty z tymi samymi cechami, a założone dodają swoje cechy do noszonych butów. Zestawy i rozbiórka u rzemieślników są dostosowane.
+Sloty ubioru zgodnie z ustaleniami karty giermka: Głowa, Tors, Rękawice, Buty. Slotu Nogi już nie ma, bo buty są razem ze spodniami. Zbyszko zaczyna w „Znoszonych portkach i trzewikach”, a rękawice bez palców wypadają ze zbójów, dają staminę i parowanie i widać je na postaci. Spodnie ze starych zapisów przechodzą w buty z tymi samymi cechami, a założone dodają swoje cechy do noszonych butów. Zestawy, rozbiórka i poziom 2 u rzemieślników są dostosowane.
 
 Sloty jak gabloty (wzór Arka): broń leży duża po skosie, głowicą w prawym górnym rogu, a ostrze albo drzewce zanika. Tors pokazuje górę stroju, Buty dół nogawek i też zanikają na brzegu. Za rzeczą jest ciepłe światło, ramka ma złote romby na rogach, a numer rzadkości stoi z lewej.
 
@@ -26,6 +26,30 @@ Karta przedmiotu C działa też dla rzeczy Dobromira, tylko do oglądania.
 Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szerokości), krótsze i niższe wiersze ataków. Przyciski na szerokość napisu. W pionie niższe kafle cech i ataków.
 
 ---
+
+## v71.0 — Zadania Gniewosza i poziom 2 sprzętu ✅
+- Nowe zadanie „Stare graty”: Gniewosz rozbiera miecz treningowy i starą tunikę na żelazo i płótno, a potem dopasowuje broń za jedno żelazo zamiast monet. 30 EXP.
+- Nowe zadanie „Prawdziwa robota” od 3. poziomu postaci: pierwsza rzecz na poziomie 2. 10 EXP.
+- Poziom 2: 15 monet i materiał zależny od rzeczy. Broń zyskuje +1 siły i +1% parowania, reszta +2 do najwyższej premii (siła i regeneracja +1). Gniewosz robi metal, a po jego zadaniu Anna płótno i Bartosz skórę.
+- Rzecz dopasowana ma zieloną poświatę, a na poziomie 2 niebieską. Poziom widać na karcie przedmiotu.
+- Poprawka: „Wróć.” i „Dziękuję” u rzemieślników wracają do rozmowy. Od v66.0 te przyciski nic nie robiły.
+
+## v70.0 — Nowy obóz i matowe złoto ✅
+- Okno Obóz od nowa, trzy zakładki: Odpoczynek, Gotowanie, Chaber. Stan sił stoi u góry i od razu pokazuje, co się zmieni.
+- Odpoczynek: oś najbliższych 12 godzin z ryzykiem napadu, cztery tryby (drzemka, postój, nocleg, do pełna), podgląd skutków, a po przebudzeniu podsumowanie. Gra pamięta ostatni tryb.
+- Gotowanie: potrawy jak dania z karty, składniki „masz / potrzeba”, bonus teraz i po zjedzeniu, spiżarnia, kilka porcji na drogę naraz, ostatnia potrawa od razu zaznaczona. O przejedzeniu gra mówi tylko wtedy, gdy grozi.
+- Strawa z resztek: trzy dowolne składniki, 20% życia, bez bonusu (poprzedni zostaje).
+- Głodu już nie ma: bez jedzenia nic się nie traci, a sen leczy zawsze tak samo.
+- Bogdan w karczmie sprzedaje miskę strawy za 3 monety.
+- Chabra można nakarmić w obozie.
+- Główne przyciski w całej grze (okna, rozmowy, ekran startowy, walka) są w matowym złocie zamiast błyszczącego złota i czerwieni.
+
+## v69.0 — Chaber je: karmienie w drodze ✅
+- Chabra można karmić z karty jedzenia („Nakarm Chabra”), gdy stoi obok albo giermek siedzi w siodle, poza walką. Owoce dają 6 energii w 3 godziny, warzywa 8 w 4 godziny, owies 12 w 4 godziny.
+- Energia wraca z czasem gry: w marszu, w obozie i w rozmowach. W walce się zatrzymuje. Nowe karmienie zastępuje resztę poprzedniego, trzeciego w tej samej dobie Chaber nie chce. Mięsa i grzybów nie zje.
+- Karta Chabra pokazuje, ile energii jeszcze dojdzie i jak długo. Podgląd odpoczynku w obozie liczy ją razem ze snem.
+- Nowe zadanie Wojtka, stajennego: „Koń to nie wóz”. Trzy jabłka na start, 20 EXP za zadanie i 10 EXP za pierwsze karmienie.
+- Owies jest gotowy jako przedmiot, ale do zdobycia będzie dopiero, gdy ruszy młyn (zadanie „Koło stoi”).
 
 ## v68.0 — Trakt zamkowy i przejezdni kupcy ✅
 - Nowa otwarta kraina na północ od Brzezin: Trakt zamkowy z rzeką, dwoma mostami, polami i placem pod bramą zamku. Główna droga jest krótsza, boczną ścieżką można obejść bandę. Zamek na razie jest zamknięty.

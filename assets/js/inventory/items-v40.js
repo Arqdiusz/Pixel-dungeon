@@ -641,6 +641,7 @@
     if (it.v40) n.stats = { ...it.stats };
     else if (startowe(it)) n.stats = { sta: 1 };
     if (it.cudzy) n.cudzy = it.cudzy;
+    if (it.ulep) n.ulep = it.ulep; // poziom 2 od Gniewosza (kowal-v70.js) zostaje, drugi raz już nie
     return n;
   }
   function bezSpodni(p, isMaster) {

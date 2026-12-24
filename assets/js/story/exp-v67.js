@@ -18,7 +18,7 @@
     ['rodz-kopiec', 10, 'odwiedzony kopiec Dobromira', (st) => rodz(st).grob],
     ['rodz-grob', 20, 'rodzina wie o grobie Dobromira', (st) => { const r = rodz(st); return (r.grob === 'bogna' && r.grobEtap >= 2) || (r.grob === 'jagna' && r.grobEtap >= 1); }],
   ];
-  const PIERWSZE = { gotowanie: 'pierwsza ugotowana potrawa', polowanie: 'pierwsza upolowana zwierzyna', dopasowanie: 'pierwsza rzecz dopasowana u rzemieślnika' };
+  const PIERWSZE = { gotowanie: 'pierwsza ugotowana potrawa', polowanie: 'pierwsza upolowana zwierzyna', dopasowanie: 'pierwsza rzecz dopasowana u rzemieślnika', karmienie: 'pierwsze karmienie Chabra' };
 
   const poziomZa = (xp) => { let l = 1; while (l < MAX && xp >= PROGI[l + 1]) l++; return l; };
 

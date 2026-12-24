@@ -37,6 +37,9 @@
   const monety = (n) => n + (n === 1 ? ' moneta' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? ' monety' : ' monet');
   const wSakwach = () => [...S.p.bag, ...I.jukiList()];
 
+  // Powrót do początku rozmowy: talk() działa tylko przy zamkniętym oknie.
+  const wroc = (n) => { closeDialog(); talk(n); };
+
   /* ── Rozbiórka ─────────────────────────────────────────────────── */
   const doRozbiorki = (kto) => wSakwach().filter((it) => (przepis(it) || [])[0] === kto);
   function rozbierz(lista) {
@@ -66,7 +69,7 @@
     }
     for (const it of lista)
       o.push({ text: it.name + (S.p.bag.includes(it) ? '' : ' (juki)'), meta: 'Dostaniesz: ' + spis(przepis(it)[1]) + '. Koszt: ' + monety(OPLATA) + '.', disabled: S.p.gold < OPLATA, fn: () => { rozbierz([it]); oknoRozbiorki(n); } });
-    o.push({ text: 'Wróć.', fn: () => talk(n) });
+    o.push({ text: 'Wróć.', fn: () => wroc(n) });
     choices(d, o);
   }
 
@@ -107,19 +110,21 @@
     }
     for (const [k, c] of Object.entries(R.skup || {}))
       if (I.countMat(k)) o.push({ text: 'Sprzedaj: ' + nazwa(k) + '.', meta: 'Dostaniesz ' + monety(c) + ' za sztukę. Masz: ' + I.countMat(k) + '.', fn: () => { sprzedaj(n.id, k); oknoHandlu(n); } });
-    o.push({ text: 'Wróć.', fn: () => talk(n) });
+    o.push({ text: 'Wróć.', fn: () => wroc(n) });
     choices(d, o);
   }
 
   /* ── Dopasowanie cudzego sprzętu (poziom 0 → 1) ────────────────── */
   const cudze = (kto) => [...Object.values(S.p.eq), ...wSakwach()].filter((it) => it && it.cudzy && (przepis(it) || [])[0] === kto);
-  const kosztDop = (it) => (it.slot === 'weapon' || it.slot === 'left' ? { monety: 5 } : { monety: 10, mat: przepis(it)[0] === 'c3' ? 'plotno' : przepis(it)[0] === 'hunter' ? 'skora' : 'zelazo' });
+  const kosztDop = (it) => (Kowal70.zaZelazo(it) ? { monety: 0, mat: 'zelazo' } : it.slot === 'weapon' || it.slot === 'left' ? { monety: 5 } : { monety: 10, mat: przepis(it)[0] === 'c3' ? 'plotno' : przepis(it)[0] === 'hunter' ? 'skora' : 'zelazo' });
   function dopasuj(it) {
     const k = kosztDop(it);
     if (!it.cudzy || S.p.gold < k.monety || (k.mat && !I.countMat(k.mat))) return false;
     S.p.gold -= k.monety;
     if (k.mat) I.takeMat(k.mat, 1);
     delete it.cudzy;
+    it.rarity = Math.max(1, it.rarity || 0); // na miarę = zielona poświata
+    Kowal70.dopasowane(it);
     clamp(S.p);
     if (window.Chars39 && Chars39.flush) Chars39.flush();
     addTime(60);
@@ -130,18 +135,18 @@
   }
   const opcjeDopasowania = (n) => cudze(n.id).map((it) => {
     const k = kosztDop(it), brak = S.p.gold < k.monety || (k.mat && !I.countMat(k.mat));
-    return { text: 'Dopasuj do mnie: ' + it.name + '.', meta: 'Koszt: ' + monety(k.monety) + (k.mat ? ' i ' + nazwa(k.mat) + ' ×1 (masz ' + I.countMat(k.mat) + ')' : '') + '. Znika kara −20%.', disabled: !!brak, fn: () => {
+    return { text: 'Dopasuj do mnie: ' + it.name + '.', meta: 'Koszt: ' + (k.monety ? monety(k.monety) + (k.mat ? ' i ' : '') : '') + (k.mat ? nazwa(k.mat) + ' ×1 (masz ' + I.countMat(k.mat) + ')' : '') + '. Znika kara −20%.', disabled: !!brak, fn: () => {
       dopasuj(it);
       const d = open(n.name);
       say(d, n.name, n.type, 'Gotowe. Teraz to jest twoje, a nie po kimś.');
-      progress('Dziękuję', () => talk(n));
+      progress('Dziękuję', () => wroc(n));
       render();
     } };
   });
 
   /* ── Rozmowy ───────────────────────────────────────────────────── */
   function opcje(n) {
-    const R = RZEM[n.id], o = [];
+    const R = RZEM[n.id], o = Kowal70.opcje(n);
     if (R.nic) {
       o.push(...opcjeDopasowania(n));
       const ile = doRozbiorki(n.id).length;
@@ -183,5 +188,5 @@
     return r;
   });
 
-  window.Materialy66 = { RZEM, ROZBIORKA, przepis, doRozbiorki, rozbierz, kup, sprzedaj, cudze, dopasuj, opcje };
+  window.Materialy66 = { RZEM, ROZBIORKA, przepis, doRozbiorki, rozbierz, kup, sprzedaj, cudze, dopasuj, opcje, wroc };
 })();

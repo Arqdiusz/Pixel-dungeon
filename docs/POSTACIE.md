@@ -232,15 +232,15 @@ Wieś: lista `V.NPCS` w `village-v41.js` (pozycje na mapie 48×48) plus `NPC` w 
 |---|---|---|---|---|
 | Ksiądz Mateusz (`priest`) | wieś, kościół | 8 | `HEROES.mateusz`: starszy, chudy, tonsura, sutanna, księga | Zadanie „Kielich i księga” (`priestDialog`): pokonaj Brunona, oddaj kielich → umiejętność piesza, awans, mikstury mocy, sława +5. Rozpoznaje tarczę Dobromira (`mateusz-v48.js`). Po kielichu 4a: odczytuje imiona z księgi (otwiera krok 2 rodziny). |
 | Kupiec Wojciech (`merchant`) | wieś | 9 | `HEROES.kupiec`: okrągły, czerwona suknia z futrem, kaptur | Okradany przez złodzieja w scenie `thief`. Sprzedaje wstążkę dla Jagny i żelazo do zbroi (krok 5). |
-| Gniewosz, kowal (`gniewosz`) | wieś | 9 | portret Kupca na razie (rozdz. 12) | Krok 1 rodziny: poznaje miecz Dobromira, sława +1. Krok 5: przekuwa zbroję (3 żelaza, 2 skóry, 20 monet; Bogna może dołożyć 15). |
+| Gniewosz, kowal (`gniewosz`) | wieś | 9 | portret Kupca na razie (rozdz. 12) | Krok 1 rodziny: poznaje miecz Dobromira, sława +1. Krok 5: przekuwa zbroję (3 żelaza, 2 skóry, 20 monet; Bogna może dołożyć 15). Zadania „Stare graty” i „Prawdziwa robota”, poziom 2 sprzętu (`kowal-v70.js`). |
 | Marta, zielarka (`c0`) | wieś | 9 | portret Kupca (rozdz. 12) | Zbieractwo i nauka ziół, odtrutka, przegląd grzybów, przepisy (`herbDialog` w `forage-v43.js`, `Meals44.npcOptions('herb')`). W kroku 3 rodziny: kupno ziół (12 monet), zbieranie albo pogodzenie z Bogną. |
 | Marysia, uczennica zielarki (`marysia`) | wieś | 4 | `GIRLS.marysia`: ruda, piegi, zielona suknia, koszyk | Kwestia domyślna. |
-| Bogdan, karczmarz (`bogdan`) | wieś, karczma „Pod Brzozą” | 9 | portret Kupca | Kwestia domyślna, jabłonie za karczmą (`forage-v43.js`). |
+| Bogdan, karczmarz (`bogdan`) | wieś, karczma „Pod Brzozą” | 9 | portret Kupca | Miska strawy za 3 monety (`meals-v44.js`), jabłonie za karczmą (`forage-v43.js`). |
 | Hanka, córka karczmarza (`hanka`) | wieś | 4 | `GIRLS.hanka`: ciemny warkocz, pieprzyk, czerwona suknia | Kwestia domyślna. |
 | Zosia, córka młynarza (`zosia`) | wieś | 4 | `GIRLS.zosia`: złote włosy, wianek, niebieska suknia | Kwestia domyślna. |
 | Anna, tkaczka (`c3`) | wieś | 9 | portret Kupca | Kwestia domyślna, ogródek (zbieractwo). |
 | Janek, wędrowiec (`c1`) | wieś | 9 | portret Kupca | Plotka o Brunonie i kościele. |
-| Wojtek, stajenny (`c2`) | wieś | 9 | portret Kupca | Rada o szarży Chabra. |
+| Wojtek, stajenny (`c2`) | wieś | 9 | portret Kupca | Zadanie „Koń to nie wóz” (`chaber-v69.js`): trzy jabłka i nauka karmienia. Potem rada o szarży Chabra. |
 | Stach, rolnik (`stach`) | wieś | 9 | `H.stach`: barczysty, broda, słomkowy kapelusz, widły | Kwestia o dziku w kapuście. Wzorzec męskiej sylwetki w edytorze v2. |
 | Olek (`olek`) | wieś | 9 | `H.olek`: chudy chłopak, piegi, zmartwiona mina | „Ja tu tylko przechodzę.” Planowany winowajca w zadaniu z ulami Marty (`design/ZADANIA.md`). |
 | Jakub Bednarz (`jakub`) | wieś | 9 | `H.jakub`: krępy, broda, fartuch, młotek | Kwestia o beczkach. |

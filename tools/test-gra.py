@@ -18,7 +18,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHROME_PATH = "/usr/bin/google-chrome"
+CHROME_PATH = next((p for p in ("/usr/bin/google-chrome", "/opt/pw-browsers/chromium") if os.path.exists(p)), "")
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -342,45 +342,76 @@ def run():
             camp0 = f.evaluate("({ open: $('dialog').open, title: $('dialogTitle').textContent, "
                                "min: S.minutes, sta: hero().sta })")
             check(camp0["open"] and camp0["title"] == "Obóz", "Obóz: panel otwiera się przyciskiem „Obóz”")
-            rest = f.query_selector("#dialogBody .choices button")
+            f.click("#dialogBody [data-tryb='postoj']")
+            rest = f.query_selector("#dialogBody [data-spij]")
             rest_label = rest.text_content().strip() if rest else ""
             if rest:
                 rest.click()
             wait_idle(page, f)
-            camp1 = f.evaluate("({ min: S.minutes, sta: hero().sta, open: $('dialog').open })")
+            camp1 = f.evaluate("({ min: S.minutes, sta: hero().sta, view: $('dialog').dataset.view, "
+                               "txt: $('dialogBody').textContent })")
             check(
-                "dwie godziny" in rest_label
+                "Postój 2 godz." in rest_label
                 and camp1["min"] == camp0["min"] + 120
                 and camp1["sta"] > camp0["sta"],
-                f"Obóz: odpoczynek 2 h (czas {camp0['min']} → {camp1['min']} min, STA {camp0['sta']} → {camp1['sta']})",
+                f"Obóz: postój 2 h (czas {camp0['min']} → {camp1['min']} min, STA {camp0['sta']} → {camp1['sta']})",
+            )
+            check(
+                camp1["view"] == "campEnd" and "Postój, 2 godz." in camp1["txt"] and "Flaszki" in camp1["txt"],
+                "Obóz: po odpoczynku pokazuje się podsumowanie",
             )
             f.evaluate("try { closeDialog(); } catch (e) {}")
 
-            # 8b. Obóz o pustym brzuchu: oba tryby jak awaryjny (STA pełna, Chaber ≥ 50%,
-            #     życie i moc bez zmian, czas liczony raz, Chaber nie traci energii)
-            hungry = f.evaluate("""(() => {
-                const a = hero(), h = S.p.horse, out = {};
-                const fed = Meals44.ms().fed;
-                const prep = (horse) => { Meals44.ms().fed = S.minutes - 2000; S.survival.hunger = 'hungry'; a.hp = 3; a.power = 1; a.sta = 1; h.power = horse; };
-                for (const [mode, horse] of [['short', 1], ['full', h.maxPower]]) {
-                    prep(horse);
-                    const m0 = S.minutes, hrs = mode === 'full' ? fullRestHours() : 2;
-                    restAtCamp(mode);
-                    out[mode] = { hp: a.hp, power: a.power, staFull: a.sta === total('sta'),
-                                  horse: h.power, dt: S.minutes - m0, hrs };
-                }
-                out.half = Math.ceil(h.maxPower * 0.5); out.max = h.maxPower;
-                Meals44.ms().fed = fed; S.survival.hunger = 'full'; forceFullRecovery(); render();
-                return out;
+            # 8b. Głodu nie ma (v70): po dwóch dobach bez posiłku nic nie ubywa, a sen leczy życie i moc jak zwykle.
+            glod = f.evaluate("""(() => {
+                const a = hero(), hp0 = a.hp = 5;
+                addTime(2 * 1440 + 300);
+                const poCzasie = a.hp;
+                a.sta = 1; S.p.horse.power = 1;
+                recoverHours(2);
+                const poSnie = a.hp;
+                forceFullRecovery(); render();
+                return { hp0, poCzasie, poSnie, pelnia: a.hp === total('hp') };
             })()""")
-            hs, hf = hungry["short"], hungry["full"]
             check(
-                hs["hp"] == 3 and hs["power"] == 1 and hs["staFull"]
-                and hs["horse"] == hungry["half"] and hs["dt"] == 120
-                and hf["hp"] == 3 and hf["power"] == 1 and hf["staFull"]
-                and hf["horse"] == hungry["max"] and hf["dt"] == hf["hrs"] * 60,
-                f"Obóz głodny: jak awaryjny w obu trybach ({hungry})",
+                glod["poCzasie"] == glod["hp0"] and glod["poSnie"] > glod["hp0"] and glod["pelnia"],
+                f"Bez jedzenia: życie nie ubywa, a sen leczy ({glod})",
             )
+
+            # 8c. Gotowanie: strawa z resztek, zapamiętana potrawa, porcje na drogę, bonus zostaje po strawie
+            f.evaluate("""(() => {
+                Items40.takeFood('meat', 99); Items40.takeFood('veggie', 99); Items40.takeFood('mushroom', 99); Items40.takeFood('fruit', 99); Items40.takeFood('roast', 99); Items40.takeFood('ration', 99);
+                Items40.addFood('meat', 4); Items40.addFood('veggie', 3); S.meals.sat = 0; hero().hp = 5; panel('camp');
+            })()""")
+            f.click("#dialogBody [data-zak='g']")
+            f.click("#dialogBody [data-dan='roast']")
+            f.click("#dialogBody [data-ile='1']")
+            f.click("#dialogBody [data-gotuj]")
+            page.wait_for_timeout(100)
+            g1 = f.evaluate("({ porcje: Items40.countFood('roast'), mieso: Items40.countFood('meat') })")
+            f.click("#dialogBody [data-zjedz]")
+            page.wait_for_timeout(100)
+            g2 = f.evaluate("({ hp: hero().hp, bonus: S.meals.last })")
+            f.click("#dialogBody [data-dan='strawa']")
+            f.click("#dialogBody [data-gotuj]")
+            page.wait_for_timeout(100)
+            g3 = f.evaluate("({ hp: hero().hp, bonus: S.meals.last, warzywa: Items40.countFood('veggie'), sat: S.meals.sat, ost: S.meals.ost })")
+            check(g1 == {"porcje": 2, "mieso": 0}, f"Gotowanie: dwie porcje pieczonego mięsa naraz ({g1})")
+            check(
+                g2["hp"] > 5 and g2["bonus"] == "roast" and g3["hp"] > g2["hp"] and g3["bonus"] == "roast"
+                and g3["warzywa"] == 0 and g3["sat"] == 2 and g3["ost"] == "strawa",
+                f"Gotowanie: porcja daje bonus, strawa leczy i go nie rusza ({g2} → {g3})",
+            )
+            f.evaluate("closeDialog(); S.meals.sat = 0; S.meals.last = null; forceFullRecovery(); render()")
+
+            # 8d. Chaber w obozie: karmienie idzie przez Chaber69
+            f.evaluate("Items40.addFood('fruit', 1); S.p.horse.power = 5; S.karma69 = null; panel('camp')")
+            f.click("#dialogBody [data-zak='c']")
+            f.click("#dialogBody [data-pasza='fruit']")
+            page.wait_for_timeout(100)
+            ch = f.evaluate("({ z: Chaber69.stan(), owoce: Items40.countFood('fruit') })")
+            check(ch["z"]["zostalo"] == 6 and ch["z"]["dzis"] == 1 and ch["owoce"] == 0, f"Obóz: karmienie Chabra ({ch})")
+            f.evaluate("closeDialog(); S.karma69 = null; forceFullRecovery(); render()")
 
             # 9. Ekwipunek: zdjęcie części rynsztunku do sakwy i ponowne założenie
             #    (rynsztunek startowy jest losowy, więc bierzemy pierwszy zajęty slot)
@@ -573,6 +604,60 @@ def run():
                 trakt == {"czeka": "czeka 1", "zgoda": True, "jedzie": "jedzie", "dziennik": "jedzie", "los": "1 capital false", "brama": "brama0", "nagroda": "4 20 handel",
                           "taniej": 8, "obrany": "brama1", "wieczor": "zawrocil 0", "ludziki": "ksiadz kupiec straznik"},
                 f"Trakt zamkowy: kupiec, dojazd, nagroda, obrany wóz, wieczór, ludziki NPC ({trakt})",
+            )
+
+            # 9h. Chaber je: zadanie Wojtka, energia z czasem, pauza w walce, limit, obóz (chaber-v69.js)
+            chaber = f.evaluate(
+                """(async () => {
+                  const kopia = JSON.stringify(S), w = {}, C = Chaber69, h = () => S.p.horse, I = Items40;
+                  const klik = async (t) => { for (let i = 0; i < 8; i++) { await new Promise((r) => setTimeout(r, 40)); const b = [...document.querySelectorAll('#dialogBody .choices button')].find((x) => x.textContent.includes(t)); if (b) { b.click(); return !b.disabled; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
+                  closeDialog(); S.map = 'village'; S.minutes = 40 * 1440 + 480; S.p.bag = []; S.p.juki = []; delete S.karma69; delete S.flags.kon69; S.flags.exp67.kon69 = S.flags.exp67.karmienie = 0;
+                  const n = map().npcs.find((x) => x.id === 'c2'), a = hero(); a.x = n.x; a.y = n.y; a.mounted = false; Object.assign(h(), { map: 'village', x: n.x, y: n.y, power: 5, maxPower: 30 });
+                  const xp = S.p.xp; talk(n); w.jablka = I.countFood('fruit') + S.flags.kon69; w.klik = await klik('Daj Chabrowi'); closeDialog(); render();
+                  w.zadanie = S.flags.kon69 + ' ' + S.zadania.kon69.etap + ' ' + (S.p.xp - xp) + ' ' + I.countFood('fruit');
+                  w.odrazu = h().power; addTime(29); w.m29 = h().power; addTime(1); w.m30 = h().power;
+                  S.combat.active = true; addTime(60); S.combat.active = false; w.walka = h().power;
+                  w.zapowiedz = C.zaCzas(120); addTime(300); w.koniec = h().power + ' ' + C.stan().zostalo;
+                  I.addFood('owies', 1); w.owies = C.nakarm('owies') + C.stan().zostalo; w.trzecie = C.nakarm('fruit') + I.countFood('fruit');
+                  I.addFood('meat', 1); w.mieso = C.nakarm('meat').slice(0, 14) + I.countFood('meat');
+                  h().power = 0; S.meals.fed = S.minutes; S.survival.hunger = 'full'; const p = previewRest('drzemka'); w.podglad = p.zyski.chaber - Math.ceil(30 * 0.35 * p.godziny) === C.zaCzas(p.godziny * 60);
+                  addTime(1440); w.jutro = C.nakarm('fruit') + C.stan().dzis;
+                  h().map = 'forest'; w.daleko = C.nakarm('fruit').slice(0, 21);
+                  S = JSON.parse(kopia); render();
+                  return w;
+                })()"""
+            )
+            check(
+                chaber == {"jablka": "3karm", "klik": True, "zadanie": "koniec koniec 30 2", "odrazu": 5, "m29": 5, "m30": 6, "walka": 6, "zapowiedz": 4, "koniec": "11 0",
+                           "owies": "12", "trzecie": "Chaber odwraca łeb, na dziś jest syty.2", "mieso": "Chaber parska 1", "podglad": True, "jutro": "1", "daleko": "Chaber jest za daleko"},
+                f"Chaber je: zadanie Wojtka, energia z czasem, walka, limit, obóz ({chaber})",
+            )
+
+            # 9i. Gniewosz: „Stare graty”, dopasowanie za żelazo, „Prawdziwa robota” i poziom 2 (kowal-v70.js)
+            kowal = f.evaluate(
+                """(async () => {
+                  const kopia = JSON.stringify(S), w = {}, I = Items40, K = Kowal70;
+                  const klik = async (t) => { for (let i = 0; i < 8; i++) { await new Promise((r) => setTimeout(r, 40)); const b = [...document.querySelectorAll('#dialogBody .choices button')].find((x) => x.textContent.includes(t)); if (b) { b.click(); return !b.disabled; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
+                  closeDialog(); S.map = 'village'; S.minutes = 50 * 1440 + 480; S.p.bag = [{ kind: 'quest', questId: 'tren60', name: 'Miecz treningowy', rarity: 0 }, { kind: 'quest', questId: 'tunika60', name: 'Stara tunika', rarity: 0 }]; S.p.juki = [];
+                  for (const k of ['graty70', 'robota70']) { delete S.flags[k]; delete S.flags.exp67[k]; } S.flags.exp67.dopasowanie = S.flags.exp67['rodz-miecz'] = 1; S.flags.rodz && (S.flags.rodz.krok = 1);
+                  S.p.gold = 0; S.p.level = 1; const br = S.p.eq.weapon = I.make('weapon', 'club', { rarity: 0 }); br.cudzy = 1; S.p.eq.left = S.p.eq.helm = null;
+                  const n = map().npcs.find((x) => x.id === 'gniewosz'), a = hero(); a.x = n.x; a.y = n.y; a.mounted = false;
+                  const xp = S.p.xp; talk(n); await klik('Mam stary miecz'); w.graty = await klik('Rozbierz jedno'); w.mat = I.countMat('zelazo') + ' ' + I.countMat('plotno') + ' ' + S.p.bag.some((i) => i.kind === 'quest') + ' ' + S.flags.graty70;
+                  await klik('Dobrze');
+                  w.dop = await klik('Dopasuj do mnie'); await klik('Dziękuję'); w.wroc = !!document.querySelector('#dialogBody .choices'); closeDialog(); render(); w.po = [!br.cudzy, br.rarity, I.countMat('zelazo'), S.p.gold, S.flags.graty70, S.p.xp - xp].join();
+                  w.wczesnie = K.opcje(n).map((o) => o.disabled).join() + K.ulepsz(br);
+                  S.p.level = 3; S.p.gold = 40; I.addMat('zelazo', 5); w.anna = K.opcje({ id: 'c3' }).length;
+                  talk(n); w.robota = await klik('Da się z mojej broni'); await klik('Zobaczmy'); w.etap = (S.zadania.robota70 || {}).etap; const s0 = br.stats.str, p0 = br.stats.parry || 0; await klik('Pałka'); closeDialog(); render();
+                  w.p2 = [br.stats.str - s0, br.stats.parry - p0, br.ulep, br.rarity, I.countMat('zelazo'), S.p.gold, S.flags.robota70, K.koszt(br)].join();
+                  const ar = S.p.eq.armor = I.make('armor', 'gambeson'); w.anna2 = K.opcje({ id: 'c3' }).length; I.addMat('plotno', 3); I.addMat('skora', 1); const h0 = ar.stats.hp; w.zbroja = K.ulepsz(ar) && ar.stats.hp - h0;
+                  S = JSON.parse(kopia); render();
+                  return w;
+                })()"""
+            )
+            check(
+                kowal == {"graty": True, "mat": "2 1 false zlom", "dop": True, "wroc": True, "po": "true,1,1,0,koniec,30", "wczesnie": "truefalse", "anna": 0, "robota": True, "etap": "materialy",
+                          "p2": "1,1,2,2,3,25,koniec,", "anna2": 1, "zbroja": 2},
+                f"Gniewosz: stare graty, dopasowanie za żelazo, poziom 2 od 3. poziomu ({kowal})",
             )
 
             # 9e. Wędrowne bandy (bandy-v66.js): każda grupa staje daleko od bohatera i daje łup z materiałami
