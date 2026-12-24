@@ -197,6 +197,27 @@ def run():
                 f"Prolog: zadania i sława Dobromira ({dz})",
             )
 
+            # 5a2. Zasadzka wilków: wejście z animacją, potem lekcja; „Zamach” z paska akcji działa (zasadzka-v83.js)
+            zs = frame2.evaluate("""(async () => {
+              const kopia = JSON.stringify(S), w = {}, spij = (ms) => new Promise((r) => setTimeout(r, ms));
+              closeDialog(); S.scene = null; spawnWolves(); render(); resumeScene();
+              w.trwa = Zasadzka83.trwa() && !$('dialog').open && !canAct() && !!document.querySelector('#view .zs83');
+              for (let i = 0; i < 40 && !$('dialog').open; i++) await spij(100);
+              w.potem = !Zasadzka83.trwa() && $('dialog').open && S.scene.kind === 'wolfAmbush' && !document.querySelector('.zs83');
+              dismountFree(); S.tutorial.forceSpecial = true; finishScene();
+              const b = [...document.querySelectorAll('button.a39')].find((b) => b.textContent.includes('zamach'));
+              w.podswietlony = !!b && b.classList.contains('tutorial');
+              b && b.click(); await spij(50);
+              w.zamach = !tutorialLock() && S.tutorial.done && !$('dialog').open;
+              for (let i = 0; i < 50 && busy; i++) await spij(100);
+              closeDialog(); S = JSON.parse(kopia); render();
+              return w;
+            })()""")
+            check(
+                zs == {"trwa": True, "potem": True, "podswietlony": True, "zamach": True},
+                f"Prolog: zasadzka wilków z animacją, „Zamach” w lekcji działa ({zs})",
+            )
+
             # 5b. Karta Dobromira w prologu i powrót do giermka po jego śmierci (dobromir-v62.js)
             karta = frame2.evaluate(
                 """(async () => {
@@ -755,7 +776,7 @@ def run():
                   gadaj('tower', 'guard'); w.pusto = await klik('Gotujmy zupę');
                   I.addFood('mushroom', 4); I.addFood('veggie', 4); gadaj('tower', 'guard'); await klik('Gotujmy zupę'); await klik('Do garnka'); await klik('Ugotuj'); w.zupa = S.flags.zupa72; await klik('Zakończ');
                   gadaj('village', 'stach'); await klik('Zajmę się nim'); const g = map().hunt43.find((x) => x.dzik72); w.slady = g.slady.length > 5 && !g.slady.some(([x, y]) => blocked(x, y));
-                  Forage43.act({ g }); await klik('Wejdź w trzciny'); const e = map().enemies.find((x) => x.id === 'dzik72'); w.walka = fighting() && Ludziki.kto(e);
+                  Forage43.act({ g }); await klik('Wejdź w trzciny'); Zasadzka83.koniec(true); const e = map().enemies.find((x) => x.id === 'dzik72'); w.walka = fighting() && Ludziki.kto(e);
                   defeat(e); S.combat.active = false; w.ubity = S.flags.dzik72; gadaj('village', 'stach'); await klik('Radosz pod wieżą'); w.lup = I.countFood('meat') + ' ' + I.countMat('skora') + ' ' + S.flags.mieso72;
                   gadaj('tower', 'guard'); await klik('Gotujmy gulasz'); await klik('Do garnka'); await klik('Ugotuj'); w.gulasz = S.flags.zupa72; await klik('Zakończ'); render();
                   w.kapalin = [...S.p.bag, ...S.p.juki].filter((i) => i.name === 'Pęknięty kapalin').map((i) => i.stats.hp).join(); w.exp = (S.p.xp || 0) - xp; w.slawa = S.slawa.pkt - s0;

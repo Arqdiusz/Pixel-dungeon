@@ -415,7 +415,7 @@ document.addEventListener(
       tutorialLock() &&
       !$('dialog').open &&
       e.target.closest('#hud button') &&
-      !e.target.closest('#attack2')
+      !e.target.closest('#attack2, button.tutorial')
     ) {
       e.preventDefault();
       e.stopImmediatePropagation();
