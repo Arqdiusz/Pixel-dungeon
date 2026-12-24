@@ -182,7 +182,7 @@
       const kier = cx <= 2 ? 'w' : cx >= m.w - 3 ? 'e' : cy <= 2 ? 'n' : 's';
       const zamk = REGIONS[e.to] && REGIONS[e.to].locked, cel = doCelu[e.to];
       const opis = cel ? 'Tędy do celu: ' + cel.map(q => q.def.tytul).join(', ') + '.' : zamk ? 'Brama zamknięta. Stolica będzie dalszym etapem.' : 'Wyjście. Wejdź na brzeg mapy, aby przejść.';
-      const p = pin(cx, cy, 'wyj kier-' + kier + (zamk ? ' zamk' : '') + (cel ? ' doCelu' : ''), '', e.label, { klucz: 'w:' + e.to, n: e.label, tag: zamk ? 'Zamknięte' : 'Wyjście', kol: '--mp-wyj', t: opis, wyjscie: e.to, zad: cel && cel[0].id });
+      const p = pin(cx, cy, 'wyj kier-' + kier + (zamk ? ' zamk' : '') + (cel ? ' doCelu' : ''), '', e.label, { klucz: 'w:' + e.to, n: e.label, tag: zamk ? 'Zamknięte' : 'Wyjście', kol: '--mp-wyj', t: opis, wyjscie: e.to, zad: cel && (cel.find(q => q.id === ST.otwarte) || cel[0]).id });
       if (cel) { const t = el('span', 'mp64DoCelu kier-' + kier, 'Do celu' + (cel.length > 1 ? ' (' + cel.length + ')' : '')); t.style.left = p.style.left; t.style.top = p.style.top; warstwa.append(t); }
     }
     // NPC: znaczniki jak nad głową; reszta to drobne kropki (tylko na odkrytym terenie)
@@ -221,7 +221,7 @@
     pokazKarte();
     const tutaj = akt.filter(q => q.cel && q.cel.region === id);
     const lista = listaZadan(tutaj, 'Zadania w tej krainie', 'local');
-    (poziomo() ? bok : root).append(lista);
+    bok.append(lista);
   }
   function legenda(lista) {
     const l = el('div', 'mp64Leg');
@@ -404,7 +404,19 @@
       const rz = el('div', 'mp64Btns');
       const idz = (tab, lok) => { mapTab = tab; ST.lok = lok || null; ST.otwarte = q.id; ST.kotwica = q.id; ST.wybor = null; if (tab === 'world') ST.wyspa = null; ST.zw[tab === 'local' ? 'local' : 'world'] = false; ST.sc = null; rysuj(); };
       if (aktywne && q.cel && tryb !== 'world') { const b = el('button', 'b40 p', 'Pokaż na mapie świata'); b.type = 'button'; b.onclick = () => idz('world'); rz.append(b); }
-      if (aktywne && q.cel && tryb !== 'local' && S.maps[q.cel.region]) { const b = el('button', 'b40' + (tryb === 'world' ? ' p' : ''), 'Pokaż na mapie lokalnej'); b.type = 'button'; b.onclick = () => idz('local', q.cel.region); rz.append(b); }
+      // Nieznana kraina na mapie lokalnej byłaby samą mgłą: zamiast niej droga od miejsca, gdzie jesteś.
+      const trasa = aktywne && q.cel && tryb !== 'local' && !znana(q.cel.region) && S.map !== '_camp' ? droga(S.map, q.cel.region) : null;
+      if (trasa && trasa[1]) {
+        const b = el('button', 'b40' + (tryb === 'world' ? ' p' : ''), 'Pokaż drogę'); b.type = 'button';
+        b.onclick = () => {
+          const wyj = (S.maps[S.map].exits || []).find(e => e.to === trasa[1]);
+          idz('local');
+          ST.wybor = { klucz: 'w:' + trasa[1], n: q.def.tytul, tag: 'Droga do celu', kol: '--mp-toku', t: 'Krainy ' + nazwaKrainy(q.cel.region) + ' jeszcze nie znasz. Idź tam wyjściem „' + ((wyj && wyj.label) || nazwaKrainy(trasa[1])) + '”.' };
+          rysuj();
+        };
+        rz.append(b);
+      }
+      if (aktywne && q.cel && tryb !== 'local' && znana(q.cel.region) && S.maps[q.cel.region]) { const b = el('button', 'b40' + (tryb === 'world' ? ' p' : ''), 'Pokaż na mapie lokalnej'); b.type = 'button'; b.onclick = () => idz('local', q.cel.region); rz.append(b); }
       if (rz.children.length) s.append(rz);
       w.append(s);
     }

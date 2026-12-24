@@ -4,7 +4,9 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v81.0)
+## Status (v81.1)
+v81.1 (`mapa-v64.js`): dla celu w nieznanej krainie przycisk „Pokaż drogę” (mapa bieżąca z wyjściem „Do celu”) zamiast pustej mapy lokalnej.
+
 Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, EXP i poziomy, zadania wsi i okolicy, dziennik i sława, wieś Brzeziny i krainy, mapa, obóz i gotowanie, Chaber, jasny i ciemny motyw. Testy: `python3 tools/test-gra.py`.
 
 ### Od v56 (od najnowszej)
