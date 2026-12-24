@@ -155,6 +155,7 @@
     helm_d: ['helm_dobromira', 146, 154],
     armor_d: ['zbroja_dobromira', 178, 339],
     krzyzyk_d: ['krzyzyk_dobromira', 23, 30],
+    kiel78: ['kiel', 16, 16],
     napiersnik: ['zbroja_dobromira', 178, 339],
   };
   const RZECZ = {

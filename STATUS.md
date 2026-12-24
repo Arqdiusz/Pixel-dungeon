@@ -87,7 +87,7 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 **Mechaniki**
 - „Odeślij konia z walki”.
 - Mikstury: lepsze flaszki w łupach.
-- Ekwipunek i cechy (`design/EQ-GIERMEK.md`, sekcja 8): otwarte decyzje Arka (dalsze talizmany, dziś jest tylko krzyżyk; Kieł Basiora mógłby być talizmanem zamiast pierścienia; obrażenia i zastaw z Siły, biegłość).
+- Ekwipunek i cechy (`design/EQ-GIERMEK.md`, sekcja 8): otwarte decyzje Arka (dalsze talizmany, dziś są krzyżyk i Kieł Basiora; pierścień odłożony, może wróci razem z naszyjnikiem jako wzmocnienia mechanik, notatka przy `CAT.ring` w `items-v40.js`; obrażenia i zastaw z Siły, biegłość).
 - Poziom 3 sprzętu i specjalizacja (w grodzie), nauka szarży w zamku.
 - Polowanie, dalej: atak z ukrycia, łuk w walce (`design/POLOWANIE.md`), turniej strzelecki, wybór atak ręczny albo dystansowy.
 - Profesje NPC i podstawowe wytwarzanie bohatera. Liczba poziomów całej gry (dziś poziomy 1–6).

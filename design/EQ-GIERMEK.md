@@ -176,6 +176,8 @@ Od poziomu IV gracz wybiera gałąź, raz na grę:
 
 ## 5. Pas: talizmany i pierścienie
 
+> 24.12 Arek: pierścień na razie odpada, może wróci, może też dojdzie naszyjnik. Mają wzmacniać mechaniki. W grze zostają flaszki i talizmany, liczba miejsc zależy od poziomu torsu.
+
 **Talizmany**: 3 miejsca, zmiana poza walką. Na grafice postaci jeden wspólny pęk przy pasie, szczegóły w oknie Ekwipunku. Efekty małe i sytuacyjne.
 
 | Talizman | Skąd | Efekt |

@@ -123,7 +123,7 @@
     }).join('');
   }
   const podpowiedz = () => 'Łyk z pasa w walce nie kosztuje tury, najwyżej jeden na turę. Sen w obozie napełnia flaszki, krótki obóz dodaje łyk. ' + (!jestTrzecia() ? 'Trzecia flaszka, na wywar wzmacniający, zmieści się przy zbroi na tors od poziomu 2.' : P().boost ? 'Wzmocnienie działa tylko w walce, jedno naraz.' : 'Miejsce na wzmocnienie jest puste: wywary sprzedaje Marta.') + ' Miksturą z sakwy dolejesz łyk poza walką („Do pasa”).';
-  // v61.1: sekcja „Przy pasie” w Ekwipunku: flaszki | talizmany | pierścień; miejsca zamknięte mają kłódkę i poziom zbroi. Dotknięcie flaszki otwiera kartę z „Wypij”.
+  // v61.1: sekcja „Przy pasie” w Ekwipunku: flaszki | talizmany; miejsca zamknięte mają kłódkę i poziom zbroi. Dotknięcie flaszki otwiera kartę z „Wypij”.
   const PODPIS = { hp: 'Życie', sta: 'Stamina', str: 'Siła', stam: 'Wytrwał.', parry: 'Skupienie' };
   function kartaFlaszki(k) {
     const f = k ? sloty().find(([n]) => n === k)[1] : null, m = f && maxL(k, f.q);
@@ -153,7 +153,7 @@
     if (!jestTrzecia()) l.push(`<div class="sw61">${zamek(0)}<span>Fiolka</span></div>`);
     else if (l.length < 3) l.push(puste);
     const eq = hero().eq, talizman = (k, i) => I.czynne(k, eq) ? ramka(k) : eq[k] ? `<div class="niecz82">${ramka(k)}</div>` : `<div class="sw61">${zamek(i + 1)}</div>`;
-    sec.innerHTML = `${Okno74.naglowek('belt', 'Przy pasie', lykow() + ' / ' + lyk(m))}<div class="pas61">${l.join('')}<i class="sep61"></i><div class="tal61"><div>${I.TALIZMANY.map(talizman).join('')}</div><span>Talizmany</span></div><i class="sep61"></i>${ramka('ring')}</div>`;
+    sec.innerHTML = `${Okno74.naglowek('belt', 'Przy pasie', lykow() + ' / ' + lyk(m))}<div class="pas61">${l.join('')}<i class="sep61"></i><div class="tal61"><div>${I.TALIZMANY.map(talizman).join('')}</div><span>Talizmany</span></div></div>`;
     sec.querySelectorAll('[data-zamek]').forEach(b => b.onclick = () => kartaZamka(+b.dataset.zamek));
     sec.querySelectorAll('[data-flaszka]').forEach(b => b.onclick = () => kartaFlaszki(b.dataset.flaszka));
   }

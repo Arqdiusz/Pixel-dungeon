@@ -2,7 +2,7 @@
 /* jama-v78.js — „Wilcza jama” (M8, design/MISJE-WSI.md, sekcja 6): Basior z prologu wraca i nie ucieka.
  * Zleca Siemek, pasterz z Południowych łąk (dawniej „Pasterz”), radzi Bartosz. Walka przy jamie na Wilczym trakcie: Basior i dwa wilki.
  * Pierwsze trafienie Basiora nakłada krwawienie na trzy tury (jak w prologu, Prolog60.zran).
- * Futro: Bartosz szyje kaftan (po trzech dniach), Wojciech płaci 40 monet albo dostaje je Siemek. Kieł Bartosz oprawia w pierścień.
+ * Futro: Bartosz szyje kaftan (po trzech dniach), Wojciech płaci 40 monet albo dostaje je Siemek. Kieł Bartosz oprawia w talizman (do v81 był to pierścień).
  * Siemek daje procę (broń podręczna, okazja-v60.js), a za futro lepszą. Po zadaniu wilków jest mniej, a Wojciech ma stal (woz-v78.js).
  * Stan: S.flags.jama78 = null → 'jama' → 'futro' → 'raport' → 'koniec'; S.flags.futro78 = 'bartosz' | 'kupiec' | 'siemek';
  *       S.misje78.kaftanOd = minuta, od której kaftan jest gotowy (0 = odebrany). */
@@ -136,10 +136,10 @@
     M.zabierz('kiel78');
     S.p.bag.push(I.makeUnique('kiel78'));
     addTime(60);
-    log('Od Bartosza: Pierścień z kłem Basiora.', 'heal');
+    log('Od Bartosza: Kieł Basiora na rzemieniu.', 'heal');
     save();
     const o = M.okno(n);
-    o.p('Bartosz przycina kieł, wierci otwór i osadza go w miedzianej obrączce.');
+    o.p('Bartosz przycina kieł, wierci w nim otwór i przewleka rzemień.');
     o.m('Masz. Nie za pieniądze. Za tego, co mi psa pokaleczył.');
     o.wroc('Dziękuję.');
   }
@@ -149,7 +149,7 @@
       if (stan() === 'jama') o.push({ text: 'Idę na Basiora. Poradzisz coś?', fn: () => rada(n) });
       if (stan() === 'futro' && M.ma('futro78')) o.push({ text: 'Zrobisz coś z futra Basiora?', meta: 'Oddasz futro. Za trzy dni będzie kaftan.', fn: () => futroBartosz(n) });
       if (od) o.push({ text: 'Kaftan gotowy?', meta: S.minutes >= od ? '' : 'Jeszcze nie. Trzy dni od oddania futra.', disabled: S.minutes < od, fn: () => kaftan(n) });
-      if (M.ma('kiel78')) o.push({ text: 'Oprawisz mi ten kieł?', meta: 'Pierścień z kłem Basiora, za darmo.', fn: () => kiel(n) });
+      if (M.ma('kiel78')) o.push({ text: 'Oprawisz mi ten kieł?', meta: 'Talizman z kła Basiora, za darmo.', fn: () => kiel(n) });
       return o;
     },
   });

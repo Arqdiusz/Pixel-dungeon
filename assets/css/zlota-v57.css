@@ -122,7 +122,7 @@ body.v40 .kol61 .fr40>svg.kadr61{left:0;top:-8px;width:100%;height:calc(100% + 7
 /* — pusty slot: cienka ramka z plusem — */
 body.v40 .fr40.empty:not(.two)::before,body.v40 .t40.free::before{content:"";width:11px;height:11px;background:linear-gradient(var(--zk-ln2),var(--zk-ln2)) center/11px 1px no-repeat,linear-gradient(var(--zk-ln2),var(--zk-ln2)) center/1px 11px no-repeat}
 body.v40 .fr40.two small{font:700 10px var(--body);color:var(--zk-mut)}
-/* — Pas: flaszki, kreska, pas i pierścień — */
+/* — Pas: flaszki, kreska i talizmany — */
 .pas61{display:flex;gap:7px;align-items:flex-start;justify-content:center;padding-top:2px}
 body.v40 .pas61 .fr40{width:var(--c);height:var(--c)}
 body.v40 .pas61 .fr40>svg{width:80%;height:80%}
@@ -136,10 +136,10 @@ body.v40 .fr40.zam82::before{display:none!important}
 body.v40 .fr40.zam82 .icon{width:14px;height:14px;margin:0;color:var(--zk-mut);opacity:.75}
 body.v40 .fr40.zam82 small{font:600 9.5px/1 var(--s);color:var(--zk-mut);white-space:nowrap}
 .niecz82{opacity:.45}
-.pas61{--c:44px}
+.pas61{--c:48px}
 .pas61 .sw61{width:var(--c)}
 .pas61 .sw61>span,.tal61>span{font-size:8.5px;letter-spacing:.03em}
-@media (orientation:landscape){.pas61{--c:40px;gap:5px}.tal61>div{gap:4px}}
+@media (orientation:landscape){.pas61{--c:44px}}
 .sep61{width:1px;height:var(--c);background:var(--zk-ln2)}
 /* — sekcje jak we wzorze: bez linii pod nagłówkiem, Sakwa i Juki po 6 — */
 body.v40 #dialog[data-view="equipment32"] .sec40>header{border-bottom:0;padding-bottom:0}

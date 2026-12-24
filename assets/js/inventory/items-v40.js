@@ -1,6 +1,6 @@
 /* items-v40.js — arsenał, ekwipunek, pas, juki i łup (v40)
  *
- * Dane przedmiotów (bronie, tarcze, hełmy, zbroje, rękawice, buty ze spodniami, pasy, pierścienie),
+ * Dane przedmiotów (bronie, tarcze, hełmy, zbroje, rękawice, buty ze spodniami, talizmany),
  * losowanie (jakość, przydomki, rzadkość), wymagania (poziom = blokada, Siła = −25%
  * bonusów za każdy brakujący punkt), zestawy, przedmioty unikatowe.
  *
@@ -19,7 +19,7 @@
   // Kolory rzadkości z motywu (--rar0…--rar4 w theme.css): odczyt na żywo, więc zmiana motywu działa bez przeładowania.
   const RCOL = [];
   for (let i = 0; i < 5; i++) Object.defineProperty(RCOL, i, { get: () => window.Kolor('--rar' + i), enumerable: true });
-  const SLOTS40 = ['weapon', 'left', 'helm', 'armor', 'gloves', 'boots', 'ring', 'talizman', 'talizman2', 'talizman3'];
+  const SLOTS40 = ['weapon', 'left', 'helm', 'armor', 'gloves', 'boots', 'talizman', 'talizman2', 'talizman3'];
   // Talizmany wiszą przy pasie. Pas nie jest rzeczą do noszenia (decyzja Arka 24.12).
   const TALIZMANY = ['talizman', 'talizman2', 'talizman3'];
   const rodzajMiejsca = slot => TALIZMANY.includes(slot) ? 'talizman' : slot;
@@ -87,6 +87,10 @@
       fur: ['Buty podbite futrem', 'p', 2, 'Średnia', '', { regen: 1, hp: 3 }, 'Ciepłe, zimą nie do przecenienia.', 3, 4],
       steel: ['Trzewiki żelazne', 'p', 3, 'Ciężka', '', { hp: 6, regen: -1 }, 'Okute stalą, z ochroną stopy.', 6, 7]
     },
+    /* ODŁOŻONE (decyzja Arka 24.12): pierścienia na razie nie ma w grze, koncepcja może wrócić, może też dojść naszyjnik.
+     * Oba mają dawać wzmocnienia mechanik gry (których, do ustalenia z Arkiem).
+     * Powrót: klucz 'ring' (albo 'naszyjnik') do SLOTS40, ramka w pokazPas (mikstury-v53.js), szansa na łup po pokonanych wrogach niżej
+     * i wyłączenie zamiany na monety w bezPasa. Dane poniżej zostają jako punkt wyjścia. */
     ring: {
       copper: ['Miedziany pierścień', 'm', 0, 'Lekka', '', { regen: 1 }, 'Prosta obrączka, ciepła w dłoni.', 1, 0],
       amber: ['Pierścień z bursztynem', 'm', 1, 'Lekka', '', { sta: 3 }, 'Bursztyn znad morza, w środku uwięziona mucha.', 2, 0],
@@ -106,8 +110,8 @@
       desc: 'Błękitna tarcza ze złotym polem. Herb rodu, który kiedyś strzegł tej krainy.' },
     alpha: { slot: 'armor', draw: 'leather', name: 'Kaftan z Basiora', weight: 'Średnia', stats: { hp: 9, sta: 4, regen: 1 }, lvl: 4, poziom: 2, str: 5, src: 'Bartosz, z futra Basiora', col: '#8f9189',
       desc: 'Uszyty z futra szefa watahy. Lekki, ciepły i trzyma cios. Pachnie lasem i niepokojem.' },
-    kiel78: { slot: 'ring', draw: 'copper', name: 'Pierścień z kłem Basiora', weight: 'Lekka', stats: { str: 1, sta: 4, regen: 1 }, lvl: 3, str: 0, src: 'Bartosz, z kła Basiora',
-      desc: 'Kieł szefa watahy w miedzianej obrączce. Ręka od razu mocniej ściska broń.' },
+    kiel78: { slot: 'talizman', draw: 'kiel', name: 'Kieł Basiora na rzemieniu', weight: 'Lekka', stats: { str: 1, sta: 4, regen: 1 }, lvl: 3, str: 0, src: 'Bartosz, z kła Basiora',
+      desc: 'Kieł szefa watahy na skórzanym rzemieniu. Ręka od razu mocniej ściska broń.' },
     gonca: { slot: 'boots', draw: 'gonca', name: 'Trzewiki Gońca', weight: 'Lekka', stats: { sta: 8, regen: 3 }, lvl: 3, str: 4, src: 'Kupiec Wojciech, za naprawę wozu',
       desc: 'Czerwone, ze złotymi mankietami. Podobno nosił je goniec, który nigdy się nie spóźnił.' }
   };
@@ -585,7 +589,6 @@
     if (L.uniq && !S.flags['uniq_' + L.uniq]) { S.flags['uniq_' + L.uniq] = true; at(makeUnique(L.uniq)); log('Brunon upuszcza swój maul. Leży w worku obok kielicha.', 'hit'); }
     if (L.pool.length && r100() < L.gear) at(roll(L.pool, tierFor(e.level || 1)));
     const zwierz = t.beast || t.name === 'Wygłodniały wilk';
-    if (r100() < 5 && !zwierz) at(roll(['ring:copper', 'ring:amber', 'ring:sapphire'], tierFor(e.level || 1)));
     if (r100() < L.potion) at(potion(pick(['hp', 'hp', 'sta']), 1));
     if (L.food && r100() < L.food[1]) at(foodItem(L.food[0], L.food[2] || 1));
     for (const [k, szansa, ile] of L.mat || []) if (r100() < szansa) at(matItem(k, ile));
@@ -626,7 +629,7 @@
   };
   // Stałe statystyki przedmiotów startowych (balans jak przed v40).
   const LEGACY_STATS = { 'Miecz treningowy': { str: 1 }, 'Wysłużony miecz Dobromira': { str: 2, parry: 2 }, 'Łatana tunika': { hp: 1 } };
-  const BYRAR = { weapon: ['club', 'short', 'sword', 'mace', 'axe'], left: ['buckler', 'round', 'kite', 'heater', 'heater'], helm: ['hood', 'cap', 'nasal', 'kettle', 'great'], armor: ['shirt', 'leather', 'gambeson', 'mail', 'plate'], ring: ['copper', 'amber', 'sapphire', 'gold', 'gold'] };
+  const BYRAR = { weapon: ['club', 'short', 'sword', 'mace', 'axe'], left: ['buckler', 'round', 'kite', 'heater', 'heater'], helm: ['hood', 'cap', 'nasal', 'kettle', 'great'], armor: ['shirt', 'leather', 'gambeson', 'mail', 'plate'] };
   function convert(it, keepStats) {
     if (!it || it.v40 || it.kind !== 'gear') return it;
     let n = null;
@@ -692,15 +695,22 @@
     return p;
   }
   // v82: pasa jako rzeczy już nie ma. Pasy ze starych zapisów zamieniają się w monety, jak dawne plecaki.
+  // Pasów i pierścieni już się nie nosi: ze starych zapisów zamieniają się w monety, a kieł Basiora w talizman.
   function bezPasa(st) {
     let ile = 0, monety = 0;
-    const pas = it => { if (!it || it.slot !== 'belt') return false; ile++; monety += 3 * ((it.rarity || 0) + 1); return true; };
-    for (const p of [st.p, st.master]) if (p && p.eq && pas(p.eq.belt)) delete p.eq.belt;
-    for (const k of ['bag', 'juki']) if (Array.isArray(st.p[k])) st.p[k] = st.p[k].filter(it => !pas(it));
-    for (const m of Object.values(st.maps || {})) if (m.drops) m.drops = m.drops.filter(d => !(d.item && d.item.slot === 'belt'));
+    const odpada = it => it && (it.slot === 'belt' || it.slot === 'ring');
+    const oddaj = it => { if (!odpada(it)) return false; ile++; monety += 3 * ((it.rarity || 0) + 1); return true; };
+    const kiel = it => (it && it.uniq === 'kiel78' && it.slot === 'ring' ? makeUnique('kiel78') : it);
+    for (const p of [st.p, st.master]) if (p && p.eq) {
+      const r = kiel(p.eq.ring), wolne = TALIZMANY.slice(1).find(k => !p.eq[k]); // pierwsze miejsce jest dla krzyżyka
+      if (r && r.slot === 'talizman') { if (wolne) p.eq[wolne] = r; else st.p.bag.push(r); delete p.eq.ring; }
+      for (const k of ['belt', 'ring']) if (oddaj(p.eq[k])) delete p.eq[k];
+    }
+    for (const k of ['bag', 'juki']) if (Array.isArray(st.p[k])) st.p[k] = st.p[k].map(kiel).filter(it => !oddaj(it));
+    for (const m of Object.values(st.maps || {})) if (m.drops) { for (const d of m.drops) d.item = kiel(d.item); m.drops = m.drops.filter(d => !odpada(d.item)); }
     if (!ile) return;
     st.p.gold = (st.p.gold || 0) + monety;
-    if (st === S) log('Pasa nie nosisz już jako osobnej rzeczy. Liczba flaszek i talizmanów zależy od poziomu zbroi. Za stare pasy masz ' + monety + ' monet.', 'info');
+    if (st === S) log('Pasów i pierścieni już się nie nosi. Za stare masz ' + monety + ' monet. Liczba flaszek i talizmanów zależy od poziomu zbroi.', 'info');
   }
   function fixState(st) {
     if (!st || !st.p) return st;

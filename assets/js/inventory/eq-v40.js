@@ -469,7 +469,7 @@
     let h = `<span class="c39Kicker">Puste miejsce</span><h3 class="c39Title">${I.SLOTNAME[slot]}</h3>`;
     h += list.length
       ? `<p class="c39Sub">Wybierz z sakwy, co założyć.</p><div class="lrows40">${list.map(([it, i]) => `<button class="lr40" data-i="${i}">${tile(it, 'x', { noCmp: true }).replace('<button', '<span').replace('</button>', '</span>')}<span><b style="color:${RC(it.rarity)}">${esc(it.name)}</b><small>${esc(summary(it))}${I.lockedLvl(it) ? ' · wymaga poziomu ' + it.lvl : ''}</small></span></button>`).join('')}</div>`
-      : `<p>${slot === 'ring' ? 'Pierścienia jeszcze nie masz. Zdarzają się u zbójców.' : I.rodzajMiejsca(slot) === 'talizman' ? 'Nie nosisz talizmanu.' : 'W sakwie nie ma nic na to miejsce. Łup z pokonanych wrogów leży w workach na mapie.'}</p>`;
+      : `<p>${I.rodzajMiejsca(slot) === 'talizman' ? 'Nie nosisz talizmanu.' : 'W sakwie nie ma nic na to miejsce. Łup z pokonanych wrogów leży w workach na mapie.'}</p>`;
     const box = Card39.show(h, 'item40');
     box.querySelectorAll('.lr40').forEach(
       (b) =>
@@ -482,7 +482,7 @@
 
   /* ── Ekwipunek ────────────────────────────────────────────────── */
   // v61.1: układ z design/ui-zlota-kuta/ (A1): kolumny slotów po bokach wygaszonego giermka z orężem.
-  // Flaszki, talizmany i pierścień leżą w sekcji „Przy pasie” (mikstury-v53.js), juki mają własną sekcję.
+  // Flaszki i talizmany leżą w sekcji „Przy pasie” (mikstury-v53.js), juki mają własną sekcję.
   const KOLUMNY = [
     ['weapon', 'left', 'podreczna'],
     ['helm', 'armor', 'gloves', 'boots'],
@@ -491,7 +491,7 @@
     const a = hero(), // v62: w prologu rzeczy Dobromira
       it = a.eq[slot];
     const two = slot === 'left' && !it && a.eq.weapon && a.eq.weapon.hands === 2;
-    const kol = KOLUMNY.some((k) => k.includes(slot)); // pas i pierścień mają małe sloty, bez gabloty
+    const kol = KOLUMNY.some((k) => k.includes(slot)); // talizmany mają małe sloty, bez gabloty
     const inner = it ? (kol ? window.Grafiki61.gablota(it) : C.itemSVG(it, 'slot')) : two ? '<small>zajęta</small>' : '';
     const warn = it && !asMaster() && I.missStr(it) ? '<i class="sw40" title="Za mało Siły">!</i>' : '';
     const flaga = it ? `<b class="lv40" aria-hidden="true">${it.rarity || 0}</b>` : '';
@@ -535,7 +535,7 @@
             .join('<br>'),
         ),
       );
-    // Przy pasie: flaszki, talizmany i pierścień (mikstury-v53.js)
+    // Przy pasie: flaszki i talizmany (mikstury-v53.js)
     let s = '<section class="sec40" id="pas40"></section>';
     // Sakwa
     const bag = p.bag.map((it, i) => [it, i]).filter(([it]) => it.kind !== 'quest');
@@ -1086,7 +1086,7 @@
     HELP.gear40 = [
       'Ekwipunek i łup',
       'Okno Ekwipunek (klawisz I) ma trzy zakładki: Postać, Ekwipunek, Koń.\n' +
-        'Miejsca: broń, tarcza, głowa, tors, rękawice, buty (razem ze spodniami), flaszki i talizmany przy pasie, pierścień i broń podręczna (nóż, sztylet albo proca). Broń dwuręczna zajmuje też miejsce tarczy.\n' +
+        'Miejsca: broń, tarcza, głowa, tors, rękawice, buty (razem ze spodniami), flaszki i talizmany przy pasie oraz broń podręczna (nóż, sztylet albo proca). Broń dwuręczna zajmuje też miejsce tarczy.\n' +
         'Wymagania: poziom blokuje przedmiot całkiem (widzisz, co daje). Za każdy brakujący punkt Siły premie przedmiotu słabną o 25%. Liczy się Siła bez ekwipunku.\n' +
         'Cudze rzeczy działają o 20% słabiej, dopóki rzemieślnik ich nie dopasuje. Od 3. poziomu postaci Gniewosz może podnieść rzecz na poziom 2, a po jego zadaniu także Anna i Bartosz.\n' +
         'Jakość i przydomki: Zużyty obniża główną cechę, Dobry i Mistrzowski ją podnoszą. Przydomek Wilka, Niedźwiedzia, Dzika, Lisa albo Rysia dodaje staminę, życie, Siłę, parowanie albo regenerację.\n' +

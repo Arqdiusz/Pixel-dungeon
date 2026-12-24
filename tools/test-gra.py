@@ -228,8 +228,10 @@ def run():
                   delete S.p.eq.talizman; upgradeState33(S); pas.raz = !S.p.eq.talizman;
                   // pasy ze starych zapisów na monety; trzy talizmany na trzech miejscach, czwarty wymienia pierwszy, zdejmowanie z właściwego
                   const g0 = S.p.gold, pasek = r => ({ kind: 'gear', slot: 'belt', base: 'leather', name: 'Pas skórzany', rarity: r, stats: { sta: 1 }, pots: 3, v40: 1 });
-                  S.p.eq.belt = pasek(1); S.p.bag.push(pasek(0)); upgradeState33(S);
-                  pas.pasy = [!!S.p.eq.belt, S.p.bag.some(i => i.slot === 'belt'), S.p.gold - g0].join();
+                  S.p.eq.belt = pasek(1); S.p.bag.push(pasek(0), Items40.make('ring', 'amber', { rarity: 1 }));
+                  S.p.eq.ring = { ...Items40.makeUnique('kiel78'), slot: 'ring' }; upgradeState33(S);
+                  pas.kiel = [S.p.eq.ring, S.p.eq.talizman2].map(i => i ? i.slot + ' ' + i.uniq : '-').join(); delete S.p.eq.talizman2;
+                  pas.pasy = [!!S.p.eq.belt, S.p.bag.some(i => i.slot === 'belt' || i.slot === 'ring'), S.p.gold - g0].join();
                   const bag = S.p.bag, eq = S.p.eq; S.p.bag = []; S.p.eq = { ...eq, armor: Items40.make('armor', 'gambeson', { rarity: 0, lvl: 1 }) };
                   const miejsca = u => { S.p.eq.armor.ulep = u; panel('gear'); return document.querySelectorAll('#pas40 [data-flaszka]').length + '+' + document.querySelectorAll('#pas40 .fr40[data-slot^=talizman]').length + '/' + document.querySelectorAll('#pas40 [data-zamek]').length; };
                   pas.miejsca = [0, 2, 3].map(miejsca).join();
@@ -263,7 +265,7 @@ def run():
                 and pas["lyk"] == "16,1,true" and "Krzyżyk Pana Dobromira" in pas["po"] and "Pas:" not in pas["po"]
                 and pas["konPo"] and pas["giermek"] == 5 and pas["stary"] == "krzyzyk_d" and pas["raz"]
                 and pas["miejsca"] == "2+1/3,3+2/1,3+3/0" and pas["slabsza"] == "3+jest"
-                and pas["pasy"] == "false,false,9" and pas["trzy"] == "T4,-,T3/T1,T2",
+                and pas["pasy"] == "false,false,15" and pas["kiel"] == "-,talizman kiel78" and pas["trzy"] == "T4,-,T3/T1,T2",
                 f"Prolog: flaszki, talizmany i Koncentracja Dobromira, krzyżyk dla Zbyszka ({pas})",
             )
             check(
@@ -547,7 +549,7 @@ def run():
             f.evaluate("Card39.close(); closeDialog()")
             check(
                 eqt["kol"] == ["weapon left podreczna", "helm armor gloves boots"] and eqt["lalka"] > 3
-                and eqt["pas"] == 7 and flaszka and slawa,
+                and eqt["pas"] == 6 and flaszka and slawa,
                 f"Karta postaci: sloty po bokach, pas, flaszka i sława ({eqt}, {flaszka}, {slawa})",
             )
 
