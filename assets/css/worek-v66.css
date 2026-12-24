@@ -1,8 +1,8 @@
-/* worek-v67.css — worek z łupem jako szuflada od dołu (worek-v67.js). Kolory tylko ze zmiennych theme.css. */
+/* worek-v66.css — worek z łupem jako szuflada od dołu (worek-v66.js). Kolory tylko ze zmiennych theme.css. */
 dialog#card39.wk-dol[open]{align-items:flex-end;padding:0 8px 8px}
 dialog#card39.wk-dol::backdrop{background:linear-gradient(transparent 20%,var(--k-rgba-20-12-6-p62-bg) 60%)}
-body.v40 dialog#card39 .c39.worek67{width:min(420px,100%);max-height:74dvh;padding:12px 14px 14px;gap:8px;overflow:hidden;animation:pkc .16s ease-out}
-@media (prefers-reduced-motion:reduce){.c39.worek67{animation:none}}
+body.v40 dialog#card39 .c39.worek66{width:min(420px,100%);max-height:74dvh;padding:12px 14px 14px;gap:8px;overflow:hidden;animation:pkc .16s ease-out}
+@media (prefers-reduced-motion:reduce){.c39.worek66{animation:none}}
 .wk-g{display:flex;align-items:baseline;gap:10px;padding-right:48px}
 .wk-g h3{margin:0;font:700 20px/1.1 'Cinzel',serif!important;letter-spacing:.04em!important;text-transform:none!important;color:var(--zk-tx)!important}
 .wk-g span{font:600 15px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
@@ -41,17 +41,6 @@ body.v40 dialog button.wk-o:focus-visible{outline:2px solid var(--zk-ln)}
 .wk-a{display:flex;gap:8px}
 .wk-a .b40{flex:1;min-height:50px;margin:0;font-size:16px!important}
 .wk-a .b40.p{flex:2}
-/* B: kratki */
-.wk-pod{display:flex;align-items:center;gap:10px;padding:8px 0 10px;border-top:1px solid var(--zk-ln2);border-bottom:1px solid var(--zk-ln2)}
-.wk-pod .pk-ic{width:92px;height:92px}
-.wk-pod .wk-n{font-size:18px}
-.wk-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 2px 4px}
-body.v40 dialog button.wk-kr{position:relative;aspect-ratio:1;min-height:0;margin:0;padding:4px!important;background:radial-gradient(circle at 50% 40%,var(--zk-pan2),var(--zk-pan3) 85%)!important;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent)!important;box-shadow:none!important}
-body.v40 dialog button.wk-kr.on{outline:2px solid var(--zk-ln);outline-offset:2px}
-.wk-kr svg:not(.pk-zn){width:100%;height:100%;display:block}
-.wk-kr b{position:absolute;right:4px;bottom:2px;font:800 15px 'Alegreya Sans',sans-serif;color:var(--zk-tx)}
-.wk-kr i{position:absolute;left:3px;top:3px;display:flex;background:var(--zk-pan);border:1px solid currentColor;padding:2px}
-.wk-kr i .pk-zn{width:12px;height:12px}.wk-kr i.up .pk-zn{fill:currentColor;stroke:none}.wk-kr i.no{color:var(--bad)}
 /* pełna karta nad workiem */
 #card39 .pkp{top:auto!important;max-height:calc(100% - 20px);box-sizing:border-box;color:var(--zk-tx)}
 .wk-dymek{position:fixed;left:50%;top:22%;z-index:80;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);padding:8px 14px;font:700 16px/1.25 'Alegreya Sans',sans-serif;color:var(--zk-tx);background:var(--zk-pan);border:1px solid var(--zk-ln);box-shadow:0 4px 16px var(--zk-lo);pointer-events:none}

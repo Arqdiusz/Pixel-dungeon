@@ -1,4 +1,4 @@
-/* worek-v67.js — worek z łupem jako szuflada od dołu (projekt: design/worek/).
+/* worek-v66.js — worek z łupem jako szuflada od dołu (projekt: design/worek/).
  * Bohater i plansza zostają widoczne. Każdą rzecz weźmiesz albo założysz jednym dotknięciem, różnica
  * względem założonej rzeczy jest od razu widoczna. Szuflada od razu mówi, co się zmieści i dokąd trafi
  * (próba na kopii sakwy i juk), a gdy brakuje miejsca, pozwala od ręki coś zostawić.
@@ -12,7 +12,7 @@
   const sgn = (v, k) => (v > 0 ? '+' : '−') + Math.abs(v) + (k === 'parry' ? '%' : '');
   const odmiana = (n, a, b, c) => n + ' ' + (n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c);
   const rzeczy = n => odmiana(n, 'rzecz', 'rzeczy', 'rzeczy');
-  let wariant = 'A', wybrany = null, miejsce = false;
+  let miejsce = false; // otwarty ekran „Zrób miejsce”
 
   /* ── co leży w worku ───────────────────────────────────────────── */
   const lepszy = it => gear(it) && !I.lockedLvl(it) && K.wynik(it) > .05;
@@ -70,17 +70,9 @@
     return `<div class="wk-poj" aria-label="Zajęte miejsce">${m('Sakwa', I.bagCount(), cap())}${m(I.horseNear() ? 'Juki' : 'Juki (daleko)', I.jukiUsed(), I.JUKI_SLOTS)}</div>`;
   }
 
-  /* ── A: Lista ──────────────────────────────────────────────────── */
+  /* ── Lista ──────────────────────────────────────────────────── */
   const wiersz = (d, i, pr) => `<li class="wk-w${lepszy(d.item) ? ' lep' : ''}" style="--rc:${RC(d.item.rarity)}"><button class="wk-o" data-karta="${i}" aria-label="Pokaż kartę: ${esc(d.item.name)}">${K.ikona(d.item)}<span class="wk-t">${nazwa(d.item)}<span class="wk-co">${co(d.item)}</span>${lepszy(d.item) ? wzgledem(d.item) : ''}</span></button><span class="wk-p">${przyciski(d, i, pr)}</span></li>`;
   const lista = (l, pr) => `<ul class="wk-l">${l.map(d => wiersz(d, wsz.indexOf(d), pr.get(d))).join('')}</ul>`;
-
-  /* ── B: Kratki ─────────────────────────────────────────────────── */
-  function kratki(l, pr) {
-    if (!wsz.includes(wybrany)) wybrany = l[0] || wsz[0];
-    const d = wybrany, it = d.item, i = wsz.indexOf(d);
-    return `<div class="wk-pod" style="--rc:${RC(it.rarity)}"><button class="wk-o" data-karta="${i}" aria-label="Pokaż kartę: ${esc(it.name)}">${K.ikona(it)}<span class="wk-t"><small class="wk-wz">${K.rodzaj(it)}</small>${nazwa(it)}<span class="wk-co">${co(it)}</span>${wzgledem(it)}</span></button><span class="wk-p">${przyciski(d, i, pr.get(d))}</span></div>
-<div class="wk-k">${l.map(x => `<button class="wk-kr${x === d ? ' on' : ''}" style="--rc:${RC(x.item.rarity)}" data-wyb="${wsz.indexOf(x)}" aria-label="${esc(x.item.name)}">${Chars39.itemSVG(x.item, 'tile')}${x.item.qty > 1 ? `<b>×${x.item.qty}</b>` : ''}${lepszy(x.item) ? `<i class="up">${zn('up')}</i>` : gear(x.item) && I.lockedLvl(x.item) ? `<i class="no">${zn('no')}</i>` : ''}</button>`).join('')}</div>`;
-  }
 
   /* ── Zrób miejsce: co zostawić z sakwy ─────────────────────────── */
   function zrobMiejsce() {
@@ -101,10 +93,10 @@
       ? `<p class="wk-info zle">${zn('no')}<span>${/ [2-4]$/.test(' ' + nie.length % 10) && Math.floor(nie.length / 10) !== 1 ? 'Nie zmieszczą' : 'Nie zmieści'} się <b>${rzeczy(nie.length)}</b>.${I.horseNear() ? '' : ' Do juk za daleko.'}</span><button class="b40" data-a="miejsce">Zrób miejsce</button></p>`
       : `<p class="wk-info ok">${zn('ok')}<span>Wszystko się zmieści: ${Object.keys(DOKAD).filter(w => sl[w]).map(w => DOKAD[w]).join(', ')}.</span></p>`;
     const tresc = miejsce ? zrobMiejsce()
-      : (wariant === 'B' ? kratki(wsz, pr) : (l.length ? lista(l, pr) : '') + (z.length ? `<h4 class="wk-h">Zostawione wcześniej</h4>${lista(z, pr)}` : ''));
+      : (l.length ? lista(l, pr) : '') + (z.length ? `<h4 class="wk-h">Zostawione wcześniej</h4>${lista(z, pr)}` : '');
     const stopka = miejsce ? '<button class="b40 p" data-a="wroc">Gotowe</button>'
       : `<button class="b40" data-a="zamknij">Zostaw</button><button class="b40 p" data-a="all"${cel.some(d => pr.get(d).ile) ? '' : ' disabled'}>${l.length ? 'Zabierz ' + (nie.length ? 'co się zmieści' : 'wszystko') : 'Weź z powrotem'}</button>`;
-    const box = Card39.show(`<header class="wk-g" tabindex="-1"><h3>${miejsce ? 'Zrób miejsce' : 'Worek'}</h3><span>${miejsce ? '' : rzeczy(cel.length)}</span></header>${pojemniki()}<div class="wk-s">${tresc}</div>${miejsce ? '' : info}<p class="pk-err" role="alert"${blad ? '' : ' hidden'}>${esc(blad || '')}</p><div class="wk-a">${stopka}</div>`, 'worek67 w' + wariant);
+    const box = Card39.show(`<header class="wk-g" tabindex="-1"><h3>${miejsce ? 'Zrób miejsce' : 'Worek'}</h3><span>${miejsce ? '' : rzeczy(cel.length)}</span></header>${pojemniki()}<div class="wk-s">${tresc}</div>${miejsce ? '' : info}<p class="pk-err" role="alert"${blad ? '' : ' hidden'}>${esc(blad || '')}</p><div class="wk-a">${stopka}</div>`, 'worek66');
     Card39.el.classList.add('wk-dol');
     box.querySelector('.wk-g').focus();
     podepnij(box, l, z);
@@ -114,8 +106,7 @@
     const po = m => { const y = box.querySelector('.wk-s').scrollTop; render(); otworz(m); const s = Card39.el.querySelector('.wk-s'); if (s) s.scrollTop = y; };
     na('wez', i => { const d = wsz[i]; if (box.querySelector(`[data-wez="${i}"]`).classList.contains('wk-brak')) { miejsce = true; return po(); } po(I.take(d)); });
     na('zaloz', i => po(I.wear(wsz[i].item, 'drop', wsz[i])));
-    na('zostaw', i => { const it = S.p.bag[i]; po(I.discard(it)); });
-    na('wyb', i => { wybrany = wsz[i]; po(); });
+    na('zostaw', i => po(I.discard(S.p.bag[i])));
     na('karta', i => K.pelna(wsz[i].item, { from: 'drop', drop: wsz[i], host: Card39.el, po: () => otworz() }));
     na('a', a => {
       if (a === 'miejsce' || a === 'wroc') { miejsce = a === 'miejsce'; return po(); }
@@ -133,7 +124,7 @@
     const e = document.createElement('div'); e.className = 'wk-dymek'; e.setAttribute('role', 'status'); e.innerHTML = zn('ok') + '<span>' + esc(t) + '</span>';
     document.body.append(e); setTimeout(() => e.remove(), 2400);
   }
-  Card39.el.addEventListener('card39close', () => { miejsce = false; wybrany = null; K.zamknijPelna(); Card39.el.classList.remove('wk-dol'); });
+  Card39.el.addEventListener('card39close', () => { miejsce = false; K.zamknijPelna(); Card39.el.classList.remove('wk-dol'); });
 
-  window.Worek67 = { otworz: () => { miejsce = false; otworz(); }, proba, wariant: w => { wariant = w; } };
+  window.Worek66 = { otworz: () => { miejsce = false; otworz(); }, proba };
 })();

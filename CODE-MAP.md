@@ -266,6 +266,7 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 
 | Co | Gdzie |
 |---|---|
+| Worek z łupem: okno, próba miejsca, „Zrób miejsce” (`Worek66.otworz`, `proba`) | `worek-v66.js` |
 | Stosy materiałów, łup (`MAT`, `matItem`, `addMat`, `takeMat`, `countMat`, `LOOT`) | `items-v40.js` |
 | Rozbiórka, handel, dopasowanie, opcje w rozmowach (`RZEM`, `ROZBIORKA`, `window.Materialy66`) | `materialy-v66.js` |
 | Bandy, wilki, niedźwiedź: szanse, typy, skład, rozstawienie (`KRAINY`, `JAR`, `BUDZET`, `window.Bandy66`) | `bandy-v66.js` |

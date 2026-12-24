@@ -910,8 +910,8 @@ ${o.attacks.map((r) => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span cl
   };
 
   /* ── Worek z łupem ───────────────────────────────────────────── */
-  // Wygląd i obsługa worka: worek-v67.js.
-  const lootCard = () => window.Worek67.otworz();
+  // Wygląd i obsługa worka: worek-v66.js.
+  const lootCard = () => window.Worek66.otworz();
   // Po wejściu na worek: karta, gdy animacja ruchu się skończy.
   let lootTimer = null;
   I.onLoot = () => {
