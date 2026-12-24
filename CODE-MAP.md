@@ -17,7 +17,6 @@
 | `begin` | `assets/js/core/core.js` |
 | `behind` | `assets/js/world/world-1.js` |
 | `blocked` | `assets/js/world/world-1.js` |
-| `bonusCell` | `assets/js/inventory/equipment.js` |
 | `book` | `assets/js/inventory/equipment.js` |
 | `btn` | `assets/js/ui/ui.js` |
 | `camera` | `assets/js/ui/render-1.js` |
@@ -27,8 +26,8 @@
 | `cap` | `assets/js/core/core.js` |
 | `chalice` | `assets/js/inventory/equipment.js` |
 | `chance` | `assets/js/combat/combat.js` |
-| `characterPanel` | `assets/js/inventory/equipment.js` |
 | `charge` | `assets/js/combat/combat.js` |
+| `characterPanel40` (okno Postać; treść `Okno74.postac`) | `assets/js/inventory/eq-v40.js`, `okno-v74.js` |
 | `chargeLanding` | `assets/js/combat/combat.js` |
 | `chargeRange32` | `assets/js/combat/combat.js` |
 | `choiceBonus` | `assets/js/story/story.js` |
@@ -41,7 +40,7 @@
 | `continueGame` | `assets/js/core/core.js` |
 | `damage` | `assets/js/combat/combat.js` |
 | `defeat` | `assets/js/combat/combat.js` |
-| `defend` | `assets/js/combat/combat.js` |
+| `defend` | `assets/js/world/survival-v37.js` (opakowane w `meals-v44.js`; w `combat.js` zostaje pusta deklaracja) |
 | `desc` | `assets/js/story/story.js` |
 | `detectEnemies` | `assets/js/world/world-1.js` |
 | `direction` | `assets/js/world/world-1.js` |
@@ -58,17 +57,8 @@
 | `enterCampBattle` | `assets/js/world/world-1.js` |
 | `enterWorld` | `assets/js/core/core.js` |
 | `entityVisual` | `assets/js/ui/render-1.js` |
-| `eqAfter32` | `assets/js/inventory/equipment.js` |
-| `eqApply32` | `assets/js/inventory/equipment.js` |
-| `eqCapacity32` | `assets/js/inventory/equipment.js` |
-| `eqCompare32` | `assets/js/inventory/equipment.js` |
-| `eqCount32` | `assets/js/inventory/equipment.js` |
-| `eqLock32` | `assets/js/inventory/equipment.js` |
 | `eqModel32` | `assets/js/inventory/equipment.js` |
-| `eqNav32` | `assets/js/inventory/equipment.js` |
-| `eqNeed32` | `assets/js/inventory/equipment.js` |
 | `eqPart32` | `assets/js/inventory/equipment.js` |
-| `equip` | `assets/js/inventory/equipment.js` |
 | `equipment` | `assets/js/core/core.js` |
 | `exitCells33` | `assets/js/world/v33-world.js` |
 | `exitContains33` | `assets/js/world/v33-world.js` |
@@ -94,13 +84,12 @@
 | `horseExhaust32` | `assets/js/combat/combat.js` |
 | `hourlyRates` | `assets/js/world/world-1.js` |
 | `initPatrols` | `assets/js/world/world-1.js` |
-| `inspect` | `assets/js/inventory/equipment.js` |
 | `known32` | `assets/js/world/world-2.js` |
 | `landscapeScene` | `assets/js/ui/render-1.js` |
 | `line` | `assets/js/world/world-1.js` |
 | `little` | `assets/js/ui/render-1.js` |
 | `loadSave` | `assets/js/core/core.js` |
-| `localMapPanel` | `assets/js/ui/ui.js` |
+| `localMapPanel` | `assets/js/inventory/eq-v40.js` (w `ui.js` zostaje pusta deklaracja) |
 | `localPOIs` | `assets/js/ui/ui.js` |
 | `log` | `assets/js/core/core.js` |
 | `loop` | `assets/js/ui/render-2.js` |
@@ -161,12 +150,11 @@
 | `rollHit` | `assets/js/combat/combat.js` |
 | `safeRecoveryAfterDefense` | `assets/js/world/world-1.js` |
 | `save` | `assets/js/core/core.js` |
-| `say` | `assets/js/story/story.js` |
+| `say` | `assets/js/inventory/eq-v40.js`, opakowane w `dialog-v45.js` (w `story.js` zostaje pusta deklaracja) |
 | `scheduleScroll` | `assets/js/ui/ui.js` |
 | `scrollCue` | `assets/js/ui/ui.js` |
 | `seenNow32` | `assets/js/world/world-2.js` |
 | `showTitle` | `assets/js/core/core.js` |
-| `slot` | `assets/js/inventory/equipment.js` |
 | `snapshot` | `assets/js/core/core.js` |
 | `spawnBandits` | `assets/js/world/world-1.js` |
 | `spawnWolves` | `assets/js/world/world-1.js` |
@@ -179,7 +167,6 @@
 | `syncHorse` | `assets/js/world/world-1.js` |
 | `talk` | `assets/js/story/story.js` |
 | `terrainSight` | `assets/js/world/world-1.js` |
-| `tile` | `assets/js/inventory/equipment.js` |
 | `timePhase` | `assets/js/core/core.js` |
 | `timeText` | `assets/js/core/core.js` |
 | `titleCastle` | `assets/js/ui/render-1.js` |
@@ -216,12 +203,12 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 
 | Moduł | Plik | Nadpisuje |
 |---|---|---|
-| Podróż v36 | `assets/js/world/travel-v36.js` | `originalMove32`, `addTime`, `recoverHours`, `startCombat`, `enemyPhase`, `render`, `save`, `useExit`, `applyEnemyStrike`, `defend`, `forceFullRecovery`, `returnFromCamp`, `safeRecoveryAfterDefense` |
+| Podróż v36 | `assets/js/world/travel-v36.js` | `originalMove32`, `addTime`, `recoverHours`, `startCombat`, `enemyPhase`, `render`, `save`, `useExit`, `applyEnemyStrike`, `forceFullRecovery`, `returnFromCamp`, `safeRecoveryAfterDefense` |
 | Survival v37 | `assets/js/world/survival-v37.js` | `defend`, `enemyPhase`, `applyEnemyStrike`, `addTime`, `recoverHours`, `render`, `save` |
 | Okno rozmowy v45 (kwestie jedna po drugiej, Dalej/Wstecz, lista odpowiedzi; przechwytuje `say`, `para`, `choices`, `progress`; `Dialog45`) | `assets/js/story/dialog-v45.js`, `assets/css/dialog-v45.css` |
 | UI v38 | `assets/js/ui/ui-v38.js` | `log` (dedupe powtórzeń), `richLog` (licznik „xN"), `render` (chowanie przycisków wg trybu: walk/horse/combat) |
 | Turowy ruch v38 | `assets/js/combat/turnbased-v38.js` | `move` (wywołuje `worldTick()` po udanym kroku gracza), `loop` (usunięte zegarowe wywołanie `worldTick()`) |
-| Karty v38 | `assets/js/ui/cards-v38.js` | `Card38.build(o)` — wspólny HTML karty (`.gameCard`), `Card38.hero()` — dane karty bohatera, `characterPanel` (karta bohatera na górze okna postaci) |
+| Karty v38 | `assets/js/ui/cards-v38.js` | `Card38.build(o)` — wspólny HTML karty (`.gameCard`), `Card38.hero()` — dane karty bohatera |
 | Karta wroga v38 | `assets/js/combat/enemycard-v38.js` | `render` (rząd ikonek `#threatTabs` u góry `#view` w walce; karta w `#cardModal` (poza `#hud`) po podwójnym kliknięciu — `tapEnemy` / `tapHero`; `enemyCard()` buduje dane przeciwnika dla `Card38.build`; OBSERWACJA poza walką; `enemyStatus38(e)` → kolor kropki; dymki `.hasHelp`); stare `#enemyName/#enemyInfo…` ukryte w `#enemyLegacy`, bo rdzeń `render()` do nich pisze |
 | Efekty walki v38 | `assets/js/combat/combatfx-v38.js` | `record` (nazwa ciosu `f.label` z ostatniego wpisu kroniki), `draw` (nakładka w pikselach ekranu: nazwa ciosu, liczby obrażeń, kropki statusu, obrys zaznaczenia poza walką); `window.FX_TEXT38` wyłącza stare napisy w render-1.js |
 | Walka v77 | `assets/js/combat/walka-v77.js` | `playTimeline` (fazy ciosu, tempo z `Ustawienia.tempoWalki`, przyspieszenie dotknięciem), `entityVisual` (wypad, odrzut, unik; bez ruchu w `camera`), `Ludziki.postac` (biały błysk celu), `camScale38` (przybliżenie w walce), `draw` (liczby, iskry, ubytek paska, pokonani, plakietka szansy, szczegóły), sekcja „Walka” w panelu Opcje; `window.WALKA77` wyłącza napisy w combatfx-v38 i błyski w render-1 |

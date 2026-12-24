@@ -348,7 +348,7 @@ function draw() {
   let h = replay?.horse || S.p.horse;
   if (!actor.mounted && h.map === S.map) {
     Ludziki.cien(c, h.x * T + 16, h.y * T + 27, 16);
-    Ludziki.kon(c, h.x * T + 16, h.y * T + 27, 'chaber');
+    Ludziki.kon(c, h.x * T + 16, h.y * T + 27, Konie.wyglad(h));
   }
   let actors = [...enemies, ...npcs];
   actors.push({ ...actor, type: (replay?.master ?? asMaster()) ? 10 : -1, controlled: true });

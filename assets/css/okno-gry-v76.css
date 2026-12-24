@@ -12,6 +12,9 @@ body.v39 .dymek72.znika{opacity:0}
 body.v39 .dymek72 .ic72{flex:none;color:var(--t76-dymek-ln);display:flex}
 body.v39 .dymek72 .ic72 .icon{width:16px;height:16px;margin:0}
 body.v39 .dymek72 .tx72{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* w walce (v78.1): jeden dymek w jednej linii, żeby nie zasłaniał wrogów */
+body.v39 #dymki72.wWalce .dymek72{padding:3px 8px;font-size:12px}
+body.v39 #dymki72.wWalce .tx72{-webkit-line-clamp:1}
 @media (prefers-reduced-motion:reduce){body.v39 .dymek72{transition:none}}
 
 /* — podpowiedź samouczka na dole okna gry — */

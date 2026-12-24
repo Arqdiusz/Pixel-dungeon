@@ -261,11 +261,11 @@ return { L, Z, konTyp, konTypFB, person, horse, horseFB, beast, W, H, CX, BASE }
 
 
 const D=buduj(n=>KOL[n]||'#ff00ff');
-const ST=[['Energia','en',40,''],['Cios z siodła','cios',25,'%'],['Szarża (1. poziom)','sz',32,''],['Pól na 1 energię','pola',30,''],['Miejsca w jukach','juki',20,''],['Mniej obrażeń w siodle','osl',20,'%']];
+const ST=[['Energia','en',40,''],['Cios z siodła','cios',100,'%'],['Szarża (1. poziom)','sz',32,''],['Pól na 1 energię','pola',30,''],['Miejsca w jukach','juki',20,''],['Mniej obrażeń w siodle','osl',20,'%']];
 const T={
- zwykly:{n:'Zwykły',o:'Tani koń z gospodarstwa. Lżejszy, z nisko niesionym łbem. Taki jest juczny giermka.',en:24,cios:10,sz:[18,26],pola:20,juki:16,osl:10},
- wytrwaly:{n:'Wytrwały',o:'Smukły, na dłuższych nogach, z ciemnymi pęcinami i jukami. Najwięcej energii, ale cios z siodła nic nie zyskuje.',en:40,cios:0,sz:[14,22],pola:30,juki:20,osl:10},
- bojowy:{n:'Bojowy',o:'Trochę grubszy, z szeroką piersią, wygiętą szyją i mocnymi nogami. To rodzaj Chabra, liczby ma takie jak dziś.',en:30,cios:25,sz:[24,32],pola:20,juki:16,osl:20}};
+ zwykly:{n:'Zwykły',o:'Tani koń z gospodarstwa. Lżejszy, z nisko niesionym łbem. Taki jest juczny giermka.',en:24,cios:75,sz:[18,26],pola:20,juki:16,osl:10},
+ wytrwaly:{n:'Wytrwały',o:'Smukły, na dłuższych nogach, z ciemnymi pęcinami i jukami. Najwięcej energii, ale najsłabszy cios z siodła.',en:40,cios:60,sz:[14,22],pola:30,juki:20,osl:10},
+ bojowy:{n:'Bojowy',o:'Trochę grubszy, z szeroką piersią, wygiętą szyją i mocnymi nogami. To rodzaj Chabra, liczby ma takie jak dziś.',en:30,cios:100,sz:[24,32],pola:20,juki:16,osl:20}};
 const ids=Object.keys(T);
 function plotno(id,w,h,S){const c=document.getElementById(id);c.width=w*S;c.height=h*S;const q=c.getContext('2d');
  return{trawa(){q.fillStyle='#6f8f3f';q.fillRect(0,0,w*S,h*S);q.fillStyle='#7a9a49';for(let i=0;i<w*h/50;i++)q.fillRect((i*47%w)*S,(i*31%h)*S,2*S,S)},

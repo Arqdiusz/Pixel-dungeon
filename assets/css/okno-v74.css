@@ -165,3 +165,5 @@ body.v40 dialog:is(#dialog,#card39).ok74 .ok-wy>.b40{flex:none;min-height:48px;m
 #card39 .pkp small{color:var(--zk-mut)}
 /* puste miejsca wokół postaci: ramka wyraźniejsza, jak na wzorze Arka */
 body.v40 dialog#dialog.ok74 .kol61 .fr40.empty{border-color:color-mix(in srgb,var(--zk-ln2) 78%,transparent)!important}
+/* v81: rodzaj konia */
+.konTag{display:table;margin:4px 0 4px auto;padding:1px 9px;background:var(--kt);color:var(--kon-napis);font:800 13px/1.5 'Alegreya Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}

@@ -120,19 +120,6 @@ function person(c,dir,f,o={}){
  if(c.pouch&&!back)r(bx+(side?1:0),by+3,1,2,K('sakiewka'));
  return g}
 /* ── koń ── */
-const KON=[
-"...............h....",
-"..............haa...",
-".............hhaca..",
-"............hhaaoaa.",
-"...........hhaaaaaca",
-"...........hhaaa.ann",
-"..........hhhaaa..n.",
-".tacccccccchaaaa....",
-"ttaaaaaaaaaaaaca....",
-"tthaaaaaaaaaaaaa....",
-"t.aaaaaaaaaaaab.....",
-"t.aabbbbbbbbaab....."];
 const POZY=[[[0,-1,-1,-2,-2],[0,0,1,1,1],[0,1,1,1,2],[0,0,0,-1,-1]],
  [[0,-1,0,-1,null],[0,0,0,0,0],[0,0,0,0,0],[0,1,1,0,null]],
  [[0,0,1,1,1],[0,-1,-1,-2,-2],[0,0,0,-1,-1],[0,1,1,1,2]],
@@ -141,27 +128,9 @@ const COAT={
  chaber:{a:K('chaber-a'),c:K('chaber-c'),b:K('chaber-b'),h:K('chaber-h'),t:K('chaber-t'),o:OL,n:K('chaber-n'),k:K('chaber-k')},
  kary:{a:K('kary-a'),c:K('kary-c'),b:K('kary-b'),h:K('kary-h'),t:K('kary-t'),o:K('kary-o'),n:K('kary-n'),k:K('kary-k')},
  gniady:{a:K('gniady-a'),c:K('gniady-c'),b:K('gniady-b'),h:K('gniady-h'),t:K('gniady-t'),o:OL,n:K('gniady-n'),k:K('gniady-k')},
- siwy:{a:K('siwy-a'),c:K('siwy-c'),b:K('siwy-b'),h:K('siwy-h'),t:K('siwy-t'),o:OL,n:K('siwy-n'),k:K('siwy-k')}};
-function horse(coat,f,o={}){
- const g=grid(),r=g.r,p=COAT[coat],x0=CX-10,bob=f%2&&!o.stoi?-1:0,y0=BASE-17+bob,pz=o.stoi?[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]]:POZY[f];
- const leg=(ax,q,near)=>{const col=near?p.a:p.b;if(bob)r(x0+ax,BASE-6,2,1,col);q.forEach((d,i)=>{if(d===null)return;r(x0+ax+d,BASE-5+i,i<2?2:1,1,i===4?p.k:i===3&&near?p.c:col)});};
- leg(4,pz[1],0);leg(11,pz[3],0);
- g.m(x0,y0,KON,p);
- leg(2,pz[0],1);leg(13,pz[2],1);
- if(o.kropierz){const [k1,k2]=o.kropierz;r(x0+2,y0+7,14,7,k1);r(x0+11,y0+5,5,3,k1);r(x0+12,y0+3,2,2,k1);r(x0+2,y0+13,14,1,k2);for(let i=0;i<14;i+=4)r(x0+2+i+(f%2),y0+14,2,1,k1);r(x0+4,y0+10,2,2,k2);r(x0+13,y0+9,2,2,k2);r(x0+15,y0+2,2,2,ST);r(x0+17,y0+4,2,1,ST)}
- if(o.siodlo!==false){
-  if(!o.kropierz){r(x0+6,y0+7,5,4,o.tobol?K('derka-rzemien'):o.czaprak||K('granat'));r(x0+6,y0+10,5,1,o.tobol?K('rzemien'):o.lam||K('zloto'));r(x0+15,y0+5,1,1,K('rzemien'))}
-  r(x0+6,y0+6,5,1,K('rzemien'));r(x0+6,y0+5,1,1,K('siodlo'));r(x0+10,y0+5,1,1,K('siodlo'));
-  if(!o.kropierz){r(x0+17,y0+3,1,3,K('rzemien'));r(x0+15,y0+4,2,1,K('rzemien'))}
-  if(o.juki){r(x0+3,y0+7,3,4,K('juki'));r(x0+3,y0+7,3,1,K('juki-jasne'));r(x0+3,y0+5,3,2,K('derka'));r(x0+4,y0+5,1,2,K('derka-rzemien'))}
-  if(o.tobol){r(x0+1,y0+5,4,6,K('juki'));r(x0+1,y0+5,4,1,K('juki-jasne'));r(x0+1,y0+3,4,2,K('derka'));r(x0+2,y0+3,1,8,K('derka-rzemien'));r(x0+4,y0+10,2,3,K('stal2'))}
-  if(!o.jezdziec)r(x0+8,y0+11,1,2,ST)}
- if(o.jezdziec){const c=o.jezdziec;
-  person(c,'side',0,{g,cx:x0+9,base:y0+6,rider:1,bezBroni:1});
-  r(x0+8,y0+6,2,1,c.legs);r(x0+9,y0+7,2,3,c.legs);r(x0+9,y0+10,1,2,c.legs);r(x0+9,y0+12,2,1,OL);
-  r(x0+11,y0+4,3,1,K('siodlo'));r(x0+14,y0+6,1,1,K('siodlo'));
-  if(o.kopia){for(let i=0;i<17;i++)r(x0+6+i,y0+6-(i>>2),1,1,i%4<2?o.kopia:K('kopia-biel'));r(x0+23,y0+1,2,1,K('blask'))}}
- return g}
+ siwy:{a:K('siwy-a'),c:K('siwy-c'),b:K('siwy-b'),h:K('siwy-h'),t:K('siwy-t'),o:OL,n:K('siwy-n'),k:K('siwy-k')},
+ kasztan:{a:K('kasztan-a'),c:K('kasztan-c'),b:K('kasztan-b'),h:K('kasztan-h'),t:K('kasztan-t'),o:OL,n:K('kasztan-n'),k:K('kasztan-k')},
+ bulany:{a:K('bulany-a'),c:K('bulany-c'),b:K('bulany-b'),h:K('bulany-h'),t:K('bulany-t'),o:OL,n:K('bulany-n'),k:K('bulany-k')}};
 function horseFB(coat,dir,f,o={}){
  const g=grid(),r=g.r,p=COAT[coat],x=CX-2,y=BASE-13,b=f%2?-1:0,up=dir==='up',c=o.jezdziec;
  const l=(X,lift,col)=>{r(X,BASE-5+b,1,5-lift-b,col);r(X,BASE-1-lift,1,1,p.k)};
@@ -182,6 +151,38 @@ function horseFB(coat,dir,f,o={}){
   l(x,f===3?1:0,p.a);l(x+4,f===1?1:0,p.a);
   r(x+2,y+4+b,1,2,p.t);r(x+1+(f===1?1:0),y+6+b,2,4,p.t);r(x+2,y+10+b,1,1,p.t)
  }
+ return g}
+/* ── v81: trzy rodzaje koni (design/konie/): kadłub, nogi, czaprak. nogi: [tył bliższa, tył dalsza, przód dalsza, przód bliższa] ── */
+const TYP={
+ zwykly:{masc:'kasztan',gb:6,nogi:[2,4,11,13],L:5,cz:K('czaprak-zwykly'),lam:K('lamowka-zwykly'),
+  m:["................h...","...............haa..","..............hhaoa.",".............hhaaaaa","............hhaaa.nn","...........hhaaa....",".taccccccccaaaa.....","ttaaaaaaaaaaaaa.....","t.aaaaaaaaaaaaa.....","t.aaaaaaaaaaaab.....","t..bbbbbbbbbaa......"],og:[17,2]},
+ wytrwaly:{masc:'bulany',gb:7,nogi:[2,4,11,13],L:6,cz:K('czaprak-wytrwaly'),lam:K('lamowka-wytrwaly'),czarneNogi:1,juki:1,
+  m:["...............h....","..............haa...",".............hhaca..","............hhaaoaa.","...........hhaaaaaca","..........hhhaaa.nn.","..........hhaaa.....",".ttccccccccaaaa.....","tthaaaaaaaaaaaa.....","tt.aaaaaaaaaaaa.....","tt.aaabbbbbaaab.....","t..aa......baa......"],og:[16,3]},
+ bojowy:{masc:'chaber',gb:7,nogi:[3,5,13,15],L:5,gruba:1,cz:K('czaprak-bojowy'),lam:K('lamowka-bojowy'),pas:1,
+  m:["................h.h...","...............haaa...",".............hhhaaca..","............hhhaaaoaa.","...........hhhaaaaaaca","..........hhhhaaaa.ann","..........hhhaaaaa..n.","..tccccccchhaaaaa.....",".ttaaaaaaaaaaaaaac....","tthaaaaaaaaaaaaaac....","tt.aaaaaaaaaaaaaac....","tt.aaaaaaaaaaaaaa.....","t..aabbbbbbbaaab......"],og:[18,3]}};
+function konTyp(typ,f,o={}){
+ const T=TYP[typ],g=grid(),r=g.r,p=COAT[o.masc||T.masc],x0=CX-10,bob=f%2&&!o.stoi?-1:0,y0=BASE-T.L-T.m.length+bob,zero=[0,0,0,0,0];
+ const leg=(ax,q,near)=>{const col=near?p.a:p.b;if(bob)r(x0+ax,BASE-T.L-1,2,1,col);
+  const d=T.L>5?[0,...q]:q,n=d.length;
+  d.forEach((v,i)=>{if(v===null)return;const e=n-1-i;r(x0+ax+v,BASE-n+i,i<n-3||(T.gruba&&e!==1)?2:1,1,e===0?p.k:T.czarneNogi&&e<3?p.h:e===1&&near?p.c:col)})};
+ const pz=o.stoi?[zero,zero,zero,zero]:POZY[f],[tb,td,pd,pb]=T.nogi;
+ leg(td,pz[1],0);leg(pd,pz[3],0);g.m(x0,y0,T.m,p);leg(tb,pz[0],1);leg(pb,pz[2],1);
+ if(o.siodlo===false)return g;
+ const y=y0+T.gb,[ox,oy]=T.og;
+ r(x0+6,y,5,4,T.cz);r(x0+6,y+3,5,1,T.lam);r(x0+6,y-1,5,1,K('rzemien'));r(x0+6,y-2,1,1,K('siodlo'));r(x0+10,y-2,1,1,K('siodlo'));
+ r(x0+ox,y0+oy,1,3,K('rzemien'));
+ if(T.juki){r(x0+3,y,3,4,K('juki'));r(x0+3,y,3,1,K('juki-jasne'));r(x0+3,y-2,3,2,K('derka'));r(x0+4,y-2,1,2,K('derka-rzemien'))}
+ if(o.tobol){r(x0+1,y-2,4,6,K('juki'));r(x0+1,y-2,4,1,K('juki-jasne'));r(x0+1,y-4,4,2,K('derka'));r(x0+2,y-4,1,8,K('derka-rzemien'))}
+ if(T.pas){r(x0+11,y+2,6,1,K('rzemien'));r(x0+14,y+2,1,1,T.lam);r(x0+6,y-3,1,1,K('siodlo'))}
+ if(!o.jezdziec)r(x0+8,y+4,1,2,ST);
+ else{const c=o.jezdziec,q=y-7;person(c,'side',0,{g,cx:x0+9,base:q+6,rider:1,bezBroni:1});
+  r(x0+8,q+6,2,1,c.legs);r(x0+9,q+7,2,3,c.legs);r(x0+9,q+10,1,2,c.legs);r(x0+9,q+12,2,1,OL);r(x0+11,q+4,3,1,K('siodlo'))}
+ return g}
+function konTypFB(typ,dir,f,o={}){
+ const T=TYP[typ],g=horseFB(o.masc||T.masc,dir,f,o),r=g.r,p=COAT[o.masc||T.masc],x=CX-2,y=BASE-13+(f%2?-1:0);
+ if(T.gruba){r(x-1,y+4,1,4,p.b);r(x+5,y+4,1,4,p.b)}
+ if(o.siodlo===false)return g;
+ if(!o.tobol){r(x-1,y+4,1,3,T.cz);r(x+5,y+4,1,3,T.cz);r(x-1,y+6,1,1,T.lam);r(x+5,y+6,1,1,T.lam)}
  return g}
 /* ── zwierzęta: kadłub + cztery nogi [x, bliższa?], długość nogi, grubość ── */
 const Z={
@@ -210,7 +211,7 @@ function beast(n,f,stoi){const z=Z[n],g=grid(),r=g.r,w=Math.max(...z.m.map(s=>s.
   if(!nr)r(x0+ax,BASE-L-2-up,wd,2,far);
   for(let i=0;i<L-lift;i++){const d=L>2?Math.round(s*i/(L-1)*(L>4?2:1)):(i?s:0);r(x0+ax+d,BASE-L+i-up,Math.max(1,wd),1,nr?near:far)}if(z.pazur)r(x0+ax+(L>2?s:0),BASE-lift-1-up,wd+1,1,z.pazur)};
  z.n.forEach((q,i)=>{if(!q[1])leg(q,i)});g.m(x0,y0,z.m,z.p);z.n.forEach((q,i)=>{if(q[1])leg(q,i)});return g}
-return { L, Z, person, horse, horseFB, beast, W, H, CX, BASE };
+return { L, Z, person, konTyp, konTypFB, beast, W, H, CX, BASE };
 }
 
 // ---------- pamięć klatek ----------
@@ -235,13 +236,14 @@ function czlowiek(c, x, y, kto, dir = 'down', f = 0, s = 1) {
   const d = bok(dir) ? 'side' : dir;
   poloz(c, klatka('l' + kto + d + f, D => D.person(D.L[kto], d, f), dir === 'left'), x, y, s);
 }
+// nazwa konia → [rodzaj, maść, toboły zamiast juków]; gniady i kary to konie we wsi i na trakcie
+const KONIE = { chaber: ['bojowy', 'chaber'], zwykly: ['zwykly', 'kasztan'], wytrwaly: ['wytrwaly', 'bulany'], bojowy: ['bojowy', 'chaber'], juczny: ['zwykly', 'kasztan', true], gniady: ['zwykly', 'gniady'], kary: ['zwykly', 'kary'] };
 // jezdziec: nazwa ludzika albo null; f = null: koń stoi
 function kon(c, x, y, masc, dir = 'right', f = null, jezdziec = null, luzem = false, s = 1) {
   const j = D => jezdziec ? D.L[jezdziec] : undefined;
-  // 'juczny' (v81): gniada maść, brązowy czaprak bez złota i toboły
-  const tobol = masc === 'juczny', sierc = tobol ? 'gniady' : masc;
-  if (bok(dir)) poloz(c, klatka('k' + masc + f + jezdziec + luzem, D => D.horse(sierc, f || 0, { juki: !luzem, siodlo: !luzem, jezdziec: j(D), stoi: f === null, tobol }), dir === 'left'), x, y, s);
-  else poloz(c, klatka('k' + masc + dir + (f || 0) + jezdziec, D => D.horseFB(sierc, dir, f || 0, { jezdziec: j(D), tobol })), x, y, s);
+  const [typ, siersc, tobol] = KONIE[masc] || KONIE.zwykly, o = D => ({ masc: siersc, tobol, siodlo: !luzem, jezdziec: j(D), stoi: f === null });
+  if (bok(dir)) poloz(c, klatka('k' + masc + f + jezdziec + luzem, D => D.konTyp(typ, f || 0, o(D)), dir === 'left'), x, y, s);
+  else poloz(c, klatka('k' + masc + dir + (f || 0) + jezdziec + luzem, D => D.konTypFB(typ, dir, f || 0, o(D))), x, y, s);
 }
 function zwierz(c, x, y, n, f = null, lewo = false, s = 1) {
   poloz(c, klatka('z' + n + f, D => D.beast(n, f || 0, f === null), lewo), x, y, s);
@@ -269,7 +271,7 @@ function cien(c, x, y, w) { c.save(); c.globalAlpha = .22; c.fillStyle = Kolor('
 function postac(c, x, y, a, faza = 0) {
   const k = kto(a), f = nrKlatki(faza), dir = a.dir || 'down';
   if (dane().Z[k]) { cien(c, x, y, 12); return zwierz(c, x, y, k, faza ? f : null, dir === 'left' || (!bok(dir) && suma(a.id) % 2 === 1)) }
-  if (a.mounted) { cien(c, x, y, bok(dir) ? 16 : 7); return kon(c, x, y, a.kon || 'chaber', dir, faza ? f : null, k) }
+  if (a.mounted) { cien(c, x, y, bok(dir) ? 16 : 7); return kon(c, x, y, a.kon || Konie.wyglad(), dir, faza ? f : null, k) }
   cien(c, x, y, k === 'brunon' ? 8 : 6);
   czlowiek(c, x, y, k, dir, f);
 }

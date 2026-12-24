@@ -231,18 +231,19 @@
    * Pas: łyk w walce nie kosztuje tury. Sakwa w walce: każda akcja kosztuje turę. */
   const POTNAME = { hp: 'Mikstura życia', sta: 'Mikstura staminy', power: 'Mikstura mocy' };
   const POTGAIN = { hp: 16, sta: 18, power: 12 };
-  const BAG_SLOTS = 8, JUKI_SLOTS = 16, STACK = 5;
+  const BAG_SLOTS = 8, STACK = 5;
+  const jukiMiejsc = () => Konie.cechy().juki; // v81: zależy od rodzaju konia
   const beltCap = () => (S.p.eq.belt && S.p.eq.belt.pots) || 0;
   const jukiList = () => (S.p.juki || (S.p.juki = []));
   const used = list => list.filter(i => i && i.kind !== 'quest').length;
   const bagCount = () => used(S.p.bag);
   const bagFree = () => cap() - bagCount();
   const jukiUsed = () => used(jukiList());
-  const jukiFree = () => JUKI_SLOTS - jukiUsed();
+  const jukiFree = () => jukiMiejsc() - jukiUsed();
   const stackable = i => !!i && (i.kind === 'food' || i.kind === 'potion' || i.kind === 'mat');
   const sameStack = (a, b) => a.kind === b.kind && (a.kind === 'food' ? a.food === b.food : a.kind === 'mat' ? a.mat === b.mat : a.potion === b.potion);
   const listOf = w => w === 'juki' ? jukiList() : S.p.bag;
-  const capOf = w => w === 'juki' ? JUKI_SLOTS : cap();
+  const capOf = w => w === 'juki' ? jukiMiejsc() : cap();
   const whereIs = it => S.p.bag.includes(it) ? 'bag' : jukiList().includes(it) ? 'juki' : '';
   // Ile sztuk przedmiotu zmieści się w sakwie albo jukach.
   function room(where, it, qty = (it.qty || 1)) {
@@ -718,7 +719,7 @@
   Hooks.wrap('render', function (_render, ...a) { if (S && S.p) { fix(S.p); if (S.master) fix(S.master, true); } return _render.apply(this, a); });
 
   window.Items40 = {
-    CAT, UNIQ, SETS, AFF, RAR5, RCOL, SLOTS40, SLOTNAME, KINDNAME, STAT, STAT_ORDER, FOOD, POTNAME, POTGAIN, JUKI_SLOTS, BAG_SLOTS, STACK, JUKI_STACK: STACK,
+    CAT, UNIQ, SETS, AFF, RAR5, RCOL, SLOTS40, SLOTNAME, KINDNAME, STAT, STAT_ORDER, FOOD, POTNAME, POTGAIN, get JUKI_SLOTS() { return jukiMiejsc(); }, BAG_SLOTS, STACK, JUKI_STACK: STACK,
     make, makeUnique, roll, info, setOf, activeSets, eff, factor, missStr, lockedLvl, baseStr, totalsWith,
     beltCap, bagCount, bagFree, addPotion, toBelt, fromBelt, drink,
     horseNear, jukiAccess, jukiList, jukiQty, jukiUsed, jukiFree, room, put, listOf, whereIs, inTurn, moveItem,

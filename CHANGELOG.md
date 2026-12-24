@@ -1,21 +1,36 @@
 # CHANGELOG — Giermek / Ostatnia droga
 
-Format: `## v64.1 — Mapa: trzy zakładki i przejścia między nimi
-- Okno Mapa ma trzy zakładki: Mapa lokalna, Świat, Zadania.
-- Zadania: lista wszystkich zadań (zwinięte, Sława, ukończone), przy zadaniu „Pokaż na mapie świata” i „Pokaż na mapie lokalnej”.
-- Świat: zwijana lista zadań zostaje; przy zadaniu „Pokaż na mapie lokalnej” działa dla każdej znanej krainy.
-- Mapa lokalna: panel „Zadania w tej krainie” włączony od razu; podgląd innej krainy z przyciskiem „Wróć tam, gdzie jesteś”.
-
-## vXX — opis (data lub status)`
+Format: `## vXX — opis (data lub status)`
 Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie wgrane; 🔧 = w toku
 
 ---
 
-## v81.0 — Juczny koń w prologu, zakładka „Koń” ✅
-- W prologu giermek jedzie na jucznym koniu (gniady, z tobołami); gdy Dobromir zsiada, koń stoi obok giermka. Wygląd tymczasowy do czasu wyboru rodzajów koni.
-- Zapasy (jadło, opatrunki, derka, materiały) wiezie juczny. Po walce z Brunonem koń się płoszy i ucieka z nimi. Rzeczy po rycerzu zostają przy Chabrze. To samo przy pominiętym samouczku.
-- Chaber to stary koń bojowy (nowa wymiana zdań w otwarciu prologu).
-- Zakładka w Ekwipunku nazywa się „Koń”.
+## v81.0 — Trzy rodzaje koni, juczny koń w prologu ✅
+
+**Data:** 2026-12-24
+
+- **Trzy rodzaje koni:** zwykły, wytrwały i bojowy. Każdy ma własną sylwetkę na mapie, kolor czapraka i tag w tym samym kolorze. Chaber jest koniem bojowym i zachowuje swoje liczby, także w starych zapisach.
+- **Liczby rodzajów** (`konie-v81.js`): energia 24/40/30, cios z siodła +75/+60/+100%, szarża 18–26/14–22/24–32 na 1. poziomie (szarża nadal czeka na naukę w zamku), pola na 1 energię 20/30/20, juki 16/20/16, osłona w siodle 10/10/20%. Drugiego konia nie da się jeszcze zdobyć.
+- **Zakładka „Koń”** (dawniej „Chaber”): tag rodzaju, cios z siodła, osłona i pola na 1 energię.
+- **Prolog:** giermek jedzie na jucznym koniu (rodzaj zwykły, z tobołami). Gdy Dobromir zsiada, koń stoi obok giermka.
+- **Zapasy:** jadło, opatrunki, derkę i materiały wiezie juczny. Po walce z Brunonem płoszy się i ucieka z nimi, a rzeczy po rycerzu zostają przy Chabrze. To samo przy pominiętym samouczku.
+- **Dialog:** w otwarciu prologu Dobromir mówi, że Chaber to stary koń bojowy.
+
+---
+
+## v80.1 — Porządki po audycie ✅
+
+**Data:** 2026-12-24
+
+- **Dziennik po prologu:** nowy wpis „Ostatnia wola” (od Dobromira): idź do księdza Mateusza w Brzezinach. Zamyka go pierwsza rozmowa z księdzem. Stare zapisy po tej rozmowie go nie dostają.
+- **Walka:** na planszy najwyżej jeden krótki dymek kroniki w jednej linii, więc nie zasłania wrogów. Podpowiedź samouczka znika na początku walki, po zmianie krainy i po opatrunku.
+- **Prolog:** koniec prologu nie zdradza już, że Brunon wróci w sprawie kielicha.
+- **Pomoc w grze:** opisy Ekwipunku (sakwa 8, juki 16, sloty, pas), mapy, walki, jazdy i parowania zgodne z obecną grą.
+- **Porządki w kodzie:** usunięte stare okna (postać, ekwipunek i sakwa z v32, Chaber), zdublowane funkcje i ok. 100 nieużywanych reguł CSS (ok. 1950 linii), pliki `_legacy/`, `Giermek-v32.html`, `TESTS.json`, `TESTY-v35/36.json`, `V35/V36-ZMIANY.md`. Wygląd i zasady bez zmian (zrzuty porównane piksel po pikselu).
+- **Dokumenty:** `STATUS.md` skrócony z 44 do 10 KB i ułożony od najnowszej wersji, `design/KOLEJKA.md` aktualna (v80.0) z sekcją „Sprzątanie po audycie 24.12”, poprawiony nagłówek CHANGELOG.
+- **Testy:** test karmienia Chabra (8d) już nie zależy od przypadku: 53/53 w każdym uruchomieniu.
+
+---
 
 ## v80.0 — Mapa świata w jednej skali, zdarzenia i zadania Dobromira ✅
 
@@ -194,6 +209,16 @@ Postać, Ekwipunek i Chaber w poziomie: okno na środku (724 zamiast całej szer
 - Przedmiot fabularny: przycisk „Pokaż zadanie” otwiera zakładkę Zadania na mapie z rozwiniętym zadaniem, a przycisk „Wróć do ekwipunku” prowadzi z powrotem.
 - Okna z zakładkami (Postać, Ekwipunek, Chaber, Mapa) bez dużego tytułu: zakładki stoją na górze obok krzyżyka i zostają widoczne przy przewijaniu.
 - Pliki: `assets/js/inventory/karta-v65.js`, `assets/css/karta-v65.css` (ładowane po `eq-v40.js` i `mapa-v64.js`). Logika przedmiotów bez zmian.
+
+---
+
+## v64.1 — Mapa: trzy zakładki i przejścia między nimi
+- Okno Mapa ma trzy zakładki: Mapa lokalna, Świat, Zadania.
+- Zadania: lista wszystkich zadań (zwinięte, Sława, ukończone), przy zadaniu „Pokaż na mapie świata” i „Pokaż na mapie lokalnej”.
+- Świat: zwijana lista zadań zostaje; przy zadaniu „Pokaż na mapie lokalnej” działa dla każdej znanej krainy.
+- Mapa lokalna: panel „Zadania w tej krainie” włączony od razu; podgląd innej krainy z przyciskiem „Wróć tam, gdzie jesteś”.
+
+---
 
 ## v64.0 — Nowa mapa i zadania na mapie ✅
 

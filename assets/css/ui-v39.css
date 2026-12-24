@@ -161,7 +161,7 @@ body.v39 #act39{align-content:start}
 body.v39 #hud #pad{grid-template-columns:repeat(3,58px)!important;grid-template-rows:repeat(3,58px)!important}
 body.v39 #hud #pad .round{width:58px!important;height:58px!important;min-height:58px!important}
 body.v39 .a39{height:64px;min-height:64px}
-body.v39 #act39.rows3 .a39{height:58px;min-height:58px}
+
 body.v39 #pot39{position:fixed;right:auto;box-sizing:border-box}
 .c39 .hasHelp{background:none!important;border:0!important;border-bottom:1px dotted var(--edge2)!important;padding:0!important;border-radius:0!important;color:inherit!important}
 /* Okno postaci: karta pergaminowa wewnątrz okna */
