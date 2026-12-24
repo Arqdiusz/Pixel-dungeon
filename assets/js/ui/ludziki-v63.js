@@ -150,10 +150,11 @@ function horse(coat,f,o={}){
  leg(2,pz[0],1);leg(13,pz[2],1);
  if(o.kropierz){const [k1,k2]=o.kropierz;r(x0+2,y0+7,14,7,k1);r(x0+11,y0+5,5,3,k1);r(x0+12,y0+3,2,2,k1);r(x0+2,y0+13,14,1,k2);for(let i=0;i<14;i+=4)r(x0+2+i+(f%2),y0+14,2,1,k1);r(x0+4,y0+10,2,2,k2);r(x0+13,y0+9,2,2,k2);r(x0+15,y0+2,2,2,ST);r(x0+17,y0+4,2,1,ST)}
  if(o.siodlo!==false){
-  if(!o.kropierz){r(x0+6,y0+7,5,4,o.czaprak||K('granat'));r(x0+6,y0+10,5,1,o.lam||K('zloto'));r(x0+15,y0+5,1,1,K('rzemien'))}
+  if(!o.kropierz){r(x0+6,y0+7,5,4,o.tobol?K('derka-rzemien'):o.czaprak||K('granat'));r(x0+6,y0+10,5,1,o.tobol?K('rzemien'):o.lam||K('zloto'));r(x0+15,y0+5,1,1,K('rzemien'))}
   r(x0+6,y0+6,5,1,K('rzemien'));r(x0+6,y0+5,1,1,K('siodlo'));r(x0+10,y0+5,1,1,K('siodlo'));
   if(!o.kropierz){r(x0+17,y0+3,1,3,K('rzemien'));r(x0+15,y0+4,2,1,K('rzemien'))}
   if(o.juki){r(x0+3,y0+7,3,4,K('juki'));r(x0+3,y0+7,3,1,K('juki-jasne'));r(x0+3,y0+5,3,2,K('derka'));r(x0+4,y0+5,1,2,K('derka-rzemien'))}
+  if(o.tobol){r(x0+1,y0+5,4,6,K('juki'));r(x0+1,y0+5,4,1,K('juki-jasne'));r(x0+1,y0+3,4,2,K('derka'));r(x0+2,y0+3,1,8,K('derka-rzemien'));r(x0+4,y0+10,2,3,K('stal2'))}
   if(!o.jezdziec)r(x0+8,y0+11,1,2,ST)}
  if(o.jezdziec){const c=o.jezdziec;
   person(c,'side',0,{g,cx:x0+9,base:y0+6,rider:1,bezBroni:1});
@@ -169,6 +170,7 @@ function horseFB(coat,dir,f,o={}){
   l(x,f===3?1:0,p.b);l(x+4,f===1?1:0,p.b);
   if(c)person(c,'down',0,{g,cx:x+2,base:y+3+b,rider:1,bezBroni:1});
   r(x,y+3+b,5,6,p.b);r(x+1,y+7+b,3,2,p.a);nogi();
+  if(o.tobol){r(x-1,y+4+b,1,5,K('juki'));r(x+5,y+4+b,1,5,K('juki'))}
   l(x+1,f===1?1:0,p.a);l(x+3,f===3?1:0,p.a);
   const hy=y+(c?1:-2)+b;r(x+1,hy+1,3,6,p.a);r(x+1,hy,1,1,p.a);r(x+3,hy,1,1,p.a);r(x+2,hy,1,2,p.h);r(x+2,hy+2,1,3,p.c);r(x+1,hy+2,1,1,OL);r(x+3,hy+2,1,1,OL);r(x+1,hy+5,3,2,p.n);r(x+1,hy+4,1,1,K('rzemien'));r(x+3,hy+4,1,1,K('rzemien'))
  }else{
@@ -176,6 +178,7 @@ function horseFB(coat,dir,f,o={}){
   if(!c){r(x+1,y-2+b,3,5,p.a);r(x+1,y-3+b,1,1,p.a);r(x+3,y-3+b,1,1,p.a);r(x+2,y-2+b,1,5,p.h)}
   r(x,y+3+b,5,6,p.a);r(x+1,y+2+b,3,1,K('rzemien'));r(x,y+3+b,5,1,p.c);
   if(c)person(c,'up',0,{g,cx:x+2,base:y+3+b,rider:1,bezBroni:1});nogi();
+  if(o.tobol){r(x-1,y+4+b,2,5,K('juki'));r(x+4,y+4+b,2,5,K('juki'));r(x-1,y+4+b,2,1,K('derka'));r(x+4,y+4+b,2,1,K('derka'))}
   l(x,f===3?1:0,p.a);l(x+4,f===1?1:0,p.a);
   r(x+2,y+4+b,1,2,p.t);r(x+1+(f===1?1:0),y+6+b,2,4,p.t);r(x+2,y+10+b,1,1,p.t)
  }
@@ -235,8 +238,10 @@ function czlowiek(c, x, y, kto, dir = 'down', f = 0, s = 1) {
 // jezdziec: nazwa ludzika albo null; f = null: koń stoi
 function kon(c, x, y, masc, dir = 'right', f = null, jezdziec = null, luzem = false, s = 1) {
   const j = D => jezdziec ? D.L[jezdziec] : undefined;
-  if (bok(dir)) poloz(c, klatka('k' + masc + f + jezdziec + luzem, D => D.horse(masc, f || 0, { juki: !luzem, siodlo: !luzem, jezdziec: j(D), stoi: f === null }), dir === 'left'), x, y, s);
-  else poloz(c, klatka('k' + masc + dir + (f || 0) + jezdziec, D => D.horseFB(masc, dir, f || 0, { jezdziec: j(D) })), x, y, s);
+  // 'juczny' (v81): gniada maść, brązowy czaprak bez złota i toboły
+  const tobol = masc === 'juczny', sierc = tobol ? 'gniady' : masc;
+  if (bok(dir)) poloz(c, klatka('k' + masc + f + jezdziec + luzem, D => D.horse(sierc, f || 0, { juki: !luzem, siodlo: !luzem, jezdziec: j(D), stoi: f === null, tobol }), dir === 'left'), x, y, s);
+  else poloz(c, klatka('k' + masc + dir + (f || 0) + jezdziec, D => D.horseFB(sierc, dir, f || 0, { jezdziec: j(D), tobol })), x, y, s);
 }
 function zwierz(c, x, y, n, f = null, lewo = false, s = 1) {
   poloz(c, klatka('z' + n + f, D => D.beast(n, f || 0, f === null), lewo), x, y, s);
@@ -264,7 +269,7 @@ function cien(c, x, y, w) { c.save(); c.globalAlpha = .22; c.fillStyle = Kolor('
 function postac(c, x, y, a, faza = 0) {
   const k = kto(a), f = nrKlatki(faza), dir = a.dir || 'down';
   if (dane().Z[k]) { cien(c, x, y, 12); return zwierz(c, x, y, k, faza ? f : null, dir === 'left' || (!bok(dir) && suma(a.id) % 2 === 1)) }
-  if (a.mounted) { cien(c, x, y, bok(dir) ? 16 : 7); return kon(c, x, y, 'chaber', dir, faza ? f : null, k) }
+  if (a.mounted) { cien(c, x, y, bok(dir) ? 16 : 7); return kon(c, x, y, a.kon || 'chaber', dir, faza ? f : null, k) }
   cien(c, x, y, k === 'brunon' ? 8 : 6);
   czlowiek(c, x, y, k, dir, f);
 }

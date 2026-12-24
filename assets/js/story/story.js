@@ -30,7 +30,7 @@ function start(skip = false) {
     log(
       'Tutorial pominięty. Przydziel dwie lekcje. Brunon zabił mistrza; jego los odgrywasz dalej w misji.',
     );
-  } else log('Prowadzisz Dobromira na Chabrze. Giermek idzie za tobą.');
+  } else log('Prowadzisz Dobromira na Chabrze. Giermek jedzie za tobą na jucznym koniu.');
   syncHorse();
   cam.follow = true;
   render();
@@ -174,10 +174,12 @@ function resumeScene() {
             10,
             'Znowu zostajesz w tyle. Co cię bardziej męczy: droga czy tobół?', 'kpina',
           );
+          say(d, 'Giermek', -1, 'To ten juczny, panie. Pod tobołami ledwo nogami przebiera. Nie to co rumak.');
+          say(d, 'Pan Dobromir', 10, 'Na rumaka mnie nie stać. Chaber swoje lata ma, ale to stary, poczciwy koń bojowy. W boju jeszcze mnie nie zawiódł.');
         } else
           para(
             d,
-            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, sztylet, hełm i zbroja jadą w jukach. Tarczę zabrał Brunon, kiedy uciekał ranny. Docierasz do Brzezin. Przydziel dwie lekcje.',
+            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, sztylet, hełm i zbroja jadą w jukach. Tarczę zabrał Brunon, kiedy uciekał ranny. Juczny koń spłoszył się w walce i uciekł ze wszystkimi zapasami. Docierasz do Brzezin. Przydziel dwie lekcje.',
           );
         choices(d, [
           {
@@ -335,7 +337,7 @@ function resumeScene() {
         say(d, 'Pan Dobromir', 10, 'Uparty jesteś. Dobrze, niech będzie ten opatrunek.', 'kpina');
         para(
           d,
-          'Otwórz kartę Dobromira: zobaczysz w niej krwawienie. Opatrunki leżą w jukach Chabra, sięgniesz do nich, gdy koń stoi obok.',
+          'Otwórz kartę Dobromira: zobaczysz w niej krwawienie. Opatrunki leżą w jukach jucznego konia, który idzie z giermkiem. Znajdziesz je w Ekwipunku.',
           'fine',
         );
         para(d, 'Dobromir siada na kamieniu i otwiera księgę. Wodzi palcem po jednej stronie i szybko ją zamyka.');
@@ -374,7 +376,7 @@ function resumeScene() {
       if (sc.step === 0) {
         para(
           d,
-          'Brunon korzysta z chwili zamieszania. Cios trafia pod uszkodzoną zbroję Dobromira. Rycerz upada, ale zdąży jeszcze ciąć Brunona przez bok. Zbójca, ciężko ranny, wyrywa mu z ręki tarczę i ucieka z resztą bandy w las. Giermek ocala konia i księgę.',
+          'Brunon korzysta z chwili zamieszania. Cios trafia pod uszkodzoną zbroję Dobromira. Rycerz upada, ale zdąży jeszcze ciąć Brunona przez bok. Zbójca, ciężko ranny, wyrywa mu z ręki tarczę i ucieka z resztą bandy w las. Spłoszony szczękiem broni i zapachem krwi, juczny koń wyrywa wodze i gna między drzewa ze wszystkimi zapasami. Giermkowi zostają Chaber i księga.',
         );
         say(d, 'Brunon Żelazny', 5, 'Jeszcze się spotkamy, szczeniaku.', 'bol');
         progress('Podejdź do mistrza', () => nextScene(1));
@@ -440,7 +442,7 @@ function resumeScene() {
       } else {
         para(
           d,
-          'Mistrz umiera. Zawijasz jego rzeczy w derkę i troczysz do juków. Na trakcie zostało, co zbójom wypadło z rąk.',
+          'Mistrz umiera. Zawijasz jego rzeczy w płaszcz i troczysz do siodła Chabra. Na trakcie zostało, co zbójom wypadło z rąk.',
         );
         para(d, 'Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.');
         para(
@@ -574,7 +576,7 @@ function applyFarewell() {
   }
   syncHorse();
   S.scene.step = 2;
-  log('Dobromir zginął z ręki Brunona. Przejmujesz konia, księgę i rzeczy mistrza.');
+  log('Dobromir zginął z ręki Brunona. Przejmujesz Chabra, księgę i rzeczy mistrza. Zapasy przepadły z jucznym koniem.');
   render();
   save();
   resumeScene();

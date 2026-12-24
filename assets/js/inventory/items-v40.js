@@ -262,8 +262,8 @@
     return qty - left;
   }
   function horseNear() {
-    // v60.1: w prologu Chaber jest koniem Dobromira, więc liczy się odległość mistrza od konia (samouczek 2.4a)
-    if (asMaster()) { const m = S.master, h = S.p.horse; if (!h) return false; if (h.rider === 'master' || m.mounted) return true; return h.map === S.map && Math.max(Math.abs(h.x - m.x), Math.abs(h.y - m.y)) <= 3; }
+    // v81: w prologu zapasy wiezie juczny koń giermka, który idzie tuż za Dobromirem, więc juki są zawsze pod ręką.
+    if (asMaster()) return true;
     const a = S.p, h = a.horse;
     if (a.mounted) return true;
     return !!h && h.map === S.map && Math.max(Math.abs(h.x - a.x), Math.abs(h.y - a.y)) <= 3;

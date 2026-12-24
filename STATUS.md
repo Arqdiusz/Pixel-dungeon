@@ -2,7 +2,9 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v80.0)
+## Status (v81.0)
+v81.0 (`prolog-v60.js`, `render-1.js`, `ludziki-v63.js`): w prologu giermek jedzie na jucznym koniu (maść `juczny`, wygląd tymczasowy), zapasy przepadają po walce z Brunonem, juki w prologu zawsze pod ręką, zakładka Ekwipunku „Koń”. Czeka wybór wyglądu czterech rodzajów koni (zwykły, krzepki, bojowy, mieszanka obu).
+
 v80.0 (`mapa-v64.js`, `zadania-v49.js`): mapa świata w jednej stałej skali (położenie krain w `SWIAT`, nieznane szare), legenda i zadania pod mapą, w prologu dziennik i sława Dobromira (zadania z `prolog: true`; wpisy z `impuls: true` to zdarzenia, widoczne dopiero w „Ukończonych”).
 
 v79.0 (`sznur-v79.js`, `list-v79.js`, `mis-v79.js`): drugie zadania z `design/MISJE-WSI.md` 12.3 dla Anny („Ktoś kradnie ze sznura”, przybłęda Mila), Radosza („List do zamku”, termin doba) i Bartosza („Niedźwiedź nie winien”, kłusownicy w lesie, niedźwiedź do ubicia albo zostawienia). Zostały drugie zadania Stacha, Rocha, Marty i Gniewosza. Mila ma ogólny portret dziewczyny, tymczasowy.

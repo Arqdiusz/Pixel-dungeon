@@ -11,6 +11,12 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v81.0 — Juczny koń w prologu, zakładka „Koń” ✅
+- W prologu giermek jedzie na jucznym koniu (gniady, z tobołami); gdy Dobromir zsiada, koń stoi obok giermka. Wygląd tymczasowy do czasu wyboru czterech rodzajów koni.
+- Zapasy (jadło, opatrunki, derka, materiały) wiezie juczny. Po walce z Brunonem koń się płoszy i ucieka z nimi. Rzeczy po rycerzu zostają przy Chabrze. To samo przy pominiętym samouczku.
+- Chaber to stary koń bojowy (nowa wymiana zdań w otwarciu prologu).
+- Zakładka w Ekwipunku nazywa się „Koń”.
+
 ## v80.0 — Mapa świata w jednej skali, zdarzenia i zadania Dobromira ✅
 
 **Data:** 2026-12-24

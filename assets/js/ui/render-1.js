@@ -354,8 +354,16 @@ function draw() {
   actors.push({ ...actor, type: (replay?.master ?? asMaster()) ? 10 : -1, controlled: true });
   if (replay?.master ?? asMaster()) {
     let p = replay?.p || S.p;
-    if (!enemies.some((e) => e.x === p.x && e.y === p.y))
-      actors.push({ ...p, type: -1, id: 'squire', mounted: false });
+    if (!enemies.some((e) => e.x === p.x && e.y === p.y)) {
+      // v81: giermek jedzie na jucznym koniu; gdy mistrz zsiada, giermek staje obok swojego konia.
+      const konno = !!actor.mounted;
+      actors.push({ ...p, type: -1, id: 'squire', mounted: konno, kon: 'juczny' });
+      if (!konno) {
+        const obok = [[-1, 0], [1, 0], [0, 1], [0, -1]].map(([dx, dy]) => ({ x: p.x + dx, y: p.y + dy }))
+          .find((q) => !blocked(q.x, q.y) && !occupied(q.x, q.y) && !(q.x === actor.x && q.y === actor.y) && !(q.x === h.x && q.y === h.y));
+        if (obok) { Ludziki.cien(c, obok.x * T + 16, obok.y * T + 27, 16); Ludziki.kon(c, obok.x * T + 16, obok.y * T + 27, 'juczny'); }
+      }
+    }
   }
   for (let a of actors.sort((u, v) => u.y - v.y)) {
     if (m.v41) V41.flush(c, a.y);

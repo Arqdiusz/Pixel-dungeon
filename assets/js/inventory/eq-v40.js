@@ -44,7 +44,7 @@
   const TABS = [
     ['character', 'Postać', 'person'],
     ['gear', 'Ekwipunek', 'bag'],
-    ['horse', 'Chaber', 'horse'],
+    ['horse', 'Koń', 'horse'],
   ];
   function tabs(d, cur) {
     const nav = el('nav', 'tabs40');
@@ -669,7 +669,7 @@
 
   /* ── Chaber ───────────────────────────────────────────────────── */
   function horsePanel40() {
-    const d = open('Chaber', 'horse');
+    const d = open('Koń', 'horse');
     if (!d) return;
     tabs(d, 'horse');
     Okno74.chaber(d);
@@ -1106,7 +1106,7 @@
   if (typeof HELP === 'object' && !HELP.gear40) {
     HELP.gear40 = [
       'Ekwipunek i łup',
-      'Okno Ekwipunek (klawisz I) ma trzy zakładki: Postać, Ekwipunek, Chaber.\n' +
+      'Okno Ekwipunek (klawisz I) ma trzy zakładki: Postać, Ekwipunek, Koń.\n' +
         'Miejsca: głowa, tułów, pas, nogi, buty, broń, tarcza, pierścień. Broń dwuręczna zajmuje też miejsce tarczy.\n' +
         'Wymagania: poziom blokuje przedmiot całkiem (widzisz, co daje). Za każdy brakujący punkt Siły premie przedmiotu słabną o 25%. Liczy się Siła bez ekwipunku.\n' +
         'Jakość i przydomki: Zużyty −1, Dobry +1, Mistrzowski +2 do głównej cechy. Przydomek Wilka, Niedźwiedzia, Dzika, Lisa albo Rysia dodaje staminę, życie, Siłę, parowanie albo regenerację.\n' +
