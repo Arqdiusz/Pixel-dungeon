@@ -261,6 +261,14 @@ Przełącznik oparty o `fighting()` i `mounted()`, odświeżany w każdym `rende
 
 Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozmiar `#view`, nie `innerWidth/innerHeight`.
 
+## Trakt zamkowy i kupcy (v68)
+
+| Co | Plik |
+|---|---|
+| Kupcy, zegar wozu, dojazd, nagrody, zniżka, dziennik, wóz na mapie, stare zapisy (`KUPCY`, `MIEJSCE`, `zegar`, `dojazd`, `cena`, `S.trakt68`, `window.Trakt68`) | `assets/js/world/trakt-v68.js` |
+| Mapa krainy `capital` (`trakt()`) | `design/krainy/gen.py` → `assets/js/world/krainy-mapy-v63.js` |
+| Brama i mur zamku (`BUD.brama`), brzegi rzeki (`plan.brzegi`) | `assets/js/world/kraina-v58.js` |
+
 ## EXP i poziomy (v67)
 
 | Co | Plik |

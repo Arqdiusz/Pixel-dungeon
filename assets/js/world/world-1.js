@@ -119,7 +119,7 @@ function makeMaps() {
     { x: 30, y: 12, to: 'forest', tx: 2, ty: 12, label: 'Las' },
     { x: 1, y: 12, to: 'mill', tx: 29, ty: 12, label: 'Młyn' },
     { x: 16, y: 22, to: 'meadow', tx: 16, ty: 2, label: 'Łąki' },
-    { x: 16, y: 1, to: 'capital', tx: 16, ty: 22, label: 'Stolica — zamknięte', locked: true },
+    { x: 16, y: 1, to: 'capital', tx: 16, ty: 21, label: 'Trakt zamkowy' },
   ];
   ms.village = v;
   let t = emptyMap('Leśna strażnica');
@@ -142,7 +142,8 @@ function makeMaps() {
   meadow.npcs = [civilian('shepherd', 'Pasterz', 12, 13, 'Na północ jest wioska.')];
   meadow.exits = [{ x: 16, y: 1, to: 'village', tx: 16, ty: 21, label: 'Brzeziny' }];
   ms.meadow = meadow;
-  ms.capital = emptyMap('Droga do stolicy');
+  ms.capital = emptyMap('Trakt zamkowy');
+  ms.capital.exits = [{ x: 16, y: 22, to: 'village', tx: 9, ty: 2, label: 'Brzeziny' }];
   for (const m of Object.values(ms)) expandRegion33(m);
   return ms;
 }

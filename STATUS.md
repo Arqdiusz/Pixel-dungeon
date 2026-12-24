@@ -2,8 +2,9 @@
 
 Wydzielony aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `AGENTS.md`.
 
-## Status (v67.0)
+## Status (v68.0)
 Działa: prolog i tutorial, walka turowa z kartami wrogów, ekwipunek v40, postacie SVG (Giermek, Dobromir, Brunon, Mateusz, Kupiec, Rolnik, 7 dziewcząt), nowa wieś Brzeziny 48×48 z generatorem budynków, stopą i okapem, zarysem gracza za dachem, zwierzętami w tle i 15 NPC. UI v42/v46.8: sakwa w nagłówku (Ekwipunek), Opcje w prawym górnym rogu okna gry, zoom, pola widzenia i mapa w prawym dolnym rogu okna gry, kronika na półprzezroczystym tle nad nimi.
+v68.0 (`trakt-v68.js`): kraina Trakt zamkowy (`capital`) do bramy zamku, przejezdni kupcy Gerard, Tomko i Mira z nagrodą do wyboru, zniżka po pierwszej pomocy. Portrety kupców tymczasowe, czekają na grafiki; wnętrze zamku zamknięte.
 v67.0 (`exp-v67.js`): EXP z walki, zadań i „pierwszego razu”, poziomy 1–6, pasek na karcie postaci, Koncentracja (parowanie, unik, regeneracja STA, odpowiedź po parowaniu; `combat.js`, `core.js`), budżet band dobrany do nowych poziomów.
 v66.1 (`worek-v66.js`, `worek-v66.css`, projekt `design/worek/`): worek z łupem jako szuflada od dołu z listą, „Załóż”/„Weź” przy rzeczy, próba miejsca, „Zrób miejsce”, pełna karta z `karta-v65.js`.
 v66.0 (`materialy-v66.js`, `bandy-v66.js`, stosy i łup w `items-v40.js`): materiały jako przedmioty, rozbiórka, handel i dopasowanie u rzemieślników, wędrowne bandy (10 typów, 2–5 osób), wilki i niedźwiedź.
@@ -71,7 +72,7 @@ Spokojny ruch postaci (v59.0, 22.12): `ruch-v59.js`. NPC i wrogowie chodzą na z
 
 Kolejność prac dla Claude Code jest w `design/KOLEJKA.md` (na górze: co brać teraz). Pomysły bez terminu (ikony pixel-art, joystick, przebudowa walki, kuchnia rozszerzona, psucie produktów, ocena polszczyzny Basalem) są w `design/POMYSLY.md`.
 
-**Misje wsi, materiały, EXP i karmienie Chabra** (`design/MISJE-WSI.md`, 23.12, kroki 1–2 z sekcji 11 w grze od v67.0, następny: Trakt zamkowy z kupcami): 12 zadań M1–M12 w Brzezinach i okolicy (Radosz na strażnicy z gotowaniem, Roch i młyn, Stach, Siemek i Basior, wóz Wojciecha, maruderzy spod palisady), 5 materiałów (płótno, skóra, żelazo, mosiądz, stal) i trofea, EXP z progami +100 na poziom (wieś kończy się na 4. poziomie), poziom 2 sprzętu od 3. poziomu postaci, specjalizacja na poziomie 3 w grodzie, karmienie Chabra z energią w czasie. Ikony pixelart w `design/misje-wsi/`. Zastępuje szkice A–F. Zatwierdzone przez Arka 23.12 (wszystkie 8 decyzji „tak”); dalej wdrożenie według sekcji 11.
+**Misje wsi, materiały, EXP i karmienie Chabra** (`design/MISJE-WSI.md`, 23.12, kroki 1, 2 i 8 z sekcji 11 w grze od v68.0, następny: Chaber je i M5): 12 zadań M1–M12 w Brzezinach i okolicy (Radosz na strażnicy z gotowaniem, Roch i młyn, Stach, Siemek i Basior, wóz Wojciecha, maruderzy spod palisady), 5 materiałów (płótno, skóra, żelazo, mosiądz, stal) i trofea, EXP z progami +100 na poziom (wieś kończy się na 4. poziomie), poziom 2 sprzętu od 3. poziomu postaci, specjalizacja na poziomie 3 w grodzie, karmienie Chabra z energią w czasie. Ikony pixelart w `design/misje-wsi/`. Zastępuje szkice A–F. Zatwierdzone przez Arka 23.12 (wszystkie 8 decyzji „tak”); dalej wdrożenie według sekcji 11.
 
 **Ludziki na mapę** (`design/ludziki/index.html`, 23.12): Arek wybrał styl A (minimalizm jak na Amidze). Narysowane ludzie, konie z jeźdźcami, banda Brunona i 13 zwierząt, bohater z miękką poświatą (wybór Arka), znaczniki nad NPC: zielony = coś nowego, żółty = zadanie w toku, szary = usługi (zastąpią kropki z ruch-v59.js), poprawione nogi konia, Brunona i niedźwiedzia. Czeka na „do gry”; gra bez zmian.
 
