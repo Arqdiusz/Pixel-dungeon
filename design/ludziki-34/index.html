@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludziki w ujęciu 3/4</title>
+<meta name="claude:search" content="Próba nowych pikselowych postaci na mapę gry RPG: ujęcie trzy czwarte w dwóch wysokościach obok obecnego wyglądu oraz nowe sylwetki kobiet z różnymi fryzurami. Plansza wsi z przełącznikiem i chodzące postacie w zbliżeniu.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6d2,#1d1712);--card:light-dark(#fbf6ea,#2a2119);--ink:light-dark(#2c2118,#eee3cf);--mut:light-dark(#6d5c4a,#b3a28a);--line:light-dark(#cbb894,#4a3b2b);--akc:light-dark(#8a2f22,#e0a24a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:14px;max-width:880px}
+h1{font-size:24px;line-height:1.1;margin:0 0 6px}h2{font-size:19px;margin:0 0 2px}p{margin:0 0 10px;color:var(--mut);max-width:65ch}
+section{background:var(--card);border:1px solid var(--line);padding:12px;margin:14px 0}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.prz{display:flex;gap:6px;margin:0 0 10px}.prz button{flex:1;min-height:44px;font:inherit;color:var(--ink);background:none;border:2px solid var(--line);cursor:pointer}
+.prz button[aria-pressed=true]{border-color:var(--akc);color:var(--akc);font-weight:700}.prz button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+figure{margin:0}figcaption{font-size:14px;margin-top:4px}figcaption b{display:block}figcaption span{color:var(--mut)}
+.pary figcaption{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.pary figcaption b{grid-column:1/-1}
+.dwa figcaption{grid-template-columns:1fr 1fr}
+</style></head><body>
+<h1>Ludziki w ujęciu 3/4</h1>
+<p>Przełącz planszę i porównaj w skali gry. Niżej te same postacie w zbliżeniu.</p>
+<section><div class="prz" id="prz" role="group" aria-label="Wygląd postaci"><button id="w0">Dziś w grze</button><button id="w1">A: 3/4</button><button id="w2">B: 3/4 wyższe</button></div><canvas id="wies" width="1080" height="680"></canvas></section>
+<section><h2>Mężczyźni</h2><p>Postać stoi skosem, twarz i stopy pokazują kierunek marszu. A ma dzisiejszą wysokość, B jest o 2 piksele wyższe i ma większą głowę.</p><div class="rz pary" id="oni"></div></section>
+<section><h2>Kobiety: dziś i po zmianie</h2><p>Jasna koszula, gorset, wcięta talia i szeroka spódnica do ziemi. Każda ma własną fryzurę albo chustę.</p><div class="rz pary dwa" id="one"></div></section>
+<section><h2>Widok z każdej strony</h2><p>Kobiety bez ujęcia 3/4: przód, bok i tył. Ta zmiana działa też z dzisiejszymi ludzikami.</p><canvas id="strony" width="1080" height="260"></canvas></section>
+<script>
+{
+/*A*/
+const KOL={"skora": "#e3b48a", "obrys": "#2a1c14", "stal": "#aeb6bd", "stal2": "#6f7882", "drewno": "#7a5128", "giermek-top": "#9a6434", "giermek-legs": "#4a3a2a", "giermek-hair": "#6b3f1f", "dobromir-top": "#2f4f8f", "dobromir-legs": "#7d858e", "dobromir-hair": "#d9d6cf", "dobromir-beard": "#e6e2d8", "dobromir-trim": "#d8a830", "kupiec-top": "#a32f28", "kupiec-legs": "#4a3222", "kupiec-hair": "#8a7a68", "kupiec-beard": "#8a7a68", "kupiec-collar": "#6b4226", "jagna-top": "#3f8a4a", "jagna-legs": "#5a3a26", "jagna-hair": "#d9a441", "jagna-trim": "#efe6d2", "brunon-top": "#5f6a74", "brunon-legs": "#4a3222", "brunon-belt": "#6b4226", "ksiadz-top": "#2f2a30", "ksiadz-legs": "#1d191e", "ksiadz-hair": "#b9b2a6", "ksiadz-collar": "#efe6d2", "marta-top": "#6a7a3a", "marta-legs": "#5a3a26", "marta-hair": "#8a7a68", "marta-trim": "#efe6d2", "marysia-top": "#a9b45a", "marysia-legs": "#5a3a26", "marysia-hair": "#9a5a2a", "marysia-trim": "#efe6d2", "hanka-top": "#a34a38", "hanka-legs": "#5a3a26", "hanka-hair": "#6b3f1f", "hanka-trim": "#efe6d2", "zosia-top": "#4f7fa8", "zosia-legs": "#5a3a26", "zosia-hair": "#e0b85a", "zosia-trim": "#efe6d2", "anna-top": "#7a4a78", "anna-legs": "#5a3a26", "anna-hair": "#4a2f1c", "anna-trim": "#d8a830", "bogna-top": "#8a3a34", "bogna-legs": "#5a3a26", "bogna-hair": "#efe6d2", "bogna-trim": "#efe6d2", "dorota-top": "#5f8f9a", "dorota-legs": "#5a3a26", "dorota-hair": "#6b3f1f", "dorota-trim": "#efe6d2", "agata-top": "#c08a5a", "agata-legs": "#5a3a26", "agata-hair": "#2b211b", "agata-trim": "#efe6d2", "kasia-top": "#7f9a5a", "kasia-legs": "#5a3a26", "kasia-hair": "#b5562a", "kasia-trim": "#efe6d2", "ewa-top": "#a87a9a", "ewa-legs": "#5a3a26", "ewa-hair": "#d9a441", "ewa-trim": "#efe6d2", "gniewosz-top": "#6a4a30", "gniewosz-legs": "#3a322c", "gniewosz-hair": "#2b211b", "gniewosz-beard": "#2b211b", "gniewosz-sleeve": "#c9b48a", "bartosz-top": "#4f6a3a", "bartosz-legs": "#4a3a2a", "bartosz-hair": "#6b4a2c", "bartosz-cap": "#3f5530", "bartosz-beard": "#6b4a2c", "bartosz-sleeve": "#6e5232", "stach-top": "#b08a4a", "stach-legs": "#4a3a2a", "stach-hair": "#8a6a3a", "stach-cap": "#e0c068", "stach-beard": "#8a6a3a", "olek-top": "#7f8a5a", "olek-legs": "#5b4630", "olek-hair": "#c9853a", "jakub-top": "#7a5a3a", "jakub-legs": "#3f3a30", "jakub-hair": "#5a4632", "jakub-beard": "#5a4632", "jakub-sleeve": "#c9b48a", "bogdan-top": "#c9b48a", "bogdan-legs": "#4a3222", "bogdan-hair": "#4a2f1c", "bogdan-beard": "#4a2f1c", "bogdan-vest": "#8a3a34", "roch-top": "#e4dcc8", "roch-legs": "#6b5a48", "roch-hair": "#d9d6cf", "roch-cap": "#efe6d2", "roch-beard": "#d9d6cf", "janek-top": "#4f6f9a", "janek-legs": "#4a3a2a", "janek-hair": "#9a5a2a", "wojtek-top": "#8a6a3a", "wojtek-legs": "#4a3a2a", "wojtek-hair": "#d9a441", "pasterz-top": "#8a8a72", "pasterz-legs": "#4a3a2a", "pasterz-hair": "#b9b2a6", "pasterz-cap": "#b08a4a", "pasterz-beard": "#b9b2a6", "straznik-top": "#7a2f2a", "straznik-legs": "#5b4630", "straznik-hair": "#4a2f1c", "straznik-trim": "#d8a830", "chlop-top": "#5c7a45", "chlop-legs": "#4a3a2a", "chlop-hair": "#6b3f1f", "mieszczanin-top": "#8a3b2e", "mieszczanin-legs": "#4a3222", "mieszczanin-hair": "#4a3724", "mieszczanin-cap": "#6b2a22", "kolek-top": "#cbb68c", "kolek-legs": "#5b4630", "kolek-hair": "#2b211b", "kolek-beard": "#2b211b", "kolek-sleeve": "#6e5232", "kolek-vest": "#6e5232", "pniak-top": "#7a4a2a", "pniak-legs": "#3f3a30", "pniak-beard": "#4a2f1c", "pniak-sleeve": "#e4d9c0", "szczurek-top": "#8a4a28", "szczurek-legs": "#4c4230", "szczurek-hair": "#4a2f1c", "szczurek-cap": "#7a4a26", "szczurek-sleeve": "#ddd0b4", "dlugi-top": "#e2d6b8", "dlugi-legs": "#4a4232", "dlugi-hair": "#efe6d0", "dlugi-cap": "#efe6d0", "dlugi-sleeve": "#d3c5a2", "jar-szary": "#5a5a5c", "jar-szary2": "#8a8072", "jar-braz": "#6b4d33", "jar-zielen": "#56662f", "jar-kaptur": "#465526", "jar-skora": "#5e4029", "jar-plaszcz": "#453427", "jar-granat": "#46587a", "jar-spodnie": "#3d352c", "jar-chusta": "#23252a", "jar-futro": "#a89a86", "jar-siwy": "#a9a69e", "jar-ciemny": "#26211f", "jar-rudy": "#b4501f", "jar-szatyn": "#5b3d24", "jar-pas": "#2e2118", "jar-deska": "#94683a", "koscielny-top": "#54402a", "koscielny-legs": "#3a2c1e", "koscielny-hair": "#4a3724", "koscielny-hood": "#4a3724", "koscielny-sleeve": "#4a3724", "chaber-a": "#b3a48e", "chaber-c": "#d6c9b2", "chaber-b": "#857663", "chaber-h": "#4f4336", "chaber-t": "#4f4336", "chaber-n": "#8d6f64", "chaber-k": "#3a2c22", "kary-a": "#4a3f3a", "kary-c": "#6b5d55", "kary-b": "#332a27", "kary-h": "#1f1816", "kary-t": "#1f1816", "kary-o": "#e8d8b0", "kary-n": "#6d5a52", "kary-k": "#181210", "gniady-a": "#8f5230", "gniady-c": "#b87445", "gniady-b": "#67381f", "gniady-h": "#2f1d14", "gniady-t": "#2f1d14", "gniady-n": "#4a2c1c", "gniady-k": "#2f1d14", "siwy-a": "#d9d6cf", "siwy-c": "#f3f1ec", "siwy-b": "#a7a49d", "siwy-h": "#8d8a85", "siwy-t": "#9a9791", "siwy-n": "#a89a96", "siwy-k": "#5a5550", "wilk-a": "#77726e", "wilk-h": "#4d4947", "wilk-c": "#c4bbac", "wilk-o": "#ffd34a", "wilk-n": "#1b1410", "wadera-a": "#c9b08a", "wadera-h": "#94795a", "wadera-c": "#efe2c8", "wadera-o": "#2a1c14", "wadera-n": "#1b1410", "basior-a": "#5a5452", "basior-h": "#332f2e", "basior-c": "#a89d8e", "basior-o": "#ffcf3a", "basior-n": "#120d0b", "basior-r": "#a8322a", "basior-w": "#f2ead8", "pies-a": "#a8743c", "pies-h": "#6b4420", "pies-b": "#a8743c", "pies-c": "#e6cfa4", "pies-n": "#1b1410", "dzik-a": "#6a4e3a", "dzik-h": "#3b2a20", "dzik-t": "#3b2a20", "dzik-b": "#4b3628", "dzik-o": "#120d0b", "dzik-n": "#a07866", "dzik-w": "#fff6e0", "jelen-a": "#a86a38", "jelen-b": "#7c4a26", "jelen-c": "#e2c391", "jelen-r": "#d9c39a", "jelen-n": "#1b1410", "lania-a": "#b87c46", "lania-c": "#ecd3a4", "lania-n": "#1b1410", "niedzwiedz-a": "#6e4526", "niedzwiedz-h": "#8c5c35", "niedzwiedz-b": "#4d2f19", "niedzwiedz-c": "#c49a6a", "niedzwiedz-o": "#120d0b", "niedzwiedz-n": "#120d0b", "niedzwiedz-pazur": "#3a2313", "krowa-a": "#8f4f2c", "krowa-b": "#6b3a20", "krowa-w": "#f3ead8", "krowa-t": "#6b3a20", "krowa-r": "#e8dcc0", "krowa-p": "#e2a79a", "krowa2-a": "#ddd5c0", "krowa2-b": "#b3a98f", "krowa2-w": "#2b2622", "krowa2-t": "#2b2622", "krowa2-r": "#d9cfae", "krowa2-p": "#e8a9a3", "lis-a": "#c4602a", "lis-h": "#3a2a20", "lis-c": "#efe6d6", "lis-w": "#efe6d6", "lis-n": "#1b1410", "lis-k": "#3a2a20", "wiewiorka-a": "#b5582a", "wiewiorka-t": "#c4683a", "wiewiorka-h": "#8f3f1c", "wiewiorka-c": "#e2c49a", "wiewiorka-n": "#6b3a30", "sojka-a": "#b79a84", "sojka-b": "#4f7fc0", "sojka-w": "#f4efe3", "sojka-t": "#2a2624", "sojka-c": "#d8c3b0", "sojka-n": "#3a3028", "sojka-k": "#6b4a3a", "kot-a": "#c9783a", "kot-t": "#a85f2a", "kot-c": "#e6c39a", "kot-o": "#3f6a2a", "kot-n": "#6b3a30", "owca-w": "#f2ecdc", "owca-v": "#cfc4ab", "owca-k": "#4a3c33", "owca-o": "#f2ecdc", "swinia-a": "#e8a898", "swinia-b": "#c98474", "swinia-h": "#c98474", "swinia-t": "#c98474", "swinia-n": "#b86a5e", "zajac-a": "#a88a64", "zajac-h": "#6b5238", "zajac-c": "#e8dcc4", "zajac-w": "#fbf6ea", "zajac-n": "#6b3a30", "kura-w": "#f6efdf", "kura-t": "#c9b894", "kura-r": "#c23a2c", "kura-y": "#e8a72c", "kura-k": "#e8a72c", "zloto": "#d8a830", "klinga": "#dfe6ea", "klinga-jasna": "#f4f8fa", "palka": "#6a441f", "grot": "#e6edf1", "sznur": "#b99a61", "len": "#e4d9c0", "skora-ciemna": "#c4905f", "skora-jasna": "#f3cda6", "blask": "#eef3f6", "granat": "#2f4f8f", "krzyz": "#e8eef2", "guz": "#fff1c0", "sakiewka": "#d9b060", "rzemien": "#8a4a28", "siodlo": "#6b3518", "juki": "#a67c3c", "juki-jasne": "#c99b4a", "derka": "#d3b272", "derka-rzemien": "#8a6a38", "kopia-biel": "#efe6d2", "cien": "#141905", "poswiata": "#fff4b4", "znak-nowe": "#5fd35a", "znak-nowe-obrys": "#1f4a1c", "znak-zadanie": "#ffd65a", "znak-zadanie-obrys": "#7a4a12", "znak-usluga": "#c9c6bd", "znak-usluga-obrys": "#4b4843", "kasztan-a": "#a5643a", "kasztan-c": "#c98a57", "kasztan-b": "#7c4526", "kasztan-h": "#6a3a1e", "kasztan-t": "#6a3a1e", "kasztan-n": "#5d3722", "kasztan-k": "#2f1d14", "bulany-a": "#cda45f", "bulany-c": "#e6c78a", "bulany-b": "#9c7840", "bulany-h": "#33241a", "bulany-t": "#33241a", "bulany-n": "#6b4d33", "bulany-k": "#241812", "czaprak-zwykly": "#8a6a48", "lamowka-zwykly": "#6a4c30", "czaprak-wytrwaly": "#4f7a3a", "lamowka-wytrwaly": "#dcd08a", "czaprak-bojowy": "#2f4f8f", "lamowka-bojowy": "#d8a830"},K=n=>KOL[n];
+function buduj(K) {
+const SK=K('skora'),OL=K('obrys'),ST=K('stal'),STD=K('stal2'),WOOD=K('drewno');
+const W=52,H=42,CX=24,BASE=38;
+const dk=(c,k=.72)=>'#'+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(c.substr(i,2),16)*k)).toString(16).padStart(2,'0')).join('');
+function grid(){const g=Array.from({length:H},()=>Array(W).fill(null));
+ g.r=(x,y,w,h,c)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(g[j]&&i>=0&&i<W)g[j][i]=c};
+ g.m=(x,y,m,p)=>m.forEach((s,j)=>[...s].forEach((c,i)=>{if(p[c])g.r(x+i,y+j,1,1,p[c])}));return g}
+/* ── ludzie ── */
+const L={
+ giermek:{top:K('giermek-top'),legs:K('giermek-legs'),hair:K('giermek-hair')},
+ dobromir:{top:K('dobromir-top'),legs:K('dobromir-legs'),hair:K('dobromir-hair'),helm:1,beard:K('dobromir-beard'),shield:1,w:'miecz',trim:K('dobromir-trim')},
+ kupiec:{top:K('kupiec-top'),legs:K('kupiec-legs'),hair:K('kupiec-hair'),beard:K('kupiec-beard'),robe:1,collar:K('kupiec-collar'),pouch:1},
+ jagna:{top:K('jagna-top'),legs:K('jagna-legs'),hair:K('jagna-hair'),dress:1,trim:K('jagna-trim')},
+ brunon:{top:K('brunon-top'),legs:K('brunon-legs'),hair:SK,bald:1,bare:1,big:1,w:'mlot',belt:K('brunon-belt')},
+ ksiadz:{top:K('ksiadz-top'),legs:K('ksiadz-legs'),hair:K('ksiadz-hair'),robe:1,collar:K('ksiadz-collar')},
+ marta:{top:K('marta-top'),legs:K('marta-legs'),hair:K('marta-hair'),dress:1,trim:K('marta-trim')},
+ marysia:{top:K('marysia-top'),legs:K('marysia-legs'),hair:K('marysia-hair'),dress:1,trim:K('marysia-trim')},
+ hanka:{top:K('hanka-top'),legs:K('hanka-legs'),hair:K('hanka-hair'),dress:1,trim:K('hanka-trim')},
+ zosia:{top:K('zosia-top'),legs:K('zosia-legs'),hair:K('zosia-hair'),dress:1,trim:K('zosia-trim')},
+ anna:{top:K('anna-top'),legs:K('anna-legs'),hair:K('anna-hair'),dress:1,trim:K('anna-trim')},
+ bogna:{top:K('bogna-top'),legs:K('bogna-legs'),hair:K('bogna-hair'),dress:1,trim:K('bogna-trim')},
+ dorota:{top:K('dorota-top'),legs:K('dorota-legs'),hair:K('dorota-hair'),dress:1,trim:K('dorota-trim')},
+ agata:{top:K('agata-top'),legs:K('agata-legs'),hair:K('agata-hair'),dress:1,trim:K('agata-trim')},
+ kasia:{top:K('kasia-top'),legs:K('kasia-legs'),hair:K('kasia-hair'),dress:1,trim:K('kasia-trim')},
+ ewa:{top:K('ewa-top'),legs:K('ewa-legs'),hair:K('ewa-hair'),dress:1,trim:K('ewa-trim')},
+ mira:{top:K('roch-legs'),legs:K('ewa-legs'),hair:K('bogdan-hair'),dress:1,trim:K('mieszczanin-top')},
+ gniewosz:{top:K('gniewosz-top'),legs:K('gniewosz-legs'),hair:K('gniewosz-hair'),beard:K('gniewosz-beard'),sleeve:K('gniewosz-sleeve'),apron:1},
+ bartosz:{top:K('bartosz-top'),legs:K('bartosz-legs'),hair:K('bartosz-hair'),cap:K('bartosz-cap'),beard:K('bartosz-beard'),sleeve:K('bartosz-sleeve')},
+ stach:{top:K('stach-top'),legs:K('stach-legs'),hair:K('stach-hair'),cap:K('stach-cap'),beard:K('stach-beard')},
+ olek:{top:K('olek-top'),legs:K('olek-legs'),hair:K('olek-hair')},
+ jakub:{top:K('jakub-top'),legs:K('jakub-legs'),hair:K('jakub-hair'),beard:K('jakub-beard'),sleeve:K('jakub-sleeve'),apron:1},
+ bogdan:{top:K('bogdan-top'),legs:K('bogdan-legs'),hair:K('bogdan-hair'),beard:K('bogdan-beard'),vest:K('bogdan-vest')},
+ roch:{top:K('roch-top'),legs:K('roch-legs'),hair:K('roch-hair'),cap:K('roch-cap'),beard:K('roch-beard')},
+ janek:{top:K('janek-top'),legs:K('janek-legs'),hair:K('janek-hair'),long:1},
+ wojtek:{top:K('wojtek-top'),legs:K('wojtek-legs'),hair:K('wojtek-hair')},
+ pasterz:{top:K('pasterz-top'),legs:K('pasterz-legs'),hair:K('pasterz-hair'),cap:K('pasterz-cap'),beard:K('pasterz-beard'),long:1,w:'kij'},
+ straznik:{top:K('straznik-top'),legs:K('straznik-legs'),hair:K('straznik-hair'),helm:1,trim:K('straznik-trim'),w:'wlocznia'},
+ chlop:{top:K('chlop-top'),legs:K('chlop-legs'),hair:K('chlop-hair')},
+ mieszczanin:{top:K('mieszczanin-top'),legs:K('mieszczanin-legs'),hair:K('mieszczanin-hair'),cap:K('mieszczanin-cap')},
+ kolek:{top:K('kolek-top'),legs:K('kolek-legs'),hair:K('kolek-hair'),beard:K('kolek-beard'),sleeve:K('kolek-sleeve'),vest:K('kolek-vest'),w:'palka'},
+ pniak:{top:K('pniak-top'),legs:K('pniak-legs'),hair:SK,bald:1,beard:K('pniak-beard'),sleeve:K('pniak-sleeve'),apron:1,w:'siekiera'},
+ szczurek:{top:K('szczurek-top'),legs:K('szczurek-legs'),hair:K('szczurek-hair'),cap:K('szczurek-cap'),sleeve:K('szczurek-sleeve'),w:'kord'},
+ dlugi:{top:K('dlugi-top'),legs:K('dlugi-legs'),hair:K('dlugi-hair'),cap:K('dlugi-cap'),sleeve:K('dlugi-sleeve'),long:1,w:'wlocznia'},
+ koscielny:{top:K('koscielny-top'),legs:K('koscielny-legs'),hair:K('koscielny-hair'),hood:K('koscielny-hood'),robe:1,sleeve:K('koscielny-sleeve'),rope:1,w:'buzdygan'},
+ /* Zbóje z Kruczego Jaru (bandy-v66.js, wzór: design/wrogowie/banda-lesna/): czarna chusta (collar, hood) = znak bandy */
+ jar_wyrostek:{top:K('jar-szary'),legs:K('jar-spodnie'),hair:SK,bald:1,collar:K('jar-chusta'),rope:1,w:'noz'},
+ jar_przybleda:{top:K('jar-braz'),legs:K('jar-spodnie'),hair:K('jar-siwy'),beard:K('jar-siwy'),hood:K('jar-chusta'),long:1,rope:1,w:'kij'},
+ jar_procarz:{top:K('jar-zielen'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),beard:K('jar-chusta'),hood:K('jar-kaptur'),collar:K('jar-chusta'),w:'proca'},
+ jar_zlodziejka:{top:K('jar-skora'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),collar:K('jar-chusta'),sleeve:K('jar-szary2'),pouch:1,w:'kord'},
+ jar_drwal:{top:K('jar-szary2'),legs:K('jar-spodnie'),hair:K('jar-rudy'),beard:K('jar-rudy'),vest:K('jar-skora'),opaska:K('jar-chusta'),w:'siekiera'},
+ jar_mlocarz:{top:K('jar-szary'),legs:K('jar-spodnie'),hair:K('jar-szatyn'),collar:K('jar-chusta'),vest:K('jar-skora'),rope:1,w:'cep'},
+ jar_osilek:{top:K('jar-skora'),legs:K('jar-spodnie'),hair:SK,bald:1,bare:1,big:1,blacha:K('jar-chusta'),belt:K('jar-pas'),tarcza:K('jar-deska'),w:'palka'},
+ jar_klusownik:{top:K('jar-zielen'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),beard:K('jar-ciemny'),hood:K('jar-chusta'),collar:K('jar-futro'),w:'wlocznia'},
+ jar_dezerter:{top:K('jar-granat'),legs:K('jar-spodnie'),hair:K('jar-ciemny'),collar:K('jar-chusta'),tarcza:K('jar-deska'),w:'miecz'},
+ jar_herszt:{top:K('jar-plaszcz'),legs:K('jar-spodnie'),hair:K('jar-siwy'),beard:K('jar-siwy'),collar:K('jar-chusta'),opaska:K('jar-chusta'),long:1,w:'topor'}};
+function weapon(r,k,x,y,side){ /* x,y = dłoń */
+ if(k==='miecz'){r(x,y-1,1,1,K('zloto'));for(let i=0;i<5;i++)r(x+(side?i>>1:0),y+i,1,1,K('klinga'))}
+ if(k==='kord'){r(x,y,1,1,WOOD);r(x+1,y-1,1,1,K('klinga'));r(x+2,y-2,1,1,K('klinga'));r(x+2,y-3,1,1,K('klinga-jasna'))}
+ if(k==='kij')r(x,y-6,1,10,WOOD);
+ if(k==='palka'){r(x,y,1,1,WOOD);r(x,y-1,1,1,WOOD);r(x,y-4,2,3,K('palka'));r(x,y-3,2,1,STD)}
+ if(k==='siekiera'){r(x,y-5,1,7,WOOD);r(x+1,y-5,2,2,ST);r(x+2,y-3,1,1,ST)}
+ if(k==='wlocznia'){r(x,y-9,1,13,WOOD);r(x,y-11,1,2,K('grot'))}
+ if(k==='mlot'){r(x,y-6,1,8,WOOD);r(x-1,y-8,4,3,STD);r(x-1,y-8,4,1,ST)}
+ if(k==='noz'){r(x,y,1,1,WOOD);r(x+1,y,1,1,K('klinga'));r(x+2,y-(side?0:1),1,1,K('klinga-jasna'))}
+ if(k==='proca'){r(x,y,1,3,WOOD);r(x+1,y+1,1,2,WOOD);r(x,y+3,2,1,ST)}
+ if(k==='cep'){r(x,y-6,1,9,WOOD);r(x+1,y-6,1,1,STD);r(x+2,y-5,1,4,K('palka'))}
+ if(k==='topor'){r(x,y-7,1,10,WOOD);r(x+1,y-7,2,3,ST);r(x+3,y-8,1,5,K('klinga-jasna'))}
+ if(k==='buzdygan'){r(x,y-3,1,4,WOOD);r(x-1,y-5,3,2,STD);r(x,y-6,1,1,ST);r(x,y-4,1,1,ST)}
+}
+/* dir: down/up/side, f 0..3, rider: bez nóg; g i (cx,base) można podać z zewnątrz */
+function person(c,dir,f,o={}){
+ const g=o.g||grid(),r=g.r,cx=o.cx??CX,base=o.base??BASE,rider=o.rider,step=f%2,bob=step&&!rider?-1:0,side=dir==='side',back=dir==='up';
+ const BW=c.big?5:3,bh=c.big?5:4,lh=rider?0:4,bw=side?(c.big?5:2):BW,bx=cx-(bw>>1),ly=base-lh,by=ly-bh+bob,hx=cx-1,hy=by-3,sl=c.bare?SK:c.sleeve||(c.helm?STD:dk(c.top,.82));
+ const swing=f===1?1:f===3?-1:0;
+ if(!rider){
+  const l2=dk(c.legs,.7);
+  if(side&&c.big){const q=step?2:0;r(cx-1-q,ly+bob,2,4-bob,l2);r(cx-1-q,ly+3,2,1,OL);r(cx+(step?1:0),ly+bob,2,4-bob,c.legs);r(cx+(step?1:0),ly+3,3,1,OL);if(step)r(cx-1,ly+bob,2,1,c.legs)}
+  else if(side){if(step){r(cx-1,ly+bob,1,3,l2);r(cx-2,ly+2,1,1,l2);r(cx-2,ly+3,1,1,OL);r(cx,ly+bob,1,3,c.legs);r(cx+1,ly+2,1,1,c.legs);r(cx+1,ly+3,1,1,OL)}
+   else{r(cx-1,ly,1,4,l2);r(cx,ly,1,4,c.legs);r(cx,ly+3,1,1,OL)}}
+  else{const a=bx,b=bx+bw-1,w=c.big?2:1;r(a,ly+bob,w,4-bob-(f===1?1:0),c.legs);r(b-w+1,ly+bob,w,4-bob-(f===3?1:0),c.legs);r(a,ly+3-(f===1?1:0),w,1,OL);r(b-w+1,ly+3-(f===3?1:0),w,1,OL)}}
+ r(bx,by,bw,bh,c.top);
+ if(!rider&&(c.dress||c.robe||c.long)){const n=c.long?1:3;r(bx,by+bh,bw,n,c.top);if(c.dress||c.robe)r(bx-(side?0:c.dress?1:0),by+bh+1,bw+(side?1:c.dress?2:0),2,c.dress?c.top:dk(c.top,.88))}
+ if(c.trim){if(c.dress){if(!back)r(cx,by+1,1,3,c.trim)}else{r(bx,by+bh-1,bw,1,c.trim);if(!back)r(cx,by+1,1,1,c.trim)}}
+ else if(c.rope)r(bx,by+bh-1,bw,1,K('sznur'));
+ else if(!c.dress&&!c.robe)r(bx,by+bh-1,bw,1,c.belt||dk(c.top,.55));
+ if(c.collar)r(bx,by,bw,1,c.collar);
+ if(c.vest&&!back)r(side?cx:cx,by,1,bh-1,c.vest);
+ if(c.apron&&!back&&!rider){r(cx-(side?0:1),by,1,1,K('len'));if(!side)r(cx+1,by,1,1,K('len'));r(bx,by+bh,bw,2,c.top)}
+ if(c.big&&!back){r(bx,by+(c.blacha?0:1),bw,1,c.blacha||ST);r(bx,by+bh-1,bw,1,c.belt)}
+ /* ręce */
+ let hxr,hyr=by+bh-1;
+ if(side&&c.big){r(cx-2,by,4,1,K('skora-ciemna'));r(cx-1,by+1,2,3,SK);r(cx+1,by+1,1,2,OL);r(cx-1+swing,by+3,2,2,SK);r(cx-1,by+1,1,1,K('skora-jasna'));hxr=cx+3;hyr=by+3;r(cx+1,by+3,2,1,SK)}
+ else if(side){const ax=cx+(rider?0:0);hxr=ax+1+(rider?1:swing>0?1:0);r(ax,by+1,1,2,sl);if(rider){r(ax+1,by+2,1,1,sl);r(ax+2,by+2,1,1,SK);hxr=ax+2;hyr=by+2}else r(ax+swing,by+3,1,1,SK)}
+ else{r(bx-1,by,1,bh-1,sl);r(bx+bw,by,1,bh-1,sl);r(bx-1,by+bh-1-(swing>0?1:0),1,1,SK);r(bx+bw,by+bh-1-(swing<0?1:0),1,1,SK);if(c.big){r(bx-1,by,1,1,SK);r(bx+bw,by,1,1,SK)}hxr=bx+bw+(c.w==='wlocznia'||c.w==='siekiera'||c.w==='mlot'||c.w==='cep'||c.w==='topor'?1:0)}
+ /* głowa */
+ r(hx,hy,3,3,back&&!c.bald?c.hair:SK);
+ if(!c.bald)r(hx,hy,3,1,c.hair);else r(hx+(side?1:1),hy,1,1,K('skora-jasna'));
+ if(c.dress){r(hx,hy,1,4,c.hair);if(!side)r(hx+2,hy,1,4,c.hair)}else if(side&&!c.bald)r(hx,hy,1,2,c.hair);
+ if(!back){if(side)r(hx+2,hy+1,1,1,OL);else{r(hx,hy+1,1,1,OL);r(hx+2,hy+1,1,1,OL)}}
+ if(c.beard&&!back){r(hx+(side?1:0),hy+2,side?2:3,1,c.beard);if(c.helm)r(hx+1,hy+3,side?2:1,1,c.beard)}
+ if(c.helm){r(hx,hy,3,1,STD);r(hx,hy-1,3,1,ST);r(hx+1,hy-2,1,1,ST);r(hx+(side?1:0),hy-1,1,1,K('blask'));if(back)r(hx,hy+1,3,2,STD);else if(side)r(hx,hy+1,1,2,STD)}
+ if(c.opaska)r(hx,hy+(back?1:0),3,1,c.opaska);
+ if(c.opaska&&!back)r(hx,hy-1,3,1,c.hair);
+ if(c.cap){r(hx,hy-1,3,1,c.cap);r(hx,hy,3,1,dk(c.cap,.85));if(back)r(hx,hy+1,3,1,c.cap)}
+ if(c.hood){r(hx,hy-1,3,1,c.hood);r(hx,hy,3,1,c.hood);if(back)r(hx,hy,3,3,c.hood);else{r(hx-(side?0:1),hy,1,3,c.hood);if(!side)r(hx+3,hy,1,3,c.hood)}}
+ if(c.w&&!o.bezBroni)weapon(r,c.w,hxr,hyr,side);
+ if(c.shield){if(back){r(cx-2,by,5,4,K('granat'));r(cx-2,by+1,5,2,K('zloto'));r(cx-1,by+1,3,2,K('granat'));r(cx,by+1,1,2,K('krzyz'))}
+  else{const x=side?bx-2:bx-4,y=by+(rider?1:1);r(x+1,y,2,4,K('granat'));r(x,y+1,4,2,K('granat'));r(x+1,y+1,2,2,K('zloto'));r(x+1,y+1,1,1,K('guz'))}}
+ if(c.tarcza&&!back){const x=side?bx-1:bx-3,y=by+1;r(x,y,3,4,c.tarcza);r(x,y,3,1,STD);r(x+1,y+2,1,1,STD)}
+ if(c.pouch&&!back)r(bx+(side?1:0),by+3,1,2,K('sakiewka'));
+ return g}
+/* ── koń ── */
+const POZY=[[[0,-1,-1,-2,-2],[0,0,1,1,1],[0,1,1,1,2],[0,0,0,-1,-1]],
+ [[0,-1,0,-1,null],[0,0,0,0,0],[0,0,0,0,0],[0,1,1,0,null]],
+ [[0,0,1,1,1],[0,-1,-1,-2,-2],[0,0,0,-1,-1],[0,1,1,1,2]],
+ [[0,0,0,0,0],[0,-1,0,-1,null],[0,1,1,0,null],[0,0,0,0,0]]];
+const COAT={
+ chaber:{a:K('chaber-a'),c:K('chaber-c'),b:K('chaber-b'),h:K('chaber-h'),t:K('chaber-t'),o:OL,n:K('chaber-n'),k:K('chaber-k')},
+ kary:{a:K('kary-a'),c:K('kary-c'),b:K('kary-b'),h:K('kary-h'),t:K('kary-t'),o:K('kary-o'),n:K('kary-n'),k:K('kary-k')},
+ gniady:{a:K('gniady-a'),c:K('gniady-c'),b:K('gniady-b'),h:K('gniady-h'),t:K('gniady-t'),o:OL,n:K('gniady-n'),k:K('gniady-k')},
+ siwy:{a:K('siwy-a'),c:K('siwy-c'),b:K('siwy-b'),h:K('siwy-h'),t:K('siwy-t'),o:OL,n:K('siwy-n'),k:K('siwy-k')},
+ kasztan:{a:K('kasztan-a'),c:K('kasztan-c'),b:K('kasztan-b'),h:K('kasztan-h'),t:K('kasztan-t'),o:OL,n:K('kasztan-n'),k:K('kasztan-k')},
+ bulany:{a:K('bulany-a'),c:K('bulany-c'),b:K('bulany-b'),h:K('bulany-h'),t:K('bulany-t'),o:OL,n:K('bulany-n'),k:K('bulany-k')}};
+function horseFB(coat,dir,f,o={}){
+ const g=grid(),r=g.r,p=COAT[coat],x=CX-2,y=BASE-13,b=f%2?-1:0,up=dir==='up',c=o.jezdziec;
+ const l=(X,lift,col)=>{r(X,BASE-5+b,1,5-lift-b,col);r(X,BASE-1-lift,1,1,p.k)};
+ const nogi=()=>{if(!c)return;for(const X of [x,x+4]){r(X,y+3+b,1,3,c.legs);r(X,y+6+b,1,1,OL)}};
+ if(!up){
+  l(x,f===3?1:0,p.b);l(x+4,f===1?1:0,p.b);
+  if(c)person(c,'down',0,{g,cx:x+2,base:y+3+b,rider:1,bezBroni:1});
+  r(x,y+3+b,5,6,p.b);r(x+1,y+7+b,3,2,p.a);nogi();
+  if(o.tobol){r(x-1,y+4+b,1,5,K('juki'));r(x+5,y+4+b,1,5,K('juki'))}
+  l(x+1,f===1?1:0,p.a);l(x+3,f===3?1:0,p.a);
+  const hy=y+(c?1:-2)+b;r(x+1,hy+1,3,6,p.a);r(x+1,hy,1,1,p.a);r(x+3,hy,1,1,p.a);r(x+2,hy,1,2,p.h);r(x+2,hy+2,1,3,p.c);r(x+1,hy+2,1,1,OL);r(x+3,hy+2,1,1,OL);r(x+1,hy+5,3,2,p.n);r(x+1,hy+4,1,1,K('rzemien'));r(x+3,hy+4,1,1,K('rzemien'))
+ }else{
+  l(x+1,f===1?1:0,p.b);l(x+3,f===3?1:0,p.b);
+  if(!c){r(x+1,y-2+b,3,5,p.a);r(x+1,y-3+b,1,1,p.a);r(x+3,y-3+b,1,1,p.a);r(x+2,y-2+b,1,5,p.h)}
+  r(x,y+3+b,5,6,p.a);r(x+1,y+2+b,3,1,K('rzemien'));r(x,y+3+b,5,1,p.c);
+  if(c)person(c,'up',0,{g,cx:x+2,base:y+3+b,rider:1,bezBroni:1});nogi();
+  if(o.tobol){r(x-1,y+4+b,2,5,K('juki'));r(x+4,y+4+b,2,5,K('juki'));r(x-1,y+4+b,2,1,K('derka'));r(x+4,y+4+b,2,1,K('derka'))}
+  l(x,f===3?1:0,p.a);l(x+4,f===1?1:0,p.a);
+  r(x+2,y+4+b,1,2,p.t);r(x+1+(f===1?1:0),y+6+b,2,4,p.t);r(x+2,y+10+b,1,1,p.t)
+ }
+ return g}
+/* ── v81: trzy rodzaje koni (design/konie/): kadłub, nogi, czaprak. nogi: [tył bliższa, tył dalsza, przód dalsza, przód bliższa] ── */
+const TYP={
+ zwykly:{masc:'kasztan',gb:6,nogi:[2,4,11,13],L:5,cz:K('czaprak-zwykly'),lam:K('lamowka-zwykly'),
+  m:["................h...","...............haa..","..............hhaoa.",".............hhaaaaa","............hhaaa.nn","...........hhaaa....",".taccccccccaaaa.....","ttaaaaaaaaaaaaa.....","t.aaaaaaaaaaaaa.....","t.aaaaaaaaaaaab.....","t..bbbbbbbbbaa......"],og:[17,2]},
+ wytrwaly:{masc:'bulany',gb:7,nogi:[2,4,11,13],L:6,cz:K('czaprak-wytrwaly'),lam:K('lamowka-wytrwaly'),czarneNogi:1,juki:1,
+  m:["...............h....","..............haa...",".............hhaca..","............hhaaoaa.","...........hhaaaaaca","..........hhhaaa.nn.","..........hhaaa.....",".ttccccccccaaaa.....","tthaaaaaaaaaaaa.....","tt.aaaaaaaaaaaa.....","tt.aaabbbbbaaab.....","t..aa......baa......"],og:[16,3]},
+ bojowy:{masc:'chaber',gb:7,nogi:[3,5,13,15],L:5,gruba:1,cz:K('czaprak-bojowy'),lam:K('lamowka-bojowy'),pas:1,
+  m:["................h.h...","...............haaa...",".............hhhaaca..","............hhhaaaoaa.","...........hhhaaaaaaca","..........hhhhaaaa.ann","..........hhhaaaaa..n.","..tccccccchhaaaaa.....",".ttaaaaaaaaaaaaaac....","tthaaaaaaaaaaaaaac....","tt.aaaaaaaaaaaaaac....","tt.aaaaaaaaaaaaaa.....","t..aabbbbbbbaaab......"],og:[18,3]}};
+function konTyp(typ,f,o={}){
+ const T=TYP[typ],g=grid(),r=g.r,p=COAT[o.masc||T.masc],x0=CX-10,bob=f%2&&!o.stoi?-1:0,y0=BASE-T.L-T.m.length+bob,zero=[0,0,0,0,0];
+ const leg=(ax,q,near)=>{const col=near?p.a:p.b;if(bob)r(x0+ax,BASE-T.L-1,2,1,col);
+  const d=T.L>5?[0,...q]:q,n=d.length;
+  d.forEach((v,i)=>{if(v===null)return;const e=n-1-i;r(x0+ax+v,BASE-n+i,i<n-3||(T.gruba&&e!==1)?2:1,1,e===0?p.k:T.czarneNogi&&e<3?p.h:e===1&&near?p.c:col)})};
+ const pz=o.stoi?[zero,zero,zero,zero]:POZY[f],[tb,td,pd,pb]=T.nogi;
+ leg(td,pz[1],0);leg(pd,pz[3],0);g.m(x0,y0,T.m,p);leg(tb,pz[0],1);leg(pb,pz[2],1);
+ if(o.siodlo===false)return g;
+ const y=y0+T.gb,[ox,oy]=T.og;
+ r(x0+6,y,5,4,T.cz);r(x0+6,y+3,5,1,T.lam);r(x0+6,y-1,5,1,K('rzemien'));r(x0+6,y-2,1,1,K('siodlo'));r(x0+10,y-2,1,1,K('siodlo'));
+ r(x0+ox,y0+oy,1,3,K('rzemien'));
+ if(T.juki){r(x0+3,y,3,4,K('juki'));r(x0+3,y,3,1,K('juki-jasne'));r(x0+3,y-2,3,2,K('derka'));r(x0+4,y-2,1,2,K('derka-rzemien'))}
+ if(o.tobol){r(x0+1,y-2,4,6,K('juki'));r(x0+1,y-2,4,1,K('juki-jasne'));r(x0+1,y-4,4,2,K('derka'));r(x0+2,y-4,1,8,K('derka-rzemien'))}
+ if(T.pas){r(x0+11,y+2,6,1,K('rzemien'));r(x0+14,y+2,1,1,T.lam);r(x0+6,y-3,1,1,K('siodlo'))}
+ if(!o.jezdziec)r(x0+8,y+4,1,2,ST);
+ else{const c=o.jezdziec,q=y-7;person(c,'side',0,{g,cx:x0+9,base:q+6,rider:1,bezBroni:1});
+  r(x0+8,q+6,2,1,c.legs);r(x0+9,q+7,2,3,c.legs);r(x0+9,q+10,1,2,c.legs);r(x0+9,q+12,2,1,OL);r(x0+11,q+4,3,1,K('siodlo'))}
+ return g}
+function konTypFB(typ,dir,f,o={}){
+ const T=TYP[typ],g=horseFB(o.masc||T.masc,dir,f,o),r=g.r,p=COAT[o.masc||T.masc],x=CX-2,y=BASE-13+(f%2?-1:0);
+ if(T.gruba){r(x-1,y+4,1,4,p.b);r(x+5,y+4,1,4,p.b)}
+ if(o.siodlo===false)return g;
+ if(!o.tobol){r(x-1,y+4,1,3,T.cz);r(x+5,y+4,1,3,T.cz);r(x-1,y+6,1,1,T.lam);r(x+5,y+6,1,1,T.lam)}
+ return g}
+/* ── zwierzęta: kadłub + cztery nogi [x, bliższa?], długość nogi, grubość ── */
+const Z={
+ wilk:{m:["............h.h...","............haa...","...........hhaoaan","..........hhaacccc","...hhhhhhhhaac....","..haaaaaaaaaac....","hhaaaaaaaacc......","h..aac..caaa......"],p:{a:K('wilk-a'),h:K('wilk-h'),c:K('wilk-c'),o:K('wilk-o'),n:K('wilk-n')},n:[[3,1],[5,0],[9,0],[11,1]],l:3},
+ wadera:{m:["............h.h...","............aaa...","...........aaaoaan","..........aaaacccc","...aaaaaaaaaac....","..haaaaaaaaaac....","hhaaaaaaaacc......","h..aac..caaa......"],p:{a:K('wadera-a'),h:K('wadera-h'),c:K('wadera-c'),o:K('wadera-o'),n:K('wadera-n')},n:[[3,1],[5,0],[9,0],[11,1]],l:3},
+ basior:{m:[".............h..h...",".............hhaa...","............hhaoaa..","..........hhhhaaaaan",".........hhhhhaacwr.","...hhhhhhhhhhhac....","..haaaaahhhhhha.....","hhhaaaaaaahhhhc.....","hh.aaahhhaahhh......","h..aaa....aaaa......"],p:{a:K('basior-a'),h:K('basior-h'),c:K('basior-c'),o:K('basior-o'),n:K('basior-n'),r:K('basior-r'),w:K('basior-w')},n:[[3,1],[6,0],[9,0],[12,1]],l:3,g:2},
+ pies:{m:["b........hh.","b.......haoa","bb.....aaacn",".aaaaaaaacc.",".aaaaaaaa...",".aacccaaa..."],p:{a:K('pies-a'),h:K('pies-h'),b:K('pies-b'),c:K('pies-c'),o:OL,n:K('pies-n')},n:[[1,1],[3,0],[6,0],[8,1]],l:3},
+ dzik:{m:[".....hhhhh....","...hhhhhhhhh..","t.haaaahhhhah.",".thaaaaahhaaoa.","..aaaaaaaaaaaan","..aaaaaaaaaaawn","..aabbbbbaaaa..","...ab....aab..."],p:{a:K('dzik-a'),h:K('dzik-h'),t:K('dzik-t'),b:K('dzik-b'),o:K('dzik-o'),n:K('dzik-n'),w:K('dzik-w')},n:[[3,1],[5,0],[9,0],[11,1]],l:2},
+ jelen:{m:["..........r..r.r.","..........r.rr.r.","..........rrr.rr.","............rrr..","............aar..","...........aaaoa.","............aaaan","...........aaac..","..........aaaa...",".aaaaaaaaaaaaa...","ccaaaaaaaaaaaa...",".aaaaaaaaaaaaa...","..aaaaaaaaaac....","..aabccccccaa...."],p:{a:K('jelen-a'),b:K('jelen-b'),c:K('jelen-c'),r:K('jelen-r'),o:OL,n:K('jelen-n')},n:[[2,1],[4,0],[10,0],[12,1]],l:6},
+ lania:{m:["..........a.a..","..........aaa..","..........aaoa.","..........aaaan","..........aac..",".........aaa...",".aaaaaaaaaaa...","ccaaaaaaaaaa...","..aaaaaaaaaa...","..aaccccccaa..."],p:{a:K('lania-a'),c:K('lania-c'),o:OL,n:K('lania-n')},n:[[2,1],[4,0],[9,0],[11,1]],l:5},
+ niedzwiedz:{m:["..............h..h","........hhhhhaaaa.","....hhhhaaaaaaaoa.","..hhaaaaaaaaaaaccn",".haaaaaaaaaaaaacc.",".aaaaaaaaaaaaaa...",".aaaaaaaaaaaaaa...",".aaaabbbbbbaaaa...",".aaabb...bbaaab..."],p:{a:K('niedzwiedz-a'),h:K('niedzwiedz-h'),b:K('niedzwiedz-b'),c:K('niedzwiedz-c'),o:K('niedzwiedz-o'),n:K('niedzwiedz-n')},n:[[1,1],[5,0],[9,0],[12,1]],l:3,g:3,pazur:K('niedzwiedz-pazur')},
+ krowa:{m:["............r..r..","............raar..",".............aaoa.","t.aaawwwwaaaaaaaa.","taaaawwwwwaaaaapp.","taaaaawwwaaaaa....","t.aaaaaaaaawwa....","t.aawwaaaawwwa....","..aawwaaaaawaa....","..aabppbbbbaa....."],p:{a:K('krowa-a'),b:K('krowa-b'),w:K('krowa-w'),t:K('krowa-t'),r:K('krowa-r'),p:K('krowa-p'),o:OL},n:[[2,1],[4,0],[10,0],[12,1]],l:4},
+ krowa2:{m:["............r..r..","............raar..",".............aaoa.","t.aaawwwwaaaaaaaa.","taaaawwwwwaaaaapp.","taaaaawwwaaaaa....","t.aaaaaaaaawwa....","t.aawwaaaawwwa....","..aawwaaaaawaa....","..aabppbbbbaa....."],p:{a:K('krowa2-a'),b:K('krowa2-b'),w:K('krowa2-w'),t:K('krowa2-t'),r:K('krowa2-r'),p:K('krowa2-p'),o:OL},n:[[2,1],[4,0],[10,0],[12,1]],l:4},
+ lis:{m:["...........h.h.","...........aaa.","..........aaoaa","..........accccn",".waa..aaaaaac...","waaaaaaaaaac....",".aaa.aaccaaa...."],p:{a:K('lis-a'),h:K('lis-h'),c:K('lis-c'),w:K('lis-w'),o:OL,n:K('lis-n')},n:[[6,1],[7,0],[10,0],[11,1]],l:2,k:K('lis-k')},
+ wiewiorka:{m:[".tt.....","tttt..a.","ttht.aaa","tth..aoa",".tt.aaan",".ttaacc.","..aaacc.","..aaaa.."],p:{a:K('wiewiorka-a'),t:K('wiewiorka-t'),h:K('wiewiorka-h'),c:K('wiewiorka-c'),o:OL,n:K('wiewiorka-n')},n:[[2,1],[5,1]],l:1},
+ sojka:{m:["......aa..",".....aaoan","t.wbbaaa..","ttbbbbaa..","..tcccc..."],p:{a:K('sojka-a'),b:K('sojka-b'),w:K('sojka-w'),t:K('sojka-t'),c:K('sojka-c'),o:OL,n:K('sojka-n')},n:[[4,1],[5,0]],l:1,k:K('sojka-k')},
+ kot:{m:["......a.a","t.....aaa","t.....aoa",".aaaaaaan",".aaaaaa..",".aaccaa.."],p:{a:K('kot-a'),t:K('kot-t'),c:K('kot-c'),o:K('kot-o'),n:K('kot-n')},n:[[1,1],[2,0],[5,0],[6,1]],l:1},
+ owca:{m:["...wwwww.....","..wwwwwwww.k.",".wwwwwwwwwkkk","wwwwwwwwwwkok",".wwvwwvwwwkk.",".vwwwwwwww...","..vvvvvvv...."],p:{w:K('owca-w'),v:K('owca-v'),k:K('owca-k'),o:K('owca-o')},n:[[2,1],[4,0],[7,0],[8,1]],l:2,k:K('owca-k')},
+ swinia:{m:["..........h.",".aaaaaaaaaa.","taaaaaaaaaoa",".aaaaaaaaaan",".aaaaaaaaaa.",".aabbbbbaa.."],p:{a:K('swinia-a'),b:K('swinia-b'),h:K('swinia-h'),t:K('swinia-t'),o:OL,n:K('swinia-n')},n:[[1,1],[3,0],[7,0],[9,1]],l:2},
+ zajac:{m:["....h.h.","....a.a.","....aaa.","..aaaaoa",".aaaaaan","waaaac.."],p:{a:K('zajac-a'),h:K('zajac-h'),c:K('zajac-c'),w:K('zajac-w'),o:OL,n:K('zajac-n')},n:[[1,1],[2,0],[5,0],[5,1]],l:1,hop:1},
+ kura:{m:["....r.","t..wwo","tw.wwy","wwwwr.",".wwww."],p:{w:K('kura-w'),t:K('kura-t'),r:K('kura-r'),o:OL,y:K('kura-y')},n:[[2,1],[3,0]],l:1,k:K('kura-k')}};
+function beast(n,f,stoi){const z=Z[n],g=grid(),r=g.r,w=Math.max(...z.m.map(s=>s.length)),x0=CX-(w>>1),L=z.l,th=z.g||1;
+ let up=z.hop&&!stoi?(f%2?3:0):0;const y0=BASE-L-z.m.length-up,near=z.k||z.p.a,far=dk(near,.66);
+ const P=stoi?[[0,0],[0,0]]:[[-1,1],[0,0],[1,-1],[0,0]].map((q,i)=>q);
+ const leg=([ax,nr],idx)=>{const s=stoi?0:(P[f][(idx%2)]*(L>1?1:0)),lift=!stoi&&f%2&&((f===1)===(idx%2===0))&&L>1?1:0,wd=th-(nr?0:th>1?1:0);
+  if(!nr)r(x0+ax,BASE-L-2-up,wd,2,far);
+  for(let i=0;i<L-lift;i++){const d=L>2?Math.round(s*i/(L-1)*(L>4?2:1)):(i?s:0);r(x0+ax+d,BASE-L+i-up,Math.max(1,wd),1,nr?near:far)}if(z.pazur)r(x0+ax+(L>2?s:0),BASE-lift-1-up,wd+1,1,z.pazur)};
+ z.n.forEach((q,i)=>{if(!q[1])leg(q,i)});g.m(x0,y0,z.m,z.p);z.n.forEach((q,i)=>{if(q[1])leg(q,i)});return g}
+return { grid, dk, weapon, L, Z, person, konTyp, konTypFB, beast, W, H, CX, BASE };
+}
+
+/* nowe.js — próba: ludziki w ujęciu 3/4 i nowe sylwetki kobiet (silnik: assets/js/ui/ludziki-v63.js).
+ * D = wynik buduj() z gry, K = kolor po nazwie bez --lu-. Każda funkcja zwraca siatkę jak person().
+ * skos(c, f, tyl, duzy): 3/4 w prawo, tyl = widok zza pleców, duzy = wersja o 2 piksele wyższa.
+ * kobieta(c, dir, f): dir = down | up | side | skos | skostyl. */
+function nowe(D, K) {
+  const { grid, dk, weapon, CX, BASE } = D;
+  const SK = K('skora'), SK2 = K('skora-ciemna'), OL = K('obrys'), ST = K('stal'), STD = K('stal2'), LEN = K('jagna-trim');
+
+  function skos(c, f, tyl, duzy, o = {}) {
+    if (c.dress) return kobieta(c, tyl ? 'skostyl' : 'skos', f);
+    const g = grid(), r = g.r, cx = CX, d = duzy ? 1 : 0, krok = f % 2, bob = krok ? -1 : 0, B = c.big ? 1 : 0;
+    const lh = 4, bh = 4 + d + B, hh = 3 + d, ly = BASE - lh, by = ly - bh + bob, hy = by - hh;
+    const x0 = cx - 1 - B, bw = 3 + d + B * 2, x1 = x0 + bw - 1; // tułów x0…x1, bliższa ręka z lewej, dalsza z prawej
+    const sl = c.bare ? SK : c.sleeve || (c.helm ? STD : dk(c.top, .82)), l2 = dk(c.legs, .68), nw = 1 + B;
+    // nogi: dalsza stoi o piksel wyżej, stopy wskazują kierunek marszu
+    // ws = przesunięcie dolnej połowy nogi: w kroku jedna wysuwa się w przód i w dół, druga zostaje z tyłu
+    const noga = (x, dol, ws, kol) => {
+      const y1 = BASE - 1 - dol, p = Math.max(ly + bob + 1, y1 - 2);
+      r(x, ly + bob, nw, p - ly - bob, kol); r(x + ws, p, nw, y1 - p, kol); r(x + ws, y1, nw + (ws < 0 ? 0 : 1), 1, OL);
+    };
+    const [dalD, dalW] = [[1, 0], [1, 1], [1, 0], [2, -1]][f], [bliD, bliW] = [[0, 0], [0, -1], [0, 0], [0, 1]][f];
+    if (tyl) { noga(x0, dalD, dalW, l2); noga(x1 - nw + 1, bliD, bliW, c.legs) } else { noga(x1 - nw + 1, dalD, dalW, l2); noga(x0, bliD, bliW, c.legs) }
+    // tułów: jasna strona od przodu, ciemna krawędź z tyłu
+    r(x1 + 1, by + 1, 1, bh - 2, dk(sl, .72)); r(x1 + 1, by + bh - 2 + (f === 1 ? -1 : 0), 1, 1, tyl ? dk(SK, .8) : SK2);
+    r(x0, by, bw, bh, c.top); r(x0, by + 1, 1, bh - 1, dk(c.top, .8));
+    if (c.robe || c.long) { const n = c.long ? 1 : 3; r(x0, by + bh, bw, n, c.top); r(x0, by + bh, 1, n, dk(c.top, .8)); if (c.robe) r(x0 - (f === 1 ? 1 : 0), by + bh + 1, bw + 1, 2, dk(c.top, .88)) }
+    const os = x1 - 1; // oś przodu przesunięta w stronę marszu
+    if (!tyl) {
+      if (c.trim) { r(x0, by + bh - 1, bw, 1, c.trim); r(os, by + 1, 1, 1, c.trim) }
+      if (c.vest) { r(x0, by, 1, bh - 1, c.vest); r(x1, by, 1, bh - 1, c.vest) }
+      if (c.apron) { r(os - 1, by, 1, 1, K('len')); r(x1, by, 1, 1, K('len')); r(x0 + 1, by + bh, bw - 1, 2, c.top) }
+      if (c.big) { r(x0, by + (c.blacha ? 0 : 1), bw, 1, c.blacha || ST) }
+    } else if (c.trim) r(x0, by + bh - 1, bw, 1, c.trim);
+    if (c.rope) r(x0, by + bh - 1, bw, 1, K('sznur')); else if (!c.robe && !c.trim) r(x0, by + bh - 1, bw, 1, c.belt || dk(c.top, .55));
+    if (c.collar) r(x0, by, bw, 1, c.collar);
+    // bliższa ręka zachodzi na bok
+    const mach = f === 1 ? -1 : f === 3 ? 1 : 0, rx = x0 - 1;
+    r(rx, by, 1, bh - 1, sl); if (B) r(rx, by, 2, bh - 1, sl);
+    r(rx + (mach > 0 ? 1 : 0), by + bh - 1, 1 + B, 1, SK);
+    // głowa: włosy z tyłu, twarz przesunięta w stronę marszu
+    const hx = cx - 2 + (B ? 1 : 0), hw = 4 + d, wl = c.bald ? SK : c.hair;
+    r(hx, hy, hw, hh, tyl ? wl : SK); r(hx, hy, hw, 1, wl);
+    if (duzy) { g[hy][hx] = null }
+    if (!tyl) {
+      r(hx, hy, 1 + d, hh - 1, wl); if (duzy) g[hy][hx] = null;
+      const ey = hy + 1 + d; r(hx + hw - 3, ey, 1, 1, OL); r(hx + hw - 1, ey, 1, 1, OL);
+      if (c.bald) r(hx + 1 + d, hy, 1, 1, K('skora-jasna'));
+      if (c.beard) { r(hx + 1, hy + hh - 1, hw - 1, 1, c.beard); if (c.helm) r(hx + hw - 2, hy + hh, 1, 1, c.beard) } else r(hx + 1, hy + hh - 1, 1, 1, SK2);
+    } else { r(hx + hw - 1, hy + 1 + d, 1, hh - 1 - d, SK); if (c.bald) r(hx + 1, hy, 1, 1, K('skora-jasna')) }
+    if (c.helm) { r(hx, hy, hw, 1, STD); r(hx + d, hy - 1, hw - d, 1, ST); r(hx + 1 + d, hy - 2, 2, 1, ST); r(hx + hw - 2, hy - 1, 1, 1, K('blask')); r(hx, hy + 1, 1, hh - 1, STD); if (tyl) r(hx, hy + 1, hw - 1, hh - 1, STD) }
+    if (c.opaska) { r(hx, hy, hw, 1, c.opaska); r(hx, hy - 1, hw, 1, c.hair) }
+    if (c.cap) { r(hx, hy - 1, hw - 1 + d, 1, c.cap); r(hx, hy, hw + (tyl ? 0 : 1), 1, dk(c.cap, .85)); if (tyl) r(hx, hy + 1, hw - 1, 1, c.cap) }
+    if (c.hood) { r(hx, hy - 1, hw, 1, c.hood); r(hx, hy, hw, 1, c.hood); r(hx - 1 + d, hy, 2, hh, c.hood); if (tyl) r(hx, hy, hw, hh, c.hood) }
+    if (c.shield) {
+      if (tyl) { r(x0, by, bw, bh, K('granat')); r(x0, by + 1, bw, 2, K('zloto')); r(x0 + 1, by + 1, bw - 2, 2, K('granat')); r(x0 + 1, by + 1, 1, 2, K('krzyz')) }
+      else { const x = x1, y = by + 1; r(x, y, 3, 4 + d, K('granat')); r(x + 1, y - 1, 1, 6 + d, K('granat')); r(x + 1, y + 1, 1, 2, K('zloto')); r(x, y, 1, 4 + d, dk(K('granat'), .8)) }
+    }
+    if (c.tarcza && !tyl) { r(x1 + 1, by + 1, 3, 4, c.tarcza); r(x1 + 1, by + 1, 3, 1, STD) }
+    if (c.w && !o.bezBroni) weapon(r, c.w, rx - (['wlocznia', 'siekiera', 'mlot', 'cep', 'topor', 'kord', 'palka', 'buzdygan'].includes(c.w) ? 1 : 0), by + bh - 1, false);
+    if (c.pouch && !tyl) r(x0 + 1, by + bh - 1, 1, 2, K('sakiewka'));
+    return g;
+  }
+
+  /* Kobieta: jasna koszula, ciemny gorset, wcięta talia, dzwon spódnicy do ziemi, własna fryzura.
+   * c.fryz: luzne | warkocz | kok | chusta | wianek; c.fart = fartuch; c.kragla = szersza; c.niesie = kosz | cebrzyk | recznik */
+  function kobieta(c, dir, f) {
+    const g = grid(), r = g.r, cx = CX, krok = f % 2, bob = krok ? -1 : 0, tyl = dir === 'up' || dir === 'skostyl', bok = dir === 'side', sk = dir === 'skos' || dir === 'skostyl';
+    const by = BASE - 8 + bob, hy = by - 3, kosz = c.koszula || LEN, gors = c.gorset || dk(c.top, .62), sp = c.top, sp2 = dk(sp, .78), G = c.kragla ? 1 : 0;
+    const buja = f === 1 ? 1 : f === 3 ? -1 : 0, h = c.hair, h2 = dk(h, .8);
+    // spódnica: 4 rzędy, dół faluje przy kroku
+    const sz = bok ? [3, 3, 4, 5] : [3 + G * 2, 5, 5 + G * 2, 7], lewo = bok ? [1, 1, 2, 2] : sz.map(n => n >> 1);
+    r(cx - 1 + (buja > 0 ? 1 : 0), BASE - 1, 1, 1, OL); r(cx + 1 - (buja < 0 ? 1 : 0) , BASE - 1, 1, 1, OL);
+    for (let i = 0; i < 4; i++) {
+      const y = by + 3 + i - (i === 3 ? bob : 0), x = cx - lewo[i] + (i > 1 ? (i === 3 ? buja : 0) : 0);
+      if (i === 3 && bob) r(cx - lewo[2], y - 1, sz[2], 1, sp);
+      r(x, y, sz[i], 1, sp); r(x, y, 1, 1, sp2); if (sk && sz[i] > 3) r(x + 1, y, 1, 1, sp2);
+      if (i === 3) for (let k = 0; k < sz[i]; k += 2) r(x + k, y, 1, 1, sp2);
+    }
+    if (c.fart && !tyl) { const x = bok ? cx + 1 : sk ? cx : cx - 1; r(x, by + 3, bok ? 1 : sk ? 2 : 3, 3, c.fart) }
+    if (tyl && c.fart) { r(cx - 1, by + 2, 3, 1, c.fart); r(cx, by + 3, 1, 2, c.fart) }
+    // góra: ramiona, gorset, talia
+    if (bok) {
+      r(cx - 1, by, 2, 3, gors); r(cx - 1, by, 2, 1, kosz); r(cx, by + 1, 1, 1, kosz); r(cx + 1, by + 2, 1, 1, SK);
+      if (G) r(cx - 2, by + 1, 1, 2, gors);
+    } else {
+      r(cx - 1 - G, by, 3 + G * 2, 3, gors); r(cx - 2 - G, by, 5 + G * 2, 1, kosz); r(cx - 2 - G, by + 1, 1, 1, kosz); if (!sk) r(cx + 2 + G, by + 1, 1, 1, kosz); else r(cx + 2 + G, by + 1, 1, 1, dk(kosz, .8));
+      if (!tyl) { r(sk ? cx + 1 : cx, by, 1, 1, SK); r(sk ? cx : cx, by + 2, sk ? 2 : 1, 1, SK) }
+    }
+    // głowa
+    const hx = sk ? cx - 2 : cx - 1, hw = sk ? 4 : 3, wl = c.fryz === 'chusta' ? c.chusta : h, wl2 = dk(wl, .82);
+    r(hx, hy, hw, 3, tyl ? wl : SK); r(hx, hy, hw, 1, wl);
+    if (tyl) { if (sk) r(hx + 3, hy + 1, 1, 2, SK) } else if (bok) { r(hx, hy, 1, 3, wl); r(hx + 2, hy + 1, 1, 1, OL) } else if (sk) { r(hx, hy, 1, 3, wl); r(hx + 1, hy + 1, 1, 1, OL); r(hx + 3, hy + 1, 1, 1, OL) } else { r(hx, hy + 1, 1, 1, OL); r(hx + 2, hy + 1, 1, 1, OL) }
+    const L = hx - 1, P = hx + hw;
+    if (c.fryz === 'chusta') {
+      r(hx, hy - 1, hw, 1, wl); r(L, hy, 1, 3, wl); if (!bok && !sk) r(P, hy, 1, 3, wl);
+      if (tyl) { r(hx + 1, hy + 3, 1, 1, wl); r(L, hy, hw + (sk ? 1 : 2), 1, wl); r(hx, hy + 2, hw - (sk ? 1 : 0), 1, wl2) } else r(bok ? hx + 1 : sk ? hx + 2 : hx + 1, by, 1, 1, wl2);
+    } else {
+      r(hx, hy - 1, hw - (bok ? 1 : 0), 1, wl);
+      if (c.fryz === 'luzne') {
+        if (tyl) { r(hx, hy + 3, 3, 2, h); r(L, hy + 1, 1, 3, h); if (!sk) r(P, hy + 1, 1, 3, h); r(hx + 1, hy + 2, 1, 3, h2) }
+        else { r(L, hy, 1, 5, h); r(L, hy + 4, 1, 1, h2); if (bok) r(hx, hy + 3, 1, 2, h); else if (!sk) { r(P, hy, 1, 5, h); r(P, hy + 4, 1, 1, h2) } }
+      }
+      if (c.fryz === 'warkocz') {
+        const wst = c.wstazka || kosz, x = tyl ? hx + 1 : bok ? L : sk ? hx : P;
+        if (!tyl) r(L, hy + 1, 1, bok || sk ? 1 : 2, h);
+        for (let i = 0; i < 4; i++) r(x + (bok && krok && i > 1 ? -1 : 0), hy + 2 + i, 1, 1, i % 2 ? h2 : h);
+        r(x + (bok && krok ? -1 : 0), hy + 6, 1, 1, wst);
+      }
+      if (c.fryz === 'kok') { if (bok) r(hx - 1, hy - 1, 2, 2, h2); else r(hx + (sk ? 0 : 1) - (sk ? 1 : 0), hy - 2, sk ? 2 : 1, sk ? 2 : 1, h2), r(hx, hy + 1, 1, 0, h) }
+      if (c.fryz === 'wianek') { // luźne włosy i kwiaty
+        if (tyl) r(hx, hy + 3, 3, 1, h); else { r(L, hy + 1, 1, 3, h); if (!bok && !sk) r(P, hy + 1, 1, 3, h) }
+        for (let i = 0; i < hw; i++) r(hx + i, hy - 1, 1, 1, i % 2 ? K('sojka-k') : c.kwiat); r(L, hy, 1, 1, c.kwiat); if (!bok) r(P, hy, 1, 1, c.kwiat);
+      }
+    }
+    const nx = bok ? cx + 2 : cx + 3 + G, ny = by + 2;
+    if (c.niesie === 'kosz' && dir !== 'up') { r(nx, ny, 1, 1, K('drewno')); r(nx - 1, ny + 1, 3, 2, K('juki')); r(nx - 1, ny + 1, 3, 1, K('marysia-top')) }
+    if (c.niesie === 'cebrzyk' && dir !== 'up') { r(nx - 1, ny + 1, 3, 3, K('drewno')); r(nx - 1, ny + 1, 3, 1, K('sojka-b')); r(nx - 1, ny + 3, 3, 1, STD) }
+    if (c.niesie === 'recznik') r(bok ? cx - 1 : cx - 2, by, 1, 3, LEN);
+    return g;
+  }
+  return { skos, kobieta };
+}
+/* Wygląd kobiet według docs/POSTACIE.md; k(nazwa) = kolor --lu- */
+const KOBIETY = k => ({
+  jagna: { fryz: 'luzne', opis: 'długie jasne włosy' },
+  bogna: { fryz: 'chusta', chusta: k('bogna-hair'), fart: k('len'), kragla: 1, opis: 'biała chusta, fartuch' },
+  marta: { fryz: 'chusta', chusta: k('kura-y'), fart: k('len'), niesie: 'kosz', opis: 'żółta chusta, kosz ziół' },
+  marysia: { fryz: 'warkocz', wstazka: k('kupiec-top'), niesie: 'kosz', opis: 'rudy warkocz, kosz' },
+  hanka: { fryz: 'warkocz', wstazka: k('kura-y'), fart: k('bogna-hair'), opis: 'ciemny warkocz, fartuch' },
+  zosia: { fryz: 'wianek', kwiat: k('kupiec-top'), opis: 'wianek na złotych włosach' },
+  anna: { fryz: 'kok', opis: 'wysoki kok' },
+  dorota: { fryz: 'chusta', chusta: k('hanka-top'), fart: k('len'), kragla: 1, niesie: 'cebrzyk', opis: 'czerwona chusta, cebrzyk' },
+  agata: { fryz: 'kok', niesie: 'recznik', opis: 'ciemny kok, ręcznik' },
+  kasia: { fryz: 'luzne', opis: 'rude rozpuszczone włosy' },
+  ewa: { fryz: 'warkocz', niesie: 'cebrzyk', opis: 'złoty warkocz, cebrzyk' },
+  mira: { fryz: 'chusta', chusta: k('mieszczanin-top'), opis: 'chusta w kolorze wozu' },
+});
+
+const D=buduj(K),N=nowe(D,K),KOB={};
+for(const [n,w] of Object.entries(KOBIETY(K)))KOB[n]={...D.L[n],...w};
+/*B*/
+const WIES=new Image();WIES.src='data:image/png;base64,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';
+const pam=new Map();
+// tryb: 0 = dziś, 1 = A, 2 = B; dir: right|left|down|up
+function klatka(n,tryb,dir,f){
+ const k=[n,tryb,dir,f].join();if(pam.has(k))return pam.get(k);
+ const lewo=dir==='left',l=D.L[n];
+ const g=tryb===0?D.person(l,dir==='left'||dir==='right'?'side':dir,f):N.skos(KOB[n]||l,f,dir==='up',tryb===2);
+ return zapisz(k,g,lewo)}
+function zapisz(k,g,lewo){const cv=document.createElement('canvas');cv.width=D.W;cv.height=D.H;const q=cv.getContext('2d');
+ g.forEach((w,j)=>w.forEach((c,i)=>{if(c){q.fillStyle=c;q.fillRect(lewo?2*D.CX-i:i,j,1,1)}}));pam.set(k,cv);return cv}
+function rys(c,cv,x,y,s){c.imageSmoothingEnabled=false;c.fillStyle='rgba(30,20,10,.22)';c.fillRect(x-3*s,y-s,7*s,1.5*s);c.drawImage(cv,Math.round(x-D.CX*s),Math.round(y-D.BASE*s),D.W*s,D.H*s)}
+const ruch=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+// plansza: [kto, x, y, droga w pikselach planszy, tempo, przesunięcie]; pion = chodzi góra–dół
+const LUDZIE=[['ksiadz',110,225,120,22,2],['jagna',330,235,130,26,0],['giermek',560,240,190,40,5],['hanka',800,225,130,24,9],['gniewosz',985,240,0,0,0],['marta',130,305,140,20,4],['agata',340,310,0,0,0],['dobromir',560,320,200,30,1],['zosia',860,310,170,26,3],['bogna',200,382,150,16,8],['kupiec',480,385,120,16,7],['wojtek',860,385,220,28,6]];
+let tryb=1;
+function plansza(t){const c=document.getElementById('wies').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(WIES,0,0,1080,680);
+ for(const [n,x0,y,d,v,p] of [...LUDZIE].sort((a,b)=>a[2]-b[2])){let x=x0,dir=p%2?'left':'right',f=0;
+  if(d){const cykl=2*(d/v+2),q=(t+p)%cykl,wr=q>=cykl/2,u=(wr?q-cykl/2:q)*v,idzie=u<d;x=x0-d/2+(wr?d-Math.min(u,d):Math.min(u,d));dir=wr?'left':'right';if(idzie)f=Math.floor(t*7+p)%4;else if(p%3===0)dir='up'}
+  rys(c,klatka(n,tryb,dir,f),x,y,8)}}
+const S=4;
+function karta(id,n,pola,opis,podp){const f=document.createElement('figure'),cv=document.createElement('canvas');cv.width=pola.length*76;cv.height=104;f.append(cv);const o=document.createElement('figcaption');const b=document.createElement('b');b.textContent=n;o.append(b);for(const p of podp){const s=document.createElement('span');s.textContent=p;o.append(s)}f.append(o);
+ if(opis){const s=document.createElement('span');s.style.gridColumn='1/-1';s.textContent=opis;b.after(s)}
+ document.getElementById(id).append(f);KARTY.push([cv.getContext('2d'),pola])}
+const KARTY=[];
+const NAZ={giermek:'Giermek',dobromir:'Dobromir',ksiadz:'Ksiądz Mateusz',kupiec:'Kupiec Wojciech',gniewosz:'Gniewosz',brunon:'Brunon',bartosz:'Bartosz',straznik:'Strażnik',jagna:'Jagna',bogna:'Bogna',marta:'Marta',marysia:'Marysia',hanka:'Hanka',zosia:'Zosia',anna:'Anna',dorota:'Dorota',agata:'Agata',kasia:'Kasia',ewa:'Ewa',mira:'Mira'};
+for(const n of ['giermek','dobromir','brunon','gniewosz','ksiadz','kupiec','bartosz','straznik'])karta('oni',NAZ[n],[0,1,2].map(q=>(dir,f)=>klatka(n,q,dir,f)),'',['dziś','A','B']);
+for(const n in KOB)karta('one',NAZ[n],[0,1].map(q=>(dir,f)=>klatka(n,q,dir,f)),KOB[n].opis,['dziś','po zmianie']);
+const KIER=['right','right','left','up'];
+function klatki(t){const f=ruch?Math.floor(t*6)%4:0,dir=KIER[Math.floor(t/2.4)%4];
+ for(const [c,pola] of KARTY){c.fillStyle='#94a93b';c.fillRect(0,0,c.canvas.width,104);pola.forEach((p,i)=>rys(c,p(dir,f),36+i*76,94,S+1))}
+ const c=document.getElementById('strony').getContext('2d');c.fillStyle='#94a93b';c.fillRect(0,0,1080,260);
+ ['jagna','bogna','hanka','agata'].forEach((n,i)=>['down','side','up'].forEach((d,q)=>{const k='s'+n+d+f;rys(c,pam.get(k)||zapisz(k,N.kobieta(KOB[n],d,f),false),(i+.5)*270+(q-1)*82,205,9)}))}
+function wybierz(n){tryb=n;[0,1,2].forEach(i=>document.getElementById('w'+i).setAttribute('aria-pressed',i===n));plansza(czas)}
+let czas=0,ost=0;[0,1,2].forEach(i=>document.getElementById('w'+i).addEventListener('click',()=>wybierz(i)));
+function petla(ms){if(ms-ost>70){ost=ms;czas=ms/1000;plansza(czas);klatki(czas)}if(ruch)requestAnimationFrame(petla)}
+WIES.onload=()=>{wybierz(1);klatki(0);requestAnimationFrame(petla)};
+}
+</script></body></html>
