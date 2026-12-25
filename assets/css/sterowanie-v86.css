@@ -1,0 +1,102 @@
+/* sterowanie-v86.css — układ sterowania: pas, krzyżak, medalion i cztery przyciski (sterowanie-v86.js). Ładowany ostatni.
+ * Kolory tylko z theme.css (--zk-…), ta sama oprawa co okna „Złota kuta”. */
+.opr86{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+.opr86 .tlo86{fill:var(--zf,var(--zk-pan2));stroke:var(--zk-ln);stroke-width:1.5}
+.opr86 .nit86{fill:none;stroke:var(--zk-ln2);stroke-width:1;opacity:.7}
+.opr86 .romb86{fill:var(--zk-ln);stroke:none}
+
+html body.v39 #controls{grid-template-columns:150px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:10px;row-gap:10px}
+html body.v39 #pas86{grid-column:1/-1;grid-row:1}
+html body.v39 #hud #pad,html body.v39 #act39{grid-row:2!important}
+
+/* — pas — */
+html body.v39 #pas86{position:relative;display:flex;justify-content:space-between;gap:8px;height:46px;padding:0 6px;pointer-events:auto;background:var(--zk-pan2);border:solid var(--zk-ln);border-width:1.5px 0;isolation:isolate}
+html body.v39 #pas86::before{content:"";position:absolute;inset:3px 0;border:dashed var(--zk-ln2);border-width:1px 0;opacity:.6;z-index:-1;pointer-events:none}
+#pas86 .fl86,#pas86 .pr86{display:flex;gap:4px;min-width:0}
+html body.v39 #pas86 button{position:relative;display:flex;flex-direction:row;flex:none;align-items:center;justify-content:center;gap:5px;min-width:46px;width:auto;height:44px;min-height:44px;margin:0;padding:0 8px!important;color:var(--zk-tx)!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:none!important;font:700 13px/1 var(--body);--knock:var(--zk-pan2)}
+html body.v39 #pas86 button::before{content:none!important}
+html body.v39 #pas86 button+button::after{content:"";position:absolute;left:-2px;top:9px;bottom:9px;width:1px;background:var(--zk-ln2);opacity:.8}
+html body.v39 #pas86 button:hover,html body.v39 #pas86 button:active{background:var(--zk-pan3)!important}
+html body.v39 #pas86 button:active{transform:translateY(1px)}
+html body.v39 #pas86 .icon{width:24px;height:24px;margin:0;color:var(--zk-ic);transform:none}
+html body.v39 #pas86 small{font:700 13px/1 var(--body);color:var(--zk-tx)!important;opacity:1}
+#pas86 .fla86{display:flex;width:26px;height:30px}
+#pas86 .fla86 svg{width:100%;height:100%}
+html body.v39 #pas86 .g86 b{font:700 12.5px/1 var(--body);color:var(--zk-tx)}
+html body.v39 #pas86 .pusta86>*{opacity:.45}
+html body.v39 #pas86 button:disabled{opacity:1}
+html body.v39 #pas86 button:disabled>*{opacity:.5}
+html body.v39 #pas86 .badge39{position:static;transform:none;order:3;padding:0;font:700 13px/1 var(--body);color:var(--zk-tx);background:none;border:0}
+html body.v39 #pas86 .badge39 i{font-size:inherit;opacity:1}
+html body.v39 #pas86 .okazja60{background:var(--zk-mat)!important;animation:puls60b 1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html body.v39 #pas86 .okazja60{animation:none}}
+
+/* — krzyżak: jedna oprawa, cztery strefy dotyku — */
+html body.v39 #hud #pad{position:relative;inset:auto;margin:0;isolation:isolate;width:150px;height:150px;gap:0!important;grid-template-columns:repeat(3,50px)!important;grid-template-rows:repeat(3,50px)!important}
+html body.v39 #hud #pad .round{width:50px!important;height:50px!important;min-height:50px!important;background:none!important;clip-path:none!important}
+html body.v39 #hud #pad .round::before{content:""!important;inset:6px;z-index:-1;clip-path:none;background:none}
+html body.v39 #hud #pad .round:hover::before{background:var(--zk-pan3)}
+html body.v39 #hud #pad .round:active::before{background:var(--zk-mat)}
+html body.v39 #hud #pad .round::after{content:"";position:absolute;inset:0 -18px}
+html body.v39 #hud #pad .round[data-dy="0"]::after{inset:-18px 0}
+html body.v39 #hud #pad .round[data-dy="-1"]{grid-area:1/2!important}
+html body.v39 #hud #pad .round[data-dx="-1"]{grid-area:2/1!important}
+html body.v39 #hud #pad .round[data-dx="1"]{grid-area:2/3!important}
+html body.v39 #hud #pad .round[data-dy="1"]{grid-area:3/2!important}
+html body.v39 #hud #pad .round:disabled{opacity:.5}
+
+/* — cztery przyciski i medalion — */
+html body.v39 #act39{height:150px;gap:6px;grid-template:"a b g" 1fr "c d g" 1fr/minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)!important}
+html body.v39 #act39 [data-m="1"]{grid-area:a}
+html body.v39 #act39 [data-m="2"]{grid-area:b}
+html body.v39 #act39 [data-m="3"]{grid-area:c}
+html body.v39 #act39 [data-m="4"]{grid-area:d}
+html body.v39 #act39 [data-m="g"]{grid-area:g}
+html body.v39 #act39 .a39{height:auto;min-height:0;width:100%;gap:5px}
+html body.v39 #act39 .a39 small{font-size:12px}
+html body.v39 #act39 .a39 .ko86{position:absolute;right:6px;top:5px;font:700 11.5px/1 var(--body);color:var(--zk-ic)}
+html body.v39 #act39 .a39:not(.gl86) .ko86 i{display:none}
+html body.v39 #act39 .gl86{justify-self:center;align-self:start;width:min(100%,122px);height:150px;min-height:0;gap:0;justify-content:flex-start;background:none!important;clip-path:none!important;box-shadow:none!important;animation:none;--zf:var(--zk-mat);--knock:var(--zk-mat)}
+html body.v39 #act39 .gl86::before{content:none!important}
+html body.v39 #act39 .gl86:hover,html body.v39 #act39 .gl86:active{--zf:var(--zk-mat2)}
+html body.v39 #act39 .gl86[aria-label="Czekaj"]{--zf:var(--zk-pan2);--knock:var(--zk-pan2)}
+html body.v39 #act39 .gl86 .opr86{inset:0 0 auto;height:122px}
+html body.v39 #act39 .gl86>.icon{flex:none;width:56px;height:56px;margin:33px 0 38px}
+html body.v39 #act39 .gl86 small{font:700 16px/1 var(--body);color:var(--onbg)!important;opacity:1}
+html body.v39 #act39 .gl86 small::first-letter{text-transform:uppercase}
+html body.v39 #act39 .gl86 .ko86{right:0;left:0;top:92px;text-align:center;font-size:13px;color:var(--zk-tx)}
+html body.v39 #act39 .gl86 .ko86 i{font-style:normal}
+html body.v39 #act39 .gl86.act43 .tlo86{animation:gl86 .9s ease-in-out infinite alternate}
+@keyframes gl86{to{stroke-width:4}}
+@media (prefers-reduced-motion:reduce){html body.v39 #act39 .gl86.act43 .tlo86{animation:none}}
+
+/* — nagłówek: Opcje w miejscu sakwy — */
+html body.v39 #opt47.hb39{position:static;width:44px;height:44px;min-height:44px;color:var(--zk-tx)!important;background:linear-gradient(var(--zk-pan2),var(--zk-pan2)) padding-box,linear-gradient(var(--zk-ln2),var(--zk-ln2)) border-box!important;border:2px solid transparent!important;box-shadow:none!important}
+html body.v39 #menu39[hidden]{display:none!important}
+
+/* — niskie telefony: niższe sterowanie, żeby plansza została duża — */
+@media (max-height:800px) and (orientation:portrait){
+html:not(.poziom) body.v39 #controls{grid-template-columns:132px minmax(0,1fr)!important;row-gap:8px}
+html:not(.poziom) body.v39 #hud #pad{width:132px;height:132px;grid-template-columns:repeat(3,44px)!important;grid-template-rows:repeat(3,44px)!important}
+html:not(.poziom) body.v39 #hud #pad .round{width:44px!important;height:44px!important;min-height:44px!important}
+html:not(.poziom) body.v39 #act39{height:132px}
+html:not(.poziom) body.v39 #act39 .gl86{width:106px;height:132px}
+html:not(.poziom) body.v39 #act39 .gl86 .opr86{height:106px}
+html:not(.poziom) body.v39 #act39 .gl86>.icon{width:50px;height:50px;margin:28px 0 32px}
+html:not(.poziom) body.v39 #act39 .gl86 .ko86{top:80px}
+}
+
+/* — poziom: krzyżak w lewej kolumnie, pas nad przyciskami w prawej — */
+html.poziom body.v39 #hud #pad{grid-row:4!important}
+html.poziom body.v39 #hud #act39{grid-row:1/-1!important;height:226px;grid-template:". a b" 1fr "c g g" 1fr "d g g" 1fr/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important}
+html.poziom body.v39 #pas86{grid-column:3;grid-row:1/-1;align-self:end;margin-bottom:236px;padding:0;gap:0}
+html.poziom body.v39 #pas86 .fl86,html.poziom body.v39 #pas86 .pr86{gap:0}
+html.poziom body.v39 #pas86 button{min-width:0;padding:0 4px!important;gap:3px}
+html.poziom body.v39 #pas86 .pr86 small{display:none}
+/* W walce pieszo sakwa i Opcje stoją jedna nad drugą, żeby tytuł i poziom nie zawijały się w wąskiej kolumnie. */
+html.poziom body.v39 #head39{position:relative}
+html.poziom body.v39 #menu39:not([hidden]){position:absolute;right:0;top:50px}
+html.poziom body.v39 #menu39:not([hidden])+#opt47{position:absolute;right:0;top:0}
+/* Niedostępny przycisk: oprawa zostaje w kolorze motywu, blednie tylko treść. */
+html body.v39 #act39 .a39:disabled{opacity:1;filter:none;--zc:var(--zk-ln2)}
+html body.v39 #act39 .a39:disabled>*{opacity:.45}

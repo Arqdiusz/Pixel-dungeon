@@ -246,5 +246,5 @@
     try { return _talk(n || who); } finally { off(); }
   };
 
-  window.Mikstury53 = { P, jestTrzecia, pij, lykow, maxL, napelnij, sklep, kup, wzm, LYKI, GAIN, BOOST, TURY, CENA, NAZWA };
+  window.Mikstury53 = { ikona, P, jestTrzecia, pij, lykow, maxL, napelnij, sklep, kup, wzm, LYKI, GAIN, BOOST, TURY, CENA, NAZWA };
 })();
