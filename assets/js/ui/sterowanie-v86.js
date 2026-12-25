@@ -23,9 +23,9 @@
 
   /* ── Joystick ───────────────────────────────────────────────────── */
   // Palec na gałce, na skosach albo na strzałce: przesunięcie wybiera jeden z czterech kierunków, bez podnoszenia palca.
-  // Poza walką bohater idzie, dopóki palec trzyma kierunek (heldDirection, jak przy strzałkach). W walce jedno wychylenie
-  // to jeden krok, a następny dopiero po powrocie na środek, żeby nie stracić ruchu przez przypadek.
-  const joy = { id: null, dir: null, krokWalki: false };
+  // Poza walką bohater idzie, dopóki palec trzyma kierunek (heldDirection, jak przy strzałkach). W walce gałka przesuwa
+  // kursor po planszy (kursor-v87.js): od razu o jedno pole, a przytrzymana dalej, pole po polu.
+  const joy = { id: null, dir: null, zegar: 0 };
   const galka = pad.querySelector('.galka86');
   const strzalka = (d) => (d ? pad.querySelector(`button[data-dx="${d[0]}"][data-dy="${d[1]}"]`) : null);
   const ten = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1];
@@ -43,37 +43,50 @@
     return ax > ay ? [Math.sign(x), 0] : [0, Math.sign(y)];
   }
   function wychyl(d) {
-    if (d === undefined || (d === null ? !joy.dir && !joy.krokWalki : ten(d, joy.dir))) return;
+    if (d === undefined || (d === null ? !joy.dir : ten(d, joy.dir))) return;
     if (d === null) {
       joy.dir = null;
-      joy.krokWalki = false;
+      clearTimeout(joy.zegar);
       stopHold();
       return pokaz(null);
     }
-    if (!canAct() || tutorialLock() || (fighting() && joy.krokWalki)) return;
+    if (!canAct() || tutorialLock()) return;
     joy.dir = d;
-    joy.krokWalki = fighting();
-    heldDirection = fighting() ? null : d;
+    clearTimeout(joy.zegar);
+    if (fighting()) {
+      pokaz(d);
+      kursorem(d, 320);
+      return;
+    }
+    heldDirection = d;
     lastStep = performance.now();
     pokaz(d);
     move(...d);
   }
+  function kursorem(d, za) {
+    Kursor87.rusz(...d);
+    joy.zegar = setTimeout(() => { if (ten(d, joy.dir) && fighting()) kursorem(d, 150); }, za);
+  }
   function pusc(e) {
     if (e.pointerId !== joy.id) return;
-    Object.assign(joy, { id: null, dir: null, krokWalki: false });
+    clearTimeout(joy.zegar);
+    Object.assign(joy, { id: null, dir: null });
     stopHold();
     pokaz(null);
   }
+  // Czy walka trwała już w chwili dotknięcia: krok strzałki (init-02.js) może ją dopiero zacząć.
+  let wWalce = false;
+  pad.addEventListener('pointerdown', () => (wWalce = fighting() && !tutorialLock()), true);
   pad.addEventListener('pointerdown', (e) => {
     if (joy.id !== null || e.button !== 0) return;
     e.preventDefault();
     joy.id = e.pointerId;
     pad.setPointerCapture(e.pointerId);
     const b = e.target.closest('button');
-    if (b) {
+    if (b && wWalce) wychyl([+b.dataset.dx, +b.dataset.dy]);
+    else if (b) {
       // Pierwszy krok zrobiła już strzałka (init-02.js).
       joy.dir = [+b.dataset.dx, +b.dataset.dy];
-      joy.krokWalki = fighting();
       pokaz(joy.dir);
     } else wychyl(kierunek(e));
   });
@@ -210,15 +223,25 @@
     naBelke.forEach((b) => b.remove());
     prawa.replaceChildren(...naBelke);
     let glowny;
-    if (walka) glowny = wez('weapon');
-    else {
+    if (walka) {
+      glowny = wez('weapon');
+      const o = Kursor87.stan();
+      if (!tutorialLock() && o.typ !== 'atak') {
+        const cios = glowny, szarza = o.typ === 'szarza' && lista.find((b) => ikonaB(b) === 'charge' && !b.disabled && !b.querySelector('.lock39'));
+        if (szarza) glowny = komenda('charge', 'Szarża na wskazanego wroga', 'szarża', szarza.dataset.help, () => szarza.click());
+        else if (o.typ === 'idz') glowny = komenda('idz', 'Idź na wskazane pole', 'idź', 'Idź\nBohater przechodzi na pole pod kursorem.' + (o.uderzy ? '\nWróg obok zdąży uderzyć, gdy odejdziesz.' : ''), Kursor87.idz);
+        else glowny = komenda('brak', 'Brak opcji: ' + o.powod, o.powod, 'Brak opcji\nPrzesuń kursor na wroga w zasięgu albo na jasne pole.');
+        if (busy) glowny.disabled = true;
+        cios.replaceWith(glowny);
+      }
+    } else {
       const akcja = lista[0]; // rozmowa; forage-v43 zamienia ją na zbierz / kup / poluj (.act43)
       const jest = akcja.classList.contains('act43') || obokKogos();
       glowny = jest ? akcja : czekaj;
       (jest ? czekaj : akcja)?.remove();
       konie(kon);
     }
-    for (const b of grid.children) { const m = MIEJSCE[ikonaB(b)]; if (m) b.dataset.m = m; }
+    for (const b of grid.children) { const m = b !== glowny && MIEJSCE[ikonaB(b)]; if (m) b.dataset.m = m; }
     const naLuku = [1, 2, 3].map((m) => grid.querySelector(`[data-m="${m}"]`)).filter(Boolean);
     naLuku.forEach((b, i) => {
       const a = KATY[naLuku.length][i] * Math.PI / 180;
@@ -227,6 +250,7 @@
     });
     if (walka) {
       const mocny = grid.querySelector('[data-m="1"]');
+      for (const b of [mocny, grid.querySelector('[data-m="2"]')]) if (b && !Kursor87.trafi(+b.dataset.m)) b.disabled = true; // nie ma w co trafić
       if (mocny && !mocny.querySelector('.lock39')) koszt(mocny, damage(1), konno ? 6 : attackCost(1));
       const zam = grid.querySelector('[data-m="2"]');
       if (zam && !konno && !zam.querySelector('.lock39')) koszt(zam, damage(2), attackCost(2));
@@ -236,7 +260,7 @@
       glowny.dataset.m = 'g';
       glowny.classList.add('gl86');
       glowny.insertAdjacentHTML('afterbegin', MEDALION);
-      if (walka) koszt(glowny, damage(0), attackCost(0));
+      if (ikonaB(glowny) === 'weapon') koszt(glowny, damage(0), attackCost(0));
     }
   }
   Hooks.wrap('render', function (next, ...args) {

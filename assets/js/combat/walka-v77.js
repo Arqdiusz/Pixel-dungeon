@@ -378,7 +378,7 @@
     else if (hi >= e.hp) s += ' · może dobić';
     const v = entityVisual(e, e.id), [x, y] = screen(v.x * T + 16, v.y * T - 5);
     c.font = '700 11px system-ui, sans-serif';
-    const w = Math.round(c.measureText(s).width + 12), bx = Math.round(x - w / 2), by = Math.round(y - 20 - (szczegoly() ? 10 : 0));
+    const w = Math.round(c.measureText(s).width + 12), bx = Math.round(x - w / 2), by = Math.round(Kursor87.podpowiedzPod() ? y + 37 * cam.scale + 6 : y - 20 - (szczegoly() ? 10 : 0));
     c.fillStyle = K('--wk-tlo'); c.fillRect(bx, by, w, 16);
     c.fillStyle = K('--wk-celownik'); c.fillRect(bx, by + 14, w, 2);
     c.fillStyle = K('--wk-tekst'); c.textAlign = 'center'; c.textBaseline = 'middle';

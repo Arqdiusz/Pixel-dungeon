@@ -59,7 +59,7 @@ document.addEventListener('pointerout', (e) => {
 for (let b of $('pad').querySelectorAll('button')) {
   b.addEventListener('pointerdown', (e) => {
     e.preventDefault();
-    if (!canAct()) return;
+    if (!canAct() || (fighting() && !tutorialLock())) return; // w walce kursor: joystick w sterowanie-v86.js
     let d = [+b.dataset.dx, +b.dataset.dy];
     heldDirection = fighting() ? null : d;
     lastStep = performance.now();
@@ -126,6 +126,10 @@ world.addEventListener('pointerup', (e) => {
   drag = null;
   if (world.hasPointerCapture(e.pointerId)) world.releasePointerCapture(e.pointerId);
   if (moved) return;
+  if (fighting()) {
+    if ($('cardModal').hidden) Kursor87.dotknij(e.clientX, e.clientY);
+    return;
+  }
   let h = hit(e.clientX, e.clientY);
   if (!h) return;
   if (h.e) {
@@ -158,6 +162,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     hideTip();
     stopHold();
+    Kursor87.zamknij();
     return;
   }
   if ($('dialog').open) {
@@ -178,6 +183,21 @@ document.addEventListener('keydown', (e) => {
   }
   if (titleActive || busy) return;
   let k = e.key.toLowerCase();
+  if (fighting() && !tutorialLock()) {
+    // W walce klawisze przesuwają kursor, a Enter albo spacja zatwierdza opcję z dużego przycisku.
+    if (DIRS[k]) {
+      e.preventDefault();
+      if (e.repeat && performance.now() - lastStep < 110) return;
+      lastStep = performance.now();
+      Kursor87.rusz(...DIRS[k]);
+      return;
+    }
+    if ((k === 'enter' || k === ' ') && !document.activeElement?.matches('button:focus-visible')) {
+      e.preventDefault();
+      if (!e.repeat) Kursor87.zatwierdz();
+      return;
+    }
+  }
   if (DIRS[k]) {
     e.preventDefault();
     if (!e.repeat) {
@@ -469,7 +489,7 @@ Hooks.wrap('render', function (originalRender32) {
 });
 
 HELP.controls[1] =
-  'WASD/strzałki lub D-pad: pieszo 1 pole, konno do 2 pól. Przeszkody i wyjścia sprawdzane po każdym kroku. Kamera jest przy bohaterze, bez rozglądania przez przeciąganie.\n1 — zwykły atak. 2 — ciężki lub szarża. 3 — specjalny pieszo. E — obrona/obóz. R — koń. F — rozmowa. M — mapa. Z — cofnij jedną z 5 tur, także w eksploracji. I — sakwa.';
+  'WASD/strzałki lub D-pad: pieszo 1 pole, konno do 2 pól. Przeszkody i wyjścia sprawdzane po każdym kroku. Kamera jest przy bohaterze, bez rozglądania przez przeciąganie.\n1 — zwykły atak. 2 — ciężki lub szarża. 3 — specjalny pieszo. E — obrona/obóz. R — koń. F — rozmowa. M — mapa. Z — cofnij jedną z 5 tur, także w eksploracji. I — sakwa.\nW walce strzałki i joystick przesuwają kursor. Duży przycisk (albo Enter) robi to, na co pozwala pole pod kursorem: cios albo krok. Możesz też dotknąć pola i wybrać opcję z łuku nad nim.';
 
 HELP.mounted[1] =
   'Wykrycie przeciwnika nie powoduje zsiadania. Pierwsza tura pozwala na szarżę, jeśli cel jest 2 pola po prostej i istnieje bezpieczny odjazd.\nZwykły cios: +25% obrażeń, koszt 4 energii Chabra oraz normalnej staminy. Z siodła przyjmujesz o 20% mniej obrażeń od zwykłych wrogów. Włócznicy i olbrzymi ignorują te premie; szarża na nich zadaje połowę obrażeń i nie eliminuje automatycznie z zaskoczenia.\nObrona odnawia +3 energii Chabra. Przy 0 energii koń wycofuje się, a Ty walczysz pieszo. Nie dosiądziesz go ponownie w tej walce. Po walce odpocznij. Zsiadanie i wsiadanie w walce kończy turę. Chaber podąża za pieszym bohaterem po dostępnej drodze; wycofany koń nie wraca pod ostrza w trakcie walki.';

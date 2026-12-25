@@ -132,3 +132,14 @@ html.poziom body.v39 #head39{position:relative}
 html.poziom body.v39 #menu39{position:absolute;right:0;top:0}
 html.poziom body.v39 #head39 .name39{gap:0 5px;padding-right:48px}
 html.poziom body.v39 #pas86 .pr86 .ekw86{flex:1 1 80px;margin:0 2px}
+
+/* — walka: opcje pola po łuku (kursor-v87.js) — */
+#luk87{position:absolute;left:0;top:0;width:0;height:0;z-index:6}
+html body.v39 #luk87 .o87{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:54px;height:54px;min-height:0;margin:0;padding:0;border:1.5px solid var(--zk-ln);border-radius:50%;background:var(--zk-pan2);color:var(--zk-tx);box-shadow:0 0 0 2px var(--wk-tlo);--knock:var(--zk-pan2);animation:o87 .13s ease-out}
+html body.v39 #luk87 .o87:hover,html body.v39 #luk87 .o87:active{background:var(--zk-mat);--knock:var(--zk-mat)}
+html body.v39 #luk87 .icon{width:23px;height:23px;margin:0;color:var(--zk-ic)}
+html body.v39 #luk87 small{font:700 11px/1 var(--body);color:var(--zk-tx);opacity:1}
+html body.v39 #luk87 .o87:has(.ko86){padding:5px 0 7px}
+html body.v39 #luk87 .ko86{position:absolute;left:50%;top:-9px;transform:translateX(-50%);padding:2px 5px;border:1px solid var(--zk-ln);border-radius:9px;background:var(--zk-pan2);font:700 11px/1.1 var(--body);white-space:nowrap;color:var(--zk-tx)}
+@keyframes o87{from{transform:scale(.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){html body.v39 #luk87 .o87{animation:none}}

@@ -5,6 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v87.0 — Kursor w walce i opcje pola po dotknięciu ✅
+
+**Data:** 2026-12-25
+
+- **Kursor:** w walce joystick, strzałki i klawisze przesuwają kwadrat po planszy, a nie bohatera. Przytrzymane przesuwają go dalej, pole po polu.
+- **Duży przycisk zależy od pola pod kursorem:** wróg w zasięgu = cios, jasne pole = idź, reszta = brak opcji z powodem („za daleko”, „zajęte”, „ruch zużyty”). Klawiatura: Enter albo spacja. Mocny cios i zamach są aktywne tylko wtedy, gdy mają w co trafić.
+- **Dotyk (i mysz):** stuknięcie w pole rozwija nad nim po łuku opcje: na wrogu ciosy z obrażeniami i kosztem, na wolnym polu „idź”, na bohaterze obrona i koń. Przy krawędzi łuk się obraca. Drugie stuknięcie w to samo wolne pole też znaczy „idź”.
+- Przed krokiem widać drogę, liczbę ruchów i ostrzeżenie „wróg uderzy”, gdy odejście odsłania bohatera.
+- Na początku tury i po ruchu kursor sam staje na wrogu w zasięgu. Zasady walki bez zmian, lekcja „Zamach” też.
+- Kod: `kursor-v87.js` (`Kursor87`), `Ruch39` w `ui-v39.js`, przycisk w `sterowanie-v86.js`, kolory `--wk-kur-*`. Test w `test-gra.py` (66).
+
+---
+
 ## v86.1 — Joystick w środku krzyżaka ✅
 
 **Data:** 2026-12-25

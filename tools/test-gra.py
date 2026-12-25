@@ -375,6 +375,25 @@ def run():
                     after2["round"] == r0 + 1 and after2["hp"] > 0,
                     f"Walka: „Obrona” kończy turę (runda {r0} → {after2['round']})",
                 )
+                # Kursor w walce (v87): strzałka przesuwa kwadrat, nie bohatera; duży przycisk zależy od pola; dotyk rozwija łuk
+                kursor = f.evaluate(
+                    """(() => { const w = {}, a = hero(), e = map().enemies.find((e) => e.id === 'test6'), g = () => $('act39').querySelector('[data-m=g]').getAttribute('aria-label').split(/[,:]/)[0];
+                      e.x = a.x; e.y = a.y; for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) if (!blocked(a.x + dx, a.y + dy) && !occupied(a.x + dx, a.y + dy)) { e.x = a.x + dx; e.y = a.y + dy; break; }
+                      render(); const x0 = a.x, y0 = a.y; w.start = g(); w.naWrogu = Kursor87.pole.x === e.x && Kursor87.pole.y === e.y;
+                      Kursor87.rusz(a.x - e.x, a.y - e.y); w.ja = g(); w.mocny = $('act39').querySelector('[data-m="1"]').disabled;
+                      const stuk = (x, y) => { const r = $('world').getBoundingClientRect(); Kursor87.dotknij(r.left + ((x + .5) * T - cam.x) * cam.scale, r.top + ((y + .5) * T - cam.y) * cam.scale); };
+                      stuk(e.x, e.y); w.lukWrog = [...document.querySelectorAll('#luk87 small')].map((b) => b.textContent).join();
+                      const p = [...Ruch39.reachable().keys()][0].split(',').map(Number); stuk(...p); w.pole = g(); w.lukPole = [...document.querySelectorAll('#luk87 small')].map((b) => b.textContent).join();
+                      w.stoi = a.x === x0 && a.y === y0; w.cel = p.join(); return w; })()"""
+                )
+                f.press("body", "Enter")
+                wait_idle(page, f)
+                kursor["doszedl"] = f.evaluate("hero().x + ',' + hero().y") == kursor.pop("cel")
+                check(
+                    kursor["start"] in ("Zwykły atak", "Cios z siodła") and kursor["naWrogu"] and kursor["ja"] == "Brak opcji" and kursor["mocny"]
+                    and "cios" in kursor["lukWrog"] and kursor["pole"] == "Idź na wskazane pole" and kursor["lukPole"] == "idź" and kursor["stoi"] and kursor["doszedl"],
+                    f"Walka: kursor, opcje zależne od pola i łuk po dotknięciu ({kursor})",
+                )
                 f.evaluate(
                     "map().enemies = map().enemies.filter(e => e.id !== 'test6'); "
                     "S.combat.active = false; S.combat.ids = []; target = null; render();"
