@@ -449,7 +449,7 @@ def run():
                 """(() => { const g = $('act39'), l = (m) => g.querySelector(`[data-m="${m}"]`)?.textContent.trim();
                   return { glowny: g.querySelector('[data-m=g]').getAttribute('aria-label'), kon: [1, 2, 3, 4].map(l),
                     belka: [...document.querySelectorAll('#pas86 button')].map((b) => b.querySelector('small')?.textContent),
-                    sakwa: !$('menu39').offsetParent, opcje: !!document.querySelector('#view #opt47') }; })()"""
+                    sakwa: $('menu39').getAttribute('aria-label') === 'Opcje', opcje: ($('menu39').click(), !!document.querySelector('dialog[open] .opt47sec')) }; })()"""
             )
             check(miejsca["glowny"] == "Rozmowa", f"Sterowanie: przy kowalu główna akcja to rozmowa ({miejsca['glowny']})")
             check(
@@ -457,7 +457,8 @@ def run():
                 and miejsca["belka"] == ["obóz", "ekwipunek", "cofnij"],
                 f"Sterowanie: poza walką komendy dla konia, na belce obóz i ekwipunek ({miejsca['kon']}, {miejsca['belka']})",
             )
-            check(miejsca["sakwa"] and miejsca["opcje"], "Sterowanie: bez Ekwipunku w nagłówku, Opcje na planszy")
+            f.evaluate("closeDialog()")
+            check(miejsca["sakwa"] and miejsca["opcje"], "Sterowanie: w nagłówku Opcje zamiast Ekwipunku")
             f.evaluate(
                 "window.npc86 = map().npcs; map().npcs = []; window.fg86 = S.forage; S.forage = null; render();"
             )

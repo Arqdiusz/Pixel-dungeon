@@ -127,9 +127,10 @@ html.poziom body.v39 #pas86 .pr86{flex:1}
 html.poziom body.v39 #pas86.rozwin86 .fl86{flex:1}
 html.poziom body.v39 #pas86 .poty86{width:48px}
 html.poziom body.v39 #pas86 .poty86 small{display:none}
-/* Ekwipunek jest na belce, więc przycisk w nagłówku zniknął (v87). */
-html body.v39 #menu39{display:none!important}
-html.poziom body.v39 #head39 .name39{gap:0 5px}
+/* Opcje stoją w rogu nagłówka, a imię, tytuł i poziom łamią się obok nich (oszczędza wiersz na ekranie 840 px). */
+html.poziom body.v39 #head39{position:relative}
+html.poziom body.v39 #menu39{position:absolute;right:0;top:0}
+html.poziom body.v39 #head39 .name39{gap:0 5px;padding-right:48px}
 html.poziom body.v39 #pas86 .pr86 .ekw86{flex:1 1 80px;margin:0 2px}
 
 /* — walka: opcje pola po łuku (kursor-v87.js) — */
