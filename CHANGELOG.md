@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v87.1 — Joystick z większym wychyleniem ✅
+
+**Data:** 2026-12-25
+
+- Gałka idzie za palcem aż na środek strzałki (wcześniej drgała o kilka pikseli).
+- Martwa strefa pośrodku jest dwa razy większa (16% szerokości krzyżaka), więc lekkie drgnięcie palca nie rusza bohatera ani kursora.
+- Kod: `MARTWA`, `WYCHYL` i `zaPalcem()` w `sterowanie-v86.js`.
+
+---
+
 ## v87.0 — Kursor w walce i opcje pola po dotknięciu ✅
 
 **Data:** 2026-12-25

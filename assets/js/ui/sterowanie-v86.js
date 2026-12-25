@@ -34,10 +34,19 @@
     strzalka(d)?.classList.add('on86');
     galka.style.transform = d ? `translate(${d[0] * 8}%,${d[1] * 8}%)` : '';
   }
+  const MARTWA = 0.16, WYCHYL = 0.34; // ułamki szerokości krzyżaka: promień bez reakcji i największe wychylenie gałki (środek strzałki)
+  function odSrodka(e) {
+    const r = pad.getBoundingClientRect();
+    return { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2, w: r.width };
+  }
+  // Gałka idzie za palcem, także na strzałki; dalej niż WYCHYL nie wyjeżdża.
+  function zaPalcem(e) {
+    const { x, y, w } = odSrodka(e), k = Math.min(1, (w * WYCHYL) / (Math.hypot(x, y) || 1));
+    galka.style.transform = `translate(${((x * k) / w) * 100}%,${((y * k) / w) * 100}%)`;
+  }
   function kierunek(e) {
-    const r = pad.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-    const ax = Math.abs(x), ay = Math.abs(y);
-    if (Math.max(ax, ay) < r.width * 0.075) return null;
+    const { x, y, w } = odSrodka(e), ax = Math.abs(x), ay = Math.abs(y);
+    if (Math.max(ax, ay) < w * MARTWA) return null;
     // Przy samej linii skosu zostaje dotychczasowy kierunek, żeby bohater nie skakał między dwoma.
     if (Math.max(ax, ay) < Math.min(ax, ay) * 1.15) return joy.dir || undefined;
     return ax > ay ? [Math.sign(x), 0] : [0, Math.sign(y)];
@@ -71,6 +80,7 @@
     if (e.pointerId !== joy.id) return;
     clearTimeout(joy.zegar);
     Object.assign(joy, { id: null, dir: null });
+    pad.classList.remove('trzyma86');
     stopHold();
     pokaz(null);
   }
@@ -81,6 +91,7 @@
     if (joy.id !== null || e.button !== 0) return;
     e.preventDefault();
     joy.id = e.pointerId;
+    pad.classList.add('trzyma86');
     pad.setPointerCapture(e.pointerId);
     const b = e.target.closest('button');
     if (b && wWalce) wychyl([+b.dataset.dx, +b.dataset.dy]);
@@ -88,9 +99,16 @@
       // Pierwszy krok zrobiła już strzałka (init-02.js).
       joy.dir = [+b.dataset.dx, +b.dataset.dy];
       pokaz(joy.dir);
-    } else wychyl(kierunek(e));
+    } else {
+      wychyl(kierunek(e));
+      zaPalcem(e);
+    }
   });
-  pad.addEventListener('pointermove', (e) => { if (e.pointerId === joy.id) wychyl(kierunek(e)); });
+  pad.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== joy.id) return;
+    wychyl(kierunek(e));
+    zaPalcem(e);
+  });
   for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(t, pusc);
 
   // Medalion: koło o promieniu 52 z wycięciem na mniejszy przycisk (jednostki jak --u w CSS, środek koła w 0,0).
