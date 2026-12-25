@@ -2,7 +2,7 @@
  *
  * Trzy części pod oknem gry (w poziomie: krzyżak po lewej, reszta po prawej):
  *  - belka #pas86, menu podręczne: w walce poty (stuknięcie rozwija flaszki) i koń, poza walką obóz i ekwipunek; po prawej zawsze „cofnij”;
- *  - krzyżak #pad: cztery osobne przyciski, pośrodku romb;
+ *  - krzyżak #pad: cztery osobne przyciski, pośrodku romb jako gałka joysticka (v86.1), skośne linie dzielą kierunki;
  *  - #act39: duży okrągły medalion głównej akcji, po lewej na łuku trzy okrągłe przyciski, czwarty wpasowany w wycięcie na dole po prawej.
  * Medalion: w walce cios, poza walką to, co jest obok (rozmowa, zbierz, kup, poluj), a gdy nic, „czekaj”.
  * Miejsca (data-m) w walce: na łuku 1 mocny / szarża, 2 zamach, 3 broń podręczna; w wycięciu 4 obrona.
@@ -16,8 +16,70 @@
   const grid = $('act39'), pad = $('pad');
 
   /* ── Oprawy SVG ─────────────────────────────────────────────────── */
-  // Krzyżak: cztery osobne przyciski, pośrodku tylko romb jak w ramkach okien.
-  pad.insertAdjacentHTML('afterbegin', '<svg class="opr86" viewBox="0 0 150 150" aria-hidden="true"><path class="romb86" d="M75 66 84 75 75 84 66 75Z"/></svg>');
+  // Krzyżak (środek w 0,0, ramię = 50): cienkie skośne linie między kierunkami, pośrodku gałka z rombem.
+  const skos = [45, 135, 225, 315].map((a) => `<path class="skos86" transform="rotate(${a})" d="M25 0 48 -.9 72 0 48 .9Z"/>`).join('');
+  pad.insertAdjacentHTML('afterbegin', `<svg class="opr86" viewBox="-75 -75 150 150" aria-hidden="true">${skos}</svg>`);
+  pad.insertAdjacentHTML('beforeend', '<svg class="opr86 galka86" viewBox="-75 -75 150 150" aria-hidden="true"><path class="tlo86" d="M0-17 17 0 0 17-17 0Z"/><path class="romb86" d="M0-10 10 0 0 10-10 0Z"/></svg>');
+
+  /* ── Joystick ───────────────────────────────────────────────────── */
+  // Palec na gałce, na skosach albo na strzałce: przesunięcie wybiera jeden z czterech kierunków, bez podnoszenia palca.
+  // Poza walką bohater idzie, dopóki palec trzyma kierunek (heldDirection, jak przy strzałkach). W walce jedno wychylenie
+  // to jeden krok, a następny dopiero po powrocie na środek, żeby nie stracić ruchu przez przypadek.
+  const joy = { id: null, dir: null, krokWalki: false };
+  const galka = pad.querySelector('.galka86');
+  const strzalka = (d) => (d ? pad.querySelector(`button[data-dx="${d[0]}"][data-dy="${d[1]}"]`) : null);
+  const ten = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1];
+  function pokaz(d) {
+    for (const b of pad.querySelectorAll('.on86')) b.classList.remove('on86');
+    strzalka(d)?.classList.add('on86');
+    galka.style.transform = d ? `translate(${d[0] * 8}%,${d[1] * 8}%)` : '';
+  }
+  function kierunek(e) {
+    const r = pad.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+    const ax = Math.abs(x), ay = Math.abs(y);
+    if (Math.max(ax, ay) < r.width * 0.075) return null;
+    // Przy samej linii skosu zostaje dotychczasowy kierunek, żeby bohater nie skakał między dwoma.
+    if (Math.max(ax, ay) < Math.min(ax, ay) * 1.15) return joy.dir || undefined;
+    return ax > ay ? [Math.sign(x), 0] : [0, Math.sign(y)];
+  }
+  function wychyl(d) {
+    if (d === undefined || (d === null ? !joy.dir && !joy.krokWalki : ten(d, joy.dir))) return;
+    if (d === null) {
+      joy.dir = null;
+      joy.krokWalki = false;
+      stopHold();
+      return pokaz(null);
+    }
+    if (!canAct() || tutorialLock() || (fighting() && joy.krokWalki)) return;
+    joy.dir = d;
+    joy.krokWalki = fighting();
+    heldDirection = fighting() ? null : d;
+    lastStep = performance.now();
+    pokaz(d);
+    move(...d);
+  }
+  function pusc(e) {
+    if (e.pointerId !== joy.id) return;
+    Object.assign(joy, { id: null, dir: null, krokWalki: false });
+    stopHold();
+    pokaz(null);
+  }
+  pad.addEventListener('pointerdown', (e) => {
+    if (joy.id !== null || e.button !== 0) return;
+    e.preventDefault();
+    joy.id = e.pointerId;
+    pad.setPointerCapture(e.pointerId);
+    const b = e.target.closest('button');
+    if (b) {
+      // Pierwszy krok zrobiła już strzałka (init-02.js).
+      joy.dir = [+b.dataset.dx, +b.dataset.dy];
+      joy.krokWalki = fighting();
+      pokaz(joy.dir);
+    } else wychyl(kierunek(e));
+  });
+  pad.addEventListener('pointermove', (e) => { if (e.pointerId === joy.id) wychyl(kierunek(e)); });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(t, pusc);
+
   // Medalion: koło o promieniu 52 z wycięciem na mniejszy przycisk (jednostki jak --u w CSS, środek koła w 0,0).
   const ROG = 49.5, LUK = 83; // ROG: przesunięcie środka małego koła w prawo i w dół, LUK: promień łuku z ciosami
   const kolo = (R, r) => { // r = promień wycięcia

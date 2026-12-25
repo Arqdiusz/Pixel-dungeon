@@ -5,6 +5,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v86.1 — Joystick w środku krzyżaka ✅
+
+**Data:** 2026-12-25
+
+- **Joystick:** romb pośrodku krzyżaka to gałka. Palec przesunięty z niej w bok prowadzi bohatera w jednym z czterech kierunków, bez podnoszenia palca można skręcić. Przesuwać można też palec ze strzałki na strzałkę.
+- **W walce** jedno wychylenie to jeden krok, następny dopiero po powrocie gałki na środek.
+- **Granice kierunków:** cienkie skośne linie między strzałkami.
+- Kod: `sterowanie-v86.js` (sekcja „Joystick”), `#pad .galka86`, `.skos86`, `.on86`.
+
+---
+
 ## v86.0 — Nowy układ sterowania: belka podręczna, krzyżak i duży przycisk głównej akcji ✅
 
 **Data:** 2026-12-25

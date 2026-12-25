@@ -445,6 +445,26 @@ def run():
             pusto = f.evaluate("$('act39').querySelector('[data-m=g]').getAttribute('aria-label')")
             f.evaluate("map().npcs = window.npc86; S.forage = window.fg86; render();")
             check(pusto == "Czekaj", f"Sterowanie: gdy nikogo obok, główna akcja to czekanie ({pusto})")
+            # Joystick (v86.1): gałka rusza bohatera, przesunięcie palca zmienia kierunek, środek zatrzymuje
+            f.evaluate("window.kroki86 = []; window.move86 = move; move = (x, y) => { kroki86.push(x + ',' + y); }; 0")
+            pad = f.query_selector("#pad").bounding_box()
+            sx, sy = pad["x"] + pad["width"] / 2, pad["y"] + pad["height"] / 2
+            page.mouse.move(sx, sy)
+            page.mouse.down()
+            page.mouse.move(sx + 30, sy + 4)
+            trzyma = f.evaluate("heldDirection && heldDirection.join()")
+            page.mouse.move(sx + 30, sy + 30)
+            skos = f.evaluate("heldDirection && heldDirection.join()")
+            page.mouse.move(sx + 4, sy + 34)
+            dol = f.evaluate("[heldDirection.join(), kroki86[0], !!document.querySelector('#pad .on86[data-dy=\"1\"]')]")
+            page.mouse.move(sx, sy)
+            srodek = f.evaluate("heldDirection")
+            page.mouse.up()
+            f.evaluate("move = window.move86; stopHold();")
+            check(
+                trzyma == "1,0" and skos == "1,0" and dol == ["0,1", "1,0", True] and srodek is None,
+                f"Sterowanie: joystick w czterech kierunkach ({trzyma}, na skosie {skos}, {dol}, środek {srodek})",
+            )
             zle = f.evaluate(
                 """[...document.querySelectorAll('#act39 button, #pas86 button, #pad button')].filter((b) => {
                   const r = b.getBoundingClientRect();
