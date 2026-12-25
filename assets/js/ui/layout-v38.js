@@ -19,12 +19,25 @@
     if (z >= 0 && z < ZOOMS.length) zoom = z;
     else if (z >= ZOOMS.length) Ustawienia.set('zoom', zoom);
   } // zapis: Ustawienia.zoom
-  window.Zoom38 = { get: () => zoom, n: ZOOMS.length };
+  // v84: szczypanie dwoma palcami (dotyk-v84.js) przybliża płynnie: na czas gestu liczba pól jest ciągła (12–18).
+  let ciagle = null;
+  window.Zoom38 = {
+    get: () => zoom, n: ZOOMS.length,
+    pola: i => ZOOMS[i ?? zoom].tiles,
+    szczypanie: () => ciagle !== null,
+    ciagle(v) { ciagle = v; draw(); },
+    set(i) { // wybór poziomu (przycisk, klawisz Z, koniec szczypania, kółko myszy)
+      ciagle = null;
+      if (i !== zoom && i >= 0 && i < ZOOMS.length) { zoom = i; Ustawienia.set('zoom', zoom); }
+      zoomLabel(); hideTip(); draw();
+      dispatchEvent(new Event('zoom38'));
+    },
+  };
 
   // Kamera zawsze śledzi bohatera i trzyma go na środku wolnego obszaru okna
   // (między rzędem wrogów u góry a kroniką). Karta przeciwnika to nakładka.
   // v60.2: sama skala bez czytania układu strony (ui-v39 liczy resztę kamery)
-  window.camScale38 = () => VW() / (ZOOMS[zoom].tiles * T);
+  window.camScale38 = () => VW() / ((ciagle ?? ZOOMS[zoom].tiles) * T);
   camera = function () {
     cam.follow = true;
     const w = VW();
@@ -45,11 +58,7 @@
     zb.dataset.help = 'Zoom [Z]: ' + ZOOMS[zoom].name + '\nPrzełącza: ×1 (zwykły) ↔ ×2 (bliski).\nTen sam w eksploracji i w walce.';
     zb.setAttribute('aria-label', 'Zoom: ' + ZOOMS[zoom].name);
   };
-  const cycleZoom = () => {
-    zoom = (zoom + 1) % ZOOMS.length;
-    Ustawienia.set('zoom', zoom);
-    zoomLabel(); hideTip(); draw();
-  };
+  const cycleZoom = () => Zoom38.set((zoom + 1) % ZOOMS.length);
   zb.onclick = cycleZoom;
   zoomLabel();
   $('toolRow').prepend(zb);

@@ -262,10 +262,7 @@
     }
     b.textContent = '×' + ((window.Zoom38 ? Zoom38.n : 3) - i);
   };
-  $('zoom38').addEventListener('click', () => setTimeout(zoomBadge));
-  addEventListener('keydown', (e) => {
-    if (e.key === 'z' || e.key === 'Z') setTimeout(zoomBadge);
-  });
+  addEventListener('zoom38', zoomBadge); // każda zmiana poziomu (przycisk, Z, szczypanie, kółko)
   const axis = el('div', { id: 'axis39', hidden: '' });
   $('view').append(axis);
 

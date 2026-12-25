@@ -59,7 +59,8 @@
       const walka = replay?.combat ?? fighting();
       const z = window.Zoom38 ? Zoom38.get() : 1;
       const docel = walka ? VW() / ((POLA_WALKI[z] || 8) * T) : zwykla;
-      if (skala === null || reduced()) { skala = cel = docel; return docel; }
+      // Szczypanie (dotyk-v84): skala idzie za palcami bez opóźnienia, płynne dojście dopiero po puszczeniu.
+      if (skala === null || reduced() || (window.Zoom38?.szczypanie?.() && !walka)) { skala = cel = docel; od = null; return docel; }
       if (Math.abs(docel - (cel ?? docel)) > 1e-6) { od = skala; cel = docel; start = performance.now(); kick(); }
       const t = clamp01((performance.now() - start) / ZOOM_MS);
       skala = cel === null ? docel : od === null ? cel : od + (cel - od) * (1 - (1 - t) ** 3);
