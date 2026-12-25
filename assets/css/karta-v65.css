@@ -92,7 +92,8 @@ dialog#dialog.pk-zszuf #dialogBody{padding-bottom:230px!important}
 @media (prefers-reduced-motion:reduce){.pkc{animation:none}}
 .pkc.duza{max-height:86%}
 .pkc-uchwyt{width:44px;height:4px;background:var(--zk-ln2);margin:-4px auto 0}
-.pkc-x{position:absolute;right:6px;top:6px;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;display:grid;place-items:center;color:var(--zk-ln)!important}
+/* z-index: bez niego nagłówek i obraz karty leżały na krzyżyku i łapała tylko jego część */
+.pkc-x{position:absolute;z-index:4;right:4px;top:4px;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;display:grid;place-items:center;color:var(--zk-ln)!important}
 .pkc-g{display:flex;gap:10px;align-items:center;padding-right:36px}
 .pkc-g .pk-ic{width:60px;height:60px}
 .pkc-t{display:flex;flex-direction:column;gap:3px}

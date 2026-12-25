@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v84.6 — Okno Mapa w jednym rozmiarze, napisy się nie nakładają, krzyżyk szuflady działa ✅
+
+**Data:** 2026-12-25
+
+- **Ekwipunek:** krzyżyk na szufladzie przedmiotu łapie na całej powierzchni (wcześniej nagłówek karty zasłaniał większą jego część) i jest większy (44 px).
+- **Mapa:** okno ma tę samą wysokość w zakładkach „Mapa lokalna”, „Świat” i „Zadania”; dłuższa treść przewija się w środku, zakładki zostają na górze.
+- **Mapa:** napisy („Do celu”, nazwy budynków i krain) omijają znaczniki i siebie nawzajem. W poziomie zakładki stoją nad oknem na całą szerokość zamiast ściskać się w wąskiej kolumnie.
+
+---
+
 ## v84.5 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem ✅
 
 **Data:** 2026-12-24
