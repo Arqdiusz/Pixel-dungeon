@@ -350,6 +350,11 @@ wersji w pamięci podręcznej. Przed każdym commitem z wdrożeniem uruchom `pyt
 
 Dawne klucze `giermekMotyw`, `giermekUklad`, `giermek-zoom`, `giermek-windowed` są przy każdym odczycie przenoszone do `giermekUstawienia` i usuwane (mapa `STARE` w module). Nowe ustawienie = pole w `DOMYSLNE` i `WAZNE`; nie dodawaj nowych osobnych kluczy. Test: `node tools/test-ustawienia.js`.
 
+## Kursor w walce (v87) — `assets/js/combat/kursor-v87.js`
+- `Kursor87.stan()`: wołane z `rozstaw()` przy każdym `render()`, zwraca opcję pola (`atak`, `szarza`, `idz`, `ja`, `brak` + `powod`) dla dużego przycisku.
+- `rusz(dx, dy)`: joystick i klawisze; `dotknij(x, y)`: stuknięcie w planszę (`init-02.js`), łuk `#luk87`; `zatwierdz()`: Enter / spacja.
+- Pola w zasięgu ruchu i sam marsz: `Ruch39` w `ui-v39.js`. Kolory `--wk-kur-*`, wygląd łuku w `sterowanie-v86.css`.
+
 ## Sterowanie (v86) — `assets/js/ui/sterowanie-v86.js`, `assets/css/sterowanie-v86.css`
 - Przyciski i ich działanie: `specs()` w `ui-v39.js` (zbieranie: `forage-v43.js`). Po każdym `render()` nowy moduł tylko je rozstawia.
 - `#pas86` (belka podręczna): `.fl86` poty i rozwinięte flaszki (`Mikstury53.pij`, przebudowa tylko po zmianie stanu), `.pr86` obóz i ekwipunek albo koń w walce, cofanie.

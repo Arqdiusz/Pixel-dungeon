@@ -1,3 +1,4 @@
+v87.0 — Kursor w walce i opcje pola po dotknięciu
 v86.1 — Joystick w środku krzyżaka
 v86.0 — Nowy układ sterowania: belka podręczna, krzyżak i duży przycisk głównej akcji
 v85.0 — Wyraźne przejścia między krainami

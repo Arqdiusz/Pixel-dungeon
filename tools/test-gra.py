@@ -342,9 +342,9 @@ def run():
                     "round: S.combat.round, logs: S.messages.length })"
                 )
                 belka = f.evaluate(
-                    "({ noz: !!document.querySelector('#act39 [data-m=\"3\"] use[href=\"#ic-noz\"]'), oboz: !!document.querySelector('#pas86 use[href=\"#ic-camp\"]') })"
+                    "({ noz: !!document.querySelector('#act39 [data-m=\"3\"] use[href=\"#ic-noz\"]'), oboz: !!document.querySelector('#pas86 use[href=\"#ic-camp\"]'), sakwa: !!document.querySelector('#pas86 [aria-label=Ekwipunek]') })"
                 )
-                check(belka == {"noz": True, "oboz": False}, f"Sterowanie: w walce nóż jest przy ciosach, a obozu nie ma ({belka})")
+                check(belka == {"noz": True, "oboz": False, "sakwa": True}, f"Sterowanie: w walce nóż jest przy ciosach, a obozu nie ma ({belka})")
                 hp0 = f.evaluate("(() => { const h = hero().hp; hero().hp = 5; Mikstury53.P().hp.l = 1; render(); return h; })()")
                 f.click("#pas86 .poty86")
                 f.click("#pas86 [data-f='hp']")
@@ -374,6 +374,25 @@ def run():
                 check(
                     after2["round"] == r0 + 1 and after2["hp"] > 0,
                     f"Walka: „Obrona” kończy turę (runda {r0} → {after2['round']})",
+                )
+                # Kursor w walce (v87): strzałka przesuwa kwadrat, nie bohatera; duży przycisk zależy od pola; dotyk rozwija łuk
+                kursor = f.evaluate(
+                    """(() => { const w = {}, a = hero(), e = map().enemies.find((e) => e.id === 'test6'), g = () => $('act39').querySelector('[data-m=g]').getAttribute('aria-label').split(/[,:]/)[0];
+                      e.x = a.x; e.y = a.y; for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) if (!blocked(a.x + dx, a.y + dy) && !occupied(a.x + dx, a.y + dy)) { e.x = a.x + dx; e.y = a.y + dy; break; }
+                      render(); const x0 = a.x, y0 = a.y; w.start = g(); w.naWrogu = Kursor87.pole.x === e.x && Kursor87.pole.y === e.y;
+                      Kursor87.rusz(a.x - e.x, a.y - e.y); w.ja = g(); w.mocny = $('act39').querySelector('[data-m="1"]').disabled;
+                      const stuk = (x, y) => { const r = $('world').getBoundingClientRect(); Kursor87.dotknij(r.left + ((x + .5) * T - cam.x) * cam.scale, r.top + ((y + .5) * T - cam.y) * cam.scale); };
+                      stuk(e.x, e.y); w.lukWrog = [...document.querySelectorAll('#luk87 small')].map((b) => b.textContent).join();
+                      const p = [...Ruch39.reachable().keys()][0].split(',').map(Number); stuk(...p); w.pole = g(); w.lukPole = [...document.querySelectorAll('#luk87 small')].map((b) => b.textContent).join();
+                      w.stoi = a.x === x0 && a.y === y0; w.cel = p.join(); return w; })()"""
+                )
+                f.press("body", "Enter")
+                wait_idle(page, f)
+                kursor["doszedl"] = f.evaluate("hero().x + ',' + hero().y") == kursor.pop("cel")
+                check(
+                    kursor["start"] in ("Zwykły atak", "Cios z siodła") and kursor["naWrogu"] and kursor["ja"] == "Brak opcji" and kursor["mocny"]
+                    and "cios" in kursor["lukWrog"] and kursor["pole"] == "Idź na wskazane pole" and kursor["lukPole"] == "idź" and kursor["stoi"] and kursor["doszedl"],
+                    f"Walka: kursor, opcje zależne od pola i łuk po dotknięciu ({kursor})",
                 )
                 f.evaluate(
                     "map().enemies = map().enemies.filter(e => e.id !== 'test6'); "
@@ -430,7 +449,7 @@ def run():
                 """(() => { const g = $('act39'), l = (m) => g.querySelector(`[data-m="${m}"]`)?.textContent.trim();
                   return { glowny: g.querySelector('[data-m=g]').getAttribute('aria-label'), kon: [1, 2, 3, 4].map(l),
                     belka: [...document.querySelectorAll('#pas86 button')].map((b) => b.querySelector('small')?.textContent),
-                    sakwa: !!document.querySelector('#head39 #menu39') && !$('menu39').hidden, opcje: !!document.querySelector('#view #opt47') }; })()"""
+                    sakwa: $('menu39').getAttribute('aria-label') === 'Opcje', opcje: ($('menu39').click(), !!document.querySelector('dialog[open] .opt47sec')) }; })()"""
             )
             check(miejsca["glowny"] == "Rozmowa", f"Sterowanie: przy kowalu główna akcja to rozmowa ({miejsca['glowny']})")
             check(
@@ -438,7 +457,8 @@ def run():
                 and miejsca["belka"] == ["obóz", "ekwipunek", "cofnij"],
                 f"Sterowanie: poza walką komendy dla konia, na belce obóz i ekwipunek ({miejsca['kon']}, {miejsca['belka']})",
             )
-            check(miejsca["sakwa"] and miejsca["opcje"], "Sterowanie: sakwa w nagłówku, Opcje na planszy")
+            f.evaluate("closeDialog()")
+            check(miejsca["sakwa"] and miejsca["opcje"], "Sterowanie: w nagłówku Opcje zamiast Ekwipunku")
             f.evaluate(
                 "window.npc86 = map().npcs; map().npcs = []; window.fg86 = S.forage; S.forage = null; render();"
             )
