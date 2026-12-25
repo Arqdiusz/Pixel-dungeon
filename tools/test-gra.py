@@ -845,13 +845,15 @@ def run():
                   await new Promise((r) => setTimeout(r, 1500));
                   w.gwizd = (d0 >= 2) + ' ' + (Math.abs(h().x - a.x) + Math.abs(h().y - a.y) <= 1) + ' ' + Kon88.idzie();
                   toggleMount(); w.bezSil = a.mounted;
+                  a.sta = 1; S.p.zmeczony88 = false; const m0 = S.minutes, x0 = a.x; move(-1, 0); const m1 = S.minutes, x1 = a.x; move(-1, 0);
+                  w.wolno = (m1 - m0) + ' ' + (x1 - x0) + ' ' + (a.x - x1);
                   S = JSON.parse(kopia); target = null; render();
                   return w;
                 })()"""
             )
             check(
-                kon88 == {"raz": "18 8", "dwa": 6, "trzy": 6, "moze": True, "zsiadl": "true 1 true", "zaMna": True, "zostal": True, "gwizd": "true true true", "bezSil": False},
-                f"Koń: 2 ciosy z siodła, chodzi za giermkiem, Zostań, gwizd, bez energii nie wsiądziesz ({kon88})",
+                kon88 == {"raz": "18 8", "dwa": 6, "trzy": 6, "moze": True, "zsiadl": "true 1 true", "zaMna": True, "zostal": True, "gwizd": "true true true", "bezSil": False, "wolno": "2 -1 0"},
+                f"Koń: 2 ciosy z siodła, chodzi za giermkiem, Zostań, gwizd, bez energii nie wsiądziesz, zmęczony idzie wolniej ({kon88})",
             )
 
             # 9i. Gniewosz: „Stare graty”, dopasowanie za żelazo, „Prawdziwa robota” i poziom 2 (kowal-v70.js)

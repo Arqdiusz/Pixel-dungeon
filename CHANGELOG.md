@@ -5,6 +5,15 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v88.1 — Zmęczony giermek idzie wolniej ✅
+
+**Data:** 2026-12-25
+
+- Gdy stamina spadnie do 1, giermek pieszo idzie o połowę wolniej: krok trwa 2 minuty zamiast 1, trzymany kierunek przesuwa go co drugi takt, a animacja kroku jest dwa razy dłuższa. Przy pierwszym takim kroku kronika podpowiada, by odpocząć albo wsiąść na konia. W siodle i w walce bez zmian.
+- Kod: `zmeczony()`, `ZMECZONY_STA`, `S.p.zmeczony88` w `travel-v36.js`; sprawdzenie w teście konia w `tools/test-gra.py`.
+
+---
+
 ## v88.0 — Koń idzie za giermkiem, dwa ciosy z siodła ✅
 
 **Data:** 2026-12-25

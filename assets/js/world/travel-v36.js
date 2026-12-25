@@ -322,6 +322,11 @@
       hero().sta = Math.min(total('sta'), hero().sta + cfg.rideRegen);
     }
   }
+  // v88.1 (Arek 25.12): giermek ze staminą 1 idzie pieszo o połowę wolniej: krok trwa 2 minuty,
+  // a trzymany kierunek i animacja kroku są dwa razy wolniejsze. W walce i w siodle bez zmian.
+  const ZMECZONY_STA = 1;
+  let ostatniZmeczony = 0;
+  const zmeczony = () => !!S && !mounted() && !fighting() && hero().sta <= ZMECZONY_STA;
   move = function (dx, dy) {
     if (tutorialLock() && !$('dialog').open) {
       tutorialPrompt32();
@@ -334,6 +339,14 @@
       budget();
       return old.step(dx, dy);
     }
+    const wolno = zmeczony();
+    if (wolno) {
+      const t = performance.now();
+      if (t - ostatniZmeczony < 300) return; // trzymany kierunek: co drugi takt
+      ostatniZmeczony = t;
+      if (!S.p.zmeczony88) log('Opadasz z sił: pieszo idziesz o połowę wolniej. Odpocznij albo wsiądź na konia.', 'enemy');
+    }
+    S.p.zmeczony88 = wolno;
     const a = hero(),
       h = S.p.horse,
       riding = a.mounted,
@@ -360,6 +373,11 @@
         }
         old.step(dx, dy);
         moved++;
+        if (wolno && !fighting() && S.map === origin) {
+          const m = motions.get('actor');
+          if (m) m.duration *= 2;
+          old.time(1); // druga minuta kroku (addTime w trakcie podróży liczy tylko pierwszą)
+        }
         if (S.map !== origin || fighting() || busy || $('dialog').open || S.scene || S.outcome) {
           calm();
           break;
