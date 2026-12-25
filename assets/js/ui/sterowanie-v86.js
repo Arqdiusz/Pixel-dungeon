@@ -2,7 +2,7 @@
  *
  * Trzy części pod oknem gry (w poziomie: krzyżak po lewej, reszta po prawej):
  *  - belka #pas86, menu podręczne: w walce poty (stuknięcie rozwija flaszki) i koń, poza walką obóz i ekwipunek; po prawej zawsze „cofnij”;
- *  - krzyżak #pad w jednej oprawie, strefy dotyku większe niż ramiona;
+ *  - krzyżak #pad: podstawa w kształcie krzyża i cztery osobne przyciski;
  *  - #act39: duży okrągły medalion głównej akcji, po lewej na łuku trzy okrągłe przyciski, czwarty wpasowany w wycięcie na dole po prawej.
  * Medalion: w walce cios, poza walką to, co jest obok (rozmowa, zbierz, kup, poluj), a gdy nic, „czekaj”.
  * Miejsca (data-m) w walce: na łuku 1 mocny / szarża, 2 zamach, 3 broń podręczna; w wycięciu 4 obrona.
@@ -136,7 +136,11 @@
   // Kąty na łuku (180° = dokładnie w lewo) zależnie od tego, ile przycisków na nim stoi.
   const KATY = [[], [180], [201, 159], [223, 180, 137]];
   const obokKogos = () => { const a = hero(); return (map().npcs || []).some((n) => Math.abs(n.x - a.x) + Math.abs(n.y - a.y) <= 1); };
-  const koszt = (b, n) => b.insertAdjacentHTML('beforeend', `<span class="ko86">${n}<i> staminy</i></span>`);
+// Plakietka „obrażenia/koszt staminy”, np. 12–15/20.
+  const koszt = (b, zakres, sta) => {
+    b.insertAdjacentHTML('beforeend', `<span class="ko86">${zakres.join('–')}/${sta}</span>`);
+    b.setAttribute('aria-label', `${b.getAttribute('aria-label')}, obrażenia ${zakres.join('–')}, koszt staminy ${sta}`);
+  };
   function rozstaw() {
     const walka = fighting(), konno = mounted(), lista = [...grid.children];
     grid.classList.remove('cols4', 'cols5');
@@ -165,16 +169,16 @@
     });
     if (walka) {
       const mocny = grid.querySelector('[data-m="1"]');
-      if (mocny && !mocny.querySelector('.lock39')) koszt(mocny, konno ? 6 : attackCost(1));
+      if (mocny && !mocny.querySelector('.lock39')) koszt(mocny, damage(1), konno ? 6 : attackCost(1));
       const zam = grid.querySelector('[data-m="2"]');
-      if (zam && !konno && !zam.querySelector('.lock39')) koszt(zam, attackCost(2));
-      if (noz) koszt(noz, Okazja60.bron().sta);
+      if (zam && !konno && !zam.querySelector('.lock39')) koszt(zam, damage(2), attackCost(2));
+      if (noz) koszt(noz, Okazja60.zakres(), Okazja60.bron().sta);
     }
     if (glowny) {
       glowny.dataset.m = 'g';
       glowny.classList.add('gl86');
       glowny.insertAdjacentHTML('afterbegin', MEDALION);
-      if (walka) koszt(glowny, attackCost(0));
+      if (walka) koszt(glowny, damage(0), attackCost(0));
     }
   }
   Hooks.wrap('render', function (next, ...args) {
