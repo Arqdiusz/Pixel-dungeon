@@ -781,13 +781,13 @@ html.ciemny{color-scheme:dark;
 /* v84: wiatr i ptaki nad planszą (wiatr-v84.js, Kolor('--wi-…')). Grafika świata, wartość ciemna = jasna. */
 --wi-ptak:#2b2622;--wi-ptak-cien:rgba(20,34,18,.22);--wi-smuga:rgba(255,252,230,.38);--wi-lisc1:#7bbb52;--wi-lisc2:#c9a03a;--wi-lisc3:#9dd066;
 /* v85: przejścia między krainami (przejscia-v85.js, Kolor('--px-…')). Grafika świata, wartość ciemna = jasna. */
---px-swiatlo:#fff0b8;--px-swiatlo-zamk:#a9a79c;--px-mgla:#eef0e4;--px-strzalka:#fff8dc;--px-strzalka-cien:#5a3b1e;--px-cien:rgba(0,0,0,.22);--px-drewno:#6b4a2e;--px-drewno-jasne:#8a5f3a;--px-szlaban:#e9e1cb;--px-szlaban2:#b8433a;
+--px-swiatlo:#fff0b8;--px-swiatlo-zamk:#a9a79c;--px-strzalka:#fff8dc;--px-strzalka-cien:#5a3b1e;--px-cien:rgba(0,0,0,.22);--px-drewno:#6b4a2e;--px-drewno-jasne:#8a5f3a;--px-szlaban:#e9e1cb;--px-szlaban2:#b8433a;
 }
 html.ciemny{
 /* v84: wiatr i ptaki nad planszą (wiatr-v84.js, Kolor('--wi-…')). Grafika świata, wartość ciemna = jasna. */
 --wi-ptak:#2b2622;--wi-ptak-cien:rgba(20,34,18,.22);--wi-smuga:rgba(255,252,230,.38);--wi-lisc1:#7bbb52;--wi-lisc2:#c9a03a;--wi-lisc3:#9dd066;
 /* v85: przejścia między krainami (przejscia-v85.js, Kolor('--px-…')). Grafika świata, wartość ciemna = jasna. */
---px-swiatlo:#fff0b8;--px-swiatlo-zamk:#a9a79c;--px-mgla:#eef0e4;--px-strzalka:#fff8dc;--px-strzalka-cien:#5a3b1e;--px-cien:rgba(0,0,0,.22);--px-drewno:#6b4a2e;--px-drewno-jasne:#8a5f3a;--px-szlaban:#e9e1cb;--px-szlaban2:#b8433a;
+--px-swiatlo:#fff0b8;--px-swiatlo-zamk:#a9a79c;--px-strzalka:#fff8dc;--px-strzalka-cien:#5a3b1e;--px-cien:rgba(0,0,0,.22);--px-drewno:#6b4a2e;--px-drewno-jasne:#8a5f3a;--px-szlaban:#e9e1cb;--px-szlaban2:#b8433a;
 /* v77: walka (walka-v77.js, Kolor('--wk-…')): napisy, błyski i paski na planszy. Grafika świata, wartość ciemna = jasna. */
 --wk-zadane:#fff0a9;--wk-otrzymane:#ff8a72;--wk-pudlo:#b9d4e6;--wk-parowanie:#cdb8ff;--wk-unik:#8fe8e0;--wk-leczenie:#a9efb3;
 --wk-obrys:#140d08;--wk-blysk:#ffffff;--wk-iskra:#ffe08a;--wk-kurz:#d9c9a0;--wk-tlo:#140d08e6;--wk-tekst:#f3ead0;--wk-szczegol:#eadfc4;

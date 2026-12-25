@@ -1,9 +1,9 @@
-/* v85: przejścia między krainami: poświata na drodze i delikatne strzałki ku wyjściu (bez drogowskazu,
-   nazwę krainy pokazuje dotknięcie pola). Rysuje render-1.js (draw), kolory z theme.css (--px-…).
-   Warianty do oceny Arka (design/przejscia/): 'prog', 'blask', 'oddech', 'mgla'. W grze: WARIANT. */
+/* v85: przejścia między krainami: droga jaśnieje aż do krawędzi mapy, na niej trzy blade strzałki ku wyjściu
+   (bez drogowskazu, nazwę krainy pokazuje dotknięcie pola). Zamknięte: szara poświata i szlaban.
+   Rysuje render-1.js (draw), kolory z theme.css (--px-…). Pozostałe warianty: design/przejscia/. */
 (() => {
   const P = 4; // „piksel” poświaty, jak w malowaniu terenu
-  const Przejscia85 = (window.Przejscia85 = { WARIANT: 'prog', opis, maluj, rysuj, blisko });
+  window.Przejscia85 = { rysuj, blisko };
   const kol = (n) => Kolor('--px-' + n);
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const gladko = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
@@ -29,30 +29,25 @@
   }
 
   // Siła światła: u = odległość od środka pola wyjścia (dodatnia na zewnątrz), v = odległość od osi drogi.
-  const SILA = {
-    prog: (u, v, o) => {
-      const bok = 1 - gladko((Math.abs(v) - o.pol + 8) / 22);
-      return bok * (0.62 * Math.exp(-(u * u) / 220) + 0.3 * Math.exp(-(u * u) / 1700));
-    },
-    blask: (u, v, o) => Math.pow(clamp((u + 92) / 140), 1.9) * 0.88 * (1 - gladko((Math.abs(v) - o.pol * (0.72 + 0.28 * clamp((u + 92) / 140)) + 6) / 26)),
-    oddech: (u, v, o) => 0.72 * Math.exp(-(u * u) / 900 - Math.pow(Math.abs(v) / (o.pol + 8), 4)),
-    mgla: (u, v, o) => clamp(Math.pow(clamp((u + 74) / 122), 1.5) * (0.72 + 0.4 * szum(Math.round(u / 12), Math.round(v / 8)))) * 0.9 * (1 - gladko((Math.abs(v) - o.pol) / 30)),
-  };
+  function sila(u, v, o) {
+    const w = clamp((u + 92) / 140); // 0 trzy pola przed wyjściem, 1 na krawędzi mapy
+    return 0.88 * Math.pow(w, 1.9) * (1 - gladko((Math.abs(v) - o.pol * (0.72 + 0.28 * w) + 6) / 26));
+  }
 
   const PAM = new Map();
-  function poswiata(o, w) {
-    const klucz = [w, o.dx, o.dy, o.x, o.y, o.srodek, o.pol, o.zamk, o.pusto.length].join();
+  function poswiata(o) {
+    const klucz = [o.dx, o.dy, o.x, o.y, o.srodek, o.pol, o.zamk, o.pusto.length].join();
     let cv = PAM.get(klucz);
     if (cv) return cv;
     cv = document.createElement('canvas');
     cv.width = cv.height = 288; // 9×9 pól wokół wyjścia
     const g = cv.getContext('2d'), x0 = o.x - 144, y0 = o.y - 144, pusto = new Set(o.pusto);
-    g.fillStyle = kol(o.zamk ? 'swiatlo-zamk' : w === 'mgla' ? 'mgla' : 'swiatlo');
+    g.fillStyle = kol(o.zamk ? 'swiatlo-zamk' : 'swiatlo');
     for (let y = 0; y < 288; y += P) for (let x = 0; x < 288; x += P) {
       const X = x0 + x + P / 2, Y = y0 + y + P / 2;
       if (pusto.has(Math.floor(X / T) + ',' + Math.floor(Y / T))) continue;
       const u = o.dx ? (X - o.x) * o.dx : (Y - o.y) * o.dy, v = (o.dx ? Y : X) - o.srodek;
-      const s = Math.round((SILA[w](u, v, o) + (szum(X, Y) - 0.5) * 0.035) * 24) / 24;
+      const s = Math.round((sila(u, v, o) + (szum(X, Y) - 0.5) * 0.035) * 24) / 24;
       if (s <= 0) continue;
       g.globalAlpha = Math.min(1, s);
       g.fillRect(x, y, P, P);
@@ -98,35 +93,14 @@
     }
   }
 
-  function maluj(c, o, w, t) {
-    const obraz = poswiata(o, w), waska = o.pol < 24;
+  function rysuj(c, m, e) {
+    const o = opis(e, m);
     c.save();
     c.imageSmoothingEnabled = false;
-    c.globalAlpha = w === 'oddech' && !o.zamk ? 0.72 + 0.28 * Math.sin((t / 3600) * Math.PI * 2) : 1;
-    c.drawImage(obraz, o.x - 144, o.y - 144);
-    c.globalAlpha = 1;
-    if (o.zamk) { slupki(c, o); szlaban(c, o); c.restore(); return; }
-    if (w === 'prog') {
-      for (const v of waska ? [0] : [-20, 0, 20]) strzalka(c, o, 0, v, 2, 0.8);
-      slupki(c, o);
-    } else if (w === 'blask') {
-      [-34, -14, 6].forEach((u, i) => strzalka(c, o, u, 0, 3, 0.35 + i * 0.22));
-    } else if (w === 'oddech') {
-      // iskierki płyną powoli ku wyjściu
-      c.fillStyle = kol('strzalka');
-      for (let i = 0; i < 9; i++) {
-        const f = (t / 4200 + szum(i, 3)) % 1, u = -44 + f * 62, v = (szum(i, 7) - 0.5) * 2 * (o.pol - 4);
-        c.globalAlpha = Math.sin(f * Math.PI) * 0.9;
-        c.fillRect(Math.round(o.dx ? o.x + o.dx * u : o.srodek + v), Math.round(o.dx ? o.srodek + v : o.y + o.dy * u), 2, 2);
-      }
-    } else if (w === 'mgla') {
-      for (const u of [-26, -10]) strzalka(c, o, u, 0, 2, 0.6);
-    }
+    c.drawImage(poswiata(o), o.x - 144, o.y - 144);
+    if (o.zamk) { slupki(c, o); szlaban(c, o); }
+    else [-34, -14, 6].forEach((u, i) => strzalka(c, o, u, 0, 3, 0.35 + i * 0.22));
     c.restore();
-  }
-
-  function rysuj(c, m, e) {
-    maluj(c, opis(e, m), Przejscia85.WARIANT, performance.now());
   }
 
   // Ile pól od najbliższego przejścia; NPC i wrogowie trzymają się dalej (ruch-v59.js).
