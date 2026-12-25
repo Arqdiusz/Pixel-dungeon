@@ -5,6 +5,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v85.0 — Wyraźne przejścia między krainami ✅
+
+**Data:** 2026-12-25
+
+- **Mapa:** wyjście do innej krainy to droga, która jaśnieje aż do krawędzi mapy, z trzema bladymi strzałkami. Bez drogowskazu, nazwę krainy pokazuje dotknięcie pola. Zamknięte przejście ma szarą poświatę i szlaban. Projekt z czterema wariantami, Arek wybrał B „Blask od krawędzi”: `design/przejscia/index.html`.
+- **Koń przy wozie Wojciecha:** zamiast kilku prostokątów zaprojektowany gniady koń, ten sam co na trakcie (`Ludziki.kon`).
+- **Postacie przy przejściach:** NPC i wrogowie spacerują co najmniej 5 pól od przejść, a kto stoi bliżej, może tylko odejść. Przechodzień z Brzezin zawraca przed końcem drogi.
+- Kod: `przejscia-v85.js` (`Przejscia85.rysuj`, `blisko`), `ruch-v59.js` (`OD_PRZEJSCIA`), `kraina-v58.js` (`h`), `village-v41.js` (`V41.strefa`, trasa przechodnia), kolory `--px-…` w `theme.css`.
+
+---
+
 ## v84.6 — Okno Mapa w jednym rozmiarze, napisy się nie nakładają, krzyżyk szuflady działa ✅
 
 **Data:** 2026-12-25
