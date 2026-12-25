@@ -15,6 +15,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - Przed krokiem widać drogę, liczbę ruchów i ostrzeżenie „wróg uderzy”, gdy odejście odsłania bohatera.
 - Na początku tury i po ruchu kursor sam staje na wrogu w zasięgu. Zasady walki bez zmian, lekcja „Zamach” też.
 - **Oddech od krawędzi:** cały ekran gry (nagłówek, plansza, przyciski) ma margines po 5% szerokości z lewej i prawej oraz więcej miejsca u góry i u dołu; w poziomie po 3,5%.
+- **Ekwipunek tylko na belce:** przycisk w prawym górnym rogu zniknął. W walce na belce jest mała „sakwa”, żeby dało się zmienić sprzęt.
 - Kod: `kursor-v87.js` (`Kursor87`), `Ruch39` w `ui-v39.js`, przycisk w `sterowanie-v86.js`, kolory `--wk-kur-*`. Test w `test-gra.py` (66).
 
 ---

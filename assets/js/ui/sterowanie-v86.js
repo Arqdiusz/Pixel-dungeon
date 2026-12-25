@@ -1,7 +1,7 @@
 /* sterowanie-v86.js — nowy układ sterowania (v86.0, układ A z projektu 25.12, w stylu SVG „Złota kuta”).
  *
  * Trzy części pod oknem gry (w poziomie: krzyżak po lewej, reszta po prawej):
- *  - belka #pas86, menu podręczne: w walce poty (stuknięcie rozwija flaszki) i koń, poza walką obóz i ekwipunek; po prawej zawsze „cofnij”;
+ *  - belka #pas86, menu podręczne: w walce poty (stuknięcie rozwija flaszki) i koń, poza walką obóz i duży ekwipunek, w walce mała sakwa; po prawej zawsze „cofnij”;
  *  - krzyżak #pad: cztery osobne przyciski, pośrodku romb jako gałka joysticka (v86.1), skośne linie dzielą kierunki;
  *  - #act39: duży okrągły medalion głównej akcji, po lewej na łuku trzy okrągłe przyciski, czwarty wpasowany w wycięcie na dole po prawej.
  * Medalion: w walce cios, poza walką to, co jest obok (rozmowa, zbierz, kup, poluj), a gdy nic, „czekaj”.
@@ -162,7 +162,8 @@
   }
 
   function ekwipunek() {
-    const b = mk('button', 'a39 ekw86', icon('bag') + '<small>ekwipunek</small>');
+    // W walce mały przycisk „sakwa”, bo obok stoją poty, koń i cofanie; innego wejścia do Ekwipunku na ekranie nie ma.
+    const walka = fighting(), b = mk('button', walka ? 'a39' : 'a39 ekw86', icon('bag') + `<small>${walka ? 'sakwa' : 'ekwipunek'}</small>`);
     b.type = 'button';
     b.setAttribute('aria-label', 'Ekwipunek');
     b.dataset.help = 'Ekwipunek\nStrój, oręż, sakwa i juki. Zakładki: Postać, Ekwipunek, Koń.';
@@ -219,7 +220,7 @@
     const cof = wez('undo'), czekaj = wez('wait'), noz = wez('noz');
     const kon = wez('mount', 'dismount', 'whistle'), oboz = wez('camp');
     wez('pot')?.remove();
-    const naBelke = [oboz, !walka && ekwipunek(), walka && kon, cof].filter(Boolean);
+    const naBelke = [oboz, ekwipunek(), walka && kon, cof].filter(Boolean);
     naBelke.forEach((b) => b.remove());
     prawa.replaceChildren(...naBelke);
     let glowny;

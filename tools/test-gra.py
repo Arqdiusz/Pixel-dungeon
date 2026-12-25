@@ -342,9 +342,9 @@ def run():
                     "round: S.combat.round, logs: S.messages.length })"
                 )
                 belka = f.evaluate(
-                    "({ noz: !!document.querySelector('#act39 [data-m=\"3\"] use[href=\"#ic-noz\"]'), oboz: !!document.querySelector('#pas86 use[href=\"#ic-camp\"]') })"
+                    "({ noz: !!document.querySelector('#act39 [data-m=\"3\"] use[href=\"#ic-noz\"]'), oboz: !!document.querySelector('#pas86 use[href=\"#ic-camp\"]'), sakwa: !!document.querySelector('#pas86 [aria-label=Ekwipunek]') })"
                 )
-                check(belka == {"noz": True, "oboz": False}, f"Sterowanie: w walce nóż jest przy ciosach, a obozu nie ma ({belka})")
+                check(belka == {"noz": True, "oboz": False, "sakwa": True}, f"Sterowanie: w walce nóż jest przy ciosach, a obozu nie ma ({belka})")
                 hp0 = f.evaluate("(() => { const h = hero().hp; hero().hp = 5; Mikstury53.P().hp.l = 1; render(); return h; })()")
                 f.click("#pas86 .poty86")
                 f.click("#pas86 [data-f='hp']")
@@ -449,7 +449,7 @@ def run():
                 """(() => { const g = $('act39'), l = (m) => g.querySelector(`[data-m="${m}"]`)?.textContent.trim();
                   return { glowny: g.querySelector('[data-m=g]').getAttribute('aria-label'), kon: [1, 2, 3, 4].map(l),
                     belka: [...document.querySelectorAll('#pas86 button')].map((b) => b.querySelector('small')?.textContent),
-                    sakwa: !!document.querySelector('#head39 #menu39') && !$('menu39').hidden, opcje: !!document.querySelector('#view #opt47') }; })()"""
+                    sakwa: !$('menu39').offsetParent, opcje: !!document.querySelector('#view #opt47') }; })()"""
             )
             check(miejsca["glowny"] == "Rozmowa", f"Sterowanie: przy kowalu główna akcja to rozmowa ({miejsca['glowny']})")
             check(
@@ -457,7 +457,7 @@ def run():
                 and miejsca["belka"] == ["obóz", "ekwipunek", "cofnij"],
                 f"Sterowanie: poza walką komendy dla konia, na belce obóz i ekwipunek ({miejsca['kon']}, {miejsca['belka']})",
             )
-            check(miejsca["sakwa"] and miejsca["opcje"], "Sterowanie: sakwa w nagłówku, Opcje na planszy")
+            check(miejsca["sakwa"] and miejsca["opcje"], "Sterowanie: bez Ekwipunku w nagłówku, Opcje na planszy")
             f.evaluate(
                 "window.npc86 = map().npcs; map().npcs = []; window.fg86 = S.forage; S.forage = null; render();"
             )
