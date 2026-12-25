@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v85.0 — Wyraźne przejścia między krainami ✅
+
+**Data:** 2026-12-25
+
+- **Mapa:** wyjście do innej krainy widać z daleka: jasna poświata ścieżki narasta ku krawędzi mapy, na ziemi leżą strzałki w stronę wyjścia, po bokach przejścia stoją dwa słupki, a krok przed nim drogowskaz z nazwą krainy (deska-strzałka, rysowana nad dachami i drzewami, żeby jej nic nie zasłaniało).
+- **Zamknięte przejście:** szara poświata, szlaban w poprzek i dopisek „(zamknięte)” na desce.
+- Kod: `assets/js/world/przejscia-v85.js` (`Przejscia85.rysuj` w `draw()` zamiast dawnej plamy i tabliczki, `Przejscia85.tablice` na końcu klatki), kolory `--px-…` w `theme.css`.
+
+---
+
 ## v84.6 — Okno Mapa w jednym rozmiarze, napisy się nie nakładają, krzyżyk szuflady działa ✅
 
 **Data:** 2026-12-25

@@ -218,6 +218,7 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 | Pełny ekran v38 | `assets/js/ui/fullscreen-v38.js` | `#fsNote` na ekranie startowym (przełącznik „W oknie”, `Ustawienia.wOknie`), `updateTitleFullscreen` → odświeża notkę; pełny ekran w fazie capture kliknięcia Kontynuuj / Nowa gra |
 | Panel DEV v38 | `assets/js/core/dev-v38.js` | `panel('dev')` + wpis w `panel('menu')`, klawisz `; generowanie wrogów, leczenie, przerwanie walki, czyszczenie mapy |
 | Układ v38 | `assets/js/ui/layout-v38.js` | `camera` (bohater na środku obszaru nad kroniką; karta wroga go nie przesuwa; zoom gracza `ZOOMS` 12/18/26 pól, `Ustawienia.zoom`, przycisk `#zoom38`, klawisz Z), `hit` (przeliczenie dotyku na współrzędne okna `#view`), `positionLog` (wyłączone), ResizeObserver na `#view` |
+| Przejścia v85 | `assets/js/world/przejscia-v85.js` | wyjścia z krainy: poświata ku krawędzi, strzałki, słupki, szlaban dla zamkniętych (`Przejscia85.rysuj` w `draw()`), drogowskazy z nazwą na końcu klatki (`Przejscia85.tablice`), kolory `--px-…` |
 | Dotyk v84 | `assets/js/ui/dotyk-v84.js` | szczypanie dwoma palcami na `#view` (faza przechwytywania, `Zoom38.ciagle` w czasie gestu, `Zoom38.set` po puszczeniu; w walce tylko przełącza), kółko myszy, `gesturestart` dla Safari; blokada powiększania strony i zaznaczania tekstu w `ui-v40.css` i `viewport.css` |
 
 ## API survival-v37.js (globalne)

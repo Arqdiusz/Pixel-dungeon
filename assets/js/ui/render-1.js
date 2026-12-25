@@ -324,10 +324,8 @@ function draw() {
           if (!blocked(x, y) && visible(e, { x, y }))
             rect(c, x * T + 1, y * T + 1, 30, 30, '#f5c65a30');
   for (let e of m.exits) {
-    for (const p of exitCells33(e, m))
-      rect(c, p.x * T + 1, p.y * T + 1, T - 2, T - 2, e.locked ? '#a0a08855' : '#e6c77766');
-    rect(c, e.x * T + 15, e.y * T + 7, 3, 25, '#70502c');
-    rect(c, e.x * T + 3, e.y * T + 7, 27, 10, e.locked ? '#8e8d7b' : '#dfbf71');
+    // v85: poświata, strzałki, słupki i drogowskaz z nazwą (przejscia-v85.js)
+    Przejscia85.rysuj(c, m, e);
     hits.push({ x: e.x * T, y: e.y * T, text: e.label + '\nWejdź na pole.' });
   }
   let groups = {};
@@ -490,6 +488,7 @@ function draw() {
     }
     c.restore();
   }
+  Przejscia85.tablice(c); // v85: drogowskazy nad dachami i postaciami
   fog32(c);
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (timePhase() === 'Noc') rect(c, 0, 0, VW(), VH(), '#10203f66');

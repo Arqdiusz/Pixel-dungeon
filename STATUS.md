@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v84.6)
+## Status (v85.0)
+v85.0 (`przejscia-v85.js`): wyjścia z krainy widać z daleka: poświata ścieżki ku krawędzi, strzałki na ziemi, dwa słupki i drogowskaz z nazwą krainy nad dachami; zamknięte przejście z szlabanem. Czeka na ocenę Arka (PR).
 v84.6 (`mapa-v64.js`, `karta-v65.css`): okno Mapa o stałej wysokości we wszystkich zakładkach, napisy na mapie omijają znaczniki, krzyżyk szuflady przedmiotu łapie w całości.
 v84.5 (`prolog-v60.js`, `woz-v78.js`): wóz Wojciecha w prologu z dymem i znacznikiem, scenę zaczyna gracz; po pomocy wóz stoi, kupiec zostaje sprzątać (spójne z „Wóz Wojciecha”)
 v84.4 (`dotyk-v84.js`): szczypanie dwoma palcami w oknie gry przybliża planszę (płynnie, po puszczeniu do ×1 albo ×2), kółko myszy też; strona nie powiększa się od szczypania ani dwukliku; tekst nie zaznacza się przy przewijaniu.
