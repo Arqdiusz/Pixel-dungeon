@@ -34,6 +34,7 @@ html,body{background:var(--k-050907-bg)}
 #top #bars .bar:first-child{margin-top:0}
 #view{position:relative;min-height:0;overflow:hidden;background:var(--k-2a4c29-bg);border:1px solid var(--k-b89c6166-ln);border-radius:3px}
 #view #world{position:absolute;inset:0;width:100%;height:100%}
+#view #niebo84{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
 #view #recent{position:absolute!important;left:6px;right:6px;bottom:6px;top:auto;width:auto;max-width:none;transform:none;padding:5px 9px;background:var(--k-0d1a14e8-bg)}
 #view #recentLines{font-size:12px;line-height:1.35}
 #recentLines .line:nth-last-child(n+3){display:none}

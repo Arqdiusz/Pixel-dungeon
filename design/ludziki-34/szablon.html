@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludziki w ujęciu 3/4</title>
+<meta name="claude:search" content="Próba nowych pikselowych postaci na mapę gry RPG: ujęcie trzy czwarte w dwóch wysokościach obok obecnego wyglądu, konie z jeźdźcami, dwanaście rodzajów broni w dłoni oraz nowe sylwetki kobiet z różnymi fryzurami. Plansza wsi z przełącznikiem i chodzące postacie w zbliżeniu.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6d2,#1d1712);--card:light-dark(#fbf6ea,#2a2119);--ink:light-dark(#2c2118,#eee3cf);--mut:light-dark(#6d5c4a,#b3a28a);--line:light-dark(#cbb894,#4a3b2b);--akc:light-dark(#8a2f22,#e0a24a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:14px;max-width:880px}
+h1{font-size:24px;line-height:1.1;margin:0 0 6px}h2{font-size:19px;margin:0 0 2px}p{margin:0 0 10px;color:var(--mut);max-width:65ch}
+section{background:var(--card);border:1px solid var(--line);padding:12px;margin:14px 0}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.prz{display:flex;gap:6px;margin:0 0 10px}.prz button{flex:1;min-height:44px;font:inherit;color:var(--ink);background:none;border:2px solid var(--line);cursor:pointer}
+.prz button[aria-pressed=true]{border-color:var(--akc);color:var(--akc);font-weight:700}.prz button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+figure{margin:0}.cztery figcaption span{font-size:13px;line-height:1.2}figcaption{font-size:14px;margin-top:4px}figcaption b{display:block}figcaption span{color:var(--mut)}
+.pary figcaption{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.pary figcaption b{grid-column:1/-1}
+.kn{display:grid;gap:12px}.kn figcaption{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.kn figcaption b{grid-column:1/-1}
+.cztery{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.cztery figcaption{grid-template-columns:repeat(4,1fr)}
+.dwa figcaption{grid-template-columns:1fr 1fr}
+</style></head><body>
+<h1>Ludziki w ujęciu 3/4</h1>
+<p>Przełącz planszę i porównaj w skali gry. Niżej te same postacie w zbliżeniu, broń w dłoniach i konie.</p>
+<section><div class="prz" id="prz" role="group" aria-label="Wygląd postaci"><button id="w0">Dziś w grze</button><button id="w1">A: 3/4</button><button id="w2">B: 3/4 wyższe</button></div><canvas id="wies" width="1080" height="680"></canvas></section>
+<section><h2>Konie w 3/4</h2><p>Trzy rodzaje koni: dzisiejszy widok z boku, potem 3/4 luzem i z jeźdźcem.</p><div class="kn" id="konie"></div></section>
+<section><h2>Broń w dłoni</h2><p>Każdy jest praworęczny: w marszu w prawo broń trzyma bliższa ręka, a tarcza jest z przodu, w marszu w lewo odwrotnie. Pokazana jest wersja wybrana przełącznikiem u góry.</p><div class="rz pary cztery" id="bron"></div></section>
+<section><h2>Mężczyźni</h2><p>Postać stoi skosem, twarz i stopy pokazują kierunek marszu. A ma dzisiejszą wysokość, B jest o 2 piksele wyższe i ma większą głowę.</p><div class="rz pary" id="oni"></div></section>
+<section><h2>Kobiety: dziś i po zmianie</h2><p>Jasna koszula, gorset, wcięta talia i szeroka spódnica do ziemi. Każda ma własną fryzurę albo chustę.</p><div class="rz pary dwa" id="one"></div></section>
+<section><h2>Widok z każdej strony</h2><p>Kobiety bez ujęcia 3/4: przód, bok i tył. Ta zmiana działa też z dzisiejszymi ludzikami.</p><canvas id="strony" width="1080" height="260"></canvas></section>
+<script>
+{
+/*A*/
+const KOL=/*KOLORY*/,K=n=>KOL[n];
+/*SILNIK*/
+/*NOWE*/
+const D=buduj(K),N=nowe(D,K),KOB={};
+for(const [n,w] of Object.entries(KOBIETY(K)))KOB[n]={...D.L[n],...w};
+/*B*/
+const WIES=new Image();WIES.src='data:image/png;base64,__WIES__';
+const pam=new Map();
+// tryb: 0 = dziś, 1 = A, 2 = B; dir: right|left|down|up
+function klatka(n,tryb,dir,f){
+ const k=[n,tryb,dir,f].join();if(pam.has(k))return pam.get(k);
+ const lewo=dir==='left',l=D.L[n];
+ const kn=n.split('/'),j=D.L[kn[1]];
+ const g=j?(tryb===0?(dir==='up'||dir==='down'?D.konTypFB(kn[0],dir,f<0?0:f,{jezdziec:j}):D.konTyp(kn[0],f<0?0:f,{jezdziec:j,stoi:f<0})):N.kon34(kn[0],f<0?0:f,dir==='up',{jezdziec:j,duzy:tryb===2,stoi:f<0,lewo})):tryb===0?D.person(l,dir==='left'||dir==='right'?'side':dir,f):N.skos(KOB[n]||l,f,dir==='up',tryb===2,{lewo});
+ return zapisz(k,g,lewo)}
+function zapisz(k,g,lewo){const cv=document.createElement('canvas');cv.width=D.W;cv.height=D.H;const q=cv.getContext('2d');
+ g.forEach((w,j)=>w.forEach((c,i)=>{if(c){q.fillStyle=c;q.fillRect(lewo?2*D.CX-i:i,j,1,1)}}));pam.set(k,cv);return cv}
+function rys(c,cv,x,y,s,w=3){c.imageSmoothingEnabled=false;c.fillStyle='rgba(30,20,10,.22)';c.fillRect(x-w*s,y-s,(2*w+1)*s,1.5*s);c.drawImage(cv,Math.round(x-D.CX*s),Math.round(y-D.BASE*s),D.W*s,D.H*s)}
+const ruch=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+// plansza: [kto, x, y, droga w pikselach planszy, tempo, przesunięcie]; pion = chodzi góra–dół
+const LUDZIE=[['ksiadz',110,225,120,22,2],['jagna',330,235,130,26,0],['wytrwaly/giermek',830,250,150,50,5],['hanka',560,225,110,24,9],['straznik',1000,240,0,0,0],['marta',130,305,140,20,4],['kolek',345,310,90,18,3],['bojowy/dobromir',600,335,230,50,1],['zosia',930,310,170,26,3],['bogna',200,382,150,16,8],['brunon',440,390,130,16,7],['pniak',860,385,220,28,6]];
+let tryb=1;
+function plansza(t){const c=document.getElementById('wies').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(WIES,0,0,1080,680);
+ for(const [n,x0,y,d,v,p] of [...LUDZIE].sort((a,b)=>a[2]-b[2])){const kon=n.includes('/');let x=x0,dir=p%2?'left':'right',f=kon?-1:0;
+  if(d){const cykl=2*(d/v+2),q=(t+p)%cykl,wr=q>=cykl/2,u=(wr?q-cykl/2:q)*v,idzie=u<d;x=x0-d/2+(wr?d-Math.min(u,d):Math.min(u,d));dir=wr?'left':'right';if(idzie)f=Math.floor(t*(kon?9:7)+p)%4;else if(p%3===0)dir='up'}
+  rys(c,klatka(n,tryb,dir,f),x,y,8,kon?6:3)}}
+const S=4;
+function karta(id,n,pola,opis,podp,kw=76,wys=112){const f=document.createElement('figure'),cv=document.createElement('canvas');cv.width=pola.length*kw;cv.height=wys;f.append(cv);const o=document.createElement('figcaption');const b=document.createElement('b');b.textContent=n;o.append(b);for(const p of podp){const s=document.createElement('span');s.textContent=p;o.append(s)}f.append(o);
+ if(opis){const s=document.createElement('span');s.style.gridColumn='1/-1';s.textContent=opis;b.after(s)}
+ document.getElementById(id).append(f);KARTY.push([cv.getContext('2d'),pola,kw,wys])}
+const KARTY=[];
+const NAZ={giermek:'Giermek',dobromir:'Dobromir',ksiadz:'Ksiądz Mateusz',kupiec:'Kupiec Wojciech',gniewosz:'Gniewosz',brunon:'Brunon',bartosz:'Bartosz',straznik:'Strażnik',jagna:'Jagna',bogna:'Bogna',marta:'Marta',marysia:'Marysia',hanka:'Hanka',zosia:'Zosia',anna:'Anna',dorota:'Dorota',agata:'Agata',kasia:'Kasia',ewa:'Ewa',mira:'Mira'};
+const wlasna=(k,fn)=>(dir,f)=>{const q=[k,dir,f].join();return pam.get(q)||zapisz(q,fn(dir,f),dir==='left')};
+const BRON=[['dobromir','Miecz i tarcza'],['szczurek','Kord'],['jar_wyrostek','Nóż'],['kolek','Pałka'],['koscielny','Buzdygan'],['jar_procarz','Proca'],['brunon','Młot'],['pniak','Siekiera'],['jar_herszt','Topór'],['jar_mlocarz','Cep'],['straznik','Włócznia'],['pasterz','Kij']];
+// cztery stałe kierunki; wersja A albo B według przełącznika u góry
+const STRONY=[[0,0],[1,0],[0,1],[1,1]];
+for(const [n,naz] of BRON)karta('bron',naz,STRONY.map(([lewo,tyl])=>(d,f)=>{const q=['b',n,lewo,tyl,tryb===2,f].join();return pam.get(q)||zapisz(q,N.skos(D.L[n],f,!!tyl,tryb===2,{lewo}),lewo)}),'',['w prawo','w lewo','tyłem w prawo','tyłem w lewo'],84);
+for(const [t,j,naz] of [['zwykly','kupiec','Koń zwykły'],['wytrwaly','giermek','Koń wytrwały'],['bojowy','dobromir','Koń bojowy (Chaber)']]){const l=D.L[j];karta('konie',naz,[wlasna('k0'+t,(d,f)=>D.konTyp(t,f,{jezdziec:l})),wlasna('k1'+t,(d,f)=>N.kon34(t,f,d==='up',{})),wlasna('k2'+t,(d,f)=>N.kon34(t,f,d==='up',{jezdziec:l,lewo:d==='left'}))],'',['dziś z boku','3/4 luzem','3/4 z jeźdźcem'],130,150)}
+for(const n of ['giermek','dobromir','brunon','gniewosz','ksiadz','kupiec','bartosz','straznik'])karta('oni',NAZ[n],[0,1,2].map(q=>(dir,f)=>klatka(n,q,dir,f)),'',['dziś','A','B']);
+for(const n in KOB)karta('one',NAZ[n],[0,1].map(q=>(dir,f)=>klatka(n,q,dir,f)),KOB[n].opis,['dziś','po zmianie']);
+const KIER=['right','right','left','up'];
+function klatki(t){const f=ruch?Math.floor(t*6)%4:0,dir=KIER[Math.floor(t/2.4)%4];
+ for(const [c,pola,kw,wys] of KARTY){c.fillStyle='#94a93b';c.fillRect(0,0,c.canvas.width,wys);pola.forEach((p,i)=>rys(c,p(dir,f),(i+.5)*kw-2,wys-10,S+1,kw>99?6:3))}
+ const c=document.getElementById('strony').getContext('2d');c.fillStyle='#94a93b';c.fillRect(0,0,1080,260);
+ ['jagna','bogna','hanka','agata'].forEach((n,i)=>['down','side','up'].forEach((d,q)=>{const k='s'+n+d+f;rys(c,pam.get(k)||zapisz(k,N.kobieta(KOB[n],d,f),false),(i+.5)*270+(q-1)*82,205,9)}))}
+function wybierz(n){tryb=n;[0,1,2].forEach(i=>document.getElementById('w'+i).setAttribute('aria-pressed',i===n));plansza(czas)}
+let czas=0,ost=0;[0,1,2].forEach(i=>document.getElementById('w'+i).addEventListener('click',()=>wybierz(i)));
+function petla(ms){if(ms-ost>70){ost=ms;czas=ms/1000;plansza(czas);klatki(czas)}if(ruch)requestAnimationFrame(petla)}
+WIES.onload=()=>{wybierz(1);klatki(0);requestAnimationFrame(petla)};
+}
+</script></body></html>

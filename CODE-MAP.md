@@ -190,6 +190,7 @@
 | `Ludziki` (ludziki, konie, zwierzęta, poświata, znaczniki NPC; też `little`, `horseDraw`) | `assets/js/ui/ludziki-v63.js` |
 | `KR` (malarz krain z mapy tekstowej, `KR.PLAN`, `KR.apply`) | `assets/js/world/kraina-v58.js` |
 | Las, strażnica, młyn, łąki, zasadzka: budynki, zwierzęta w tle (`KR.zycie`), migracja (`KR.rev63`) | `assets/js/world/krainy-v63.js` |
+| Wiatr i ptaki: zbiór kępek, kwiatów i drzew z malowania (`Wiatr84.zbior`), podmuch i szum w `Wiatr84.ground` (po tle, pod postaciami), ptaki, liście i smugi na płótnie `#niebo84`, Opcje → Mapa | `assets/js/world/wiatr-v84.js` |
 | Mapy tekstowe tych krain (nie poprawiać ręcznie, generator `design/krainy/gen.py`) | `assets/js/world/krainy-mapy-v63.js` |
 | `Ruch59` (ruch NPC i wrogów na zegarze, status do znaczników) | `assets/js/world/ruch-v59.js` |
 | `Wydajnosc61` (jeden render/draw na krok, zapis w marszu odkładany, `VW`/`VH` z pamięci, spacer NPC ~30 kl./s) | `assets/js/core/wydajnosc-v61.js` (ładowany ostatni) |
@@ -217,6 +218,7 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 | Pełny ekran v38 | `assets/js/ui/fullscreen-v38.js` | `#fsNote` na ekranie startowym (przełącznik „W oknie”, `Ustawienia.wOknie`), `updateTitleFullscreen` → odświeża notkę; pełny ekran w fazie capture kliknięcia Kontynuuj / Nowa gra |
 | Panel DEV v38 | `assets/js/core/dev-v38.js` | `panel('dev')` + wpis w `panel('menu')`, klawisz `; generowanie wrogów, leczenie, przerwanie walki, czyszczenie mapy |
 | Układ v38 | `assets/js/ui/layout-v38.js` | `camera` (bohater na środku obszaru nad kroniką; karta wroga go nie przesuwa; zoom gracza `ZOOMS` 12/18/26 pól, `Ustawienia.zoom`, przycisk `#zoom38`, klawisz Z), `hit` (przeliczenie dotyku na współrzędne okna `#view`), `positionLog` (wyłączone), ResizeObserver na `#view` |
+| Dotyk v84 | `assets/js/ui/dotyk-v84.js` | szczypanie dwoma palcami na `#view` (faza przechwytywania, `Zoom38.ciagle` w czasie gestu, `Zoom38.set` po puszczeniu; w walce tylko przełącza), kółko myszy, `gesturestart` dla Safari; blokada powiększania strony i zaznaczania tekstu w `ui-v40.css` i `viewport.css` |
 
 ## API survival-v37.js (globalne)
 

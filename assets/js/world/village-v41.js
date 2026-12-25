@@ -300,7 +300,7 @@ function B_noise(u,v,s){return B_vn(u,v,9,s)*.7+B_vn(u,v,2.5,s+1)*.2+B_r(u,v,s+2
 function B_cells(g,x,y,fn){for(let j=0;j<N4;j++)for(let i=0;i<N4;i++){const c=fn(x*N4+i,y*N4+j,i,j);if(c)R(g,x*T+i*P4,y*T+j*P4,P4,P4,c)}}
 const B_land=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&zone[y][x]!=='void';
 function grassTile(g,x,y){B_cells(g,x,y,(u,v)=>B_pick(B_GR,B_noise(u,v,1)));
- for(let k=0;k<3;k++){const a=hsh(x,y,70+k);if(a%3)continue;const X=x*T+(a%7)*4,Y=y*T+((a>>>5)%7)*4;R(g,X+1,Y,1,3,'#a9d860');R(g,X+2,Y+1,1,2,'#4d8526')}}
+ for(let k=0;k<3;k++){const a=hsh(x,y,70+k);if(a%3)continue;const X=x*T+(a%7)*4,Y=y*T+((a>>>5)%7)*4;if(ZY&&!zone[y][x])ZY.kepka(x,y,X+1,Y,2,2);R(g,X+1,Y,1,3,'#a9d860');R(g,X+2,Y+1,1,2,'#4d8526')}}
 function B_road(g,x,y,inner){const rd=(a,b)=>isRoad(x+a,y+b)||zone[y+b]&&['road','path','cob','bridge'].includes(zone[y+b][x+a]);
  B_cells(g,x,y,(u,v,i,j)=>{let edge=0;const lo=inner?2:0,hi=inner?5:7;
   if(inner){const inX=i>=lo&&i<=hi,inY=j>=lo&&j<=hi;const on=(inX&&inY)||(inY&&i<lo&&rd(-1,0))||(inY&&i>hi&&rd(1,0))||(inX&&j<lo&&rd(0,-1))||(inX&&j>hi&&rd(0,1));if(!on)return null;
@@ -332,11 +332,11 @@ function B_blob(g,cx,cy,rx,ry,pal,seed){
  const x0=Math.floor((cx-rx)/P4)*P4,x1=Math.ceil((cx+rx)/P4)*P4,y0=Math.floor((cy-ry)/P4)*P4,y1=Math.ceil((cy+ry)/P4)*P4;
  for(let py=y0;py<y1;py+=P4)for(let px=x0;px<x1;px+=P4){const dx=(px+2-cx)/rx,dy=(py+2-cy)/ry,d=dx*dx+dy*dy,n=B_r(px,py,seed);
   if(d>1+(n-.5)*.35)continue;let l=.62-dx*.28-dy*.42+(n-.5)*.35;if(d>.72&&dy>0)l-=.25;R(g,px,py,P4,P4,B_pick(pal,l))}}
-function treeK(g,x,y,k,pal){const P=pal===PAL.birch?B_TP.birch:pal===PAL.lime?B_TP.lime:B_TP.oak,r=Math.round(15*k),cy=y-Math.round(22*k);
+function treeK(g,x,y,k,pal){const P=pal===PAL.birch?B_TP.birch:pal===PAL.lime?B_TP.lime:B_TP.oak,r=Math.round(15*k),cy=y-Math.round(22*k);if(ZY)ZY.drzewo(x,y,cy,r,Math.round(r*.92));
  R(g,x-r+6,y-6,r*2+4,8,'rgba(16,40,20,.28)');R(g,x-r+10,y-2,r*2-4,4,'rgba(16,40,20,.2)');
  R(g,x-2,y-Math.round(10*k),5,Math.round(10*k),pal===PAL.birch?'#e9e3d0':'#5b3f27');if(pal===PAL.birch)R(g,x-2,y-6,5,2,'#3a3028');
  B_blob(g,x,cy,r,Math.round(r*.92),P,(x*7+y)|0)}
-function pine(g,x,y,k=1){const P=B_TP.pine;R(g,x-8,y-6,24,7,'rgba(16,40,20,.28)');R(g,x-2,y-8,4,8,'#4a3322');
+function pine(g,x,y,k=1){if(ZY)ZY.sosna(x,y,k);const P=B_TP.pine;R(g,x-8,y-6,24,7,'rgba(16,40,20,.28)');R(g,x-2,y-8,4,8,'#4a3322');
  for(let t=0;t<4;t++){const w=Math.round((24-t*5)*k),top=y-Math.round((14+t*9)*k);for(let py=top;py<top+Math.round(12*k);py+=P4){const f=(py-top)/(12*k),ww=Math.round(w*(.45+.55*f)/P4)*P4;for(let px=x-ww/2;px<x+ww/2;px+=P4){const l=.55-(px-x)/w*.6+(f>.7?-.25:0)+(B_r(px|0,py,t)-.5)*.3;R(g,Math.round(px),py,P4,P4,B_pick(P,l))}}}}
 // ---------- STYL B: kreska budynków — ciemny kontur zewnętrzny, linie podziału, cień rzucony ----------
 const B_INK=[74,48,38],B_KC=new Map();
@@ -507,7 +507,7 @@ function pathTile(g,x,y){const X=x*T,Y=y*T,c=RDC[hsh(x,y)%3],n=(a,b)=>isRoad(x+a
 // ---------- STYL B: przytulność — krzaki i kwiaty przy domach, ciepłe światło ----------
 const B_FL=['#f2a0b8','#fff2d8','#f6d55c','#e8706a','#b9a0e8','#ffffff'];
 function B_bush(g,x,y,k=1){R(g,x-8,y-3,20,5,'rgba(72,44,40,.22)');B_blob(g,x,y-8*k,10*k,8*k,B_TP.lime,(x*3+y)|0);const a=hsh(x,y,7);if(a%2)for(let i=0;i<3;i++){const b=hsh(x,y,8+i);R(g,x-6+b%12,y-14+(b>>5)%8,2,2,B_FL[(a>>3)%B_FL.length])}}
-function B_flowers(g,x,y,seed){for(let i=0;i<7;i++){const a=hsh(x,y,seed+i),px=x-12+(a%24),py=y-14+((a>>>6)%14);R(g,px+1,py+2,1,3,'#4d8526');R(g,px,py,3,3,B_FL[(a>>>12)%B_FL.length])}}
+function B_flowers(g,x,y,seed){for(let i=0;i<7;i++){const a=hsh(x,y,seed+i),px=x-12+(a%24),py=y-14+((a>>>6)%14);if(ZY)ZY.kepka(Math.floor(x/T),Math.floor(y/T),px,py,3,3,true);R(g,px+1,py+2,1,3,'#4d8526');R(g,px,py,3,3,B_FL[(a>>>12)%B_FL.length])}}
 const B_free=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&!zone[y][x]&&!occ[y][x]&&!obsSeen.has(x+','+y)&&!noT[y][x];
 BL.forEach(b=>{if(!BUILD[b.k])return;const yb=b.y+b.h-1;
  [[b.x-1,yb],[b.x+b.w,yb]].forEach(([x,y],i)=>{if(B_free(x,y)){occ[y][x]=true;addEnt((y+1)*T-2,g=>B_bush(g,x*T+16,(y+1)*T-2,1.25+i*.15))}});
@@ -524,12 +524,13 @@ function B_gotowy(b){if(B_GOT.has(b.s))return B_GOT.get(b.s);const k=B_kreska(b.
 function milestone(g,x,y){const X=x,Y=y;R(g,X-10,Y-2,26,6,'rgba(40,30,24,.28)');R(g,X-8,Y-44,16,44,'#8f957b');R(g,X-8,Y-44,4,44,'#a7ab8f');R(g,X+4,Y-44,4,44,'#69705c');R(g,X-6,Y-48,12,4,'#a7ab8f');
  R(g,X-2,Y-38,4,14,'#4a4e40');R(g,X-6,Y-32,12,3,'#4a4e40');R(g,X-8,Y-8,16,8,'#5a8b3d');R(g,X-4,Y-12,4,4,'#73ad38')}
 let G=null;
-function bake(){if(G)return G;G=mk(MW*T,MH*T);const sg=G[1];
+let ZY=null; // v84: zbiór dla wiatru (wiatr-v84.js), tylko w trakcie bake()
+function bake(){if(G)return G;G=mk(MW*T,MH*T);const sg=G[1];ZY=V.zycie=window.Wiatr84?Wiatr84.zbior(MW,MH):null;if(ZY)for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(occ[y][x])ZY.zajete(x,y);
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const z=zone[y][x];if(z==='void'){voidTile(sg,x,y);continue}grassTile(sg,x,y);if(z==='path'){pathTile(sg,x,y);continue}
   if(z==='road')dirtTile(sg,x,y);else if(z==='cob')cobTile(sg,x,y);else if(z==='water')waterTile(sg,x,y);else if(z==='bridge')bridgeTile(sg,x,y);
   else if(z==='field')fieldTile(sg,x,y);else if(z==='garden')gardenTile(sg,x,y);else if(z==='herb')herbTile(sg,x,y);else if(z==='pen'||z==='pasture')penTile(sg,x,y,z);else if(z==='cem')cemTile(sg,x,y);else if(z==='orchard')orchTile(sg,x,y)}
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)rimTile(sg,x,y);
- ents.sort((a,b)=>a.y-b.y).forEach(e=>e.fn(sg));B_filtr(sg);return G}
+ ents.sort((a,b)=>a.y-b.y).forEach(e=>e.fn(sg));B_filtr(sg);ZY=null;return G}
 // ---------- życie w tle ----------
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pens={ch:[4*T+8,34*T+14,8*T-4,37*T-4],pig:[9*T+8,34*T+16,13*T-4,37*T-4],cow:[9*T+10,38*T+22,17*T-10,42*T-6],hor:[14*T+14,33*T+30,20*T-10,36*T-8],shp:[17*T+8,13*T+22,21*T-8,17*T-6],dog:[3*T,32*T,4*T,32*T+20]};
@@ -565,7 +566,7 @@ const V={
  MW,MH,
  // dom w stylu wsi dla innych krain (krainy-v63.js); bez ciepłego filtra, bo nakłada go malarz krainy
  dom(o){const s=B_house(o),k=B_kreska(s);return {c:k.c,ox:k.ox,oy:k.oy,h:s.h,w:s.w}},
- ground(c,xmin,ymin,xmax,ymax){V.okno=[(xmin-2)*T,(ymin-2)*T,(xmax+3)*T,(ymax+3)*T];const g=bake()[0];if(!V.tlo){const d=g.getContext('2d').getImageData(2,2,1,1).data;V.tlo='rgb('+d[0]+','+d[1]+','+d[2]+')'}c.fillStyle=V.tlo;c.fillRect(xmin*T,ymin*T,(xmax-xmin+1)*T,(ymax-ymin+1)*T);const x0=Math.max(0,xmin*T),y0=Math.max(0,ymin*T),x1=Math.min(MW*T,(xmax+1)*T),y1=Math.min(MH*T,(ymax+1)*T);if(x1>x0&&y1>y0)c.drawImage(g,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0)},
+ ground(c,xmin,ymin,xmax,ymax){V.okno=[(xmin-2)*T,(ymin-2)*T,(xmax+3)*T,(ymax+3)*T];const g=bake()[0];if(!V.tlo){const d=g.getContext('2d').getImageData(2,2,1,1).data;V.tlo='rgb('+d[0]+','+d[1]+','+d[2]+')'}c.fillStyle=V.tlo;c.fillRect(xmin*T,ymin*T,(xmax-xmin+1)*T,(ymax-ymin+1)*T);const x0=Math.max(0,xmin*T),y0=Math.max(0,ymin*T),x1=Math.min(MW*T,(xmax+1)*T),y1=Math.min(MH*T,(ymax+1)*T);if(x1>x0&&y1>y0)c.drawImage(g,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);if(V.zycie&&window.Wiatr84)Wiatr84.ground(c,g,V.zycie,xmin,ymin,xmax,ymax)},
  ambient(c){const now=performance.now()/1000,dt=Math.min(.1,now-lastT||.016);lastT=now;bi=0;V.hero=null;stepLife(dt);
   const all=[...animals.filter(widac).map(a=>({y:a.y,d:()=>drawAnimal(c,a,now)})),...walkers.filter(w=>!w.hide&&widac(w)).map(w=>({y:w.y,d:()=>drawWalker(c,w,now)}))];
   all.sort((a,b)=>a.y-b.y).forEach(e=>e.d())},

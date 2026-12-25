@@ -1,4 +1,9 @@
-v83.3 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem
+v84.5 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem
+v84.4 — Przybliżanie palcami, strona się nie powiększa, tekst się nie zaznacza
+v84.3 — Ptaki bez smug na planszy
+v84.2 — Szczuplejszy koń bojowy
+v84.1 — Kobiety w nowych sukniach, młot Brunona
+v84.0 — Wiatr w trawie i drzewach, ptaki nad mapą
 v83.1 — Po zwierzętach zostaje mały worek
 v83.0 — Zasadzki z animacją, naprawiony zamach w lekcji Dobromira
 v82.0 — Koncentracja, talizmany i krzyżyk Dobromira

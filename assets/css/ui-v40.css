@@ -293,3 +293,8 @@ html.poziom .wyb60grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 html.poziom .c39Fig:has(>.karta61){height:220px}
 
 /* v69: energia Chabra, która jeszcze spłynie z karmienia (chaber-v69.js) */
+
+/* v84: telefon. Strona się nie powiększa (szczypanie i dwuklik szarpały ramką gry; przybliża dotyk-v84.js w oknie gry),
+   a tekst nie zaznacza się przy przewijaniu okien i przytrzymaniu palca. Pola do wpisywania zostają zwykłe. */
+html,body{touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
