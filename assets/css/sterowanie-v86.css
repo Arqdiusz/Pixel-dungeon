@@ -29,14 +29,19 @@ html body.v39 #pas86 button:disabled>*{opacity:.5}
 html body.v39 #pas86 .badge39{position:static;transform:none;order:3;padding:0;font:700 13px/1 var(--body);color:var(--zk-tx);background:none;border:0}
 html body.v39 #pas86 .badge39 i{font-size:inherit;opacity:1}
 
-/* — krzyżak: cztery osobne przyciski, pośrodku romb (--bok = bok ramienia) — */
+/* — krzyżak: cztery osobne przyciski, pośrodku gałka joysticka (--bok = bok ramienia) — */
 html body.v39 #hud #pad{--bok:56px;position:relative;inset:auto;margin:0;isolation:isolate;width:calc(var(--bok)*3);height:calc(var(--bok)*3);gap:0!important;grid-template-columns:repeat(3,var(--bok))!important;grid-template-rows:repeat(3,var(--bok))!important}
 /* Przycisk widać jako ::before (oprawa) i ::after (wypełnienie); sam element zajmuje całe ramię, więc łatwo w niego trafić. */
 html body.v39 #hud #pad .round{--zc:8px;width:var(--bok)!important;height:var(--bok)!important;min-height:0!important;background:none!important;clip-path:none!important}
 html body.v39 #hud #pad .round::before,html body.v39 #hud #pad .round::after{content:""!important;position:absolute;z-index:-1;inset:2px;background:var(--zk-ln);clip-path:polygon(var(--zc) 0,calc(100% - var(--zc)) 0,100% var(--zc),100% calc(100% - var(--zc)),calc(100% - var(--zc)) 100%,var(--zc) 100%,0 calc(100% - var(--zc)),0 var(--zc))}
 html body.v39 #hud #pad .round::after{--zc:7.4px;inset:3.5px;background:var(--zf)}
 html body.v39 #hud #pad .round:hover{--zf:var(--zk-pan2)}
-html body.v39 #hud #pad .round:active{--zf:var(--zk-mat)}
+html body.v39 #hud #pad .round:active{--zf:var(--zk-pan2);transform:none}
+html body.v39 #hud #pad .round.on86{--zf:var(--zk-mat)}
+html body.v39 #hud #pad,html body.v39 #hud #pad *{touch-action:none}
+#pad .skos86{fill:var(--zk-ln);opacity:.55}
+#pad .galka86{z-index:2;transition:transform .09s ease-out}
+#pad .galka86 .tlo86{fill:var(--zk-pan2)}
 html body.v39 #hud #pad .round[data-dy="-1"]{grid-area:1/2!important}
 html body.v39 #hud #pad .round[data-dx="-1"]{grid-area:2/1!important}
 html body.v39 #hud #pad .round[data-dx="1"]{grid-area:2/3!important}
