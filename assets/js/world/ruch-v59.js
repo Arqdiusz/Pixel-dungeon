@@ -48,6 +48,13 @@
   function naWyjsciu(m, x, y) {
     return (m.exits || []).some((e) => exitContains33(e, x, y));
   }
+  // v85: nikt nie spaceruje przy przejściach między krainami, żeby gracz, idąc zagadać, nie wyszedł z krainy.
+  // Kto już stoi za blisko, nie podejdzie bliżej, tylko odejdzie.
+  const OD_PRZEJSCIA = 5;
+  function przyPrzejsciu(m, x, y, od) {
+    const d = Przejscia85.blisko(m, x, y);
+    return d < OD_PRZEJSCIA && d < Przejscia85.blisko(m, od.x, od.y);
+  }
   function wolne(m, x, y, id) {
     const a = hero();
     return (
@@ -68,14 +75,14 @@
       cele = [];
     for (let j = 0; j < q.length && j < 400; j++) {
       const c = q[j];
-      if (c.p && Math.abs(c.x - h.x) + Math.abs(c.y - h.y) <= r) cele.push(c);
+      if (c.p && Przejscia85.blisko(m, c.x, c.y) >= OD_PRZEJSCIA && Math.abs(c.x - h.x) + Math.abs(c.y - h.y) <= r) cele.push(c);
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const x = c.x + dx,
           y = c.y + dy,
           k = x + ',' + y;
         if (seen.has(k) || Math.abs(x - h.x) + Math.abs(y - h.y) > r + 6) continue;
         seen.add(k);
-        if (!wolne(m, x, y, e.id)) continue;
+        if (!wolne(m, x, y, e.id) || przyPrzejsciu(m, x, y, c)) continue;
         q.push({ x, y, p: c });
       }
     }
