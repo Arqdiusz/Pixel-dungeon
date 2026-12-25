@@ -6,6 +6,7 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 ## Status (v88.0)
 v88.0 (`travel-v36.js`, `konie-v81.js`, `combat.js`, `chaber-v69.js`, `ui-v39.js`, `sterowanie-v86.js`): koń po zsiadaniu idzie za giermkiem, „Zostań” / „Zagwiżdż” (gwizd zawsze, koń dobiega z 3–4 pól), bez energii nie da się go dosiąść. Cios z siodła 8 STA + 10/16/12 energii, czyli 2 ciosy na wypoczętym koniu, więcej z poziomem konia (co 5 trafień). Karmienie od razu, bez limitu.
+v87.2 (`sterowanie-v86.js`): większa martwa strefa joysticka i martwe kliny na skosach.
 v87.1 (`sterowanie-v86.js`): gałka joysticka wychyla się aż na strzałki, duża martwa strefa.
 v87.0 (`kursor-v87.js`): w walce joystick i strzałki przesuwają kursor, duży przycisk robi to, na co pozwala pole (cios, idź, brak opcji), a dotknięcie pola rozwija opcje po łuku. Cały ekran gry ma margines od krawędzi, Opcje stoją w nagłówku zamiast Ekwipunku (ten jest na belce). Do zrobienia: próba na prawdziwym telefonie.
 v86.1 (`sterowanie-v86.js`): romb pośrodku krzyżaka działa jak joystick w czterech kierunkach (prośba testerów), skośne linie wyznaczają granice.

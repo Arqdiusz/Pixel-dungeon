@@ -2,7 +2,7 @@
  *
  * Trzy części pod oknem gry (w poziomie: krzyżak po lewej, reszta po prawej):
  *  - belka #pas86, menu podręczne: w walce poty (stuknięcie rozwija flaszki) i koń, poza walką obóz i duży ekwipunek, w walce mała sakwa; po prawej zawsze „cofnij”;
- *  - krzyżak #pad: cztery osobne przyciski, pośrodku romb jako gałka joysticka (v86.1), skośne linie dzielą kierunki;
+ *  - krzyżak #pad: cztery osobne przyciski, pośrodku romb jako gałka joysticka (v86.1), na skosach martwe kliny (v87.2);
  *  - #act39: duży okrągły medalion głównej akcji, po lewej na łuku trzy okrągłe przyciski, czwarty wpasowany w wycięcie na dole po prawej.
  * Medalion: w walce cios, poza walką to, co jest obok (rozmowa, zbierz, kup, poluj), a gdy nic, „czekaj”.
  * Miejsca (data-m) w walce: na łuku 1 mocny / szarża, 2 zamach, 3 broń podręczna; w wycięciu 4 obrona.
@@ -16,8 +16,8 @@
   const grid = $('act39'), pad = $('pad');
 
   /* ── Oprawy SVG ─────────────────────────────────────────────────── */
-  // Krzyżak (środek w 0,0, ramię = 50): cienkie skośne linie między kierunkami, pośrodku gałka z rombem.
-  const skos = [45, 135, 225, 315].map((a) => `<path class="skos86" transform="rotate(${a})" d="M25 0 48 -.9 72 0 48 .9Z"/>`).join('');
+  // Krzyżak (środek w 0,0, ramię = 50): na skosach martwe kliny między kierunkami, pośrodku gałka z rombem.
+  const skos = [45, 135, 225, 315].map((a) => `<path class="skos86" transform="rotate(${a})" d="M36 -7.6 70 -14.9A72 72 0 0 1 70 14.9L36 7.6Z"/>`).join('');
   pad.insertAdjacentHTML('afterbegin', `<svg class="opr86" viewBox="-75 -75 150 150" aria-hidden="true">${skos}</svg>`);
   pad.insertAdjacentHTML('beforeend', '<svg class="opr86 galka86" viewBox="-75 -75 150 150" aria-hidden="true"><path class="tlo86" d="M0-17 17 0 0 17-17 0Z"/><path class="romb86" d="M0-10 10 0 0 10-10 0Z"/></svg>');
 
@@ -25,7 +25,7 @@
   // Palec na gałce, na skosach albo na strzałce: przesunięcie wybiera jeden z czterech kierunków, bez podnoszenia palca.
   // Poza walką bohater idzie, dopóki palec trzyma kierunek (heldDirection, jak przy strzałkach). W walce gałka przesuwa
   // kursor po planszy (kursor-v87.js): od razu o jedno pole, a przytrzymana dalej, pole po polu.
-  const joy = { id: null, dir: null, zegar: 0 };
+  const joy = { id: null, dir: null, zegar: 0, start: null };
   const galka = pad.querySelector('.galka86');
   const strzalka = (d) => (d ? pad.querySelector(`button[data-dx="${d[0]}"][data-dy="${d[1]}"]`) : null);
   const ten = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1];
@@ -34,7 +34,8 @@
     strzalka(d)?.classList.add('on86');
     galka.style.transform = d ? `translate(${d[0] * 8}%,${d[1] * 8}%)` : '';
   }
-  const MARTWA = 0.16, WYCHYL = 0.34; // ułamki szerokości krzyżaka: promień bez reakcji i największe wychylenie gałki (środek strzałki)
+  const MARTWA = 0.23, WYCHYL = 0.34; // ułamki szerokości krzyżaka: promień bez reakcji i największe wychylenie gałki (środek strzałki)
+  const KLIN = Math.tan((57 * Math.PI) / 180); // martwe kliny na skosach, po 12° w obie strony od przekątnej
   function odSrodka(e) {
     const r = pad.getBoundingClientRect();
     return { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2, w: r.width };
@@ -45,10 +46,14 @@
     galka.style.transform = `translate(${((x * k) / w) * 100}%,${((y * k) / w) * 100}%)`;
   }
   function kierunek(e) {
+    // Palec postawiony na strzałce trzyma jej kierunek, dopóki z niej nie zjedzie.
+    if (joy.start) {
+      const r = joy.start.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return joy.dir || undefined;
+      joy.start = null;
+    }
     const { x, y, w } = odSrodka(e), ax = Math.abs(x), ay = Math.abs(y);
-    if (Math.max(ax, ay) < w * MARTWA) return null;
-    // Przy samej linii skosu zostaje dotychczasowy kierunek, żeby bohater nie skakał między dwoma.
-    if (Math.max(ax, ay) < Math.min(ax, ay) * 1.15) return joy.dir || undefined;
+    if (Math.hypot(x, y) < w * MARTWA || Math.max(ax, ay) < Math.min(ax, ay) * KLIN) return null;
     return ax > ay ? [Math.sign(x), 0] : [0, Math.sign(y)];
   }
   function wychyl(d) {
@@ -79,7 +84,7 @@
   function pusc(e) {
     if (e.pointerId !== joy.id) return;
     clearTimeout(joy.zegar);
-    Object.assign(joy, { id: null, dir: null });
+    Object.assign(joy, { id: null, dir: null, start: null });
     pad.classList.remove('trzyma86');
     stopHold();
     pokaz(null);
@@ -93,7 +98,7 @@
     joy.id = e.pointerId;
     pad.classList.add('trzyma86');
     pad.setPointerCapture(e.pointerId);
-    const b = e.target.closest('button');
+    const b = (joy.start = e.target.closest('button'));
     if (b && wWalce) wychyl([+b.dataset.dx, +b.dataset.dy]);
     else if (b) {
       // Pierwszy krok zrobiła już strzałka (init-02.js).
