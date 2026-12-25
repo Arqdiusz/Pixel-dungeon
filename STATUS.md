@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v84.2)
+## Status (v84.3)
+v84.3 (`wiatr-v84.js`): naprawione smugi za ptakami (płótno `#niebo84` czyszczone bez przesunięcia kamery).
 v84.2: koń bojowy na mapie szczuplejszy o piksel.
 
 v84.1 (`ludziki-v63.js`): nowe sylwetki kobiet na mapie, młot Brunona oburącz. Ludziki 3/4 (`design/ludziki-34/`) odłożone decyzją Arka. Leworęczne karty (8 zbójów, Dobromir) do wygenerowania od nowa w Gemini.

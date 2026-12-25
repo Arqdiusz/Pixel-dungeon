@@ -5,6 +5,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v84.3 — Ptaki bez smug na planszy ✅
+
+**Data:** 2026-12-24
+
+- **Naprawa:** płótno z ptakami, liśćmi i smugami wiatru (`#niebo84`) nie czyściło się, bo czyszczenie liczyło się z przesunięciem kamery. Przelatujące ptaki zostawiały na planszy czarne pasy. Teraz czyszczenie idzie bez przesunięcia (`wiatr-v84.js`).
+- Sprawdzone: po 5 s lotu na płótnie zostaje tylko kilkaset pikseli samych ptaków.
+
 ## v84.2 — Szczuplejszy koń bojowy ✅
 
 **Data:** 2026-12-24
