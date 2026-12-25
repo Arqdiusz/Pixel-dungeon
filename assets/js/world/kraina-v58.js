@@ -78,7 +78,7 @@ const MAPY = {
 const GR = { trawa: 6, ziemia: 5, woda: 4, pole: 5, sciana: 7, dab: 6, brzoza: 6, sosna: 5, kwiat: 6, skala: 6, deska: 5, plotno: 5, kopiec: 5, ogien: 3, snop: 3, dach: 4 };
 let C = null;
 function kolory() { const K = n => Kolor('--kr-' + n); const o = {}; for (const [k, n] of Object.entries(GR)) o[k] = Array.from({ length: n }, (_, i) => K(k + (i + 1)));
-  for (const k of ['trawa-jasna', 'trawa-ciemna', 'woda-blysk', 'woda-jasna', 'piana', 'brzeg-piasek', 'brzeg-ziel', 'pustka', 'pien', 'pien-brzozy', 'brzoza-pasek', 'pien-sosny', 'skala-rysa', 'os', 'ciecie', 'plotno-rysa', 'towar1', 'towar2', 'towar3', 'kon', 'kon-ciemny', 'kon-jasny', 'czern', 'jama', 'kosc1', 'kosc2', 'mech1', 'mech2', 'trzcina', 'palka', 'pien-sloj']) o[k] = K(k);
+  for (const k of ['trawa-jasna', 'trawa-ciemna', 'woda-blysk', 'woda-jasna', 'piana', 'brzeg-piasek', 'brzeg-ziel', 'pustka', 'pien', 'pien-brzozy', 'brzoza-pasek', 'pien-sosny', 'skala-rysa', 'os', 'ciecie', 'plotno-rysa', 'towar1', 'towar2', 'towar3', 'czern', 'jama', 'kosc1', 'kosc2', 'mech1', 'mech2', 'trzcina', 'palka', 'pien-sloj']) o[k] = K(k);
   return o }
 // ---------- narzędzia ----------
 function hsh(x, y, s = 0) { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 2147483647)) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return (h ^ (h >>> 16)) >>> 0 }
@@ -166,9 +166,8 @@ function maluj(M, plan) {
       REK.w(g, 0, 0, X + 19, Y + 4, false);
       kepa(g, X + 40, Y + 56, 26, 9, C.plotno, 31); R(g, X + 30, Y + 54, 14, 2, C['plotno-rysa']); R(g, X + 50, Y + 58, 10, 2, C['plotno-rysa']);
       R(g, X + 22, Y + 60, 4, 4, C.towar1); R(g, X + 64, Y + 58, 4, 4, C.towar2); R(g, X + 8, Y + 58, 4, 4, C.towar3) },
-    h(g, x, y) { const X = x * T + 4, Y = y * T + 10, c = C.kon, d = C['kon-ciemny']; R(g, X + 2, Y + 20, 30, 4, SH);
-      R(g, X + 4, Y + 4, 20, 10, c); R(g, X + 4, Y + 4, 20, 3, C['kon-jasny']); R(g, X + 4, Y + 14, 3, 8, d); R(g, X + 9, Y + 14, 3, 8, c); R(g, X + 18, Y + 14, 3, 8, d); R(g, X + 22, Y + 14, 3, 8, c);
-      R(g, X + 22, Y, 4, 8, c); R(g, X + 24, Y - 2, 8, 5, c); R(g, X + 30, Y, 3, 3, C.czern); R(g, X + 22, Y - 2, 3, 6, C.czern); R(g, X + 1, Y + 5, 3, 9, C.czern);
+    // koń kupca: ten sam gniady co przy wozach na trakcie (Ludziki.kon), uwiązany do słupka
+    h(g, x, y) { const X = x * T + 4, Y = y * T + 10; Ludziki.cien(g, x * T + 12, y * T + 29, 16); Ludziki.kon(g, x * T + 12, y * T + 29, 'gniady', 'right', null, null, true);
       R(g, X + 34, Y + 2, 2, 18, C.deska[1]); R(g, X + 30, Y + 2, 4, 1, C.plotno[1]) },
     // v63: rekwizyty lasu, młyna, łąk i strażnicy
     p(g, x, y) { const X = x * T, Y = (y + 1) * T; R(g, X, Y - 3, T + 2, 5, SH); for (let i = 0; i < 4; i++) { const h = 34 + hsh(x * 4 + i, y, 8) % 7, px = X + i * 8; R(g, px, Y - h, 8, h, C.deska[1 + (i + x) % 3]); R(g, px, Y - h, 2, h, C.deska[4]); R(g, px + 2, Y - h - 4, 4, 4, C.deska[3]); R(g, px + 7, Y - h + 2, 1, h - 2, C.deska[0]) } R(g, X, Y - 24, T, 3, C.deska[0]); R(g, X, Y - 10, T, 3, C.deska[0]) },
