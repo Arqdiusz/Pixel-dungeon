@@ -5,6 +5,15 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v84.6 — Do kupca przy wozie da się podejść i wrócić ✅
+
+**Data:** 2026-12-25
+
+- **Kupiec Wojciech stoi przy drodze, tuż za mostkiem** (pole 48,16), a nie za wozem przy wyjściu z krainy. Wcześniej jedyne wolne pole obok niego leżało tuż przy przejściu na Kamienny zakręt. Stare zapisy z kupcem w starym miejscu przenoszą się same.
+- **Z Kamiennego zakrętu można zawrócić na Wilczy trakt, dopóki nie zacznie się zasadzka Brunona.** Kto minął kupca bez rozmowy, po wejściu dostaje w kronice przypomnienie, że może zawrócić.
+- Pliki: `prolog-v60.js`, `world-1.js` (`useExit`), `zadania-v49.js` (cel wpisu „Rozbity wóz”).
+- Testy: `tools/test-gra.py`, skrypt sprawdzający wyjście, powrót i rozmowę z drogi.
+
 ## v84.5 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem ✅
 
 **Data:** 2026-12-24
