@@ -14,6 +14,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Dotyk (i mysz):** stuknięcie w pole rozwija nad nim po łuku opcje: na wrogu ciosy z obrażeniami i kosztem, na wolnym polu „idź”, na bohaterze obrona i koń. Przy krawędzi łuk się obraca. Drugie stuknięcie w to samo wolne pole też znaczy „idź”.
 - Przed krokiem widać drogę, liczbę ruchów i ostrzeżenie „wróg uderzy”, gdy odejście odsłania bohatera.
 - Na początku tury i po ruchu kursor sam staje na wrogu w zasięgu. Zasady walki bez zmian, lekcja „Zamach” też.
+- **Oddech od krawędzi:** cały ekran gry (nagłówek, plansza, przyciski) ma margines po 5% szerokości z lewej i prawej oraz więcej miejsca u góry i u dołu; w poziomie po 3,5%.
 - Kod: `kursor-v87.js` (`Kursor87`), `Ruch39` w `ui-v39.js`, przycisk w `sterowanie-v86.js`, kolory `--wk-kur-*`. Test w `test-gra.py` (66).
 
 ---

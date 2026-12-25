@@ -143,3 +143,9 @@ html body.v39 #luk87 .o87:has(.ko86){padding:5px 0 7px}
 html body.v39 #luk87 .ko86{position:absolute;left:50%;top:-9px;transform:translateX(-50%);padding:2px 5px;border:1px solid var(--zk-ln);border-radius:9px;background:var(--zk-pan2);font:700 11px/1.1 var(--body);white-space:nowrap;color:var(--zk-tx)}
 @keyframes o87{from{transform:scale(.5);opacity:0}}
 @media (prefers-reduced-motion:reduce){html body.v39 #luk87 .o87{animation:none}}
+
+/* — oddech od krawędzi ekranu: po 5% z każdej strony (w poziomie nieco mniej, bo wysokość jest ciasna) — */
+html:not(.poziom) body.v39 #hud{padding:max(16px,env(safe-area-inset-top,0px)) 5vw max(20px,env(safe-area-inset-bottom,0px))}
+html.poziom{--side:calc(100vh - 28px)}
+html.poziom body.v39 #hud{padding:14px 3.5vw!important}
+@media (max-width:880px) and (orientation:landscape){html.poziom body.v39 #act39{--u:.93px}html.poziom body.v39 #hud #pad{--bok:38px}}
