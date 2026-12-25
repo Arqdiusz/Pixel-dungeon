@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v85.0)
+## Status (v86.0)
+v86.0 (`sterowanie-v86.js`, `sterowanie-v86.css`): nowy układ sterowania w stylu SVG: belka podręczna `#pas86` (w walce poty i koń, poza walką obóz i ekwipunek, zawsze cofanie), krzyżak z rombem i czterema osobnymi przyciskami, medalion głównej akcji, okrągłe przyciski na łuku i jeden w wycięciu dużego koła (w walce ciosy z nożem i obrona, poza walką komendy dla konia). Przyciski dalej buduje `ui-v39.js`, nowy moduł je rozstawia. Dymek potów (`#pot39`) jest już nieużywany.
 v85.0 (`przejscia-v85.js`, `ruch-v59.js`, `kraina-v58.js`): przejścia między krainami jako blask od krawędzi mapy z trzema bladymi strzałkami, bez drogowskazu (wybór Arka, projekt `design/przejscia/`). NPC i wrogowie trzymają się 5 pól od przejść. Koń przy wozie Wojciecha to zaprojektowany gniady.
 v84.6 (`mapa-v64.js`, `karta-v65.css`): okno Mapa o stałej wysokości we wszystkich zakładkach, napisy na mapie omijają znaczniki, krzyżyk szuflady przedmiotu łapie w całości.
 v84.5 (`prolog-v60.js`, `woz-v78.js`): wóz Wojciecha w prologu z dymem i znacznikiem, scenę zaczyna gracz; po pomocy wóz stoi, kupiec zostaje sprzątać (spójne z „Wóz Wojciecha”)
@@ -73,6 +74,7 @@ Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, 
 Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/POMYSLY.md`.
 
 **Do oceny przez Arka (na telefonie)**
+- Sterowanie (v86.0): wielkość przycisków i wygoda kciuków, w pionie i w poziomie. Do ustalenia: co robi duży przycisk, gdy nic nie ma obok (teraz „czekaj”), docelowa grafika potów, co jeszcze na belkę.
 - Walka (v77.0): domyślne przybliżenie 8 pól, tempo Zwykłe, liczby Proste.
 - Zadania z v72–v78: trudność walk i nagrody.
 - Romans z Jagną (v52.0), przysługi (v54.0) i dalszy ciąg (v55.0): dwa ostatnie wdrożone bez akceptacji tekstów.

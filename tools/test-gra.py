@@ -341,6 +341,16 @@ def run():
                     "({ sta: hero().sta, ehp: map().enemies.find(e => e.id === 'test6').hp, "
                     "round: S.combat.round, logs: S.messages.length })"
                 )
+                belka = f.evaluate(
+                    "({ noz: !!document.querySelector('#act39 [data-m=\"3\"] use[href=\"#ic-noz\"]'), oboz: !!document.querySelector('#pas86 use[href=\"#ic-camp\"]') })"
+                )
+                check(belka == {"noz": True, "oboz": False}, f"Sterowanie: w walce nóż jest przy ciosach, a obozu nie ma ({belka})")
+                hp0 = f.evaluate("(() => { const h = hero().hp; hero().hp = 5; Mikstury53.P().hp.l = 1; render(); return h; })()")
+                f.click("#pas86 .poty86")
+                f.click("#pas86 [data-f='hp']")
+                lyk = f.evaluate("({ hp: hero().hp, l: Mikstury53.P().hp.l, zwiniete: !document.querySelector('#pas86 [data-f]') })")
+                check(lyk["hp"] > 5 and lyk["l"] == 0 and lyk["zwiniete"], f"Sterowanie: poty rozwijają się na belce, łyk działa ({lyk})")
+                f.evaluate(f"hero().hp = {hp0}; Mikstury53.P().hp.l = 1; render();")
                 f.click("#controls button.a39.primary")  # główny atak (pieszo „Atak”, konno „Cios z siodła”)
                 wait_idle(page, f)
                 after = f.evaluate(
@@ -414,6 +424,33 @@ def run():
                 f"sława {talk0['slawa']} → {talk1['slawa']})",
             )
             check(not talk1["open"], f"Rozmowa: kończy się i zamyka okno ({steps} kliknięć)")
+
+            # 7b. Sterowanie (v86): belka, komendy dla konia, medalion głównej akcji
+            miejsca = f.evaluate(
+                """(() => { const g = $('act39'), l = (m) => g.querySelector(`[data-m="${m}"]`)?.textContent.trim();
+                  return { glowny: g.querySelector('[data-m=g]').getAttribute('aria-label'), kon: [1, 2, 3, 4].map(l),
+                    belka: [...document.querySelectorAll('#pas86 button')].map((b) => b.querySelector('small')?.textContent),
+                    sakwa: !!document.querySelector('#head39 #menu39') && !$('menu39').hidden, opcje: !!document.querySelector('#view #opt47') }; })()"""
+            )
+            check(miejsca["glowny"] == "Rozmowa", f"Sterowanie: przy kowalu główna akcja to rozmowa ({miejsca['glowny']})")
+            check(
+                miejsca["kon"][1:3] == ["gwizd", "nakarm"] and miejsca["kon"][3] in ("wsiądź", "zsiądź")
+                and miejsca["belka"] == ["obóz", "ekwipunek", "cofnij"],
+                f"Sterowanie: poza walką komendy dla konia, na belce obóz i ekwipunek ({miejsca['kon']}, {miejsca['belka']})",
+            )
+            check(miejsca["sakwa"] and miejsca["opcje"], "Sterowanie: sakwa w nagłówku, Opcje na planszy")
+            f.evaluate(
+                "window.npc86 = map().npcs; map().npcs = []; window.fg86 = S.forage; S.forage = null; render();"
+            )
+            pusto = f.evaluate("$('act39').querySelector('[data-m=g]').getAttribute('aria-label')")
+            f.evaluate("map().npcs = window.npc86; S.forage = window.fg86; render();")
+            check(pusto == "Czekaj", f"Sterowanie: gdy nikogo obok, główna akcja to czekanie ({pusto})")
+            zle = f.evaluate(
+                """[...document.querySelectorAll('#act39 button, #pas86 button, #pad button')].filter((b) => {
+                  const r = b.getBoundingClientRect();
+                  return r.width < 40 || r.height < 40 || r.right > innerWidth || r.bottom > innerHeight; }).length"""
+            )
+            check(zle == 0, "Sterowanie: każdy przycisk ma co najmniej 40 px i mieści się w ramce")
 
             # 8. Obóz: krótki odpoczynek (we wsi ryzyko 0%)
             f.evaluate("hero().sta = 5; render();")

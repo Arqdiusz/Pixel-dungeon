@@ -1,3 +1,4 @@
+v86.0 — Nowy układ sterowania: belka podręczna, krzyżak i duży przycisk głównej akcji
 v85.0 — Wyraźne przejścia między krainami
 v84.6 — Okno Mapa w jednym rozmiarze, napisy się nie nakładają, krzyżyk szuflady działa
 v84.5 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem

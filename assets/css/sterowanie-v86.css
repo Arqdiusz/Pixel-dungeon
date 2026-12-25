@@ -1,0 +1,129 @@
+/* sterowanie-v86.css — układ sterowania: belka, krzyżak, medalion i cztery okrągłe przyciski (sterowanie-v86.js). Ładowany ostatni.
+ * Kolory tylko z theme.css (--zk-…), ta sama oprawa co okna „Złota kuta”. */
+.opr86{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+.opr86 .tlo86{fill:var(--zf,var(--zk-pan2));stroke:var(--zk-ln);stroke-width:1.5}
+.opr86 .nit86{fill:none;stroke:var(--zk-ln2);stroke-width:1;opacity:.7}
+.opr86 .romb86{fill:var(--zk-ln);stroke:none}
+
+html body.v39 #controls{grid-template-columns:168px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:10px;row-gap:10px}
+html body.v39 #pas86{grid-column:1/-1;grid-row:1}
+html body.v39 #hud #pad,html body.v39 #act39{grid-row:2!important;align-self:center}
+
+/* — pas — */
+html body.v39 #pas86{position:relative;display:flex;justify-content:space-between;gap:8px;height:46px;padding:0 6px;pointer-events:auto;background:var(--zk-pan2);border:solid var(--zk-ln);border-width:1.5px 0;isolation:isolate}
+html body.v39 #pas86::before{content:"";position:absolute;inset:3px 0;border:dashed var(--zk-ln2);border-width:1px 0;opacity:.6;z-index:-1;pointer-events:none}
+#pas86 .fl86,#pas86 .pr86{display:flex;gap:4px;min-width:0}
+html body.v39 #pas86 button{position:relative;display:flex;flex-direction:row;flex:none;align-items:center;justify-content:center;gap:5px;min-width:46px;width:auto;height:44px;min-height:44px;margin:0;padding:0 8px!important;color:var(--zk-tx)!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:none!important;font:700 13px/1 var(--body);--knock:var(--zk-pan2)}
+html body.v39 #pas86 button::before{content:none!important}
+html body.v39 #pas86 button+button::after{content:"";position:absolute;left:-2px;top:9px;bottom:9px;width:1px;background:var(--zk-ln2);opacity:.8}
+html body.v39 #pas86 button:hover,html body.v39 #pas86 button:active{background:var(--zk-pan3)!important}
+html body.v39 #pas86 button:active{transform:translateY(1px)}
+html body.v39 #pas86 .icon{width:24px;height:24px;margin:0;color:var(--zk-ic);transform:none}
+html body.v39 #pas86 small{font:700 13px/1 var(--body);color:var(--zk-tx)!important;opacity:1}
+#pas86 .fla86{display:flex;width:26px;height:30px}
+#pas86 .fla86 svg{width:100%;height:100%}
+html body.v39 #pas86 .g86 b{font:700 12.5px/1 var(--body);color:var(--zk-tx)}
+html body.v39 #pas86 .pusta86>*{opacity:.45}
+html body.v39 #pas86 button:disabled{opacity:1}
+html body.v39 #pas86 button:disabled>*{opacity:.5}
+html body.v39 #pas86 .badge39{position:static;transform:none;order:3;padding:0;font:700 13px/1 var(--body);color:var(--zk-tx);background:none;border:0}
+html body.v39 #pas86 .badge39 i{font-size:inherit;opacity:1}
+
+/* — krzyżak: cztery osobne przyciski, pośrodku romb (--bok = bok ramienia) — */
+html body.v39 #hud #pad{--bok:56px;position:relative;inset:auto;margin:0;isolation:isolate;width:calc(var(--bok)*3);height:calc(var(--bok)*3);gap:0!important;grid-template-columns:repeat(3,var(--bok))!important;grid-template-rows:repeat(3,var(--bok))!important}
+/* Przycisk widać jako ::before (oprawa) i ::after (wypełnienie); sam element zajmuje całe ramię, więc łatwo w niego trafić. */
+html body.v39 #hud #pad .round{--zc:8px;width:var(--bok)!important;height:var(--bok)!important;min-height:0!important;background:none!important;clip-path:none!important}
+html body.v39 #hud #pad .round::before,html body.v39 #hud #pad .round::after{content:""!important;position:absolute;z-index:-1;inset:2px;background:var(--zk-ln);clip-path:polygon(var(--zc) 0,calc(100% - var(--zc)) 0,100% var(--zc),100% calc(100% - var(--zc)),calc(100% - var(--zc)) 100%,var(--zc) 100%,0 calc(100% - var(--zc)),0 var(--zc))}
+html body.v39 #hud #pad .round::after{--zc:7.4px;inset:3.5px;background:var(--zf)}
+html body.v39 #hud #pad .round:hover{--zf:var(--zk-pan2)}
+html body.v39 #hud #pad .round:active{--zf:var(--zk-mat)}
+html body.v39 #hud #pad .round[data-dy="-1"]{grid-area:1/2!important}
+html body.v39 #hud #pad .round[data-dx="-1"]{grid-area:2/1!important}
+html body.v39 #hud #pad .round[data-dx="1"]{grid-area:2/3!important}
+html body.v39 #hud #pad .round[data-dy="1"]{grid-area:3/2!important}
+html body.v39 #hud #pad .round:disabled{opacity:1}
+html body.v39 #hud #pad .round:disabled .icon{opacity:.4}
+
+/* — medalion i okrągłe przyciski: wszystko w jednostkach --u od środka dużego koła (--cx) — */
+html body.v39 #act39{--u:1px;--cx:calc(100% - var(--u)*85);display:block!important;position:relative;width:100%;height:calc(var(--u)*170)}
+html body.v39 #act39 .a39{position:absolute;left:calc(var(--cx) + var(--u)*(var(--x) - 28));top:calc(var(--u)*(var(--y) + 57));width:calc(var(--u)*56);height:calc(var(--u)*56);min-height:0;margin:0;padding:0!important;gap:calc(var(--u)*2);clip-path:none!important;border-radius:50%!important;border:1.5px solid var(--zk-ln)!important;background:var(--zf)!important}
+html body.v39 #act39 .a39::before{inset:3px;background:none;border:1px solid var(--zk-ln2);border-radius:50%;clip-path:none;opacity:.6}
+html body.v39 #act39 [data-m="4"]{--x:49.5;--y:49.5;z-index:1}
+html body.v39 #act39 .a39[data-m="4"]{left:calc(var(--cx) + var(--u)*24.5);top:calc(var(--u)*109.5);width:calc(var(--u)*50);height:calc(var(--u)*50)}
+html body.v39 #act39 .a39>.icon{width:calc(var(--u)*23);height:calc(var(--u)*23);margin:0}
+html body.v39 #act39 .a39 small{font:700 11px/1 var(--body)}
+/* Plakietka „obrażenia/koszt staminy”, np. 12–15/20, na górnej krawędzi przycisku. */
+html body.v39 #act39 .a39 .ko86{position:absolute;left:50%;top:calc(var(--u)*-9);transform:translateX(-50%);padding:2px 5px;border:1px solid var(--zk-ln);border-radius:9px;background:var(--zk-pan2);font:700 11px/1.1 var(--body);white-space:nowrap;color:var(--zk-tx)}
+html body.v39 #act39 .a39:has(.ko86):not(.gl86){padding:calc(var(--u)*4) 0 calc(var(--u)*6)!important}
+html body.v39 #act39 .a39:has(.ko86):not(.gl86)>.icon{width:calc(var(--u)*20);height:calc(var(--u)*20)}
+html body.v39 #act39 .a39 .lock39{right:auto;bottom:auto;left:calc(var(--u)*-3);top:calc(var(--u)*-3);display:flex;padding:3px;border:1px solid var(--zk-ln);border-radius:50%;background:var(--zk-pan2)}
+/* Niedostępny przycisk: oprawa zostaje w kolorze motywu, blednie tylko treść. */
+html body.v39 #act39 .a39:disabled{opacity:1;filter:none}
+html body.v39 #act39 .a39:disabled>*{opacity:.45}
+html body.v39 #act39 .a39:disabled>.ko86,html body.v39 #act39 .a39:disabled>.lock39{opacity:1;color:var(--zk-mut)}
+html body.v39 #act39 .a39:has(.lock39){--zf:var(--zk-pan2)}
+
+html body.v39 #act39 .a39.gl86{left:calc(var(--cx) - var(--u)*52);top:calc(var(--u)*33);width:calc(var(--u)*104);height:calc(var(--u)*104);gap:calc(var(--u)*4);padding-bottom:calc(var(--u)*13)!important;background:none!important;border:0!important;box-shadow:none!important;animation:none;--zf:var(--zk-mat);--knock:var(--zk-mat)}
+html body.v39 #act39 .gl86::before{content:none!important}
+html body.v39 #act39 .gl86:hover,html body.v39 #act39 .gl86:active{--zf:var(--zk-mat2)}
+html body.v39 #act39 .gl86[aria-label="Czekaj"]{--zf:var(--zk-pan2);--knock:var(--zk-pan2)}
+html body.v39 #act39 .a39.gl86>.icon{width:calc(var(--u)*40);height:calc(var(--u)*40)}
+html body.v39 #act39 .a39.gl86 small{font-size:14px;color:var(--zk-tx)!important;opacity:1}
+html body.v39 #act39 .gl86 small::first-letter{text-transform:uppercase}
+html body.v39 #act39 .a39.gl86 .ko86{position:static;transform:none;padding:0;border:0;background:none;font-size:14px}
+html body.v39 #act39 .gl86.act43 .tlo86{animation:gl86 .9s ease-in-out infinite alternate}
+@keyframes gl86{to{stroke-width:4}}
+@media (prefers-reduced-motion:reduce){html body.v39 #act39 .gl86.act43 .tlo86{animation:none}}
+
+/* — niskie telefony: niższe sterowanie, żeby plansza została duża — */
+@media (max-height:800px) and (orientation:portrait){
+html:not(.poziom) body.v39 #controls{grid-template-columns:150px minmax(0,1fr)!important;row-gap:8px}
+html:not(.poziom) body.v39 #hud #pad{--bok:50px}
+html:not(.poziom) body.v39 #act39{--u:.9px}
+}
+
+/* — poziom: krzyżak w lewej kolumnie, pas nad przyciskami w prawej — */
+html.poziom body.v39 #hud #pad{grid-row:4!important;align-self:end}
+html.poziom body.v39 #hud #act39{--cx:calc(100% - var(--u)*85);grid-row:1/-1!important;align-self:end}
+html.poziom body.v39 #pas86{grid-column:3;grid-row:1/-1;align-self:end;margin-bottom:182px;padding:0;gap:0}
+html.poziom body.v39 #pas86 .fl86,html.poziom body.v39 #pas86 .pr86{gap:0}
+html.poziom body.v39 #pas86 button{min-width:0;padding:0 4px!important;gap:3px}
+html.poziom body.v39 #pas86 .pr86 small{display:none}
+
+/* — wąska kolumna w poziomie (ekran 840 px): wszystko musi zmieścić się w 420 px wysokości — */
+html.poziom body.v39 #hud #pad{--bok:42px}
+html.poziom body.v39 #pas86{height:52px}
+html.poziom body.v39 #pas86 button{flex:0 1 48px;flex-direction:column;gap:1px;height:50px;padding:0!important}
+html.poziom body.v39 #pas86 .fla86{height:28px}
+html.poziom body.v39 #pas86 .g86 b,html.poziom body.v39 #pas86 .badge39{font-size:12px}
+
+/* — belka: poty rozwijane, reszta po prawej — */
+#pas86 .dwie86{position:relative;width:36px}
+#pas86 .dwie86 svg{position:absolute;top:0;width:24px;height:30px}
+#pas86 .dwie86 svg:first-child{left:0}
+#pas86 .dwie86 svg:last-child{right:0}
+html body.v39 #pas86.rozwin86 .poty86{background:var(--zk-mat)!important}
+#pas86 .pr86{flex:1;justify-content:flex-end}
+#pas86 .pr86>:first-child:not(:last-child){margin-right:auto}
+#pas86.rozwin86 .pr86{display:none}
+#pas86.rozwin86 .fl86{flex:1}
+html body.v39 #pas86.rozwin86 .fl86 button{flex:1}
+
+/* — duży Ekwipunek pośrodku belki — */
+html body.v39 #pas86 .ekw86{flex:1;gap:8px;margin:0 6px;background:var(--zk-mat)!important;--knock:var(--zk-mat)}
+html body.v39 #pas86 .ekw86:hover,html body.v39 #pas86 .ekw86:active{background:var(--zk-mat2)!important}
+html body.v39 #pas86 .ekw86 small{font-size:15px}
+
+/* — belka w poziomie: ikona nad podpisem — */
+html.poziom body.v39 #pas86 .pr86 button{flex:0 1 60px}
+html.poziom body.v39 #pas86 .pr86 .a39:not(.undo39) small{display:block;font-size:12px}
+html.poziom body.v39 #pas86 .fl86{flex:none}
+html.poziom body.v39 #pas86 .pr86{flex:1}
+html.poziom body.v39 #pas86.rozwin86 .fl86{flex:1}
+html.poziom body.v39 #pas86 .poty86{width:48px}
+html.poziom body.v39 #pas86 .poty86 small{display:none}
+/* Sakwa stoi w rogu nagłówka, a imię, tytuł i poziom łamią się obok niej (oszczędza wiersz na ekranie 840 px). */
+html.poziom body.v39 #head39{position:relative}
+html.poziom body.v39 #menu39{position:absolute;right:0;top:0}
+html.poziom body.v39 #head39 .name39{gap:0 5px;padding-right:48px}
+html.poziom body.v39 #pas86 .pr86 .ekw86{flex:1 1 80px;margin:0 2px}
