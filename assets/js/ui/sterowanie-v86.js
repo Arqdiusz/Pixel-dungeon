@@ -2,7 +2,7 @@
  *
  * Trzy części pod oknem gry (w poziomie: krzyżak po lewej, reszta po prawej):
  *  - belka #pas86, menu podręczne: w walce poty (stuknięcie rozwija flaszki) i koń, poza walką obóz i ekwipunek; po prawej zawsze „cofnij”;
- *  - krzyżak #pad: podstawa w kształcie krzyża i cztery osobne przyciski;
+ *  - krzyżak #pad: cztery osobne przyciski, pośrodku romb;
  *  - #act39: duży okrągły medalion głównej akcji, po lewej na łuku trzy okrągłe przyciski, czwarty wpasowany w wycięcie na dole po prawej.
  * Medalion: w walce cios, poza walką to, co jest obok (rozmowa, zbierz, kup, poluj), a gdy nic, „czekaj”.
  * Miejsca (data-m) w walce: na łuku 1 mocny / szarża, 2 zamach, 3 broń podręczna; w wycięciu 4 obrona.
@@ -16,12 +16,8 @@
   const grid = $('act39'), pad = $('pad');
 
   /* ── Oprawy SVG ─────────────────────────────────────────────────── */
-  // Krzyżak 150×150: ramiona po 50, ścięte rogi, w środku romb jak w ramkach okien.
-  const krzyz = (o, c) => { // o = odsunięcie od krawędzi, c = ścięcie rogu
-    const a = o, b = 150 - o, p = 50 + o, q = 100 - o;
-    return `M${p + c} ${a}H${q - c}L${q} ${a + c}V${p}H${b - c}L${b} ${p + c}V${q - c}L${b - c} ${q}H${q}V${b - c}L${q - c} ${b}H${p + c}L${p} ${b - c}V${q}H${a + c}L${a} ${q - c}V${p + c}L${a + c} ${p}H${p}V${a + c}Z`;
-  };
-  pad.insertAdjacentHTML('afterbegin', `<svg class="opr86" viewBox="0 0 150 150" aria-hidden="true"><path class="tlo86" d="${krzyz(1, 7)}"/><path class="nit86" d="${krzyz(5, 5)}"/><path class="romb86" d="M75 66 84 75 75 84 66 75Z"/></svg>`);
+  // Krzyżak: cztery osobne przyciski, pośrodku tylko romb jak w ramkach okien.
+  pad.insertAdjacentHTML('afterbegin', '<svg class="opr86" viewBox="0 0 150 150" aria-hidden="true"><path class="romb86" d="M75 66 84 75 75 84 66 75Z"/></svg>');
   // Medalion: koło o promieniu 52 z wycięciem na mniejszy przycisk (jednostki jak --u w CSS, środek koła w 0,0).
   const ROG = 49.5, LUK = 83; // ROG: przesunięcie środka małego koła w prawo i w dół, LUK: promień łuku z ciosami
   const kolo = (R, r) => { // r = promień wycięcia

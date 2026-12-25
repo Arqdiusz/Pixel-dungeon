@@ -15,7 +15,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Zapis przy ciosach:** obrażenia/koszt staminy, np. „12–15/20”.
 - **Na dole poza walką komendy dla konia:** stęp / galop, gwizd, nakarm (otwiera karmienie w Obozie), a w wycięciu wsiądź / zsiądź.
 - **Duży przycisk głównej akcji:** w walce cios, poza walką rozmowa, kup, zbierz albo poluj, a gdy nikogo i niczego nie ma obok, „czekaj” (tymczasowo).
-- **Krzyżak:** podstawa w kształcie krzyża z rombem pośrodku, na każdym ramieniu osobny, większy przycisk ze strzałką.
+- **Krzyżak:** cztery osobne, większe przyciski ze strzałkami, pośrodku romb.
 - Sakwa i Opcje zostają na swoich miejscach.
 - Kod: `sterowanie-v86.js`, `sterowanie-v86.css`, `Mikstury53.ikona`, ikona `ic-karm`; stary styl `.act43` usunięty z `forage-v43.js`.
 
