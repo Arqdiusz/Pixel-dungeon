@@ -204,7 +204,7 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 
 | Moduł | Plik | Nadpisuje |
 |---|---|---|
-| Podróż v36 | `assets/js/world/travel-v36.js` | `originalMove32`, `addTime`, `recoverHours`, `startCombat`, `enemyPhase`, `render`, `save`, `useExit`, `applyEnemyStrike`, `forceFullRecovery`, `returnFromCamp`, `safeRecoveryAfterDefense` |
+| Podróż v36 | `assets/js/world/travel-v36.js` | `originalMove32`, `addTime`, `recoverHours`, `startCombat`, `enemyPhase`, `render`, `save`, `useExit`, `applyEnemyStrike`, `forceFullRecovery`, `returnFromCamp`, `safeRecoveryAfterDefense`; v88: koń za giermkiem, `Kon88.zagwizdz` / `zostan` / `idzie`, `h.zostan` |
 | Survival v37 | `assets/js/world/survival-v37.js` | `defend`, `enemyPhase`, `applyEnemyStrike`, `addTime`, `recoverHours`, `render`, `save` |
 | Okno rozmowy v45 (kwestie jedna po drugiej, Dalej/Wstecz, lista odpowiedzi; przechwytuje `say`, `para`, `choices`, `progress`; `Dialog45`) | `assets/js/story/dialog-v45.js`, `assets/css/dialog-v45.css` |
 | UI v38 | `assets/js/ui/ui-v38.js` | `log` (dedupe powtórzeń), `richLog` (licznik „xN"), `render` (chowanie przycisków wg trybu: walk/horse/combat) |
@@ -276,7 +276,7 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 
 | Co | Plik |
 |---|---|
-| Pokarmy, upływ energii, limit, zadanie Wojtka (`POKARM`, `nakarm`, `dlaczegoNie`, `pokarmy`, `stan`, `zaCzas`, `S.karma69`, `S.flags.kon69`, `window.Chaber69`) | `assets/js/story/chaber-v69.js` |
+| Pokarmy (energia od razu, v88), zadanie Wojtka (`POKARM`, `nakarm`, `dlaczegoNie`, `pokarmy`, `S.flags.kon69`, `window.Chaber69`) | `assets/js/story/chaber-v69.js` |
 | Energia „w drodze” na karcie Chabra, karmienie z zakładki (`Okno74.chaber`) | `assets/js/inventory/okno-v74.js` |
 | Okno Obóz: zakładki, oś nocy, kuchnia, spiżarnia, pasza, podsumowanie (`Oboz70.panel`) | `assets/js/world/oboz-v70.js` |
 | Strawa z resztek, porcje, ostatnia potrawa, miska u Bogdana (`Meals44.sklad`, `naIle`, `leczy`, `MISKA`) | `assets/js/inventory/meals-v44.js` |

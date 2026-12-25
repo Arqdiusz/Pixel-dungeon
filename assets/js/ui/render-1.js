@@ -338,8 +338,10 @@ function draw() {
   }
   let h = replay?.horse || S.p.horse;
   if (!actor.mounted && h.map === S.map) {
-    Ludziki.cien(c, h.x * T + 16, h.y * T + 27, 16);
-    Ludziki.kon(c, h.x * T + 16, h.y * T + 27, Konie.wyglad(h));
+    // v88: koń idzie za giermkiem, więc rysujemy go z ruchem (motions 'horse' z travel-v36.js)
+    const hv = replay ? { x: h.x, y: h.y, phase: 0 } : entityVisual(h, 'horse'), idzie = motions.has('horse');
+    Ludziki.cien(c, hv.x * T + 16, hv.y * T + 27, 16);
+    Ludziki.kon(c, hv.x * T + 16, hv.y * T + 27, Konie.wyglad(h), h.dir || 'right', idzie ? Math.floor(hv.phase / (Math.PI / 2)) % 4 : null);
   }
   let actors = [...enemies, ...npcs];
   actors.push({ ...actor, type: (replay?.master ?? asMaster()) ? 10 : -1, controlled: true });

@@ -453,7 +453,7 @@ def run():
             )
             check(miejsca["glowny"] == "Rozmowa", f"Sterowanie: przy kowalu główna akcja to rozmowa ({miejsca['glowny']})")
             check(
-                miejsca["kon"][1:3] == ["gwizd", "nakarm"] and miejsca["kon"][3] in ("wsiądź", "zsiądź")
+                miejsca["kon"][1] in (None, "zostań", "zagwiżdż") and miejsca["kon"][2] == "nakarm" and miejsca["kon"][3] in ("wsiądź", "zsiądź")
                 and miejsca["belka"] == ["obóz", "ekwipunek", "cofnij"],
                 f"Sterowanie: poza walką komendy dla konia, na belce obóz i ekwipunek ({miejsca['kon']}, {miejsca['belka']})",
             )
@@ -569,8 +569,8 @@ def run():
             f.click("#dialogBody [data-zak='c']")
             f.click("#dialogBody [data-pasza='fruit']")
             page.wait_for_timeout(100)
-            ch = f.evaluate("({ z: Chaber69.stan(), owoce: Items40.countFood('fruit') })")
-            check(ch["z"]["zostalo"] == 6 and ch["z"]["dzis"] == 1 and ch["owoce"] == 0, f"Obóz: karmienie Chabra ({ch})")
+            ch = f.evaluate("({ energia: S.p.horse.power, owoce: Items40.countFood('fruit') })")
+            check(ch["energia"] == 9 and ch["owoce"] == 0, f"Obóz: karmienie Chabra od razu ({ch})")
             f.evaluate("closeDialog(); S.karma69 = null; forceFullRecovery(); render()")
 
             # 9. Ekwipunek: zdjęcie części rynsztunku do sakwy i ponowne założenie
@@ -682,7 +682,7 @@ def run():
             awans = f.evaluate("S.p.base.kon + '/' + S.p.points") == f"{kon0 + 1}/0"
             f.click(".tabs40 button:nth-child(3)")
             f.click("[data-karm='fruit']")
-            karm = f.evaluate("Chaber69.stan().zostalo > 0 && Items40.countFood('fruit') === 1")
+            karm = f.evaluate("S.p.horse.power === 9 && Items40.countFood('fruit') === 1")
             f.click(".ok-juki")
             f.click("[data-rzecz='bag:0']")
             f.click("[data-przeloz]")
@@ -788,7 +788,7 @@ def run():
                 f"Trakt zamkowy: kupiec, dojazd, nagroda, obrany wóz, wieczór, ludziki NPC ({trakt})",
             )
 
-            # 9h. Chaber je: zadanie Wojtka, energia z czasem, pauza w walce, limit, obóz (chaber-v69.js)
+            # 9h. Chaber je: zadanie Wojtka, energia od razu, bez limitu, obóz (chaber-v69.js, v88)
             chaber = f.evaluate(
                 """(async () => {
                   const kopia = JSON.stringify(S), w = {}, C = Chaber69, h = () => S.p.horse, I = Items40;
@@ -797,22 +797,60 @@ def run():
                   const n = map().npcs.find((x) => x.id === 'c2'), a = hero(); a.x = n.x; a.y = n.y; a.mounted = false; Object.assign(h(), { map: 'village', x: n.x, y: n.y, power: 5, maxPower: 30 });
                   const xp = S.p.xp; talk(n); w.jablka = I.countFood('fruit') + S.flags.kon69; w.klik = await klik('Daj Chabrowi'); closeDialog(); render();
                   w.zadanie = S.flags.kon69 + ' ' + S.zadania.kon69.etap + ' ' + (S.p.xp - xp) + ' ' + I.countFood('fruit');
-                  w.odrazu = h().power; addTime(29); w.m29 = h().power; addTime(1); w.m30 = h().power;
-                  S.combat.active = true; addTime(60); S.combat.active = false; w.walka = h().power;
-                  w.zapowiedz = C.zaCzas(120); addTime(300); w.koniec = h().power + ' ' + C.stan().zostalo;
-                  I.addFood('owies', 1); w.owies = C.nakarm('owies') + C.stan().zostalo; w.trzecie = C.nakarm('fruit') + I.countFood('fruit');
+                  w.odrazu = h().power; addTime(120); w.potem = h().power;
+                  I.addFood('owies', 1); w.owies = C.nakarm('owies') + h().power; w.trzecie = C.nakarm('fruit') + h().power + ' ' + C.nakarm('fruit') + h().power;
                   I.addFood('meat', 1); w.mieso = C.nakarm('meat').slice(0, 14) + I.countFood('meat');
-                  h().power = 0; S.meals.fed = S.minutes; S.survival.hunger = 'full'; const p = previewRest('drzemka'); w.podglad = p.zyski.chaber - Math.ceil(30 * 0.35 * p.godziny) === C.zaCzas(p.godziny * 60);
-                  addTime(1440); w.jutro = C.nakarm('fruit') + C.stan().dzis;
+                  h().power = 30; I.addFood('fruit', 1); w.pelny = C.nakarm('fruit').slice(0, 19);
+                  h().power = 0; S.meals.fed = S.minutes; S.survival.hunger = 'full'; const p = previewRest('drzemka'); w.podglad = p.zyski.chaber === Math.min(30, Math.ceil(30 * 0.35 * p.godziny));
+                  h().power = 5; S.combat.active = true; w.walka = C.nakarm('fruit').slice(0, 9); S.combat.active = false;
                   h().map = 'forest'; w.daleko = C.nakarm('fruit').slice(0, 21);
                   S = JSON.parse(kopia); render();
                   return w;
                 })()"""
             )
             check(
-                chaber == {"jablka": "3karm", "klik": True, "zadanie": "koniec koniec 30 2", "odrazu": 5, "m29": 5, "m30": 6, "walka": 6, "zapowiedz": 4, "koniec": "11 0",
-                           "owies": "12", "trzecie": "Chaber odwraca łeb, na dziś jest syty.2", "mieso": "Chaber parska 1", "podglad": True, "jutro": "1", "daleko": "Chaber jest za daleko"},
-                f"Chaber je: zadanie Wojtka, energia z czasem, walka, limit, obóz ({chaber})",
+                chaber == {"jablka": "3karm", "klik": True, "zadanie": "koniec koniec 30 2", "odrazu": 9, "potem": 9,
+                           "owies": "21", "trzecie": "25 29", "mieso": "Chaber parska 1", "pelny": "Chaber jest wypoczę", "podglad": True,
+                           "walka": "Nie w tra", "daleko": "Chaber jest za daleko"},
+                f"Chaber je: zadanie Wojtka, energia od razu, bez limitu, obóz ({chaber})",
+            )
+
+            # 9h2. Koń (v88): cios z siodła 8 STA i 12 energii, 2 ciosy na wypoczętym, chodzenie za giermkiem, Zostań, gwizd
+            kon88 = f.evaluate(
+                """(async () => {
+                  const kopia = JSON.stringify(S), w = {}, h = () => S.p.horse, a = hero();
+                  const czekaj = async () => { for (let i = 0; i < 100 && (busy || replay); i++) await new Promise((r) => setTimeout(r, 50)); };
+                  closeDialog(); S.map = 'village'; map().enemies = []; S.combat.active = false; a.mounted = false;
+                  const wolne = (x, y) => !blocked(x, y) && !occupied(x, y);
+                  let st = null;
+                  for (let y = 3; y < map().h - 3 && !st; y++) for (let x = 3; x < map().w - 8 && !st; x++)
+                    if ([0, 1, 2, 3, 4, 5, 6].every((d) => wolne(x + d, y) && wolne(x + d, y + 1))) st = { x, y };
+                  a.x = st.x; a.y = st.y; a.dir = 'right';
+                  Object.assign(h(), { map: 'village', x: st.x, y: st.y, power: 30, maxPower: 30, level: 1, wprawa88: 0, zostan: false, typ: undefined });
+                  a.mounted = true; syncHorse(); a.sta = total('sta');
+                  const rng0 = rng; rng = (lo, hi) => hi; // bez losowego strącenia z siodła
+                  const e = enemy('kon88', 0, st.x + 1, st.y, true); e.hp = e.max = 999; map().enemies.push(e); target = e.id;
+                  const koszt = attackCost(0); attack(0); await czekaj();
+                  w.raz = h().power + ' ' + koszt;
+                  attack(0); await czekaj(); w.dwa = h().power;
+                  attack(0); await czekaj(); w.trzy = h().power;
+                  map().enemies = []; S.combat = { active: false, ids: [], movesUsed: 0, reactions: {}, lost: 0, round: 1 }; target = null; rng = rng0; await czekaj(); await new Promise((r) => setTimeout(r, 300)); await czekaj(); render();
+                  w.moze = canAct(); toggleMount(); w.zsiadl = !a.mounted + ' ' + (Math.abs(h().x - a.x) + Math.abs(h().y - a.y)) + ' ' + Kon88.idzie();
+                  for (let i = 0; i < 3; i++) move(1, 0);
+                  w.zaMna = Math.abs(h().x - a.x) + Math.abs(h().y - a.y) <= 1;
+                  Kon88.zostan(); for (let i = 0; i < 3; i++) move(1, 0);
+                  w.zostal = Math.abs(h().x - a.x) + Math.abs(h().y - a.y) > 1 && h().zostan;
+                  h().power = 0; Kon88.zagwizdz(); const d0 = Math.abs(h().x - a.x) + Math.abs(h().y - a.y);
+                  await new Promise((r) => setTimeout(r, 1500));
+                  w.gwizd = (d0 >= 2) + ' ' + (Math.abs(h().x - a.x) + Math.abs(h().y - a.y) <= 1) + ' ' + Kon88.idzie();
+                  toggleMount(); w.bezSil = a.mounted;
+                  S = JSON.parse(kopia); target = null; render();
+                  return w;
+                })()"""
+            )
+            check(
+                kon88 == {"raz": "18 8", "dwa": 6, "trzy": 6, "moze": True, "zsiadl": "true 1 true", "zaMna": True, "zostal": True, "gwizd": "true true true", "bezSil": False},
+                f"Koń: 2 ciosy z siodła, chodzi za giermkiem, Zostań, gwizd, bez energii nie wsiądziesz ({kon88})",
             )
 
             # 9i. Gniewosz: „Stare graty”, dopasowanie za żelazo, „Prawdziwa robota” i poziom 2 (kowal-v70.js)

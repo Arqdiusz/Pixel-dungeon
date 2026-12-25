@@ -373,6 +373,7 @@ function playTimeline(done) {
 function defend() {}
 
 function attackCost(i) {
+  if (i === 0 && hero().mounted) return Konie.STA_SIODLO; // v88: cios z siodła
   return asMaster() ? [6, 30, 22][i] : [5, 20, 12][i];
 }
 
@@ -465,8 +466,8 @@ function attack(i) {
   }
   let cost = attackCost(i),
     pc = powerCost(i);
-  if (a.mounted && i === 0 && S.p.horse.power < 4) {
-    log('Chaber potrzebuje 4 energii na cios z siodła. Użyj obrony albo zsiądź.');
+  if (a.mounted && i === 0 && S.p.horse.power < Konie.koszt()) {
+    log((S.p.horse.name || 'Koń') + ' potrzebuje ' + Konie.koszt() + ' energii na cios z siodła. Broń się, jedź dalej albo zsiądź.');
     render();
     return;
   }
@@ -488,8 +489,8 @@ function attack(i) {
     range = damage(i),
     boost = i === 0 && a.counter;
   if (a.mounted && i === 0) {
-    S.p.horse.power = Math.max(0, S.p.horse.power - 4);
-    log('Cios z siodła: koszt 4 energii Chabra.');
+    S.p.horse.power = Math.max(0, S.p.horse.power - Konie.koszt());
+    log('Cios z siodła: koszt ' + Konie.koszt() + ' energii konia.');
   }
   a.sta -= cost;
   a.power -= pc;
@@ -524,6 +525,7 @@ function attack(i) {
     if (e.hp <= 0) defeat(e);
   }
   a.counter = false;
+  if (a.mounted && i === 0 && results.some((r) => !r.miss)) Konie.trafienie();
   if (training) {
     S.tutorial.forceSpecial = false;
     S.tutorial.done = true;

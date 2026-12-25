@@ -1,4 +1,7 @@
-/* v36: całkowite minuty i energia. */
+/* v36: całkowite minuty i energia.
+ * v88 (zgoda Arka 25.12): koń po zsiadaniu idzie za giermkiem (h.zostan = czeka w miejscu), gwizd działa zawsze
+ * i od razu: koń pojawia się 3–4 pola dalej i dobiega. Bez energii nie da się go dosiąść. Tura i obrona w siodle
+ * nie ruszają energii; przy 0 energii giermek zsiada sam, a koń zostaje obok. API: window.Kon88. */
 (() => {
   'use strict';
   const cfg = {
@@ -55,13 +58,48 @@
     if (S) S.travel36.mode = 'walk';
     stopHold();
   }
-  function regainHorse() {
-    const h = S.p.horse;
-    if (h.recoveryLeft36 <= 0 || h.power >= h.maxPower) return 0;
-    const n = Math.min(cfg.defendHorse, h.maxPower - h.power, h.recoveryLeft36);
-    h.power += n;
-    h.recoveryLeft36 -= n;
-    return n;
+  // Wolne pole w odległości od min do max kroków od bohatera, najchętniej za jego plecami.
+  function poleObok(min, max) {
+    const a = hero(),
+      [vx, vy] = vector(a),
+      wolne = (x, y) =>
+        x >= 0 && y >= 0 && x < map().w && y < map().h && !blocked(x, y) && !occupied(x, y) && !(x === a.x && y === a.y);
+    const q = [{ x: a.x, y: a.y, n: 0 }],
+      seen = new Set([a.x + ',' + a.y]),
+      dobre = [];
+    for (let i = 0; i < q.length; i++) {
+      const p = q[i];
+      if (p.n >= min) dobre.push(p);
+      if (p.n >= max) continue;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const x = p.x + dx,
+          y = p.y + dy,
+          k = x + ',' + y;
+        if (seen.has(k) || !wolne(x, y)) continue;
+        seen.add(k);
+        q.push({ x, y, n: p.n + 1 });
+      }
+    }
+    // za plecami = przeciwnie do kierunku patrzenia
+    dobre.sort((p, r) => (p.x - a.x) * vx + (p.y - a.y) * vy - ((r.x - a.x) * vx + (r.y - a.y) * vy) || r.n - p.n);
+    return dobre[0] || null;
+  }
+  function postawObok() {
+    const h = S.p.horse,
+      p = poleObok(1, 1);
+    h.map = S.map;
+    if (p) {
+      h.x = p.x;
+      h.y = p.y;
+    }
+  }
+  // Zero energii w walce: giermek zsiada sam, koń zostaje obok i nie da się go znów dosiąść.
+  function wyczerpany() {
+    if (!mounted()) return;
+    dismountFree();
+    postawObok();
+    S.p.horse.zostan = false;
+    log((S.p.horse.name || 'Koń') + ' nie ma już sił. Zsiadasz, a on zostaje przy Tobie.', 'enemy');
   }
   function flee(reason) {
     const a = hero(),
@@ -123,13 +161,33 @@
   // Koń stojący bez jeźdźca nie zmienia położenia.
   syncHorse = function () {
     if (mounted()) originalSync32();
+    else if (!fighting()) followHorse32();
   };
-  if (typeof followHorse32 === 'function') followHorse32 = function () {};
+  // v88: koń idzie za bohaterem (krok po kroku, z animacją), chyba że kazano mu zostać.
+  const followOld = followHorse32;
+  followHorse32 = function () {
+    const h = S.p.horse;
+    if (!h || h.zostan || fighting() || asMaster()) return;
+    const z = { x: h.x, y: h.y };
+    followOld();
+    if (h.x !== z.x || h.y !== z.y) {
+      h.dir = direction(h.x - z.x, h.y - z.y);
+      motions.set('horse', { from: z, to: { x: h.x, y: h.y }, start: performance.now(), duration: 135 });
+    }
+  };
   useExit = function (e) {
-    const keep = !mounted() && S.map !== '_camp',
+    const h0 = S.p.horse,
+      idzie = !mounted() && !h0.zostan && h0.map === S.map && !asMaster(),
+      keep = !mounted() && S.map !== '_camp' && !idzie,
       h = keep ? clone(S.p.horse) : null,
       origin = S.map;
     old.exit(e);
+    if (idzie && S.map !== origin && S.map !== '_camp' && !mounted()) {
+      postawObok();
+      S.p.horse.rider = null;
+      render();
+      save();
+    }
     if (keep && S.map !== origin) {
       const now = S.p.horse;
       now.map = h.map;
@@ -159,10 +217,7 @@
   enemyPhase = function () {
     state();
     calm();
-    if (mounted()) {
-      S.p.horse.power = Math.max(0, S.p.horse.power - cfg.combatUpkeep);
-      if (S.p.horse.power === 0) flee('Chaber wyczerpał energię.');
-    }
+    if (mounted() && S.p.horse.power <= 0) wyczerpany();
     old.phase();
     if (!fighting()) {
       S.p.horse.blockFight36 = false;
@@ -171,7 +226,7 @@
     save();
   };
   horseExhaust32 = function () {
-    if (mounted() && S.p.horse.power <= 0) flee('Chaber wyczerpał energię.');
+    if (mounted() && S.p.horse.power <= 0) wyczerpany();
   };
   damage = function (i) {
     let r = originalDamage32(i);
@@ -195,8 +250,7 @@
     if (hit.parry) {
       const oldSta = a.sta;
       a.sta = Math.min(total('sta', a), a.sta + cfg.parrySta);
-      const gain = regainHorse();
-      log('Parowanie: +' + (a.sta - oldSta) + ' STA, +' + gain + ' energii Chabra.', 'heal');
+      log('Parowanie: +' + (a.sta - oldSta) + ' STA.', 'heal');
     } else if (!hit.miss && hit.damage > 0 && a.mounted && S.prologue.done) {
       let chance =
         e.type === 2
@@ -295,7 +349,7 @@
           y = a.y + dy;
         if (heroBlocked(x, y)) break;
         if (riding && h.power <= 0) {
-          log('Chaber jest wyczerpany. Zsiądź i odpocznij w obozie.');
+          log('Chaber nie ma sił, żeby nieść Cię dalej. Zsiądź i idź pieszo, nakarm go albo rozbij obóz.');
           calm();
           break;
         }
@@ -316,7 +370,7 @@
         }
         if (riding && h.power === 0) {
           calm();
-          log('Chaber jest zmęczony — potrzebuje obozu.');
+          log('Chaber opadł z sił. Zsiądź, nakarm go albo rozbij obóz.');
           break;
         }
       }
@@ -335,6 +389,13 @@
     render();
     save();
   };
+  const przyTobie = () => {
+    const h = S.p.horse,
+      a = hero();
+    return h.map === S.map && Math.abs(h.x - a.x) + Math.abs(h.y - a.y) <= 1;
+  };
+  let bieg = null;
+  // Gwizd: działa zawsze poza walką, nawet przy zerowej energii, od razu i za darmo. Koń zjawia się 3–4 pola dalej i dobiega.
   function whistle() {
     if (!canAct() || tutorialLock()) return;
     state();
@@ -343,23 +404,43 @@
       render();
       return;
     }
-    if (S.scene || S.outcome || mounted()) return;
+    if (S.scene || S.outcome || mounted() || asMaster()) return;
     const h = S.p.horse;
-    if (h.power <= 0) {
-      log('Chaber jest wyczerpany. Najpierw odpocznij w obozie.');
-      render();
-      return;
-    }
     const before = clone(S);
     h.fled = false;
     h.blockFight36 = false;
-    hero().mounted = true;
-    syncHorse();
-    calm();
-    addTime(1);
+    h.zostan = false;
+    h.rider = null;
+    if (!przyTobie()) {
+      const p = poleObok(3, 4) || poleObok(2, 2) || poleObok(1, 1);
+      if (p) {
+        h.map = S.map;
+        h.x = p.x;
+        h.y = p.y;
+        motions.delete('horse');
+      }
+      clearInterval(bieg);
+      let n = 0;
+      bieg = setInterval(() => {
+        if (!S || S.p.horse !== h || fighting() || mounted() || h.zostan || h.map !== S.map || przyTobie() || ++n > 8) {
+          clearInterval(bieg);
+          return;
+        }
+        followHorse32();
+      }, 150);
+    }
     history.push(before);
     history = history.slice(-5);
-    log('Gwiżdżesz. Chaber przybywa i od razu wsiadasz.');
+    log('Gwiżdżesz. ' + (h.name || 'Koń') + ' przybiega do Ciebie.');
+    render();
+    save();
+  }
+  // Zostań: koń czeka w miejscu, a Ty idziesz bez niego.
+  function zostan() {
+    if (!canAct() || tutorialLock() || fighting() || mounted() || asMaster()) return;
+    S.p.horse.zostan = true;
+    clearInterval(bieg);
+    log((S.p.horse.name || 'Koń') + ' zostaje tutaj. Zagwiżdż, gdy będzie Ci potrzebny.');
     render();
     save();
   }
@@ -367,7 +448,23 @@
     if (!canAct() || tutorialLock()) return;
     state();
     if (!fighting() && !mounted()) {
-      whistle();
+      const h = S.p.horse;
+      if (!Items40.horseNear()) log('Chaber jest daleko. Zagwiżdż na niego [H].');
+      else if (h.power <= 0) log('Chaber nie ma sił, żeby Cię nieść. Nakarm go albo rozbij obóz.');
+      else {
+        const before = clone(S);
+        clearInterval(bieg);
+        h.fled = false;
+        h.blockFight36 = false;
+        hero().mounted = true;
+        syncHorse();
+        calm();
+        history.push(before);
+        history = history.slice(-5);
+        log('Dosiadasz Chabra.');
+        save();
+      }
+      render();
       return;
     }
     const a = hero(),
@@ -410,11 +507,12 @@
     }
     const before = clone(S);
     dismountFree();
+    postawObok();
+    S.p.horse.zostan = false;
     calm();
-    addTime(1);
     history.push(before);
     history = history.slice(-5);
-    log('Zsiadasz. Chaber zostaje na miejscu. Przywołaj go gwizdaniem [H].');
+    log('Zsiadasz. Chaber idzie za Tobą.');
     render();
     save();
   };
@@ -440,19 +538,19 @@
   wh.textContent = 'GWIZD';
   wh.onclick = whistle;
   wh.dataset.help =
-    'Przywołaj Chabra i wsiądź [H]\nPoza walką. Koszt 1 minuty. Koń nie odnawia w ten sposób energii.';
+    'Zagwiżdż [H]\nChaber przybiega do Ciebie, także zmęczony. Poza walką.';
   wh.setAttribute('aria-label', 'Gwizdnij po konia [H]');
   $('toolRow').append(wh);
   for (const b of $('toolRow').querySelectorAll('button')) {
     const href = b.querySelector('use')?.getAttribute('href');
     if (href === '#ic-horse') {
       b.onclick = () => toggleMount();
-      b.dataset.help = 'Koń [R]: zsiądź / przywołaj. W walce zmiana dosiadania kosztuje 1 ruch.';
+      b.dataset.help = 'Koń [R]: wsiądź / zsiądź. W walce zmiana dosiadania kosztuje 1 ruch.';
     }
     if (href === '#ic-shield') {
       b.onclick = () => defend();
       b.dataset.help =
-        'Obrona [E]\nKończy turę. Po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), po udanym parowaniu 2× (co najmniej 5). Ciosy wroga −50%, szansa na parowanie. Konno do +3 energii Chabra.';
+        'Obrona [E]\nKończy turę. Po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), po udanym parowaniu 2× (co najmniej 5). Ciosy wroga −50%, szansa na parowanie.';
     }
   }
   const info = document.createElement('div');
@@ -473,7 +571,7 @@
     g.setAttribute('aria-pressed', String(S.travel36.mode === 'gallop'));
     g.dataset.help =
       'Galop [G]: do 2 pól za 1 minutę. Dwa razy więcej wysiłku na minutę niż spokojna jazda. Bez odnawiania STA.';
-    wh.disabled = mounted() || fighting() || busy || h.power <= 0 || tutorialLock();
+    wh.disabled = mounted() || fighting() || busy || tutorialLock();
     info.textContent =
       'Chaber: ' +
       h.power +
@@ -488,19 +586,19 @@
       $('attack0').dataset.help =
         'Cios z siodła: +' + Konie.cechy().cios + '% obrażeń. Koszt ' +
         attackCost(0) +
-        ' STA i 4 energii Chabra. Koniec tury w siodle zużywa dodatkowo 1 energii.';
+        ' STA i ' + Konie.koszt() + ' energii konia (zostało ' + h.power + ').';
     }
   });
   HELP.controls[1] =
-    'WASD/strzałki: 1 pole. G: galop do 2 pól za minutę. H: przywołaj konia i wsiądź poza walką. R: zsiądź / dosiądź. 1: atak, 2: ciężki pieszo (szarża zablokowana), 3: specjalny pieszo. E: obrona/obóz. Z: cofnij. Konno: 2 ruchy + akcja, pieszo: 1 ruch + akcja. Nie musisz zużywać wszystkich ruchów.';
+    'WASD/strzałki: 1 pole. G: galop do 2 pól za minutę. H: zagwiżdż na konia poza walką. R: wsiądź / zsiądź. 1: atak, 2: ciężki pieszo (szarża zablokowana), 3: specjalny pieszo. E: obrona/obóz. Z: cofnij. Konno: 2 ruchy + akcja, pieszo: 1 ruch + akcja. Nie musisz zużywać wszystkich ruchów.';
   HELP.mounted[1] =
-    'Spokojna jazda: 1 pole/1 minuta, +1 STA co 2 pola. Galop: 2 pola/1 minuta, bez STA. Chaber traci 1 energii co 20 przejechanych pól: 10 godzin jazdy lub 5 godzin galopu przy 30 energii. Energię przywraca obóz, a po trochu także karmienie (owoce, warzywa, owies). Koń po zsiadaniu stoi; H przywołuje go poza walką.\nWalka: 2 ruchy + akcja. Zwykły atak na koniu bojowym: +100% obrażeń, koszt 4 energii + STA. Koniec tury w siodle kosztuje 1 energii. Obrona i udane parowanie mogą przywrócić Chabrowi trochę energii, a parowanie daje też +1 STA. Włócznicy najłatwiej strącają. Przy strąceniu albo zerze energii koń ucieka do końca tej walki. Wsiadanie nie resetuje budżetu ruchu.';
+    'Spokojna jazda: 1 pole/1 minuta, +1 STA co 2 pola. Galop: 2 pola/1 minuta, bez STA. Chaber traci 1 energii co 20 przejechanych pól. Bez energii nie poniesie Cię dalej: zsiądź i idź pieszo, nakarm go (owoce, warzywa, owies od razu dodają energii) albo rozbij obóz. Po zsiadaniu koń idzie za Tobą; „Zostań” każe mu czekać, a gwizd [H] przywołuje go zawsze.\nWalka: 2 ruchy + akcja. Cios z siodła kosztuje 8 STA i porcję energii konia (bojowy 12, zwykły 10, wytrwały 16), więc wypoczęty koń starcza na 2 ciosy. Co 5 trafionych ciosów koń awansuje: +5 maks. energii. Tura i obrona w siodle nie zużywają energii. Włócznicy najłatwiej strącają; strącony koń ucieka do końca walki. Przy zerze energii zsiadasz sam. Wsiadanie nie resetuje budżetu ruchu.';
   HELP.charge[1] =
     'Szarża wyłączona. Naukę u stajennego w zamku i zadanie z nią związane dodamy później. Galop ma na razie 2 pola; kolejne poziomy szkolenia dopiero później.';
   HELP.time[1] =
     'Pieszo: 1 pole = 1 minuta. Spokojnie konno: 1 pole = 1 minuta. Galop: do 2 pól = 1 minuta. Bez sekund i dziesiętnych części energii. Stanie i czytanie dialogów nie przesuwają zegara.';
   HELP.parry[1] =
-    'Obrona: wrogowie zadają Ci o 50% mniej obrażeń i możesz parować. Po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), a po udanym parowaniu 2× (co najmniej 5).\nSzansa na parowanie to 10% i 3% za punkt Koncentracji (na początku 22%) oraz premie z przedmiotów, razem najwyżej 60%. Udane parowanie zeruje cios i wzmacnia następny zwykły atak o 20% i 2% za punkt Koncentracji. Reakcji wroga nie sparujesz.\nUnik, 1% za punkt Koncentracji, działa też bez obrony (najwyżej 15%; kolczuga go zmniejsza, w płycie go nie ma).\nKonno obrona i parowanie mogą też przywrócić Chabrowi trochę energii. Każda zakończona tura w siodle zużywa 1 energii.';
+    'Obrona: wrogowie zadają Ci o 50% mniej obrażeń i możesz parować. Po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), a po udanym parowaniu 2× (co najmniej 5).\nSzansa na parowanie to 10% i 3% za punkt Koncentracji (na początku 22%) oraz premie z przedmiotów, razem najwyżej 60%. Udane parowanie zeruje cios i wzmacnia następny zwykły atak o 20% i 2% za punkt Koncentracji. Reakcji wroga nie sparujesz.\nUnik, 1% za punkt Koncentracji, działa też bez obrony (najwyżej 15%; kolczuga go zmniejsza, w płycie go nie ma).';
   document.addEventListener('keydown', (e) => {
     if (
       e.repeat ||
@@ -520,5 +618,11 @@
       whistle();
     }
   });
+  window.Kon88 = {
+    zagwizdz: whistle,
+    zostan,
+    // koń idzie za bohaterem: nie dosiadany, nie czeka, ta sama kraina
+    idzie: () => !!S && !mounted() && !S.p.horse.zostan && S.p.horse.map === S.map,
+  };
   if (S) render();
 })();

@@ -1,3 +1,4 @@
+v88.0 — Koń idzie za giermkiem, dwa ciosy z siodła
 v87.1 — Joystick z większym wychyleniem
 v87.0 — Kursor w walce i opcje pola po dotknięciu
 v86.1 — Joystick w środku krzyżaka
