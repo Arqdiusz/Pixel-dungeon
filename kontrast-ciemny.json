@@ -1,0 +1,227 @@
+[
+ {
+  "k": "B.lv40",
+  "t": "0",
+  "cr": 1.12,
+  "need": 4.5,
+  "size": 10,
+  "op": 1,
+  "where": "pion/ekwipunek"
+ },
+ {
+  "k": "B.lv40",
+  "t": "4",
+  "cr": 1.12,
+  "need": 4.5,
+  "size": 10,
+  "op": 1,
+  "where": "pion/ekwipunek"
+ },
+ {
+  "k": "SMALL.",
+  "t": "zsiądź",
+  "cr": 1.69,
+  "need": 4.5,
+  "size": 12,
+  "op": 0.85,
+  "where": "pion/gra"
+ },
+ {
+  "k": "SMALL.",
+  "t": "stęp",
+  "cr": 1.69,
+  "need": 4.5,
+  "size": 12,
+  "op": 0.85,
+  "where": "pion/gra"
+ },
+ {
+  "k": "SMALL.",
+  "t": "obóz",
+  "cr": 1.69,
+  "need": 4.5,
+  "size": 12,
+  "op": 0.85,
+  "where": "pion/gra"
+ },
+ {
+  "k": "SMALL.",
+  "t": "sakwa",
+  "cr": 1.69,
+  "need": 4.5,
+  "size": 12,
+  "op": 0.85,
+  "where": "pion/gra"
+ },
+ {
+  "k": "SMALL.",
+  "t": "nie masz",
+  "cr": 2.46,
+  "need": 4.5,
+  "size": 14,
+  "op": 0.45,
+  "where": "pion/chaber"
+ },
+ {
+  "k": "B.",
+  "t": "Owoce",
+  "cr": 3.79,
+  "need": 4.5,
+  "size": 15,
+  "op": 0.45,
+  "where": "pion/chaber"
+ },
+ {
+  "k": "B.",
+  "t": "Warzywa",
+  "cr": 3.79,
+  "need": 4.5,
+  "size": 15,
+  "op": 0.45,
+  "where": "pion/chaber"
+ },
+ {
+  "k": "B.",
+  "t": "Owies",
+  "cr": 3.79,
+  "need": 4.5,
+  "size": 15,
+  "op": 0.45,
+  "where": "pion/chaber"
+ },
+ {
+  "k": "SPAN.",
+  "t": "08",
+  "cr": 3.86,
+  "need": 4.5,
+  "size": 12,
+  "op": 1,
+  "where": "pion/oboz"
+ },
+ {
+  "k": "SPAN.",
+  "t": "10",
+  "cr": 3.86,
+  "need": 4.5,
+  "size": 12,
+  "op": 1,
+  "where": "pion/oboz"
+ },
+ {
+  "k": "SPAN.",
+  "t": "12",
+  "cr": 3.86,
+  "need": 4.5,
+  "size": 12,
+  "op": 1,
+  "where": "pion/oboz"
+ },
+ {
+  "k": "SPAN.",
+  "t": "14",
+  "cr": 3.86,
+  "need": 4.5,
+  "size": 12,
+  "op": 1,
+  "where": "pion/oboz"
+ },
+ {
+  "k": "SPAN.",
+  "t": "16",
+  "cr": 3.86,
+  "need": 4.5,
+  "size": 12,
+  "op": 1,
+  "where": "pion/oboz"
+ },
+ {
+  "k": "SPAN.",
+  "t": "18",
+  "cr": 3.86,
+  "need": 4.5,
+  "size": 12,
+  "op": 1,
+  "where": "pion/oboz"
+ },
+ {
+  "k": "B.badge39",
+  "t": "0",
+  "cr": 4.31,
+  "need": 4.5,
+  "size": 13,
+  "op": 0.5,
+  "where": "pion/gra"
+ },
+ {
+  "k": "I.",
+  "t": "/5",
+  "cr": 4.31,
+  "need": 4.5,
+  "size": 13,
+  "op": 0.5,
+  "where": "pion/gra"
+ },
+ {
+  "k": "SMALL.",
+  "t": "cofnij",
+  "cr": 4.31,
+  "need": 4.5,
+  "size": 13,
+  "op": 0.5,
+  "where": "pion/gra"
+ },
+ {
+  "k": "SMALL.",
+  "t": "Okuty kawał drewna. Prosta, ",
+  "cr": 4.49,
+  "need": 4.5,
+  "size": 13,
+  "op": 1,
+  "where": "pion/walka"
+ },
+ {
+  "k": "SMALL.",
+  "t": "Jednosieczny, broń sług ryce",
+  "cr": 4.49,
+  "need": 4.5,
+  "size": 13,
+  "op": 1,
+  "where": "pion/walka"
+ },
+ {
+  "k": "SMALL.",
+  "t": "Drwalska. Ciężko bije, ale s",
+  "cr": 4.49,
+  "need": 4.5,
+  "size": 13,
+  "op": 1,
+  "where": "pion/walka"
+ },
+ {
+  "k": "SMALL.",
+  "t": "Długie drzewce: pieszo sięga",
+  "cr": 4.49,
+  "need": 4.5,
+  "size": 13,
+  "op": 1,
+  "where": "pion/walka"
+ },
+ {
+  "k": "SMALL.",
+  "t": "Pikowana, pocięta w kilku mi",
+  "cr": 4.49,
+  "need": 4.5,
+  "size": 13,
+  "op": 1,
+  "where": "pion/walka"
+ },
+ {
+  "k": "SMALL.",
+  "t": "Twarda skóra na grzbiet. Wię",
+  "cr": 4.49,
+  "need": 4.5,
+  "size": 13,
+  "op": 1,
+  "where": "pion/walka"
+ }
+]

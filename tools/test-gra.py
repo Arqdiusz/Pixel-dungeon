@@ -415,6 +415,34 @@ def run():
             )
             check(not talk1["open"], f"Rozmowa: kończy się i zamyka okno ({steps} kliknięć)")
 
+            # 7b. Sterowanie (v86): pas, stałe miejsca, medalion głównej akcji
+            miejsca = f.evaluate(
+                """(() => { const g = $('act39'), l = (m) => g.querySelector(`[data-m="${m}"]`)?.getAttribute('aria-label');
+                  return { glowny: l('g'), sakwa: l(3), ile: g.children.length, opcje: !!document.querySelector('#head39 #opt47') }; })()"""
+            )
+            check(miejsca["glowny"] == "Rozmowa", f"Sterowanie: przy kowalu główna akcja to rozmowa ({miejsca['glowny']})")
+            check(miejsca["ile"] == 5 and miejsca["opcje"], "Sterowanie: medalion i cztery przyciski, Opcje w nagłówku")
+            f.evaluate(
+                "window.npc86 = map().npcs; map().npcs = []; window.fg86 = S.forage; S.forage = null; render();"
+            )
+            pusto = f.evaluate("$('act39').querySelector('[data-m=g]').getAttribute('aria-label')")
+            f.evaluate("map().npcs = window.npc86; S.forage = window.fg86; render();")
+            check(pusto == "Czekaj", f"Sterowanie: gdy nikogo obok, główna akcja to czekanie ({pusto})")
+            f.evaluate("hero().hp = 5; Mikstury53.P().hp.l = 1; render();")
+            f.click("#pas86 [data-f='hp']")
+            lyk = f.evaluate("({ hp: hero().hp, l: Mikstury53.P().hp.l })")
+            check(lyk["hp"] > 5 and lyk["l"] == 0, f"Sterowanie: jedno stuknięcie we flaszkę to łyk ({lyk})")
+            f.click("#act39 [aria-label='Ekwipunek']")
+            page.wait_for_timeout(200)
+            check(f.evaluate("$('dialog').open"), "Sterowanie: sakwa otwiera Ekwipunek")
+            f.evaluate("$('dialog').close(); Mikstury53.P().hp.l = 1; hero().hp = 30; render();")
+            zle = f.evaluate(
+                """[...document.querySelectorAll('#act39 button, #pas86 button, #pad button')].filter((b) => {
+                  const r = b.getBoundingClientRect();
+                  return r.width < 40 || r.height < 40 || r.right > innerWidth || r.bottom > innerHeight; }).length"""
+            )
+            check(zle == 0, "Sterowanie: każdy przycisk ma co najmniej 40 px i mieści się w ramce")
+
             # 8. Obóz: krótki odpoczynek (we wsi ryzyko 0%)
             f.evaluate("hero().sta = 5; render();")
             f.click("#controls button.a39[aria-label='Obóz']")

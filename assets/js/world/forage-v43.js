@@ -1085,11 +1085,6 @@
     s.innerHTML = v;
     $('icons').append(s);
   }
-  const css = document.createElement('style');
-  css.textContent = `#act39 .a39.act43{background:#e8c87c!important;border-color:#4a3220!important;animation:act43 .9s ease-in-out infinite alternate}
-@keyframes act43{to{box-shadow:inset 0 0 0 3px #b5851f}}
-@media (prefers-reduced-motion:reduce){#act39 .a39.act43{animation:none}}`;
-  document.head.append(css);
   Hooks.wrap('render', function (_render, ...__a) {
     _render.apply(this, __a);
     if (!S || titleActive || !S.forage) return;

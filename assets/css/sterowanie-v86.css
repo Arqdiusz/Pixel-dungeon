@@ -96,7 +96,21 @@ html.poziom body.v39 #pas86 .pr86 small{display:none}
 /* W walce pieszo sakwa i Opcje stoją jedna nad drugą, żeby tytuł i poziom nie zawijały się w wąskiej kolumnie. */
 html.poziom body.v39 #head39{position:relative}
 html.poziom body.v39 #menu39:not([hidden]){position:absolute;right:0;top:50px}
-html.poziom body.v39 #menu39:not([hidden])+#opt47{position:absolute;right:0;top:0}
 /* Niedostępny przycisk: oprawa zostaje w kolorze motywu, blednie tylko treść. */
-html body.v39 #act39 .a39:disabled{opacity:1;filter:none;--zc:var(--zk-ln2)}
+html body.v39 #act39 .a39:disabled{opacity:1;filter:none}
 html body.v39 #act39 .a39:disabled>*{opacity:.45}
+
+/* — wąska kolumna w poziomie (ekran 840 px): wszystko musi zmieścić się w 420 px wysokości — */
+html.poziom body.v39 #hud #pad{width:126px;height:126px;grid-template-columns:repeat(3,42px)!important;grid-template-rows:repeat(3,42px)!important}
+html.poziom body.v39 #hud #pad .round{width:42px!important;height:42px!important;min-height:42px!important}
+html.poziom body.v39 #pas86{height:52px}
+html.poziom body.v39 #pas86 .fl86{flex:3 1 0}
+html.poziom body.v39 #pas86 .pr86{flex:2 1 0;justify-content:flex-end}
+html.poziom body.v39 #pas86 button{flex:0 1 48px;flex-direction:column;gap:1px;height:50px;padding:0!important}
+html.poziom body.v39 #pas86 .fla86{height:28px}
+html.poziom body.v39 #pas86 .g86 b,html.poziom body.v39 #pas86 .badge39{font-size:12px}
+html body.v39 #act39 .a39:has(.lock39){--zf:var(--zk-pan2)}
+html.poziom body.v39 #opt47.hb39{position:absolute;right:0;top:0}
+html.poziom body.v39 #head39 .name39{padding-right:48px}
+html.poziom body.v39 #head39 .name39{gap:0 5px}
+html.poziom body.v39 #head39 .name39>:not(#tyt72){line-height:1.25}
