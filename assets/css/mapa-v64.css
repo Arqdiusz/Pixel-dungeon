@@ -9,7 +9,11 @@ body.v40 dialog#dialog .mp64 .mp64Hint{color:var(--zk-mut)!important;font-size:1
 
 /* przyciski-napisy i znaczniki: bez oprawy złotej sztabki */
 body.v40 dialog#dialog .mp64 :is(.mp64Pin,.mp64LegB,.mp64ListaGl,.mp64QGl,.zkLink){background:none!important;border:0!important;box-shadow:none!important;min-height:0;margin:0;padding:0;border-radius:0!important;color:var(--zk-tx)!important}
+/* jedna wysokość okna we wszystkich zakładkach; treść przewija się w środku, zakładki zostają na górze */
+body.v40 dialog#dialog:has(.mp64Tabs){height:min(760px,calc(100dvh - 16px))}
+body.v40 #dialog:has(.mp64Tabs) #dialogBody>.mp64{flex:none}
 .mp64Tabs{display:flex}
+html:not(.poziom) .mp64L>.mp64Tabs{position:sticky;top:-14px;z-index:6;background:var(--zk-pan)}
 .mp64Tabs button{flex:1;min-height:40px!important;margin:0!important}
 .mp64Info{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--zk-mut);padding:0 2px}
 .mp64Info b{color:var(--zk-tx);font-size:15px}
@@ -99,11 +103,11 @@ body.v40 dialog#dialog .mp64 .mp64Uk{font-size:14px;font-weight:700;padding:4px 
 .mp64Lista.pelna{background:transparent}
 
 /* poziom: mapa po lewej na wysokość ekranu, kolumna po prawej */
-html.poziom body.v40 #dialogBody>.mp64{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;height:100%}
+html.poziom body.v40 #dialogBody>.mp64{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 16px;height:100%}
+html.poziom .mp64>.mp64Tabs{grid-column:1/-1}
 html.poziom .mp64L{min-height:0}
-html.poziom .mp64L .mp64Mapa{height:calc(100vh - 140px);width:auto;max-width:58vw}
-html.poziom .mp64L .mp64Mapa.mp64Swiat{height:calc(100vh - 104px);width:46vw}
+html.poziom .mp64L .mp64Mapa{height:calc(100vh - 176px);width:auto;max-width:58vw}
+html.poziom .mp64L .mp64Mapa.mp64Swiat{height:calc(100vh - 140px);width:46vw}
 html.poziom .mp64Bok{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 html.poziom .mp64Lista{background:transparent}
 html.poziom body.v40 #dialogBody>.mp64.zad{display:flex;flex-direction:column;overflow-y:auto}
-html.poziom body.v40 dialog#dialog .mp64Tabs button{font-size:12px!important;letter-spacing:0!important;padding:0!important}
