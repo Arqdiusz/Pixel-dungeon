@@ -342,7 +342,7 @@ def run():
                     "round: S.combat.round, logs: S.messages.length })"
                 )
                 belka = f.evaluate(
-                    "({ noz: !!document.querySelector('#act39 [data-m=\"4\"] use[href=\"#ic-noz\"]'), oboz: !!document.querySelector('#pas86 use[href=\"#ic-camp\"]') })"
+                    "({ noz: !!document.querySelector('#act39 [data-m=\"3\"] use[href=\"#ic-noz\"]'), oboz: !!document.querySelector('#pas86 use[href=\"#ic-camp\"]') })"
                 )
                 check(belka == {"noz": True, "oboz": False}, f"Sterowanie: w walce nóż jest przy ciosach, a obozu nie ma ({belka})")
                 hp0 = f.evaluate("(() => { const h = hero().hp; hero().hp = 5; Mikstury53.P().hp.l = 1; render(); return h; })()")
@@ -435,8 +435,8 @@ def run():
             check(miejsca["glowny"] == "Rozmowa", f"Sterowanie: przy kowalu główna akcja to rozmowa ({miejsca['glowny']})")
             check(
                 miejsca["kon"][1:3] == ["gwizd", "nakarm"] and miejsca["kon"][3] in ("wsiądź", "zsiądź")
-                and miejsca["belka"] == ["obóz", "cofnij"],
-                f"Sterowanie: poza walką komendy dla konia, na belce obóz ({miejsca['kon']}, {miejsca['belka']})",
+                and miejsca["belka"] == ["obóz", "ekwipunek", "cofnij"],
+                f"Sterowanie: poza walką komendy dla konia, na belce obóz i ekwipunek ({miejsca['kon']}, {miejsca['belka']})",
             )
             check(miejsca["sakwa"] and miejsca["opcje"], "Sterowanie: sakwa w nagłówku, Opcje na planszy")
             f.evaluate(

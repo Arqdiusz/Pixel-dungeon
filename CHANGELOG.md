@@ -10,9 +10,9 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 **Data:** 2026-12-25
 
 - **Układ:** wybrany przez Arka wariant A, w stylu SVG „Złota kuta” (pikselowe przyciski z projektu odpadły: UI zostaje w SVG).
-- **Belka podręczna nad przyciskami:** w walce poty (stuknięcie rozwija flaszki) i wsiadanie na konia, poza walką obóz. Po prawej zawsze „cofnij”. Grafika „pot na pocie” jest tymczasowa.
-- **Na dole w walce same akcje bojowe:** cios, mocny, zamach, obrona i broń podręczna (nóż), z kosztem staminy. W siodle szarża zajmuje dwa miejsca.
-- **Na dole poza walką komendy dla konia:** stęp / galop, gwizd, nakarm (otwiera karmienie w Obozie), wsiądź / zsiądź.
+- **Belka podręczna nad przyciskami:** w walce poty (stuknięcie rozwija flaszki) i wsiadanie na konia, poza walką obóz i duży „ekwipunek”. Po prawej zawsze „cofnij”. Grafika „pot na pocie” jest tymczasowa.
+- **Na dole w walce same akcje bojowe:** duże koło to cios, po lewej na łuku okrągłe mocny, zamach i broń podręczna (nóż) z kosztem staminy, a w wycięciu na dole po prawej obrona.
+- **Na dole poza walką komendy dla konia:** stęp / galop, gwizd, nakarm (otwiera karmienie w Obozie), a w wycięciu wsiądź / zsiądź.
 - **Duży przycisk głównej akcji:** w walce cios, poza walką rozmowa, kup, zbierz albo poluj, a gdy nikogo i niczego nie ma obok, „czekaj” (tymczasowo).
 - **Krzyżak:** jedna oprawa zamiast czterech osobnych przycisków, większe strefy dotyku.
 - Sakwa i Opcje zostają na swoich miejscach.

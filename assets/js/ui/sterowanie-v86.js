@@ -1,12 +1,12 @@
 /* sterowanie-v86.js — nowy układ sterowania (v86.0, układ A z projektu 25.12, w stylu SVG „Złota kuta”).
  *
  * Trzy części pod oknem gry (w poziomie: krzyżak po lewej, reszta po prawej):
- *  - belka #pas86, menu podręczne: w walce poty (stuknięcie rozwija flaszki) i koń, poza walką obóz; po prawej zawsze „cofnij”;
+ *  - belka #pas86, menu podręczne: w walce poty (stuknięcie rozwija flaszki) i koń, poza walką obóz i ekwipunek; po prawej zawsze „cofnij”;
  *  - krzyżak #pad w jednej oprawie, strefy dotyku większe niż ramiona;
- *  - #act39: duży medalion głównej akcji i cztery przyciski o stałych miejscach.
+ *  - #act39: duży okrągły medalion głównej akcji, po lewej na łuku trzy okrągłe przyciski, czwarty wpasowany w wycięcie na dole po prawej.
  * Medalion: w walce cios, poza walką to, co jest obok (rozmowa, zbierz, kup, poluj), a gdy nic, „czekaj”.
- * Miejsca (data-m) w walce: 1 mocny / szarża, 2 zamach, 3 obrona, 4 broń podręczna.
- * Poza walką komendy dla konia: 1 stęp / galop, 2 gwizd, 3 karmienie, 4 wsiądź / zsiądź.
+ * Miejsca (data-m) w walce: na łuku 1 mocny / szarża, 2 zamach, 3 broń podręczna; w wycięciu 4 obrona.
+ * Poza walką komendy dla konia: na łuku 1 stęp / galop, 2 gwizd, 3 karmienie; w wycięciu 4 wsiądź / zsiądź.
  * Same przyciski i ich działanie dalej buduje ui-v39.js (renderGrid) i forage-v43.js; tu są tylko rozstawiane.
  * Ładowany po modułach, które zmieniają #act39 w render(). Wygląd: sterowanie-v86.css. */
 (() => {
@@ -22,8 +22,15 @@
     return `M${p + c} ${a}H${q - c}L${q} ${a + c}V${p}H${b - c}L${b} ${p + c}V${q - c}L${b - c} ${q}H${q}V${b - c}L${q - c} ${b}H${p + c}L${p} ${b - c}V${q}H${a + c}L${a} ${q - c}V${p + c}L${a + c} ${p}H${p}V${a + c}Z`;
   };
   pad.insertAdjacentHTML('afterbegin', `<svg class="opr86" viewBox="0 0 150 150" aria-hidden="true"><path class="tlo86" d="${krzyz(1, 7)}"/><path class="nit86" d="${krzyz(5, 5)}"/><path class="romb86" d="M75 66 84 75 75 84 66 75Z"/></svg>`);
+  // Medalion: koło o promieniu 52 z wycięciem na mniejszy przycisk (jednostki jak --u w CSS, środek koła w 0,0).
+  const ROG = 49.5, LUK = 83; // ROG: przesunięcie środka małego koła w prawo i w dół, LUK: promień łuku z ciosami
+  const kolo = (R, r) => { // r = promień wycięcia
+    const d = ROG * Math.SQRT2, k = Math.acos((R * R + d * d - r * r) / (2 * R * d));
+    const p = (a) => (R * Math.cos(a)).toFixed(2) + ' ' + (R * Math.sin(a)).toFixed(2);
+    return `M${p(Math.PI / 4 + k)}A${R} ${R} 0 1 1 ${p(Math.PI / 4 - k)}A${r} ${r} 0 0 0 ${p(Math.PI / 4 + k)}Z`;
+  };
   const romb = (x, y) => `<path class="romb86" d="M${x} ${y - 5}L${x + 5} ${y} ${x} ${y + 5} ${x - 5} ${y}Z"/>`;
-  const MEDALION = `<svg class="opr86" viewBox="0 0 120 120" aria-hidden="true"><circle class="tlo86" cx="60" cy="60" r="55"/><circle class="nit86" cx="60" cy="60" r="49.5"/>${romb(60, 5)}${romb(60, 115)}${romb(5, 60)}${romb(115, 60)}</svg>`;
+  const MEDALION = `<svg class="opr86" viewBox="-52 -52 104 104" aria-hidden="true"><path class="tlo86" d="${kolo(52, 29)}"/><path class="nit86" d="${kolo(47, 33)}"/>${romb(0, -52)}${romb(0, 52)}${romb(-52, 0)}${romb(52, 0)}</svg>`;
 
   /* ── Pas ────────────────────────────────────────────────────────── */
   const pas = mk('div');
@@ -83,6 +90,15 @@
     flaszki.replaceChildren(...(walka ? [poty(z)] : []), ...(rozwin ? [flaszka('hp', z.hp), flaszka('sta', z.sta), trzecia(z)] : []));
   }
 
+  function ekwipunek() {
+    const b = mk('button', 'a39 ekw86', icon('bag') + '<small>ekwipunek</small>');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Ekwipunek');
+    b.dataset.help = 'Ekwipunek\nStrój, oręż, sakwa i juki. Zakładki: Postać, Ekwipunek, Koń.';
+    b.onclick = () => { if (canAct()) panel('gear'); };
+    return b;
+  }
+
   /* ── Komendy dla konia ──────────────────────────────────────────── */
   const jablko = document.createElementNS('http://www.w3.org/2000/svg', 'symbol');
   jablko.id = 'ic-karm';
@@ -116,7 +132,9 @@
 
   /* ── Rozstawienie ───────────────────────────────────────────────── */
   const ikonaB = (b) => (b.querySelector('use')?.getAttribute('href') || '').replace('#ic-', '');
-  const MIEJSCE = { strong: 1, charge: 1, ride1: 1, ride2: 1, special: 2, whistle: 2, shield: 3, karm: 3, noz: 4, mount: 4, dismount: 4 };
+  const MIEJSCE = { strong: 1, charge: 1, ride1: 1, ride2: 1, special: 2, whistle: 2, noz: 3, karm: 3, shield: 4, mount: 4, dismount: 4 };
+  // Kąty na łuku (180° = dokładnie w lewo) zależnie od tego, ile przycisków na nim stoi.
+  const KATY = [[], [180], [201, 159], [223, 180, 137]];
   const obokKogos = () => { const a = hero(); return (map().npcs || []).some((n) => Math.abs(n.x - a.x) + Math.abs(n.y - a.y) <= 1); };
   const koszt = (b, n) => b.insertAdjacentHTML('beforeend', `<span class="ko86">${n}<i> staminy</i></span>`);
   function rozstaw() {
@@ -126,7 +144,7 @@
     const cof = wez('undo'), czekaj = wez('wait'), noz = wez('noz');
     const kon = wez('mount', 'dismount', 'whistle'), oboz = wez('camp');
     wez('pot')?.remove();
-    const naBelke = [oboz, walka && kon, cof].filter(Boolean);
+    const naBelke = [oboz, !walka && ekwipunek(), walka && kon, cof].filter(Boolean);
     naBelke.forEach((b) => b.remove());
     prawa.replaceChildren(...naBelke);
     let glowny;
@@ -139,6 +157,12 @@
       konie(kon);
     }
     for (const b of grid.children) { const m = MIEJSCE[ikonaB(b)]; if (m) b.dataset.m = m; }
+    const naLuku = [1, 2, 3].map((m) => grid.querySelector(`[data-m="${m}"]`)).filter(Boolean);
+    naLuku.forEach((b, i) => {
+      const a = KATY[naLuku.length][i] * Math.PI / 180;
+      b.style.setProperty('--x', (LUK * Math.cos(a)).toFixed(1));
+      b.style.setProperty('--y', (LUK * Math.sin(a)).toFixed(1));
+    });
     if (walka) {
       const mocny = grid.querySelector('[data-m="1"]');
       if (mocny && !mocny.querySelector('.lock39')) koszt(mocny, konno ? 6 : attackCost(1));

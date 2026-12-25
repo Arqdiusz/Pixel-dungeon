@@ -352,6 +352,6 @@ Dawne klucze `giermekMotyw`, `giermekUklad`, `giermek-zoom`, `giermek-windowed` 
 
 ## Sterowanie (v86) — `assets/js/ui/sterowanie-v86.js`, `assets/css/sterowanie-v86.css`
 - Przyciski i ich działanie: `specs()` w `ui-v39.js` (zbieranie: `forage-v43.js`). Po każdym `render()` nowy moduł tylko je rozstawia.
-- `#pas86` (belka podręczna): `.fl86` poty i rozwinięte flaszki (`Mikstury53.pij`, przebudowa tylko po zmianie stanu), `.pr86` obóz albo koń w walce, cofanie.
-- `#act39 [data-m]`: `g` medalion (`.gl86`), 1–4 stałe miejsca; które miejsce dla której ikony, mówi tabela `MIEJSCE`. Komendy konia, których nie ma w `specs()`, dokłada `konie()`.
+- `#pas86` (belka podręczna): `.fl86` poty i rozwinięte flaszki (`Mikstury53.pij`, przebudowa tylko po zmianie stanu), `.pr86` obóz i ekwipunek albo koń w walce, cofanie.
+- `#act39 [data-m]`: `g` medalion (`.gl86`), 1–3 na łuku (kąty w `KATY`), 4 w wycięciu koła; wymiary w jednostkach `--u`; które miejsce dla której ikony, mówi tabela `MIEJSCE`. Komendy konia, których nie ma w `specs()`, dokłada `konie()`.
 - `#pad` ma oprawę `.opr86` (jeden SVG).

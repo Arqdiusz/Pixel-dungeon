@@ -1,4 +1,4 @@
-/* sterowanie-v86.css — układ sterowania: pas, krzyżak, medalion i cztery przyciski (sterowanie-v86.js). Ładowany ostatni.
+/* sterowanie-v86.css — układ sterowania: belka, krzyżak, medalion i cztery okrągłe przyciski (sterowanie-v86.js). Ładowany ostatni.
  * Kolory tylko z theme.css (--zk-…), ta sama oprawa co okna „Złota kuta”. */
 .opr86{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
 .opr86 .tlo86{fill:var(--zf,var(--zk-pan2));stroke:var(--zk-ln);stroke-width:1.5}
@@ -7,7 +7,7 @@
 
 html body.v39 #controls{grid-template-columns:150px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:10px;row-gap:10px}
 html body.v39 #pas86{grid-column:1/-1;grid-row:1}
-html body.v39 #hud #pad,html body.v39 #act39{grid-row:2!important}
+html body.v39 #hud #pad,html body.v39 #act39{grid-row:2!important;align-self:center}
 
 /* — pas — */
 html body.v39 #pas86{position:relative;display:flex;justify-content:space-between;gap:8px;height:46px;padding:0 6px;pointer-events:auto;background:var(--zk-pan2);border:solid var(--zk-ln);border-width:1.5px 0;isolation:isolate}
@@ -28,8 +28,6 @@ html body.v39 #pas86 button:disabled{opacity:1}
 html body.v39 #pas86 button:disabled>*{opacity:.5}
 html body.v39 #pas86 .badge39{position:static;transform:none;order:3;padding:0;font:700 13px/1 var(--body);color:var(--zk-tx);background:none;border:0}
 html body.v39 #pas86 .badge39 i{font-size:inherit;opacity:1}
-html body.v39 #pas86 .okazja60{background:var(--zk-mat)!important;animation:puls60b 1s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){html body.v39 #pas86 .okazja60{animation:none}}
 
 /* — krzyżak: jedna oprawa, cztery strefy dotyku — */
 html body.v39 #hud #pad{position:relative;inset:auto;margin:0;isolation:isolate;width:150px;height:150px;gap:0!important;grid-template-columns:repeat(3,50px)!important;grid-template-rows:repeat(3,50px)!important}
@@ -45,26 +43,31 @@ html body.v39 #hud #pad .round[data-dx="1"]{grid-area:2/3!important}
 html body.v39 #hud #pad .round[data-dy="1"]{grid-area:3/2!important}
 html body.v39 #hud #pad .round:disabled{opacity:.5}
 
-/* — cztery przyciski i medalion — */
-html body.v39 #act39{height:150px;gap:6px;grid-template:"a b g" 1fr "c d g" 1fr/minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)!important}
-html body.v39 #act39 [data-m="1"]{grid-area:a}
-html body.v39 #act39 [data-m="2"]{grid-area:b}
-html body.v39 #act39 [data-m="3"]{grid-area:c}
-html body.v39 #act39 [data-m="4"]{grid-area:d}
-html body.v39 #act39 [data-m="g"]{grid-area:g}
-html body.v39 #act39 .a39{height:auto;min-height:0;width:100%;gap:5px}
-html body.v39 #act39 .a39 small{font-size:12px}
-html body.v39 #act39 .a39 .ko86{position:absolute;right:6px;top:5px;font:700 11.5px/1 var(--body);color:var(--zk-ic)}
+/* — medalion i okrągłe przyciski: wszystko w jednostkach --u od środka dużego koła (--cx) — */
+html body.v39 #act39{--u:1px;--cx:calc(100% - var(--u)*85);display:block!important;position:relative;width:100%;height:calc(var(--u)*170)}
+html body.v39 #act39 .a39{position:absolute;left:calc(var(--cx) + var(--u)*(var(--x) - 28));top:calc(var(--u)*(var(--y) + 57));width:calc(var(--u)*56);height:calc(var(--u)*56);min-height:0;margin:0;padding:0!important;gap:calc(var(--u)*2);clip-path:none!important;border-radius:50%!important;border:1.5px solid var(--zk-ln)!important;background:var(--zf)!important}
+html body.v39 #act39 .a39::before{inset:3px;background:none;border:1px solid var(--zk-ln2);border-radius:50%;clip-path:none;opacity:.6}
+html body.v39 #act39 [data-m="4"]{--x:49.5;--y:49.5;z-index:1}
+html body.v39 #act39 .a39[data-m="4"]{left:calc(var(--cx) + var(--u)*24.5);top:calc(var(--u)*109.5);width:calc(var(--u)*50);height:calc(var(--u)*50)}
+html body.v39 #act39 .a39>.icon{width:calc(var(--u)*23);height:calc(var(--u)*23);margin:0}
+html body.v39 #act39 .a39 small{font:700 11px/1 var(--body)}
+html body.v39 #act39 .a39 .ko86{position:absolute;left:calc(var(--u)*-3);top:calc(var(--u)*-2);min-width:19px;padding:3px 4px;border:1px solid var(--zk-ln);border-radius:10px;background:var(--zk-pan2);font:700 11px/1 var(--body);text-align:center;color:var(--zk-tx)}
 html body.v39 #act39 .a39:not(.gl86) .ko86 i{display:none}
-html body.v39 #act39 .gl86{justify-self:center;align-self:start;width:min(100%,122px);height:150px;min-height:0;gap:0;justify-content:flex-start;background:none!important;clip-path:none!important;box-shadow:none!important;animation:none;--zf:var(--zk-mat);--knock:var(--zk-mat)}
+html body.v39 #act39 .a39 .lock39{right:auto;bottom:auto;left:calc(var(--u)*-3);top:calc(var(--u)*-3);display:flex;padding:3px;border:1px solid var(--zk-ln);border-radius:50%;background:var(--zk-pan2)}
+/* Niedostępny przycisk: oprawa zostaje w kolorze motywu, blednie tylko treść. */
+html body.v39 #act39 .a39:disabled{opacity:1;filter:none}
+html body.v39 #act39 .a39:disabled>*{opacity:.45}
+html body.v39 #act39 .a39:disabled>.ko86,html body.v39 #act39 .a39:disabled>.lock39{opacity:1;color:var(--zk-mut)}
+html body.v39 #act39 .a39:has(.lock39){--zf:var(--zk-pan2)}
+
+html body.v39 #act39 .a39.gl86{left:calc(var(--cx) - var(--u)*52);top:calc(var(--u)*33);width:calc(var(--u)*104);height:calc(var(--u)*104);gap:calc(var(--u)*4);padding-bottom:calc(var(--u)*13)!important;background:none!important;border:0!important;box-shadow:none!important;animation:none;--zf:var(--zk-mat);--knock:var(--zk-mat)}
 html body.v39 #act39 .gl86::before{content:none!important}
 html body.v39 #act39 .gl86:hover,html body.v39 #act39 .gl86:active{--zf:var(--zk-mat2)}
 html body.v39 #act39 .gl86[aria-label="Czekaj"]{--zf:var(--zk-pan2);--knock:var(--zk-pan2)}
-html body.v39 #act39 .gl86 .opr86{inset:0 0 auto;height:122px}
-html body.v39 #act39 .gl86>.icon{flex:none;width:56px;height:56px;margin:33px 0 38px}
-html body.v39 #act39 .gl86 small{font:700 16px/1 var(--body);color:var(--onbg)!important;opacity:1}
+html body.v39 #act39 .a39.gl86>.icon{width:calc(var(--u)*40);height:calc(var(--u)*40)}
+html body.v39 #act39 .a39.gl86 small{font-size:14px;color:var(--zk-tx)!important;opacity:1}
 html body.v39 #act39 .gl86 small::first-letter{text-transform:uppercase}
-html body.v39 #act39 .gl86 .ko86{right:0;left:0;top:92px;text-align:center;font-size:13px;color:var(--zk-tx)}
+html body.v39 #act39 .a39.gl86 .ko86{position:static;padding:0;border:0;background:none;font-size:11.5px}
 html body.v39 #act39 .gl86 .ko86 i{font-style:normal}
 html body.v39 #act39 .gl86.act43 .tlo86{animation:gl86 .9s ease-in-out infinite alternate}
 @keyframes gl86{to{stroke-width:4}}
@@ -75,23 +78,16 @@ html body.v39 #act39 .gl86.act43 .tlo86{animation:gl86 .9s ease-in-out infinite 
 html:not(.poziom) body.v39 #controls{grid-template-columns:132px minmax(0,1fr)!important;row-gap:8px}
 html:not(.poziom) body.v39 #hud #pad{width:132px;height:132px;grid-template-columns:repeat(3,44px)!important;grid-template-rows:repeat(3,44px)!important}
 html:not(.poziom) body.v39 #hud #pad .round{width:44px!important;height:44px!important;min-height:44px!important}
-html:not(.poziom) body.v39 #act39{height:132px}
-html:not(.poziom) body.v39 #act39 .gl86{width:106px;height:132px}
-html:not(.poziom) body.v39 #act39 .gl86 .opr86{height:106px}
-html:not(.poziom) body.v39 #act39 .gl86>.icon{width:50px;height:50px;margin:28px 0 32px}
-html:not(.poziom) body.v39 #act39 .gl86 .ko86{top:80px}
+html:not(.poziom) body.v39 #act39{--u:.9px}
 }
 
 /* — poziom: krzyżak w lewej kolumnie, pas nad przyciskami w prawej — */
-html.poziom body.v39 #hud #pad{grid-row:4!important}
-html.poziom body.v39 #hud #act39{grid-row:1/-1!important;height:226px;grid-template:". a b" 1fr "c g g" 1fr "d g g" 1fr/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important}
-html.poziom body.v39 #pas86{grid-column:3;grid-row:1/-1;align-self:end;margin-bottom:236px;padding:0;gap:0}
+html.poziom body.v39 #hud #pad{grid-row:4!important;align-self:end}
+html.poziom body.v39 #hud #act39{--cx:calc(100% - var(--u)*85);grid-row:1/-1!important;align-self:end}
+html.poziom body.v39 #pas86{grid-column:3;grid-row:1/-1;align-self:end;margin-bottom:182px;padding:0;gap:0}
 html.poziom body.v39 #pas86 .fl86,html.poziom body.v39 #pas86 .pr86{gap:0}
 html.poziom body.v39 #pas86 button{min-width:0;padding:0 4px!important;gap:3px}
 html.poziom body.v39 #pas86 .pr86 small{display:none}
-/* Niedostępny przycisk: oprawa zostaje w kolorze motywu, blednie tylko treść. */
-html body.v39 #act39 .a39:disabled{opacity:1;filter:none}
-html body.v39 #act39 .a39:disabled>*{opacity:.45}
 
 /* — wąska kolumna w poziomie (ekran 840 px): wszystko musi zmieścić się w 420 px wysokości — */
 html.poziom body.v39 #hud #pad{width:126px;height:126px;grid-template-columns:repeat(3,42px)!important;grid-template-rows:repeat(3,42px)!important}
@@ -100,7 +96,6 @@ html.poziom body.v39 #pas86{height:52px}
 html.poziom body.v39 #pas86 button{flex:0 1 48px;flex-direction:column;gap:1px;height:50px;padding:0!important}
 html.poziom body.v39 #pas86 .fla86{height:28px}
 html.poziom body.v39 #pas86 .g86 b,html.poziom body.v39 #pas86 .badge39{font-size:12px}
-html body.v39 #act39 .a39:has(.lock39){--zf:var(--zk-pan2)}
 
 /* — belka: poty rozwijane, reszta po prawej — */
 #pas86 .dwie86{position:relative;width:36px}
@@ -114,11 +109,12 @@ html body.v39 #pas86.rozwin86 .poty86{background:var(--zk-mat)!important}
 #pas86.rozwin86 .fl86{flex:1}
 html body.v39 #pas86.rozwin86 .fl86 button{flex:1}
 
-/* — puste miejsce: sąsiad zajmuje oba (szarża w siodle, obrona bez broni podręcznej) — */
-html body.v39 #act39:not(:has([data-m="2"])) [data-m="1"]{grid-column:1/3}
-html body.v39 #act39:not(:has([data-m="4"])) [data-m="3"]{grid-column:1/3}
-html.poziom body.v39 #act39:not(:has([data-m="2"])) [data-m="1"]{grid-column:2/4}
-html.poziom body.v39 #act39:not(:has([data-m="4"])) [data-m="3"]{grid-column:1;grid-row:2/4}
+/* — duży Ekwipunek pośrodku belki — */
+html body.v39 #pas86 .ekw86{flex:1;gap:8px;margin:0 6px;background:var(--zk-mat)!important;--knock:var(--zk-mat)}
+html body.v39 #pas86 .ekw86:hover,html body.v39 #pas86 .ekw86:active{background:var(--zk-mat2)!important}
+html body.v39 #pas86 .ekw86 small{font-size:15px}
+
+/* — belka w poziomie: ikona nad podpisem — */
 html.poziom body.v39 #pas86 .pr86 button{flex:0 1 60px}
 html.poziom body.v39 #pas86 .pr86 .a39:not(.undo39) small{display:block;font-size:12px}
 html.poziom body.v39 #pas86 .fl86{flex:none}
@@ -130,3 +126,4 @@ html.poziom body.v39 #pas86 .poty86 small{display:none}
 html.poziom body.v39 #head39{position:relative}
 html.poziom body.v39 #menu39{position:absolute;right:0;top:0}
 html.poziom body.v39 #head39 .name39{gap:0 5px;padding-right:48px}
+html.poziom body.v39 #pas86 .pr86 .ekw86{flex:1 1 80px;margin:0 2px}
