@@ -5,17 +5,18 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v86.0 — Nowy układ sterowania: pas z flaszkami, krzyżyk i duży przycisk głównej akcji ✅
+## v86.0 — Nowy układ sterowania: belka podręczna, krzyżak i duży przycisk głównej akcji ✅
 
 **Data:** 2026-12-25
 
 - **Układ:** wybrany przez Arka wariant A, w stylu SVG „Złota kuta” (pikselowe przyciski z projektu odpadły: UI zostaje w SVG).
-- **Pas nad przyciskami:** flaszki życia, staminy i trzecia (albo kłódka), broń podręczna i „cofnij”. Jedno stuknięcie we flaszkę to łyk, bez okienka wyboru.
+- **Belka podręczna nad przyciskami:** w walce poty (stuknięcie rozwija flaszki) i wsiadanie na konia, poza walką obóz. Po prawej zawsze „cofnij”. Grafika „pot na pocie” jest tymczasowa.
+- **Na dole w walce same akcje bojowe:** cios, mocny, zamach, obrona i broń podręczna (nóż), z kosztem staminy. W siodle szarża zajmuje dwa miejsca.
+- **Na dole poza walką komendy dla konia:** stęp / galop, gwizd, nakarm (otwiera karmienie w Obozie), wsiądź / zsiądź.
+- **Duży przycisk głównej akcji:** w walce cios, poza walką rozmowa, kup, zbierz albo poluj, a gdy nikogo i niczego nie ma obok, „czekaj” (tymczasowo).
 - **Krzyżak:** jedna oprawa zamiast czterech osobnych przycisków, większe strefy dotyku.
-- **Duży przycisk głównej akcji:** w walce cios z kosztem staminy, poza walką rozmowa, kup, zbierz albo poluj, a gdy nikogo i niczego nie ma obok, „czekaj”.
-- **Cztery przyciski o stałych miejscach:** koń (wsiądź, zsiądź, gwizd) jest zawsze w prawym dolnym. Mocny cios i zamach pokazują koszt staminy.
-- **Ekwipunek i Opcje:** sakwa stoi obok obozu, a Opcje przeszły z planszy do nagłówka. W walce pieszo sakwa wraca do nagłówka.
-- Kod: `sterowanie-v86.js`, `sterowanie-v86.css`, `Mikstury53.ikona`; stary styl `.act43` usunięty z `forage-v43.js`.
+- Sakwa i Opcje zostają na swoich miejscach.
+- Kod: `sterowanie-v86.js`, `sterowanie-v86.css`, `Mikstury53.ikona`, ikona `ic-karm`; stary styl `.act43` usunięty z `forage-v43.js`.
 
 ---
 

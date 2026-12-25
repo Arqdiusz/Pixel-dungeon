@@ -70,10 +70,6 @@ html body.v39 #act39 .gl86.act43 .tlo86{animation:gl86 .9s ease-in-out infinite 
 @keyframes gl86{to{stroke-width:4}}
 @media (prefers-reduced-motion:reduce){html body.v39 #act39 .gl86.act43 .tlo86{animation:none}}
 
-/* — nagłówek: Opcje w miejscu sakwy — */
-html body.v39 #opt47.hb39{position:static;width:44px;height:44px;min-height:44px;color:var(--zk-tx)!important;background:linear-gradient(var(--zk-pan2),var(--zk-pan2)) padding-box,linear-gradient(var(--zk-ln2),var(--zk-ln2)) border-box!important;border:2px solid transparent!important;box-shadow:none!important}
-html body.v39 #menu39[hidden]{display:none!important}
-
 /* — niskie telefony: niższe sterowanie, żeby plansza została duża — */
 @media (max-height:800px) and (orientation:portrait){
 html:not(.poziom) body.v39 #controls{grid-template-columns:132px minmax(0,1fr)!important;row-gap:8px}
@@ -93,9 +89,6 @@ html.poziom body.v39 #pas86{grid-column:3;grid-row:1/-1;align-self:end;margin-bo
 html.poziom body.v39 #pas86 .fl86,html.poziom body.v39 #pas86 .pr86{gap:0}
 html.poziom body.v39 #pas86 button{min-width:0;padding:0 4px!important;gap:3px}
 html.poziom body.v39 #pas86 .pr86 small{display:none}
-/* W walce pieszo sakwa i Opcje stoją jedna nad drugą, żeby tytuł i poziom nie zawijały się w wąskiej kolumnie. */
-html.poziom body.v39 #head39{position:relative}
-html.poziom body.v39 #menu39:not([hidden]){position:absolute;right:0;top:50px}
 /* Niedostępny przycisk: oprawa zostaje w kolorze motywu, blednie tylko treść. */
 html body.v39 #act39 .a39:disabled{opacity:1;filter:none}
 html body.v39 #act39 .a39:disabled>*{opacity:.45}
@@ -104,13 +97,36 @@ html body.v39 #act39 .a39:disabled>*{opacity:.45}
 html.poziom body.v39 #hud #pad{width:126px;height:126px;grid-template-columns:repeat(3,42px)!important;grid-template-rows:repeat(3,42px)!important}
 html.poziom body.v39 #hud #pad .round{width:42px!important;height:42px!important;min-height:42px!important}
 html.poziom body.v39 #pas86{height:52px}
-html.poziom body.v39 #pas86 .fl86{flex:3 1 0}
-html.poziom body.v39 #pas86 .pr86{flex:2 1 0;justify-content:flex-end}
 html.poziom body.v39 #pas86 button{flex:0 1 48px;flex-direction:column;gap:1px;height:50px;padding:0!important}
 html.poziom body.v39 #pas86 .fla86{height:28px}
 html.poziom body.v39 #pas86 .g86 b,html.poziom body.v39 #pas86 .badge39{font-size:12px}
 html body.v39 #act39 .a39:has(.lock39){--zf:var(--zk-pan2)}
-html.poziom body.v39 #opt47.hb39{position:absolute;right:0;top:0}
-html.poziom body.v39 #head39 .name39{padding-right:48px}
-html.poziom body.v39 #head39 .name39{gap:0 5px}
-html.poziom body.v39 #head39 .name39>:not(#tyt72){line-height:1.25}
+
+/* — belka: poty rozwijane, reszta po prawej — */
+#pas86 .dwie86{position:relative;width:36px}
+#pas86 .dwie86 svg{position:absolute;top:0;width:24px;height:30px}
+#pas86 .dwie86 svg:first-child{left:0}
+#pas86 .dwie86 svg:last-child{right:0}
+html body.v39 #pas86.rozwin86 .poty86{background:var(--zk-mat)!important}
+#pas86 .pr86{flex:1;justify-content:flex-end}
+#pas86 .pr86>:first-child:not(:last-child){margin-right:auto}
+#pas86.rozwin86 .pr86{display:none}
+#pas86.rozwin86 .fl86{flex:1}
+html body.v39 #pas86.rozwin86 .fl86 button{flex:1}
+
+/* — puste miejsce: sąsiad zajmuje oba (szarża w siodle, obrona bez broni podręcznej) — */
+html body.v39 #act39:not(:has([data-m="2"])) [data-m="1"]{grid-column:1/3}
+html body.v39 #act39:not(:has([data-m="4"])) [data-m="3"]{grid-column:1/3}
+html.poziom body.v39 #act39:not(:has([data-m="2"])) [data-m="1"]{grid-column:2/4}
+html.poziom body.v39 #act39:not(:has([data-m="4"])) [data-m="3"]{grid-column:1;grid-row:2/4}
+html.poziom body.v39 #pas86 .pr86 button{flex:0 1 60px}
+html.poziom body.v39 #pas86 .pr86 .a39:not(.undo39) small{display:block;font-size:12px}
+html.poziom body.v39 #pas86 .fl86{flex:none}
+html.poziom body.v39 #pas86 .pr86{flex:1}
+html.poziom body.v39 #pas86.rozwin86 .fl86{flex:1}
+html.poziom body.v39 #pas86 .poty86{width:48px}
+html.poziom body.v39 #pas86 .poty86 small{display:none}
+/* Sakwa stoi w rogu nagłówka, a imię, tytuł i poziom łamią się obok niej (oszczędza wiersz na ekranie 840 px). */
+html.poziom body.v39 #head39{position:relative}
+html.poziom body.v39 #menu39{position:absolute;right:0;top:0}
+html.poziom body.v39 #head39 .name39{gap:0 5px;padding-right:48px}

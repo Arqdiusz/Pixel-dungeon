@@ -1,13 +1,13 @@
 /* sterowanie-v86.js — nowy układ sterowania (v86.0, układ A z projektu 25.12, w stylu SVG „Złota kuta”).
  *
  * Trzy części pod oknem gry (w poziomie: krzyżak po lewej, reszta po prawej):
- *  - pas #pas86: flaszki (jedno stuknięcie = łyk), broń podręczna i „cofnij”;
+ *  - belka #pas86, menu podręczne: w walce poty (stuknięcie rozwija flaszki) i koń, poza walką obóz; po prawej zawsze „cofnij”;
  *  - krzyżak #pad w jednej oprawie, strefy dotyku większe niż ramiona;
  *  - #act39: duży medalion głównej akcji i cztery przyciski o stałych miejscach.
  * Medalion: w walce cios, poza walką to, co jest obok (rozmowa, zbierz, kup, poluj), a gdy nic, „czekaj”.
- * Miejsca (data-m): 1 mocny / szarża / tryb jazdy, 2 zamach / obóz (w siodle w walce ekwipunek), 3 obrona / ekwipunek, 4 koń.
+ * Miejsca (data-m) w walce: 1 mocny / szarża, 2 zamach, 3 obrona, 4 broń podręczna.
+ * Poza walką komendy dla konia: 1 stęp / galop, 2 gwizd, 3 karmienie, 4 wsiądź / zsiądź.
  * Same przyciski i ich działanie dalej buduje ui-v39.js (renderGrid) i forage-v43.js; tu są tylko rozstawiane.
- * Nagłówek: Opcje zamiast sakwy; w walce pieszo sakwa stoi obok Opcji.
  * Ładowany po modułach, które zmieniają #act39 w render(). Wygląd: sterowanie-v86.css. */
 (() => {
   'use strict';
@@ -42,7 +42,11 @@
     b.dataset.f = k;
     b.setAttribute('aria-label', `Wypij: ${M.NAZWA[k]}, łyki ${f.l} z ${m}`);
     b.dataset.help = `${M.NAZWA[k]}\nŁyk: +${ile}${k === 'parry' ? '%' : ''} ${DZIALA[k]}. Zostało ${f.l} z ${m}.\nW walce łyk nie kosztuje tury, najwyżej jeden na turę. Sen w obozie napełnia flaszki.`;
-    b.onclick = () => { const why = M.pij(k); if (why) { log(why, 'miss'); render(); } };
+    b.onclick = () => {
+      const why = M.pij(k);
+      if (why) log(why, 'miss'); else rozwin = false;
+      render();
+    };
     return b;
   }
   function trzecia(z) {
@@ -56,42 +60,75 @@
     b.onclick = () => Card39.info('Trzecia flaszka\n' + txt);
     return b;
   }
+  // Tymczasowa grafika: flaszka na flaszce.
+  function poty(z) {
+    const n = z.hp.l + z.sta.l + (M.jestTrzecia() && z.boost ? z.boost.l : 0);
+    const b = mk('button', 'g86 poty86' + (n ? '' : ' pusta86'), `<span class="fla86 dwie86">${M.ikona('sta')}${M.ikona('hp')}</span><small>poty</small><b>${n}</b>`);
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Poty, zostało łyków: ' + n);
+    b.setAttribute('aria-expanded', rozwin);
+    b.dataset.help = 'Poty\nStuknij, aby rozwinąć flaszki, i wybierz, z której wypić.\nW walce łyk nie kosztuje tury, najwyżej jeden na turę.';
+    b.onclick = () => { rozwin = !rozwin; rysujPas(); };
+    return b;
+  }
   // Przebudowa tylko po zmianie: render() leci też w trakcie dotyku i nie może zabrać przycisku spod palca.
-  let stan = '';
+  let stan = '', rozwin = false;
   function rysujPas() {
     const z = M.P(), walka = fighting();
-    const klucz = JSON.stringify([z, M.jestTrzecia(), walka, walka && S.combat.lyk53 === S.combat.round, walka && !!M.wzm()]);
+    if (!walka) rozwin = false;
+    pas.classList.toggle('rozwin86', rozwin);
+    const klucz = JSON.stringify([z, M.jestTrzecia(), walka, rozwin, walka && S.combat.lyk53 === S.combat.round, walka && !!M.wzm()]);
     if (klucz === stan) return;
     stan = klucz;
-    flaszki.replaceChildren(flaszka('hp', z.hp), flaszka('sta', z.sta), trzecia(z));
+    flaszki.replaceChildren(...(walka ? [poty(z)] : []), ...(rozwin ? [flaszka('hp', z.hp), flaszka('sta', z.sta), trzecia(z)] : []));
   }
 
-  /* ── Nagłówek: Opcje na stałe, sakwa tylko w walce pieszo ───────── */
-  const sakwaG = $('menu39'), opcje = $('opt47');
-  if (sakwaG && opcje) { opcje.classList.add('hb39'); sakwaG.after(opcje); }
-  function ekwipunek() {
-    const b = mk('button', 'a39', icon('bag') + '<small>sakwa</small>');
+  /* ── Komendy dla konia ──────────────────────────────────────────── */
+  const jablko = document.createElementNS('http://www.w3.org/2000/svg', 'symbol');
+  jablko.id = 'ic-karm';
+  jablko.setAttribute('viewBox', '0 0 24 24');
+  jablko.innerHTML = '<path d="M12 8c-2-1.6-7.5-1.4-7.5 4.4C4.5 17 7.6 20.5 9.6 20.5c1 0 1.5-.6 2.4-.6s1.4.6 2.4.6c2 0 5.1-3.5 5.1-8.1C19.5 6.6 14 6.4 12 8z"/><path d="M12 8c0-2 .6-3.6 2-5M12.5 5.5C10.5 5.7 9 4.8 8.5 3"/>';
+  $('icons').append(jablko);
+  function komenda(ik, etykieta, podpis, help, run) {
+    const b = mk('button', 'a39', icon(ik) + `<small>${podpis}</small>`);
     b.type = 'button';
-    b.setAttribute('aria-label', 'Ekwipunek');
-    b.dataset.help = 'Ekwipunek\nStrój, oręż, sakwa i juki. Zakładki: Postać, Ekwipunek, Koń.';
-    b.onclick = () => { if (canAct()) panel('gear'); };
+    b.setAttribute('aria-label', etykieta);
+    b.dataset.help = help;
+    if (run) b.onclick = run; else b.disabled = true;
     return b;
+  }
+  function nakarm() {
+    if (!canAct()) return;
+    panel('camp');
+    document.querySelector('#dialogBody [data-zak="c"]')?.click(); // zakładka „Chaber” w Obozie: wybór pokarmu
+  }
+  function konie(jest) {
+    const blisko = Items40.horseNear();
+    if (ikonaB(jest) === 'whistle')
+      grid.append(komenda('mount', 'Wsiądź na Chabra', 'wsiądź', 'Wsiądź [R]\nChaber jest za daleko. Najpierw na niego gwizdnij.'));
+    else
+      grid.append(komenda('whistle', 'Gwizd na Chabra', 'gwizd', 'Gwizd [H]\nPrzywołuje Chabra, gdy jest daleko. Teraz jest przy Tobie.'));
+    const obcy = asMaster();
+    grid.append(komenda('karm', 'Nakarm Chabra', 'nakarm',
+      'Nakarm\n' + (obcy ? 'Teraz to koń pana Dobromira.' : blisko ? 'Owoce, warzywa i owies oddają Chabrowi energię w drodze. Najwyżej ' + Chaber69.NA_DOBE + ' karmienia na dobę.' : 'Chaber jest za daleko. Gwizdnij na niego.'),
+      !obcy && blisko ? nakarm : null));
   }
 
   /* ── Rozstawienie ───────────────────────────────────────────────── */
   const ikonaB = (b) => (b.querySelector('use')?.getAttribute('href') || '').replace('#ic-', '');
-  const MIEJSCE = { strong: 1, charge: 1, ride1: 1, ride2: 1, special: 2, camp: 2, shield: 3, mount: 4, dismount: 4, whistle: 4 };
+  const MIEJSCE = { strong: 1, charge: 1, ride1: 1, ride2: 1, special: 2, whistle: 2, shield: 3, karm: 3, noz: 4, mount: 4, dismount: 4 };
   const obokKogos = () => { const a = hero(); return (map().npcs || []).some((n) => Math.abs(n.x - a.x) + Math.abs(n.y - a.y) <= 1); };
   const koszt = (b, n) => b.insertAdjacentHTML('beforeend', `<span class="ko86">${n}<i> staminy</i></span>`);
   function rozstaw() {
     const walka = fighting(), konno = mounted(), lista = [...grid.children];
     grid.classList.remove('cols4', 'cols5');
     const wez = (...k) => lista.find((b) => k.includes(ikonaB(b)));
-    const noz = wez('noz'), cof = wez('undo'), czekaj = wez('wait');
+    const cof = wez('undo'), czekaj = wez('wait'), noz = wez('noz');
+    const kon = wez('mount', 'dismount', 'whistle'), oboz = wez('camp');
     wez('pot')?.remove();
-    noz?.remove();
-    cof?.remove();
-    prawa.replaceChildren(...[noz, cof].filter(Boolean));
+    const naBelke = [oboz, walka && kon, cof].filter(Boolean);
+    naBelke.forEach((b) => b.remove());
+    prawa.replaceChildren(...naBelke);
     let glowny;
     if (walka) glowny = wez('weapon');
     else {
@@ -99,18 +136,15 @@
       const jest = akcja.classList.contains('act43') || obokKogos();
       glowny = jest ? akcja : czekaj;
       (jest ? czekaj : akcja)?.remove();
+      konie(kon);
     }
     for (const b of grid.children) { const m = MIEJSCE[ikonaB(b)]; if (m) b.dataset.m = m; }
-    if (!walka || konno) {
-      const e = ekwipunek();
-      e.dataset.m = walka ? 2 : 3;
-      grid.append(e);
-    }
     if (walka) {
       const mocny = grid.querySelector('[data-m="1"]');
       if (mocny && !mocny.querySelector('.lock39')) koszt(mocny, konno ? 6 : attackCost(1));
       const zam = grid.querySelector('[data-m="2"]');
       if (zam && !konno && !zam.querySelector('.lock39')) koszt(zam, attackCost(2));
+      if (noz) koszt(noz, Okazja60.bron().sta);
     }
     if (glowny) {
       glowny.dataset.m = 'g';
@@ -118,7 +152,6 @@
       glowny.insertAdjacentHTML('afterbegin', MEDALION);
       if (walka) koszt(glowny, attackCost(0));
     }
-    if (sakwaG) sakwaG.hidden = !(walka && !konno);
   }
   Hooks.wrap('render', function (next, ...args) {
     const r = next(...args);
