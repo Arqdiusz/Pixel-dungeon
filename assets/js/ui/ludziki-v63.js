@@ -20,20 +20,20 @@ const L={
  giermek:{top:K('giermek-top'),legs:K('giermek-legs'),hair:K('giermek-hair')},
  dobromir:{top:K('dobromir-top'),legs:K('dobromir-legs'),hair:K('dobromir-hair'),helm:1,beard:K('dobromir-beard'),shield:1,w:'miecz',trim:K('dobromir-trim')},
  kupiec:{top:K('kupiec-top'),legs:K('kupiec-legs'),hair:K('kupiec-hair'),beard:K('kupiec-beard'),robe:1,collar:K('kupiec-collar'),pouch:1},
- jagna:{top:K('jagna-top'),legs:K('jagna-legs'),hair:K('jagna-hair'),dress:1,trim:K('jagna-trim')},
+ jagna:{top:K('jagna-top'),legs:K('jagna-legs'),hair:K('jagna-hair'),dress:1,fryz:'luzne',trim:K('jagna-trim')},
  brunon:{top:K('brunon-top'),legs:K('brunon-legs'),hair:SK,bald:1,bare:1,big:1,w:'mlot',belt:K('brunon-belt')},
  ksiadz:{top:K('ksiadz-top'),legs:K('ksiadz-legs'),hair:K('ksiadz-hair'),robe:1,collar:K('ksiadz-collar')},
- marta:{top:K('marta-top'),legs:K('marta-legs'),hair:K('marta-hair'),dress:1,trim:K('marta-trim')},
- marysia:{top:K('marysia-top'),legs:K('marysia-legs'),hair:K('marysia-hair'),dress:1,trim:K('marysia-trim')},
- hanka:{top:K('hanka-top'),legs:K('hanka-legs'),hair:K('hanka-hair'),dress:1,trim:K('hanka-trim')},
- zosia:{top:K('zosia-top'),legs:K('zosia-legs'),hair:K('zosia-hair'),dress:1,trim:K('zosia-trim')},
- anna:{top:K('anna-top'),legs:K('anna-legs'),hair:K('anna-hair'),dress:1,trim:K('anna-trim')},
- bogna:{top:K('bogna-top'),legs:K('bogna-legs'),hair:K('bogna-hair'),dress:1,trim:K('bogna-trim')},
- dorota:{top:K('dorota-top'),legs:K('dorota-legs'),hair:K('dorota-hair'),dress:1,trim:K('dorota-trim')},
- agata:{top:K('agata-top'),legs:K('agata-legs'),hair:K('agata-hair'),dress:1,trim:K('agata-trim')},
- kasia:{top:K('kasia-top'),legs:K('kasia-legs'),hair:K('kasia-hair'),dress:1,trim:K('kasia-trim')},
- ewa:{top:K('ewa-top'),legs:K('ewa-legs'),hair:K('ewa-hair'),dress:1,trim:K('ewa-trim')},
- mira:{top:K('roch-legs'),legs:K('ewa-legs'),hair:K('bogdan-hair'),dress:1,trim:K('mieszczanin-top')},
+ marta:{top:K('marta-top'),legs:K('marta-legs'),hair:K('marta-hair'),dress:1,fryz:'chusta',chusta:K('kura-y'),fart:K('len'),niesie:'kosz',trim:K('marta-trim')},
+ marysia:{top:K('marysia-top'),legs:K('marysia-legs'),hair:K('marysia-hair'),dress:1,fryz:'warkocz',wstazka:K('kupiec-top'),niesie:'kosz',trim:K('marysia-trim')},
+ hanka:{top:K('hanka-top'),legs:K('hanka-legs'),hair:K('hanka-hair'),dress:1,fryz:'warkocz',wstazka:K('kura-y'),fart:K('bogna-hair'),trim:K('hanka-trim')},
+ zosia:{top:K('zosia-top'),legs:K('zosia-legs'),hair:K('zosia-hair'),dress:1,fryz:'wianek',kwiat:K('kupiec-top'),trim:K('zosia-trim')},
+ anna:{top:K('anna-top'),legs:K('anna-legs'),hair:K('anna-hair'),dress:1,fryz:'kok',trim:K('anna-trim')},
+ bogna:{top:K('bogna-top'),legs:K('bogna-legs'),hair:K('bogna-hair'),dress:1,fryz:'chusta',chusta:K('bogna-hair'),fart:K('len'),kragla:1,trim:K('bogna-trim')},
+ dorota:{top:K('dorota-top'),legs:K('dorota-legs'),hair:K('dorota-hair'),dress:1,fryz:'chusta',chusta:K('hanka-top'),fart:K('len'),kragla:1,niesie:'cebrzyk',trim:K('dorota-trim')},
+ agata:{top:K('agata-top'),legs:K('agata-legs'),hair:K('agata-hair'),dress:1,fryz:'kok',niesie:'recznik',trim:K('agata-trim')},
+ kasia:{top:K('kasia-top'),legs:K('kasia-legs'),hair:K('kasia-hair'),dress:1,fryz:'luzne',trim:K('kasia-trim')},
+ ewa:{top:K('ewa-top'),legs:K('ewa-legs'),hair:K('ewa-hair'),dress:1,fryz:'warkocz',niesie:'cebrzyk',trim:K('ewa-trim')},
+ mira:{top:K('roch-legs'),legs:K('ewa-legs'),hair:K('bogdan-hair'),dress:1,fryz:'chusta',chusta:K('mieszczanin-top'),trim:K('mieszczanin-top')},
  gniewosz:{top:K('gniewosz-top'),legs:K('gniewosz-legs'),hair:K('gniewosz-hair'),beard:K('gniewosz-beard'),sleeve:K('gniewosz-sleeve'),apron:1},
  bartosz:{top:K('bartosz-top'),legs:K('bartosz-legs'),hair:K('bartosz-hair'),cap:K('bartosz-cap'),beard:K('bartosz-beard'),sleeve:K('bartosz-sleeve')},
  stach:{top:K('stach-top'),legs:K('stach-legs'),hair:K('stach-hair'),cap:K('stach-cap'),beard:K('stach-beard')},
@@ -70,15 +70,56 @@ function weapon(r,k,x,y,side){ /* x,y = dłoń */
  if(k==='palka'){r(x,y,1,1,WOOD);r(x,y-1,1,1,WOOD);r(x,y-4,2,3,K('palka'));r(x,y-3,2,1,STD)}
  if(k==='siekiera'){r(x,y-5,1,7,WOOD);r(x+1,y-5,2,2,ST);r(x+2,y-3,1,1,ST)}
  if(k==='wlocznia'){r(x,y-9,1,13,WOOD);r(x,y-11,1,2,K('grot'))}
- if(k==='mlot'){r(x,y-6,1,8,WOOD);r(x-1,y-8,4,3,STD);r(x-1,y-8,4,1,ST)}
  if(k==='noz'){r(x,y,1,1,WOOD);r(x+1,y,1,1,K('klinga'));r(x+2,y-(side?0:1),1,1,K('klinga-jasna'))}
  if(k==='proca'){r(x,y,1,3,WOOD);r(x+1,y+1,1,2,WOOD);r(x,y+3,2,1,ST)}
  if(k==='cep'){r(x,y-6,1,9,WOOD);r(x+1,y-6,1,1,STD);r(x+2,y-5,1,4,K('palka'))}
  if(k==='topor'){r(x,y-7,1,10,WOOD);r(x+1,y-7,2,3,ST);r(x+3,y-8,1,5,K('klinga-jasna'))}
  if(k==='buzdygan'){r(x,y-3,1,4,WOOD);r(x-1,y-5,3,2,STD);r(x,y-6,1,1,ST);r(x,y-4,1,1,ST)}
 }
+/* Młot Brunona (v84.1): trzymany oburącz skosem przed ciałem, jak na karcie; nasada przy prawej ręce, obuch nad lewym barkiem */
+function mlot(r,dir,cx,y){
+ const Y=y,haft=(x,y,n)=>{for(let i=0;i<n;i++){r(cx+x+i,Y+y-i+1,1,1,WOOD);r(cx+x+i,Y+y-i,1,1,K('sznur'))}},obuch=(a,b)=>{r(cx+a,y+b,4,3,STD);r(cx+a,y+b,4,1,ST)};
+ if(dir==='up'){r(cx-4,y-1,1,2,WOOD);r(cx-5,y-2,1,2,WOOD);obuch(-7,-5);r(cx+3,y+3,1,1,SK);r(cx+4,y+4,1,1,WOOD);return}
+ if(dir==='side'){haft(-2,5,8);obuch(4,-5);r(cx,y+3,1,1,SK);r(cx+3,y,1,1,SK);return}
+ haft(-4,4,3);haft(-1,2,2);haft(1,1,4);obuch(3,-5);r(cx-3,y+3,1,1,SK);r(cx+2,y,1,1,SK);
+}
+/* Kobiety (v84.1, wybór Arka 24.12.2026): koszula, gorset, rozszerzana spódnica, własna fryzura i rzecz w dłoni.
+ * fryz: luzne | warkocz | kok | chusta | wianek; niesie: kosz | cebrzyk | recznik; kragla = szersza sylwetka. */
+function kobieta(c,dir,f){
+ const g=grid(),r=g.r,cx=CX,krok=f%2,bob=krok?-1:0,tyl=dir==='up',bok=dir==='side',G=c.kragla?1:0;
+ const by=BASE-8+bob,hy=by-3,hx=cx-1,L=hx-1,P=hx+3,kosz=K('jagna-trim'),gors=dk(c.top,.62),sp=c.top,sp2=dk(sp,.78),h=c.hair,h2=dk(h,.8),buja=f===1?1:f===3?-1:0;
+ // spódnica: cztery rzędy, dół faluje przy kroku
+ const sz=bok?[3,3,4,5]:[3+G*2,5,5+G*2,7],lewo=bok?[1,1,2,2]:sz.map(n=>n>>1);
+ r(cx-1+(buja>0?1:0),BASE-1,1,1,OL);r(cx+1-(buja<0?1:0),BASE-1,1,1,OL);
+ for(let i=0;i<4;i++){const y=by+3+i-(i===3?bob:0),x=cx-lewo[i]+(i===3?buja:0);
+  if(i===3&&bob)r(cx-lewo[2],y-1,sz[2],1,sp);
+  r(x,y,sz[i],1,sp);r(x,y,1,1,sp2);
+  if(i===3)for(let k=0;k<sz[i];k+=2)r(x+k,y,1,1,sp2)}
+ if(c.fart){if(tyl){r(cx-1,by+2,3,1,c.fart);r(cx,by+3,1,2,c.fart)}else r(bok?cx+1:cx-1,by+3,bok?1:3,3,c.fart)}
+ // góra: ramiona, gorset, talia
+ if(bok){r(cx-1,by,2,3,gors);r(cx-1,by,2,1,kosz);r(cx,by+1,1,1,kosz);r(cx+1,by+2,1,1,SK);if(G)r(cx-2,by+1,1,2,gors)}
+ else{r(cx-1-G,by,3+G*2,3,gors);r(cx-2-G,by,5+G*2,1,kosz);r(cx-2-G,by+1,1,1,kosz);r(cx+2+G,by+1,1,1,kosz);if(!tyl){r(cx,by,1,1,SK);r(cx,by+2,1,1,SK)}}
+ // głowa i włosy
+ const wl=c.fryz==='chusta'?c.chusta:h,wl2=dk(wl,.82);
+ r(hx,hy,3,3,tyl?wl:SK);r(hx,hy,3,1,wl);
+ if(bok){r(hx,hy,1,3,wl);r(hx+2,hy+1,1,1,OL)}else if(!tyl){r(hx,hy+1,1,1,OL);r(hx+2,hy+1,1,1,OL)}
+ r(hx,hy-1,bok&&c.fryz!=='chusta'?2:3,1,wl);
+ if(c.fryz==='chusta'){r(L,hy,1,3,wl);if(!bok)r(P,hy,1,3,wl);r(hx+1,by,1,1,tyl?wl:wl2);if(tyl)r(hx,hy+2,3,1,wl2)}
+ if(c.fryz==='luzne'){if(tyl){r(hx,by,3,2,h);r(L,hy+1,1,3,h);r(P,hy+1,1,3,h);r(cx,hy+2,1,3,h2)}
+  else{r(L,hy,1,5,h);r(L,hy+4,1,1,h2);if(bok)r(hx,by,1,2,h);else{r(P,hy,1,5,h);r(P,hy+4,1,1,h2)}}}
+ if(c.fryz==='warkocz'){const x=tyl?cx:bok?L:P,q=bok&&krok?1:0;if(!tyl)r(L,hy+1,1,bok?1:2,h);
+  for(let i=0;i<4;i++)r(x-(i>1?q:0),hy+2+i,1,1,i%2?h2:h);r(x-q,hy+6,1,1,c.wstazka||kosz)}
+ if(c.fryz==='kok')bok?r(L,hy-1,2,2,h2):r(cx,hy-2,1,1,h2);
+ if(c.fryz==='wianek'){if(tyl)r(hx,by,3,1,h);else{r(L,hy+1,1,3,h);if(!bok)r(P,hy+1,1,3,h)}
+  for(let i=0;i<3;i++)r(hx+i,hy-1,1,1,i%2?K('sojka-k'):c.kwiat);r(L,hy,1,1,c.kwiat);if(!bok)r(P,hy,1,1,c.kwiat)}
+ const nx=bok?cx+2:cx+3+G,ny=by+2;
+ if(c.niesie==='kosz'&&!tyl){r(nx,ny,1,1,WOOD);r(nx-1,ny+1,3,2,K('juki'));r(nx-1,ny+1,3,1,K('marysia-top'))}
+ if(c.niesie==='cebrzyk'&&!tyl){r(nx-1,ny+1,3,3,WOOD);r(nx-1,ny+1,3,1,K('sojka-b'));r(nx-1,ny+3,3,1,STD)}
+ if(c.niesie==='recznik')r(bok?cx-1:cx-2,by,1,3,kosz);
+ return g}
 /* dir: down/up/side, f 0..3, rider: bez nóg; g i (cx,base) można podać z zewnątrz */
 function person(c,dir,f,o={}){
+ if(c.dress&&!o.rider)return kobieta(c,dir,f);
  const g=o.g||grid(),r=g.r,cx=o.cx??CX,base=o.base??BASE,rider=o.rider,step=f%2,bob=step&&!rider?-1:0,side=dir==='side',back=dir==='up';
  const BW=c.big?5:3,bh=c.big?5:4,lh=rider?0:4,bw=side?(c.big?5:2):BW,bx=cx-(bw>>1),ly=base-lh,by=ly-bh+bob,hx=cx-1,hy=by-3,sl=c.bare?SK:c.sleeve||(c.helm?STD:dk(c.top,.82));
  const swing=f===1?1:f===3?-1:0;
@@ -99,9 +140,9 @@ function person(c,dir,f,o={}){
  if(c.big&&!back){r(bx,by+(c.blacha?0:1),bw,1,c.blacha||ST);r(bx,by+bh-1,bw,1,c.belt)}
  /* ręce */
  let hxr,hyr=by+bh-1;
- if(side&&c.big){r(cx-2,by,4,1,K('skora-ciemna'));r(cx-1,by+1,2,3,SK);r(cx+1,by+1,1,2,OL);r(cx-1+swing,by+3,2,2,SK);r(cx-1,by+1,1,1,K('skora-jasna'));hxr=cx+3;hyr=by+3;r(cx+1,by+3,2,1,SK)}
+ if(side&&c.big){r(cx-2,by,4,1,K('skora-ciemna'));r(cx-1,by+1,2,3,SK);if(c.w!=='mlot')r(cx+1,by+1,1,2,OL);r(cx-1+swing,by+3,2,2,SK);r(cx-1,by+1,1,1,K('skora-jasna'));hxr=cx+3;hyr=by+3;r(cx+1,by+3,2,1,SK)}
  else if(side){const ax=cx+(rider?0:0);hxr=ax+1+(rider?1:swing>0?1:0);r(ax,by+1,1,2,sl);if(rider){r(ax+1,by+2,1,1,sl);r(ax+2,by+2,1,1,SK);hxr=ax+2;hyr=by+2}else r(ax+swing,by+3,1,1,SK)}
- else{r(bx-1,by,1,bh-1,sl);r(bx+bw,by,1,bh-1,sl);r(bx-1,by+bh-1-(swing>0?1:0),1,1,SK);r(bx+bw,by+bh-1-(swing<0?1:0),1,1,SK);if(c.big){r(bx-1,by,1,1,SK);r(bx+bw,by,1,1,SK)}hxr=bx+bw+(c.w==='wlocznia'||c.w==='siekiera'||c.w==='mlot'||c.w==='cep'||c.w==='topor'?1:0)}
+ else{r(bx-1,by,1,bh-1,sl);r(bx+bw,by,1,bh-1,sl);r(bx-1,by+bh-1-(swing>0?1:0),1,1,SK);r(bx+bw,by+bh-1-(swing<0?1:0),1,1,SK);if(c.big){r(bx-1,by,1,1,SK);r(bx+bw,by,1,1,SK)}hxr=bx+bw+(c.w==='wlocznia'||c.w==='siekiera'||c.w==='cep'||c.w==='topor'?1:0)}
  /* głowa */
  r(hx,hy,3,3,back&&!c.bald?c.hair:SK);
  if(!c.bald)r(hx,hy,3,1,c.hair);else r(hx+(side?1:1),hy,1,1,K('skora-jasna'));
@@ -113,7 +154,8 @@ function person(c,dir,f,o={}){
  if(c.opaska&&!back)r(hx,hy-1,3,1,c.hair);
  if(c.cap){r(hx,hy-1,3,1,c.cap);r(hx,hy,3,1,dk(c.cap,.85));if(back)r(hx,hy+1,3,1,c.cap)}
  if(c.hood){r(hx,hy-1,3,1,c.hood);r(hx,hy,3,1,c.hood);if(back)r(hx,hy,3,3,c.hood);else{r(hx-(side?0:1),hy,1,3,c.hood);if(!side)r(hx+3,hy,1,3,c.hood)}}
- if(c.w&&!o.bezBroni)weapon(r,c.w,hxr,hyr,side);
+ if(c.w==='mlot'&&!o.bezBroni)mlot(r,dir,cx,by);
+ else if(c.w&&!o.bezBroni)weapon(r,c.w,hxr,hyr,side);
  if(c.shield){if(back){r(cx-2,by,5,4,K('granat'));r(cx-2,by+1,5,2,K('zloto'));r(cx-1,by+1,3,2,K('granat'));r(cx,by+1,1,2,K('krzyz'))}
   else{const x=side?bx-2:bx-4,y=by+(rider?1:1);r(x+1,y,2,4,K('granat'));r(x,y+1,4,2,K('granat'));r(x+1,y+1,2,2,K('zloto'));r(x+1,y+1,1,1,K('guz'))}}
  if(c.tarcza&&!back){const x=side?bx-1:bx-3,y=by+1;r(x,y,3,4,c.tarcza);r(x,y,3,1,STD);r(x+1,y+2,1,1,STD)}
@@ -158,8 +200,8 @@ const TYP={
   m:["................h...","...............haa..","..............hhaoa.",".............hhaaaaa","............hhaaa.nn","...........hhaaa....",".taccccccccaaaa.....","ttaaaaaaaaaaaaa.....","t.aaaaaaaaaaaaa.....","t.aaaaaaaaaaaab.....","t..bbbbbbbbbaa......"],og:[17,2]},
  wytrwaly:{masc:'bulany',gb:7,nogi:[2,4,11,13],L:6,cz:K('czaprak-wytrwaly'),lam:K('lamowka-wytrwaly'),czarneNogi:1,juki:1,
   m:["...............h....","..............haa...",".............hhaca..","............hhaaoaa.","...........hhaaaaaca","..........hhhaaa.nn.","..........hhaaa.....",".ttccccccccaaaa.....","tthaaaaaaaaaaaa.....","tt.aaaaaaaaaaaa.....","tt.aaabbbbbaaab.....","t..aa......baa......"],og:[16,3]},
- bojowy:{masc:'chaber',gb:7,nogi:[3,5,13,15],L:5,gruba:1,cz:K('czaprak-bojowy'),lam:K('lamowka-bojowy'),pas:1,
-  m:["................h.h...","...............haaa...",".............hhhaaca..","............hhhaaaoaa.","...........hhhaaaaaaca","..........hhhhaaaa.ann","..........hhhaaaaa..n.","..tccccccchhaaaaa.....",".ttaaaaaaaaaaaaaac....","tthaaaaaaaaaaaaaac....","tt.aaaaaaaaaaaaaac....","tt.aaaaaaaaaaaaaa.....","t..aabbbbbbbaaab......"],og:[18,3]}};
+ bojowy:{masc:'chaber',gb:7,nogi:[3,5,13,15],L:6,gruba:1,cz:K('czaprak-bojowy'),lam:K('lamowka-bojowy'),pas:1,
+  m:["................h.h...","...............haaa...",".............hhhaaca..","............hhhaaaoaa.","...........hhhaaaaaaca","..........hhhhaaaa.ann","..........hhhaaaaa..n.","..tccccccchhaaaaa.....",".ttaaaaaaaaaaaaaac....","tthaaaaaaaaaaaaaac....","tt.aaaaaaaaaaaaaa.....","t..aabbbbbbbaaab......"],og:[18,3]}};
 function konTyp(typ,f,o={}){
  const T=TYP[typ],g=grid(),r=g.r,p=COAT[o.masc||T.masc],x0=CX-10,bob=f%2&&!o.stoi?-1:0,y0=BASE-T.L-T.m.length+bob,zero=[0,0,0,0,0];
  const leg=(ax,q,near)=>{const col=near?p.a:p.b;if(bob)r(x0+ax,BASE-T.L-1,2,1,col);

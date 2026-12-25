@@ -5,7 +5,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v83.2 — Przybliżanie palcami, strona się nie powiększa, tekst się nie zaznacza ✅
+## v84.4 — Przybliżanie palcami, strona się nie powiększa, tekst się nie zaznacza ✅
 
 **Data:** 2026-12-24
 
@@ -14,6 +14,42 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Tekst się nie zaznacza** przy przewijaniu okien i przytrzymaniu palca (cała gra `user-select: none`, pola do wpisywania bez zmian).
 - Kółko myszy na planszy też przybliża i oddala.
 - Nowy plik: `assets/js/ui/dotyk-v84.js`; `Zoom38` ma teraz `set`, `pola`, `ciagle`, `szczypanie` i zdarzenie `zoom38` (`layout-v38.js`); `walka-v77.js` nie opóźnia skali w czasie szczypania.
+
+## v84.3 — Ptaki bez smug na planszy ✅
+
+**Data:** 2026-12-24
+
+- **Naprawa:** płótno z ptakami, liśćmi i smugami wiatru (`#niebo84`) nie czyściło się, bo czyszczenie liczyło się z przesunięciem kamery. Przelatujące ptaki zostawiały na planszy czarne pasy. Teraz czyszczenie idzie bez przesunięcia (`wiatr-v84.js`).
+- Sprawdzone: po 5 s lotu na płótnie zostaje tylko kilkaset pikseli samych ptaków.
+
+## v84.2 — Szczuplejszy koń bojowy ✅
+
+**Data:** 2026-12-24
+
+- **Koń bojowy na mapie:** brzuch cieńszy o jeden piksel, nogi dłuższe o piksel, więc wzrost jest ten sam. Dalej ma najgrubsze nogi, napierśny pas i granatowy czaprak.
+- Plik: `assets/js/ui/ludziki-v63.js` (`TYP.bojowy`).
+
+## v84.1 — Kobiety w nowych sukniach, młot Brunona ✅
+
+**Data:** 2026-12-24
+
+- **Kobiety na mapie:** jasna koszula, gorset i szeroka spódnica, która faluje w marszu. Każda ma własną fryzurę (luźne włosy, warkocz, kok, chusta albo wianek), a Marta, Marysia, Dorota, Ewa i Agata niosą kosz, cebrzyk albo ręcznik.
+- **Brunon:** młot trzyma oburącz skosem przed sobą, jak na karcie. Wcześniej stał pionowo obok niego i zasłaniał miejsce przy głowie.
+- Pliki: `assets/js/ui/ludziki-v63.js` (`kobieta()`, `mlot()`). Projekt ujęcia 3/4 zostaje w `design/ludziki-34/`, do gry nie wchodzi.
+
+## v84.0 — Wiatr w trawie i drzewach, ptaki nad mapą ✅
+
+**Data:** 2026-12-24
+
+- **Podmuchy wiatru:** co 7–16 sekund przez okno gry przechodzi fala wiatru (ok. 5 s, częściej z zachodu). Kępki trawy i kwiaty uginają się o 1–2 piksele, korony drzew i czubki sosen kołyszą się, a z falą lecą dwie, trzy smugi i kilka liści.
+- **Szum drzew:** między podmuchami co kilka sekund jedno widoczne drzewo poszumi samo przez sekundę.
+- **Ptaki:** co 15–35 sekund nad planszą przelatuje stadko 1–4 ptaków z cieniem na ziemi, machają skrzydłami. Nocą ptaków nie ma.
+- Działa we wsi i we wszystkich krainach (prolog, las, strażnica, młyn, łąki, trakt). Nie działa w walce, w rozmowie i przy systemowym „ogranicz ruch”.
+- **Opcje → Mapa → Wiatr i ptaki:** Tak / Nie (domyślnie Tak), na słabsze telefony.
+- **Wydajność:** obraz terenu dalej malowany raz. Przy malowaniu wieś i krainy zapisują, gdzie stoi każda kępka, kwiat i drzewo; podmuch przerysowuje tylko małe wycinki tego obrazu przesunięte o 1–2 px (najwyżej 90 kępek i 16 koron na klatkę). Pomiar na procesorze spowolnionym 6×: średnia klatka we wsi 3,2 → 3,3 ms, w lesie 0,7 → 1,1 ms. Ptaki, liście i smugi rysuje osobne płótno nad planszą, tylko gdy coś leci.
+- Pliki: `assets/js/world/wiatr-v84.js` (nowy), zbiór w `kraina-v58.js` i `village-v41.js`, kolory `--wi-…` w `theme.css`, ustawienie `zycieMapy` w `ustawienia.js`.
+- Testy: `tools/test-gra.py` 56/56, zero błędów w konsoli.
+
 ## v83.1 — Po zwierzętach zostaje mały worek ✅
 
 **Data:** 2026-12-24
