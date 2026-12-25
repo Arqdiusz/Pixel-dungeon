@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v87.1)
+## Status (v87.2)
+v87.2 (`sterowanie-v86.js`): większa martwa strefa joysticka i martwe kliny na skosach.
 v87.1 (`sterowanie-v86.js`): gałka joysticka wychyla się aż na strzałki, duża martwa strefa.
 v87.0 (`kursor-v87.js`): w walce joystick i strzałki przesuwają kursor, duży przycisk robi to, na co pozwala pole (cios, idź, brak opcji), a dotknięcie pola rozwija opcje po łuku. Cały ekran gry ma margines od krawędzi, Opcje stoją w nagłówku zamiast Ekwipunku (ten jest na belce). Do zrobienia: próba na prawdziwym telefonie.
 v86.1 (`sterowanie-v86.js`): romb pośrodku krzyżaka działa jak joystick w czterech kierunkach (prośba testerów), skośne linie wyznaczają granice.

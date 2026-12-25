@@ -471,20 +471,21 @@ def run():
             sx, sy = pad["x"] + pad["width"] / 2, pad["y"] + pad["height"] / 2
             page.mouse.move(sx, sy)
             page.mouse.down()
-            page.mouse.move(sx + pad["width"] * 0.13, sy)
+            r0 = pad["width"] * 0.3
+            page.mouse.move(sx + pad["width"] * 0.2, sy)
             martwa = f.evaluate("[heldDirection, /translate/.test(document.querySelector('.galka86').style.transform)]")
-            page.mouse.move(sx + 30, sy + 4)
+            page.mouse.move(sx + r0, sy + 4)
             trzyma = f.evaluate("heldDirection && heldDirection.join()")
-            page.mouse.move(sx + 30, sy + 30)
+            page.mouse.move(sx + r0, sy + r0 * 0.8)
             skos = f.evaluate("heldDirection && heldDirection.join()")
-            page.mouse.move(sx + 4, sy + 34)
+            page.mouse.move(sx + 4, sy + r0)
             dol = f.evaluate("[heldDirection.join(), kroki86[0], !!document.querySelector('#pad .on86[data-dy=\"1\"]')]")
             page.mouse.move(sx, sy)
             srodek = f.evaluate("heldDirection")
             page.mouse.up()
             f.evaluate("move = window.move86; stopHold();")
             check(
-                martwa == [None, True] and trzyma == "1,0" and skos == "1,0" and dol == ["0,1", "1,0", True] and srodek is None,
+                martwa == [None, True] and trzyma == "1,0" and skos is None and dol == ["0,1", "1,0", True] and srodek is None,
                 f"Sterowanie: joystick w czterech kierunkach ({trzyma}, na skosie {skos}, {dol}, środek {srodek})",
             )
             zle = f.evaluate(
