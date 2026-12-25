@@ -86,8 +86,11 @@
   function zlecenie(n) {
     const o = M.okno(n);
     if (S.flags.kupiec60 === 1) {
-      o.m('Pamiętasz mój wóz? Postawiliście go na koła, a ja ujechałem dziesięć kroków i pękła oś. Resztę drogi szedłem pieszo.');
-      o.m('Leży tam do dziś, za mostkiem. Ja tu handluję tym, co uniosłem na plecach.');
+      o.m('Pamiętasz mój wóz? Postawiliście go na koła. Pozbierałem skrzynie, załatałem płótno, ruszyłem i po dziesięciu krokach pękła oś. Wóz znowu na boku.');
+      o.m('Leży tam do dziś, za mostkiem. Do Brzezin doszedłem pieszo i handluję tym, co uniosłem na plecach.');
+    } else if (S.flags.kupiec60 === undefined) {
+      o.m('Mój wóz leży na Wilczym trakcie, za mostkiem. Zbóje przewrócili go i obrali do czysta. Oś pęknięta, jedno koło w drzazgach.');
+      o.m('Handluję tu tym, co uniosłem na plecach. Reszta moknie w rowie.');
     } else {
       o.m('Pamiętasz mój wóz? Leży tam, gdzie go zostawiliście. Oś pęknięta, jedno koło w drzazgach.');
       o.m('Handluję tu tym, co uniosłem na plecach. Reszta moknie w rowie.');
@@ -152,20 +155,72 @@
   });
 
   /* ── Wóz na mapie ──────────────────────────────────────────────── */
-  // Wilczy trakt ma dwie wersje mapy tekstowej: z wrakiem (W, koła w, skrzynie c, koń h) i bez niego.
+  // Wilczy trakt ma trzy wersje mapy tekstowej: wrak na boku (W, koła w, skrzynie c, koń h), wóz postawiony w prologu
+  // (bez W i w: rysujemy stojący wóz, skrzynie zostają w błocie) i pusto po naprawie.
+  // v84: w prologu po pomocy wóz stoi; po prologu pęka oś i wóz znowu leży, aż do końca zadania.
   const Z_WOZEM = KR.PLAN.road1.tekst;
-  const BEZ_WOZU = Z_WOZEM.split('\n').map((r, y) => (y >= 16 && y <= 18 ? r.slice(0, 48) + r.slice(48).replace(/[Wwch]/g, '.') : r)).join('\n');
+  const wytnij = (re) => Z_WOZEM.split('\n').map((r, y) => (y >= 16 && y <= 18 ? r.slice(0, 48) + r.slice(48).replace(re, '.') : r)).join('\n');
+  const TEKST = { lezy: Z_WOZEM, stoi: wytnij(/[Ww]/g), brak: wytnij(/[Wwch]/g) };
+  const STOI = { x: 49, y: 17 }, ZRODLO = { x: 50 * 32 + 8, y: 16 * 32 + 14 };
+  const wrak = (st) => (st.flags && st.flags.woz78 === 'koniec' ? 'brak' : st.prologue && !st.prologue.done && st.flags && st.flags.kupiec60 === 1 ? 'stoi' : 'lezy');
   const widziane = new WeakMap();
+  function ustawWrak(st) {
+    const m = st && st.maps && st.maps.road1;
+    if (!m || !m.obstacles || !m.kr) return;
+    const w = wrak(st);
+    if (widziane.get(m) === w) return;
+    KR.PLAN.road1.tekst = TEKST[w];
+    m.obstacles = KR.kraina('road1').obs.map((o) => ({ ...o }));
+    widziane.set(m, w);
+  }
   Hooks.wrap('upgradeState33', function (next, st) {
-    const r = next(st), m = st && st.maps && st.maps.road1;
-    if (!m || !m.obstacles || !m.kr) return r;
-    const bez = !!st.flags && st.flags.woz78 === 'koniec';
-    if (widziane.get(m) === bez) return r;
-    KR.PLAN.road1.tekst = bez ? BEZ_WOZU : Z_WOZEM;
-    if (m.obstacles.some((o) => o.x === 50 && o.y === 17) === bez) m.obstacles = KR.kraina('road1').obs.map((o) => ({ ...o }));
-    widziane.set(m, bez);
+    const r = next(st);
+    ustawWrak(st);
     return r;
   });
+  Hooks.wrap('blocked', function (next, x, y, m = map()) {
+    return next(x, y, m) || (!!S && m === S.maps.road1 && wrak(S) === 'stoi' && y === STOI.y && x >= STOI.x && x < STOI.x + 3);
+  });
+
+  // v84: dym z tlącego się płótna i kurz nad wrakiem, dopóki trwa prolog. Przed rozmową gęsto, potem już tylko smużki.
+  const dymTu = () => S && S.map === 'road1' && S.prologue && !S.prologue.done && wrak(S) !== 'brak';
+  const wOknie = (x, y) => x > cam.x - 80 && x < cam.x + VW() / cam.scale + 80 && y > cam.y - 120 && y < cam.y + VH() / cam.scale + 60;
+  function dym(c, t) {
+    const mocno = !S.prologue.traveller, kol = [Kolor('--kr-dym1'), Kolor('--kr-dym2'), Kolor('--kr-dym3')], kurz = Kolor('--kr-kurz');
+    const n = mocno ? 14 : 6, px = (v) => Math.round(v / 2) * 2;
+    c.save();
+    for (let i = 0; i < n; i++) {
+      const okres = 4 + (i % 3) * 0.7, f = (t / okres + i / n) % 1, x0 = ZRODLO.x + ((i * 23) % 44) - 22;
+      const x = x0 + f * f * 30 + Math.sin(t * 1.4 + i * 1.7) * 3, y = ZRODLO.y - f * (mocno ? 78 : 54), s = px(4 + f * (mocno ? 10 : 6));
+      c.globalAlpha = (f < 0.15 ? f / 0.15 : 1 - (f - 0.15) / 0.85) * (mocno ? 0.6 : 0.38);
+      c.fillStyle = kol[f < 0.35 ? 0 : f < 0.7 ? 1 : 2];
+      c.fillRect(px(x - s / 2), px(y - s / 2), s, s);
+      c.fillRect(px(x - s / 2 + s * 0.35), px(y - s / 2 - s * 0.35), px(s * 0.7), px(s * 0.7));
+    }
+    if (mocno) for (let i = 0; i < 7; i++) { // kurz osiada przy ziemi, rozchodzi się na boki
+      const f = (t / 3.1 + i / 7) % 1, x = ZRODLO.x - 30 + ((i * 37) % 70) + (i % 2 ? 1 : -1) * f * 16, y = 18 * 32 + 20 - f * 12, s = px(3 + f * 5);
+      c.globalAlpha = (1 - f) * 0.45;
+      c.fillStyle = kurz;
+      c.fillRect(px(x), px(y), s, px(s * 0.6));
+    }
+    c.restore();
+  }
+  const _zycie = KR.zycie;
+  KR.zycie = function (c, ...r) {
+    _zycie.call(this, c, ...r);
+    if (!S || S.map !== 'road1') return;
+    if (wrak(S) === 'stoi') c.drawImage(Trakt68.wozImg(), STOI.x * 32 - 4, (STOI.y + 1) * 32 - 74);
+    if (dymTu() && wOknie(ZRODLO.x, ZRODLO.y)) dym(c, performance.now() / 1000);
+  };
+  let ostatnio = 0;
+  const _loop = loop;
+  loop = function (now) {
+    if (now - ostatnio > 110 && S && !titleActive && active() && !busy && !$('dialog').open && !motions.size && !document.hidden && dymTu() && wOknie(ZRODLO.x, ZRODLO.y)) {
+      ostatnio = now;
+      draw();
+    }
+    _loop(now);
+  };
   const MIEJSCE = { x: 23, y: 24 };
   Hooks.wrap('blocked', function (next, x, y, m = map()) {
     return next(x, y, m) || (!!S && !!S.flags && stan() === 'koniec' && m === S.maps.village && y === MIEJSCE.y && x >= MIEJSCE.x && x < MIEJSCE.x + 3);
@@ -192,5 +247,5 @@
   };
   Exp67.KAMIENIE.push(['woz78', 60, 'wóz Wojciecha', (st) => st.flags.woz78 === 'koniec']);
 
-  window.Woz78 = { trzebaKola, maszKolo, opcjeJakuba, ceny, MIEJSCE };
+  window.Woz78 = { trzebaKola, maszKolo, opcjeJakuba, ceny, MIEJSCE, ustawWrak, wrak };
 })();

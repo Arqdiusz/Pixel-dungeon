@@ -776,6 +776,8 @@ html.ciemny{color-scheme:dark;
 --kr-kopiec1:#5d4830;--kr-kopiec2:#6c5538;--kr-kopiec3:#7b6240;--kr-kopiec4:#8a7048;--kr-kopiec5:#9a8058;
 --kr-ogien1:#d9571e;--kr-ogien2:#f09a34;--kr-ogien3:#ffe08a;--kr-snop1:#b8902f;--kr-snop2:#d4ae48;--kr-snop3:#e8cb6a;--kr-dach1:#5a2f22;--kr-dach2:#7a3f2c;--kr-dach3:#8e4d34;--kr-dach4:#a5603f;--kr-trzcina:#6f8f3a;--kr-palka:#5b3a24;--kr-pien-sloj:#c69a62;
 --kr-trawa-jasna:#a9d860;--kr-trawa-ciemna:#4d8526;--kr-woda-blysk:#8cc3dd;--kr-woda-jasna:#6fb0d2;--kr-piana:#cfe6ef;--kr-brzeg-piasek:#d9c48a;--kr-brzeg-ziel:#5f9a8a;--kr-pustka:#343849;--kr-pien:#5b3f27;--kr-pien-brzozy:#e9e3d0;--kr-brzoza-pasek:#3a3028;--kr-pien-sosny:#4a3322;--kr-skala-rysa:#4a4e40;--kr-os:#3e2b1c;--kr-ciecie:#c49a62;--kr-plotno-rysa:#7d705a;--kr-towar1:#d9534a;--kr-towar2:#e8c87c;--kr-towar3:#8fc46a;--kr-kon:#7a4e2c;--kr-kon-ciemny:#5b3a20;--kr-kon-jasny:#8f6038;--kr-czern:#2a1f16;--kr-jama:#1d1a17;--slad-dzika:#4a3322;--kr-kosc1:#e9e3d0;--kr-kosc2:#d8cfb8;--kr-mech1:#5a8b3d;--kr-mech2:#73ad38;
+/* v84: dym i kurz nad wozem Wojciecha w prologu (woz-v78.js). */
+--kr-dym1:#5e5852;--kr-dym2:#8a847a;--kr-dym3:#b9b2a4;--kr-kurz:#cbb88c;
 /* v84: wiatr i ptaki nad planszą (wiatr-v84.js, Kolor('--wi-…')). Grafika świata, wartość ciemna = jasna. */
 --wi-ptak:#2b2622;--wi-ptak-cien:rgba(20,34,18,.22);--wi-smuga:rgba(255,252,230,.38);--wi-lisc1:#7bbb52;--wi-lisc2:#c9a03a;--wi-lisc3:#9dd066;
 }

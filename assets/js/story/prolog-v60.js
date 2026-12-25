@@ -5,7 +5,10 @@
  *    (S.prologue.basior: 'walka' → 'jama'; wraca później w zadaniu kupca).
  * 2. Krwawienie: efekt „Krwawienie” w a.effects (krwawi60). W walce −2 HP na rundę, poza walką −1 HP co 6 kroków
  *    (nie niżej niż 40). Zastępuje bełt przed napadem Brunona (world-1.js, story.js).
- * 3. Kupiec Wojciech przy rozbitym wozie (scena traveller w story.js). Pomoc: ukryta flaga S.flags.kupiec60 = 1,
+ * 3. Kupiec Wojciech przy rozbitym wozie (scena traveller w story.js). Od v84 scena nie zaczyna się sama: kupiec ma znacznik
+ *    nad głową, nad wozem unosi się dym (woz-v78.js), a rozmowę zaczyna gracz. Za mostkiem jedna linijka w dzienniku zwraca uwagę
+ *    na wóz (S.prologue.wozHint). Po pomocy kupiec zostaje przy wozie i sprząta, do Brzezin dociera po prologu.
+ *    Pomoc: ukryta flaga S.flags.kupiec60 = 1,
  *    w Brzezinach kupiec poznaje giermka i sprzedaje taniej (Prolog60.cena, rodzina-v50.js, przyslugi-v54.js).
  *    S.flags.kupiecPoznal60 = 1 po pierwszej rozmowie we wsi. */
 (() => {
@@ -115,9 +118,38 @@
     const p = window.KR && m.kr ? KR.wolne(m, WOZ.x, WOZ.y) : WOZ;
     m.npcs.push({
       id: 'wojciech60', name: 'Kupiec Wojciech', type: 9, x: p.x, y: p.y, dir: 'left', wander: false, home: { ...p },
-      text: st.prologue.traveller ? 'Jadę do Brzezin. Tam mnie znajdziecie.' : 'Koło, oś, skrzynie… Wszystko do niczego.',
+      text: tekstKupca(st),
     });
   }
+  function tekstKupca(st) {
+    const k = st.flags && st.flags.kupiec60;
+    if (!st.prologue.traveller) return 'Koło, oś, skrzynie… Wszystko do niczego.';
+    return k === 1 ? 'Najpierw pozbieram, co się da. Potem do Brzezin, tam mnie znajdziecie.' : 'Jedźcie, jedźcie. Jakoś sobie poradzę.';
+  }
+  if (window.Ruch59) Ruch59.AKTYWNI.wojciech60 = [/Wojciech/, false]; // znacznik: zielony, dopóki nie zagadasz
+  // Rozmowa z kupcem na trakcie otwiera scenę wozu (zamiast kroku za mostkiem).
+  Hooks.wrap('talk', function (next, n = null) {
+    if (!S || S.map !== 'road1' || S.prologue.done || S.prologue.traveller || !S.prologue.wolvesWon || !canAct() || tutorialLock() || fighting()) return next(n);
+    const a = hero(),
+      who = n && n.id ? n : map().npcs.find((x) => Math.abs(x.x - a.x) + Math.abs(x.y - a.y) <= 1);
+    if (!who || who.id !== 'wojciech60' || Math.abs(who.x - a.x) + Math.abs(who.y - a.y) > 1) return next(n);
+    S.prologue.traveller = true;
+    S.scene = { kind: 'traveller', step: 0 };
+    stopHold();
+    render();
+    save();
+    resumeScene();
+  });
+  // Za mostkiem: wóz widać już z daleka, więc tylko jedna linijka, bez okna.
+  Hooks.wrap('move', function (next, ...args) {
+    const r = next(...args);
+    if (S && S.map === 'road1' && !S.prologue.done && S.prologue.wolvesWon && !S.prologue.traveller && !S.prologue.wozHint && hero().x >= 46 && !S.scene) {
+      S.prologue.wozHint = true;
+      log('Za mostkiem nad przewróconym wozem snuje się dym. Ktoś klęczy przy koniu.', 'scene');
+      save();
+    }
+    return r;
+  });
   Hooks.wrap('makeMaps', function (next, ...args) {
     const ms = next(...args);
     kupiecNaTrakcie({ maps: ms, prologue: { done: false, traveller: false } });
@@ -132,16 +164,20 @@
     }
     return r;
   });
-  // Po pożegnaniu mistrza kupca już nie ma na trakcie (pojechał do Brzezin).
+  // Po pożegnaniu mistrza kupca już nie ma na trakcie (dotarł do Brzezin pieszo, wóz znów leży: woz-v78.js).
   Hooks.wrap('applyFarewell', function (next, ...args) {
     const r = next(...args);
     kupiecNaTrakcie(S);
+    if (window.Woz78) Woz78.ustawWrak(S);
     return r;
   });
   Hooks.wrap('resolveTraveller', function (next, help) {
     const r = next(help);
     const n = S.maps.road1 && (S.maps.road1.npcs || []).find((x) => x.id === 'wojciech60');
-    if (n) n.text = 'Jadę do Brzezin. Tam mnie znajdziecie.';
+    if (n) n.text = tekstKupca(S);
+    if (window.Ruch59) (S.npc59 = S.npc59 || {}).wojciech60 = Ruch59.zadaniaPrzy('wojciech60'); // rozmowa odbyta: znacznik gaśnie
+    if (window.Woz78) Woz78.ustawWrak(S); // po pomocy wóz stoi na kołach
+    save();
     return r;
   });
 

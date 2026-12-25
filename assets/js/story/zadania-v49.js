@@ -44,10 +44,11 @@
     },
     woz79: {
       prolog: true, impuls: true, tytul: 'Rozbity wóz', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
-      etap: st => wProlog(st) && st.prologue.wolvesWon ? (st.prologue.traveller ? 'koniec' : 'idz') : null,
+      // v84: wpis pojawia się dopiero za mostkiem, gdy widać dym nad wozem; rozmowę z kupcem zaczyna gracz.
+      etap: st => wProlog(st) && st.prologue.wolvesWon ? (st.prologue.traveller ? 'koniec' : st.prologue.wozHint ? 'idz' : null) : null,
       etapy: {
-        idz: { t: 'Zajrzyj do człowieka przy rozbitym wozie, dalej na wschód.', wpis: 'Dalej na trakcie stoi rozbity wóz.', znak: 'road1', cel: { map: 'road1', x: 52, y: 17 } },
-        koniec: { t: 'Kupiec ruszył do Brzezin.', wpis: 'Spotkałeś kupca Wojciecha przy rozbitym wozie.', koniec: true }
+        idz: { t: 'Zagadaj do kupca przy przewróconym wozie, za mostkiem.', wpis: 'Za mostkiem leży przewrócony wóz.', znak: 'road1', cel: { map: 'road1', x: 52, y: 17 } },
+        koniec: { t: st => st.flags && st.flags.kupiec60 === 1 ? 'Wóz stoi. Kupiec Wojciech został przy nim, żeby pozbierać towar.' : 'Kupiec Wojciech został sam przy wozie.', wpis: 'Spotkałeś kupca Wojciecha przy rozbitym wozie.', koniec: true }
         }
       },
     // Pierwszy wpis po prologu (v80.1): ostatnia wola Dobromira. Kończy go pierwsza rozmowa z księdzem

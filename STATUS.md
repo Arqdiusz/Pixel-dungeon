@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v84.4)
+## Status (v84.5)
+v84.5 (`prolog-v60.js`, `woz-v78.js`): wóz Wojciecha w prologu z dymem i znacznikiem, scenę zaczyna gracz; po pomocy wóz stoi, kupiec zostaje sprzątać (spójne z „Wóz Wojciecha”)
 v84.4 (`dotyk-v84.js`): szczypanie dwoma palcami w oknie gry przybliża planszę (płynnie, po puszczeniu do ×1 albo ×2), kółko myszy też; strona nie powiększa się od szczypania ani dwukliku; tekst nie zaznacza się przy przewijaniu.
 v84.3 (`wiatr-v84.js`): naprawione smugi za ptakami (płótno `#niebo84` czyszczone bez przesunięcia kamery).
 v84.2: koń bojowy na mapie szczuplejszy o piksel.
