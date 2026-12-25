@@ -39,7 +39,7 @@ html body.v39 #hud #pad .round:hover{--zf:var(--zk-pan2)}
 html body.v39 #hud #pad .round:active{--zf:var(--zk-pan2);transform:none}
 html body.v39 #hud #pad .round.on86{--zf:var(--zk-mat)}
 html body.v39 #hud #pad,html body.v39 #hud #pad *{touch-action:none}
-#pad .skos86{fill:var(--zk-ln);opacity:.55}
+#pad .skos86{fill:var(--zk-ln);fill-opacity:.14;stroke:var(--zk-ln);stroke-opacity:.45;stroke-width:1;stroke-linejoin:round}
 #pad .galka86{z-index:2;transition:transform .09s ease-out}
 #pad.trzyma86 .galka86{transition-duration:.03s}
 #pad .galka86 .tlo86{fill:var(--zk-pan2)}

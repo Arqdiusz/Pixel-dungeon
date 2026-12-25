@@ -5,6 +5,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v87.2 — Joystick z większą martwą strefą i klinami ✅
+
+**Data:** 2026-12-25
+
+- Martwa strefa pośrodku sięga 23% szerokości krzyżaka (było 16%), czyli zachodzi już na brzegi strzałek.
+- Na skosach są martwe kliny (24° każdy), widoczne między strzałkami: palec na granicy dwóch kierunków niczego nie rusza.
+- Palec postawiony wprost na strzałce działa jak dotąd na całej jej powierzchni.
+- Kod: `MARTWA`, `KLIN`, `joy.start` w `sterowanie-v86.js`.
+
+---
+
 ## v87.1 — Joystick z większym wychyleniem ✅
 
 **Data:** 2026-12-25
