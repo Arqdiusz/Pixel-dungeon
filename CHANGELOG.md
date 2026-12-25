@@ -5,6 +5,31 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v88.1 — Zmęczony giermek idzie wolniej ✅
+
+**Data:** 2026-12-25
+
+- Gdy stamina spadnie do 1, giermek pieszo idzie o połowę wolniej: krok trwa 2 minuty zamiast 1, trzymany kierunek przesuwa go co drugi takt, a animacja kroku jest dwa razy dłuższa. Przy pierwszym takim kroku kronika podpowiada, by odpocząć albo wsiąść na konia. W siodle i w walce bez zmian.
+- Kod: `zmeczony()`, `ZMECZONY_STA`, `S.p.zmeczony88` w `travel-v36.js`; sprawdzenie w teście konia w `tools/test-gra.py`.
+
+---
+
+## v88.0 — Koń idzie za giermkiem, dwa ciosy z siodła ✅
+
+**Data:** 2026-12-25
+
+Zasady konia uzgodnione z Arkiem w wątku „Zbalansuj energię konia i walkę konno”.
+
+- Cios z siodła kosztuje 8 STA giermka i porcję energii konia: zwykły 10, wytrwały 16, bojowy 12 (`Konie.TYPY[].koszt`, `Konie.STA_SIODLO`). Wypoczęty koń na 1. poziomie starcza na 2 ciosy. Tura, obrona i parowanie w siodle nie ruszają już energii (bez dawnego +1 za turę i zapasów „+3 z obrony”).
+- Poziom konia: co 5 trafionych ciosów z siodła +1 poziom i +5 maks. energii (`Konie.trafienie`, `h.wprawa88`), najwyżej 5. poziom (wytrwały 3.). Chaber: 2 ciosy na 1.–2. poziomie, 3 na 3.–4., 4 na 5.
+- Przy 0 energii giermek w walce zsiada sam, a koń zostaje obok (nie ucieka). Bez energii koń nie poniesie dalej i nie da się go dosiąść.
+- Karmienie od razu: owoce +4, warzywa +6, owies +12, bez limitu na dobę (`chaber-v69.js`). Teksty u Wojtka, w Obozie i w zakładce Koń poprawione.
+- Po zsiadaniu koń idzie za giermkiem, także do innej krainy (`followHorse32` znów działa, z animacją kroku). „Zostań” każe mu czekać (`h.zostan`). Gwizd działa zawsze poza walką, od razu i za darmo: koń pojawia się 3–4 pola dalej i dobiega (`Kon88.zagwizdz`). Zsiadanie i wsiadanie nie zabierają minuty.
+- Przyciski: w wycięciu Wsiądź / Zsiądź (Wsiądź wyszarzone, gdy koń jest daleko albo bez sił), na łuku Zostań / Zagwiżdż (nowa ikona `stay`) i Nakarm.
+- Test `tools/test-gra.py`: nowe sprawdzenie konia (2 ciosy, chodzenie za giermkiem, Zostań, gwizd, brak wsiadania bez energii), karmienie od razu; 67 sprawdzeń.
+
+---
+
 ## v87.2 — Joystick z większą martwą strefą i klinami ✅
 
 **Data:** 2026-12-25

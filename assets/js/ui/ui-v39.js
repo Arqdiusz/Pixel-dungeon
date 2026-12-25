@@ -30,6 +30,8 @@
   const SYM = {
     mount: ['0 0 24 24', HORSE + arrow('M16.5 18.5 19.8 15.2 23.1 18.5M19.8 15.4V23')],
     dismount: ['0 0 24 24', HORSE + arrow('M16.5 19.5 19.8 22.8 23.1 19.5M19.8 22.6V15')],
+    // v88: „Zostań” — koń z dwiema kreskami pauzy
+    stay: ['0 0 24 24', HORSE + arrow('M17.4 14.5V22.5M21.6 14.5V22.5')],
     // Klepsydra wg wzoru od gracza (sandclock).
     wait: [
       '0 0 512 512',
@@ -304,60 +306,32 @@
     b.onclick = spec.run;
     return b;
   }
-  // Koń: jedna ikona, trzy czynności — zsiądź / wsiądź (Chaber w kwadracie 7×7 wokół Ciebie) / gwizd (przybiega, kosztuje jego energię).
+  // Koń (v88): jedna ikona, dwie czynności — zsiądź / wsiądź. Wsiąść można, gdy koń stoi do 3 pól od Ciebie i ma energię.
+  // Gwizd i „Zostań” są osobnym przyciskiem w sterowanie-v86.js (Kon88 z travel-v36.js).
   const horseNear = () => {
     const h = S.p.horse,
       a = hero();
     return h && h.map === S.map && Math.max(Math.abs(h.x - a.x), Math.abs(h.y - a.y)) <= 3;
   };
-  function whistleCost() {
-    const h = S.p.horse,
-      a = hero();
-    if (!h || h.map !== S.map) return 4;
-    return Math.min(6, 2 + Math.floor((Math.abs(h.x - a.x) + Math.abs(h.y - a.y)) / 10));
-  }
-  function callHorse() {
-    const h = S.p.horse,
-      cost = whistleCost();
-    if (!h || h.power < cost) {
-      log('Chaber jest zbyt zmęczony, żeby przybiec (potrzeba ' + cost + ' energii).');
-      render();
-      return;
-    }
-    toggleMount(); // poza walką toggleMount sam gwiżdże (whistle z travel-v36 nie jest globalny)
-    if (hero().mounted) {
-      h.power = Math.max(0, h.power - cost);
-      log('Chaber przybiega na gwizd (−' + cost + ' energii).');
-      render();
-      save();
-    }
-  }
   function horseSpec() {
     if (mounted())
       return {
         icon: 'dismount',
         label: 'Zsiądź z konia',
-        help: 'Zsiądź [R]\nChaber zostaje na miejscu.',
+        help: 'Zsiądź [R]\nChaber idzie za Tobą.',
         sub: 'zsiądź',
         run: () => toggleMount(),
       };
-    if (horseNear())
-      return {
-        icon: 'mount',
-        label: 'Wsiądź na Chabra',
-        help: 'Wsiądź [R]\nChaber jest blisko (do 3 pól), dosiadasz go od razu.',
-        sub: 'wsiądź',
-        run: () => toggleMount(),
-      };
+    const h = S.p.horse,
+      near = horseNear(),
+      sil = h && h.power > 0;
     return {
-      icon: 'whistle',
-      label: 'Gwizd na Chabra',
-      help:
-        'Gwizd [H]\nChaber jest daleko. Przybiega na gwizd i od razu go dosiadasz.\nKosztuje go ' +
-        whistleCost() +
-        ' energii.',
-      sub: 'gwizd',
-      run: callHorse,
+      icon: 'mount',
+      label: 'Wsiądź na Chabra',
+      help: 'Wsiądź [R]\n' + (!near ? 'Chaber jest daleko. Najpierw na niego zagwiżdż.' : !sil ? 'Chaber nie ma sił, żeby Cię nieść. Nakarm go albo rozbij obóz.' : 'Chaber jest blisko, dosiadasz go od razu.'),
+      sub: 'wsiądź',
+      disabled: !near || !sil,
+      run: () => toggleMount(),
     };
   }
   const clickOld = (b) => () => b && !b.disabled && b.click();

@@ -65,16 +65,8 @@
     // NIE dodajemy już stałego +6 STA tutaj — regeneracja rozliczana po turze
     a.guard = true;
     sv().combatRound.defended = true;
-    // Koń: zachowujemy ograniczoną regenerację energii z v36
-    let gain = 0;
-    if(a.mounted){
-      const h = S.p.horse, p = h.power;
-      h.power = Math.min(h.maxPower, h.power + Math.min(3, 3 - (sv().horseRegenUsed || 0)));
-      gain = h.power - p;
-      sv().horseRegenUsed = (sv().horseRegenUsed || 0) + gain;
-    }
+    // v88: obrona w siodle nie rusza energii konia.
     log('Obrona: redukcja 50%, parowanie ' + parryChance(a) + '%'
-      + (a.mounted ? ', Chaber +' + gain + ' energii' : '')
       + '. Po turze: +' + window.defenseSta40(false) + ' STA (po parowaniu +' + window.defenseSta40(true) + ').', 'heal');
     record({ kind: 'rest', from: { x: a.x, y: a.y }, targets: [{ x: a.x, y: a.y }], value: 0 }, before);
     // v40: przez globalne enemyPhase — inaczej regeneracja po turze (×1,5 / ×2) nigdy się nie naliczała.

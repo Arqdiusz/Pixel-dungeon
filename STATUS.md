@@ -4,7 +4,9 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v87.2)
+## Status (v88.1)
+v88.1 (`travel-v36.js`): przy staminie 1 giermek pieszo idzie o połowę wolniej (krok 2 minuty, wolniejszy ruch i animacja); w siodle i w walce bez zmian.
+v88.0 (`travel-v36.js`, `konie-v81.js`, `combat.js`, `chaber-v69.js`, `ui-v39.js`, `sterowanie-v86.js`): koń po zsiadaniu idzie za giermkiem, „Zostań” / „Zagwiżdż” (gwizd zawsze, koń dobiega z 3–4 pól), bez energii nie da się go dosiąść. Cios z siodła 8 STA + 10/16/12 energii, czyli 2 ciosy na wypoczętym koniu, więcej z poziomem konia (co 5 trafień). Karmienie od razu, bez limitu.
 v87.2 (`sterowanie-v86.js`): większa martwa strefa joysticka i martwe kliny na skosach.
 v87.1 (`sterowanie-v86.js`): gałka joysticka wychyla się aż na strzałki, duża martwa strefa.
 v87.0 (`kursor-v87.js`): w walce joystick i strzałki przesuwają kursor, duży przycisk robi to, na co pozwala pole (cios, idź, brak opcji), a dotknięcie pola rozwija opcje po łuku. Cały ekran gry ma margines od krawędzi, Opcje stoją w nagłówku zamiast Ekwipunku (ten jest na belce). Do zrobienia: próba na prawdziwym telefonie.
@@ -65,7 +67,6 @@ Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, 
 ### Znane błędy i braki
 
 - Klawisz Z jednocześnie cofa (`init-02.js`) i zmienia przybliżenie (`layout-v38.js`).
-- Obrona w siodle: zapas 3 punktów energii, które Chaber może z niej odzyskać (`horseRegenUsed` w `survival-v37.js`), nigdy się nie odnawia.
 - Szarża jest wyłączona, ale zakładka Chaber nadal pokazuje jej obrażenia i licznik trafionych szarż.
 - Ekran wyboru broni w poziomie nie mieści czterech kolumn.
 - Szum strzechy wychodzi pojedynczymi pikselami poza dach.

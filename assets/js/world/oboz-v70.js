@@ -116,7 +116,7 @@
     if (m.sat >= 3) rady.push(sytosc(m.sat));
     const zje = KARTA.find((id) => id === m.ost && id !== 'strawa' && moznaGotowac(id)) || KARTA.find((id) => id !== 'strawa' && moznaGotowac(id));
     if (!m.last && zje) rady.push(`<div class="rada"><span class="ic">${ikona(zje)}</span><span>Możesz ugotować: <b>${M.R[zje].name}</b>, ${esc(M.R[zje].short)}</span><button class="zw" data-zak="g">Do kuchni</button></div>`);
-    if (pv && h.power + pv.zyski.chaber < h.maxPower && pasza().some((x) => !x.nie) && !Chaber69.stan().zostalo)
+    if (pv && h.power + pv.zyski.chaber < h.maxPower && pasza().some((x) => !x.nie))
       rady.push(`<div class="rada"><span class="ic">${C.miscSVG('fruit')}</span><span>Chaber nie odpocznie do pełna. Możesz go nakarmić.</span><button class="zw" data-zak="c">Nakarm</button></div>`);
     const w = (a, b) => `<div><span>${a}</span><span>${b}</span></div>`;
     const skutki = pv ? `<div class="skutki">${[
@@ -210,7 +210,7 @@
     const z = KARTA.filter((id) => M.R[id].needs && M.R[id].needs[k]).map((id) => `${M.R[id].name} (${M.R[id].needs[k]})${M.zna(id) ? '' : ', nieznany przepis'}`);
     const w = (a, b) => `<li><span>${a}</span><span>${b}</span></li>`;
     return `<div class="glowa"><span class="ic">${C.miscSVG(k)}</span><div><small>Składnik · masz ${n}</small><h3>${ING[k][0]}</h3></div></div>
-      <ul class="lista">${w('Gotujesz z tego', z.join('<br>'))}${w('Skąd wziąć', ING[k][2])}${p ? w('Chaber', `+${p.razem} energii w ${p.godziny} godz.`) : ''}${sur ? w('Na surowo', '+10% życia, najwyżej do połowy') : ''}</ul>
+      <ul class="lista">${w('Gotujesz z tego', z.join('<br>'))}${w('Skąd wziąć', ING[k][2])}${p ? w('Chaber', `+${p.razem} energii od razu`) : ''}${sur ? w('Na surowo', '+10% życia, najwyżej do połowy') : ''}</ul>
       <div class="akc">${sur ? `<button class="zw" data-surowe="${k}" ${n && !przeszkoda() ? '' : 'disabled'}>Przekąś</button>` : ''}${p ? `<button class="zw" data-pasza="${k}" ${p.nie || pelnyKon() ? 'disabled' : ''}>Nakarm Chabra</button>` : ''}<button class="zw" data-zamknij="1">Zamknij</button></div>`;
   }
 
@@ -218,13 +218,11 @@
   const pasza = () => Chaber69.pokarmy().sort((a, b) => b.razem - a.razem);
   const pelnyKon = () => S.p.horse.power >= S.p.horse.maxPower;
   function chaber() {
-    const h = S.p.horse, z = Chaber69.stan(), syty = z.dzis >= z.naDobe;
-    const czas = z.minuty >= 60 ? Math.ceil(z.minuty / 60) + ' godz.' : z.minuty + ' min';
-    const wiersz = (x) => `<div class="wiersz ${x.masz ? '' : 'nie'}"><span class="ic">${C.itemSVG(I.foodItem(x.id, 1))}</span><span><b>${esc(x.nazwa)} ×${x.masz}</b><small>+${x.razem} energii w ${x.godziny} godz.</small>${x.masz && x.nie && !syty ? `<small class="zle">${esc(x.nie)}</small>` : x.masz && z.zostalo && !x.nie && !pelnyKon() ? '<small class="zle">reszta poprzedniej paszy przepadnie</small>' : ''}</span><button class="zw ${x.nie || pelnyKon() ? '' : 'gl2 p'}" data-pasza="${x.id}" ${x.nie || pelnyKon() ? 'disabled' : ''}>${x.masz ? 'Nakarm' : 'Brak'}</button></div>`;
-    return `<div class="kon"><div class="fig">${C.svgFor('chaber', 'full')}</div><div><h3>${esc(h.name || 'Chaber')}</h3><p>Energia <b>${Math.round(h.power)}/${h.maxPower}</b></p>
-      <p>${z.zostalo ? `Z paszy dojdzie jeszcze <b class="dobrze">+${z.zostalo}</b>, najdalej za ${czas}` : 'Teraz nic nie trawi.'}</p><p>Karmienia dziś: <b>${z.dzis} z ${z.naDobe}</b></p></div></div>
-      <section><header><h3>Nakarm</h3><span>${pelnyKon() ? 'pełnia sił' : syty ? 'syty do jutra' : ''}</span></header>${pasza().map(wiersz).join('')}</section>
-      <p class="mala">Sen odnawia Chabrowi 35% energii na godzinę, więc po trzech godzinach jest wypoczęty. Paszę najlepiej dać mu przed drogą albo przy krótkim postoju.</p>`;
+    const h = S.p.horse;
+    const wiersz = (x) => `<div class="wiersz ${x.masz ? '' : 'nie'}"><span class="ic">${C.itemSVG(I.foodItem(x.id, 1))}</span><span><b>${esc(x.nazwa)} ×${x.masz}</b><small>+${x.razem} energii od razu</small>${x.masz && x.nie && !pelnyKon() ? `<small class="zle">${esc(x.nie)}</small>` : ''}</span><button class="zw ${x.nie || pelnyKon() ? '' : 'gl2 p'}" data-pasza="${x.id}" ${x.nie || pelnyKon() ? 'disabled' : ''}>${x.masz ? 'Nakarm' : 'Brak'}</button></div>`;
+    return `<div class="kon"><div class="fig">${C.svgFor('chaber', 'full')}</div><div><h3>${esc(h.name || 'Chaber')}</h3><p>Energia <b>${Math.round(h.power)}/${h.maxPower}</b></p></div></div>
+      <section><header><h3>Nakarm</h3><span>${pelnyKon() ? 'pełnia sił' : ''}</span></header>${pasza().map(wiersz).join('')}</section>
+      <p class="mala">Sen odnawia Chabrowi 35% energii na godzinę, więc po trzech godzinach jest wypoczęty. Pasza dodaje mu sił od razu, więc możesz go nakarmić w każdej chwili poza walką.</p>`;
   }
 
   /* ── Rysowanie okna ────────────────────────────────────────────── */
@@ -235,7 +233,7 @@
     const cz = (k) => o.querySelector(':scope>.' + k), scr = cz('tresc'), top = scr.scrollTop;
     const p = zakladka === 'o' ? podglady() : null, k = p && wybranyTryb(p), h = S.p.horse;
     const ileDan = KARTA.filter((id) => id !== 'strawa' && moznaGotowac(id)).length;
-    const ilePasz = !pelnyKon() && !Chaber69.stan().zostalo ? pasza().filter((x) => !x.nie).length : 0;
+    const ilePasz = !pelnyKon() ? pasza().filter((x) => !x.nie).length : 0;
     cz('tabs40').innerHTML = [['o', 'Odpoczynek', 0], ['g', 'Gotowanie', ileDan], ['c', 'Chaber', ilePasz]]
       .map(([id, n, b]) => `<button class="${id === zakladka ? 'on' : ''}" data-zak="${id}"${id === zakladka ? ' aria-current="page"' : ''}><span>${n}</span>${b ? `<em>${b}</em>` : ''}</button>`).join('');
     let po = {};

@@ -6,7 +6,7 @@
  *  - #act39: duży okrągły medalion głównej akcji, po lewej na łuku trzy okrągłe przyciski, czwarty wpasowany w wycięcie na dole po prawej.
  * Medalion: w walce cios, poza walką to, co jest obok (rozmowa, zbierz, kup, poluj), a gdy nic, „czekaj”.
  * Miejsca (data-m) w walce: na łuku 1 mocny / szarża, 2 zamach, 3 broń podręczna; w wycięciu 4 obrona.
- * Poza walką komendy dla konia: na łuku 1 stęp / galop, 2 gwizd, 3 karmienie; w wycięciu 4 wsiądź / zsiądź.
+ * Poza walką komendy dla konia: na łuku 1 stęp / galop, 2 zostań / zagwiżdż (v88), 3 karmienie; w wycięciu 4 wsiądź / zsiądź.
  * Same przyciski i ich działanie dalej buduje ui-v39.js (renderGrid) i forage-v43.js; tu są tylko rozstawiane.
  * Ładowany po modułach, które zmieniają #act39 w render(). Wygląd: sterowanie-v86.css. */
 (() => {
@@ -213,21 +213,23 @@
     panel('camp');
     document.querySelector('#dialogBody [data-zak="c"]')?.click(); // zakładka „Chaber” w Obozie: wybór pokarmu
   }
-  function konie(jest) {
-    const blisko = Items40.horseNear();
-    if (ikonaB(jest) === 'whistle')
-      grid.append(komenda('mount', 'Wsiądź na Chabra', 'wsiądź', 'Wsiądź [R]\nChaber jest za daleko. Najpierw na niego gwizdnij.'));
-    else
-      grid.append(komenda('whistle', 'Gwizd na Chabra', 'gwizd', 'Gwizd [H]\nPrzywołuje Chabra, gdy jest daleko. Teraz jest przy Tobie.'));
-    const obcy = asMaster();
+  // v88: przy koniu na łuku „Zostań” (koń idzie za Tobą) albo „Zagwiżdż” (koń czeka albo jest daleko), obok karmienie.
+  function konie() {
+    const blisko = Items40.horseNear(), obcy = asMaster();
+    if (!mounted() && !obcy) {
+      if (Kon88.idzie() && blisko)
+        grid.append(komenda('stay', 'Każ Chabrowi zostać', 'zostań', 'Zostań\nChaber czeka w miejscu, a Ty idziesz bez niego. Przywołasz go gwizdem.', Kon88.zostan));
+      else
+        grid.append(komenda('whistle', 'Zagwiżdż na Chabra', 'zagwiżdż', 'Zagwiżdż [H]\nChaber przybiega do Ciebie, także zmęczony, i znów idzie za Tobą.', Kon88.zagwizdz));
+    }
     grid.append(komenda('karm', 'Nakarm Chabra', 'nakarm',
-      'Nakarm\n' + (obcy ? 'Teraz to koń pana Dobromira.' : blisko ? 'Owoce, warzywa i owies oddają Chabrowi energię w drodze. Najwyżej ' + Chaber69.NA_DOBE + ' karmienia na dobę.' : 'Chaber jest za daleko. Gwizdnij na niego.'),
+      'Nakarm\n' + (obcy ? 'Teraz to koń pana Dobromira.' : blisko ? 'Owoce, warzywa i owies od razu dodają Chabrowi energii.' : 'Chaber jest za daleko. Zagwiżdż na niego.'),
       !obcy && blisko ? nakarm : null));
   }
 
   /* ── Rozstawienie ───────────────────────────────────────────────── */
   const ikonaB = (b) => (b.querySelector('use')?.getAttribute('href') || '').replace('#ic-', '');
-  const MIEJSCE = { strong: 1, charge: 1, ride1: 1, ride2: 1, special: 2, whistle: 2, noz: 3, karm: 3, shield: 4, mount: 4, dismount: 4 };
+  const MIEJSCE = { strong: 1, charge: 1, ride1: 1, ride2: 1, special: 2, whistle: 2, stay: 2, noz: 3, karm: 3, shield: 4, mount: 4, dismount: 4 };
   // Kąty na łuku (180° = dokładnie w lewo) zależnie od tego, ile przycisków na nim stoi.
   const KATY = [[], [180], [201, 159], [223, 180, 137]];
   const obokKogos = () => { const a = hero(); return (map().npcs || []).some((n) => Math.abs(n.x - a.x) + Math.abs(n.y - a.y) <= 1); };
@@ -263,7 +265,7 @@
       const jest = akcja.classList.contains('act43') || obokKogos();
       glowny = jest ? akcja : czekaj;
       (jest ? czekaj : akcja)?.remove();
-      konie(kon);
+      konie();
     }
     for (const b of grid.children) { const m = b !== glowny && MIEJSCE[ikonaB(b)]; if (m) b.dataset.m = m; }
     const naLuku = [1, 2, 3].map((m) => grid.querySelector(`[data-m="${m}"]`)).filter(Boolean);
