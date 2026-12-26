@@ -992,7 +992,7 @@ def run():
                     gadaj('forest', 'hunter'); await krok('Zrobisz coś z futra', 'Zakończ'); gadaj('forest', 'hunter'); await krok('Oprawisz mi', 'Dziękuję'); S.minutes += 3 * 1440; gadaj('forest', 'hunter'); await krok('Kaftan gotowy', 'Dziękuję'); gadaj('meadow', 'shepherd'); await krok('Zakończ');
                     w.koniec = S.flags.jama78 + ' ' + S.p.bag.filter((i) => i.kind === 'gear').map((i) => i.uniq || i.base).join(); render();
                     const pr = S.p.bag.find((i) => i.base === 'proca'); S.p.eq.podreczna = pr; S.map = 'forest'; const a = hero(); a.x = 16; a.y = 40; map().enemies = []; const p = Misje78.wolne('forest', 16, 37), e = Misje78.postawWroga('forest', 'proba', 0, p.x, p.y); startCombat([e.id]); w.proca = [S.combat.okazja === 'proba', AkcjeWalki()[0].disabled].join(' '); const h0 = e.hp; Okazja60.pchnij(); await spij(1200); w.proca += ' ' + (e.hp < h0) + ' ' + S.combat.okazjaUzyta; S.combat.active = false;
-                    w.exp = exp() - od[0]; w.slawa = S.slawa.pkt - od[1]; w.ikony = ['czop78', 'os78', 'kolo78', 'futro78', 'kiel78', 'dlug78'].every((q) => Chars39.itemSVG({ kind: 'quest', questId: q }).includes('images/eq/'));
+                    w.exp = exp() - od[0]; w.slawa = S.slawa.pkt - od[1]; w.ikony = ['czop78', 'os78', 'kolo78', 'futro78', 'kiel78', 'dlug78'].every((q) => Chars39.itemSVG({ kind: 'quest', questId: q }).includes('images/drobne/'));
                   } catch (e) { w.BLAD = e.stack.slice(0, 400); }
                   w.zle = zle; closeDialog(); S = JSON.parse(kopia); render();
                   return w;

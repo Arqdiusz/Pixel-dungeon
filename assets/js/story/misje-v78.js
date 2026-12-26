@@ -119,14 +119,6 @@
     return next(...args);
   });
 
-  /* ── Ikony 16×16 (design/misje-wsi/ikony.py) ───────────────────── */
-  const IKONY = { czop78: 'czop', os78: 'os', kolo78: 'kolo', futro78: 'futro', kiel78: 'kiel', dlug78: 'sakiewka', proca: 'proca' };
-  const _itemSVG = Chars39.itemSVG;
-  Chars39.itemSVG = function (it, mode) {
-    const f = it && (it.kind === 'quest' ? IKONY[it.questId] : it.uniq ? IKONY[it.uniq] : it.slot === 'podreczna' ? IKONY[it.base] : null);
-    return f ? `<svg xmlns="http://www.w3.org/2000/svg" class="g61 mat66" viewBox="-1 -1 18 18" aria-hidden="true"><image href="assets/images/eq/${f}.png" width="16" height="16"/></svg>` : _itemSVG.call(this, it, mode);
-  };
-
   // Wróg, który jest zwykłym człowiekiem ze wsi: w walce jego własna twarz z rozmów (TYPES[].portret).
   const _svgFor = Chars39.svgFor;
   Chars39.svgFor = function (ent, mode) {

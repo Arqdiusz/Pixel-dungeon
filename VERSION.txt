@@ -1,3 +1,4 @@
+v89.0 — Nowe ikony drobnych przedmiotów
 v88.3 — Do kupca przy wozie da się podejść i wrócić
 v88.2 — Koń płynnie idzie za giermkiem
 v88.1 — Zmęczony giermek idzie wolniej

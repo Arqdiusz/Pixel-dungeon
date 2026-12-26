@@ -5,6 +5,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v89.0 — Nowe ikony drobnych przedmiotów ✅
+
+**Data:** 2026-12-26
+
+- Materiały, jadło, mikstury, opatrunek, derka i rzeczy z zadań mają nowe ikony z jednego arkusza (`design/ikony-drobne/`). Zastępują rysunki 16×16 i proste SVG.
+- Pliki: `drobne-v90.js` (nowy), `tools/grafiki.py`, `assets/images/drobne/`, `grafiki-v61.js`, `misje-v78.js`.
+
 ## v88.3 — Do kupca przy wozie da się podejść i wrócić ✅
 
 **Data:** 2026-12-25
