@@ -177,3 +177,9 @@ Prolog nic nie traci: „Stare graty” u Gniewosza dalej uczą rozbiórki, tylk
 4. **Skóra surowa** z polowań jako osobna rzecz, wyprawiana u Bartosza. Czy wystarczy, że zwierzę od razu daje ścinki? Rekomendacja: skóra surowa, bo prosiłeś o ikonę surowej skóry i tak jest bardziej życiowo.
 5. **Nazwy**: Strzępy płótna, Ścinki skóry, Złom, Okucia mosiężne, Odłamki stali. Zmienić któreś?
 6. **Kiedy**: po domknięciu prologu? Rekomendacja: tak, prolog najpierw, to jest jeden krok na później.
+
+---
+
+## 9. Uwagi Arka (26.12, do wprowadzenia po zebraniu wszystkich)
+
+1. Ścinki skóry i skóra surowa to jedno: jeden rodzaj skóry, duży skrót. Zwierzę daje od razu ścinki, bez wyprawiania u Bartosza.
