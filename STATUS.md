@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v88.1)
+## Status (v89.0)
+v89.0 (`samouczek-v89.js`, projekt `design/PROLOG-SAMOUCZEK.md`): prolog jako samouczek. Plansze fabuły (czekają na obrazy z Gemini), kółko celu na krawędzi okna gry, zamknięte przejścia do rozmowy z księdzem, pasek Mocy (specjał raz, Moc wraca po pełnym odpoczynku, premia „Wypoczęty”), obóz z gotowaniem i noclegiem po wilkach, napad o świcie z ruchem Zbyszka, krótsze rozmowy i „Pomiń”.
 v88.1 (`travel-v36.js`): przy staminie 1 giermek pieszo idzie o połowę wolniej (krok 2 minuty, wolniejszy ruch i animacja); w siodle i w walce bez zmian.
 v88.0 (`travel-v36.js`, `konie-v81.js`, `combat.js`, `chaber-v69.js`, `ui-v39.js`, `sterowanie-v86.js`): koń po zsiadaniu idzie za giermkiem, „Zostań” / „Zagwiżdż” (gwizd zawsze, koń dobiega z 3–4 pól), bez energii nie da się go dosiąść. Cios z siodła 8 STA + 10/16/12 energii, czyli 2 ciosy na wypoczętym koniu, więcej z poziomem konia (co 5 trafień). Karmienie od razu, bez limitu.
 v87.2 (`sterowanie-v86.js`): większa martwa strefa joysticka i martwe kliny na skosach.
@@ -91,7 +92,7 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 **Fabuła i zadania**
 - Drugie zadania tych samych osób (`design/MISJE-WSI.md`, sekcja 12.3).
 - Rodzina z łaźni: rozkopany grób i wizyty Bogny przy kopcu.
-- Prolog (`design/PROLOG.md`, sekcja 7): okazje „unik” i „dobicie”, szybka podróż od kamieni milowych, plansze krain z `design/kraina-prologu/`.
+- Prolog: obrazy trzech plansz z Gemini (`design/PROLOG-SAMOUCZEK.md`, sekcja 3), potem dopisać numery do `GOTOWE` w `samouczek-v89.js`; trzy pytania Arka (sekcja 5); śledzenie do trzech zadań kółkami; okazje „unik” i „dobicie”, szybka podróż od kamieni milowych (`design/PROLOG.md`, sekcja 7).
 - Ustalenia i kolejność fabuły: `design/ZARYS.md`.
 
 **Grafiki**

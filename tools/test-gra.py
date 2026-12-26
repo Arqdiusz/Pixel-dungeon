@@ -218,6 +218,37 @@ def run():
                 f"Prolog: zasadzka wilków z animacją, „Zamach” w lekcji działa ({zs})",
             )
 
+            # 5a3. Prolog jako samouczek (samouczek-v89.js): plansze, Moc za zamach, obóz z noclegiem, napad o świcie, zamknięte wyjścia
+            sam = frame2.evaluate("""(async () => {
+              const kopia = JSON.stringify(S), w = {}, spij = (ms) => new Promise((r) => setTimeout(r, ms));
+              closeDialog(); start(false); await spij(50);
+              w.plansza = S.scene && S.scene.kind === 'plansza89' && !document.getElementById('plansza89').hidden && S.minutes === 18 * 60;
+              document.querySelector('#plansza89 [data-pomin]').click();
+              w.moc = [S.master.moc, Samouczek89.mocMax(S.master), !!document.querySelector('#bars .moc89')].join(' ');
+              S.scene = null; hero().x = 20; hero().y = 14; spawnWolves(); S.scene = null; closeDialog(); dismountFree(); S.tutorial.forceSpecial = true; render();
+              for (let i = 0; i < 40 && Zasadzka83.trwa(); i++) await spij(100);
+              attack(2); for (let i = 0; i < 50 && busy; i++) await spij(100);
+              w.zamach = S.master.moc + ' ' + map().enemies.filter((e) => e.basior && e.ugryzl).length + ' ' + Prolog60.krwawi(S.master);
+              S.combat.active = false; map().enemies = []; S.prologue.wolvesWon = true; S.prologue.basior = 'jama'; closeDialog();
+              S.scene = { kind: 'wolfVictory', step: 0 }; finishScene();
+              w.oboz = S.prologue.oboz89 + ' ' + $('dialog').open + ' ' + !!document.getElementById('pas89oboz');
+              restAtCamp('nocleg'); w.bezJedzenia = S.prologue.oboz89;
+              w.gotuj = Meals44.cook('rosol', 1) + S.prologue.oboz89;
+              closeDialog(); restAtCamp('nocleg');
+              w.sen = [S.prologue.oboz89, S.scene && S.scene.kind, S.master.moc, S.p.effects.some((e) => e.wyp89), Math.floor((S.minutes % 1440) / 60) >= 6].join(' ');
+              closeDialog(); Samouczek89.zacznijNapad();
+              w.napad = map().enemies.length + ' ' + map().enemies.filter((e) => e.naZbyszka).length + ' ' + S.prologue.swit89;
+              S.combat.active = false; map().enemies = []; S.prologue.oboz89 = 'po'; closeDialog(); S.scene = null;
+              w.cel = JSON.stringify(Samouczek89.cel()) + ' ' + Samouczek89.zamkniete(map().exits[0]);
+              closeDialog(); S = JSON.parse(kopia); busy = false; render();
+              return w;
+            })()""")
+            check(
+                sam == {"plansza": True, "moc": "1 1 true", "zamach": "0 1 true", "oboz": "gotuj true true", "bezJedzenia": "gotuj",
+                        "gotuj": "spij", "sen": "swit swit89 1 true true", "napad": "2 1 obrona", "cel": '{"map":"road1","x":52,"y":17} true'},
+                f"Prolog jako samouczek: plansze, Moc, obóz, napad o świcie, zamknięte wyjścia ({sam})",
+            )
+
             # 5b. Karta Dobromira w prologu i powrót do giermka po jego śmierci (dobromir-v62.js)
             karta = frame2.evaluate(
                 """(async () => {
@@ -768,7 +799,7 @@ def run():
                   const idz = (map, x, y) => { S.map = map; hero().x = x; hero().y = y; hero().mounted = false; };
                   const gada = () => talk(map().npcs.find((n) => T8.KUPCY[n.id]));
                   const klik = async (t) => { for (let i = 0; i < 6; i++) { await new Promise((r) => setTimeout(r, 40)); const b = [...document.querySelectorAll('#dialogBody .choices button, #dialogBody .cv45choices button')].find((x) => x.textContent.includes(t)); if (b) { b.click(); return true; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
-                  const start = (dzien) => { closeDialog(); S.minutes = dzien * 1440 + 480; idz('village', 20, 24); S.trakt68 = { ...(S.trakt68 || {}), stan: null, nast: dzien, nr: 0, pomoc: (S.trakt68 || {}).pomoc || {} }; render(); };
+                  const start = (dzien) => { closeDialog(); S.quest.discovered = true; /* v89: wyjścia ze wsi otwiera rozmowa z księdzem */ S.minutes = dzien * 1440 + 480; idz('village', 20, 24); S.trakt68 = { ...(S.trakt68 || {}), stan: null, nast: dzien, nr: 0, pomoc: (S.trakt68 || {}).pomoc || {} }; render(); };
                   start(20); w.czeka = z().stan + ' ' + S.maps.village.npcs.filter((n) => T8.KUPCY[n.id]).length;
                   idz('village', 10, 4); gada(); w.zgoda = await klik('Pojadę przodem'); closeDialog(); w.jedzie = z().stan;
                   Zadania.sync(S); w.dziennik = S.zadania.trakt68.etap;

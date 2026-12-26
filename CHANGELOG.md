@@ -5,6 +5,23 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v89.0 — Prolog jako samouczek: plansze, cel na mapie, Moc, obóz, napad o świcie 🔧
+
+**Data:** 2026-12-26 · projekt: `design/PROLOG-SAMOUCZEK.md`
+
+- **Plansze fabuły**: dwie na start (trakt, banda Brunona), trzecia po przysiędze (kopiec, droga do Brzezin), z „Pomiń”. Dopóki nie ma obrazów z Gemini (`kadr_prolog_N.png`), pergamin z ramką i tekstem.
+- **Kółko celu**: numer zadania i strzałka na krawędzi okna gry w stronę celu; gdy cel jest w oknie, kółko stoi nad nim. Prolog: polana, wóz kupca, zakręt Brunona; po prologu ksiądz Mateusz.
+- **Zamknięte przejścia**: do rozmowy z księdzem działają tylko wyjścia w stronę celu (szlaban na mapie, jedno zdanie bohatera). W prologu przejście do Kamiennego zakrętu otwiera rozmowa z kupcem.
+- **Moc**: nowy pasek. Umiejętność specjalna (szeroki zamach, cios giermka) kosztuje 1 Moc, maksimum 1. Moc wraca tylko po pełnym odpoczynku (Nocleg albo „Do pełna” od 6 godzin), który daje też premię „Wypoczęty” (+25% maks. staminy do końca następnej walki). Dawna „moc” z liczbami zniknęła; mikstura mocy oddaje Moc.
+- **Posiłek a sen**: czas premii z posiłku stoi w czasie snu.
+- **Wilki**: po zamachu Basior od razu skacze i gryzie (bez uniku), zostaje dwie rundy; opatrunek z sakwy w walce (+5 HP, +8 STA, za turę).
+- **Obóz po wilkach**: Zbyszko gotuje z juków (rosół, mięso i warzywa), potem wymuszony nocleg do świtu, bez napadu w czasie snu; podpowiedzi w oknie Obóz.
+- **Napad o świcie**: dwóch zwiadowców Brunona. Pierwsza runda tylko obrona. Po ruchu Dobromira gracz wybiera ruch Zbyszka (pchnięcie albo zasłona); Zbyszko nie spada poniżej 1 HP.
+- **Krótsze rozmowy**: lekcje, wilki, wóz, Brunon i przysięga skrócone; prolog zaczyna się o 18:00. W każdej dłuższej rozmowie przycisk „Pomiń”.
+- Kod: `story/samouczek-v89.js`, `css/samouczek-v89.css`, zmiany w `story.js`, `prolog-v60.js`, `dialog-v45.js`, `meals-v44.js`, `oboz-v70.js`, `world-1.js`, zmienne `--moc89`, `--cel89-…`, `--pl89-…`, `--pas89-…` w `theme.css`. Test: nowe sprawdzenie w `tools/test-gra.py`.
+
+---
+
 ## v88.1 — Zmęczony giermek idzie wolniej ✅
 
 **Data:** 2026-12-25

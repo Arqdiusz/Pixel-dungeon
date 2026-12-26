@@ -1,3 +1,4 @@
+v89.0 — Prolog jako samouczek: plansze, cel na mapie, Moc, obóz, napad o świcie
 v88.1 — Zmęczony giermek idzie wolniej
 v88.0 — Koń idzie za giermkiem, dwa ciosy z siodła
 v87.2 — Joystick z większą martwą strefą i klinami

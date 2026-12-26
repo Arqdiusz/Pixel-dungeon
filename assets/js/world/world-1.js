@@ -759,7 +759,7 @@ const TRYBY_ODPOCZYNKU = {
 const TRYBY_DAWNE = { short: 'postoj', full: 'pelna' };
 
 function restAtCamp(mode = 'postoj') {
-  if (!canAct() || fighting() || !S.prologue.done || S.campSession) return;
+  if (!canAct() || fighting() || (!S.prologue.done && !window.Samouczek89?.obozWolny()) || S.campSession) return;
   mode = TRYBY_DAWNE[mode] || mode;
   let tryb = TRYBY_ODPOCZYNKU[mode];
   if (!tryb) return;

@@ -67,7 +67,7 @@ Imię giermka w dymkach: **Zbyszko**.
 ### Scena 3: obóz
 Otwiera się zwykłe okno Obóz z dwoma krokami samouczka.
 1. Zakładka **Gotowanie**, pas: „Zbyszko gotuje. W jukach starczy na jedną potrawę. Wybierz ją i ugotuj.” W jukach: 2 mięsa i 3 warzywa, a przepis na rosół myśliwski Dobromir zna (dostaje go giermek). Inne potrawy z tych składników też można.
-2. Zakładka **Odpoczynek**, pas: „Dobromir: «Śpimy do świtu.» Pełny odpoczynek odnawia Moc i daje premię Wypoczęty.” W samouczku działa tylko Nocleg; trwa do 5:00.
+2. Zakładka **Odpoczynek**, pas: „Dobromir: «Śpimy do świtu.» Pełny odpoczynek odnawia Moc i daje premię Wypoczęty.” W samouczku działa tylko Nocleg; trwa do świtu (ok. 6:00).
 - Po przebudzeniu drobny druk: „Moc odnowiona. Wypoczęty: +25% maks. staminy do końca następnej walki. Premia z posiłku liczy się od teraz.”
 
 ### Scena 4: napad o świcie
@@ -135,7 +135,7 @@ Scene: a dark forest edge beside the same road. Brunon the Iron stands half hidd
 Scene: an old oak tree by a road bend at dusk. Under the oak a fresh earth burial mound with a simple wooden cross and a knight's sword laid on it. Zbyszko, alone, sits on the dapple-grey warhorse Chaber, holding a closed leather-bound book against his chest, turning his head back toward the grave. Far away on the right, a small village with a wooden church tower. Calm, sad, evening sky in soft pink and blue.
 ```
 
-Pliki wrzuć do `design/prolog-plansze/` (PNG albo JPG, najlepiej ok. 1024×1280). Gra bierze je z `assets/images/prolog/`; dopóki ich nie ma, rysuje zastępczy pergamin z ramką i tekstem planszy.
+Pliki wrzuć do `design/prolog-plansze/` (PNG albo JPG, najlepiej ok. 1024×1280). Gra bierze je z `assets/images/prolog/kadr_prolog_N.png`, gdy numer planszy jest na liście `GOTOWE` w `samouczek-v89.js` (bez listy przeglądarka zgłaszałaby błąd przy brakującym pliku). Dopóki ich nie ma, rysuje zastępczy pergamin z ramką i tekstem planszy.
 
 ## 4. Kod (v89)
 

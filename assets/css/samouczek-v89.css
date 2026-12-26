@@ -1,0 +1,47 @@
+/* samouczek-v89.css — plansze fabuły, kółko celu, pas podpowiedzi, ruch Zbyszka, podpowiedź w oknie Obóz.
+   Kolory tylko ze zmiennych theme.css (--moc89, --cel89-…, --pl89-…, --pas89-…). */
+
+/* Kółko celu z numerem zadania i strzałką */
+#cel89{position:absolute;left:0;top:0;width:48px;height:48px;pointer-events:none;z-index:6;will-change:transform}
+#cel89 svg{width:48px;height:48px;overflow:visible;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+#cel89 circle{fill:var(--cel89-tlo);stroke:var(--cel89-obrys);stroke-width:2.5}
+#cel89 text{fill:var(--cel89-tx);font:700 13px/1 var(--body,system-ui)}
+#cel89 .str path{fill:var(--cel89-strz);stroke:var(--cel89-obrys);stroke-width:1.5;stroke-linejoin:round}
+#cel89.nad .str{display:none}
+#cel89.nad svg{animation:cel89skok 1.2s ease-in-out infinite}
+@keyframes cel89skok{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){#cel89.nad svg{animation:none}}
+
+/* Pas podpowiedzi samouczka nad planszą */
+#pas89{position:absolute;left:8px;right:58px;bottom:8px;z-index:7;padding:6px 10px;border:1px solid var(--pas89-ln);border-radius:4px;background:var(--pas89-tlo);color:var(--pas89-tx);font:600 12.5px/1.35 var(--body,system-ui);pointer-events:none}
+
+/* Ruch Zbyszka w napadzie o świcie */
+#ruch89{position:absolute;left:50%;top:50%;transform:translate(-50%,10px);z-index:8;min-width:230px;max-width:calc(100% - 16px);padding:8px 10px 10px;border:1px solid var(--pas89-ln);border-radius:6px;background:var(--pas89-tlo);color:var(--pas89-tx);text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+#ruch89>b{display:block;font:700 14px/1.2 var(--body,system-ui)}
+#ruch89>small{display:block;margin:2px 0 7px;font:600 12px/1.2 var(--body,system-ui);color:var(--pas89-tx)}
+#ruch89>div{display:flex;gap:8px;justify-content:center}
+#ruch89 button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 8px}
+#ruch89 button small{font-size:11.5px;font-weight:600;color:var(--pas89-tx)!important;opacity:1!important}
+
+/* Podpowiedź w oknie Obóz */
+#pas89oboz{margin:0 60px 6px 12px;padding:6px 10px;border:1px solid var(--pas89-ln);border-radius:4px;background:var(--pas89-tlo);color:var(--pas89-tx);font:600 12.5px/1.35 var(--body,system-ui)}
+
+/* Plansze fabuły: pergamin z czerwoną ramą, jak miniatura z rękopisu */
+#plansza89{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;background:var(--pl89-cien)}
+#plansza89[hidden]{display:none}
+.pl89karta{width:min(400px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:4px;background:linear-gradient(var(--pl89-perg),var(--pl89-perg2));color:var(--pl89-tx);box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.pl89rama{padding:6px;background:var(--pl89-rama);border-radius:2px}
+.pl89obraz{position:relative;aspect-ratio:4/5;max-height:56vh;margin:auto;display:flex;align-items:center;justify-content:center;overflow:hidden;background:repeating-linear-gradient(135deg,var(--pl89-perg) 0 10px,var(--pl89-perg2) 10px 20px);outline:2px dotted var(--pl89-zloto);outline-offset:-4px}
+.pl89obraz.jest{background:none;outline:0}
+.pl89obraz img{width:100%;height:100%;object-fit:cover;display:block}
+.pl89inicjal{font:700 96px/1 Georgia,'Times New Roman',serif;color:var(--pl89-rama);text-shadow:2px 2px 0 var(--pl89-zloto)}
+.pl89tekst{margin:0;font:17px/1.4 Georgia,'Times New Roman',serif;text-align:center}
+.pl89nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pl89nav span{font:12px/1 var(--body,system-ui);opacity:.7}
+.pl89nav button{min-width:96px}
+@media (orientation:landscape) and (max-height:520px){
+  .pl89karta{width:min(720px,100%);display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;align-items:center}
+  .pl89rama{grid-row:1/3}
+  .pl89obraz{height:calc(100vh - 70px);max-height:none}
+}
+dialog#dialog.cv45 button.cv45skip{font-size:13px;opacity:.85}
