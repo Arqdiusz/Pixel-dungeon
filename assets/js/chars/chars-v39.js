@@ -232,7 +232,7 @@
     },
     mateusz: {
       name: 'Ksiądz Mateusz',
-      note: 'Proboszcz z Brzezin. Starszy, chudy w barkach, z łagodną twarzą i tonsurą. Sutanna ze stułą, w dłoni księga.',
+      note: 'Proboszcz z Brzeziny. Starszy, chudy w barkach, z łagodną twarzą i tonsurą. Sutanna ze stułą, w dłoni księga.',
       body: {
         sw: 36,
         w: 22,

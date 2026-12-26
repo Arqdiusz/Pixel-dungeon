@@ -7,9 +7,9 @@
  *    (nie niżej niż 40). Zastępuje bełt przed napadem Brunona (world-1.js, story.js).
  * 3. Kupiec Wojciech przy rozbitym wozie (scena traveller w story.js). Od v84 scena nie zaczyna się sama: kupiec ma znacznik
  *    nad głową, nad wozem unosi się dym (woz-v78.js), a rozmowę zaczyna gracz. Za mostkiem jedna linijka w dzienniku zwraca uwagę
- *    na wóz (S.prologue.wozHint). Po pomocy kupiec zostaje przy wozie i sprząta, do Brzezin dociera po prologu.
+ *    na wóz (S.prologue.wozHint). Po pomocy kupiec zostaje przy wozie i sprząta, do Brzeziny dociera po prologu.
  *    Pomoc: ukryta flaga S.flags.kupiec60 = 1,
- *    w Brzezinach kupiec poznaje giermka i sprzedaje taniej (Prolog60.cena, rodzina-v50.js, przyslugi-v54.js).
+ *    w Brzezinie kupiec poznaje giermka i sprzedaje taniej (Prolog60.cena, rodzina-v50.js, przyslugi-v54.js).
  *    S.flags.kupiecPoznal60 = 1 po pierwszej rozmowie we wsi. */
 (() => {
   const BASIOR = TYPES.push({
@@ -125,7 +125,7 @@
   function tekstKupca(st) {
     const k = st.flags && st.flags.kupiec60;
     if (!st.prologue.traveller) return 'Koło, oś, skrzynie… Wszystko do niczego.';
-    return k === 1 ? 'Najpierw pozbieram, co się da. Potem do Brzezin, tam mnie znajdziecie.' : 'Jedźcie, jedźcie. Jakoś sobie poradzę.';
+    return k === 1 ? 'Najpierw pozbieram, co się da. Potem do Brzeziny, tam mnie znajdziecie.' : 'Jedźcie, jedźcie. Jakoś sobie poradzę.';
   }
   if (window.Ruch59) Ruch59.AKTYWNI.wojciech60 = [/Wojciech/, false]; // znacznik: zielony, dopóki nie zagadasz
   // Rozmowa z kupcem na trakcie otwiera scenę wozu (zamiast kroku za mostkiem).
@@ -178,7 +178,7 @@
     if (w && w.x === 52 && w.y === 17 && st.prologue && !st.prologue.done) { w.x = WOZ.x; w.y = WOZ.y; w.home = { ...WOZ }; }
     return r;
   });
-  // Po pożegnaniu mistrza kupca już nie ma na trakcie (dotarł do Brzezin pieszo, wóz znów leży: woz-v78.js).
+  // Po pożegnaniu mistrza kupca już nie ma na trakcie (dotarł do Brzeziny pieszo, wóz znów leży: woz-v78.js).
   Hooks.wrap('applyFarewell', function (next, ...args) {
     const r = next(...args);
     kupiecNaTrakcie(S);
@@ -195,7 +195,7 @@
     return r;
   });
 
-  /* ── Kupiec w Brzezinach: konsekwencja ────────────────────────── */
+  /* ── Kupiec w Brzezinie: konsekwencja ────────────────────────── */
   function cena(n) {
     const c = S && S.flags && S.flags.kupiec60 === 1 && S.flags.kupiecPoznal60 ? Math.max(1, Math.round(n * ZNIZKA)) : n, w = Woz78.ceny();
     return w === 1 ? c : Math.max(1, w > 1 ? Math.ceil(c * w) : Math.floor(c * w)); // zapłata za wóz (woz-v78.js): co najmniej moneta różnicy
@@ -324,7 +324,7 @@
         log((fighting() ? '' : 'Dobromir zaciska płótno nad raną. ') + 'Krwawienie ustało. +' + OPATRUNEK_HP + ' HP, +' + OPATRUNEK_STA + ' STA.', 'heal');
         if (etap() && etap() !== 'zrobione') {
           S.prologue.opatrunek = 'zrobione';
-          log('Pan Dobromir: „Starczy. Na resztę przyjdzie czas w Brzezinach.”', 'scene');
+          log('Pan Dobromir: „Starczy. Na resztę przyjdzie czas w Brzezinie.”', 'scene');
         }
       } else log('Zaciskasz płótno nad raną. Krwawienie ustało. +' + OPATRUNEK_HP + ' HP.', 'heal');
       return '';

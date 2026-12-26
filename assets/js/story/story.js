@@ -135,7 +135,7 @@ function resumeScene() {
       d = open(
         {
           intro: 'Mistrz i uczeń',
-          skip: 'Start w Brzezinach',
+          skip: 'Start w Brzezinie',
           traveller: 'Wóz na poboczu',
           wolfAmbush: 'Lekcja walki pieszej',
           wolfVictory: 'Po walce',
@@ -152,13 +152,13 @@ function resumeScene() {
       if (sc.step === 0) {
         if (sc.kind === 'intro') {
           // v89: krótko (design/PROLOG-SAMOUCZEK.md, scena 1)
-          say(d, 'Zbyszko', -1, 'Panie, po co nam właściwie te Brzeziny?');
+          say(d, 'Zbyszko', -1, 'Panie, po co nam właściwie ta Brzezina?');
           say(d, 'Pan Dobromir', 10, 'Zobaczysz, jak dojedziemy. Na razie ci wystarczy.');
           say(d, 'Pan Dobromir', 10, 'Trzy tygodnie pytasz o to samo. Powiedz lepiej, co zapamiętałeś z moich nauk. Co ważniejsze w marszu?', 'kpina');
         } else
           para(
             d,
-            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, sztylet, hełm i zbroja jadą w jukach. Tarczę zabrał Brunon, kiedy uciekał ranny. Juczny koń spłoszył się w walce i uciekł ze wszystkimi zapasami. Docierasz do Brzezin. Przydziel dwie lekcje.',
+            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, sztylet, hełm i zbroja jadą w jukach. Tarczę zabrał Brunon, kiedy uciekał ranny. Juczny koń spłoszył się w walce i uciekł ze wszystkimi zapasami. Docierasz do Brzeziny. Przydziel dwie lekcje.',
           );
         choices(d, [
           {
@@ -275,7 +275,7 @@ function resumeScene() {
         say(d, 'Pan Dobromir', 10, 'Klęknij jako giermek. Powstań jako rycerz.', 'bol');
         say(d, 'Pan Dobromir', 10, 'Weź księgę i moje rzeczy. Tarczę odbierz mu kiedyś.', 'bol');
         say(d, 'Pan Dobromir', 10, 'Jechałem przeprosić. Mam w tych stronach dzieci. Ich imiona są w księdze.', 'bol');
-        say(d, 'Pan Dobromir', 10, 'Naucz się liter. W Brzezinach jest ksiądz.', 'bol');
+        say(d, 'Pan Dobromir', 10, 'Naucz się liter. W Brzezinie jest ksiądz.', 'bol');
         choices(d, [
           {
             text: 'Przyrzekam.',
@@ -377,7 +377,7 @@ function addBag(i) {
 
 function resolveTraveller(help) {
   if (help && S.p.sta < 10) return;
-  // v60: pomoc kosztuje giermka; nagroda za nią (zniżka u kupca w Brzezinach) jest ukryta do pierwszej rozmowy we wsi.
+  // v60: pomoc kosztuje giermka; nagroda za nią (zniżka u kupca w Brzezinie) jest ukryta do pierwszej rozmowy we wsi.
   S.flags.kupiec60 = help ? 1 : 0;
   if (help) {
     S.p.sta -= 10;
@@ -389,8 +389,8 @@ function resolveTraveller(help) {
   S.outcome = {
     title: 'Wóz kupca',
     story: help
-      ? 'Podważasz wóz drągiem, kupiec ciągnie za lejce. Wóz staje na kołach, ale skrzynie dalej leżą w błocie, a płótno wisi w strzępach. Kupiec dziękuje: „Niech wam Bóg wynagrodzi. Pozbieram ten bałagan, załatam, co się da, i dopiero ruszę do Brzezin. Tam mnie znajdziecie.” Na koniec wciska ci do ręki flaszkę.'
-      : 'Dobromir mówi, że do Brzezin niedaleko i że ktoś po kupca wróci. Kupiec spluwa w błoto i zaczyna sam zbierać skrzynie.',
+      ? 'Podważasz wóz drągiem, kupiec ciągnie za lejce. Wóz staje na kołach, ale skrzynie dalej leżą w błocie, a płótno wisi w strzępach. Kupiec dziękuje: „Niech wam Bóg wynagrodzi. Pozbieram ten bałagan, załatam, co się da, i dopiero ruszę do Brzeziny. Tam mnie znajdziecie.” Na koniec wciska ci do ręki flaszkę.'
+      : 'Dobromir mówi, że do Brzeziny niedaleko i że ktoś po kupca wróci. Kupiec spluwa w błoto i zaczyna sam zbierać skrzynie.',
     changes: [help ? 'Koszt: 10 STA i 20 minut. Dostajesz miksturę staminy.' : 'Koszt: brak.'],
   };
   log(help ? 'Pomagasz postawić wóz Kupca Wojciecha.' : 'Jedziecie dalej bez kupca.');
@@ -486,7 +486,7 @@ function completeQuest() {
   S.p.power = total('power', S.p);
   let b = S.p.bag.find((i) => i.questId === 'book');
   if (b) b.read = true;
-  addBag(potion('power', 2));
+  if (window.Pas53 && Pas53.daj) Pas53.daj(); else addBag(potion('power', 1)); // v89: jedna mikstura mocy przy pasie
   log('ZADANIE ukończone: kielich zwrócony do kościoła. Krótki zamach odblokowany.', 'heal');
   history = [];
   pending = null;
@@ -500,7 +500,7 @@ function completeQuest() {
   );
   para(
     d,
-    'Zamach pieszy: 2 pola, siła do siła+3 obrażeń, Koszt: 12 STA i 8 mocy. Nagroda: 80 EXP i dwie mikstury mocy.' +
+    'Zamach pieszy: 2 pola, siła do siła+3 obrażeń, Koszt: 12 STA i 1 Moc. Nagroda: 80 EXP i mikstura mocy przy pasie (+1 Moc).' +
       (S.p.level > poziom ? ' Awans na poziom ' + S.p.level + ' i punkt rozwoju.' : '') +
       ' W siodle ten atak jest niedostępny.',
     'numeric',
@@ -533,7 +533,7 @@ function priestDialog() {
     choices(d, [
       {
         text: 'Oddaj kielich i poproś o naukę.',
-        meta: 'Koszt: kielich. Nagroda: piesza umiejętność, awans, mikstury mocy.',
+        meta: 'Koszt: kielich. Nagroda: piesza umiejętność, awans, mikstura mocy.',
         fn: completeQuest,
       },
       { text: 'Wrócę później.', meta: 'Koszt: brak.', fn: closeDialog },

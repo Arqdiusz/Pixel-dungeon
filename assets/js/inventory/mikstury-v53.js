@@ -13,10 +13,10 @@
   const LYKI = [1, 2, 2], GAIN = { hp: [12, 16, 22], sta: [14, 18, 25] };
   const TURY = [3, 4, 5], BOOST = { str: [2, 3, 4], stam: [6, 9, 12], parry: [8, 12, 16] };
   const CENA = { flaszka: [0, 15, 35], boost: [20, 40, 70] };
-  const NAZWA = { hp: 'Flaszka życia', sta: 'Flaszka staminy', str: 'Wywar siły', stam: 'Wywar wytrwałości', parry: 'Wywar skupienia' };
+  const NAZWA = { moc: 'Mikstura mocy', hp: 'Flaszka życia', sta: 'Flaszka staminy', str: 'Wywar siły', stam: 'Wywar wytrwałości', parry: 'Wywar skupienia' };
   const JAK = { f: ['zwykła', 'dobra', 'mistrzowska'], m: ['zwykły', 'dobry', 'mistrzowski'] };
-  const jak = (k, q) => JAK[k === 'hp' || k === 'sta' ? 'f' : 'm'][q];
-  const KOL = { hp: null, sta: null, str: '--mik-sila', stam: '--mik-wytrw', parry: '--mik-skup' };
+  const jak = (k, q) => (k === 'moc' ? 'jedna' : JAK[k === 'hp' || k === 'sta' ? 'f' : 'm'][q]);
+  const KOL = { moc: '--moc89', hp: null, sta: null, str: '--mik-sila', stam: '--mik-wytrw', parry: '--mik-skup' };
   // Odmiana: 1 łyk, 2–4 łyki, 5+ łyków (tak samo tura/tury/tur).
   const odm = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
   const lyk = n => n + ' ' + odm(n, 'łyk', 'łyki', 'łyków'), tur = n => n + ' ' + odm(n, 'turę', 'tury', 'tur');
@@ -30,7 +30,8 @@
     return p.pas53;
   }
   const jestTrzecia = () => I.miejscaPasa(hero().eq.armor).flaszki > 2;
-  const sloty = () => { const z = P(), o = [['hp', z.hp], ['sta', z.sta]]; if (z.boost && jestTrzecia()) o.push([z.boost.k, z.boost]); return o; };
+  const sloty = () => { const z = P(), o = [['hp', z.hp], ['sta', z.sta]]; if (z.moc) o.push(['moc', z.moc]); // v89: jedna mikstura mocy przy pasie, +1 Moc
+    if (z.boost && jestTrzecia()) o.push([z.boost.k, z.boost]); return o; };
   const lykow = () => sloty().reduce((n, [, f]) => n + f.l, 0);
   const wzm = (a = hero()) => (a.effects || []).find(e => e.boost53 && e.turns > 0);
   function napelnij(pelne) {
@@ -44,6 +45,7 @@
   /* ── Picie z pasa ──────────────────────────────────────────────── */
   function pij(k) {
     if (!active() || busy || tutorialLock()) return 'Teraz nie możesz.';
+    if (k === 'moc') return pijMoc();
     const z = P(), boost = !(k === 'hp' || k === 'sta'), f = boost ? (jestTrzecia() && z.boost && z.boost.k === k ? z.boost : null) : z[k];
     if (!f || f.l <= 0) return 'Flaszka jest pusta. Napełnisz ją snem w obozie.';
     const a = hero(), fight = fighting();
@@ -72,6 +74,21 @@
     return '';
   }
 
+  // v89: mikstura mocy przy pasie: jedna, oddaje 1 punkt Mocy (samouczek-v89.js), sen jej nie napełnia.
+  function pijMoc() {
+    if (!active() || busy || tutorialLock()) return 'Teraz nie możesz.';
+    const z = P(), a = hero(), fight = fighting(), mx = window.Samouczek89 ? Samouczek89.mocMax(a) : 1;
+    if (!z.moc || z.moc.l <= 0) return 'Mikstura mocy wypita. Następną kupisz u Marty.';
+    if (fight && S.combat.lyk53 === S.combat.round) return 'W tej turze już piłeś. Jeden łyk z pasa na turę.';
+    if ((a.moc || 0) >= mx) return 'Moc pełna, mikstura zostaje przy pasie.';
+    a.moc = Math.min(mx, (a.moc || 0) + 1);
+    z.moc.l = 0;
+    if (fight) S.combat.lyk53 = S.combat.round;
+    log('Mikstura mocy: +1 Moc (' + a.moc + '/' + mx + ').' + (fight ? ' Łyk z pasa nie kosztuje tury.' : ''), 'heal');
+    save(); render();
+    return '';
+  }
+
   /* ── Items40: pas zamiast listy mikstur ────────────────────────── */
   const _drink = I.drink;
   I.drink = function (src, j) { if (src === 'belt') return pij(j); return _drink(src, j); };
@@ -87,7 +104,8 @@
     if (src === 'juki') { const w = I.jukiAccess(); if (w) return w; }
     const list = src === 'juki' ? I.jukiList() : S.p.bag, it = list[n];
     if (!it || it.kind !== 'potion') return 'Tylko mikstury.';
-    if (it.potion !== 'hp' && it.potion !== 'sta') return 'Miksturę mocy pije się tylko z sakwy.';
+    if (it.potion === 'power') { const z = P(); if (z.moc && z.moc.l) return 'Przy pasie jest już mikstura mocy.'; z.moc = { q: 0, l: 1 }; if (--it.qty <= 0) list.splice(n, 1); log('Mikstura mocy przy pasie.', 'heal'); save(); return ''; }
+    if (it.potion !== 'hp' && it.potion !== 'sta') return 'Tylko mikstury.';
     const f = P()[it.potion];
     if (f.l >= maxL(it.potion, f.q)) return NAZWA[it.potion] + ' jest pełna.';
     f.l++; if (--it.qty <= 0) list.splice(n, 1);
@@ -114,17 +132,17 @@
     const svg = window.Chars39 ? Chars39.potionSVG(k === 'sta' ? 'sta' : 'hp') : '';
     return KOL[k] ? svg.replace(/fill="#c0473b"/, 'fill="' + Kolor(KOL[k]) + '"') : svg;
   }
-  const dzialanie = (k, q) => k === 'hp' ? '+' + GAIN.hp[q] + ' życia' : k === 'sta' ? '+' + GAIN.sta[q] + ' staminy' : '+' + BOOST[k][q] + (k === 'parry' ? '%' : '') + ' ' + OPIS(k) + ', ' + tur(TURY[q]);
+  const dzialanie = (k, q) => k === 'moc' ? '+1 Mocy' : k === 'hp' ? '+' + GAIN.hp[q] + ' życia' : k === 'sta' ? '+' + GAIN.sta[q] + ' staminy' : '+' + BOOST[k][q] + (k === 'parry' ? '%' : '') + ' ' + OPIS(k) + ', ' + tur(TURY[q]);
   function przyciski(walka) {
     return sloty().map(([k, f]) => {
-      const m = maxL(k, f.q), boost = !(k === 'hp' || k === 'sta');
+      const m = maxL(k, f.q), boost = !(k === 'hp' || k === 'sta' || k === 'moc');
       const off = f.l <= 0 || (boost && (!walka || wzm())) || (walka && S.combat.lyk53 === S.combat.round);
       return `<button data-k="${k}"${off ? ' disabled' : ''} aria-label="Wypij: ${esc(NAZWA[k])}, ${f.l} z ${lyk(m)}"><span class="flask39" style="width:34px;height:36px">${ikona(k)}</span><b>${dzialanie(k, f.q)}</b><small>${esc(NAZWA[k])} (${jak(k, f.q)}) · ${f.l}/${m}</small></button>`;
     }).join('');
   }
   const podpowiedz = () => 'Łyk z pasa w walce nie kosztuje tury, najwyżej jeden na turę. Sen w obozie napełnia flaszki, krótki obóz dodaje łyk. ' + (!jestTrzecia() ? 'Trzecia flaszka, na wywar wzmacniający, zmieści się przy zbroi na tors od poziomu 2.' : P().boost ? 'Wzmocnienie działa tylko w walce, jedno naraz.' : 'Miejsce na wzmocnienie jest puste: wywary sprzedaje Marta.') + ' Miksturą z sakwy dolejesz łyk poza walką („Do pasa”).';
   // v61.1: sekcja „Przy pasie” w Ekwipunku: flaszki | talizmany; miejsca zamknięte mają kłódkę i poziom zbroi. Dotknięcie flaszki otwiera kartę z „Wypij”.
-  const PODPIS = { hp: 'Życie', sta: 'Stamina', str: 'Siła', stam: 'Wytrwał.', parry: 'Skupienie' };
+  const PODPIS = { moc: 'Moc', hp: 'Życie', sta: 'Stamina', str: 'Siła', stam: 'Wytrwał.', parry: 'Skupienie' };
   function kartaFlaszki(k) {
     const f = k ? sloty().find(([n]) => n === k)[1] : null, m = f && maxL(k, f.q);
     const box = Card39.show((f ? `<div class="ic40Head"><div class="ic40Icon">${ikona(k)}</div><div class="ic40Name"><span class="c39Kicker">Flaszka przy pasie</span><h3 class="c39Title">${esc(NAZWA[k])}</h3><p class="c39Sub">${jak(k, f.q)} · ${f.l} z ${lyk(m)}</p></div></div><div class="chips40"><span class="ch40">${dzialanie(k, f.q)}</span></div>`
@@ -157,7 +175,7 @@
     sec.querySelectorAll('[data-zamek]').forEach(b => b.onclick = () => kartaZamka(+b.dataset.zamek));
     sec.querySelectorAll('[data-flaszka]').forEach(b => b.onclick = () => kartaFlaszki(b.dataset.flaszka));
   }
-  window.Pas53 = { pokaz: pokazPas, brak };
+  window.Pas53 = { pokaz: pokazPas, brak, daj: () => { const z = P(); z.moc = { q: 0, l: 1 }; } };
 
   function dymek() {
     const pop = document.getElementById('pot39'); if (!pop) return;

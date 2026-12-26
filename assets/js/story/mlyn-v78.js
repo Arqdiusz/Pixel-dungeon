@@ -151,7 +151,7 @@
     },
   };
   Zadania.DEF.owies78 = {
-    tytul: 'Owies dla Chabra', kto: 'Wojtek, stajenny', gdzie: 'Brzeziny', slawa: 0, etap: flaga('owies78'),
+    tytul: 'Owies dla Chabra', kto: 'Wojtek, stajenny', gdzie: 'Brzezina', slawa: 0, etap: flaga('owies78'),
     etapy: {
       przynies: { t: 'Przynieś Wojtkowi trzy porcje owsa. Kupisz go w młynie.', wpis: 'Wojtek chce oporządzić Chabra, ale potrzebuje worka owsa.', znak: 'village' },
       koniec: { t: 'Chaber ma nowe siły: +2 do największej energii.', wpis: 'Wojtek poprawił Chabrowi podkowy.', koniec: true },

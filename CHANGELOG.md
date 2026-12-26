@@ -5,20 +5,23 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v89.0 — Prolog jako samouczek: plansze, cel na mapie, Moc, obóz, napad o świcie 🔧
+## v89.0 — Prolog jako samouczek: plansze, cel, szlabany, Moc, obóz i napad w nocy 🔧
 
 **Data:** 2026-12-26 · projekt: `design/PROLOG-SAMOUCZEK.md`
 
-- **Plansze fabuły**: dwie na start (bohaterowie trzy tygodnie w drodze, cel: Brzeziny), trzecia po przysiędze (kopiec, droga do Brzezin), z „Pomiń”. Dopóki nie ma obrazów z Gemini (`kadr_prolog_N.png`), pergamin z ramką i tekstem.
-- **Kółko celu**: numer zadania i strzałka na krawędzi okna gry w stronę celu; gdy cel jest w oknie, kółko stoi nad nim. Prolog: polana, wóz kupca, zakręt Brunona; po prologu ksiądz Mateusz.
-- **Swoboda ruchu**: ciekawe miejsca odkrywa się po drodze („Odkryto: Jama wilków”, znacznik na mapie). Kto przez 35 kroków nie zbliża się do celu, słyszy Zbyszka: „Panie, powinniśmy wrócić na trakt i udać się do Brzezin!”.
-- **Moc**: nowy pasek. Umiejętność specjalna (szeroki zamach, cios giermka) kosztuje 1 Moc, maksimum 1. Moc wraca tylko po pełnym odpoczynku (Nocleg albo „Do pełna” od 6 godzin), który daje też premię „Wypoczęty” (+25% maks. staminy przez 12 godzin). Dawna „moc” z liczbami zniknęła; mikstura mocy oddaje Moc.
+- **Plansze fabuły**: dwie na start (bohaterowie trzy tygodnie w drodze, cel: Brzezina), trzecia po przysiędze (kopiec, droga do Brzeziny), z „Pomiń”. Dopóki nie ma obrazów z Gemini (`kadr_prolog_N.png`), pergamin z ramką i tekstem.
+- **Wieś nazywa się Brzezina** (dawniej Brzeziny), z odmianą: do Brzeziny, w Brzezinie. Stare zapisy dostają nową nazwę wsi i podpisy przejść.
+- **Kółko celu**: numer zadania i strzałka na krawędzi okna gry w stronę celu; gdy cel jest w oknie, kółko stoi nad nim. Prolog: polana, wóz kupca (przy drodze za mostkiem), zakręt Brunona; po prologu ksiądz Mateusz.
+- **Szlabany**: do rozmowy z księdzem w Brzezinie przejścia, które nie prowadzą do celu, zamyka biało-czerwony szlaban (nowy rysunek w `przejscia-v85.js`). Po krainie chodzi się swobodnie; ciekawe miejsca odkrywa się po drodze („Odkryto: Jama wilków”, znacznik na mapie). Kto przez 35 kroków nie zbliża się do celu, słyszy monit od tego, kim idzie: Dobromira w prologu, potem Zbyszka.
+- **Moc**: nowy pasek. Umiejętność specjalna kosztuje 1 Moc, maksimum 1. Moc wraca po pełnym odpoczynku (Nocleg albo „Do pełna” od 6 godzin), który daje też premię „Wypoczęty” (+25% maks. staminy przez 12 godzin). Dawna „moc” z liczbami zniknęła.
+- **Mikstura mocy**: jedna, przy pasie (czwarta flaszka „Moc”), oddaje 1 Moc, łyk w walce bez tury. Dostaje się ją od księdza za kielich (zamiast dwóch mikstur w sakwie); mikstura mocy z łupu trafia do pasa przez „Do pasa”, gdy miejsce jest puste.
 - **Posiłek a sen**: czas premii z posiłku stoi w czasie snu.
-- **Wilki**: po zamachu Basior od razu skacze i gryzie (bez uniku), zostaje dwie rundy; opatrunek z sakwy w walce (+5 HP, +8 STA, za turę).
-- **Obóz po wilkach**: Zbyszko gotuje z juków (rosół, mięso i warzywa), potem wymuszony nocleg do świtu, bez napadu w czasie snu; podpowiedzi w oknie Obóz.
-- **Napad o świcie**: dwóch zwiadowców Brunona. Pierwsza runda tylko obrona. Po ruchu Dobromira gracz wybiera ruch Zbyszka (pchnięcie albo zasłona); Zbyszko nie spada poniżej 1 HP.
-- **Krótsze rozmowy**: Zbyszko pyta o cel, Dobromir zbywa go i kpiąco sprawdza, co zapamiętał z nauk (dwie lekcje); wilki, wilki, wóz, Brunon i przysięga skrócone; prolog zaczyna się o 18:00. W każdej dłuższej rozmowie przycisk „Pomiń”.
-- Kod: `story/samouczek-v89.js`, `css/samouczek-v89.css`, zmiany w `story.js`, `prolog-v60.js`, `dialog-v45.js`, `meals-v44.js`, `oboz-v70.js`, `world-1.js`, `mapa-v64.js` (odkryte miejsca), zmienne `--moc89`, `--cel89-…`, `--pl89-…`, `--pas89-…` w `theme.css`. Test: nowe sprawdzenie w `tools/test-gra.py`.
+- **Wilki**: po zamachu Basior od razu skacze i gryzie (bez uniku), zostaje dwie rundy; opatrunek z sakwy w walce (+5 HP, +8 STA, za turę). Młody wilk zachodzi Zbyszka od tyłu; gracz wybiera ruch Zbyszka (pchnięcie albo zasłona), dwa pchnięcia go kładą.
+- **Obóz po wilkach**: Zbyszko gotuje z juków (rosół), potem nocleg.
+- **Napad w nocy**: po 4 godzinach snu (stamina tylko do 40%, Mocy brak) dwóch zwiadowców zbójów, z banerem „NAPAD!”. Bohaterowie nie wiedzą jeszcze, czyi to ludzie; Brunona poznają w zasadzce. Pierwsza runda tylko Obrona. Po walce wybór jak po obronie obozu: „Odpoczynek do pełna.” (w samouczku wymuszony: do świtu, Moc, życie i stamina do pełna, Wypoczęty) albo „Zwiń obóz.” (w samouczku wyłączone).
+- **Brunon**: Zbyszko dostaje własnego przeciwnika, Pyszałka, na dwa pchnięcia.
+- **Krótsze rozmowy**: Zbyszko pyta o cel, Dobromir zbywa go i kpiąco sprawdza, co zapamiętał z nauk; wilki, wóz, Brunon i przysięga skrócone; prolog zaczyna się o 18:00. W każdej dłuższej rozmowie przycisk „Pomiń”.
+- Kod: `story/samouczek-v89.js`, `css/samouczek-v89.css`, zmiany w `story.js`, `prolog-v60.js`, `dialog-v45.js`, `meals-v44.js`, `mikstury-v53.js`, `oboz-v70.js`, `world-1.js`, `przejscia-v85.js`, `mapa-v64.js`, nazwa wsi w wielu plikach; zmienne `--moc89`, `--cel89-…`, `--pl89-…`, `--pas89-…`, `--px-szl-…` w `theme.css`. Test: sprawdzenie samouczka w `tools/test-gra.py` (68/68).
 ## v88.3 — Do kupca przy wozie da się podejść i wrócić ✅
 
 **Data:** 2026-12-25

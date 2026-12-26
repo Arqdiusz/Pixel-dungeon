@@ -13,7 +13,7 @@
  * S.flags.zadania49: 1 = dziennik założony (stare zapisy: odtworzenie historii i sława za oddany kielich). */
 (() => {
   'use strict';
-  const PROGI = [[0, 'Giermek'], [10, 'Zbrojny'], [25, 'Rycerz z Brzezin']];
+  const PROGI = [[0, 'Giermek'], [10, 'Zbrojny'], [25, 'Rycerz z Brzeziny']];
   const SPRZEDAZ_DOBROMIRA = -3; // liczba tymczasowa, do ustalenia razem z handlem
 
   // Prolog: gramy Dobromirem, więc dziennik i sława są jego. Po pożegnaniu te zadania znikają.
@@ -22,9 +22,9 @@
 
   const DEF = {
     brzeziny79: {
-      prolog: true, tytul: 'Droga do Brzezin', kto: 'Pan Dobromir', gdzie: 'Brzeziny', slawa: 0,
+      prolog: true, tytul: 'Droga do Brzeziny', kto: 'Pan Dobromir', gdzie: 'Brzezina', slawa: 0,
       etap: st => wProlog(st) ? 'droga' : null,
-      etapy: { droga: { t: 'Udaj się z giermkiem do Brzezin. Trakt prowadzi na wschód.', wpis: 'Ruszasz z giermkiem do Brzezin.', znak: 'village', cel: { map: 'village' } } }
+      etapy: { droga: { t: 'Udaj się z giermkiem do Brzeziny. Trakt prowadzi na wschód.', wpis: 'Ruszasz z giermkiem do Brzeziny.', znak: 'village', cel: { map: 'village' } } }
     },
     wilki79: {
       prolog: true, impuls: true, tytul: 'Wilki przy trakcie', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
@@ -55,7 +55,7 @@
     // (S.quest.discovered ustawia tylko priestDialog i jego nakładki). Stary zapis z odbytą już rozmową,
     // ale bez wpisu w dzienniku: zadanie zostaje ukryte (null), żeby nie pojawiało się po fakcie.
     wola: {
-      tytul: 'Ostatnia wola', kto: 'Pan Dobromir', gdzie: 'Brzeziny, kościół', slawa: 0,
+      tytul: 'Ostatnia wola', kto: 'Pan Dobromir', gdzie: 'Brzezina, kościół', slawa: 0,
       etap: st => {
         if (!st.prologue || !st.prologue.done) return null;
         const z = st.zadania && st.zadania.wola;
@@ -63,16 +63,16 @@
         return 'idz';
       },
       etapy: {
-        idz: { t: 'Idź do księdza Mateusza w Brzezinach.', wpis: 'Umierający Dobromir kazał Ci nauczyć się liter, żebyś przeczytał imiona z jego księgi. W Brzezinach jest kościół, a ksiądz zna litery.', znak: 'village' },
-        koniec: { t: 'Dotarłeś do księdza Mateusza.', wpis: 'Dotarłeś do kościoła w Brzezinach. Z pomocą księdza Mateusza przeczytasz księgę mistrza.', koniec: true }
+        idz: { t: 'Idź do księdza Mateusza w Brzezinie.', wpis: 'Umierający Dobromir kazał Ci nauczyć się liter, żebyś przeczytał imiona z jego księgi. W Brzezinie jest kościół, a ksiądz zna litery.', znak: 'village' },
+        koniec: { t: 'Dotarłeś do księdza Mateusza.', wpis: 'Dotarłeś do kościoła w Brzezinie. Z pomocą księdza Mateusza przeczytasz księgę mistrza.', koniec: true }
       }
     },
     kielich: {
-      tytul: 'Kielich i księga', kto: 'Ksiądz Mateusz', gdzie: 'Brzeziny, kościół', slawa: 5,
+      tytul: 'Kielich i księga', kto: 'Ksiądz Mateusz', gdzie: 'Brzezina, kościół', slawa: 5,
       etap: st => st.quest && (st.quest.discovered ? st.quest.stage : null),
       sciezka: ['notStarted', 'accepted', 'return', 'completed'],
       etapy: {
-        notStarted: { t: 'Porozmawiaj z księdzem o propozycji.', wpis: 'Ksiądz Mateusz z Brzezin chce odzyskać kielich skradziony z kościoła.', znak: 'village' },
+        notStarted: { t: 'Porozmawiaj z księdzem o propozycji.', wpis: 'Ksiądz Mateusz z Brzeziny chce odzyskać kielich skradziony z kościoła.', znak: 'village' },
         accepted: { t: 'Pokonaj Brunona Żelaznego w obozie, podnieś kielich z kościoła i wróć.', wpis: 'Obiecałeś księdzu, że odzyskasz kielich od Brunona Żelaznego.', znak: 'forest' },
         foundBeforeQuest: { t: 'Masz kielich z kościoła. Zanieś go księdzu.', wpis: 'Przy Brunonie znalazłeś srebrny kielich.', znak: 'village' },
         return: { t: 'Kielich w sakwie. Zwróć go księdzu.', wpis: 'Kielich odzyskany. Trzeba go zanieść do kościoła.', znak: 'village' },

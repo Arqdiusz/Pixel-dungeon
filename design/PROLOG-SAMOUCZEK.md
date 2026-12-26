@@ -2,13 +2,13 @@
 
 Nowy przebieg prologu po uwagach Arka z 26.12. Zastępuje kolejność scen z `design/PROLOG.md` (sekcje 1–2) tam, gdzie się różni; reszta tamtego dokumentu (sprzęt, wybór po zbirach, zadania po prologu) zostaje.
 
-Problem: tester chodził, gdzie chciał, i nie poznał podstaw. Cel: prolog prowadzi jedną linią, każda scena uczy jednej rzeczy, a kończy się jednym zadaniem: **giermek idzie do księdza w Brzezinach**.
+Problem: tester chodził, gdzie chciał, i nie poznał podstaw. Cel: prolog prowadzi jedną linią, każda scena uczy jednej rzeczy, a kończy się jednym zadaniem: **giermek idzie do księdza w Brzezinie**.
 
 ## 0. Zasady
 
 1. **Krótko.** Dymek ma najwyżej dwa krótkie zdania. Najwyżej 3–4 dymki z rzędu, potem gracz coś robi. W każdej scenie jest przycisk **„Pomiń”**, który przeskakuje do wyboru albo do końca rozmowy.
 2. **Jeden cel naraz.** Na krawędzi okna gry stoi kółko z numerem zadania i strzałka w stronę celu. Gdy cel jest w oknie, kółko stoi nad nim. W prologu jest jedno zadanie („1”). Śledzenie do trzech zadań przyjdzie później.
-3. **Swoboda ruchu z przypomnieniem** (zmiana Arka 26.12). Gracz może chodzić, gdzie chce. Ciekawe miejsca odkrywa się po drodze: komunikat „Odkryto: …” i znacznik na mapie (na start „Jama wilków”). Kto przez 35 kroków nie zbliża się do celu, słyszy Zbyszka: „Panie, powinniśmy wrócić na trakt i udać się do Brzezin!” (po prologu: „Powinienem…”).
+3. **Swoboda ruchu po krainie, szlabany na przejściach** (zmiany Arka 26.12). Po krainie gracz chodzi, gdzie chce. Ciekawe miejsca odkrywa się po drodze: komunikat „Odkryto: …” i znacznik na mapie (na start „Jama wilków”). Kto przez 35 kroków nie zbliża się do celu, słyszy monit od tego, kim idzie: w prologu Dobromir („Dość kluczenia. Wracamy na trakt, do Brzeziny.”), potem Zbyszko („Powinienem wrócić na trakt i iść do Brzeziny.”). Przejścia, które nie prowadzą do celu, zamyka biało-czerwony szlaban, dopóki giermek nie porozmawia z księdzem w Brzezinie (pierwsze zadanie). Potem świat stoi otworem.
 4. **Moc.** Nowy pasek: umiejętność specjalna (szeroki zamach Dobromira, później cios giermka) kosztuje 1 Moc. Na start Moc ma 1 punkt, więc specjał jest raz na walkę albo rzadziej. Moc wraca **tylko po pełnym odpoczynku**. Na wyższych poziomach Moc rośnie (później).
 5. **Pełny odpoczynek** to Nocleg albo „Do pełna” trwające co najmniej 6 godzin. Daje Moc do pełna i premię **„Wypoczęty”**: +25% maks. staminy przez 12 godzin czasu gry (zmiana Arka: ma zachęcać do obozu).
 6. **Posiłek a sen.** Czas premii z posiłku stoi w miejscu, kiedy śpisz, i rusza po przebudzeniu. Bez snu biegnie od razu. Obóz można rozbić tylko po to, żeby ugotować.
@@ -21,14 +21,14 @@ Problem: tester chodził, gdzie chciał, i nie poznał podstaw. Cel: prolog prow
 | 1 | Na trakcie, dwie lekcje | Wilczy trakt, start | ruch, lekcje = stałe premie | polana pod lasem (wilki) |
 | 2 | Wataha | polana | walka turowa, zsiadanie, **Moc**, **krwawienie**, **opatrunek w walce** | — |
 | 3 | Obóz | polana | **gotowanie**, **pełny odpoczynek**, **Wypoczęty** | — |
-| 4 | Napad o świcie | polana | **obrona**, **dwóch bohaterów w walce** | — |
+| 4 | Napad w nocy | polana | **obrona**, **dwóch bohaterów w walce**, **odpoczynek do pełna** | — |
 | 5 | Rozbity wóz | za mostkiem | wybór z ukrytą konsekwencją | kupiec przy wozie |
 | 6 | Brunon | Kamienny zakręt | parowanie, okazja sztyletem | zakręt pod dębem |
 | 7 | Przysięga i plansza 3 | ten sam zakręt | — | — |
 | 8 | Broń po zbirach | ten sam zakręt | wybór startowy (bez zmian, `wybor-v60.js`) | — |
-| 9 | Pierwsze zadanie giermka | do Brzezin | jazda konna, zadanie w dzienniku | ksiądz Mateusz w kościele |
+| 9 | Pierwsze zadanie giermka | do Brzeziny | jazda konna, zadanie w dzienniku | ksiądz Mateusz w kościele |
 
-Prolog zaczyna się o 18:00. Wilki wychodzą o zmierzchu, obóz rozbijacie wieczorem, napad przychodzi o świcie. Dzięki temu nocleg w scenie 3 ma sens.
+Prolog zaczyna się o 18:00. Wilki wychodzą o zmierzchu, obóz rozbijacie wieczorem, napad przychodzi w środku snu (po 4 godzinach), zanim wróci stamina. Po walce odpoczynek do pełna trwa do świtu.
 
 ## 2. Teksty
 
@@ -41,11 +41,11 @@ Bohaterowie nie znają Brunona, więc plansze startowe go nie pokazują (uwaga A
 > Od trzech tygodni są w drodze.
 
 ### Plansza 2 (start)
-> Dobromir jedzie do Brzezin.
+> Dobromir jedzie do Brzeziny.
 > Po co, nie mówi nawet giermkowi.
 
 ### Scena 1: na trakcie
-- Zbyszko: „Panie, po co nam właściwie te Brzeziny?”
+- Zbyszko: „Panie, po co nam właściwie ta Brzezina?”
 - Dobromir: „Zobaczysz, jak dojedziemy. Na razie ci wystarczy.”
 - Dobromir: „Trzy tygodnie pytasz o to samo. Powiedz lepiej, co zapamiętałeś z moich nauk. Co ważniejsze w marszu?” → **wybór** (Wytrwałość +3 STA / Siła +1)
 - Dobromir: „No proszę, coś jednak zostało. A w walce? Oddech czy twarda skóra?” → **wybór** (Spokój +1 regeneracji / Hart +3 HP)
@@ -55,7 +55,7 @@ Bohaterowie nie znają Brunona, więc plansze startowe go nie pokazują (uwaga A
 - Opis: „Z lasu wychodzą trzy wilki. Za nimi czwarty, większy.”
 - Dobromir: „Herszt. Najpierw jego psy.”
 - Drobnym drukiem: „Szeroki zamach [3] bije wszystkich wokół. Kosztuje 1 Moc. Moc wraca tylko po pełnym odpoczynku.”
-- (Zamach kładzie trzy wilki. Moc 0. Basior skacze i gryzie: krwawienie.)
+- (Zamach kładzie trzy wilki. Moc 0. Basior skacze i gryzie: krwawienie. Młody wilk zachodzi Zbyszka od tyłu: ruch Zbyszka, dwa pchnięcia go kładą.)
 - Pas nad planszą: „Basior gryzie. Krwawienie: −2 HP na rundę. Moc zużyta, zamachu nie powtórzysz. Opatrz ranę: Ekwipunek → Opatrunek (kosztuje turę, oddaje 8 STA).”
 - (Basior ucieka do jamy po swojej drugiej rundzie albo gdy straci połowę życia.)
 
@@ -69,16 +69,17 @@ Bohaterowie nie znają Brunona, więc plansze startowe go nie pokazują (uwaga A
 ### Scena 3: obóz
 Otwiera się zwykłe okno Obóz z dwoma krokami samouczka.
 1. Zakładka **Gotowanie**, pas: „Zbyszko gotuje. W jukach starczy na jedną potrawę. Wybierz ją i ugotuj.” W jukach: 2 mięsa i 3 warzywa, a przepis na rosół myśliwski Dobromir zna (dostaje go giermek). Inne potrawy z tych składników też można.
-2. Zakładka **Odpoczynek**, pas: „Dobromir: «Śpimy do świtu.» Pełny odpoczynek odnawia Moc i daje premię Wypoczęty.” W samouczku działa tylko Nocleg; trwa do świtu (ok. 6:00).
-- Po przebudzeniu drobny druk: „Moc odnowiona. Wypoczęty: +25% maks. staminy do końca następnej walki. Premia z posiłku liczy się od teraz.”
+2. Zakładka **Odpoczynek**, pas: „Teraz sen: zakładka Odpoczynek, Nocleg do świtu.” W samouczku działa tylko Nocleg.
+- Sen przerywa napad po 4 godzinach: stamina tylko do 40%, Mocy brak (zużyta na wilki), bez premii Wypoczęty.
 
-### Scena 4: napad o świcie
-- Opis: „Świta. Trzask gałęzi. Dwóch ludzi z nożami skrada się do juków.”
-- Dobromir: „Zbóje. Zbyszko, miecz w dłoń!” (bohaterowie nie znają jeszcze Brunona; to jego zwiadowcy, ale tego nie mówimy)
-- Drobnym drukiem: „Walczycie obaj. Najpierw ruch Dobromira, potem Zbyszka.”
-- Pas w pierwszej rundzie: „Zwiadowca bierze zamach. Użyj Obrony [E]: połowa obrażeń, szansa na parowanie, odzyskujesz staminę.” (W pierwszej rundzie Dobromir może tylko się bronić.)
-- Pas w ruchu Zbyszka: „Ruch Zbyszka: pchnij mieczem albo zasłoń się.” Okienko z dwoma przyciskami.
-- Po walce: Dobromir: „To byli zwiadowcy. Ktoś na nas czeka. Zwijaj obóz.” Zbyszko: „Zawracamy, panie?” Dobromir: „Rycerz nie zawraca.”
+### Scena 4: napad w nocy
+- Baner „NAPAD!” (nie „ZASADZKA!”).
+- Opis: „Środek nocy. Trzask gałęzi. Dwóch ludzi z nożami skrada się do juków.”
+- Dobromir: „Zbóje. Zbyszko, miecz w dłoń!” (bohaterowie nie wiedzą, czyi to ludzie; Brunona poznają dopiero w zasadzce)
+- Drobnym drukiem: „Sen przerwany: stamina nie zdążyła wrócić, Mocy brak. Pierwsza runda to Obrona [E]: mniej obrażeń, szansa na parowanie, a stamina wraca. Walczycie obaj: najpierw ruch Dobromira, potem Zbyszka.”
+- Ruch Zbyszka: okienko „Pchnij mieczem” / „Zasłoń się”. Zbyszko nie chodzi po planszy (w walce by mógł, ale nie ma po co).
+- Po walce: Dobromir: „To nie byli zwykli złodzieje. Ktoś ich przysłał.” Zbyszko: „Zawracamy, panie?” Dobromir: „Rycerz nie zawraca. Ale niewyspany też daleko nie zajedzie.”
+- Wybór jak po obronie obozu: **„Odpoczynek do pełna.”** (do świtu: Moc, życie i stamina do pełna, Wypoczęty) albo **„Zwiń obóz.”**. Samouczek wymusza odpoczynek: „Zwiń obóz.” jest wyłączone z dopiskiem „Samouczek: najpierw pełny odpoczynek.”
 
 ### Scena 5: rozbity wóz (skrócona)
 - Opis: „Wóz leży na boku. Koło wyrwane, skrzynie rozbite.”
@@ -90,7 +91,8 @@ Otwiera się zwykłe okno Obóz z dwoma krokami samouczka.
 ### Scena 6: Brunon (skrócona)
 - Brunon: „Stary wilk i jego szczenię. Zostaw sakwy, rycerzu.”
 - Dobromir: „Za mną, Zbyszko. Zapamiętaj jego twarz.”
-- Drobnym drukiem: „Broń się jak o świcie. Po udanym parowaniu zaświeci sztylet: pchnięcie bez tury, raz na walkę.”
+- Pyszałek z bandy wybiera sobie Zbyszka: „Chodź no, chłopczyku!” (słaby, dwa pchnięcia).
+- Drobnym drukiem: „Broń się jak w nocy. Po udanym parowaniu zaświeci sztylet: pchnięcie bez tury, raz na walkę.”
 
 ### Scena 7: przysięga
 - Opis: „Brunon tnie pod zbroję. Dobromir pada, ale zdąży ciąć go przez bok. Brunon ucieka z tarczą mistrza. Juczny koń zrywa wodze i gna w las.”
@@ -98,15 +100,15 @@ Otwiera się zwykłe okno Obóz z dwoma krokami samouczka.
 - Dobromir: „Klęknij jako giermek. Powstań jako rycerz.”
 - Dobromir: „Weź księgę i moje rzeczy. Tarczę odbierz mu kiedyś.”
 - Dobromir: „Jechałem przeprosić. Mam w tych stronach dzieci. Ich imiona są w księdze.”
-- Dobromir: „Naucz się liter. W Brzezinach jest ksiądz.” → wybór „Przyrzekam.” / „Nie umiem czytać.”
+- Dobromir: „Naucz się liter. W Brzezinie jest ksiądz.” → wybór „Przyrzekam.” / „Nie umiem czytać.”
 - „Przyrzekam”: Dobromir: „Wiedziałem.” — „Nie umiem czytać”: Dobromir: „To się naucz.”
 
 ### Plansza 3 (po przysiędze)
 > Pod starym dębem Zbyszko usypuje kopiec.
-> Na Chabrze, z księgą przy piersi, rusza do Brzezin.
+> Na Chabrze, z księgą przy piersi, rusza do Brzeziny.
 
 ### Scena 9: pierwsze zadanie
-- Dziennik: **„Ostatnia wola”**: „Idź do księdza Mateusza w Brzezinach.” Kółko „1” prowadzi do wyjścia na Brzeziny, potem do kościoła.
+- Dziennik: **„Ostatnia wola”**: „Idź do księdza Mateusza w Brzezinie.” Kółko „1” prowadzi do wyjścia do Brzeziny, potem do kościoła.
 - Drobnym drukiem przy pierwszym kroku: „Jedziesz na Chabrze: szybciej, ale koń się męczy. Zadanie widać w dzienniku i na mapie.”
 - Można zwiedzać; kto długo nie zbliża się do kościoła, słyszy monit Zbyszka.
 
@@ -149,7 +151,9 @@ Zmiany Arka z 26.12 (po pierwszej wersji): plansze bez Brunona, „Wypoczęty”
 - Obóz w prologu: okno Obóz działa wyjątkowo przed końcem prologu (tylko w scenie 3), bez ryzyka napadu w czasie snu.
 - Napad o świcie: dwóch „Zwiadowców zbójów” na polanie. Po ruchu Dobromira gracz wybiera ruch Zbyszka w małym okienku. Jeden zwiadowca bije Zbyszka, drugi Dobromira; gdy jeden padnie, drugi idzie na Dobromira. Zbyszko nie spada poniżej 1 HP.
 
-## 5. Pytania do Arka
-1. **Mikstura mocy** (nagroda u księdza) przywraca dziś dawną „moc”. Czy ma oddawać 1 punkt Mocy (wyjątek od zasady „tylko pełny odpoczynek”), czy ją usunąć? Na razie oddaje 1 Moc.
-2. Czy „Pełny odpoczynek” to Nocleg i „Do pełna” od 6 godzin (tak przyjąłem), czy tylko „Do pełna”?
-3. Imię giermka w dymkach: **Zbyszko** (jak w portretach). W nagłówku dalej „Giermek”?
+## 5. Rozstrzygnięte przez Arka (26.12)
+1. Mikstura mocy: jedna, noszona przy pasie, oddaje 1 punkt Mocy. Wcześniej ksiądz dawał za kielich dwie mikstury do sakwy (dawna „moc” z liczbami); teraz daje jedną do pasa.
+2. Pełny odpoczynek to Nocleg albo „Do pełna” od 6 godzin.
+3. Giermek w dymkach: Zbyszko.
+4. Wieś nazywa się **Brzezina**: jedziemy do Brzeziny, jesteśmy w Brzezinie.
+5. Zbyszko w walkach prologu ma własnego słabego przeciwnika: młody wilk od tyłu, Pyszałek u Brunona.

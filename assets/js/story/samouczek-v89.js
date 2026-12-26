@@ -8,10 +8,12 @@
  * 4. Moc: umiejętność specjalna (atak 3) kosztuje 1 Moc (a.moc, maks. mocMax(a) = 1). Moc wraca tylko po pełnym odpoczynku
  *    (Nocleg albo „Do pełna” od 6 godzin), który daje też premię „Wypoczęty” (+25% maks. staminy przez 12 godzin).
  *    Premia z posiłku stoi w czasie snu. Dawna „moc” z liczbami (bazaCechy 'power') znika.
- * 5. Obóz po wilkach (S.prologue.oboz89: 'gotuj' → 'spij' → 'swit' → 'walka' → 'po'): okno Obóz działa w prologu,
- *    Zbyszko gotuje z juków, nocleg trwa do świtu (6:00), bez napadu w czasie snu.
- * 6. Napad o świcie: dwóch zwiadowców zbójów (bohaterowie jeszcze nie znają Brunona). Pierwsza runda: tylko obrona. Po ruchu Dobromira gracz wybiera ruch Zbyszka
- *    (#ruch89). Zwiadowca z e.naZbyszka bije Zbyszka (Zbyszko nie spada poniżej 1 HP), drugi Dobromira. */
+ * 5. Obóz po wilkach (S.prologue.oboz89: 'gotuj' → 'spij' → 'swit' → 'walka' → 'po-walce' → 'po'): okno Obóz działa
+ *    w prologu, Zbyszko gotuje z juków. Nocleg przerywa po 4 godzinach napad (stamina tylko do 40%, Mocy brak).
+ * 6. Napad w nocy (baner „NAPAD!”): dwóch zwiadowców zbójów (bohaterowie jeszcze nie znają Brunona). Pierwsza runda:
+ *    tylko obrona. Po ruchu Dobromira gracz wybiera ruch Zbyszka (#ruch89). Zwiadowca z e.naZbyszka bije Zbyszka
+ *    (Zbyszko nie spada poniżej 1 HP), drugi Dobromira. Po walce wybór jak po obronie obozu: „Odpoczynek do pełna.”
+ *    (wymuszony, do świtu, daje Moc i Wypoczęty) albo „Zwiń obóz.” (w samouczku wyłączone). */
 (() => {
   const MOC_MAX = 1, WYPOCZETY = 0.25, WYPOCZETY_MIN = 12 * 60, START_MIN = 18 * 60, SWIT = 6 * 60;
   const mocMax = () => MOC_MAX; // później: więcej na wyższych poziomach
@@ -25,6 +27,10 @@
   /* ── Typy wrogów: zwiadowcy Brunona ────────────────────────────── */
   const ZWIAD = TYPES.push({ name: 'Zwiadowca zbójów', level: 1, hp: 26, sta: 24, cost: 6, d: [4, 7], range: 1, color: '#6b5a45', special: 'Pchnięcie', ludzik: 'szczurek' }) - 1;
   const ZWIAD2 = TYPES.push({ name: 'Zwiadowca z pałką', level: 1, hp: 26, sta: 24, cost: 6, d: [4, 7], range: 1, color: '#6b5a45', special: 'Mocny cios', ludzik: 'kolek' }) - 1;
+  // Słabi przeciwnicy Zbyszka: dwa pchnięcia wystarczą (życie = 2 × siła Zbyszka, pchnięcie zawsze trafia).
+  const WILCZEK = TYPES.push({ name: 'Młody wilk', level: 1, hp: 10, sta: 20, cost: 5, d: [2, 3], range: 1, color: '#8f8a80', special: 'Ugryzienie', beast: 'wolf', ludzik: 'wilk' }) - 1;
+  const PYSZALEK = TYPES.push({ name: 'Pyszałek', level: 1, hp: 10, sta: 20, cost: 5, d: [2, 3], range: 1, color: '#6b5a45', special: 'Przechwałki', ludzik: 'jar_wyrostek' }) - 1;
+  const BIERNIK = { 'Młody wilk': 'młodego wilka', Pyszałek: 'pyszałka' };
 
   /* ── Stan: nowa gra, start, stare zapisy ───────────────────────── */
   function nowaMoc(st) {
@@ -45,6 +51,12 @@
       const p = st.prologue;
       if (p && !p.done && !p.v89) { p.v89 = 1; if (p.wolvesWon) p.oboz89 = 'po'; }
     }
+    // v89: wieś nazywa się Brzezina (dawniej Brzeziny): nazwy i podpisy przejść w zapisie.
+    for (const m of Object.values((st && st.maps) || {})) {
+      if (!m) continue;
+      if (m.name === 'Wioska Brzeziny') m.name = 'Wioska Brzezina';
+      for (const e of m.exits || []) if (e.label === 'Brzeziny') e.label = 'Brzezina';
+    }
     return r;
   });
   Hooks.wrap('start', function (next, skip = false, ...args) {
@@ -63,8 +75,8 @@
   /* ── 1. Plansze fabuły ─────────────────────────────────────────── */
   const PLANSZE = {
     1: ['Stary rycerz Dobromir i jego giermek Zbyszko.', 'Od trzech tygodni są w drodze.'],
-    2: ['Dobromir jedzie do Brzezin.', 'Po co, nie mówi nawet giermkowi.'],
-    3: ['Pod starym dębem Zbyszko usypuje kopiec.', 'Na Chabrze, z księgą przy piersi, rusza do Brzezin.'],
+    2: ['Dobromir jedzie do Brzeziny.', 'Po co, nie mówi nawet giermkowi.'],
+    3: ['Pod starym dębem Zbyszko usypuje kopiec.', 'Na Chabrze, z księgą przy piersi, rusza do Brzeziny.'],
   };
   // Numery plansz, które mają już obraz w assets/images/prolog/ (bez listy przeglądarka zgłaszałaby błąd 404).
   const GOTOWE = [];
@@ -146,23 +158,44 @@
   /* ── Własne sceny w oknie rozmowy ──────────────────────────────── */
   const SCENY = {
     swit89(d) {
-      para(d, 'Świta. Trzask gałęzi. Dwóch ludzi z nożami skrada się do juków.');
+      para(d, 'Środek nocy. Trzask gałęzi. Dwóch ludzi z nożami skrada się do juków.');
       say(d, 'Pan Dobromir', 10, 'Zbóje. Zbyszko, miecz w dłoń!', 'gniew');
-      para(d, 'Moc odnowiona. Wypoczęty: +25% staminy przez 12 godzin. Premia z posiłku liczy się od teraz. Walczycie obaj: najpierw ruch Dobromira, potem Zbyszka.', 'fine');
+      para(d, 'Sen przerwany: stamina nie zdążyła wrócić, Mocy brak. Pierwsza runda to Obrona [E]: mniej obrażeń, szansa na parowanie, a stamina wraca. Walczycie obaj: najpierw ruch Dobromira, potem Zbyszka.', 'fine');
       progress('Do broni', zacznijNapad);
     },
     poswicie89(d) {
-      say(d, 'Pan Dobromir', 10, 'To byli zwiadowcy. Ktoś na nas czeka. Zwijaj obóz.');
+      say(d, 'Pan Dobromir', 10, 'To nie byli zwykli złodzieje. Ktoś ich przysłał.');
       say(d, 'Zbyszko', -1, 'Zawracamy, panie?', 'zaskoczenie');
-      say(d, 'Pan Dobromir', 10, 'Rycerz nie zawraca.', 'kpina');
-      progress('W drogę', () => {
-        S.prologue.oboz89 = 'po';
-        zamknijScene();
-        log('Cel: trakt na wschód, za mostkiem. Kółko z jedynką pokazuje drogę.', 'scene');
-      });
+      say(d, 'Pan Dobromir', 10, 'Rycerz nie zawraca. Ale niewyspany też daleko nie zajedzie.', 'kpina');
+      para(d, 'Pełny odpoczynek odnawia Moc i daje premię Wypoczęty: +25% maks. staminy przez 12 godzin.', 'fine');
+      choices(d, [
+        {
+          text: 'Odpoczynek do pełna.',
+          meta: 'Koszt: ' + doSwitu() + ' godz., do świtu. Moc, życie i stamina do pełna. Wypoczęty.',
+          fn: odpocznijPoNapadzie,
+        },
+        {
+          text: 'Zwiń obóz.',
+          meta: 'Samouczek: najpierw pełny odpoczynek.',
+          disabled: true,
+          fn: () => {},
+        },
+      ]);
     },
   };
-  const TYTUL = { swit89: 'Napad o świcie', poswicie89: 'Po napadzie' };
+  // Po napadzie: wymuszony pełny odpoczynek do świtu, potem dalej w drogę.
+  function odpocznijPoNapadzie() {
+    if (S.scene?.kind !== 'poswicie89') return;
+    const h = doSwitu(), zostalo = S.meals && S.meals.until > S.minutes ? S.meals.until - S.minutes : 0;
+    addTime(h * 60);
+    if (zostalo && S.meals) S.meals.until = S.minutes + zostalo; // premia z posiłku stała w czasie snu
+    for (const a of [S.p, S.master]) if (a && a.alive !== false) { a.hp = total('hp', a); wypoczety(a); }
+    S.prologue.oboz89 = 'po';
+    zamknijScene();
+    log('Odpoczynek do pełna: ' + h + ' godz. Moc odnowiona. Wypoczęty: +25% maks. staminy przez 12 godzin.', 'heal');
+    log('Świt. Cel: trakt na wschód, za mostkiem. Kółko z jedynką pokazuje drogę.', 'scene');
+  }
+  const TYTUL = { swit89: 'Napad w nocy', poswicie89: 'Po napadzie' };
   function zamknijScene() {
     S.scene = null;
     locked = false;
@@ -219,8 +252,35 @@
   });
   Hooks.wrap('spawnWolves', function (next, ...args) {
     S.master.moc = mocMax(S.master);
-    return next(...args);
+    const r = next(...args);
+    if (S.map === 'road1' && pr().v89) przeciwnikZbyszka('wilczek89', WILCZEK, 'Młody wilk zachodzi Zbyszka od tyłu!');
+    return r;
   });
+  Hooks.wrap('spawnBandits', function (next, ...args) {
+    const r = next(...args);
+    if (pr().v89) przeciwnikZbyszka('pyszalek89', PYSZALEK, 'Pyszałek z bandy wybiera sobie Zbyszka: „Chodź no, chłopczyku!”');
+    return r;
+  });
+  // Przeciwnik Zbyszka staje przy nim, z dala od Dobromira; walczy z nim tylko Zbyszko (ruch w #ruch89).
+  function przeciwnikZbyszka(id, typ, tekst) {
+    const a = hero(), z = S.p;
+    if (!z || z === a || !S.combat.active) return;
+    if (!blisko(a, z) || (a.x === z.x && a.y === z.y)) {
+      const [p] = wolnePola(a, []);
+      if (p) { z.x = p.x; z.y = p.y; }
+    }
+    const zajete = [{ x: a.x, y: a.y }, { x: z.x, y: z.y }];
+    const p = wolnePola(z, zajete).find((q) => !blisko(q, a)) || wolnePola(z, zajete)[0];
+    if (!p) return;
+    const e = enemy(id, typ, p.x, p.y, true), sila = Math.max(1, total('str', z));
+    e.hp = e.max = sila * 2;
+    e.naZbyszka = true;
+    e.slaby89 = true;
+    e.dir = direction(z.x - e.x, z.y - e.y);
+    map().enemies.push(e);
+    if (!S.combat.ids.includes(e.id)) S.combat.ids.push(e.id);
+    log(tekst, 'enemy');
+  }
 
   // Pełny odpoczynek: Moc do pełna i „Wypoczęty”.
   function wypoczety(a) {
@@ -297,11 +357,25 @@
       };
     }
   }
+  // Samouczek: sen przerywa napad po kilku godzinach, zanim stamina wróci.
+  const SEN_DO_NAPADU = 4, STA_PO_PRZERWANYM = 0.4;
   Hooks.wrap('restAtCamp', function (next, mode = 'postoj', ...rest) {
     const sam = obozWolny();
     if (sam && canAct() && !fighting()) {
       if (etapObozu() === 'gotuj') { log('Pan Dobromir: „Najpierw coś zjedzmy.” Ugotuj potrawę w zakładce Gotowanie.', 'scene'); render(); return; }
       if (mode !== 'nocleg') { log('Pan Dobromir: „Śpimy do świtu.” Wybierz Nocleg.', 'scene'); render(); return; }
+      const zostalo = S.meals && S.meals.until > S.minutes ? S.meals.until - S.minutes : 0;
+      addTime(SEN_DO_NAPADU * 60);
+      if (zostalo && S.meals) S.meals.until = S.minutes + zostalo;
+      for (const a of [S.p, asMaster() ? S.master : null]) if (a) a.sta = Math.min(total('sta', a), Math.max(a.sta, Math.round(total('sta', a) * STA_PO_PRZERWANYM)));
+      log('Nocleg przerwany po ' + SEN_DO_NAPADU + ' godz. Stamina nie zdążyła wrócić.', 'enemy');
+      S.prologue.oboz89 = 'swit';
+      S.scene = { kind: 'swit89' };
+      if ($('dialog').open) closeDialog();
+      save();
+      render();
+      resumeScene();
+      return;
     }
     const m0 = S.minutes, zostalo = S.meals && S.meals.until > m0 ? S.meals.until - m0 : 0;
     const r = next(mode, ...rest);
@@ -312,13 +386,6 @@
         wypoczety(S.p);
         if (asMaster()) { const a = S.master; a.hp = total('hp', a); wypoczety(a); }
         log('Pełny odpoczynek: Moc odnowiona. Wypoczęty: +25% maks. staminy przez 12 godzin.', 'heal');
-      }
-      if (sam) {
-        S.prologue.oboz89 = 'swit';
-        S.scene = { kind: 'swit89' };
-        save();
-        render();
-        resumeScene();
       }
     }
     return r;
@@ -365,7 +432,7 @@
     $('dialog').addEventListener('close', () => { const p = document.getElementById('pas89oboz'); if (p) p.remove(); });
   });
 
-  /* ── 6. Napad o świcie ─────────────────────────────────────────── */
+  /* ── 6. Napad w nocy ─────────────────────────────────────────── */
   function wolnePola(c, zakaz) {
     const out = [];
     for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
@@ -398,10 +465,11 @@
     S.prologue.oboz89 = 'walka';
     S.prologue.swit89 = 'obrona';
     S.p.guard89 = false;
-    startCombat([e1.id, e2.id], 'Napad o świcie. Walczycie obaj.');
+    startCombat([e1.id, e2.id], 'Napad w nocy. Walczycie obaj.');
     target = e1.id;
     save();
     render();
+    if (window.Zasadzka83) Zasadzka83.start({ rodzaj: 'zboje', napis: 'NAPAD!', podpis: 'Zbóje wypadają z ciemności', ids: [e1.id, e2.id] });
   }
   Hooks.wrap('defend', function (next, ...args) {
     if (S && napad() && pr().swit89 === 'obrona' && fighting() && canAct()) S.prologue.swit89 = 'walka';
@@ -430,7 +498,7 @@
     if (z.guard89) z.sta = Math.min(total('sta', z), z.sta + 4);
     if (z.hp <= 1) {
       e.naZbyszka = false;
-      log('Zbyszko pada na kolano. Zwiadowca rzuca się na Dobromira.', 'enemy');
+      log('Zbyszko pada na kolano. ' + t.name + (e.slaby89 ? ' odskakuje.' : ' rzuca się na Dobromira.'), 'enemy');
     }
   }
   // Wataha: po zamachu Basior od razu skacze na Dobromira i gryzie (prolog-v60.js nakłada krwawienie).
@@ -448,12 +516,10 @@
   function fazaWrogow(next, args) {
     const byla = fighting();
     skokBasiora();
-    if (napad()) {
-      if (!map().enemies.some((e) => !e.naZbyszka && e.hp > 0)) for (const e of map().enemies) e.naZbyszka = false;
-      for (const e of map().enemies.filter((x) => x.naZbyszka && x.hp > 0)) {
-        ciosNaZbyszka(e);
-        if (e.naZbyszka) e.stagger = Math.max(1, e.stagger || 0);
-      }
+    if (napad() && !map().enemies.some((e) => !e.naZbyszka && e.hp > 0)) for (const e of map().enemies) e.naZbyszka = false;
+    if (fighting() && !pr().done) for (const e of zywi().filter((x) => x.naZbyszka)) {
+      ciosNaZbyszka(e);
+      if (e.naZbyszka || e.slaby89) e.stagger = Math.max(1, e.stagger || 0); // słaby przeciwnik Zbyszka nie idzie na Dobromira
     }
     let r;
     cichoStagger = true;
@@ -470,7 +536,7 @@
     return r;
   }
   Hooks.wrap('enemyPhase', function (next, ...args) {
-    if (napad() && fighting() && !S.combat.zbyszko89 && S.p.hp > 1 && zywi().length) {
+    if (zbyszkoWalczy() && !S.combat.zbyszko89 && S.p.hp > 1 && zywi().length) {
       S.combat.zbyszko89 = true;
       playTimeline(() => {
         render();
@@ -484,6 +550,8 @@
     return fazaWrogow(next, args);
   });
 
+  // Zbyszko ma ruch w napadzie na obóz i wtedy, gdy ma własnego przeciwnika (młody wilk, pyszałek).
+  const zbyszkoWalczy = () => !!(S && fighting() && !pr().done && asMaster() && (napad() || zywi().some((e) => e.naZbyszka)));
   let ruch = null;
   function ruchZbyszka(dalej) {
     const z = S.p, obok = zywi().filter((e) => blisko(e, z)).sort((u, v) => (v.naZbyszka ? 1 : 0) - (u.naZbyszka ? 1 : 0));
@@ -504,11 +572,11 @@
       busy = false;
       if (b.dataset.a === 'pchnij') {
         z.sta -= koszt;
-        const hit = rollHit(z, cel), s = total('str', z), d = hit.hit ? rng(s, s + 2) : 0;
+        const hit = cel.slaby89 ? { hit: true } : rollHit(z, cel), s = total('str', z), d = hit.hit ? rng(s, s + 2) : 0;
         cel.hp -= d;
         cel.state = 'alert';
         log('Zbyszko pchnięcie → ' + TYPES[cel.type].name + ': ' + (hit.hit ? d + ' obrażeń' : 'PUDŁO') + '; Koszt: ' + koszt + ' STA', hit.hit ? 'hit' : 'miss');
-        if (cel.hp <= 0) { log('Zbyszko powalił zwiadowcę!', 'hit'); defeat(cel); if (target === cel.id) target = null; }
+        if (cel.hp <= 0) { log('Zbyszko powala ' + (BIERNIK[TYPES[cel.type].name] || 'zwiadowcę') + '!', 'hit'); defeat(cel); if (target === cel.id) target = null; }
       } else {
         z.guard89 = true;
         log('Zbyszko zasłania się: −50% obrażeń, szansa na parowanie ' + parryChance(z) + '%.', 'heal');
@@ -547,7 +615,8 @@
     if (++b.kroki < BLADZI) return;
     b.kroki = 0;
     b.best = d;
-    log(!pr().done ? 'Zbyszko: „Panie, powinniśmy wrócić na trakt i udać się do Brzezin!”' : 'Zbyszko: „Powinienem wrócić na trakt i udać się do Brzezin.”', 'scene');
+    // W prologu idzie Dobromir, potem Zbyszko: monit mówi ten, kim gracz chodzi.
+    log(asMaster() ? 'Pan Dobromir: „Dość kluczenia. Wracamy na trakt, do Brzeziny.”' : 'Zbyszko: „Powinienem wrócić na trakt i iść do Brzeziny.”', 'scene');
   }
   Hooks.wrap('move', function (next, ...args) {
     const r = next(...args);
@@ -565,7 +634,31 @@
       }
     }
     return d;
+  }  // Szlabany: do końca pierwszego zadania (ksiądz w Brzezinie) otwarte są tylko przejścia w stronę celu.
+  function zamkniete(e, mapId = S.map) {
+    const c = cel(), cm = c && c.map;
+    if (!cm || !e || e.locked || mapId === '_camp' || !S.maps[e.to]) return false;
+    const d = odleglosci(cm);
+    return !(d[e.to] != null && d[mapId] != null && d[e.to] < d[mapId]);
   }
+  Hooks.wrap('useExit', function (next, e, ...rest) {
+    if (S && !fighting() && zamkniete(e)) {
+      const a = hero(), m = map();
+      a.x = Math.max(2, Math.min(m.w - 3, a.x));
+      a.y = Math.max(2, Math.min(m.h - 3, a.y));
+      log(asMaster() ? 'Pan Dobromir: „Szlaban. Nie tędy, Zbyszko.”' : 'Zbyszko: „Szlaban. Najpierw ksiądz w Brzezinie, obiecałem.”', 'scene');
+      if (typeof stopHold === 'function') stopHold();
+      render();
+      save();
+      return;
+    }
+    return next(e, ...rest);
+  });
+  if (window.Przejscia85) {
+    const _rys = Przejscia85.rysuj;
+    Przejscia85.rysuj = (c, m, e) => _rys(c, m, S && m === map() && zamkniete(e) ? { ...e, locked: true } : e);
+  }
+
   /* ── 2. Kółko celu na krawędzi okna gry ────────────────────────── */
   function cel() {
     if (!S || titleActive || S.map === '_camp') return null;
@@ -677,7 +770,7 @@
       // Pierwsze zadanie giermka.
       if (pr().done && S.quest && !S.quest.discovered && S.flags.wybor60 === 1 && !S.flags.misja89 && !$('dialog').open) {
         S.flags.misja89 = 1;
-        log('Zadanie 1: Ostatnia wola. Idź do księdza Mateusza w Brzezinach. Kółko z jedynką pokazuje drogę.', 'scene');
+        log('Zadanie 1: Ostatnia wola. Idź do księdza Mateusza w Brzezinie. Kółko z jedynką pokazuje drogę.', 'scene');
         log('Jedziesz na Chabrze: szybciej, ale koń się męczy. Zadanie widać też w dzienniku i na mapie.', 'scene');
         save();
       }
@@ -685,5 +778,5 @@
     return r;
   });
 
-  window.Samouczek89 = { obozWolny, mocMax, cel, poi, wypoczety, zacznijNapad, PLANSZE, MIEJSCA };
+  window.Samouczek89 = { obozWolny, mocMax, cel, zamkniete, poi, wypoczety, zacznijNapad, PLANSZE, MIEJSCA };
 })();
