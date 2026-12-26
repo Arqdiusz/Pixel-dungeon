@@ -382,16 +382,16 @@ function resolveTraveller(help) {
   if (help) {
     S.p.sta -= 10;
     addTime(20);
-    addBag(potion('sta', 1));
+    S.p.gold += 5;
   }
   S.scene = null;
   locked = false;
   S.outcome = {
     title: 'Wóz kupca',
     story: help
-      ? 'Podważasz wóz drągiem, kupiec ciągnie za lejce. Wóz staje na kołach, ale skrzynie dalej leżą w błocie, a płótno wisi w strzępach. Kupiec dziękuje: „Niech wam Bóg wynagrodzi. Pozbieram ten bałagan, załatam, co się da, i dopiero ruszę do Brzeziny. Tam mnie znajdziecie.” Na koniec wciska ci do ręki flaszkę.'
+      ? 'Podważasz wóz drągiem, kupiec ciągnie za lejce. Wóz staje na kołach, ale skrzynie dalej leżą w błocie, a płótno wisi w strzępach. Kupiec dziękuje: „Niech wam Bóg wynagrodzi. Pozbieram ten bałagan, załatam, co się da, i dopiero ruszę do Brzeziny. Tam mnie znajdziecie.” Na koniec wciska ci do ręki kilka monet.'
       : 'Dobromir mówi, że do Brzeziny niedaleko i że ktoś po kupca wróci. Kupiec spluwa w błoto i zaczyna sam zbierać skrzynie.',
-    changes: [help ? 'Koszt: 10 STA i 20 minut. Dostajesz miksturę staminy.' : 'Koszt: brak.'],
+    changes: [help ? 'Koszt: 10 STA i 20 minut. Dostajesz 5 monet.' : 'Koszt: brak.'],
   };
   log(help ? 'Pomagasz postawić wóz Kupca Wojciecha.' : 'Jedziecie dalej bez kupca.');
   save();

@@ -5,6 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v90.0 — Flaszki zamiast mikstur życia i staminy 🔧
+
+**Data:** 2026-12-26
+
+- **Mikstury życia i staminy znikają z sakwy, juków i łupów.** Zostają stałe flaszki przy pasie. Stare mikstury ze starych zapisów zamieniają się w 4 monety za sztukę.
+- **Zwykła flaszka ma 2 łyki** (+14 życia / +16 staminy), dobra 3 (+18 / +20), mistrzowska 4 (+24 / +26).
+- **Po trudniejszej wygranej walce** (3+ wrogów albo wróg z 28+ życia) wraca po 1 łyku do obu flaszek. Sen i krótki obóz działają jak dotąd.
+- Marta sprzedaje dobre flaszki od 3. poziomu postaci; mistrzowskich już nie sprzedaje.
+- Kupiec Wojciech za postawienie wozu daje 5 monet, Mira zamiast mikstur daje skórę.
+- Pliki: `mikstury-v53.js`, `items-v40.js`, `combat.js`, `story.js`, `trakt-v68.js`, `ui.js`, `design/OBOZ.md`, `test-gra.py`.
+
+---
+
 ## v89.1 — Nowe ikony drobnych przedmiotów ✅
 
 **Data:** 2026-12-26

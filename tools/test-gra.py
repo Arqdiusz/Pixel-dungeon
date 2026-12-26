@@ -325,7 +325,7 @@ def run():
             pas = karta["pas"]
             check(
                 pas["prolog"].count("Talizman: ") == 3 and "Krzyżyk Pana Dobromira" in pas["prolog"] and pas["kon"]
-                and pas["lyk"] == "16,1,true" and "Krzyżyk Pana Dobromira" in pas["po"] and "Pas:" not in pas["po"]
+                and pas["lyk"] == "18,2,true" and "Krzyżyk Pana Dobromira" in pas["po"] and "Pas:" not in pas["po"]
                 and pas["konPo"] and pas["giermek"] == 5 and pas["stary"] == "krzyzyk_d" and pas["raz"]
                 and pas["miejsca"] == "2+1/3,3+2/1,3+3/0" and pas["slabsza"] == "3+jest"
                 and pas["pasy"] == "false,false,15" and pas["kiel"] == "-,talizman kiel78" and pas["trzy"] == "T4,-,T3/T1,T2",
@@ -336,6 +336,20 @@ def run():
                 and "Dobromira" not in karta["po"] and "Nóż" in karta["po"],
                 f"Po śmierci Dobromira wraca Zbyszko ze swoimi rzeczami ({karta['po']})",
             )
+
+            # v90: stare mikstury życia i staminy na monety; trudniejsza walka dolewa po łyku, łatwa nie
+            v90 = frame2.evaluate("""(() => {
+              const kopia = JSON.stringify(S), M = Mikstury53, z = () => M.P().hp.l + ',' + M.P().sta.l, w = {};
+              S.p.bag = [potion('hp', 2), potion('power', 1)]; S.p.juki = [potion('sta', 1)]; const g = S.p.gold; render();
+              w.stare = [S.p.gold - g, S.p.bag.length, S.p.juki.length].join();
+              const walka = (trudna) => { M.P().hp.l = 0; M.P().sta.l = 0;
+                S.combat = { active: true, ids: trudna ? ['a', 'b', 'c'] : ['a'], movesUsed: 0, reactions: {}, lost: 0, round: 1 }; render();
+                S.combat.active = false; render(); return z(); };
+              w.latwa = walka(false); w.trudna = walka(true); render(); w.raz = z();
+              S = JSON.parse(kopia); render(); return w;
+            })()""")
+            check(v90 == {"stare": "12,1,0", "latwa": "0,0", "trudna": "1,1", "raz": "1,1"},
+                  f"Flaszki: stare mikstury na monety, ciężka walka dolewa po łyku ({v90})")
 
             # X na karcie „Więcej” wraca do Ekwipunku; zbroja pokazuje miejsca przy pasie; Postać ma belkę cech i pasek „Koń”.
             frame2.evaluate("S.p.eq.armor = Items40.make('armor', 'gambeson'); panel('gear')")

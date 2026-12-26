@@ -11,9 +11,9 @@
   const nowy = (t) => TYPES.push({ range: 1, color: '#7a5a3a', ...t }) - 1;
   const NIEDZWIEDZ = nowy({
     name: 'Niedźwiedź', level: 3, hp: 34, sta: 30, cost: 9, d: [4, 7], color: '#6e4526', beast: 'bear', exp: 15, special: 'Cios łapą', opis: 'Staje na tylnych łapach i spada całym ciężarem.',
-    lup: { gold: [0, 0], gear: 0, pool: [], potion: 0, food: ['meat', 100, 4], mat: [['skora', 100, 3]] },
+    lup: { gold: [0, 0], gear: 0, pool: [], food: ['meat', 100, 4], mat: [['skora', 100, 3]] },
   });
-  const lup = (gold, gear, pool, mat, food = ['roast', 20]) => ({ gold, gear, pool, potion: 20, food, mat });
+  const lup = (gold, gear, pool, mat, food = ['roast', 20]) => ({ gold, gear, pool, food, mat });
   /* Zbóje z Kruczego Jaru: dziesięć typów. cena = ile typ „waży” przy składaniu bandy. */
   const JAR = [
     { cena: 1, name: 'Wyrostek', level: 1, hp: 9, sta: 20, cost: 5, d: [1, 3], graf: 'zboj_wyrostek', ludzik: 'jar_wyrostek', special: 'Dźgnięcie', opis: 'Zamyka oczy i dźga nożem przed siebie.',
