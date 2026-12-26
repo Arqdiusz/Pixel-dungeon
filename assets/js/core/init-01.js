@@ -134,7 +134,7 @@ const TYPES = [
   },
 ];
 
-// v58: układ świata — trakt prologu (Wilczy trakt, Kamienny zakręt) na zachód od Brzezin,
+// v58: układ świata — trakt prologu (Wilczy trakt, Kamienny zakręt) na zachód od Brzeziny,
 // obóz Brunona na północ od Kamiennego zakrętu, młyn na wschód od wsi.
 const REGIONS = {
   road1: {
@@ -147,12 +147,12 @@ const REGIONS = {
     x: 1,
     y: 2,
     name: 'Kamienny zakręt',
-    desc: 'Skały, stary dąb i rozstaje. Na wschodzie Brzeziny, na północy obóz Brunona.',
+    desc: 'Skały, stary dąb i rozstaje. Na wschodzie Brzezina, na północy obóz Brunona.',
   },
   village: {
     x: 2,
     y: 2,
-    name: 'Brzeziny',
+    name: 'Brzezina',
     desc: 'Kościół na północy. Trakt na zachodzie, młyn na wschodzie, łąki na południu.',
   },
   forest: {
@@ -163,12 +163,12 @@ const REGIONS = {
   },
   tower: { x: 1, y: 0, name: 'Strażnica', desc: 'Bezpieczny postój. Las na południu.' },
   mill: { x: 3, y: 2, name: 'Stary młyn', desc: 'Spokojna odnoga wschodnia i dom młynarza.' },
-  meadow: { x: 2, y: 3, name: 'Południowe łąki', desc: 'Łąki i wędrowcy. Brzeziny na północy.' },
+  meadow: { x: 2, y: 3, name: 'Południowe łąki', desc: 'Łąki i wędrowcy. Brzezina na północy.' },
   capital: {
     x: 2,
     y: 1,
     name: 'Trakt zamkowy',
-    desc: 'Droga z Brzezin do bramy zamku. Za bramę jeszcze nie wpuszczają.',
+    desc: 'Droga z Brzeziny do bramy zamku. Za bramę jeszcze nie wpuszczają.',
   },
 };
 
@@ -260,7 +260,7 @@ const HELP = {
   ],
   story: [
     'Brunon i kielich',
-    'Napad Brunona w prologu rozgrywasz do ustalonego finału: po kilku odpowiedziach przeciwników albo po wcześniejszym upadku mistrza Dobromir ginie, a giermek uchodzi z życiem. Możesz pokonać pomocników i zranić Brunona. Rany zadane mu w prologu obniżają jego późniejsze życie (najwyżej o 12).\nBrunon zabiera tarczę Dobromira i wraca do obozu w lesie. To ten sam człowiek, który okradł kościół. Kielich wypada z samego Brunona, nie z przypadkowego pomocnika.\nNagroda od księdza Mateusza: krótki zamach (piesza umiejętność), 80 EXP, dwie mikstury mocy i Buzdygan Proboszcza.',
+    'Napad Brunona w prologu rozgrywasz do ustalonego finału: po kilku odpowiedziach przeciwników albo po wcześniejszym upadku mistrza Dobromir ginie, a giermek uchodzi z życiem. Możesz pokonać pomocników i zranić Brunona. Rany zadane mu w prologu obniżają jego późniejsze życie (najwyżej o 12).\nBrunon zabiera tarczę Dobromira i wraca do obozu w lesie. To ten sam człowiek, który okradł kościół. Kielich wypada z samego Brunona, nie z przypadkowego pomocnika.\nNagroda od księdza Mateusza: krótki zamach (piesza umiejętność), 80 EXP, mikstura mocy (+1 Moc) i Buzdygan Proboszcza.',
   ],
   world: [
     'Mapy i odkrycia',

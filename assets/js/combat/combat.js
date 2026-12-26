@@ -416,12 +416,7 @@ function defeat(e) {
   map().enemies = map().enemies.filter((x) => x !== e);
   if (S.map !== '_camp' && e.type !== 3) {
     map().drops.push({ x: e.x, y: e.y, item: { kind: 'gold', name: 'Monety', qty: rng(2, 5) } });
-    map().drops.push({
-      x: e.x,
-      y: e.y,
-      item:
-        rng(0, 2) === 0 ? potion(['hp', 'sta'][rng(0, 1)]) : gear(Object.keys(SLOTS)[rng(0, 6)]),
-    });
+    if (rng(0, 2)) map().drops.push({ x: e.x, y: e.y, item: gear(Object.keys(SLOTS)[rng(0, 6)]) });
   }
   if (e.id === 'brunonCamp' && !S.quest.chaliceDropped) {
     S.quest.chaliceDropped = true;

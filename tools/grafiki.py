@@ -40,6 +40,54 @@ def wlosy_pod(nakrycie, wlosy):
     return w
 
 
+# Arkusz 6×6 drobnych przedmiotów (design/ikony-drobne/PROMPT.md), wiersz po wierszu; None = nieużywane.
+DROBNE = [
+    'plotno', 'skora', 'zelazo', 'mosiadz', 'stal', 'futro',
+    'kiel', 'owcza_skora', 'czop', 'os', 'kolo', 'sakiewka',
+    'owoce', 'warzywa', 'mieso', 'grzyby', 'owies', 'prowiant',
+    'pieczen', 'suszone_grzyby', None, 'mikstura_hp', 'mikstura_sta', 'mikstura_moc',
+    'opatrunek', 'derka', 'ziola', 'wstazka', 'zwoj', 'list',
+    'wpis', 'ksiega', 'kielich', 'luk', 'proca', 'miecz_treningowy',
+]
+
+
+def drobne(bok=96):
+    """Tnie arkusz na magencie: każda plama trafia do komórki, w której leży jej środek."""
+    a = czytaj(D / 'ikony-drobne/arkusz.jpg')
+    r, g, b = (a[..., k].astype(int) for k in range(3))
+    tlo = (r > 140) & (b > 140) & (np.minimum(r, b) - g > 90)
+    pelne = ndimage.binary_erosion(~tlo)
+    lab, k = ndimage.label(pelne, np.ones((3, 3)))
+    ids = range(1, k + 1)
+    wys, szer = a.shape[0] / 6, a.shape[1] / 6
+    komorki = {}
+    for i, ile, (y, x) in zip(ids, ndimage.sum(pelne, lab, ids), ndimage.center_of_mass(pelne, lab, ids)):
+        if ile > 60:
+            komorki.setdefault(int(y // wys) * 6 + int(x // szer), []).append(i)
+    for nr, nazwa in enumerate(DROBNE):
+        if not nazwa:
+            continue
+        maska = np.isin(lab, komorki[nr])
+        ys, xs = np.where(maska)
+        c = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy()
+        m = maska[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        # Magenta prześwitująca przez szkło i przy obrysie → chłodna szarość o tej samej jasności.
+        cr, cg, cb = (c[..., j].astype(int) for j in range(3))
+        fiolet = (np.minimum(cr, cb) - cg > 35)
+        for j, dod in enumerate((25, 40, 55)):
+            c[..., j][fiolet] = np.clip(cg[fiolet] + dod, 0, 255)
+        c[..., 3] = m * 255
+        h, w = m.shape
+        s = (bok - 4) / max(w, h)
+        maly = Image.fromarray(c).convert('RGBa').resize((max(1, round(w * s)), max(1, round(h * s))), Image.BOX).convert('RGBA')
+        maly = np.asarray(maly).copy()
+        maly[..., 3] = np.where(maly[..., 3] > 127, 255, 0)
+        pole = Image.new('RGBA', (bok, bok))
+        obr = Image.fromarray(maly)
+        pole.paste(obr, ((bok - obr.width) // 2, (bok - obr.height) // 2))
+        zapisz(pole, f'drobne/{nazwa}.png')
+
+
 def tunika():
     """Tors z obrazu w tunice: to, czym różni się od gołej bazy, od szyi do rąbka."""
     t, g = czytaj(KAR / 'warstwy/baza-tunika.png'), czytaj(KAR / 'warstwy/baza-golas.png')
@@ -182,11 +230,7 @@ def main():
         zapisz(czytaj(D / f'ui-zlota-kuta/grafiki/{n}.png'), f'eq/{n}.png')
     for p in sorted((KAR / 'eq').glob('*.png')):
         zapisz(czytaj(p), f'eq/{p.name}')
-    for n in ['plotno', 'skora', 'zelazo', 'mosiadz', 'stal']:  # materiały 16×16 (design/misje-wsi/ikony.py)
-        zapisz(czytaj(D / f'misje-wsi/ikony/{n}.png'), f'eq/mat_{n}.png')
-    zapisz(czytaj(D / 'misje-wsi/ikony/owies.png'), 'eq/owies.png')  # pokarm Chabra
-    for n in ['czop', 'os', 'kolo', 'sakiewka', 'futro', 'kiel', 'proca']:  # rzeczy z zadań wsi (misje-v78.js)
-        zapisz(czytaj(D / f'misje-wsi/ikony/{n}.png'), f'eq/{n}.png')
+    drobne()
     zapisz(krzyzyk_dobromira(), 'eq/krzyzyk_dobromira.png')
     t = tunika_ikona(t)
     ys, xs = np.where(t[..., 3] > 0)

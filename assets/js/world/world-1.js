@@ -57,7 +57,7 @@ function makeMaps() {
   ];
   ms.road3.exits = [
     { x: 1, y: 12, to: 'road2', tx: 29, ty: 12, label: 'Polana' },
-    { x: 30, y: 12, to: 'village', tx: 2, ty: 12, label: 'Brzeziny' },
+    { x: 30, y: 12, to: 'village', tx: 2, ty: 12, label: 'Brzezina' },
   ];
   for (let id of ['road1', 'road2', 'road3'])
     for (let y = 2; y < 22; y += 3)
@@ -78,11 +78,11 @@ function makeMaps() {
         f.obstacles.push({ x, y, type: hash(x, y) % 3 === 0 ? 'rock' : 'tree' });
     }
   f.exits = [
-    { x: 1, y: 12, to: 'village', tx: 29, ty: 12, label: 'Brzeziny' },
+    { x: 1, y: 12, to: 'village', tx: 29, ty: 12, label: 'Brzezina' },
     { x: 16, y: 1, to: 'tower', tx: 16, ty: 22, label: 'Strażnica' },
   ];
   ms.forest = f;
-  let v = emptyMap('Wioska Brzeziny');
+  let v = emptyMap('Wioska Brzezina');
   v.obstacles = [
     { x: 5, y: 5, w: 4, h: 3, type: 'house' },
     { x: 13, y: 4, w: 4, h: 3, type: 'house' },
@@ -131,8 +131,8 @@ function makeMaps() {
   ms.tower = t;
   let mill = emptyMap('Stary młyn');
   mill.obstacles = [{ x: 8, y: 6, w: 5, h: 5, type: 'mill' }];
-  mill.npcs = [civilian('miller', 'Młynarz Roch', 14, 12, 'Na wschód wrócisz do Brzezin.')];
-  mill.exits = [{ x: 30, y: 12, to: 'village', tx: 2, ty: 12, label: 'Brzeziny' }];
+  mill.npcs = [civilian('miller', 'Młynarz Roch', 14, 12, 'Na wschód wrócisz do Brzeziny.')];
+  mill.exits = [{ x: 30, y: 12, to: 'village', tx: 2, ty: 12, label: 'Brzezina' }];
   ms.mill = mill;
   let meadow = emptyMap('Południowe łąki');
   meadow.obstacles = [
@@ -140,10 +140,10 @@ function makeMaps() {
     { x: 23, y: 17, type: 'tree' },
   ];
   meadow.npcs = [civilian('shepherd', 'Pasterz', 12, 13, 'Na północ jest wioska.')];
-  meadow.exits = [{ x: 16, y: 1, to: 'village', tx: 16, ty: 21, label: 'Brzeziny' }];
+  meadow.exits = [{ x: 16, y: 1, to: 'village', tx: 16, ty: 21, label: 'Brzezina' }];
   ms.meadow = meadow;
   ms.capital = emptyMap('Trakt zamkowy');
-  ms.capital.exits = [{ x: 16, y: 22, to: 'village', tx: 9, ty: 2, label: 'Brzeziny' }];
+  ms.capital.exits = [{ x: 16, y: 22, to: 'village', tx: 9, ty: 2, label: 'Brzezina' }];
   for (const m of Object.values(ms)) expandRegion33(m);
   return ms;
 }
@@ -760,7 +760,7 @@ const TRYBY_ODPOCZYNKU = {
 const TRYBY_DAWNE = { short: 'postoj', full: 'pelna' };
 
 function restAtCamp(mode = 'postoj') {
-  if (!canAct() || fighting() || !S.prologue.done || S.campSession) return;
+  if (!canAct() || fighting() || (!S.prologue.done && !window.Samouczek89?.obozWolny()) || S.campSession) return;
   mode = TRYBY_DAWNE[mode] || mode;
   let tryb = TRYBY_ODPOCZYNKU[mode];
   if (!tryb) return;

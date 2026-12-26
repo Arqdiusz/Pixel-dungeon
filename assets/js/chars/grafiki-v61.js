@@ -155,7 +155,6 @@
     helm_d: ['helm_dobromira', 146, 154],
     armor_d: ['zbroja_dobromira', 178, 339],
     krzyzyk_d: ['krzyzyk_dobromira', 23, 30],
-    kiel78: ['kiel', 16, 16],
     napiersnik: ['zbroja_dobromira', 178, 339],
   };
   const RZECZ = {
@@ -181,8 +180,6 @@
   const _itemSVG = C.itemSVG;
   const danePliku = (it) => it && it.kind === 'gear' && (it.uniq ? UNIKAT[it.uniq] : GRAF[it.graf] || (it.look ? null : RZECZ[it.slot + ':' + it.base]));
   C.itemSVG = function (it, mode) {
-    if (it && it.kind === 'mat') return svg('-1 -1 18 18', obraz('eq/mat_' + it.mat, 0, 0, 16, 16), 'mat66');
-    if (it && it.kind === 'food' && it.food === 'owies') return svg('-1 -1 18 18', obraz('eq/owies', 0, 0, 16, 16), 'mat66');
     const d = danePliku(it);
     if (!d) return _itemSVG.call(this, it, mode === 'kadr' ? 'tile' : mode);
     const [plik, w, h, kadr] = d;

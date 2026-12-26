@@ -781,13 +781,15 @@ html.ciemny{color-scheme:dark;
 /* v84: wiatr i ptaki nad planszą (wiatr-v84.js, Kolor('--wi-…')). Grafika świata, wartość ciemna = jasna. */
 --wi-ptak:#2b2622;--wi-ptak-cien:rgba(20,34,18,.22);--wi-smuga:rgba(255,252,230,.38);--wi-lisc1:#7bbb52;--wi-lisc2:#c9a03a;--wi-lisc3:#9dd066;
 /* v85: przejścia między krainami (przejscia-v85.js, Kolor('--px-…')). Grafika świata, wartość ciemna = jasna. */
---px-swiatlo:#fff0b8;--px-swiatlo-zamk:#a9a79c;--px-strzalka:#fff8dc;--px-strzalka-cien:#5a3b1e;--px-cien:rgba(0,0,0,.22);--px-drewno:#6b4a2e;--px-drewno-jasne:#8a5f3a;--px-szlaban:#e9e1cb;--px-szlaban2:#b8433a;
+--px-swiatlo:#fff0b8;--px-swiatlo-zamk:#a9a79c;--px-strzalka:#fff8dc;--px-strzalka-cien:#5a3b1e;--px-cien:rgba(0,0,0,.22);--px-drewno:#6b4a2e;--px-drewno-jasne:#8a5f3a;--px-szlaban:#e9e1cb;--px-szlaban2:#b8433a;--px-szl-bialy:#f6f3ec;--px-szl-czerw:#c62e26;--px-szl-obrys:#2e2420;--px-szl-slup:#6c7179;--px-szl-slup2:#9aa0a8;--px-szl-lampa:#ffb23a;
+--mp-poi:#6a4a8a;--moc89:#4f5ea8;--cel89-tlo:#f3e2b8;--cel89-tx:#2a1d12;--cel89-obrys:#8a2c22;--cel89-strz:#a8791a;--pl89-cien:rgba(20,12,6,.78);--pl89-perg:#efe2c2;--pl89-perg2:#e2cfa3;--pl89-rama:#a8322a;--pl89-zloto:#c9a046;--pl89-tx:#2a1d12;--pas89-tlo:rgba(243,226,184,.94);--pas89-tx:#2a1d12;--pas89-ln:#8a6a32;
 }
 html.ciemny{
 /* v84: wiatr i ptaki nad planszą (wiatr-v84.js, Kolor('--wi-…')). Grafika świata, wartość ciemna = jasna. */
 --wi-ptak:#2b2622;--wi-ptak-cien:rgba(20,34,18,.22);--wi-smuga:rgba(255,252,230,.38);--wi-lisc1:#7bbb52;--wi-lisc2:#c9a03a;--wi-lisc3:#9dd066;
 /* v85: przejścia między krainami (przejscia-v85.js, Kolor('--px-…')). Grafika świata, wartość ciemna = jasna. */
---px-swiatlo:#fff0b8;--px-swiatlo-zamk:#a9a79c;--px-strzalka:#fff8dc;--px-strzalka-cien:#5a3b1e;--px-cien:rgba(0,0,0,.22);--px-drewno:#6b4a2e;--px-drewno-jasne:#8a5f3a;--px-szlaban:#e9e1cb;--px-szlaban2:#b8433a;
+--px-swiatlo:#fff0b8;--px-swiatlo-zamk:#a9a79c;--px-strzalka:#fff8dc;--px-strzalka-cien:#5a3b1e;--px-cien:rgba(0,0,0,.22);--px-drewno:#6b4a2e;--px-drewno-jasne:#8a5f3a;--px-szlaban:#e9e1cb;--px-szlaban2:#b8433a;--px-szl-bialy:#f6f3ec;--px-szl-czerw:#c62e26;--px-szl-obrys:#2e2420;--px-szl-slup:#6c7179;--px-szl-slup2:#9aa0a8;--px-szl-lampa:#ffb23a;
+--mp-poi:#b99be0;--moc89:#8291e0;--cel89-tlo:#2d2219;--cel89-tx:#efe3c6;--cel89-obrys:#e0685d;--cel89-strz:#e0b23a;--pl89-cien:rgba(0,0,0,.82);--pl89-perg:#2d2219;--pl89-perg2:#231a14;--pl89-rama:#9a3b2f;--pl89-zloto:#c9a463;--pl89-tx:#efe3c6;--pas89-tlo:rgba(35,26,20,.94);--pas89-tx:#efe3c6;--pas89-ln:#c9a463;
 /* v77: walka (walka-v77.js, Kolor('--wk-…')): napisy, błyski i paski na planszy. Grafika świata, wartość ciemna = jasna. */
 --wk-zadane:#fff0a9;--wk-otrzymane:#ff8a72;--wk-pudlo:#b9d4e6;--wk-parowanie:#cdb8ff;--wk-unik:#8fe8e0;--wk-leczenie:#a9efb3;
 --wk-obrys:#140d08;--wk-blysk:#ffffff;--wk-iskra:#ffe08a;--wk-kurz:#d9c9a0;--wk-tlo:#140d08e6;--wk-tekst:#f3ead0;--wk-szczegol:#eadfc4;

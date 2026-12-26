@@ -5,6 +5,45 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v90.0 — Flaszki zamiast mikstur życia i staminy 🔧
+
+**Data:** 2026-12-26
+
+- **Mikstury życia i staminy znikają z sakwy, juków i łupów.** Zostają stałe flaszki przy pasie. Stare mikstury ze starych zapisów zamieniają się w 4 monety za sztukę.
+- **Zwykła flaszka ma 3 łyki** (+12 życia / +14 staminy), dobra 4 (+16 / +18), mistrzowska 5 (+22 / +25). Łyk działa od razu.
+- **Po trudniejszej wygranej walce** (3+ wrogów albo wróg z 28+ życia) wraca po 1 łyku do obu flaszek. Sen i krótki obóz działają jak dotąd.
+- Marta sprzedaje dobre flaszki od 3. poziomu postaci; mistrzowskich już nie sprzedaje.
+- Kupiec Wojciech za postawienie wozu daje 5 monet, Mira zamiast mikstur daje skórę.
+- Pliki: `mikstury-v53.js`, `items-v40.js`, `combat.js`, `story.js`, `trakt-v68.js`, `ui.js`, `design/OBOZ.md`, `test-gra.py`.
+
+---
+
+## v89.1 — Nowe ikony drobnych przedmiotów ✅
+
+**Data:** 2026-12-26
+
+- Materiały, jadło, mikstury, opatrunek, derka i rzeczy z zadań mają nowe ikony z jednego arkusza (`design/ikony-drobne/`). Zastępują rysunki 16×16 i proste SVG.
+- Pliki: `drobne-v90.js` (nowy), `tools/grafiki.py`, `assets/images/drobne/`, `grafiki-v61.js`, `misje-v78.js`.
+
+---
+
+## v89.0 — Prolog jako samouczek: plansze, cel, szlabany, Moc, obóz i napad w nocy 🔧
+
+**Data:** 2026-12-26 · projekt: `design/PROLOG-SAMOUCZEK.md`
+
+- **Plansze fabuły**: dwie na start (bohaterowie trzy tygodnie w drodze, cel: Brzezina), trzecia po przysiędze (kopiec, droga do Brzeziny), z „Pomiń”. Dopóki nie ma obrazów z Gemini (`kadr_prolog_N.png`), pergamin z ramką i tekstem.
+- **Wieś nazywa się Brzezina** (dawniej Brzeziny), z odmianą: do Brzeziny, w Brzezinie. Stare zapisy dostają nową nazwę wsi i podpisy przejść.
+- **Kółko celu**: numer zadania i strzałka na krawędzi okna gry w stronę celu; gdy cel jest w oknie, kółko stoi nad nim. Prolog: polana, wóz kupca (przy drodze za mostkiem), zakręt Brunona; po prologu ksiądz Mateusz.
+- **Szlabany**: do rozmowy z księdzem w Brzezinie przejścia, które nie prowadzą do celu, zamyka biało-czerwony szlaban (nowy rysunek w `przejscia-v85.js`). Po krainie chodzi się swobodnie; ciekawe miejsca odkrywa się po drodze („Odkryto: Jama wilków”, znacznik na mapie). Kto przez 35 kroków nie zbliża się do celu, słyszy monit od tego, kim idzie: Dobromira w prologu, potem Zbyszka.
+- **Moc**: nowy pasek. Umiejętność specjalna kosztuje 1 Moc, maksimum 1. Moc wraca po pełnym odpoczynku (Nocleg albo „Do pełna” od 6 godzin), który daje też premię „Wypoczęty” (+25% maks. staminy przez 12 godzin). Dawna „moc” z liczbami zniknęła.
+- **Mikstura mocy**: ksiądz daje za kielich jedną (dawniej dwie), do sakwy; oddaje 1 Moc, picie z sakwy kosztuje turę. Przy pasie zmieści się dopiero na trzecim miejscu (zbroja na tors od poziomu 2, gdy nie ma tam wywaru); stamtąd łyk w walce bez tury.
+- **Posiłek a sen**: czas premii z posiłku stoi w czasie snu.
+- **Wilki**: po zamachu Basior od razu skacze i gryzie (bez uniku), zostaje dwie rundy; opatrunek z sakwy w walce (+5 HP, +8 STA, za turę). Młody wilk zachodzi Zbyszka od tyłu; gracz wybiera ruch Zbyszka (pchnięcie albo zasłona), dwa pchnięcia go kładą.
+- **Obóz po wilkach**: Zbyszko gotuje z juków (rosół), potem nocleg.
+- **Napad w nocy**: po 4 godzinach snu (stamina tylko do 40%, Mocy brak) dwóch zwiadowców zbójów, z banerem „NAPAD!”. Bohaterowie nie wiedzą jeszcze, czyi to ludzie; Brunona poznają w zasadzce. Pierwsza runda tylko Obrona. Po walce wybór jak po obronie obozu: „Odpoczynek do pełna.” (w samouczku wymuszony: do świtu, Moc, życie i stamina do pełna, Wypoczęty) albo „Zwiń obóz.” (w samouczku wyłączone).
+- **Brunon**: Zbyszko dostaje własnego przeciwnika, Pyszałka, na dwa pchnięcia.
+- **Krótsze rozmowy**: Zbyszko pyta o cel, Dobromir zbywa go i kpiąco sprawdza, co zapamiętał z nauk; wilki, wóz, Brunon i przysięga skrócone; prolog zaczyna się o 18:00. W każdej dłuższej rozmowie przycisk „Pomiń”.
+- Kod: `story/samouczek-v89.js`, `css/samouczek-v89.css`, zmiany w `story.js`, `prolog-v60.js`, `dialog-v45.js`, `meals-v44.js`, `mikstury-v53.js`, `oboz-v70.js`, `world-1.js`, `przejscia-v85.js`, `mapa-v64.js`, nazwa wsi w wielu plikach; zmienne `--moc89`, `--cel89-…`, `--pl89-…`, `--pas89-…`, `--px-szl-…` w `theme.css`. Test: sprawdzenie samouczka w `tools/test-gra.py` (68/68).
 ## v88.3 — Do kupca przy wozie da się podejść i wrócić ✅
 
 **Data:** 2026-12-25

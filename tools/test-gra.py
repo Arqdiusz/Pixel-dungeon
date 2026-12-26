@@ -116,7 +116,7 @@ def run():
             if frame is None:
                 return 1
 
-            # 1. Start gry z pominięciem tutoriala (wieś Brzeziny)
+            # 1. Start gry z pominięciem tutoriala (wieś Brzezina)
             frame.evaluate("start(true)")
             page.wait_for_timeout(400)
             for _ in range(10):
@@ -218,6 +218,48 @@ def run():
                 f"Prolog: zasadzka wilków z animacją, „Zamach” w lekcji działa ({zs})",
             )
 
+            # 5a3. Prolog jako samouczek (samouczek-v89.js): plansze, Moc za zamach, obóz z przerwanym noclegiem, napad w nocy, wymuszony odpoczynek do pełna, odkryta Jama wilków
+            sam = frame2.evaluate("""(async () => {
+              const kopia = JSON.stringify(S), w = {}, spij = (ms) => new Promise((r) => setTimeout(r, ms));
+              closeDialog(); start(false); await spij(50);
+              w.plansza = S.scene && S.scene.kind === 'plansza89' && !document.getElementById('plansza89').hidden && S.minutes === 18 * 60;
+              document.querySelector('#plansza89 [data-pomin]').click();
+              w.moc = [S.master.moc, Samouczek89.mocMax(S.master), !!document.querySelector('#bars .moc89')].join(' ');
+              S.scene = null; hero().x = 20; hero().y = 14; spawnWolves(); S.scene = null; closeDialog(); dismountFree(); S.tutorial.forceSpecial = true; render();
+              for (let i = 0; i < 40 && Zasadzka83.trwa(); i++) await spij(100);
+              const wilczek = map().enemies.find((e) => e.id === 'wilczek89');
+              attack(2); for (let i = 0; i < 50 && busy; i++) { const b = document.querySelector('#ruch89:not([hidden]) [data-a=pchnij]'); if (b) b.click(); await spij(100); }
+              w.wilczek = !!wilczek && wilczek.naZbyszka + ' ' + (wilczek.hp < wilczek.max);
+              w.zamach = S.master.moc + ' ' + map().enemies.filter((e) => e.basior && e.ugryzl).length + ' ' + Prolog60.krwawi(S.master);
+              S.combat.active = false; map().enemies = []; S.prologue.wolvesWon = true; S.prologue.basior = 'jama'; closeDialog();
+              S.scene = { kind: 'wolfVictory', step: 0 }; finishScene();
+              w.oboz = S.prologue.oboz89 + ' ' + $('dialog').open + ' ' + !!document.getElementById('pas89oboz');
+              restAtCamp('nocleg'); w.bezJedzenia = S.prologue.oboz89;
+              w.gotuj = Meals44.cook('rosol', 1) + S.prologue.oboz89;
+              closeDialog(); restAtCamp('nocleg');
+              w.sen = [S.prologue.oboz89, S.scene && S.scene.kind, S.master.moc, S.p.effects.some((e) => e.wyp89), S.master.sta < total('sta', S.master)].join(' ');
+              closeDialog(); const z83 = Zasadzka83.start; let napis = ''; Zasadzka83.start = (o) => { napis = o.napis; return z83(o); };
+              Samouczek89.zacznijNapad(); Zasadzka83.start = z83;
+              w.napad = map().enemies.length + ' ' + map().enemies.filter((e) => e.naZbyszka).length + ' ' + S.prologue.swit89 + ' ' + napis;
+              Zasadzka83.koniec && Zasadzka83.koniec(true);
+              S.combat.active = false; map().enemies = []; S.prologue.oboz89 = 'po-walce'; S.scene = { kind: 'poswicie89' }; busy = false; resumeScene(); await spij(100);
+              document.querySelector('#dialog button.cv45skip')?.click();
+              await spij(100); const wyb = [...document.querySelectorAll('#dialog .choices button')];
+              w.wybor = wyb.map((b) => b.disabled).join(' '); wyb[0] && wyb[0].click();
+              w.pelna = [S.prologue.oboz89, S.master.moc, S.master.effects.some((e) => e.wyp89), S.master.sta === total('sta', S.master), Math.floor((S.minutes % 1440) / 60) >= 6].join(' ');
+              closeDialog(); S.scene = null;
+              w.cel = JSON.stringify(Samouczek89.cel());
+              hero().x = 25; hero().y = 8; move(0, -1); w.jama = Samouczek89.poi('road1').map((p) => p.n).join();
+              closeDialog(); S = JSON.parse(kopia); busy = false; render();
+              return w;
+            })()""")
+            check(
+                sam == {"plansza": True, "moc": "1 1 true", "zamach": "0 1 true", "wilczek": "true true", "oboz": "gotuj true true", "bezJedzenia": "gotuj",
+                        "gotuj": "spij", "sen": "swit swit89 0 false true", "napad": "2 1 obrona NAPAD!",
+                        "wybor": "false true", "pelna": "po 1 true true true", "cel": '{"map":"road1","x":48,"y":16}', "jama": "Jama wilków"},
+                f"Prolog jako samouczek: plansze, Moc, obóz, napad w nocy, odpoczynek do pełna, Jama wilków ({sam})",
+            )
+
             # 5b. Karta Dobromira w prologu i powrót do giermka po jego śmierci (dobromir-v62.js)
             karta = frame2.evaluate(
                 """(async () => {
@@ -283,7 +325,7 @@ def run():
             pas = karta["pas"]
             check(
                 pas["prolog"].count("Talizman: ") == 3 and "Krzyżyk Pana Dobromira" in pas["prolog"] and pas["kon"]
-                and pas["lyk"] == "16,1,true" and "Krzyżyk Pana Dobromira" in pas["po"] and "Pas:" not in pas["po"]
+                and pas["lyk"] == "16,3,true" and "Krzyżyk Pana Dobromira" in pas["po"] and "Pas:" not in pas["po"]
                 and pas["konPo"] and pas["giermek"] == 5 and pas["stary"] == "krzyzyk_d" and pas["raz"]
                 and pas["miejsca"] == "2+1/3,3+2/1,3+3/0" and pas["slabsza"] == "3+jest"
                 and pas["pasy"] == "false,false,15" and pas["kiel"] == "-,talizman kiel78" and pas["trzy"] == "T4,-,T3/T1,T2",
@@ -294,6 +336,20 @@ def run():
                 and "Dobromira" not in karta["po"] and "Nóż" in karta["po"],
                 f"Po śmierci Dobromira wraca Zbyszko ze swoimi rzeczami ({karta['po']})",
             )
+
+            # v90: stare mikstury życia i staminy na monety; trudniejsza walka dolewa po łyku, łatwa nie
+            v90 = frame2.evaluate("""(() => {
+              const kopia = JSON.stringify(S), M = Mikstury53, z = () => M.P().hp.l + ',' + M.P().sta.l, w = {};
+              S.p.bag = [potion('hp', 2), potion('power', 1)]; S.p.juki = [potion('sta', 1)]; const g = S.p.gold; render();
+              w.stare = [S.p.gold - g, S.p.bag.length, S.p.juki.length].join();
+              const walka = (trudna) => { M.P().hp.l = 0; M.P().sta.l = 0;
+                S.combat = { active: true, ids: trudna ? ['a', 'b', 'c'] : ['a'], movesUsed: 0, reactions: {}, lost: 0, round: 1 }; render();
+                S.combat.active = false; render(); return z(); };
+              w.latwa = walka(false); w.trudna = walka(true); render(); w.raz = z();
+              S = JSON.parse(kopia); render(); return w;
+            })()""")
+            check(v90 == {"stare": "12,1,0", "latwa": "0,0", "trudna": "1,1", "raz": "1,1"},
+                  f"Flaszki: stare mikstury na monety, ciężka walka dolewa po łyku ({v90})")
 
             # X na karcie „Więcej” wraca do Ekwipunku; zbroja pokazuje miejsca przy pasie; Postać ma belkę cech i pasek „Koń”.
             frame2.evaluate("S.p.eq.armor = Items40.make('armor', 'gambeson'); panel('gear')")
@@ -765,6 +821,7 @@ def run():
             trakt = f.evaluate(
                 """(async () => {
                   const kopia = JSON.stringify(S), w = {}, T8 = Trakt68, z = () => T8.Z();
+                  S.quest.discovered = true; // szlabany samouczka (v89) zamykają przejścia do rozmowy z księdzem
                   const idz = (map, x, y) => { S.map = map; hero().x = x; hero().y = y; hero().mounted = false; };
                   const gada = () => talk(map().npcs.find((n) => T8.KUPCY[n.id]));
                   const klik = async (t) => { for (let i = 0; i < 6; i++) { await new Promise((r) => setTimeout(r, 40)); const b = [...document.querySelectorAll('#dialogBody .choices button, #dialogBody .cv45choices button')].find((x) => x.textContent.includes(t)); if (b) { b.click(); return true; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
@@ -992,7 +1049,7 @@ def run():
                     gadaj('forest', 'hunter'); await krok('Zrobisz coś z futra', 'Zakończ'); gadaj('forest', 'hunter'); await krok('Oprawisz mi', 'Dziękuję'); S.minutes += 3 * 1440; gadaj('forest', 'hunter'); await krok('Kaftan gotowy', 'Dziękuję'); gadaj('meadow', 'shepherd'); await krok('Zakończ');
                     w.koniec = S.flags.jama78 + ' ' + S.p.bag.filter((i) => i.kind === 'gear').map((i) => i.uniq || i.base).join(); render();
                     const pr = S.p.bag.find((i) => i.base === 'proca'); S.p.eq.podreczna = pr; S.map = 'forest'; const a = hero(); a.x = 16; a.y = 40; map().enemies = []; const p = Misje78.wolne('forest', 16, 37), e = Misje78.postawWroga('forest', 'proba', 0, p.x, p.y); startCombat([e.id]); w.proca = [S.combat.okazja === 'proba', AkcjeWalki()[0].disabled].join(' '); const h0 = e.hp; Okazja60.pchnij(); await spij(1200); w.proca += ' ' + (e.hp < h0) + ' ' + S.combat.okazjaUzyta; S.combat.active = false;
-                    w.exp = exp() - od[0]; w.slawa = S.slawa.pkt - od[1]; w.ikony = ['czop78', 'os78', 'kolo78', 'futro78', 'kiel78', 'dlug78'].every((q) => Chars39.itemSVG({ kind: 'quest', questId: q }).includes('images/eq/'));
+                    w.exp = exp() - od[0]; w.slawa = S.slawa.pkt - od[1]; w.ikony = ['czop78', 'os78', 'kolo78', 'futro78', 'kiel78', 'dlug78'].every((q) => Chars39.itemSVG({ kind: 'quest', questId: q }).includes('images/drobne/'));
                   } catch (e) { w.BLAD = e.stack.slice(0, 400); }
                   w.zle = zle; closeDialog(); S = JSON.parse(kopia); render();
                   return w;

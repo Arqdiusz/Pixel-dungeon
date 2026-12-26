@@ -5,7 +5,7 @@
  * R1 przy zażyłości ≥ 6 po scenie 4c; R2 dzień później (odmowa: wraca po 3 dniach); R3 po obietnicy; R4 u Bogny dzień po R3.
  * Obiad u Bogny: dzień po 4d albo po 6a, zaufanie ≥ 3, bez R3. Noc → Dorota zaczepia po 5 dniach przy łaźni,
  * a bez uciszenia Jagna dowiaduje się po tygodniu. Sceny nocne bez dosłowności, z przyciemnieniem ekranu.
- * v55.0: R5 (Jagna zostaje w Brzezinach), wieczory z Jagną, Bogna po tygodniu; teksty w design/DIALOGI-ROMANS-DALEJ.md.
+ * v55.0: R5 (Jagna zostaje w Brzezinie), wieczory z Jagną, Bogna po tygodniu; teksty w design/DIALOGI-ROMANS-DALEJ.md.
  * Stan: pola w S.flags.rodz (lista w POLA), migracja w upgradeState33. */
 (() => {
   'use strict';
@@ -144,7 +144,7 @@
     doWieczora(); r.rEtap = 1; r.rDzien = dzien(); save(); render();
     const d = open('Nad rzeką', 'scene');
     para(d, 'Rzeka jest niska, a woda niesie zapach dymu z łaźni.');
-    s(d, 'jagna', 'Wiesz, że nigdy nie byłam dalej niż w Brzezinach?');
+    s(d, 'jagna', 'Wiesz, że nigdy nie byłam dalej niż w Brzezinie?');
     g(d, 'A chciałabyś?');
     s(d, 'jagna', 'Chciałabym zobaczyć morze. Ktoś mi mówił, że woda tam nie ma końca.');
     s(d, 'jagna', 'A ty? Dokąd jedziesz, kiedy nie ma już rycerza?');
@@ -224,7 +224,7 @@
     ]);
   }
 
-  /* ── R5. Jagna zostaje w Brzezinach (decyzja użytkownika 10.12.2026) ── */
+  /* ── R5. Jagna zostaje w Brzezinie (decyzja użytkownika 10.12.2026) ── */
   const zostaje = r => romansMozliwy(r) && r.romans === 1 && r.rEtap >= 5;
   function r5() {
     const r = Z();
@@ -234,11 +234,11 @@
     if (r.grob === 'bogna' && r.grobEtap === 2) s(d, 'jagna', 'Mama chodzi na trakt, pod ten dąb. Wraca cicha, ale jakby lżejsza. Nie zostawię jej teraz.');
     else if (r.grob === 'jagna' && r.grobEtap) s(d, 'jagna', 'Ktoś musi doglądać kopca, a mama nie może o nim wiedzieć. Obiecałam ci to.');
     else s(d, 'jagna', 'Mama nigdy tego nie powie, ale beze mnie sobie nie poradzi. A ja bez niej chyba też nie.');
-    s(d, 'jagna', 'Zwalniam cię z obietnicy. Nie zabierzesz mnie na drogę. Zostaję w Brzezinach.');
+    s(d, 'jagna', 'Zwalniam cię z obietnicy. Nie zabierzesz mnie na drogę. Zostaję w Brzezinie.');
     const odp = (zz, t) => () => {
       const r2 = Z(); if (r2.rEtap !== 4) return;
       r2.rEtap = 5; r2.rDzien = dzien(); r2.obietnica = 0; zaz(r2, zz);
-      wpis('Romans z Jagną: Jagna zostaje w Brzezinach. Zwolniła Cię z obietnicy, ale czeka, aż wrócisz.'); save();
+      wpis('Romans z Jagną: Jagna zostaje w Brzezinie. Zwolniła Cię z obietnicy, ale czeka, aż wrócisz.'); save();
       const d2 = open(N.jagna);
       s(d2, 'jagna', t);
       if (r2.wstazka === 2) para(d2, 'Jagna rozplata czerwoną wstążkę i zawiązuje ją na rękojeści Twojego miecza.');

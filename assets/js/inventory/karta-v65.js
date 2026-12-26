@@ -84,7 +84,7 @@
     if (gear(it)) { const inf = info(it); return `<p class="pk-op">${esc(inf.desc)}</p>${inf.roll ? `<p class="pk-drob">${esc(inf.roll)}.</p>` : ''}${inf.src ? `<p class="pk-drob"><b>Skąd:</b> ${esc(inf.src)}</p>` : ''}`; }
     if (it.kind === 'potion') return `<p class="pk-op">${it.ctxFrom === 'belt' ? 'Łyk z pasa w walce nie kosztuje tury.' : 'Z sakwy pijesz w walce za turę. Z pasa łyk nic nie kosztuje.'}</p>`;
     if (it.kind === 'food') return `<p class="pk-op">${esc(I.FOOD[it.food][1])}</p>${window.Meals44 ? `<p class="pk-drob">${esc(Meals44.foodInfo(it.food))}</p>` : ''}`;
-    if (it.kind === 'quest') return `<p class="pk-op">${it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinach. Zanieś go księdzu Mateuszowi.' : asMaster() && it.questId === 'book' ? Dobromir62.KSIEGA : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || 'Potrzebne do zadania.')}</p><p class="pk-drob">Nie zajmuje miejsca w sakwie i nie da się go wyrzucić.</p>`;
+    if (it.kind === 'quest') return `<p class="pk-op">${it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinie. Zanieś go księdzu Mateuszowi.' : asMaster() && it.questId === 'book' ? Dobromir62.KSIEGA : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || 'Potrzebne do zadania.')}</p><p class="pk-drob">Nie zajmuje miejsca w sakwie i nie da się go wyrzucić.</p>`;
     return it.desc ? `<p class="pk-op">${esc(it.desc)}</p>` : '';
   }
   function zestaw(it) {

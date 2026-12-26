@@ -395,7 +395,7 @@
     skora: ['Skóra', 'Na rękojeści, obicia i buty. Z wilków, niedźwiedzia i polowań, sprzedaje ją Bartosz.'],
     zelazo: ['Żelazo', 'Na ostrza, groty i okucia. Gniewosz odzyska je z broni i hełmów po zbójach.'],
     mosiadz: ['Mosiądz', 'Na klamry i ozdobne okucia. Rzadki: czasem mają go zbóje, wozi go też Kupiec Wojciech.'],
-    stal: ['Stal', 'Na najlepsze ostrza. W Brzezinach prawie jej nie ma.']
+    stal: ['Stal', 'Na najlepsze ostrza. W Brzezinie prawie jej nie ma.']
   };
   const matItem = (k, qty = 1) => ({ kind: 'mat', mat: k, name: MAT[k][0], qty, rarity: 0, desc: MAT[k][1] });
   // Ile sztuk masz w sakwie i jukach razem. Rzemieślnik bierze z obu, także gdy Chaber stoi dalej.
@@ -565,12 +565,12 @@
 
   // Łup zależny od rodzaju wroga. Nowe typy (bandy-v66.js) mają swój łup w polu `lup`.
   const LOOT = {
-    'Leśny napastnik': { gold: [2, 5], gear: 45, pool: ['weapon:club', 'weapon:dagger', 'weapon:hatchet', 'helm:cap', 'helm:hood', 'armor:shirt', 'armor:leather', 'gloves:work', 'boots:lapcie', 'boots:boots', 'left:round', 'left:buckler'], potion: 30, food: ['roast', 25], mat: [['plotno', 45, 1], ['zelazo', 20, 1]] },
-    'Oskrzydlający': { gold: [3, 6], gear: 45, pool: ['weapon:short', 'weapon:dagger', 'weapon:hatchet', 'helm:hood', 'armor:tunic', 'armor:leather', 'gloves:work', 'boots:shoes', 'boots:riding', 'left:buckler'], potion: 30, food: ['ration', 20], mat: [['plotno', 45, 1], ['skora', 20, 1], ['mosiadz', 5, 1]] },
-    'Włócznik': { gold: [4, 8], gear: 50, pool: ['weapon:spear', 'weapon:staff', 'helm:nasal', 'helm:coif', 'armor:gambeson', 'gloves:work', 'boots:boots', 'boots:fur', 'left:kite'], potion: 30, food: ['ration', 20], mat: [['plotno', 45, 1], ['zelazo', 25, 1], ['mosiadz', 8, 1]] },
-    'Zbójca kościelny': { gold: [3, 7], gear: 45, pool: ['weapon:mace', 'weapon:club', 'helm:coif', 'helm:cap', 'armor:gambeson', 'armor:leather', 'gloves:work', 'boots:boots', 'left:round', 'left:kite'], potion: 30, food: ['roast', 25], mat: [['plotno', 45, 1], ['zelazo', 20, 1], ['mosiadz', 5, 1]] },
-    'Wygłodniały wilk': { gold: [0, 0], gear: 0, pool: [], potion: 0, food: ['meat', 75], mat: [['skora', 60, 1]] },
-    'Brunon Żelazny': { gold: [15, 25], gear: 100, pool: ['armor:leather', 'helm:nasal', 'boots:boots', 'gloves:work', 'left:round'], potion: 100, food: ['roast', 60], uniq: 'maul', mat: [['stal', 100, 1], ['mosiadz', 100, 1]] }
+    'Leśny napastnik': { gold: [2, 5], gear: 45, pool: ['weapon:club', 'weapon:dagger', 'weapon:hatchet', 'helm:cap', 'helm:hood', 'armor:shirt', 'armor:leather', 'gloves:work', 'boots:lapcie', 'boots:boots', 'left:round', 'left:buckler'], food: ['roast', 25], mat: [['plotno', 45, 1], ['zelazo', 20, 1]] },
+    'Oskrzydlający': { gold: [3, 6], gear: 45, pool: ['weapon:short', 'weapon:dagger', 'weapon:hatchet', 'helm:hood', 'armor:tunic', 'armor:leather', 'gloves:work', 'boots:shoes', 'boots:riding', 'left:buckler'], food: ['ration', 20], mat: [['plotno', 45, 1], ['skora', 20, 1], ['mosiadz', 5, 1]] },
+    'Włócznik': { gold: [4, 8], gear: 50, pool: ['weapon:spear', 'weapon:staff', 'helm:nasal', 'helm:coif', 'armor:gambeson', 'gloves:work', 'boots:boots', 'boots:fur', 'left:kite'], food: ['ration', 20], mat: [['plotno', 45, 1], ['zelazo', 25, 1], ['mosiadz', 8, 1]] },
+    'Zbójca kościelny': { gold: [3, 7], gear: 45, pool: ['weapon:mace', 'weapon:club', 'helm:coif', 'helm:cap', 'armor:gambeson', 'armor:leather', 'gloves:work', 'boots:boots', 'left:round', 'left:kite'], food: ['roast', 25], mat: [['plotno', 45, 1], ['zelazo', 20, 1], ['mosiadz', 5, 1]] },
+    'Wygłodniały wilk': { gold: [0, 0], gear: 0, pool: [], food: ['meat', 75], mat: [['skora', 60, 1]] },
+    'Brunon Żelazny': { gold: [15, 25], gear: 100, pool: ['armor:leather', 'helm:nasal', 'boots:boots', 'gloves:work', 'left:round'], food: ['roast', 60], uniq: 'maul', mat: [['stal', 100, 1], ['mosiadz', 100, 1]] }
   };
   const tierFor = lvl => lvl <= 1 ? 1 : lvl === 2 ? 2 : 3;
   const _defeat = defeat;
@@ -589,7 +589,6 @@
     if (g) at({ kind: 'gold', name: 'Monety', qty: g });
     if (L.uniq && !S.flags['uniq_' + L.uniq]) { S.flags['uniq_' + L.uniq] = true; at(makeUnique(L.uniq)); log('Brunon upuszcza swój maul. Leży w skrzyni razem z kielichem.', 'hit'); }
     if (L.pool.length && r100() < L.gear) at(roll(L.pool, tierFor(e.level || 1)));
-    if (r100() < L.potion) at(potion(pick(['hp', 'hp', 'sta']), 1));
     if (L.food && r100() < L.food[1]) at(foodItem(L.food[0], L.food[2] || 1));
     for (const [k, szansa, ile] of L.mat || []) if (r100() < szansa) at(matItem(k, ile));
   };
