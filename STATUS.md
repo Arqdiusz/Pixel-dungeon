@@ -5,7 +5,7 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
 ## Status (v90.0)
-v90.0 (`mikstury-v53.js`): życie i staminę leczą tylko flaszki przy pasie (2/3/4 łyki), trudniejsza wygrana walka dolewa po łyku. Do zrobienia: próba balansu w grze, wywary z bonusami (do ustalenia), mistrzowskie flaszki w grodzie.
+v90.0 (`mikstury-v53.js`): życie i staminę leczą tylko flaszki przy pasie (3/4/5 łyków), trudniejsza wygrana walka dolewa po łyku. Do zrobienia: próba balansu w grze, wywary z bonusami (do ustalenia), mistrzowskie flaszki w grodzie.
 v89.1 (`drobne-v90.js`, `tools/grafiki.py`, `design/ikony-drobne/`): drobne przedmioty (materiały, jadło, mikstury, rzeczy z zadań) mają ikony z arkusza Gemini. Do zrobienia: surowa skóra zamiast zwiniętej; mosiądz i stal nie wchodzą w żadne ulepszenie, derka nie ma działania.
 v89.0 (`samouczek-v89.js`, projekt `design/PROLOG-SAMOUCZEK.md`): prolog jako samouczek. Plansze fabuły (czekają na obrazy z Gemini), kółko celu, szlabany na przejściach do rozmowy z księdzem, odkrywanie miejsc i monit, pasek Mocy (mikstura mocy z sakwy, przy pasie dopiero na trzecim miejscu), obóz po wilkach, napad w nocy w środku snu z banerem „NAPAD!” i wymuszonym odpoczynkiem do pełna, Zbyszko z własnym przeciwnikiem (młody wilk, Pyszałek), wieś Brzezina zamiast Brzeziny.
 v88.3 (`prolog-v60.js`, `world-1.js`): kupiec przy wozie stoi przy drodze za mostkiem; z Kamiennego zakrętu można wrócić do wozu przed zasadzką Brunona

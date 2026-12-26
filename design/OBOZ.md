@@ -125,7 +125,7 @@ Zastępuje starsze zasady niżej tam, gdzie są sprzeczne. Cel: prosto, czytelni
 
 - Pas sznurkowy: dwie stałe flaszki, życie i stamina. Skórzany: + slot wzmocnienia. Żołnierski: jak skórzany, +1 łyk w każdej flaszce. Bez pasa: w walce tylko sakwa, za turę.
 - v90 (26.12): mikstur życia i staminy nie ma w sakwie ani jukach, są tylko flaszki.
-- Jakość flaszki: zwykła 2 łyki (+14 życia / +16 staminy), dobra 3 łyki (+18 / +20), mistrzowska 4 łyki (+24 / +26).
+- Jakość flaszki: zwykła 3 łyki (+12 życia / +14 staminy), dobra 4 łyki (+16 / +18), mistrzowska 5 łyków (+22 / +25). Łyk działa od razu.
 - Łyki wracają: sen (od 6 h) do pełna, krótki obóz (2 h) +1, wygrana trudniejsza walka (3+ wrogów albo wróg z 28+ życia) +1 życia i +1 staminy. Łyk z pasa bez tury, najwyżej jeden na turę.
 - Wzmocnienie: Siła +2/+3/+4, maks. stamina +6/+9/+12 (od razu dodana), Parowanie +8/+12/+16 pkt proc.; 3/4/5 tur; 1 łyk na sen (+1 w pasie żołnierskim). **Tylko w trakcie walki i tylko jedno naraz** (decyzja użytkownika). W pasie jeden wywar, nowy zastępuje stary.
 - Marta sprzedaje flaszki dobre (15) od 3. poziomu postaci oraz wywary (20/40/70). Mistrzowskie flaszki dopiero w grodzie (później).

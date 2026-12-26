@@ -325,7 +325,7 @@ def run():
             pas = karta["pas"]
             check(
                 pas["prolog"].count("Talizman: ") == 3 and "Krzyżyk Pana Dobromira" in pas["prolog"] and pas["kon"]
-                and pas["lyk"] == "18,2,true" and "Krzyżyk Pana Dobromira" in pas["po"] and "Pas:" not in pas["po"]
+                and pas["lyk"] == "16,3,true" and "Krzyżyk Pana Dobromira" in pas["po"] and "Pas:" not in pas["po"]
                 and pas["konPo"] and pas["giermek"] == 5 and pas["stary"] == "krzyzyk_d" and pas["raz"]
                 and pas["miejsca"] == "2+1/3,3+2/1,3+3/0" and pas["slabsza"] == "3+jest"
                 and pas["pasy"] == "false,false,15" and pas["kiel"] == "-,talizman kiel78" and pas["trzy"] == "T4,-,T3/T1,T2",

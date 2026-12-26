@@ -2,7 +2,7 @@
  * Przy pasie są dwie stałe flaszki: życie i stamina. Trzecie miejsce (wywar od Marty albo mikstura mocy) od zbroi na tors
  * poziomu 2 (Items40.miejscaPasa). Pas nie jest rzeczą (v82). Przy słabszej zbroi wywar zostaje schowany, nie przepada.
  * v90 (decyzja Arka 26.12): mikstur życia i staminy nie ma już w sakwie ani jukach, są tylko flaszki.
- * Jakość flaszki (0 zwykła, 1 dobra, 2 mistrzowska) decyduje o liczbie łyków (2/3/4) i o tym, ile daje łyk.
+ * Jakość flaszki (0 zwykła, 1 dobra, 2 mistrzowska) decyduje o liczbie łyków (3/4/5) i o tym, ile daje łyk.
  * Łyki: sen (odpoczynek od 6 h) napełnia do pełna, krótki obóz (2 h) dodaje 1, wygrana trudniejsza walka (3+ wrogów albo
  * ktoś bardzo silny) dodaje 1 do życia i do staminy. Łyk z pasa bez tury, najwyżej jeden na turę.
  * Wzmocnienie (Siła / Wytrwałość = maks. stamina / Skupienie = Parowanie): tylko w walce, jedno naraz, 3/4/5 tur.
@@ -11,7 +11,7 @@
 (() => {
   'use strict';
   const I = window.Items40;
-  const LYKI = [2, 3, 4], GAIN = { hp: [14, 18, 24], sta: [16, 20, 26] };
+  const LYKI = [3, 4, 5], GAIN = { hp: [12, 16, 22], sta: [14, 18, 25] };
   const POZIOM_DOBREJ = 3; // v90: jak przy broni, drugi poziom od 3. poziomu postaci; mistrzowskie dopiero w grodzie
   const MONETY_ZA_MIKSTURE = 4;
   const TURY = [3, 4, 5], BOOST = { str: [2, 3, 4], stam: [6, 9, 12], parry: [8, 12, 16] };
