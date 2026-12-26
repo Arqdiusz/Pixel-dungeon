@@ -49,8 +49,9 @@
   const zalozone = it => (gear(it) && !asMaster() ? S.p.eq[I.miejsce ? I.miejsce(it) : it.slot] : null);
   // Kratka jak w sakwie: obraz rzeczy, liczba sztuk, strzałka albo kłódka.
   function kratka(it, i) {
-    const znak = !gear(it) || asMaster() ? '' : I.lockedLvl(it) ? `<span class="lk40" title="Za niski poziom">${icon('lock')}</span>` : lepszy(it) ? '<i class="ar40 up" title="Lepszy">▲</i>' : K.wynik(it) < -.05 ? '<i class="ar40 down" title="Gorszy">▼</i>' : '';
-    return `<button class="t40 r${it.rarity || 0}${wyb === it ? ' pk-wyb' : ''}" data-rzecz="${i}" aria-pressed="${wyb === it}" aria-label="${esc(it.name)}${it.qty > 1 ? ', ' + it.qty + ' sztuk' : ''}">${C.itemSVG(it, gear(it) && it.slot === 'weapon' ? 'slot' : 'tile')}${it.qty > 1 ? `<b class="q40">×${it.qty}</b>` : ''}${znak}</button>`;
+    const znak = !gear(it) || asMaster() ? '' : I.lockedLvl(it) ? `<span class="lk40 nie40" title="Od poziomu ${it.lvl}">${icon('lock')}<b>${it.lvl}</b></span>` : lepszy(it) ? '<i class="ar40 up" title="Lepszy">▲</i>' : K.wynik(it) < -.05 ? '<i class="ar40 down" title="Gorszy">▼</i>' : '';
+    const zak = gear(it) && !asMaster() && I.lockedLvl(it);
+    return `<button class="t40 r${it.rarity || 0}${wyb === it ? ' pk-wyb' : ''}${zak ? ' zak40' : ''}" data-rzecz="${i}" aria-pressed="${wyb === it}" aria-label="${esc(it.name)}${it.qty > 1 ? ', ' + it.qty + ' sztuk' : ''}${zak ? ', od poziomu ' + it.lvl : ''}">${C.itemSVG(it, gear(it) && it.slot === 'weapon' ? 'slot' : 'tile')}${it.qty > 1 ? `<b class="q40">×${it.qty}</b>` : ''}${znak}</button>`;
   }
   const kratki = (l, indeks) => `<div class="grid40">${l.map(it => kratka(it, indeks(it))).join('')}${'<span class="t40 free" aria-hidden="true"></span>'.repeat((6 - l.length % 6) % 6)}</div>`;
   // Karta dotkniętej rzeczy: ta sama co w Ekwipunku.

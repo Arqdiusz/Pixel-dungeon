@@ -33,6 +33,7 @@
     ok: '<path d="M5 12.5l4.5 4.5L19 7"/>',
     no: '<path d="M6 6l12 12M18 6 6 18"/>',
     up: '<path d="M12 5l7 9H5z"/>',
+    lock: '<path d="M6 11h12v10H6z"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
     swap: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
     quest: '<path d="M6 3h10l2 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
@@ -78,7 +79,7 @@
     const lv = it.lvl || 1, okL = !I.lockedLvl(it), m = I.missStr(it), okS = !m;
     return `<div class="pk-req"><span class="${okL ? 'ok' : 'no'}">${zn(okL ? 'ok' : 'no')}Poziom ${lv}${okL ? '' : ` <small>(masz ${S.p.level || 1})</small>`}</span>` +
       (it.str ? `<span class="${okS ? 'ok' : 'no'}">${zn(okS ? 'ok' : 'no')}Siła ${it.str}${okS ? '' : ` <small>(masz ${I.baseStr()})</small>`}</span>` : '') +
-      `</div>` + (!okL ? `<p class="pk-uw no">Założysz od poziomu ${lv}. Widzisz, co daje.</p>` : !okS ? `<p class="pk-uw no">Za mało Siły: premie słabsze o ${Math.min(100, m * 25)}%.</p>` : '');
+      `</div>` + (!okL ? `<p class="pk-uw no pk-czemu">${zn('lock')}Założysz od poziomu ${lv} (masz ${S.p.level || 1}). Widzisz, co daje.</p>` : !okS ? `<p class="pk-uw no">Za mało Siły: premie słabsze o ${Math.min(100, m * 25)}%.</p>` : '');
   }
   function opis(it) {
     if (gear(it)) { const inf = info(it); return `<p class="pk-op">${esc(inf.desc)}</p>${inf.roll ? `<p class="pk-drob">${esc(inf.roll)}.</p>` : ''}${inf.src ? `<p class="pk-drob"><b>Skąd:</b> ${esc(inf.src)}</p>` : ''}`; }
@@ -106,6 +107,16 @@
     return `<div class="pk-po"><span class="pk-mini">Po założeniu</span>${zm.map(([k, l, u]) => { const d = t.after[k] - t.before[k]; return `<span class="${d > 0 ? 'up' : 'down'}">${zn(k)}${l} ${t.before[k]}${u} → <b>${t.after[k]}${u}</b></span>`; }).join('')}</div>`;
   }
 
+  /* v88.4: dlaczego tej rzeczy teraz nie założysz (poza poziomem, o którym mówią wymagania) */
+  function czemuNie(it, ctx) {
+    if (!gear(it)) return '';
+    if (asMaster()) return ctx.from === 'eq' ? '' : I.gearLock(it.slot);
+    if (I.lockedLvl(it)) return '';
+    if (ctx.from === 'none') return I.jukiAccess();
+    return ['bag', 'juki', 'drop'].includes(ctx.from) ? I.canWear(it, ctx.from) : '';
+  }
+  const naPoziom = it => `Założysz od poziomu ${it.lvl}, masz ${S.p.level || 1}.`;
+
   /* ── czynności ─────────────────────────────────────────────────── */
   function czynnosci(it, ctx) {
     const out = [], g = gear(it), f = ctx.from, walka = fighting();
@@ -117,13 +128,13 @@
     }
     if (!g && it.kind !== 'quest' && window.PrzedmiotAkcje) for (const [l, fn] of PrzedmiotAkcje(it, ctx)) P(l, () => fn(), { p: 1 });
     if (g && !asMaster() && (f === 'bag' || f === 'juki')) {
-      const lk = I.lockedLvl(it);
-      P(lk ? 'Od poziomu ' + it.lvl : 'Załóż' + (walka && it.slot === 'weapon' ? ' (tura)' : ''), () => I.wear(it, f), { p: 1, off: lk, k: 'E' });
+      const lk = I.lockedLvl(it), why = lk ? naPoziom(it) : I.canWear(it, f);
+      P(lk ? 'Od poziomu ' + it.lvl : 'Załóż' + (walka && it.slot === 'weapon' ? ' (tura)' : ''), () => I.wear(it, f), { p: 1, off: !!why, why, k: 'E' });
       if (!walka) P(f === 'bag' ? 'Do juk' : 'Do sakwy', () => I.moveItem(f, ctx.idx, f === 'bag' ? 'juki' : 'bag'));
       if (!walka) P('Wyrzuć', () => I.discard(it), { warn: 1 });
     }
     if (f === 'drop') {
-      if (g && !I.gearLock(it.slot)) { const lk = I.lockedLvl(it); P(lk ? 'Od poziomu ' + it.lvl : 'Załóż', () => I.wear(it, 'drop', ctx.drop), { off: lk, p: !lk && wynik(it) > .05 }); }
+      if (g && !I.gearLock(it.slot)) { const lk = I.lockedLvl(it), why = lk ? naPoziom(it) : I.canWear(it, 'drop'); P(lk ? 'Od poziomu ' + it.lvl : 'Załóż', () => I.wear(it, 'drop', ctx.drop), { off: !!why, why, p: !why && wynik(it) > .05 }); }
       P('Weź', () => I.take(ctx.drop), { p: !(g && wynik(it) > .05) });
     }
     if (g && f === 'eq' && !walka && !asMaster()) {
@@ -152,9 +163,15 @@
     const glowna = lista.find(a => a.p) || lista.find(a => !a.warn);
     if (tylkoGlowna) lista = lista.filter(a => a === glowna);
     lista.forEach(a => {
-      const b = el('button', (male && a !== glowna ? 'ok-maly' : 'b40' + (a.p ? ' p' : '')) + (a.warn ? ' pk-warn' : ''), (a.ic ? zn(a.ic) : '') + esc(a.l) + (a.k ? `<kbd>${a.k}</kbd>` : ''));
-      b.disabled = !!a.off;
+      const b = el('button', (male && a !== glowna ? 'ok-maly' : 'b40' + (a.p ? ' p' : '')) + (a.warn ? ' pk-warn' : '') + (a.off ? ' pk-nie' : ''), (a.off ? zn('lock') : a.ic ? zn(a.ic) : '') + esc(a.l) + (a.k && !a.off ? `<kbd>${a.k}</kbd>` : ''));
+      if (a.off) b.setAttribute('aria-disabled', 'true');
       b.onclick = () => {
+        if (a.off) { // v88.4: zamiast cichego, szarego przycisku pokazujemy powód i podświetlamy go
+          const uw = box.querySelector('.pk-czemu');
+          if (uw) { uw.classList.remove('pk-mig'); void uw.offsetWidth; uw.classList.add('pk-mig'); }
+          else if (a.why) { err.textContent = a.why; err.hidden = false; }
+          return;
+        }
         if (a.warn && !b.dataset.sure) { b.dataset.sure = 1; b.innerHTML = 'Na pewno?'; return; }
         const m = a.fn();
         if (m === 'zostan') return;
@@ -185,7 +202,7 @@
     return `<div class="pk-zam"><span class="pk-mini">Zamień na… <small>(${l.length})</small></span>${l.map(([it, src, i, w]) => {
       const d = delta(it), ch = Object.entries(d).filter(([, v]) => v).slice(0, 3).map(([k, v]) => `<i class="${v > 0 ? 'up' : 'down'}">${sgn(v)}${UNIT(k)} ${RNAME[k]}</i>`).join('');
       const lk = I.lockedLvl(it);
-      return `<div class="pk-zr"><button class="pk-zrIc" data-pokaz="${src}:${i}" aria-label="Pokaż ${esc(it.name)}">${ikona(it)}</button><button class="pk-zrTx" data-pokaz="${src}:${i}"><b style="color:${RC(it.rarity)}">${esc(it.name)}</b><span>${ch || '<i>bez zmian</i>'}${src === 'juki' ? ' <em>· juki</em>' : ''}</span></button>${lk ? `<span class="pk-zrLk">poz. ${it.lvl}</span>` : `<button class="b40 ${w > .05 ? 'p' : ''} pk-zrB" data-zamien="${src}:${i}">${w > .05 ? zn('up') : ''}Załóż</button>`}</div>`;
+      return `<div class="pk-zr"><button class="pk-zrIc" data-pokaz="${src}:${i}" aria-label="Pokaż ${esc(it.name)}">${ikona(it)}</button><button class="pk-zrTx" data-pokaz="${src}:${i}"><b style="color:${RC(it.rarity)}">${esc(it.name)}</b><span>${ch || '<i>bez zmian</i>'}${src === 'juki' ? ' <em>· juki</em>' : ''}</span></button>${lk ? `<span class="pk-zrLk" title="Założysz od poziomu ${it.lvl}">${zn('lock')}poz. ${it.lvl}</span>` : `<button class="b40 ${w > .05 ? 'p' : ''} pk-zrB" data-zamien="${src}:${i}">${w > .05 ? zn('up') : ''}Załóż</button>`}</div>`;
     }).join('')}</div>`;
   }
 
@@ -218,6 +235,7 @@
     sheet = el('section', 'pkc ok-sz', `${por ? '' : `<button class="pkc-x" aria-label="Zamknij">${zn('no')}</button>`}
 ${artykul(it, cur, MIEJSCE[ctx.from] || (g ? 'Rynsztunek' : 'Przedmiot'), klucze, por)}${por ? artykul(cur, null, 'Założone', klucze, true) : ''}
 ${g && !por ? (wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0] : ''}
+${g && !por && czemuNie(it, ctx) ? `<p class="pk-uw no pk-czemu">${zn('lock')}${esc(czemuNie(it, ctx))}</p>` : ''}
 ${g && !por ? uwagaPasa(it, ctx) : ''}
 ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
 <p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">${por ? 'Wróć' : 'Więcej'}</button>${cur && !por ? '<button class="b40 pkc-por">Porównaj</button>' : ''}</div>${por ? '' : '<div class="ok-male"></div>'}`);
@@ -271,7 +289,7 @@ ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
     const ops = g ? `<p class="pk-op">${esc(inf.desc)}</p>${inf.roll ? `<p class="pk-drob">${esc(inf.roll)}.</p>` : ''}${inf.src ? `<p class="pk-drob"><b>Skąd:</b> ${esc(inf.src)}</p>` : ''}` : it.kind === 'food' ? `<p class="pk-op">${esc(I.FOOD[it.food][1])}</p>` : opis(it);
     pkp = el('section', 'pkp', `<header class="pkp-h"><h2 style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h2>${linia(rodzaj(it))}${g ? linia(`<b style="color:${RC(it.rarity)}">${I.RAR5[it.rarity || 0]}</b>${it.cudzy ? ' · <b class="down">cudzy −20%</b>' : poziomTxt(it)}`) : linia(MIEJSCE[ctx.from] || '')}</header>
 ${wym}${obrazDuzy(it)}
-<div class="pkp-sek">${sekcjaCechy(it, ctx)}${sekcjaPor(it, ctx)}<section class="pkp-opis"><h4>Opis</h4>${ops}</section>${g && !asMaster() && I.setOf(it).length ? `<section><h4>Zestaw</h4>${zestaw(it)}</section>` : ''}${g && !asMaster() && (I.lockedLvl(it) || I.missStr(it)) ? `<section>${(wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0]}</section>` : ''}</div>
+<div class="pkp-sek">${sekcjaCechy(it, ctx)}${sekcjaPor(it, ctx)}<section class="pkp-opis"><h4>Opis</h4>${ops}</section>${g && !asMaster() && I.setOf(it).length ? `<section><h4>Zestaw</h4>${zestaw(it)}</section>` : ''}${g && !asMaster() && (I.lockedLvl(it) || I.missStr(it)) ? `<section>${(wymagania(it).match(/<p class="pk-uw[\s\S]*$/) || [''])[0]}</section>` : ''}${g && czemuNie(it, ctx) ? `<section><p class="pk-uw no pk-czemu">${zn('lock')}${esc(czemuNie(it, ctx))}</p></section>` : ''}</div>
 <p class="pk-err" role="alert" hidden></p><div class="pk-acts"><button class="b40 pkc-more">${ctx.host ? 'Wróć' : 'Mniej'}</button></div>`);
     d.append(pkp);
     const tabs = d.querySelector('.tabs40'), rd = d.getBoundingClientRect();
@@ -372,7 +390,7 @@ ${wym}${obrazDuzy(it)}
     fb.querySelectorAll('button').forEach(b => b.onclick = () => { filtr = b.dataset.f; zastosuj(); });
     zastosuj();
     // 4. podpowiedź pod sakwą: krócej
-    const h = sak.querySelector('.hint40'); if (h && !asMaster()) h.innerHTML = `${zn('up')} lepsze od założonego · dotknij slotu, by zamienić`;
+    const h = sak.querySelector('.hint40'); if (h && !asMaster()) h.innerHTML = `${zn('up')} lepsze od założonego · dotknij slotu, by zamienić${d.querySelector('.t40.zak40') ? `<br>${zn('lock')} kłódka z liczbą: założysz od tego poziomu` : ''}`;
     // 5. przedmioty fabularne: od razu „→ zadanie” pod ikoną
     d.querySelectorAll('#fab40 .t40[data-k]').forEach(t => { const it = item(t.dataset.k); if (it && !asMaster() && ZADANIE[it.questId]) t.insertAdjacentHTML('beforeend', `<i class="pk-zad" title="Należy do zadania">${zn('quest')}</i>`); });
   }
