@@ -45,3 +45,4 @@
   .pl89obraz{height:calc(100vh - 70px);max-height:none}
 }
 dialog#dialog.cv45 button.cv45skip{font-size:13px;opacity:.85}
+.mp64Pin.poi i{background:var(--mp-poi);width:13px;height:13px;transform:rotate(45deg)}

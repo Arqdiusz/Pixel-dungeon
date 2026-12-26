@@ -152,9 +152,9 @@ function resumeScene() {
       if (sc.step === 0) {
         if (sc.kind === 'intro') {
           // v89: krótko (design/PROLOG-SAMOUCZEK.md, scena 1)
-          say(d, 'Zbyszko', -1, 'Panie, dokąd właściwie jedziemy?');
-          say(d, 'Pan Dobromir', 10, 'Przed siebie. Na razie ci wystarczy.');
-          say(d, 'Pan Dobromir', 10, 'Póki droga spokojna, lekcja. Co ważniejsze w marszu?', 'kpina');
+          say(d, 'Zbyszko', -1, 'Panie, po co nam właściwie te Brzeziny?');
+          say(d, 'Pan Dobromir', 10, 'Zobaczysz, jak dojedziemy. Na razie ci wystarczy.');
+          say(d, 'Pan Dobromir', 10, 'Trzy tygodnie pytasz o to samo. Powiedz lepiej, co zapamiętałeś z moich nauk. Co ważniejsze w marszu?', 'kpina');
         } else
           para(
             d,
@@ -174,7 +174,7 @@ function resumeScene() {
         ]);
       } else if (sc.step === 1) {
         if (sc.kind === 'intro')
-          say(d, 'Pan Dobromir', 10, 'A w walce? Oddech czy twarda skóra?');
+          say(d, 'Pan Dobromir', 10, 'No proszę, coś jednak zostało. A w walce? Oddech czy twarda skóra?', 'kpina');
         else para(d, 'Wybierz drugą lekcję.');
         choices(d, [
           {

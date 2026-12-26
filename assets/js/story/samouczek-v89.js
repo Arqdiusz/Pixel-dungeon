@@ -4,16 +4,16 @@
  * 1. Plansze fabuły: dwie na start, trzecia po przysiędze (S.scene.kind 'plansza89'). Obrazy z assets/images/prolog/
  *    (kadr_prolog_N.png); dopóki ich nie ma, pergamin z tekstem.
  * 2. Kółko celu: numer zadania i strzałka na krawędzi okna gry (#cel89). Cel liczy cel(); na innej krainie wskazuje wyjście.
- * 3. Zamknięte przejścia: w prologu i po nim, dopóki giermek nie porozmawia z księdzem, działają tylko wyjścia w stronę celu.
+ * 3. Swoboda ruchu: odkryte miejsca (Jama wilków) trafiają na mapę; kto długo nie zbliża się do celu, słyszy monit Zbyszka.
  * 4. Moc: umiejętność specjalna (atak 3) kosztuje 1 Moc (a.moc, maks. mocMax(a) = 1). Moc wraca tylko po pełnym odpoczynku
- *    (Nocleg albo „Do pełna” od 6 godzin), który daje też premię „Wypoczęty” (+25% maks. staminy do końca następnej walki).
+ *    (Nocleg albo „Do pełna” od 6 godzin), który daje też premię „Wypoczęty” (+25% maks. staminy przez 12 godzin).
  *    Premia z posiłku stoi w czasie snu. Dawna „moc” z liczbami (bazaCechy 'power') znika.
  * 5. Obóz po wilkach (S.prologue.oboz89: 'gotuj' → 'spij' → 'swit' → 'walka' → 'po'): okno Obóz działa w prologu,
  *    Zbyszko gotuje z juków, nocleg trwa do świtu (6:00), bez napadu w czasie snu.
- * 6. Napad o świcie: dwóch zwiadowców Brunona. Pierwsza runda: tylko obrona. Po ruchu Dobromira gracz wybiera ruch Zbyszka
+ * 6. Napad o świcie: dwóch zwiadowców zbójów (bohaterowie jeszcze nie znają Brunona). Pierwsza runda: tylko obrona. Po ruchu Dobromira gracz wybiera ruch Zbyszka
  *    (#ruch89). Zwiadowca z e.naZbyszka bije Zbyszka (Zbyszko nie spada poniżej 1 HP), drugi Dobromira. */
 (() => {
-  const MOC_MAX = 1, WYPOCZETY = 0.25, START_MIN = 18 * 60, SWIT = 6 * 60;
+  const MOC_MAX = 1, WYPOCZETY = 0.25, WYPOCZETY_MIN = 12 * 60, START_MIN = 18 * 60, SWIT = 6 * 60;
   const mocMax = () => MOC_MAX; // później: więcej na wyższych poziomach
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const pr = () => (S && S.prologue) || {};
@@ -23,7 +23,7 @@
   const blisko = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) <= 1;
 
   /* ── Typy wrogów: zwiadowcy Brunona ────────────────────────────── */
-  const ZWIAD = TYPES.push({ name: 'Zwiadowca Brunona', level: 1, hp: 26, sta: 24, cost: 6, d: [4, 7], range: 1, color: '#6b5a45', special: 'Pchnięcie', ludzik: 'szczurek' }) - 1;
+  const ZWIAD = TYPES.push({ name: 'Zwiadowca zbójów', level: 1, hp: 26, sta: 24, cost: 6, d: [4, 7], range: 1, color: '#6b5a45', special: 'Pchnięcie', ludzik: 'szczurek' }) - 1;
   const ZWIAD2 = TYPES.push({ name: 'Zwiadowca z pałką', level: 1, hp: 26, sta: 24, cost: 6, d: [4, 7], range: 1, color: '#6b5a45', special: 'Mocny cios', ludzik: 'kolek' }) - 1;
 
   /* ── Stan: nowa gra, start, stare zapisy ───────────────────────── */
@@ -62,8 +62,8 @@
 
   /* ── 1. Plansze fabuły ─────────────────────────────────────────── */
   const PLANSZE = {
-    1: ['Stary rycerz Dobromir jedzie traktem na wschód. Za nim jego giermek, Zbyszko.', 'Dobromir nie mówi, dokąd jadą.'],
-    2: ['W lasach przy trakcie grasuje banda Brunona Żelaznego.', 'Kupcy jeżdżą tylko za dnia i nigdy sami.'],
+    1: ['Stary rycerz Dobromir i jego giermek Zbyszko.', 'Od trzech tygodni są w drodze.'],
+    2: ['Dobromir jedzie do Brzezin.', 'Po co, nie mówi nawet giermkowi.'],
     3: ['Pod starym dębem Zbyszko usypuje kopiec.', 'Na Chabrze, z księgą przy piersi, rusza do Brzezin.'],
   };
   // Numery plansz, które mają już obraz w assets/images/prolog/ (bez listy przeglądarka zgłaszałaby błąd 404).
@@ -147,12 +147,12 @@
   const SCENY = {
     swit89(d) {
       para(d, 'Świta. Trzask gałęzi. Dwóch ludzi z nożami skrada się do juków.');
-      say(d, 'Pan Dobromir', 10, 'Zwiadowcy Brunona. Zbyszko, miecz w dłoń!', 'gniew');
-      para(d, 'Moc odnowiona. Wypoczęty: +25% staminy do końca walki. Premia z posiłku liczy się od teraz. Walczycie obaj: najpierw ruch Dobromira, potem Zbyszka.', 'fine');
+      say(d, 'Pan Dobromir', 10, 'Zbóje. Zbyszko, miecz w dłoń!', 'gniew');
+      para(d, 'Moc odnowiona. Wypoczęty: +25% staminy przez 12 godzin. Premia z posiłku liczy się od teraz. Walczycie obaj: najpierw ruch Dobromira, potem Zbyszka.', 'fine');
       progress('Do broni', zacznijNapad);
     },
     poswicie89(d) {
-      say(d, 'Pan Dobromir', 10, 'Brunon wie, że jedziemy. Zwijaj obóz.');
+      say(d, 'Pan Dobromir', 10, 'To byli zwiadowcy. Ktoś na nas czeka. Zwijaj obóz.');
       say(d, 'Zbyszko', -1, 'Zawracamy, panie?', 'zaskoczenie');
       say(d, 'Pan Dobromir', 10, 'Rycerz nie zawraca.', 'kpina');
       progress('W drogę', () => {
@@ -226,13 +226,14 @@
   function wypoczety(a) {
     a.effects = (a.effects || []).filter((e) => !e.wyp89);
     const plus = Math.max(1, Math.round(total('sta', a) * WYPOCZETY));
-    a.effects.push({ name: 'Wypoczęty', opis: '+25% maks. staminy do końca następnej walki', stats: { sta: plus }, turns: 9999, wyp89: true });
+    a.effects.push({ name: 'Wypoczęty', opis: '+25% maks. staminy przez 12 godzin', stats: { sta: plus }, turns: 9999, wyp89: true, do89: S.minutes + WYPOCZETY_MIN });
     a.sta = total('sta', a);
     a.moc = mocMax(a);
   }
-  function poWalce() {
-    for (const a of [S.p, S.master]) if (a && a.effects && a.effects.some((e) => e.wyp89)) {
-      a.effects = a.effects.filter((e) => !e.wyp89);
+  // „Wypoczęty” mija po 12 godzinach czasu gry (sprawdzane przy każdym odświeżeniu).
+  function wygasWypoczety() {
+    for (const a of [S.p, S.master]) if (a && a.effects && a.effects.some((e) => e.wyp89 && !(S.minutes < e.do89))) {
+      a.effects = a.effects.filter((e) => !(e.wyp89 && !(S.minutes < e.do89)));
       a.sta = Math.min(a.sta, total('sta', a));
     }
   }
@@ -310,7 +311,7 @@
       if (mode === 'nocleg' || (['pelna', 'full'].includes(mode) && godz >= 6)) {
         wypoczety(S.p);
         if (asMaster()) { const a = S.master; a.hp = total('hp', a); wypoczety(a); }
-        log('Pełny odpoczynek: Moc odnowiona. Wypoczęty: +25% maks. staminy do końca następnej walki.', 'heal');
+        log('Pełny odpoczynek: Moc odnowiona. Wypoczęty: +25% maks. staminy przez 12 godzin.', 'heal');
       }
       if (sam) {
         S.prologue.oboz89 = 'swit';
@@ -459,7 +460,6 @@
     try { r = next(...args); } finally { cichoStagger = false; }
     if (S.p) S.p.guard89 = false;
     if (byla && !fighting()) {
-      poWalce();
       if (etapObozu() === 'walka' && !pr().done) {
         S.prologue.oboz89 = 'po-walce';
         S.scene = { kind: 'poswicie89' };
@@ -524,14 +524,37 @@
     if (b) { e.preventDefault(); e.stopImmediatePropagation(); b.click(); }
   }, true);
 
-  /* ── 3. Zamknięte przejścia ─────────────────────────────────────── */
-  function mapaCelu() {
-    if (!S) return null;
-    const p = pr();
-    if (!p.done) return p.v89 ? (p.traveller ? 'road3' : 'road1') : null;
-    if (!S.quest || !S.quest.discovered) return 'village';
-    return null;
+  /* ── 3. Swoboda ruchu: odkryte miejsca i monit, gdy gracz długo błądzi ─ */
+  // Miejsca do odkrycia (na mapie jak znaczniki). Odkrywa je podejście na 4 pola.
+  const MIEJSCA = [{ map: 'road1', k: 'jama', x: 25, y: 5, n: 'Jama wilków', t: 'Nora pod korzeniami. Czuć wilka.' }];
+  const poi = (id) => MIEJSCA.filter((p) => p.map === id && S && S.world && S.world.poi89 && S.world.poi89[p.k]);
+  function odkrywaj() {
+    const a = hero();
+    for (const p of MIEJSCA) {
+      if (p.map !== S.map || (S.world.poi89 && S.world.poi89[p.k])) continue;
+      if (Math.abs(a.x - p.x) + Math.abs(a.y - p.y) > 4) continue;
+      (S.world.poi89 = S.world.poi89 || {})[p.k] = 1;
+      log('Odkryto: „' + p.n + '”. Miejsce zaznaczone na mapie.', 'scene');
+    }
   }
+  const BLADZI = 35; // tyle kroków bez zbliżenia się do celu i jest monit
+  function pilnujDrogi() {
+    const c = cel(), p = c && punktNaMapie(c);
+    if (!p) { S.blad89 = null; return; }
+    const a = hero(), d = Math.abs(a.x - p.x) + Math.abs(a.y - p.y), k = S.map + ':' + p.x + ',' + p.y;
+    const b = S.blad89 && S.blad89.k === k ? S.blad89 : (S.blad89 = { k, best: d, kroki: 0 });
+    if (d < b.best) { b.best = d; b.kroki = 0; return; }
+    if (++b.kroki < BLADZI) return;
+    b.kroki = 0;
+    b.best = d;
+    log(!pr().done ? 'Zbyszko: „Panie, powinniśmy wrócić na trakt i udać się do Brzezin!”' : 'Zbyszko: „Powinienem wrócić na trakt i udać się do Brzezin.”', 'scene');
+  }
+  Hooks.wrap('move', function (next, ...args) {
+    const r = next(...args);
+    try { if (S && !titleActive && !fighting() && S.map !== '_camp') { odkrywaj(); pilnujDrogi(); } } catch (e) { console.warn('[samouczek89] droga', e); }
+    return r;
+  });
+
   function odleglosci(cel) {
     const d = { [cel]: 0 }, q = [cel];
     while (q.length) {
@@ -543,32 +566,6 @@
     }
     return d;
   }
-  function zamkniete(e, mapId = S.map) {
-    const cel = mapaCelu();
-    if (!cel || !e || e.locked || mapId === '_camp' || !S.maps[e.to]) return false;
-    const d = odleglosci(cel);
-    return !(d[e.to] != null && d[mapId] != null && d[e.to] < d[mapId]);
-  }
-  Hooks.wrap('useExit', function (next, e, ...rest) {
-    if (S && !fighting() && zamkniete(e)) {
-      const a = hero(), m = map();
-      a.x = Math.max(2, Math.min(m.w - 3, a.x));
-      a.y = Math.max(2, Math.min(m.h - 3, a.y));
-      log(!pr().done
-        ? (pr().wolvesWon && !pr().traveller ? 'Pan Dobromir: „Najpierw zobaczmy, co z tym wozem.”' : 'Pan Dobromir: „Nie tędy, Zbyszko.”')
-        : 'Zbyszko: „Najpierw ksiądz w Brzezinach. Obiecałem.”', 'scene');
-      stopHold();
-      render();
-      save();
-      return;
-    }
-    return next(e, ...rest);
-  });
-  if (window.Przejscia85) {
-    const _rys = Przejscia85.rysuj;
-    Przejscia85.rysuj = (c, m, e) => _rys(c, m, S && m === map() && zamkniete(e) ? { ...e, locked: true } : e);
-  }
-
   /* ── 2. Kółko celu na krawędzi okna gry ────────────────────────── */
   function cel() {
     if (!S || titleActive || S.map === '_camp') return null;
@@ -651,6 +648,7 @@
     const r = next(...args);
     if (!S || titleActive) return r;
     ukryjPlansze();
+    wygasWypoczety();
     if (ruch && !ruch.hidden && !napad()) { ruch.hidden = true; busy = false; }
     try {
       // Moc: osobny pasek w nagłówku (dawny pasek „mocy” z liczbami znika).
@@ -687,5 +685,5 @@
     return r;
   });
 
-  window.Samouczek89 = { obozWolny, mocMax, cel, zamkniete, wypoczety, zacznijNapad, PLANSZE };
+  window.Samouczek89 = { obozWolny, mocMax, cel, poi, wypoczety, zacznijNapad, PLANSZE, MIEJSCA };
 })();
