@@ -26,7 +26,7 @@
   }) - 1;
   const WYGLAD = { name: 'Basior', fur: '#a8a092', size: 1.22, angry: true, scar: true, torn: true, eye: 'ok', young: false };
   const KRWAWIENIE = 2, ZNIZKA = 0.8;
-  const WOZ = { x: 52, y: 17 };
+  const WOZ = { x: 48, y: 16 }; // v84.6: przy drodze, tuż za mostkiem (dawniej 52,17 za wozem: trudno było podejść)
 
   const krwawi = (a) => !!(a && (a.effects || []).some((e) => e.krwawi60 && e.turns > 0));
   function zran(a, tury = 9999) {
@@ -141,6 +141,16 @@
     save();
     resumeScene();
   });
+  // Kamienny zakręt przed zasadzką: kto minął kupca, dostaje przypomnienie, że można zawrócić.
+  Hooks.wrap('useExit', function (next, e, ...rest) {
+    const r = next(e, ...rest);
+    if (S && S.map === 'road3' && e && e.to === 'road3' && !S.prologue.done && !S.prologue.traveller && !S.story.banditsStarted && !S.prologue.wozWroc) {
+      S.prologue.wozWroc = true;
+      log('Za plecami został kupiec przy przewróconym wozie. Możesz jeszcze zawrócić na Wilczy trakt.', 'scene');
+      save();
+    }
+    return r;
+  });
   // Za mostkiem: wóz widać już z daleka, więc tylko jedna linijka, bez okna.
   Hooks.wrap('move', function (next, ...args) {
     const r = next(...args);
@@ -163,6 +173,9 @@
       st.flags = st.flags || {};
       st.flags.kupiecTrakt60 = 1;
     }
+    // v84.6: stare zapisy z kupcem za wozem przenosimy na pole przy drodze
+    const w = st && st.maps && st.maps.road1 && (st.maps.road1.npcs || []).find((n) => n.id === 'wojciech60');
+    if (w && w.x === 52 && w.y === 17 && st.prologue && !st.prologue.done) { w.x = WOZ.x; w.y = WOZ.y; w.home = { ...WOZ }; }
     return r;
   });
   // Po pożegnaniu mistrza kupca już nie ma na trakcie (dotarł do Brzezin pieszo, wóz znów leży: woz-v78.js).

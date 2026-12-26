@@ -6,6 +6,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 ## Status (v89.0)
 v89.0 (`samouczek-v89.js`, projekt `design/PROLOG-SAMOUCZEK.md`): prolog jako samouczek. Plansze fabuły (czekają na obrazy z Gemini), kółko celu na krawędzi okna gry, swoboda ruchu z odkrywaniem miejsc i monitem, pasek Mocy (specjał raz, Moc wraca po pełnym odpoczynku, „Wypoczęty” na 12 godzin), obóz z gotowaniem i noclegiem po wilkach, napad o świcie z ruchem Zbyszka, krótsze rozmowy i „Pomiń”.
+v88.3 (`prolog-v60.js`, `world-1.js`): kupiec przy wozie stoi przy drodze za mostkiem; z Kamiennego zakrętu można wrócić do wozu przed zasadzką Brunona
+v88.2 (`chod-konia-v89.js`, `travel-v36.js`, `render-1.js`): koń idzie płynnie po śladzie giermka, tuż za nim i w drugim planie; krok giermka bez przystanków przy trzymanym kierunku.
 v88.1 (`travel-v36.js`): przy staminie 1 giermek pieszo idzie o połowę wolniej (krok 2 minuty, wolniejszy ruch i animacja); w siodle i w walce bez zmian.
 v88.0 (`travel-v36.js`, `konie-v81.js`, `combat.js`, `chaber-v69.js`, `ui-v39.js`, `sterowanie-v86.js`): koń po zsiadaniu idzie za giermkiem, „Zostań” / „Zagwiżdż” (gwizd zawsze, koń dobiega z 3–4 pól), bez energii nie da się go dosiąść. Cios z siodła 8 STA + 10/16/12 energii, czyli 2 ciosy na wypoczętym koniu, więcej z poziomem konia (co 5 trafień). Karmienie od razu, bez limitu.
 v87.2 (`sterowanie-v86.js`): większa martwa strefa joysticka i martwe kliny na skosach.

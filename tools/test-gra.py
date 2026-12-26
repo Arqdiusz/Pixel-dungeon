@@ -873,9 +873,16 @@ def run():
                   w.zaMna = Math.abs(h().x - a.x) + Math.abs(h().y - a.y) <= 1;
                   Kon88.zostan(); for (let i = 0; i < 3; i++) move(1, 0);
                   w.zostal = Math.abs(h().x - a.x) + Math.abs(h().y - a.y) > 1 && h().zostan;
-                  h().power = 0; Kon88.zagwizdz(); const d0 = Math.abs(h().x - a.x) + Math.abs(h().y - a.y);
+                  h().power = 0; Kon88.zagwizdz(); draw(); const d0 = Math.hypot(ChodKonia.stan.pkt[0].x - a.x, ChodKonia.stan.pkt[0].y - a.y);
                   await new Promise((r) => setTimeout(r, 1500));
                   w.gwizd = (d0 >= 2) + ' ' + (Math.abs(h().x - a.x) + Math.abs(h().y - a.y) <= 1) + ' ' + Kon88.idzie();
+                  { // v89: obraz konia idzie płynnie po śladzie: bez skoków i zawsze blisko giermka
+                    let skok = 0, dal = 0, o = null; const kl = [...Array(4)].map(() => [-1, 0]);
+                    for (const [dx, dy] of kl) { move(dx, dy); for (let t = performance.now(); performance.now() - t < 165;) { await new Promise((r) => requestAnimationFrame(r));
+                      const g = entityVisual(a, 'actor'), k = ChodKonia.poz(h(), g, true), n = performance.now();
+                      if (o) skok = Math.max(skok, Math.hypot(k.x - o.x, k.y - o.y) / Math.max(16, n - o.n)); dal = Math.max(dal, Math.hypot(k.x - g.x, k.y - g.y)); o = { x: k.x, y: k.y, n }; } }
+                    w.plynnie = skok < 0.0125 && dal < 1.8;
+                  }
                   toggleMount(); w.bezSil = a.mounted;
                   a.sta = 1; S.p.zmeczony88 = false; const m0 = S.minutes, x0 = a.x; move(-1, 0); const m1 = S.minutes, x1 = a.x; move(-1, 0);
                   w.wolno = (m1 - m0) + ' ' + (x1 - x0) + ' ' + (a.x - x1);
@@ -884,7 +891,7 @@ def run():
                 })()"""
             )
             check(
-                kon88 == {"raz": "18 8", "dwa": 6, "trzy": 6, "moze": True, "zsiadl": "true 1 true", "zaMna": True, "zostal": True, "gwizd": "true true true", "bezSil": False, "wolno": "2 -1 0"},
+                kon88 == {"raz": "18 8", "dwa": 6, "trzy": 6, "moze": True, "zsiadl": "true 1 true", "zaMna": True, "zostal": True, "gwizd": "true true true", "plynnie": True, "bezSil": False, "wolno": "2 -1 0"},
                 f"Koń: 2 ciosy z siodła, chodzi za giermkiem, Zostań, gwizd, bez energii nie wsiądziesz, zmęczony idzie wolniej ({kon88})",
             )
 

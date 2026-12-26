@@ -19,6 +19,22 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Napad o świcie**: dwóch zwiadowców Brunona. Pierwsza runda tylko obrona. Po ruchu Dobromira gracz wybiera ruch Zbyszka (pchnięcie albo zasłona); Zbyszko nie spada poniżej 1 HP.
 - **Krótsze rozmowy**: Zbyszko pyta o cel, Dobromir zbywa go i kpiąco sprawdza, co zapamiętał z nauk (dwie lekcje); wilki, wilki, wóz, Brunon i przysięga skrócone; prolog zaczyna się o 18:00. W każdej dłuższej rozmowie przycisk „Pomiń”.
 - Kod: `story/samouczek-v89.js`, `css/samouczek-v89.css`, zmiany w `story.js`, `prolog-v60.js`, `dialog-v45.js`, `meals-v44.js`, `oboz-v70.js`, `world-1.js`, `mapa-v64.js` (odkryte miejsca), zmienne `--moc89`, `--cel89-…`, `--pl89-…`, `--pas89-…` w `theme.css`. Test: nowe sprawdzenie w `tools/test-gra.py`.
+## v88.3 — Do kupca przy wozie da się podejść i wrócić ✅
+
+**Data:** 2026-12-25
+
+- **Kupiec Wojciech stoi przy drodze, tuż za mostkiem** (pole 48,16), a nie za wozem przy wyjściu z krainy. Wcześniej jedyne wolne pole obok niego leżało tuż przy przejściu na Kamienny zakręt. Stare zapisy z kupcem w starym miejscu przenoszą się same.
+- **Z Kamiennego zakrętu można zawrócić na Wilczy trakt, dopóki nie zacznie się zasadzka Brunona.** Kto minął kupca bez rozmowy, po wejściu dostaje w kronice przypomnienie, że może zawrócić.
+- Pliki: `prolog-v60.js`, `world-1.js` (`useExit`), `zadania-v49.js` (cel wpisu „Rozbity wóz”).
+- Testy: `tools/test-gra.py`, skrypt sprawdzający wyjście, powrót i rozmowę z drogi.
+## v88.2 — Koń płynnie idzie za giermkiem ✅
+
+**Data:** 2026-12-26
+
+- Koń idzie dokładnie po śladzie giermka, tuż za nim i w drugim planie: w marszu około pola z tyłu, na postoju pół pola. Sam rusza, zwalnia i staje, nie przeskakuje już o pole ani nie ścina zakrętów (`chod-konia-v89.js`, `window.ChodKonia`).
+- Krok giermka trwa teraz tyle, co odstęp między krokami przy trzymanym kierunku (170 ms, zmęczony 335 ms), więc marsz, jazda i kamera nie przystają na każdym polu.
+- Po gwizdnięciu koń dobiega jednym ciągłym ruchem.
+- Test: płynność i odległość konia w `tools/test-gra.py`.
 
 ---
 

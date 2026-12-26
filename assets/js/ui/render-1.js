@@ -337,12 +337,17 @@ function draw() {
     hits.push({ x: d.x * T, y: d.y * T, lup: { x: d.x, y: d.y }, text: ds.map((d) => d.item.name + (d.item.qty > 1 ? ' ×' + d.item.qty : '')).join('\n') });
   }
   let h = replay?.horse || S.p.horse;
+  // v89: koń bez jeźdźca. Gdy idzie za giermkiem, stoi w drugim planie tuż za nim (chod-konia-v89.js).
+  let hv = null, zaMna = false;
   if (!actor.mounted && h.map === S.map) {
-    // v88: koń idzie za giermkiem, więc rysujemy go z ruchem (motions 'horse' z travel-v36.js)
-    const hv = replay ? { x: h.x, y: h.y, phase: 0 } : entityVisual(h, 'horse'), idzie = motions.has('horse');
+    zaMna = !replay && !fighting() && !h.zostan && !asMaster();
+    const stary = replay && !(ChodKonia.stan && ChodKonia.stan.lx === h.x && ChodKonia.stan.ly === h.y);
+    hv = stary ? { x: h.x, y: h.y, dir: h.dir || 'right', klatka: null } : ChodKonia.poz(replay ? S.p.horse : h, entityVisual(actor, 'actor'), zaMna);
+  } else motions.delete('horse');
+  const rysujKonia = () => {
     Ludziki.cien(c, hv.x * T + 16, hv.y * T + 27, 16);
-    Ludziki.kon(c, hv.x * T + 16, hv.y * T + 27, Konie.wyglad(h), h.dir || 'right', idzie ? Math.floor(hv.phase / (Math.PI / 2)) % 4 : null);
-  }
+    Ludziki.kon(c, hv.x * T + 16, hv.y * T + 27, Konie.wyglad(h), hv.dir, hv.klatka);
+  };
   let actors = [...enemies, ...npcs];
   actors.push({ ...actor, type: (replay?.master ?? asMaster()) ? 10 : -1, controlled: true });
   if (replay?.master ?? asMaster()) {
@@ -358,8 +363,11 @@ function draw() {
       }
     }
   }
+  if (hv && !zaMna) actors.unshift({ luzak: true, y: hv.y });
   for (let a of actors.sort((u, v) => u.y - v.y)) {
     if (m.v41) V41.flush(c, a.y);
+    if (a.luzak || (a.controlled && zaMna && hv)) rysujKonia();
+    if (a.luzak) continue;
     if (a.hp !== undefined && a.hp <= 0) continue;
     let id = a.controlled ? 'actor' : a.id,
       v = entityVisual(a, id),

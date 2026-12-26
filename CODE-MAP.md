@@ -204,6 +204,7 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 
 | Moduł | Plik | Nadpisuje |
 |---|---|---|
+| Chód konia za giermkiem | `assets/js/world/chod-konia-v89.js` | `ChodKonia.sladem` / `cofnij` / `poz`, liczby `ODSTEP`, `GONI`, `MAKS` |
 | Podróż v36 | `assets/js/world/travel-v36.js` | `originalMove32`, `addTime`, `recoverHours`, `startCombat`, `enemyPhase`, `render`, `save`, `useExit`, `applyEnemyStrike`, `forceFullRecovery`, `returnFromCamp`, `safeRecoveryAfterDefense`; v88: koń za giermkiem, `Kon88.zagwizdz` / `zostan` / `idzie`, `h.zostan` |
 | Survival v37 | `assets/js/world/survival-v37.js` | `defend`, `enemyPhase`, `applyEnemyStrike`, `addTime`, `recoverHours`, `render`, `save` |
 | Okno rozmowy v45 (kwestie jedna po drugiej, Dalej/Wstecz, lista odpowiedzi; przechwytuje `say`, `para`, `choices`, `progress`; `Dialog45`) | `assets/js/story/dialog-v45.js`, `assets/css/dialog-v45.css` |

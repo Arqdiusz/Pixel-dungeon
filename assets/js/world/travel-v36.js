@@ -163,17 +163,12 @@
     if (mounted()) originalSync32();
     else if (!fighting()) followHorse32();
   };
-  // v88: koń idzie za bohaterem (krok po kroku, z animacją), chyba że kazano mu zostać.
-  const followOld = followHorse32;
+  // v88: koń idzie za bohaterem, chyba że kazano mu zostać. v89: płynny obraz chodu w chod-konia-v89.js.
   followHorse32 = function () {
     const h = S.p.horse;
-    if (!h || h.zostan || fighting() || asMaster()) return;
-    const z = { x: h.x, y: h.y };
-    followOld();
-    if (h.x !== z.x || h.y !== z.y) {
-      h.dir = direction(h.x - z.x, h.y - z.y);
-      motions.set('horse', { from: z, to: { x: h.x, y: h.y }, start: performance.now(), duration: 135 });
-    }
+    if (!h || h.zostan || fighting() || mounted() || asMaster() || h.map !== S.map || S.map === '_camp') return;
+    h.fled = false;
+    ChodKonia.sladem(h, hero());
   };
   useExit = function (e) {
     const h0 = S.p.horse,
@@ -354,6 +349,7 @@
       origin = S.map,
       before = clone(S);
     let moved = 0;
+    const skad = entityVisual(a, 'actor'); // v89: skąd rusza obraz, gdy poprzedni krok jeszcze trwa
     journey = { paid: false };
     try {
       for (let i = 0; i < (gal ? 2 : 1); i++) {
@@ -373,9 +369,13 @@
         }
         old.step(dx, dy);
         moved++;
+        // v89: krok trwa tyle, co odstęp między krokami przy trzymanym kierunku, więc marsz nie staje co pole
+        const m = motions.get('actor');
+        if (m && !fighting() && S.map === origin && Math.hypot(skad.x - a.x, skad.y - a.y) < 2.5) {
+          m.from = { x: skad.x, y: skad.y };
+          m.duration = wolno ? 335 : 170;
+        }
         if (wolno && !fighting() && S.map === origin) {
-          const m = motions.get('actor');
-          if (m) m.duration *= 2;
           old.time(1); // druga minuta kroku (addTime w trakcie podróży liczy tylko pierwszą)
         }
         if (S.map !== origin || fighting() || busy || $('dialog').open || S.scene || S.outcome) {
@@ -412,7 +412,6 @@
       a = hero();
     return h.map === S.map && Math.abs(h.x - a.x) + Math.abs(h.y - a.y) <= 1;
   };
-  let bieg = null;
   // Gwizd: działa zawsze poza walką, nawet przy zerowej energii, od razu i za darmo. Koń zjawia się 3–4 pola dalej i dobiega.
   function whistle() {
     if (!canAct() || tutorialLock()) return;
@@ -435,17 +434,8 @@
         h.map = S.map;
         h.x = p.x;
         h.y = p.y;
-        motions.delete('horse');
       }
-      clearInterval(bieg);
-      let n = 0;
-      bieg = setInterval(() => {
-        if (!S || S.p.horse !== h || fighting() || mounted() || h.zostan || h.map !== S.map || przyTobie() || ++n > 8) {
-          clearInterval(bieg);
-          return;
-        }
-        followHorse32();
-      }, 150);
+      followHorse32(); // cała droga do giermka, bieg rysuje chod-konia-v89.js
     }
     history.push(before);
     history = history.slice(-5);
@@ -457,7 +447,6 @@
   function zostan() {
     if (!canAct() || tutorialLock() || fighting() || mounted() || asMaster()) return;
     S.p.horse.zostan = true;
-    clearInterval(bieg);
     log((S.p.horse.name || 'Koń') + ' zostaje tutaj. Zagwiżdż, gdy będzie Ci potrzebny.');
     render();
     save();
@@ -471,8 +460,7 @@
       else if (h.power <= 0) log('Chaber nie ma sił, żeby Cię nieść. Nakarm go albo rozbij obóz.');
       else {
         const before = clone(S);
-        clearInterval(bieg);
-        h.fled = false;
+            h.fled = false;
         h.blockFight36 = false;
         hero().mounted = true;
         syncHorse();
@@ -526,6 +514,7 @@
     const before = clone(S);
     dismountFree();
     postawObok();
+    ChodKonia.cofnij(S.p.horse, hero());
     S.p.horse.zostan = false;
     calm();
     history.push(before);

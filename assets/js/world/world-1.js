@@ -585,7 +585,8 @@ function useExit(e) {
     campEscape();
     return;
   }
-  if (S.map === 'road3' && !S.prologue.done) {
+  // v84.6: przed zasadzką Brunona można jeszcze zawrócić na Wilczy trakt (do wozu kupca)
+  if (S.map === 'road3' && !S.prologue.done && (e.to !== 'road1' || S.story.banditsStarted)) {
     log('Brunon odcina drogę. Osłaniaj giermka.');
     render();
     return;

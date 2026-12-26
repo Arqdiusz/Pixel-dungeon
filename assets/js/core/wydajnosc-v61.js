@@ -129,7 +129,7 @@
   /* ── 4. Spacer NPC rysowany ~30 razy na sekundę ──────────────────────── */
   function bohaterIdzie() {
     const a = S && hero();
-    return motions.has((a && a.id) || 'actor') || motions.has('squire');
+    return motions.has((a && a.id) || 'actor') || motions.has('squire') || motions.has('horse');
   }
   Hooks.wrap('draw', function (next, ...a) {
     if (wPetli && performance.now() - ostatniDraw < 30 && !bohaterIdzie()) return;
