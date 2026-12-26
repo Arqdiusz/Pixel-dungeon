@@ -30,7 +30,7 @@
     return p.pas53;
   }
   const jestTrzecia = () => I.miejscaPasa(hero().eq.armor).flaszki > 2;
-  const sloty = () => { const z = P(), o = [['hp', z.hp], ['sta', z.sta]]; if (z.moc) o.push(['moc', z.moc]); // v89: jedna mikstura mocy przy pasie, +1 Moc
+  const sloty = () => { const z = P(), o = [['hp', z.hp], ['sta', z.sta]]; if (z.moc && z.moc.l && jestTrzecia() && !z.boost) o.push(['moc', z.moc]); // v89: mikstura mocy tylko na trzecim miejscu (zbroja na tors od poziomu 2), +1 Moc
     if (z.boost && jestTrzecia()) o.push([z.boost.k, z.boost]); return o; };
   const lykow = () => sloty().reduce((n, [, f]) => n + f.l, 0);
   const wzm = (a = hero()) => (a.effects || []).find(e => e.boost53 && e.turns > 0);
@@ -74,7 +74,7 @@
     return '';
   }
 
-  // v89: mikstura mocy przy pasie: jedna, oddaje 1 punkt Mocy (samouczek-v89.js), sen jej nie napełnia.
+  // v89: mikstura mocy na trzecim miejscu przy pasie (od zbroi na tors poziomu 2): oddaje 1 punkt Mocy (samouczek-v89.js), sen jej nie napełnia.
   function pijMoc() {
     if (!active() || busy || tutorialLock()) return 'Teraz nie możesz.';
     const z = P(), a = hero(), fight = fighting(), mx = window.Samouczek89 ? Samouczek89.mocMax(a) : 1;
@@ -104,7 +104,7 @@
     if (src === 'juki') { const w = I.jukiAccess(); if (w) return w; }
     const list = src === 'juki' ? I.jukiList() : S.p.bag, it = list[n];
     if (!it || it.kind !== 'potion') return 'Tylko mikstury.';
-    if (it.potion === 'power') { const z = P(); if (z.moc && z.moc.l) return 'Przy pasie jest już mikstura mocy.'; z.moc = { q: 0, l: 1 }; if (--it.qty <= 0) list.splice(n, 1); log('Mikstura mocy przy pasie.', 'heal'); save(); return ''; }
+    if (it.potion === 'power') { const z = P(); if (!jestTrzecia()) return 'Trzecie miejsce przy pasie da zbroja na tors poziomu 2. Na razie miksturę mocy pijesz z sakwy (za turę).'; if (z.boost) return 'Trzecie miejsce przy pasie zajmuje wywar.'; if (z.moc && z.moc.l) return 'Przy pasie jest już mikstura mocy.'; z.moc = { q: 0, l: 1 }; if (--it.qty <= 0) list.splice(n, 1); log('Mikstura mocy przy pasie.', 'heal'); save(); return ''; }
     if (it.potion !== 'hp' && it.potion !== 'sta') return 'Tylko mikstury.';
     const f = P()[it.potion];
     if (f.l >= maxL(it.potion, f.q)) return NAZWA[it.potion] + ' jest pełna.';
@@ -175,7 +175,7 @@
     sec.querySelectorAll('[data-zamek]').forEach(b => b.onclick = () => kartaZamka(+b.dataset.zamek));
     sec.querySelectorAll('[data-flaszka]').forEach(b => b.onclick = () => kartaFlaszki(b.dataset.flaszka));
   }
-  window.Pas53 = { pokaz: pokazPas, brak, daj: () => { const z = P(); z.moc = { q: 0, l: 1 }; } };
+  window.Pas53 = { pokaz: pokazPas, brak };
 
   function dymek() {
     const pop = document.getElementById('pot39'); if (!pop) return;

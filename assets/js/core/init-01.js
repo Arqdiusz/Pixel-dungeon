@@ -260,7 +260,7 @@ const HELP = {
   ],
   story: [
     'Brunon i kielich',
-    'Napad Brunona w prologu rozgrywasz do ustalonego finału: po kilku odpowiedziach przeciwników albo po wcześniejszym upadku mistrza Dobromir ginie, a giermek uchodzi z życiem. Możesz pokonać pomocników i zranić Brunona. Rany zadane mu w prologu obniżają jego późniejsze życie (najwyżej o 12).\nBrunon zabiera tarczę Dobromira i wraca do obozu w lesie. To ten sam człowiek, który okradł kościół. Kielich wypada z samego Brunona, nie z przypadkowego pomocnika.\nNagroda od księdza Mateusza: krótki zamach (piesza umiejętność), 80 EXP, mikstura mocy przy pasie (+1 Moc) i Buzdygan Proboszcza.',
+    'Napad Brunona w prologu rozgrywasz do ustalonego finału: po kilku odpowiedziach przeciwników albo po wcześniejszym upadku mistrza Dobromir ginie, a giermek uchodzi z życiem. Możesz pokonać pomocników i zranić Brunona. Rany zadane mu w prologu obniżają jego późniejsze życie (najwyżej o 12).\nBrunon zabiera tarczę Dobromira i wraca do obozu w lesie. To ten sam człowiek, który okradł kościół. Kielich wypada z samego Brunona, nie z przypadkowego pomocnika.\nNagroda od księdza Mateusza: krótki zamach (piesza umiejętność), 80 EXP, mikstura mocy (+1 Moc) i Buzdygan Proboszcza.',
   ],
   world: [
     'Mapy i odkrycia',

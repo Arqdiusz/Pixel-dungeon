@@ -486,7 +486,7 @@ function completeQuest() {
   S.p.power = total('power', S.p);
   let b = S.p.bag.find((i) => i.questId === 'book');
   if (b) b.read = true;
-  if (window.Pas53 && Pas53.daj) Pas53.daj(); else addBag(potion('power', 1)); // v89: jedna mikstura mocy przy pasie
+  addBag(potion('power', 1)); // v89: jedna mikstura mocy (+1 Moc), do sakwy
   log('ZADANIE ukończone: kielich zwrócony do kościoła. Krótki zamach odblokowany.', 'heal');
   history = [];
   pending = null;
@@ -500,7 +500,7 @@ function completeQuest() {
   );
   para(
     d,
-    'Zamach pieszy: 2 pola, siła do siła+3 obrażeń, Koszt: 12 STA i 1 Moc. Nagroda: 80 EXP i mikstura mocy przy pasie (+1 Moc).' +
+    'Zamach pieszy: 2 pola, siła do siła+3 obrażeń, Koszt: 12 STA i 1 Moc. Nagroda: 80 EXP i mikstura mocy (+1 Moc).' +
       (S.p.level > poziom ? ' Awans na poziom ' + S.p.level + ' i punkt rozwoju.' : '') +
       ' W siodle ten atak jest niedostępny.',
     'numeric',

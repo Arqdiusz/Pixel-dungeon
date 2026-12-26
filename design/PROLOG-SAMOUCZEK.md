@@ -152,7 +152,7 @@ Zmiany Arka z 26.12 (po pierwszej wersji): plansze bez Brunona, „Wypoczęty”
 - Napad o świcie: dwóch „Zwiadowców zbójów” na polanie. Po ruchu Dobromira gracz wybiera ruch Zbyszka w małym okienku. Jeden zwiadowca bije Zbyszka, drugi Dobromira; gdy jeden padnie, drugi idzie na Dobromira. Zbyszko nie spada poniżej 1 HP.
 
 ## 5. Rozstrzygnięte przez Arka (26.12)
-1. Mikstura mocy: jedna, noszona przy pasie, oddaje 1 punkt Mocy. Wcześniej ksiądz dawał za kielich dwie mikstury do sakwy (dawna „moc” z liczbami); teraz daje jedną do pasa.
+1. Mikstura mocy oddaje 1 punkt Mocy. Ksiądz daje za kielich jedną (dawniej dwie), do sakwy. Przy pasie są na start tylko flaszki życia i staminy; miksturę mocy można tam włożyć dopiero na trzecie miejsce, które daje zbroja na tors od poziomu 2.
 2. Pełny odpoczynek to Nocleg albo „Do pełna” od 6 godzin.
 3. Giermek w dymkach: Zbyszko.
 4. Wieś nazywa się **Brzezina**: jedziemy do Brzeziny, jesteśmy w Brzezinie.
