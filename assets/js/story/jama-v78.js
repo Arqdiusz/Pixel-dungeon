@@ -191,7 +191,7 @@
       jama: { t: 'Znajdź jamę Basiora pod korzeniami na Wilczym trakcie i pokonaj watahę. Bartosz w lesie może coś poradzić.', wpis: 'Basior co noc porywa owce Siemka.', znak: 'road1', cel: JAMA },
       futro: { t: 'Zdecyduj, komu oddać Futro Basiora: Bartosz uszyje kaftan, Wojciech zapłaci, a Siemkowi przyda się na zimę.', wpis: 'Basior nie żyje.', znak: 'meadow' },
       raport: { t: 'Powiedz Siemkowi, że owce są bezpieczne.', wpis: 'Futro Basiora ma nowego właściciela.', znak: 'meadow' },
-      koniec: { t: (st) => 'Trakt jest wolny od Basiora. ' + (KOMU[st.flags.futro78] || ''), wpis: 'Do Brzezin znowu jadą wozy. Wieś nie jest już odcięta.', koniec: true },
+      koniec: { t: (st) => 'Trakt jest wolny od Basiora. ' + (KOMU[st.flags.futro78] || ''), wpis: 'Do Brzeziny znowu jadą wozy. Wieś nie jest już odcięta.', koniec: true },
     },
   };
   Exp67.KAMIENIE.push(['jama78', 100, 'wilcza jama', (st) => st.flags.jama78 === 'koniec']);

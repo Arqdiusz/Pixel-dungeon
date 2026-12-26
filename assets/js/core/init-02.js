@@ -75,7 +75,7 @@ const LANDSCAPES = [
   'Zamek nad rzeką',
   'Jesienny trakt',
   'Strażnica w górach',
-  'Brzeziny o zmierzchu',
+  'Brzezina o zmierzchu',
 ];
 
 for (let i = 0; i < 5; i++) {

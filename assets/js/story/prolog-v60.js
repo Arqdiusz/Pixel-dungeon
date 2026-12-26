@@ -7,9 +7,9 @@
  *    (nie niżej niż 40). Zastępuje bełt przed napadem Brunona (world-1.js, story.js).
  * 3. Kupiec Wojciech przy rozbitym wozie (scena traveller w story.js). Od v84 scena nie zaczyna się sama: kupiec ma znacznik
  *    nad głową, nad wozem unosi się dym (woz-v78.js), a rozmowę zaczyna gracz. Za mostkiem jedna linijka w dzienniku zwraca uwagę
- *    na wóz (S.prologue.wozHint). Po pomocy kupiec zostaje przy wozie i sprząta, do Brzezin dociera po prologu.
+ *    na wóz (S.prologue.wozHint). Po pomocy kupiec zostaje przy wozie i sprząta, do Brzeziny dociera po prologu.
  *    Pomoc: ukryta flaga S.flags.kupiec60 = 1,
- *    w Brzezinach kupiec poznaje giermka i sprzedaje taniej (Prolog60.cena, rodzina-v50.js, przyslugi-v54.js).
+ *    w Brzezinie kupiec poznaje giermka i sprzedaje taniej (Prolog60.cena, rodzina-v50.js, przyslugi-v54.js).
  *    S.flags.kupiecPoznal60 = 1 po pierwszej rozmowie we wsi. */
 (() => {
   const BASIOR = TYPES.push({
@@ -71,6 +71,7 @@
     if (wymus) return { hit: true, roll: 1, chance: 100 };
     return next(a, b, training);
   });
+  Hooks.wrap('unikChance', function (next, ...args) { return wymus ? 0 : next(...args); }); // v89: ugryzienie bez uniku
   Hooks.wrap('applyEnemyStrike', function (next, e, reaction = false) {
     if (!e || !e.basior || e.ugryzl || reaction) return next(e, reaction);
     const a = hero(), hp = a.hp, guard = a.guard;
@@ -87,7 +88,7 @@
   // Początek fazy wrogów: ucieczka Basiora (rundę po ugryzieniu) i krwawienie.
   Hooks.wrap('enemyPhase', function (next, ...args) {
     const b = S && map() && basior();
-    if (b && b.ugryzl && (b.uciekaj || S.combat.round > b.ugryzl)) {
+    if (b && b.ugryzl && (b.uciekaj || S.combat.round > b.ugryzl + 1)) { // v89: Basior zostaje dwie rundy po ugryzieniu (czas na opatrunek)
       map().enemies = map().enemies.filter((e) => e !== b);
       S.combat.ids = S.combat.ids.filter((id) => id !== b.id);
       if (target === b.id) target = null;
@@ -124,7 +125,7 @@
   function tekstKupca(st) {
     const k = st.flags && st.flags.kupiec60;
     if (!st.prologue.traveller) return 'Koło, oś, skrzynie… Wszystko do niczego.';
-    return k === 1 ? 'Najpierw pozbieram, co się da. Potem do Brzezin, tam mnie znajdziecie.' : 'Jedźcie, jedźcie. Jakoś sobie poradzę.';
+    return k === 1 ? 'Najpierw pozbieram, co się da. Potem do Brzeziny, tam mnie znajdziecie.' : 'Jedźcie, jedźcie. Jakoś sobie poradzę.';
   }
   if (window.Ruch59) Ruch59.AKTYWNI.wojciech60 = [/Wojciech/, false]; // znacznik: zielony, dopóki nie zagadasz
   // Rozmowa z kupcem na trakcie otwiera scenę wozu (zamiast kroku za mostkiem).
@@ -177,7 +178,7 @@
     if (w && w.x === 52 && w.y === 17 && st.prologue && !st.prologue.done) { w.x = WOZ.x; w.y = WOZ.y; w.home = { ...WOZ }; }
     return r;
   });
-  // Po pożegnaniu mistrza kupca już nie ma na trakcie (dotarł do Brzezin pieszo, wóz znów leży: woz-v78.js).
+  // Po pożegnaniu mistrza kupca już nie ma na trakcie (dotarł do Brzeziny pieszo, wóz znów leży: woz-v78.js).
   Hooks.wrap('applyFarewell', function (next, ...args) {
     const r = next(...args);
     kupiecNaTrakcie(S);
@@ -194,7 +195,7 @@
     return r;
   });
 
-  /* ── Kupiec w Brzezinach: konsekwencja ────────────────────────── */
+  /* ── Kupiec w Brzezinie: konsekwencja ────────────────────────── */
   function cena(n) {
     const c = S && S.flags && S.flags.kupiec60 === 1 && S.flags.kupiecPoznal60 ? Math.max(1, Math.round(n * ZNIZKA)) : n, w = Woz78.ceny();
     return w === 1 ? c : Math.max(1, w > 1 ? Math.ceil(c * w) : Math.floor(c * w)); // zapłata za wóz (woz-v78.js): co najmniej moneta różnicy
@@ -271,13 +272,13 @@
   // Po wilkach gracz sam opatruje Dobromira: karta postaci (efekty) → juki przy Chabrze → „Opatrz ranę”.
   // S.prologue.opatrunek: 'karta' (otwórz kartę) → 'juki' (otwórz juki) → 'zrobione'.
   // Opatrunek zatrzymuje krwawienie i daje +5 HP; w napadzie Brunona rana otwiera się znowu.
-  const OPATRUNEK_HP = 5;
+  const OPATRUNEK_HP = 5, OPATRUNEK_STA = 8;
   if (C && C.MISC && !C.MISC.opatrunek60) {
     const pl = Kolor('--pg-plotno'), cien = Kolor('--pg-plotno-cien'), de = Kolor('--pg-derka'), pas = Kolor('--pg-derka-pas');
     C.MISC.opatrunek60 = `<path d="M22 31h18v-7H28" fill="${pl}"/><path d="M33 24v7" stroke="${cien}"/><circle cx="20" cy="21" r="11" fill="${pl}"/><circle cx="20" cy="21" r="6" stroke="${cien}"/><circle cx="20" cy="21" r="2"/>`;
     C.MISC.derka60 = `<rect x="8" y="12" width="32" height="24" fill="${de}"/><path d="M8 20h32M8 28h32" stroke="${pas}" stroke-width="3"/><path d="M8 12h32v24H8z"/>`;
   }
-  const opatrunek = () => ({ kind: 'opatrunek', name: 'Opatrunek', rarity: 0, kicker: 'Opatrunek', desc: 'Czyste płótno w rolce. Zatrzymuje krwawienie i daje +' + OPATRUNEK_HP + ' życia. Poza walką za darmo, w walce za turę.' });
+  const opatrunek = () => ({ kind: 'opatrunek', name: 'Opatrunek', rarity: 0, kicker: 'Opatrunek', desc: 'Czyste płótno w rolce. Zatrzymuje krwawienie, daje +' + OPATRUNEK_HP + ' życia i +' + OPATRUNEK_STA + ' staminy. Poza walką za darmo, w walce za turę.' });
   const derka = () => ({ kind: 'rzecz', name: 'Derka', rarity: 0, kicker: 'Wyposażenie', desc: 'Gruba derka. Okrywa konia na postoju, w razie potrzeby także człowieka.' });
   if (C && C.itemSVG) {
     const _svg2 = C.itemSVG;
@@ -317,12 +318,13 @@
       list.splice(list.indexOf(it), 1);
       a.effects = (a.effects || []).filter((e) => !e.krwawi60);
       a.hp = Math.min(total('hp', a), a.hp + OPATRUNEK_HP);
+      a.sta = Math.min(total('sta', a), a.sta + OPATRUNEK_STA); // v89: chwila oddechu
       if (a === S.master) {
         S.flags.opatrzony60 = 1;
-        log((fighting() ? '' : 'Dobromir zaciska płótno nad raną. ') + 'Krwawienie ustało. +' + OPATRUNEK_HP + ' HP.', 'heal');
+        log((fighting() ? '' : 'Dobromir zaciska płótno nad raną. ') + 'Krwawienie ustało. +' + OPATRUNEK_HP + ' HP, +' + OPATRUNEK_STA + ' STA.', 'heal');
         if (etap() && etap() !== 'zrobione') {
           S.prologue.opatrunek = 'zrobione';
-          log('Pan Dobromir: „Starczy. Na resztę przyjdzie czas w Brzezinach.”', 'scene');
+          log('Pan Dobromir: „Starczy. Na resztę przyjdzie czas w Brzezinie.”', 'scene');
         }
       } else log('Zaciskasz płótno nad raną. Krwawienie ustało. +' + OPATRUNEK_HP + ' HP.', 'heal');
       return '';
@@ -334,7 +336,7 @@
   Hooks.wrap('finishScene', function (next, ...args) {
     const kind = S.scene && S.scene.kind;
     const r = next(...args);
-    if (kind === 'wolfVictory' && krwawi(S.master) && !etap()) {
+    if (kind === 'wolfVictory' && krwawi(S.master) && !etap() && !S.prologue.v89) { // v89: opatrunek uczy walka i obóz (samouczek-v89.js)
       S.prologue.opatrunek = 'karta';
       podpowiedz('Samouczek: otwórz kartę Dobromira (portret w lewym górnym rogu).');
       save();

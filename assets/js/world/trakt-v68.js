@@ -1,7 +1,7 @@
 'use strict';
 /* trakt-v68.js — Trakt zamkowy i przejezdni kupcy (v68.0, design/MISJE-WSI.md, sekcja 12.2).
- * Kraina „capital” (mapa: design/krainy/gen.py, trakt(); malarz: kraina-v58.js, brama): droga z Brzezin do bramy zamku.
- * Raz na 2–3 dni przy północnym wyjściu z Brzezin staje wóz jednego z trzech kupców i czeka do 15:00.
+ * Kraina „capital” (mapa: design/krainy/gen.py, trakt(); malarz: kraina-v58.js, brama): droga z Brzeziny do bramy zamku.
+ * Raz na 2–3 dni przy północnym wyjściu z Brzeziny staje wóz jednego z trzech kupców i czeka do 15:00.
  * Gracz jedzie przodem, wóz nie jest prowadzony po planszy: gdy gracz dotrze pod bramę przed 18:00, kupiec już tam jest.
  * Losowanie wrogów robi bandy-v66.js (KRAINY.capital). Jeśli banda dalej stoi na trakcie, nagroda jest o połowę mniejsza.
  * Stan: S.trakt68 = { stan, kto, dzien, nast, los, obrany, pomoc: { id: ile razy } }
@@ -52,7 +52,7 @@
   const godz = (st = S) => (st.minutes % 1440) / 60;
   function Z(st = S) {
     if (!st.trakt68) {
-      // kto już trochę przeżył w Brzezinach, spotyka pierwszego kupca od razu; nowa gra: następnego dnia
+      // kto już trochę przeżył w Brzezinie, spotyka pierwszego kupca od razu; nowa gra: następnego dnia
       const stary = (st.p.level || 1) > 1 || (st.quest && st.quest.stage === 'completed');
       st.trakt68 = { stan: null, kto: null, dzien: -1, nast: dzien(st) + (stary ? 0 : 1), los: 0, obrany: 0, nr: 0, pomoc: {} };
     }
@@ -96,7 +96,7 @@
       Object.assign(z, { stan: 'czeka', kto: ID[z.nr % ID.length], dzien: d, los: 0, obrany: 0, nr: z.nr + 1 });
       if (S.npc59) delete S.npc59[z.kto];
       ustaw();
-      if (S.map === 'village') log('Przy północnym wyjściu z Brzezin stoi wóz kupca.', 'scene');
+      if (S.map === 'village') log('Przy północnym wyjściu z Brzeziny stoi wóz kupca.', 'scene');
       return true;
     }
     return false;
@@ -170,7 +170,7 @@
         save();
         const d2 = open(n.name);
         say(d2, n.name, n.type, 'Bierz, należy ci się.');
-        say(d2, n.name, n.type, pierwszy ? 'Stoję tu do jutra. A jak znów będę w Brzezinach, dla ciebie policzę taniej.' : 'Stoję tu do jutra. Dla ciebie taniej, jak zawsze.');
+        say(d2, n.name, n.type, pierwszy ? 'Stoję tu do jutra. A jak znów będę w Brzezinie, dla ciebie policzę taniej.' : 'Stoję tu do jutra. Dla ciebie taniej, jak zawsze.');
         koniec();
       },
     })));
@@ -262,7 +262,7 @@
     if (!v || !m) return;
     for (const e of v.exits || []) if (e.to === 'capital') { Object.assign(e, { tx: 16, ty: m.h - 3, label: 'Trakt zamkowy' }); delete e.locked; }
     m.name = 'Trakt zamkowy';
-    m.exits = [{ x: 16, y: m.h - 2, to: 'village', tx: 9, ty: 2, label: 'Brzeziny' }];
+    m.exits = [{ x: 16, y: m.h - 2, to: 'village', tx: 9, ty: 2, label: 'Brzezina' }];
     if (!m.npcs.some((n) => n.id === STRAZNIK.id)) m.npcs.push(clone(STRAZNIK));
   }
   Hooks.wrap('makeMaps', function (next, ...args) { const ms = next(...args); mapy(ms); return ms; });

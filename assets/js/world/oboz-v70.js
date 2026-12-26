@@ -88,7 +88,7 @@
     return `<div class="syt"><div><b>${teraz ? 'Jesteś przejedzony' : 'Uwaga, przejesz się'}</b><span class="pips" role="img" aria-label="Sytość ${m.sat} z 5${wiecej ? ', po zjedzeniu ' + Math.min(5, po) : ''}">${kratki}</span></div>
       <p>${wiecej ? `Po tym posiłku ${kara(po)}.` : `Teraz ${kara(m.sat)}.`}${m.sat ? ` Sytość spadnie o 1 za ${za} godz.` : ''}</p></div>`;
   }
-  const przeszkoda = () => (S.campSession ? '' : fighting() ? 'Nie w trakcie walki.' : !S.prologue.done ? 'Obóz rozbijesz dopiero po prologu.' : '');
+  const przeszkoda = () => (S.campSession ? '' : fighting() ? 'Nie w trakcie walki.' : !S.prologue.done && !(window.Samouczek89 && Samouczek89.obozWolny()) ? 'Obóz rozbijesz dopiero po prologu.' : '');
 
   /* ── Zakładka Odpoczynek ───────────────────────────────────────── */
   const RYZ = (v) => (v < 3 ? 'dobrze' : v <= 8 ? 'srednio' : 'zle');

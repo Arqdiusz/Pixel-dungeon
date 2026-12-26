@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v88.3)
+## Status (v89.0)
+v89.0 (`samouczek-v89.js`, projekt `design/PROLOG-SAMOUCZEK.md`): prolog jako samouczek. Plansze fabuły (czekają na obrazy z Gemini), kółko celu, szlabany na przejściach do rozmowy z księdzem, odkrywanie miejsc i monit, pasek Mocy (mikstura mocy z sakwy, przy pasie dopiero na trzecim miejscu), obóz po wilkach, napad w nocy w środku snu z banerem „NAPAD!” i wymuszonym odpoczynkiem do pełna, Zbyszko z własnym przeciwnikiem (młody wilk, Pyszałek), wieś Brzezina zamiast Brzeziny.
 v88.3 (`prolog-v60.js`, `world-1.js`): kupiec przy wozie stoi przy drodze za mostkiem; z Kamiennego zakrętu można wrócić do wozu przed zasadzką Brunona
 v88.2 (`chod-konia-v89.js`, `travel-v36.js`, `render-1.js`): koń idzie płynnie po śladzie giermka, tuż za nim i w drugim planie; krok giermka bez przystanków przy trzymanym kierunku.
 v88.1 (`travel-v36.js`): przy staminie 1 giermek pieszo idzie o połowę wolniej (krok 2 minuty, wolniejszy ruch i animacja); w siodle i w walce bez zmian.
@@ -30,7 +31,7 @@ v82.0 (`dobromir-v62.js`, `mikstury-v53.js`, `rycerz-v47.js`, `items-v40.js`): K
 v81.2 (`lupy-v82.js`, `worek-v66.js`): łup na planszy jako plecak albo skrzynia z iskrami (projekt `design/lupy/`), dotknięcie otwiera okno łupu w układzie Ekwipunku, „Podejdź” prowadzi do łupu.
 v81.1 (`mapa-v64.js`): dla celu w nieznanej krainie przycisk „Pokaż drogę” (mapa bieżąca z wyjściem „Do celu”) zamiast pustej mapy lokalnej.
 
-Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, EXP i poziomy, zadania wsi i okolicy, dziennik i sława, wieś Brzeziny i krainy, mapa, obóz i gotowanie, Chaber, jasny i ciemny motyw. Testy: `python3 tools/test-gra.py`.
+Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, EXP i poziomy, zadania wsi i okolicy, dziennik i sława, wieś Brzezina i krainy, mapa, obóz i gotowanie, Chaber, jasny i ciemny motyw. Testy: `python3 tools/test-gra.py`.
 
 ### Od v56 (od najnowszej)
 
@@ -93,7 +94,7 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 **Fabuła i zadania**
 - Drugie zadania tych samych osób (`design/MISJE-WSI.md`, sekcja 12.3).
 - Rodzina z łaźni: rozkopany grób i wizyty Bogny przy kopcu.
-- Prolog (`design/PROLOG.md`, sekcja 7): okazje „unik” i „dobicie”, szybka podróż od kamieni milowych, plansze krain z `design/kraina-prologu/`.
+- Prolog: obrazy trzech plansz z Gemini (`design/PROLOG-SAMOUCZEK.md`, sekcja 3), potem dopisać numery do `GOTOWE` w `samouczek-v89.js`; śledzenie do trzech zadań kółkami; okazje „unik” i „dobicie”, szybka podróż od kamieni milowych (`design/PROLOG.md`, sekcja 7).
 - Ustalenia i kolejność fabuły: `design/ZARYS.md`.
 
 **Grafiki**

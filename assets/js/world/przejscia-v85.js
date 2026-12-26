@@ -1,5 +1,5 @@
 /* v85: przejścia między krainami: droga jaśnieje aż do krawędzi mapy, na niej trzy blade strzałki ku wyjściu
-   (bez drogowskazu, nazwę krainy pokazuje dotknięcie pola). Zamknięte: szara poświata i szlaban.
+   (bez drogowskazu, nazwę krainy pokazuje dotknięcie pola). Zamknięte: szara poświata i biało-czerwony szlaban (v89).
    Rysuje render-1.js (draw), kolory z theme.css (--px-…). Pozostałe warianty: design/przejscia/. */
 (() => {
   const P = 4; // „piksel” poświaty, jak w malowaniu terenu
@@ -73,24 +73,21 @@
     c.globalAlpha = 1;
   }
 
-  function slupek(c, x, y) {
-    x = Math.round(x); y = Math.round(y);
-    c.fillStyle = kol('cien'); c.fillRect(x - 3, y - 1, 8, 3);
-    c.fillStyle = kol('drewno'); c.fillRect(x - 2, y - 12, 4, 12);
-    c.fillStyle = kol('drewno-jasne'); c.fillRect(x - 2, y - 12, 2, 12); c.fillRect(x - 2, y - 14, 4, 2);
-  }
-  function slupki(c, o) {
-    if (o.dx) { slupek(c, o.x, o.srodek - o.pol - 2); slupek(c, o.x, o.srodek + o.pol + 12); }
-    else { slupek(c, o.srodek - o.pol - 8, o.y + 6); slupek(c, o.srodek + o.pol + 8, o.y + 6); }
-  }
-
+  // v89: współczesny szlaban biało-czerwony: szara skrzynka z przeciwwagą, ramię w pasy i podpórka po drugiej stronie drogi.
   function szlaban(c, o) {
-    const d = o.pol * 2 + 8;
-    for (let i = 0; i < d; i += 8) {
-      c.fillStyle = kol((i / 8) % 2 ? 'szlaban2' : 'szlaban');
-      const v = o.srodek - d / 2 + i;
-      if (o.dx) c.fillRect(o.x - 1, v, 4, 8); else c.fillRect(v, o.y - 4, 8, 4);
-    }
+    const pion = !!o.dx, a = Math.round(o.srodek - o.pol - 8), b = Math.round(o.srodek + o.pol + 8), x = Math.round(pion ? o.x : o.y);
+    // prostokąt w układzie (wzdłuż ramienia v, w poprzek u) → płótno
+    const R = (v, u, dv, du, k) => { c.fillStyle = kol(k); if (pion) c.fillRect(x + u, v, du, dv); else c.fillRect(v, x + u, dv, du); };
+    R(a - 2, 3, b - a + 6, 3, 'cien'); // cień ramienia
+    // podpórka na końcu
+    R(b - 2, -1, 4, 7, 'szl-obrys'); R(b - 1, 0, 2, 5, 'szl-slup2');
+    // ramię: obrys i pasy co 6 px
+    R(a, -3, b - a + 2, 6, 'szl-obrys');
+    for (let v = a + 1, i = 0; v < b + 1; v += 6, i++) R(v, -2, Math.min(6, b + 1 - v), 4, i % 2 ? 'szl-bialy' : 'szl-czerw');
+    R(b - 1, -2, 2, 2, 'szl-lampa'); // światełko na końcu
+    // skrzynka z przeciwwagą przy pierwszym końcu
+    R(a - 10, -6, 10, 12, 'szl-obrys'); R(a - 9, -5, 8, 10, 'szl-slup'); R(a - 9, -5, 8, 3, 'szl-slup2');
+    R(a - 7, 0, 4, 3, 'szl-czerw'); R(a - 6, 1, 2, 1, 'szl-bialy');
   }
 
   function rysuj(c, m, e) {
@@ -98,7 +95,7 @@
     c.save();
     c.imageSmoothingEnabled = false;
     c.drawImage(poswiata(o), o.x - 144, o.y - 144);
-    if (o.zamk) { slupki(c, o); szlaban(c, o); }
+    if (o.zamk) szlaban(c, o);
     else [-34, -14, 6].forEach((u, i) => strzalka(c, o, u, 0, 3, 0.35 + i * 0.22));
     c.restore();
   }
