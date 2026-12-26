@@ -1,185 +1,150 @@
-# Skrawki zamiast gotowych materiałów (projekt, 26.12.2026)
+# Skrawki i kucie z jakością (projekt, wersja 2, 26.12.2026)
 
-Prośba Arka (26.12): sztaby żelaza, bele płótna i wyprawione skóry to gotowe towary, nikt nie nosi ich przy sobie w lesie. Z walki zbieramy rzeczy po przeciwnikach i drobne elementy. Całą rzecz można nosić i oddać rzemieślnikowi (kosztem miejsca w sakwie) albo rozebrać od razu na skrawki, które leżą w dużych stosach.
+Prośba Arka (26.12): z walki zbieramy elementy i skrawki, nie gotowe sztaby, bele czy wyprawione skóry. Rzeczy po przeciwnikach rozbieramy, żeby nie tracić miejsca. Rzemieślnicy nie robią sztab, tylko kują z naszych skrawków gotowe przedmioty. Więcej skrawków daje lepszą jakość i dłuższe kucie.
 
-Tylko projekt. Kod gry zmieni się dopiero po zgodzie Arka.
+Tylko projekt. Kod gry zmieni się po zgodzie Arka, po domknięciu prologu.
 
-Opiera się na tym, co już jest w grze (v88.3): `Items40.MAT` w `items-v40.js`, rozbiórka i handel w `materialy-v66.js`, przepisy poziomu 2 w `kowal-v70.js`, łup wrogów w `items-v40.js` (`LOOT`) i `bandy-v66.js` (`lup`). Zasada z `EQ-GIERMEK.md` zostaje: łup z przeciwników służy do przeróbki, nie do przebierania się.
+Opiera się na grze w v88.3: materiały `Items40.MAT` (`items-v40.js`), rozbiórka i handel (`materialy-v66.js`), poziom 2 u Gniewosza (`kowal-v70.js`), łup wrogów (`LOOT` w `items-v40.js`, `lup` w `bandy-v66.js`) oraz skala 0–3 i poświaty z `design/OREZ.md`.
 
 ---
 
 ## 1. W skrócie
 
-1. Gracz nigdy nie podnosi gotowego materiału. Z wrogów spadają **skrawki** albo całe rzeczy.
-2. Całą rzecz można **rozebrać od razu w polu** (nożem, bez kowadła) albo **zanieść rzemieślnikowi**. W polu wychodzi mniej, za to rzecz nie zajmuje miejsca.
-3. Skrawki leżą w stosach **po 50**, jeden stos na jedno miejsce w sakwie albo jukach.
-4. Przepisy u rzemieślników liczą się w skrawkach. Gdy skrawków brakuje, rzemieślnik **dokłada ze swojego** za monety. Gotowa sztaba czy bela nigdy nie trafia do sakwy.
-5. Jedna dawna sztuka materiału = **10 skrawków**. Tak przeliczamy wszystkie liczby w grze, więc balans z `MISJE-WSI.md` zostaje.
+1. Jeden zasób na rzemiosło: **skrawki metalu** (kowal), **skrawki skóry** (Bartosz), **skrawki płótna** (Anna). Skóra z polowań to te same skrawki skóry.
+2. Żadnych sztab, bel ani wyprawionych skór w sakwie. Mosiądz i stal na razie znikają (może wrócą później, np. jako sztabki do czegoś specjalnego).
+3. Rozbiórka jest **bez opłaty**. W polu daje część skrawków. Po nauce u rzemieślnika rozbierasz w jego warsztacie za 100%, u każdego rzemieślnika.
+4. Rzemieślnik **kuje w tle**: oddajesz skrawki, wybierasz jakość, wracasz po gotową rzecz.
+5. Cztery jakości: **słaba, zwykła, dobra, znakomita**. Progi 5, 10, 20, 40 skrawków, mnożone przez rodzaj rzeczy.
+6. Skrawki leżą w stosach **po 50**.
 
 ---
 
-## 2. Pięć skrawków
+## 2. Skrawki
 
-| Skrawek | Co to jest | Zastępuje | Skąd |
+| Skrawek | Co to jest | Kto z nich robi | Skąd |
 |---|---|---|---|
-| **Strzępy płótna** | pocięte koszule, kaptury, podszewki, owijki | Płótno | ubiór zbójów, owijki kijów i włóczni |
-| **Ścinki skóry** | paski, cholewy, obicia, pochwy | Skóra | skórznie, buty, rękawice, rękojeści, obicia tarcz |
-| **Złom** | nity, ogniwa, blaszki, połamane głownie | Żelazo | broń, hełmy, kolczugi, okucia tarcz |
-| **Okucia mosiężne** | klamry, sprzączki, guzy | Mosiądz | pasy i ozdoby lepszych zbójów (rzadko) |
-| **Odłamki stali** | ułamane dobre ostrza, pęknięte hełmy | Stal | kapaliny, hełmy garnczkowe, płyta, łup szefów |
+| **Skrawki metalu** | nity, ogniwa, blaszki, połamane głownie | Gniewosz, potem kowal grodowy | broń, hełmy, kolczugi, okucia tarcz |
+| **Skrawki skóry** | paski, cholewy, obicia, skóry zdjęte ze zwierząt | Bartosz | skórznie, buty, rękawice, polowania |
+| **Skrawki płótna** | pocięte koszule, kaptury, podszewki | Anna | ubiór zbójów, owijki |
 
-Poza tym jedna rzecz z polowań:
+Trofea (Futro i Kieł Basiora, maul Brunona) zostają osobno, raz na grę.
 
-- **Skóra surowa** (zdjęta ze zwierzęcia, stos po 5). Jest duża, nie da się jej pociąć na ścinki w lesie. Bartosz wyprawia ją na **10 ścinków** za 2 monety albo kupuje za 4 monety (tak jak dziś). Z wilka 60%, z dzika 3 sztuki.
-
-Trofea (Futro i Kieł Basiora, maul Brunona) zostają bez zmian, osobno, raz na grę.
+Zapis gracza: dawne żelazo, mosiądz i stal przechodzą w skrawki metalu (1 sztuka = 5 skrawków), skóra w skrawki skóry, płótno w skrawki płótna.
 
 ---
 
-## 3. Rozbiórka: w polu albo u rzemieślnika
+## 3. Rozbiórka
 
-| | W polu | U rzemieślnika |
+| | W polu | W warsztacie |
 |---|---|---|
-| Gdzie | wszędzie poza walką, przycisk **Rozbierz** w karcie rzeczy i w oknie łupu | Gniewosz (metal), Anna (płótno), Bartosz (skóra) |
-| Koszt | 10 minut na rzecz | 2 monety za rzecz, za darmo przy zamówieniu ulepszenia (jak dziś) |
-| Płótno i skóra | **80%** (nóż tnie dobrze) | 100% |
-| Metal | **50%** (bez kowadła połowa idzie w błoto) | 100% |
-| Nie da się | rzeczy założonej, unikatu, rzeczy z zadania | to samo |
+| Kiedy | od początku, poza walką | po nauce u rzemieślnika |
+| Gdzie | przycisk **Rozbierz** w karcie rzeczy i w oknie łupu | u każdego rzemieślnika (kowal, Anna, Bartosz) |
+| Koszt | 10 minut na rzecz | nic |
+| Wynik | skóra i płótno **80%**, metal **50%** | **100%** |
 
-Tak jest realistycznie i daje wybór: nosisz cały hełm, tracisz miejsce, ale Gniewosz wyciągnie z niego pełne 20 złomu. Rozbijesz go kamieniem w lesie, masz 10 złomu i wolne miejsce.
+**Nauka rozbierania**: Gniewosz uczy w zadaniu „Stare graty” (M1), które już dziś pokazuje rozbiórkę. Bez nauki da się rozbierać tylko w polu.
 
-### 3.1. Ile daje każda rzecz
+Wybór gracza: całą rzecz nosisz do warsztatu (zajmuje jedno miejsce, ale daje pełne skrawki) albo rozbierasz od razu w lesie (mniej skrawków, za to stos zamiast miejsca).
 
-| Rzecz | U rzemieślnika | W polu |
-|---|---|---|
-| nóż, pałka | złom 10 | złom 5 |
-| siekierka, kord | złom 20 | złom 10 |
-| miecz | złom 20, ścinki 10 | złom 10, ścinki 8 |
-| buława, topór, młot | złom 30 | złom 15 |
-| miecz dwuręczny | złom 30, ścinki 10 | złom 15, ścinki 8 |
-| kij | strzępy 10 | strzępy 8 |
-| włócznia | złom 10, strzępy 10 | złom 5, strzępy 8 |
-| puklerz | złom 10 | złom 5 |
-| tarcza okrągła, migdałowa | złom 10, ścinki 10 | złom 5, ścinki 8 |
-| tarcza herbowa | złom 20, ścinki 10 | złom 10, ścinki 8 |
-| czepiec kolczy, hełm z nosalem | złom 20 | złom 10 |
-| kapalin, hełm garnczkowy | złom 10, odłamki 10 | złom 5, odłamki 5 |
-| kolczuga | złom 30 | złom 15 |
-| płyta | złom 20, odłamki 10 | złom 10, odłamki 5 |
-| okute buty | złom 20 | złom 10 |
-| kaptur, czapka, łapcie | strzępy 10 | strzępy 8 |
-| koszula, tunika | strzępy 20 | strzępy 16 |
-| przeszywanica | strzępy 30 | strzępy 24 |
-| rękawice, trzewiki, buty | ścinki 10 | ścinki 8 |
-| skórznia, buty jeździeckie, buty futrzane | ścinki 20 | ścinki 16 |
+### 3.1. Ile daje rzecz (w warsztacie, w polu w nawiasie)
 
-To jest dzisiejsza tabela `ROZBIORKA` razy 10, a kolumna „w polu” to 80% albo 50% od niej.
-
-### 3.2. Skrawki prosto z wrogów
-
-Dziś zbój ma szansę na jedną sztukę materiału (np. płótno 45%). Po zmianie, przy tej samej szansie, spada garść skrawków:
-
-| Dziś | Po zmianie |
-|---|---|
-| płótno ×1 | strzępy 3–6 |
-| skóra ×1 (zbój) | ścinki 3–6 |
-| skóra ×1 (wilk, dzik) | skóra surowa ×1 |
-| żelazo ×1 | złom 3–6 |
-| mosiądz ×1 | okucia 2–4 |
-| stal ×1 (Brunon) | odłamki 10 |
-
-Garść jest mniejsza niż dawna sztuka (średnio 4,5 zamiast 10), bo obok niej i tak często leży cała rzecz do rozbiórki.
-
----
-
-## 4. Przepisy u rzemieślników
-
-Wszystko razy 10, bez innych zmian. Monety jak dziś (poziom 2: 15 monet, od 3. poziomu postaci).
-
-| Ulepszenie do poziomu 2 | Skrawki |
-|---|---|
-| nóż, kord, miecz, dwuręczny | złom 20, ścinki 10 |
-| pałka, siekiera, buława, topór, młot | złom 30 |
-| kij, włócznia | złom 10, ścinki 10, strzępy 10 |
-| tarcza | ścinki 20, złom 10 |
-| hełm | złom 20, strzępy 10 |
-| kolczuga, płyta | złom 30, ścinki 10 |
-| okute buty | złom 20, ścinki 10 |
-| koszula, tunika, przeszywanica (Anna) | strzępy 30, ścinki 10 |
-| kaptur (Anna) | strzępy 20 |
-| skórznia (Bartosz) | ścinki 30, strzępy 10 |
-| czapka, rękawice, buty (Bartosz) | ścinki 20 |
-| **Poziom 3** (gród) | 50 monet, odłamki 20, okucia 10 |
-| Dopasowanie ubioru (0 → 1) | 10 monet i 10 skrawków danego rodzaju |
-
-Zadania wsi tak samo: czop do młyna złom 30 (albo 18 monet u Gniewosza, jak dziś), oś do wozu złom 20, koło złom 20, zbroja Gniewosza w linii rodziny złom 30 i ścinki 20. Nagrody z zadań, które dziś dają materiał, dają 10 skrawków za każdą sztukę (Anna po barwniku strzępy, Radosz odłamki stali, maruderzy okucia i strzępy).
-
-### 4.1. „Dołóż ze swojego” zamiast sklepu z materiałami
-
-Dziś Anna, Bartosz i Wojciech sprzedają gotowe sztuki. Po zmianie gotowy towar zostaje w warsztacie: przy ulepszeniu, gdy brakuje skrawków, pojawia się opcja **„Dołóż ze swojego”**. Rzemieślnik bierze monety za brakującą część. Zapas na dzień jest ten sam co dziś, tylko razy 10.
-
-| Kto | Dokłada | Cena | Na dzień |
+| Metal | Skrawki | Skóra i płótno | Skrawki |
 |---|---|---|---|
-| Gniewosz | złom | 1 moneta za 2 | 40 |
-| Gniewosz, po przyjeździe Wojciecha | okucia | 1 moneta za 1 | 10 |
-| Anna | strzępy | 1 moneta za 2 | 40 |
-| Bartosz | ścinki | 1 moneta za 2 | 40 |
-| kowal grodowy | odłamki stali | 3 monety za 1 | 20 |
+| nóż, pałka okuta, puklerz | 3 (1) | rękawice, kaptur, czapka, łapcie | 2 (2) |
+| siekierka, kord | 5 (2) | trzewiki, buty | 3 (2) |
+| miecz, włócznia, hełm z nosalem, czepiec kolczy | 6 (3) | koszula, tunika | 5 (4) |
+| buława, topór, młot, tarcza | 8 (4) | buty jeździeckie, futrzane | 5 (4) |
+| miecz dwuręczny, kapalin | 10 (5) | skórznia, przeszywanica | 8 (6) |
+| kolczuga | 12 (6) | skóra zdjęta z wilka, sarny | 3 (3) |
+| płyta | 15 (7) | skóra zdjęta z dzika, jelenia | 6 (6) |
 
-Kupiec Wojciech przestaje sprzedawać materiał na sztuki. Jego towar trafia do Gniewosza (stąd okucia po jego przyjeździe). Ceny dalej zależą od traktu (`Trakt68.cena`).
-
-**Skup** jak dziś, w przeliczeniu: rzemieślnik daje 1 monetę za 5 skrawków (złom, strzępy, ścinki), za okucia 3 monety za 5, za odłamki 6 monet za 5.
-
----
-
-## 5. Miejsce w sakwie
-
-- Stos skrawków: **50**. Jedzenie i flaszki zostają po 5.
-- Skrawki trafiają najpierw do juk, gdy koń stoi obok, potem do sakwy (jak dziś materiały).
-- Pięć rodzajów skrawków to najwyżej 5 miejsc w jukach (16 albo 20 miejsc, zależnie od konia). Cały łup z bandy zmieści się w jednym, dwóch stosach.
-- Całe rzeczy po zbójach dalej zajmują po jednym miejscu. To jest koszt noszenia ich do rzemieślnika.
+Ze zwierząt skrawki skóry spadają od razu, bez rozbiórki. Ze zbójów, obok całych rzeczy, spada czasem garść: 1–3 skrawki.
 
 ---
 
-## 6. Rachunek
+## 4. Kucie z jakością
 
-**Jedna banda (3 zbójów)**: średnio 1–2 całe rzeczy i garść skrawków.
+Oddajesz rzemieślnikowi skrawki i mówisz, co ma zrobić. Rzecz jest gotowa po czasie gry. W tym czasie chodzisz dalej ze starą. Gotowa czeka w warsztacie, a stara po odbiorze trafia do sakwy (można ją rozebrać).
 
-| Co robisz | Dostajesz | Miejsca |
+### 4.1. Jakość
+
+| Jakość | Skrawki (podstawa) | Czas (podstawa) | Co daje | Poświata |
+|---|---|---|---|---|
+| **Słaba** | 5 | 2 h | liczby jak poziom 1, ale −10% | zielona |
+| **Zwykła** | 10 | 5 h | poziom 1 (na miarę) | zielona |
+| **Dobra** | 20 | 12 h | poziom 2: broń +1 siły i +1% parowania, reszta +2 do głównej cechy | niebieska |
+| **Znakomita** | 40 | 30 h | poziom 3: broń +2 siły i +3% parowania, reszta +4 | żółta |
+
+Skrawków na każdym progu jest dwa razy więcej, a czasu ok. 2,5 razy więcej, więc czas rośnie szybciej niż ilość (tak jak chciałeś). Znakomita broń to ponad doba w grze.
+
+### 4.2. Rodzaj rzeczy (mnoży skrawki i czas)
+
+| Mnożnik | Broń | Ubiór | Słaba / zwykła / dobra / znakomita |
+|---|---|---|---|
+| ×0,5 | nóż, puginał | rękawice, kaptur, czapka | 3 / 5 / 10 / 20 |
+| ×0,75 | kord, siekierka, pałka | buty, łapcie | 4 / 8 / 15 / 30 |
+| ×1 | miecz, buława, topór, włócznia, kij, tarcza | hełm, koszula, tunika | 5 / 10 / 20 / 40 |
+| ×1,5 | młot, miecz dwuręczny, topór dwuręczny | skórznia, przeszywanica | 8 / 15 / 30 / 60 |
+| ×2 | | kolczuga, płyta | 10 / 20 / 40 / 80 |
+
+Broń, hełmy, tarcze, kolczuga i płyta: skrawki metalu u kowala. Skórznia, buty, rękawice, czapka: skrawki skóry u Bartosza. Koszula, tunika, przeszywanica, kaptur, łapcie: skrawki płótna u Anny.
+
+### 4.3. Poziom rzemieślnika
+
+| Rzemieślnik | Najwyższa jakość | Czas |
 |---|---|---|
-| rozbierasz w polu | ok. 20–25 skrawków | 1–2 stosy, które i tak masz |
-| niesiesz do rzemieślnika | ok. 30–40 skrawków, −2 do 4 monety | +1 do 2 miejsc do powrotu do wsi |
+| Gniewosz, Anna, Bartosz (wieś) | **dobra** | ×1 |
+| kowal grodowy (i grodowi kuśnierz, krawiec) | **znakomita** | ×0,75 |
+| mistrz (później, dalej w świecie) | **znakomita** | ×0,5 |
 
-Jedno ulepszenie do poziomu 2 kosztuje 30–40 skrawków, czyli mniej więcej **jedną bandę noszoną do kowala albo półtorej rozbieranej w polu**. Tak było w `MISJE-WSI.md` (12: „jeden dobry wypad starcza na dopasowanie jednej cudzej rzeczy”), teraz tylko z wyborem.
+Dzisiejsze warunki zostają: dobra od 3. poziomu postaci, znakomita od 5. Rzemieślnik bierze też drobną zapłatę za robotę (dziś 15 monet za poziom 2): słaba 2, zwykła 5, dobra 15, znakomita 50 monet.
 
-**Cała wieś** (wszystkie zadania i walki, jak w `MISJE-WSI.md` 2.2): złom 100–140, ścinki 60–90, strzępy 50–70, okucia 20–30, odłamki 10, jeśli wszystko nosisz do rzemieślników. Przy rozbiórce w polu złomu wychodzi ok. 70–90. Starcza na broń, tarczę i ubiór na poziomie 2 oraz młyn i wóz, ale nie na wszystko naraz. Oddanie złomu na czop dalej coś kosztuje.
+Kucie zastępuje dzisiejsze „dopasowanie” i „ulepszenie do poziomu 2”. Cudzą rzecz z łupu dalej da się nosić od razu z karą −20%.
+
+---
+
+## 5. Rachunek
+
+Banda 3 zbójów daje średnio 1–2 rzeczy z metalu i kilka luźnych skrawków, czyli ok. **10 skrawków metalu** w warsztacie albo ok. 5 przy rozbiórce w polu.
+
+| Cel | Skrawki | Ile band (warsztat / pole) |
+|---|---|---|
+| zwykły miecz | 10 | 1 / 2 |
+| dobry miecz | 20 | 2 / 4 |
+| znakomity miecz (gród) | 40 | 4 / 8 |
+| dobra kolczuga | 40 | 4 / 8 |
+
+Zadania wsi, które dziś biorą żelazo, biorą skrawki metalu: czop do młyna 15, oś do wozu 10, koło 10, zbroja w linii rodziny 15 i skrawki skóry 10. Nagrody z zadań dają 5 skrawków za każdą dawną sztukę.
+
+Wieś (wszystkie zadania i walki) daje ok. 120–150 skrawków metalu w warsztacie. Starcza na dobrą broń, dobry hełm oraz młyn i wóz, ale nie na wszystko naraz.
+
+---
+
+## 6. Na później (nie wdrażamy teraz)
+
+**Gniazdo w jelcu.** Każda broń dostaje w modelu jedno puste pole `gniazdo` (kamień, talizman albo relikt), bez żadnej logiki. Kamień kiedyś doda efekt (ogień, mróz, kradzież życia) i nie zmieni jakości ostrza. Do rozstrzygnięcia: wymienny czy wtopiony na stałe.
+
+**Losowość wyniku** (jeśli starczy czasu): przy samym progu 15% szansy na wadę (jakość o stopień niżej), każde 2 skrawki ponad próg zmniejszają tę szansę o 5 punktów. Ponad progiem dobrej, zamiast wady, 10% szansy na „udaną sztukę” (+1 do głównej cechy).
 
 ---
 
 ## 7. Co zmieni się w kodzie (po zgodzie)
 
-Jeden krok, jedna wersja:
-
-1. `items-v40.js`: pięć skrawków i skóra surowa w `MAT`, stos 50 dla skrawków, łup wrogów według tabeli 3.2, migracja zapisu: każda dawna sztuka razy 10 (skóra z polowań na skórę surową).
-2. `materialy-v66.js`: tabela rozbiórki razy 10, przycisk **Rozbierz** w polu (karta rzeczy, okno łupu), „Dołóż ze swojego” zamiast sprzedaży sztuk, wyprawa skóry u Bartosza.
-3. `kowal-v70.js`, `mlyn-v78.js`, `woz-v78.js`, `rodzina-v50.js`, `przyslugi-v54.js` i nagrody zadań (`barwnik`, `jama`, `stach`, `list`, `maruderzy`, `sznur`, `trakt`, `prolog`): liczby razy 10 i nowe nazwy w tekstach.
-4. Ikony: pięć skrawków i skóra surowa. Ikony sztab, beli i zwoju skóry z PR 140 zostają przy opcji „Dołóż ze swojego” jako towar rzemieślnika. PR 140 powinien wejść wcześniej.
-
-Prolog nic nie traci: „Stare graty” u Gniewosza dalej uczą rozbiórki, tylko wychodzi złom 20 i strzępy 10.
+1. `items-v40.js`: trzy skrawki zamiast pięciu materiałów, stos 50, łup według 3.1, migracja zapisu, pole `gniazdo` w modelu broni.
+2. `materialy-v66.js`: rozbiórka bez opłaty, w polu (karta rzeczy, okno łupu) i w każdym warsztacie po nauce. Koniec handlu sztukami.
+3. `kowal-v70.js`: kucie z jakością w tle (zamówienie, czas gry, odbiór) u Gniewosza, Anny i Bartosza.
+4. Zadania (`mlyn`, `woz`, `rodzina`, `przyslugi`, `barwnik`, `jama`, `stach`, `list`, `maruderzy`, `sznur`, `trakt`, `prolog`): nowe liczby i nazwy w tekstach.
+5. Ikony: trzy stosy skrawków.
 
 ---
 
-## 8. Pytania do Arka
+## 8. Uwagi Arka
 
-1. **W polu 80% płótna i skóry, 50% metalu.** Tak, czy jedna liczba dla wszystkiego (np. 2/3)? Rekomendacja: tak jak w tabeli, bo hełmu nie rozbierzesz w lesie tak dobrze jak koszuli.
-2. **Gotowych materiałów w sakwie nie ma wcale**, rzemieślnik dokłada za monety. Czy wolisz, żeby kupiec sprzedawał sztaby jako rzecz do niesienia (zajmuje miejsce, liczy się jak 10 skrawków)? Rekomendacja: bez sztab, mniej rzeczy w sakwie.
-3. **Stos 50** dla skrawków. Pasuje?
-4. **Skóra surowa** z polowań jako osobna rzecz, wyprawiana u Bartosza. Czy wystarczy, że zwierzę od razu daje ścinki? Rekomendacja: skóra surowa, bo prosiłeś o ikonę surowej skóry i tak jest bardziej życiowo.
-5. **Nazwy**: Strzępy płótna, Ścinki skóry, Złom, Okucia mosiężne, Odłamki stali. Zmienić któreś?
-6. **Kiedy**: po domknięciu prologu? Rekomendacja: tak, prolog najpierw, to jest jeden krok na później.
+1. (26.12) Skrawki skóry i skóra surowa to jedno, duży skrót. Wprowadzone.
+2. (26.12) Rozbiórka bez opłaty, nauka rozbierania u rzemieślnika, 100% w warsztacie u każdego rzemieślnika. Bez sztab: rzemieślnicy przerabiają skrawki na gotowe rzeczy. Jeden zasób (skrawki metalu), kucie w tle, progi 5/10/20/40, czas rośnie szybciej niż ilość, mnożnik rodzaju broni, poziom rzemieślnika. To samo dla skóry. Na później gniazdo w jelcu i losowość. Wprowadzone.
 
----
+## 9. Otwarte (Arek odpowie później)
 
-## 9. Uwagi Arka (26.12, do wprowadzenia po zebraniu wszystkich)
-
-1. Ścinki skóry i skóra surowa to jedno: jeden rodzaj skóry, duży skrót. Zwierzę daje od razu ścinki, bez wyprawiania u Bartosza.
+- Czy rzemieślnik może sprzedać brakujące skrawki za monety, czy zawsze trzeba je przynieść?
+- Mosiądz i stal: znikają całkiem, czy zostają jako rzadki dodatek do znakomitej jakości?
+- Czy płótno zostaje trzecim zasobem?
