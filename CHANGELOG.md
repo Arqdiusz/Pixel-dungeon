@@ -5,6 +5,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v88.2 — Koń płynnie idzie za giermkiem ✅
+
+**Data:** 2026-12-26
+
+- Koń idzie dokładnie po śladzie giermka, tuż za nim i w drugim planie: w marszu około pola z tyłu, na postoju pół pola. Sam rusza, zwalnia i staje, nie przeskakuje już o pole ani nie ścina zakrętów (`chod-konia-v89.js`, `window.ChodKonia`).
+- Krok giermka trwa teraz tyle, co odstęp między krokami przy trzymanym kierunku (170 ms, zmęczony 335 ms), więc marsz, jazda i kamera nie przystają na każdym polu.
+- Po gwizdnięciu koń dobiega jednym ciągłym ruchem.
+- Test: płynność i odległość konia w `tools/test-gra.py`.
+
+---
+
 ## v88.1 — Zmęczony giermek idzie wolniej ✅
 
 **Data:** 2026-12-25
