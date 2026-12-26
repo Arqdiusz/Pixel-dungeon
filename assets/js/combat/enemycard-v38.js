@@ -222,7 +222,7 @@
     const d = down; down = null; cancel();
     if (!d || titleActive || busy) return;
     if (d.held) { ev.stopImmediatePropagation(); return; }
-    if (Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 8) return;
+    if (fighting() || Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 8) return; // w walce: opcje pola (kursor-v87.js)
     const id = whoAt(ev.clientX, ev.clientY);
     if (id === 'hero') tapHero();
     else if (id) tapEnemy(id);

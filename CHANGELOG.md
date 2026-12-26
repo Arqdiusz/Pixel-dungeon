@@ -5,7 +5,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v84.6 — Do kupca przy wozie da się podejść i wrócić ✅
+## v88.3 — Do kupca przy wozie da się podejść i wrócić ✅
 
 **Data:** 2026-12-25
 
@@ -13,6 +13,125 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Z Kamiennego zakrętu można zawrócić na Wilczy trakt, dopóki nie zacznie się zasadzka Brunona.** Kto minął kupca bez rozmowy, po wejściu dostaje w kronice przypomnienie, że może zawrócić.
 - Pliki: `prolog-v60.js`, `world-1.js` (`useExit`), `zadania-v49.js` (cel wpisu „Rozbity wóz”).
 - Testy: `tools/test-gra.py`, skrypt sprawdzający wyjście, powrót i rozmowę z drogi.
+## v88.2 — Koń płynnie idzie za giermkiem ✅
+
+**Data:** 2026-12-26
+
+- Koń idzie dokładnie po śladzie giermka, tuż za nim i w drugim planie: w marszu około pola z tyłu, na postoju pół pola. Sam rusza, zwalnia i staje, nie przeskakuje już o pole ani nie ścina zakrętów (`chod-konia-v89.js`, `window.ChodKonia`).
+- Krok giermka trwa teraz tyle, co odstęp między krokami przy trzymanym kierunku (170 ms, zmęczony 335 ms), więc marsz, jazda i kamera nie przystają na każdym polu.
+- Po gwizdnięciu koń dobiega jednym ciągłym ruchem.
+- Test: płynność i odległość konia w `tools/test-gra.py`.
+
+---
+
+## v88.1 — Zmęczony giermek idzie wolniej ✅
+
+**Data:** 2026-12-25
+
+- Gdy stamina spadnie do 1, giermek pieszo idzie o połowę wolniej: krok trwa 2 minuty zamiast 1, trzymany kierunek przesuwa go co drugi takt, a animacja kroku jest dwa razy dłuższa. Przy pierwszym takim kroku kronika podpowiada, by odpocząć albo wsiąść na konia. W siodle i w walce bez zmian.
+- Kod: `zmeczony()`, `ZMECZONY_STA`, `S.p.zmeczony88` w `travel-v36.js`; sprawdzenie w teście konia w `tools/test-gra.py`.
+
+---
+
+## v88.0 — Koń idzie za giermkiem, dwa ciosy z siodła ✅
+
+**Data:** 2026-12-25
+
+Zasady konia uzgodnione z Arkiem w wątku „Zbalansuj energię konia i walkę konno”.
+
+- Cios z siodła kosztuje 8 STA giermka i porcję energii konia: zwykły 10, wytrwały 16, bojowy 12 (`Konie.TYPY[].koszt`, `Konie.STA_SIODLO`). Wypoczęty koń na 1. poziomie starcza na 2 ciosy. Tura, obrona i parowanie w siodle nie ruszają już energii (bez dawnego +1 za turę i zapasów „+3 z obrony”).
+- Poziom konia: co 5 trafionych ciosów z siodła +1 poziom i +5 maks. energii (`Konie.trafienie`, `h.wprawa88`), najwyżej 5. poziom (wytrwały 3.). Chaber: 2 ciosy na 1.–2. poziomie, 3 na 3.–4., 4 na 5.
+- Przy 0 energii giermek w walce zsiada sam, a koń zostaje obok (nie ucieka). Bez energii koń nie poniesie dalej i nie da się go dosiąść.
+- Karmienie od razu: owoce +4, warzywa +6, owies +12, bez limitu na dobę (`chaber-v69.js`). Teksty u Wojtka, w Obozie i w zakładce Koń poprawione.
+- Po zsiadaniu koń idzie za giermkiem, także do innej krainy (`followHorse32` znów działa, z animacją kroku). „Zostań” każe mu czekać (`h.zostan`). Gwizd działa zawsze poza walką, od razu i za darmo: koń pojawia się 3–4 pola dalej i dobiega (`Kon88.zagwizdz`). Zsiadanie i wsiadanie nie zabierają minuty.
+- Przyciski: w wycięciu Wsiądź / Zsiądź (Wsiądź wyszarzone, gdy koń jest daleko albo bez sił), na łuku Zostań / Zagwiżdż (nowa ikona `stay`) i Nakarm.
+- Test `tools/test-gra.py`: nowe sprawdzenie konia (2 ciosy, chodzenie za giermkiem, Zostań, gwizd, brak wsiadania bez energii), karmienie od razu; 67 sprawdzeń.
+
+---
+
+## v87.2 — Joystick z większą martwą strefą i klinami ✅
+
+**Data:** 2026-12-25
+
+- Martwa strefa pośrodku sięga 23% szerokości krzyżaka (było 16%), czyli zachodzi już na brzegi strzałek.
+- Na skosach są martwe kliny (24° każdy), widoczne między strzałkami: palec na granicy dwóch kierunków niczego nie rusza.
+- Palec postawiony wprost na strzałce działa jak dotąd na całej jej powierzchni.
+- Kod: `MARTWA`, `KLIN`, `joy.start` w `sterowanie-v86.js`.
+
+---
+
+## v87.1 — Joystick z większym wychyleniem ✅
+
+**Data:** 2026-12-25
+
+- Gałka idzie za palcem aż na środek strzałki (wcześniej drgała o kilka pikseli).
+- Martwa strefa pośrodku jest dwa razy większa (16% szerokości krzyżaka), więc lekkie drgnięcie palca nie rusza bohatera ani kursora.
+- Kod: `MARTWA`, `WYCHYL` i `zaPalcem()` w `sterowanie-v86.js`.
+
+---
+
+## v87.0 — Kursor w walce i opcje pola po dotknięciu ✅
+
+**Data:** 2026-12-25
+
+- **Kursor:** w walce joystick, strzałki i klawisze przesuwają kwadrat po planszy, a nie bohatera. Przytrzymane przesuwają go dalej, pole po polu.
+- **Duży przycisk zależy od pola pod kursorem:** wróg w zasięgu = cios, jasne pole = idź, reszta = brak opcji z powodem („za daleko”, „zajęte”, „ruch zużyty”). Klawiatura: Enter albo spacja. Mocny cios i zamach są aktywne tylko wtedy, gdy mają w co trafić.
+- **Dotyk (i mysz):** stuknięcie w pole rozwija nad nim po łuku opcje: na wrogu ciosy z obrażeniami i kosztem, na wolnym polu „idź”, na bohaterze obrona i koń. Przy krawędzi łuk się obraca. Drugie stuknięcie w to samo wolne pole też znaczy „idź”.
+- Przed krokiem widać drogę, liczbę ruchów i ostrzeżenie „wróg uderzy”, gdy odejście odsłania bohatera.
+- Na początku tury i po ruchu kursor sam staje na wrogu w zasięgu. Zasady walki bez zmian, lekcja „Zamach” też.
+- **Oddech od krawędzi:** cały ekran gry (nagłówek, plansza, przyciski) ma margines po 5% szerokości z lewej i prawej oraz więcej miejsca u góry i u dołu; w poziomie po 3,5%.
+- **Ekwipunek tylko na belce:** w prawym górnym rogu nagłówka zamiast niego są Opcje gry, które zniknęły z planszy. W walce na belce jest mała „sakwa”, żeby dało się zmienić sprzęt.
+- Kod: `kursor-v87.js` (`Kursor87`), `Ruch39` w `ui-v39.js`, przycisk w `sterowanie-v86.js`, kolory `--wk-kur-*`. Test w `test-gra.py` (66).
+
+---
+
+## v86.1 — Joystick w środku krzyżaka ✅
+
+**Data:** 2026-12-25
+
+- **Joystick:** romb pośrodku krzyżaka to gałka. Palec przesunięty z niej w bok prowadzi bohatera w jednym z czterech kierunków, bez podnoszenia palca można skręcić. Przesuwać można też palec ze strzałki na strzałkę.
+- **W walce** jedno wychylenie to jeden krok, następny dopiero po powrocie gałki na środek.
+- **Granice kierunków:** cienkie skośne linie między strzałkami.
+- Kod: `sterowanie-v86.js` (sekcja „Joystick”), `#pad .galka86`, `.skos86`, `.on86`.
+
+---
+
+## v86.0 — Nowy układ sterowania: belka podręczna, krzyżak i duży przycisk głównej akcji ✅
+
+**Data:** 2026-12-25
+
+- **Układ:** wybrany przez Arka wariant A, w stylu SVG „Złota kuta” (pikselowe przyciski z projektu odpadły: UI zostaje w SVG).
+- **Belka podręczna nad przyciskami:** w walce poty (stuknięcie rozwija flaszki) i wsiadanie na konia, poza walką obóz i duży „ekwipunek”. Po prawej zawsze „cofnij”. Grafika „pot na pocie” jest tymczasowa.
+- **Na dole w walce same akcje bojowe:** duże koło to cios, po lewej na łuku okrągłe mocny, zamach i broń podręczna (nóż), a w wycięciu na dole po prawej obrona.
+- **Zapis przy ciosach:** obrażenia/koszt staminy, np. „12–15/20”.
+- **Na dole poza walką komendy dla konia:** stęp / galop, gwizd, nakarm (otwiera karmienie w Obozie), a w wycięciu wsiądź / zsiądź.
+- **Duży przycisk głównej akcji:** w walce cios, poza walką rozmowa, kup, zbierz albo poluj, a gdy nikogo i niczego nie ma obok, „czekaj” (tymczasowo).
+- **Krzyżak:** cztery osobne, większe przyciski ze strzałkami, pośrodku romb.
+- Sakwa i Opcje zostają na swoich miejscach.
+- Kod: `sterowanie-v86.js`, `sterowanie-v86.css`, `Mikstury53.ikona`, ikona `ic-karm`; stary styl `.act43` usunięty z `forage-v43.js`.
+
+---
+
+## v85.0 — Wyraźne przejścia między krainami ✅
+
+**Data:** 2026-12-25
+
+- **Mapa:** wyjście do innej krainy to droga, która jaśnieje aż do krawędzi mapy, z trzema bladymi strzałkami. Bez drogowskazu, nazwę krainy pokazuje dotknięcie pola. Zamknięte przejście ma szarą poświatę i szlaban. Projekt z czterema wariantami, Arek wybrał B „Blask od krawędzi”: `design/przejscia/index.html`.
+- **Koń przy wozie Wojciecha:** zamiast kilku prostokątów zaprojektowany gniady koń, ten sam co na trakcie (`Ludziki.kon`).
+- **Postacie przy przejściach:** NPC i wrogowie spacerują co najmniej 5 pól od przejść, a kto stoi bliżej, może tylko odejść. Przechodzień z Brzezin zawraca przed końcem drogi.
+- Kod: `przejscia-v85.js` (`Przejscia85.rysuj`, `blisko`), `ruch-v59.js` (`OD_PRZEJSCIA`), `kraina-v58.js` (`h`), `village-v41.js` (`V41.strefa`, trasa przechodnia), kolory `--px-…` w `theme.css`.
+
+---
+
+## v84.6 — Okno Mapa w jednym rozmiarze, napisy się nie nakładają, krzyżyk szuflady działa ✅
+
+**Data:** 2026-12-25
+
+- **Ekwipunek:** krzyżyk na szufladzie przedmiotu łapie na całej powierzchni (wcześniej nagłówek karty zasłaniał większą jego część) i jest większy (44 px).
+- **Mapa:** okno ma tę samą wysokość w zakładkach „Mapa lokalna”, „Świat” i „Zadania”; dłuższa treść przewija się w środku, zakładki zostają na górze.
+- **Mapa:** napisy („Do celu”, nazwy budynków i krain) omijają znaczniki i siebie nawzajem. W poziomie zakładki stoją nad oknem na całą szerokość zamiast ściskać się w wąskiej kolumnie.
+
+---
 
 ## v84.5 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem ✅
 

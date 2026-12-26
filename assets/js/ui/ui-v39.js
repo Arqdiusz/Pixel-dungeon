@@ -30,6 +30,8 @@
   const SYM = {
     mount: ['0 0 24 24', HORSE + arrow('M16.5 18.5 19.8 15.2 23.1 18.5M19.8 15.4V23')],
     dismount: ['0 0 24 24', HORSE + arrow('M16.5 19.5 19.8 22.8 23.1 19.5M19.8 22.6V15')],
+    // v88: „Zostań” — koń z dwiema kreskami pauzy
+    stay: ['0 0 24 24', HORSE + arrow('M17.4 14.5V22.5M21.6 14.5V22.5')],
     // Klepsydra wg wzoru od gracza (sandclock).
     wait: [
       '0 0 512 512',
@@ -304,60 +306,32 @@
     b.onclick = spec.run;
     return b;
   }
-  // Koń: jedna ikona, trzy czynności — zsiądź / wsiądź (Chaber w kwadracie 7×7 wokół Ciebie) / gwizd (przybiega, kosztuje jego energię).
+  // Koń (v88): jedna ikona, dwie czynności — zsiądź / wsiądź. Wsiąść można, gdy koń stoi do 3 pól od Ciebie i ma energię.
+  // Gwizd i „Zostań” są osobnym przyciskiem w sterowanie-v86.js (Kon88 z travel-v36.js).
   const horseNear = () => {
     const h = S.p.horse,
       a = hero();
     return h && h.map === S.map && Math.max(Math.abs(h.x - a.x), Math.abs(h.y - a.y)) <= 3;
   };
-  function whistleCost() {
-    const h = S.p.horse,
-      a = hero();
-    if (!h || h.map !== S.map) return 4;
-    return Math.min(6, 2 + Math.floor((Math.abs(h.x - a.x) + Math.abs(h.y - a.y)) / 10));
-  }
-  function callHorse() {
-    const h = S.p.horse,
-      cost = whistleCost();
-    if (!h || h.power < cost) {
-      log('Chaber jest zbyt zmęczony, żeby przybiec (potrzeba ' + cost + ' energii).');
-      render();
-      return;
-    }
-    toggleMount(); // poza walką toggleMount sam gwiżdże (whistle z travel-v36 nie jest globalny)
-    if (hero().mounted) {
-      h.power = Math.max(0, h.power - cost);
-      log('Chaber przybiega na gwizd (−' + cost + ' energii).');
-      render();
-      save();
-    }
-  }
   function horseSpec() {
     if (mounted())
       return {
         icon: 'dismount',
         label: 'Zsiądź z konia',
-        help: 'Zsiądź [R]\nChaber zostaje na miejscu.',
+        help: 'Zsiądź [R]\nChaber idzie za Tobą.',
         sub: 'zsiądź',
         run: () => toggleMount(),
       };
-    if (horseNear())
-      return {
-        icon: 'mount',
-        label: 'Wsiądź na Chabra',
-        help: 'Wsiądź [R]\nChaber jest blisko (do 3 pól), dosiadasz go od razu.',
-        sub: 'wsiądź',
-        run: () => toggleMount(),
-      };
+    const h = S.p.horse,
+      near = horseNear(),
+      sil = h && h.power > 0;
     return {
-      icon: 'whistle',
-      label: 'Gwizd na Chabra',
-      help:
-        'Gwizd [H]\nChaber jest daleko. Przybiega na gwizd i od razu go dosiadasz.\nKosztuje go ' +
-        whistleCost() +
-        ' energii.',
-      sub: 'gwizd',
-      run: callHorse,
+      icon: 'mount',
+      label: 'Wsiądź na Chabra',
+      help: 'Wsiądź [R]\n' + (!near ? 'Chaber jest daleko. Najpierw na niego zagwiżdż.' : !sil ? 'Chaber nie ma sił, żeby Cię nieść. Nakarm go albo rozbij obóz.' : 'Chaber jest blisko, dosiadasz go od razu.'),
+      sub: 'wsiądź',
+      disabled: !near || !sil,
+      run: () => toggleMount(),
     };
   }
   const clickOld = (b) => () => b && !b.disabled && b.click();
@@ -674,8 +648,7 @@
     });
   }
 
-  /* ── Ruch stuknięciem w walce: podgląd i potwierdzenie ───────────── */
-  let preview = null; // {x,y,path:[[dx,dy],...]}
+  /* ── Ruch w walce: pola w zasięgu ───────────────────────────────── */
   const allowance = () => S.combat.moveAllowance36 ?? (mounted() ? 2 : 1);
   function reachable() {
     const a = hero(),
@@ -713,47 +686,8 @@
       while (busy) await new Promise((r) => setTimeout(r, 60));
     }
   }
-  let down = null;
-  $('world').addEventListener(
-    'pointerdown',
-    (e) => {
-      down = { x: e.clientX, y: e.clientY };
-    },
-    true,
-  );
-  $('world').addEventListener(
-    'pointerup',
-    (e) => {
-      if (!down || titleActive) {
-        down = null;
-        return;
-      }
-      const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8;
-      down = null;
-      if (moved || !fighting() || !canAct()) return;
-      const r = $('world').getBoundingClientRect();
-      const tx = Math.floor(((e.clientX - r.left) / cam.scale + Math.round(cam.x)) / T),
-        ty = Math.floor(((e.clientY - r.top) / cam.scale + Math.round(cam.y)) / T);
-      const a = hero();
-      if (tx === a.x && ty === a.y) return; // bohater: karta (enemycard-v38)
-      if (map().enemies.some((x) => x.hp > 0 && x.x === tx && x.y === ty)) return; // wróg: karta
-      e.stopImmediatePropagation();
-      const path = reachable().get(tx + ',' + ty);
-      if (!path) {
-        preview = null;
-        draw();
-        return;
-      }
-      if (preview && preview.x === tx && preview.y === ty) {
-        preview = null;
-        walk(path);
-        return;
-      }
-      preview = { x: tx, y: ty, path };
-      draw();
-    },
-    true,
-  );
+  // Wybór pola (kursor, dotyk) i rysunek drogi: kursor-v87.js.
+  window.Ruch39 = { reachable, walk, zostalo: () => allowance() - (S.combat.movesUsed || 0) };
   draw = function () {
     old.draw();
     if (!S || titleActive || !fighting() || replay || busy) return;
@@ -773,43 +707,6 @@
       c.strokeStyle = 'rgba(255,244,214,.7)';
       c.lineWidth = 1;
       c.strokeRect(sx(x) + 1.5, sy(y) + 1.5, s - 3, s - 3);
-    }
-    if (preview && reach.has(preview.x + ',' + preview.y)) {
-      const a = hero();
-      let x = a.x,
-        y = a.y;
-      c.strokeStyle = '#8e2b20';
-      c.lineWidth = 3;
-      c.setLineDash([6, 4]);
-      c.beginPath();
-      c.moveTo(sx(x) + s / 2, sy(y) + s / 2);
-      for (const [dx, dy] of preview.path) {
-        x += dx;
-        y += dy;
-        c.lineTo(sx(x) + s / 2, sy(y) + s / 2);
-      }
-      c.stroke();
-      c.setLineDash([]);
-      c.lineWidth = 3;
-      c.strokeRect(sx(preview.x) + 2, sy(preview.y) + 2, s - 4, s - 4);
-      const n = preview.path.length,
-        txt = n + (n === 1 ? ' ruch' : ' ruchy') + ' · stuknij znów';
-      c.font = '700 12px "Alegreya Sans",system-ui';
-      const w = c.measureText(txt).width + 14;
-      const bx = Math.max(
-          4,
-          Math.min(sx(preview.x) + s / 2 - w / 2, $('world').clientWidth - w - 4),
-        ),
-        by = sy(preview.y) + s + 4;
-      c.fillStyle = '#f4ead2';
-      c.fillRect(bx, by, w, 20);
-      c.strokeStyle = '#4a3220';
-      c.lineWidth = 1.5;
-      c.strokeRect(bx + 0.5, by + 0.5, w - 1, 19);
-      c.fillStyle = '#2b1d12';
-      c.textAlign = 'left';
-      c.textBaseline = 'middle';
-      c.fillText(txt, bx + 7, by + 10.5);
     }
     c.restore();
   };
@@ -882,7 +779,6 @@
       sp.textContent = sp.textContent
         .replace('Chaber — energia', 'Chaber')
         .replace('Moc zablokowana', 'Moc');
-    if (!fighting()) preview = null;
     renderGrid();
     renderAxis();
     eye.setAttribute('aria-pressed', eyeOld()?.getAttribute('aria-pressed') || 'false');

@@ -1,4 +1,14 @@
-v84.6 — Do kupca przy wozie da się podejść i wrócić
+v88.3 — Do kupca przy wozie da się podejść i wrócić
+v88.2 — Koń płynnie idzie za giermkiem
+v88.1 — Zmęczony giermek idzie wolniej
+v88.0 — Koń idzie za giermkiem, dwa ciosy z siodła
+v87.2 — Joystick z większą martwą strefą i klinami
+v87.1 — Joystick z większym wychyleniem
+v87.0 — Kursor w walce i opcje pola po dotknięciu
+v86.1 — Joystick w środku krzyżaka
+v86.0 — Nowy układ sterowania: belka podręczna, krzyżak i duży przycisk głównej akcji
+v85.0 — Wyraźne przejścia między krainami
+v84.6 — Okno Mapa w jednym rozmiarze, napisy się nie nakładają, krzyżyk szuflady działa
 v84.5 — Wóz kupca: gracz sam zagaduje, dym nad wrakiem
 v84.4 — Przybliżanie palcami, strona się nie powiększa, tekst się nie zaznacza
 v84.3 — Ptaki bez smug na planszy

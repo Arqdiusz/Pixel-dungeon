@@ -544,7 +544,7 @@ for(let i=0;i<4;i++)mkA('sheep','shp',{speed:10});
 mkA('dog','dog',{speed:20});
 [[8*T+10,30*T-2,'#c9783a'],[26*T+6,21*T-4,'#6b6b6b'],[30*T+2,8*T+6,'#2f2a26']].forEach(([x,y,col],i)=>animals.push({type:'cat',x,y,dir:i?-1:1,col,ph:i*2,state:'idle',timer:5,moving:false,static:true}));
 const walkers=[
- {path:[[2,23.7],[45,24.3]],col:'#5c7a45',i:0,ph:0,speed:22},
+ {path:[[7,23.7],[40,24.3]],col:'#5c7a45',i:0,ph:0,speed:22},
  {path:[[19.5,22.4],[26.5,22.4],[26.5,24.4],[19.5,24.4]],col:'#8a3b2e',i:0,ph:1,speed:18},
  {path:[[5,29.7],[21,29.7]],col:'#4f6f9a',i:0,ph:3,speed:16}];
 walkers.forEach(w=>{w.x=w.path[0][0]*T;w.y=w.path[0][1]*T;w.d4='right'});
@@ -595,6 +595,7 @@ const V={
    sg2.globalCompositeOperation='source-over';
    c.drawImage(SL[0],ox,oy)}},
  live(){const n=performance.now();if(n-liveT>=66){liveT=n;return true}return false},
+ strefa(x,y){return x<0||y<0||x>=MW||y>=MH?'void':zone[y][x]},
  roofZone(x,y){return !!(roofG[y]&&roofG[y][x])},
  block(m,x,y){let e=BG.get(m.obstacles);if(!e||e.n!==m.obstacles.length){const g=new Uint8Array(m.w*m.h);for(const o of m.obstacles)for(let j=0;j<(o.h||1);j++)for(let i=0;i<(o.w||1);i++){const X=o.x+i,Y=o.y+j;if(X>=0&&Y>=0&&X<m.w&&Y<m.h)g[Y*m.w+X]=1}e={n:m.obstacles.length,g};BG.set(m.obstacles,e)}return x>=0&&y>=0&&x<m.w&&y<m.h&&e.g[y*m.w+x]===1},
  hero:null,

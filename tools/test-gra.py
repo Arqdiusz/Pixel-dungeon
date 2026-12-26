@@ -341,6 +341,16 @@ def run():
                     "({ sta: hero().sta, ehp: map().enemies.find(e => e.id === 'test6').hp, "
                     "round: S.combat.round, logs: S.messages.length })"
                 )
+                belka = f.evaluate(
+                    "({ noz: !!document.querySelector('#act39 [data-m=\"3\"] use[href=\"#ic-noz\"]'), oboz: !!document.querySelector('#pas86 use[href=\"#ic-camp\"]'), sakwa: !!document.querySelector('#pas86 [aria-label=Ekwipunek]') })"
+                )
+                check(belka == {"noz": True, "oboz": False, "sakwa": True}, f"Sterowanie: w walce nóż jest przy ciosach, a obozu nie ma ({belka})")
+                hp0 = f.evaluate("(() => { const h = hero().hp; hero().hp = 5; Mikstury53.P().hp.l = 1; render(); return h; })()")
+                f.click("#pas86 .poty86")
+                f.click("#pas86 [data-f='hp']")
+                lyk = f.evaluate("({ hp: hero().hp, l: Mikstury53.P().hp.l, zwiniete: !document.querySelector('#pas86 [data-f]') })")
+                check(lyk["hp"] > 5 and lyk["l"] == 0 and lyk["zwiniete"], f"Sterowanie: poty rozwijają się na belce, łyk działa ({lyk})")
+                f.evaluate(f"hero().hp = {hp0}; Mikstury53.P().hp.l = 1; render();")
                 f.click("#controls button.a39.primary")  # główny atak (pieszo „Atak”, konno „Cios z siodła”)
                 wait_idle(page, f)
                 after = f.evaluate(
@@ -364,6 +374,25 @@ def run():
                 check(
                     after2["round"] == r0 + 1 and after2["hp"] > 0,
                     f"Walka: „Obrona” kończy turę (runda {r0} → {after2['round']})",
+                )
+                # Kursor w walce (v87): strzałka przesuwa kwadrat, nie bohatera; duży przycisk zależy od pola; dotyk rozwija łuk
+                kursor = f.evaluate(
+                    """(() => { const w = {}, a = hero(), e = map().enemies.find((e) => e.id === 'test6'), g = () => $('act39').querySelector('[data-m=g]').getAttribute('aria-label').split(/[,:]/)[0];
+                      e.x = a.x; e.y = a.y; for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) if (!blocked(a.x + dx, a.y + dy) && !occupied(a.x + dx, a.y + dy)) { e.x = a.x + dx; e.y = a.y + dy; break; }
+                      render(); const x0 = a.x, y0 = a.y; w.start = g(); w.naWrogu = Kursor87.pole.x === e.x && Kursor87.pole.y === e.y;
+                      Kursor87.rusz(a.x - e.x, a.y - e.y); w.ja = g(); w.mocny = $('act39').querySelector('[data-m="1"]').disabled;
+                      const stuk = (x, y) => { const r = $('world').getBoundingClientRect(); Kursor87.dotknij(r.left + ((x + .5) * T - cam.x) * cam.scale, r.top + ((y + .5) * T - cam.y) * cam.scale); };
+                      stuk(e.x, e.y); w.lukWrog = [...document.querySelectorAll('#luk87 small')].map((b) => b.textContent).join();
+                      const p = [...Ruch39.reachable().keys()][0].split(',').map(Number); stuk(...p); w.pole = g(); w.lukPole = [...document.querySelectorAll('#luk87 small')].map((b) => b.textContent).join();
+                      w.stoi = a.x === x0 && a.y === y0; w.cel = p.join(); return w; })()"""
+                )
+                f.press("body", "Enter")
+                wait_idle(page, f)
+                kursor["doszedl"] = f.evaluate("hero().x + ',' + hero().y") == kursor.pop("cel")
+                check(
+                    kursor["start"] in ("Zwykły atak", "Cios z siodła") and kursor["naWrogu"] and kursor["ja"] == "Brak opcji" and kursor["mocny"]
+                    and "cios" in kursor["lukWrog"] and kursor["pole"] == "Idź na wskazane pole" and kursor["lukPole"] == "idź" and kursor["stoi"] and kursor["doszedl"],
+                    f"Walka: kursor, opcje zależne od pola i łuk po dotknięciu ({kursor})",
                 )
                 f.evaluate(
                     "map().enemies = map().enemies.filter(e => e.id !== 'test6'); "
@@ -414,6 +443,57 @@ def run():
                 f"sława {talk0['slawa']} → {talk1['slawa']})",
             )
             check(not talk1["open"], f"Rozmowa: kończy się i zamyka okno ({steps} kliknięć)")
+
+            # 7b. Sterowanie (v86): belka, komendy dla konia, medalion głównej akcji
+            miejsca = f.evaluate(
+                """(() => { const g = $('act39'), l = (m) => g.querySelector(`[data-m="${m}"]`)?.textContent.trim();
+                  return { glowny: g.querySelector('[data-m=g]').getAttribute('aria-label'), kon: [1, 2, 3, 4].map(l),
+                    belka: [...document.querySelectorAll('#pas86 button')].map((b) => b.querySelector('small')?.textContent),
+                    sakwa: $('menu39').getAttribute('aria-label') === 'Opcje', opcje: ($('menu39').click(), !!document.querySelector('dialog[open] .opt47sec')) }; })()"""
+            )
+            check(miejsca["glowny"] == "Rozmowa", f"Sterowanie: przy kowalu główna akcja to rozmowa ({miejsca['glowny']})")
+            check(
+                miejsca["kon"][1] in (None, "zostań", "zagwiżdż") and miejsca["kon"][2] == "nakarm" and miejsca["kon"][3] in ("wsiądź", "zsiądź")
+                and miejsca["belka"] == ["obóz", "ekwipunek", "cofnij"],
+                f"Sterowanie: poza walką komendy dla konia, na belce obóz i ekwipunek ({miejsca['kon']}, {miejsca['belka']})",
+            )
+            f.evaluate("closeDialog()")
+            check(miejsca["sakwa"] and miejsca["opcje"], "Sterowanie: w nagłówku Opcje zamiast Ekwipunku")
+            f.evaluate(
+                "window.npc86 = map().npcs; map().npcs = []; window.fg86 = S.forage; S.forage = null; render();"
+            )
+            pusto = f.evaluate("$('act39').querySelector('[data-m=g]').getAttribute('aria-label')")
+            f.evaluate("map().npcs = window.npc86; S.forage = window.fg86; render();")
+            check(pusto == "Czekaj", f"Sterowanie: gdy nikogo obok, główna akcja to czekanie ({pusto})")
+            # Joystick (v86.1): gałka rusza bohatera, przesunięcie palca zmienia kierunek, środek zatrzymuje
+            f.evaluate("window.kroki86 = []; window.move86 = move; move = (x, y) => { kroki86.push(x + ',' + y); }; 0")
+            pad = f.query_selector("#pad").bounding_box()
+            sx, sy = pad["x"] + pad["width"] / 2, pad["y"] + pad["height"] / 2
+            page.mouse.move(sx, sy)
+            page.mouse.down()
+            r0 = pad["width"] * 0.3
+            page.mouse.move(sx + pad["width"] * 0.2, sy)
+            martwa = f.evaluate("[heldDirection, /translate/.test(document.querySelector('.galka86').style.transform)]")
+            page.mouse.move(sx + r0, sy + 4)
+            trzyma = f.evaluate("heldDirection && heldDirection.join()")
+            page.mouse.move(sx + r0, sy + r0 * 0.8)
+            skos = f.evaluate("heldDirection && heldDirection.join()")
+            page.mouse.move(sx + 4, sy + r0)
+            dol = f.evaluate("[heldDirection.join(), kroki86[0], !!document.querySelector('#pad .on86[data-dy=\"1\"]')]")
+            page.mouse.move(sx, sy)
+            srodek = f.evaluate("heldDirection")
+            page.mouse.up()
+            f.evaluate("move = window.move86; stopHold();")
+            check(
+                martwa == [None, True] and trzyma == "1,0" and skos is None and dol == ["0,1", "1,0", True] and srodek is None,
+                f"Sterowanie: joystick w czterech kierunkach ({trzyma}, na skosie {skos}, {dol}, środek {srodek})",
+            )
+            zle = f.evaluate(
+                """[...document.querySelectorAll('#act39 button, #pas86 button, #pad button')].filter((b) => {
+                  const r = b.getBoundingClientRect();
+                  return r.width < 40 || r.height < 40 || r.right > innerWidth || r.bottom > innerHeight; }).length"""
+            )
+            check(zle == 0, "Sterowanie: każdy przycisk ma co najmniej 40 px i mieści się w ramce")
 
             # 8. Obóz: krótki odpoczynek (we wsi ryzyko 0%)
             f.evaluate("hero().sta = 5; render();")
@@ -490,8 +570,8 @@ def run():
             f.click("#dialogBody [data-zak='c']")
             f.click("#dialogBody [data-pasza='fruit']")
             page.wait_for_timeout(100)
-            ch = f.evaluate("({ z: Chaber69.stan(), owoce: Items40.countFood('fruit') })")
-            check(ch["z"]["zostalo"] == 6 and ch["z"]["dzis"] == 1 and ch["owoce"] == 0, f"Obóz: karmienie Chabra ({ch})")
+            ch = f.evaluate("({ energia: S.p.horse.power, owoce: Items40.countFood('fruit') })")
+            check(ch["energia"] == 9 and ch["owoce"] == 0, f"Obóz: karmienie Chabra od razu ({ch})")
             f.evaluate("closeDialog(); S.karma69 = null; forceFullRecovery(); render()")
 
             # 9. Ekwipunek: zdjęcie części rynsztunku do sakwy i ponowne założenie
@@ -603,7 +683,7 @@ def run():
             awans = f.evaluate("S.p.base.kon + '/' + S.p.points") == f"{kon0 + 1}/0"
             f.click(".tabs40 button:nth-child(3)")
             f.click("[data-karm='fruit']")
-            karm = f.evaluate("Chaber69.stan().zostalo > 0 && Items40.countFood('fruit') === 1")
+            karm = f.evaluate("S.p.horse.power === 9 && Items40.countFood('fruit') === 1")
             f.click(".ok-juki")
             f.click("[data-rzecz='bag:0']")
             f.click("[data-przeloz]")
@@ -709,7 +789,7 @@ def run():
                 f"Trakt zamkowy: kupiec, dojazd, nagroda, obrany wóz, wieczór, ludziki NPC ({trakt})",
             )
 
-            # 9h. Chaber je: zadanie Wojtka, energia z czasem, pauza w walce, limit, obóz (chaber-v69.js)
+            # 9h. Chaber je: zadanie Wojtka, energia od razu, bez limitu, obóz (chaber-v69.js, v88)
             chaber = f.evaluate(
                 """(async () => {
                   const kopia = JSON.stringify(S), w = {}, C = Chaber69, h = () => S.p.horse, I = Items40;
@@ -718,22 +798,69 @@ def run():
                   const n = map().npcs.find((x) => x.id === 'c2'), a = hero(); a.x = n.x; a.y = n.y; a.mounted = false; Object.assign(h(), { map: 'village', x: n.x, y: n.y, power: 5, maxPower: 30 });
                   const xp = S.p.xp; talk(n); w.jablka = I.countFood('fruit') + S.flags.kon69; w.klik = await klik('Daj Chabrowi'); closeDialog(); render();
                   w.zadanie = S.flags.kon69 + ' ' + S.zadania.kon69.etap + ' ' + (S.p.xp - xp) + ' ' + I.countFood('fruit');
-                  w.odrazu = h().power; addTime(29); w.m29 = h().power; addTime(1); w.m30 = h().power;
-                  S.combat.active = true; addTime(60); S.combat.active = false; w.walka = h().power;
-                  w.zapowiedz = C.zaCzas(120); addTime(300); w.koniec = h().power + ' ' + C.stan().zostalo;
-                  I.addFood('owies', 1); w.owies = C.nakarm('owies') + C.stan().zostalo; w.trzecie = C.nakarm('fruit') + I.countFood('fruit');
+                  w.odrazu = h().power; addTime(120); w.potem = h().power;
+                  I.addFood('owies', 1); w.owies = C.nakarm('owies') + h().power; w.trzecie = C.nakarm('fruit') + h().power + ' ' + C.nakarm('fruit') + h().power;
                   I.addFood('meat', 1); w.mieso = C.nakarm('meat').slice(0, 14) + I.countFood('meat');
-                  h().power = 0; S.meals.fed = S.minutes; S.survival.hunger = 'full'; const p = previewRest('drzemka'); w.podglad = p.zyski.chaber - Math.ceil(30 * 0.35 * p.godziny) === C.zaCzas(p.godziny * 60);
-                  addTime(1440); w.jutro = C.nakarm('fruit') + C.stan().dzis;
+                  h().power = 30; I.addFood('fruit', 1); w.pelny = C.nakarm('fruit').slice(0, 19);
+                  h().power = 0; S.meals.fed = S.minutes; S.survival.hunger = 'full'; const p = previewRest('drzemka'); w.podglad = p.zyski.chaber === Math.min(30, Math.ceil(30 * 0.35 * p.godziny));
+                  h().power = 5; S.combat.active = true; w.walka = C.nakarm('fruit').slice(0, 9); S.combat.active = false;
                   h().map = 'forest'; w.daleko = C.nakarm('fruit').slice(0, 21);
                   S = JSON.parse(kopia); render();
                   return w;
                 })()"""
             )
             check(
-                chaber == {"jablka": "3karm", "klik": True, "zadanie": "koniec koniec 30 2", "odrazu": 5, "m29": 5, "m30": 6, "walka": 6, "zapowiedz": 4, "koniec": "11 0",
-                           "owies": "12", "trzecie": "Chaber odwraca łeb, na dziś jest syty.2", "mieso": "Chaber parska 1", "podglad": True, "jutro": "1", "daleko": "Chaber jest za daleko"},
-                f"Chaber je: zadanie Wojtka, energia z czasem, walka, limit, obóz ({chaber})",
+                chaber == {"jablka": "3karm", "klik": True, "zadanie": "koniec koniec 30 2", "odrazu": 9, "potem": 9,
+                           "owies": "21", "trzecie": "25 29", "mieso": "Chaber parska 1", "pelny": "Chaber jest wypoczę", "podglad": True,
+                           "walka": "Nie w tra", "daleko": "Chaber jest za daleko"},
+                f"Chaber je: zadanie Wojtka, energia od razu, bez limitu, obóz ({chaber})",
+            )
+
+            # 9h2. Koń (v88): cios z siodła 8 STA i 12 energii, 2 ciosy na wypoczętym, chodzenie za giermkiem, Zostań, gwizd
+            kon88 = f.evaluate(
+                """(async () => {
+                  const kopia = JSON.stringify(S), w = {}, h = () => S.p.horse, a = hero();
+                  const czekaj = async () => { for (let i = 0; i < 100 && (busy || replay); i++) await new Promise((r) => setTimeout(r, 50)); };
+                  closeDialog(); S.map = 'village'; map().enemies = []; S.combat.active = false; a.mounted = false;
+                  const wolne = (x, y) => !blocked(x, y) && !occupied(x, y);
+                  let st = null;
+                  for (let y = 3; y < map().h - 3 && !st; y++) for (let x = 3; x < map().w - 8 && !st; x++)
+                    if ([0, 1, 2, 3, 4, 5, 6].every((d) => wolne(x + d, y) && wolne(x + d, y + 1))) st = { x, y };
+                  a.x = st.x; a.y = st.y; a.dir = 'right';
+                  Object.assign(h(), { map: 'village', x: st.x, y: st.y, power: 30, maxPower: 30, level: 1, wprawa88: 0, zostan: false, typ: undefined });
+                  a.mounted = true; syncHorse(); a.sta = total('sta');
+                  const rng0 = rng; rng = (lo, hi) => hi; // bez losowego strącenia z siodła
+                  const e = enemy('kon88', 0, st.x + 1, st.y, true); e.hp = e.max = 999; map().enemies.push(e); target = e.id;
+                  const koszt = attackCost(0); attack(0); await czekaj();
+                  w.raz = h().power + ' ' + koszt;
+                  attack(0); await czekaj(); w.dwa = h().power;
+                  attack(0); await czekaj(); w.trzy = h().power;
+                  map().enemies = []; S.combat = { active: false, ids: [], movesUsed: 0, reactions: {}, lost: 0, round: 1 }; target = null; rng = rng0; await czekaj(); await new Promise((r) => setTimeout(r, 300)); await czekaj(); render();
+                  S.flags.thief = true; w.moze = canAct(); toggleMount(); /* thief: losowy złodziej we wsi przerwałby kroki */ w.zsiadl = !a.mounted + ' ' + (Math.abs(h().x - a.x) + Math.abs(h().y - a.y)) + ' ' + Kon88.idzie();
+                  for (let i = 0; i < 3; i++) move(1, 0);
+                  w.zaMna = Math.abs(h().x - a.x) + Math.abs(h().y - a.y) <= 1;
+                  Kon88.zostan(); for (let i = 0; i < 3; i++) move(1, 0);
+                  w.zostal = Math.abs(h().x - a.x) + Math.abs(h().y - a.y) > 1 && h().zostan;
+                  h().power = 0; Kon88.zagwizdz(); draw(); const d0 = Math.hypot(ChodKonia.stan.pkt[0].x - a.x, ChodKonia.stan.pkt[0].y - a.y);
+                  await new Promise((r) => setTimeout(r, 1500));
+                  w.gwizd = (d0 >= 2) + ' ' + (Math.abs(h().x - a.x) + Math.abs(h().y - a.y) <= 1) + ' ' + Kon88.idzie();
+                  { // v89: obraz konia idzie płynnie po śladzie: bez skoków i zawsze blisko giermka
+                    let skok = 0, dal = 0, o = null; const kl = [...Array(4)].map(() => [-1, 0]);
+                    for (const [dx, dy] of kl) { move(dx, dy); for (let t = performance.now(); performance.now() - t < 165;) { await new Promise((r) => requestAnimationFrame(r));
+                      const g = entityVisual(a, 'actor'), k = ChodKonia.poz(h(), g, true), n = performance.now();
+                      if (o) skok = Math.max(skok, Math.hypot(k.x - o.x, k.y - o.y) / Math.max(16, n - o.n)); dal = Math.max(dal, Math.hypot(k.x - g.x, k.y - g.y)); o = { x: k.x, y: k.y, n }; } }
+                    w.plynnie = skok < 0.0125 && dal < 1.8;
+                  }
+                  toggleMount(); w.bezSil = a.mounted;
+                  a.sta = 1; S.p.zmeczony88 = false; const m0 = S.minutes, x0 = a.x; move(-1, 0); const m1 = S.minutes, x1 = a.x; move(-1, 0);
+                  w.wolno = (m1 - m0) + ' ' + (x1 - x0) + ' ' + (a.x - x1);
+                  S = JSON.parse(kopia); target = null; render();
+                  return w;
+                })()"""
+            )
+            check(
+                kon88 == {"raz": "18 8", "dwa": 6, "trzy": 6, "moze": True, "zsiadl": "true 1 true", "zaMna": True, "zostal": True, "gwizd": "true true true", "plynnie": True, "bezSil": False, "wolno": "2 -1 0"},
+                f"Koń: 2 ciosy z siodła, chodzi za giermkiem, Zostań, gwizd, bez energii nie wsiądziesz, zmęczony idzie wolniej ({kon88})",
             )
 
             # 9i. Gniewosz: „Stare graty”, dopasowanie za żelazo, „Prawdziwa robota” i poziom 2 (kowal-v70.js)

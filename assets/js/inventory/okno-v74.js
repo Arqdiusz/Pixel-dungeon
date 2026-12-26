@@ -87,29 +87,32 @@ ${pkt ? `<p class="ok-zy">${fighting() ? 'Punkt rozdasz po walce.' : wybor ? zys
 <li><b>Stęp:</b> 1 pole na krok, co 2 pola odzyskujesz 1 STA.</li>
 <li><b>Galop:</b> do 2 pól na krok, bez odnawiania STA.</li>
 <li><b>Energia:</b> Chaber traci 1 co ${Konie.cechy().pola} przejechanych pól.</li>
-<li><b>Cios z siodła:</b> +${Konie.cechy().cios}% obrażeń, kosztuje 4 energii i STA. Każda tura w siodle kosztuje 1 energii.</li>
+<li><b>Cios z siodła:</b> +${Konie.cechy().cios}% obrażeń, kosztuje ${Konie.koszt()} energii konia i ${Konie.STA_SIODLO} STA. Wypoczęty koń starcza na 2 ciosy, z poziomem na więcej.</li>
+<li><b>Poziom konia:</b> co ${Konie.TRAFIEN} trafionych ciosów z siodła poziom wyżej i +5 maks. energii (najwyżej ${Konie.cechy().poziomMax}. poziom).</li>
 <li><b>Rodzaje koni:</b> zwykły jest tani, wytrwały ma najwięcej energii i miejsca w jukach, bojowy najmocniej bije i najlepiej osłania.</li>
 <li><b>Ruch w walce:</b> 2 pola na turę w siodle.</li>
 <li><b>Szarża:</b> na razie niedostępna, nauczy jej stajenny w zamku.</li>
-<li><b>Obrona w siodle:</b> do +3 energii konia. Twoja stamina po turze rośnie jak przy obronie pieszo.</li>
-<li><b>Karmienie:</b> owoce, warzywa i owies oddają energię powoli, w drodze i w obozie. Najwyżej 2 razy na dobę.</li>
+<li><b>Obrona w siodle:</b> energii konia nie rusza. Twoja stamina po turze rośnie jak przy obronie pieszo.</li>
+<li><b>Bez energii:</b> koń nie poniesie Cię dalej. Zsiądź i idź pieszo, nakarm go albo rozbij obóz.</li>
+<li><b>Karmienie:</b> owoce +${Chaber69.POKARM.fruit.razem}, warzywa +${Chaber69.POKARM.veggie.razem}, owies +${Chaber69.POKARM.owies.razem} energii od razu, poza walką.</li>
+<li><b>Za Tobą:</b> po zsiadaniu koń idzie za Tobą. „Zostań” każe mu czekać, a gwizd przywołuje go zawsze, także zmęczonego.</li>
 <li><b>Juki:</b> ${I.JUKI_SLOTS} miejsc przy siodle, także na broń. Sięgasz do nich, gdy Chaber stoi najwyżej 3 pola od Ciebie albo z siodła. W walce tylko z siodła, za turę.</li></ul>`;
   const zajete = () => `${I.jukiUsed()} / ${I.JUKI_SLOTS}`;
 
   function chaber(d) {
     const h = S.p.horse, kc = Konie.cechy(h), near = I.horseNear(), k = Chaber69.stan(), jadlo = Chaber69.pokarmy();
-    const wDrodze = Math.min(h.maxPower - h.power, k.zostalo), powod = (jadlo.find(p => p.masz && p.nie) || {}).nie;
-    d.insertAdjacentHTML('beforeend', `<div class="ok-ko">${C.svgFor('chaber', 'full')}<div class="ok-im"><h3>${esc(h.name || 'Chaber')}</h3>${Konie.tag(h)}<small>${mounted() ? 'W siodle' : near ? 'Stoi obok' : 'Daleko'}</small></div></div>
+    const wDrodze = 0, powod = (jadlo.find(p => p.masz && p.nie) || {}).nie;
+    d.insertAdjacentHTML('beforeend', `<div class="ok-ko">${C.svgFor('chaber', 'full')}<div class="ok-im"><h3>${esc(h.name || 'Chaber')}</h3>${Konie.tag(h)}<small>${mounted() ? 'W siodle' : !near ? 'Daleko' : h.zostan ? 'Stoi obok' : 'Idzie za Tobą'}</small></div></div>
 <section class="ok-poz">${tabliczka(h.level)}
-<p class="ok-ro" aria-label="Trafione szarże do następnego poziomu: ${h.training} z 3">Do następnego: trafione szarże ${[0, 1, 2].map(i => `<i class="${i < h.training ? 'on' : ''}"></i>`).join('')}</p>
-<div class="ok-pas">${pasek('Energia', h.power, h.maxPower, '--horse', wDrodze)}${k.zostalo ? `<p>+${k.zostalo} w drodze, jeszcze ${Math.floor(k.minuty / 60)} godz. ${k.minuty % 60} min</p>` : ''}</div>
-<dl class="ok-dl">${cecha('Szarża', Konie.szarza(h).join('–'))}${cecha('Cios z siodła', `+${kc.cios}%`)}${cecha('Osłona w siodle', `${kc.oslona}%`)}${cecha('Pola na 1 energię', kc.pola)}</dl></section>
+${h.level >= kc.poziomMax ? '<p class="ok-ro">Najwyższy poziom</p>' : `<p class="ok-ro" aria-label="Trafione ciosy z siodła do następnego poziomu: ${h.wprawa88 || 0} z ${Konie.TRAFIEN}">Do następnego: trafione ciosy z siodła ${Array.from({ length: Konie.TRAFIEN }, (_, i) => `<i class="${i < (h.wprawa88 || 0) ? 'on' : ''}"></i>`).join('')}</p>`}
+<div class="ok-pas">${pasek('Energia', h.power, h.maxPower, '--horse', wDrodze)}</div>
+<dl class="ok-dl">${cecha('Szarża', Konie.szarza(h).join('–'))}${cecha('Cios z siodła', `+${kc.cios}%`)}${cecha('Koszt ciosu', `${kc.koszt} energii`)}${cecha('Osłona w siodle', `${kc.oslona}%`)}${cecha('Pola na 1 energię', kc.pola)}</dl></section>
 <button class="ok-juki">${svg('bag')}<b>Juki</b><span>${zajete()}</span>${svg('dalej')}</button>
-<section class="ok-sek">${naglowek('food', 'Nakarm', `dziś ${k.dzis} z ${k.naDobe}`)}<div class="ok-ka">${jadlo.map(p => `<button data-karm="${p.id}"${p.masz && !p.nie ? '' : ' disabled'}><i>${C.itemSVG(I.foodItem(p.id), 'tile')}${p.masz ? `<b>×${p.masz}</b>` : ''}</i><span><b>${p.nazwa}</b><small>${p.masz ? `+${p.razem} · ${p.godziny} godz.` : 'nie masz'}</small></span></button>`).join('')}</div>${powod ? `<p class="ok-powod">${powod}</p>` : ''}</section>
-<div class="ok-dol"><button class="b40" data-zasady>Zasady jazdy</button><button class="b40 p" data-siodlo>${mounted() ? 'Zsiądź' : near ? 'Dosiądź' : 'Gwizdnij na Chabra'}</button></div>`);
+<section class="ok-sek">${naglowek('food', 'Nakarm', 'energia od razu')}<div class="ok-ka">${jadlo.map(p => `<button data-karm="${p.id}"${p.masz && !p.nie ? '' : ' disabled'}><i>${C.itemSVG(I.foodItem(p.id), 'tile')}${p.masz ? `<b>×${p.masz}</b>` : ''}</i><span><b>${p.nazwa}</b><small>${p.masz ? `+${p.razem} energii` : 'nie masz'}</small></span></button>`).join('')}</div>${powod ? `<p class="ok-powod">${powod}</p>` : ''}</section>
+<div class="ok-dol"><button class="b40" data-zasady>Zasady jazdy</button><button class="b40 p" data-siodlo>${mounted() ? 'Zsiądź' : near ? 'Dosiądź' : 'Zagwiżdż na Chabra'}</button></div>`);
     d.querySelector('.ok-juki').onclick = () => juki();
     d.querySelector('[data-zasady]').onclick = () => Card39.show(ZASADY(), 'info');
-    d.querySelector('[data-siodlo]').onclick = () => { closeDialog(); toggleMount(); };
+    d.querySelector('[data-siodlo]').onclick = () => { closeDialog(); if (!mounted() && !near) Kon88.zagwizdz(); else toggleMount(); };
     d.querySelectorAll('[data-karm]').forEach(b => b.onclick = () => { const nie = Chaber69.nakarm(b.dataset.karm); if (nie) log(nie, 'miss'); render(); Eq40.odswiez('horse'); });
   }
 

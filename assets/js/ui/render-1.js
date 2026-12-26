@@ -324,10 +324,8 @@ function draw() {
           if (!blocked(x, y) && visible(e, { x, y }))
             rect(c, x * T + 1, y * T + 1, 30, 30, '#f5c65a30');
   for (let e of m.exits) {
-    for (const p of exitCells33(e, m))
-      rect(c, p.x * T + 1, p.y * T + 1, T - 2, T - 2, e.locked ? '#a0a08855' : '#e6c77766');
-    rect(c, e.x * T + 15, e.y * T + 7, 3, 25, '#70502c');
-    rect(c, e.x * T + 3, e.y * T + 7, 27, 10, e.locked ? '#8e8d7b' : '#dfbf71');
+    // v85: poświata i delikatne strzałki (przejscia-v85.js)
+    Przejscia85.rysuj(c, m, e);
     hits.push({ x: e.x * T, y: e.y * T, text: e.label + '\nWejdź na pole.' });
   }
   let groups = {};
@@ -339,10 +337,17 @@ function draw() {
     hits.push({ x: d.x * T, y: d.y * T, lup: { x: d.x, y: d.y }, text: ds.map((d) => d.item.name + (d.item.qty > 1 ? ' ×' + d.item.qty : '')).join('\n') });
   }
   let h = replay?.horse || S.p.horse;
+  // v89: koń bez jeźdźca. Gdy idzie za giermkiem, stoi w drugim planie tuż za nim (chod-konia-v89.js).
+  let hv = null, zaMna = false;
   if (!actor.mounted && h.map === S.map) {
-    Ludziki.cien(c, h.x * T + 16, h.y * T + 27, 16);
-    Ludziki.kon(c, h.x * T + 16, h.y * T + 27, Konie.wyglad(h));
-  }
+    zaMna = !replay && !fighting() && !h.zostan && !asMaster();
+    const stary = replay && !(ChodKonia.stan && ChodKonia.stan.lx === h.x && ChodKonia.stan.ly === h.y);
+    hv = stary ? { x: h.x, y: h.y, dir: h.dir || 'right', klatka: null } : ChodKonia.poz(replay ? S.p.horse : h, entityVisual(actor, 'actor'), zaMna);
+  } else motions.delete('horse');
+  const rysujKonia = () => {
+    Ludziki.cien(c, hv.x * T + 16, hv.y * T + 27, 16);
+    Ludziki.kon(c, hv.x * T + 16, hv.y * T + 27, Konie.wyglad(h), hv.dir, hv.klatka);
+  };
   let actors = [...enemies, ...npcs];
   actors.push({ ...actor, type: (replay?.master ?? asMaster()) ? 10 : -1, controlled: true });
   if (replay?.master ?? asMaster()) {
@@ -358,8 +363,11 @@ function draw() {
       }
     }
   }
+  if (hv && !zaMna) actors.unshift({ luzak: true, y: hv.y });
   for (let a of actors.sort((u, v) => u.y - v.y)) {
     if (m.v41) V41.flush(c, a.y);
+    if (a.luzak || (a.controlled && zaMna && hv)) rysujKonia();
+    if (a.luzak) continue;
     if (a.hp !== undefined && a.hp <= 0) continue;
     let id = a.controlled ? 'actor' : a.id,
       v = entityVisual(a, id),

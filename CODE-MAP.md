@@ -204,7 +204,8 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 
 | Moduł | Plik | Nadpisuje |
 |---|---|---|
-| Podróż v36 | `assets/js/world/travel-v36.js` | `originalMove32`, `addTime`, `recoverHours`, `startCombat`, `enemyPhase`, `render`, `save`, `useExit`, `applyEnemyStrike`, `forceFullRecovery`, `returnFromCamp`, `safeRecoveryAfterDefense` |
+| Chód konia za giermkiem | `assets/js/world/chod-konia-v89.js` | `ChodKonia.sladem` / `cofnij` / `poz`, liczby `ODSTEP`, `GONI`, `MAKS` |
+| Podróż v36 | `assets/js/world/travel-v36.js` | `originalMove32`, `addTime`, `recoverHours`, `startCombat`, `enemyPhase`, `render`, `save`, `useExit`, `applyEnemyStrike`, `forceFullRecovery`, `returnFromCamp`, `safeRecoveryAfterDefense`; v88: koń za giermkiem, `Kon88.zagwizdz` / `zostan` / `idzie`, `h.zostan` |
 | Survival v37 | `assets/js/world/survival-v37.js` | `defend`, `enemyPhase`, `applyEnemyStrike`, `addTime`, `recoverHours`, `render`, `save` |
 | Okno rozmowy v45 (kwestie jedna po drugiej, Dalej/Wstecz, lista odpowiedzi; przechwytuje `say`, `para`, `choices`, `progress`; `Dialog45`) | `assets/js/story/dialog-v45.js`, `assets/css/dialog-v45.css` |
 | UI v38 | `assets/js/ui/ui-v38.js` | `log` (dedupe powtórzeń), `richLog` (licznik „xN"), `render` (chowanie przycisków wg trybu: walk/horse/combat) |
@@ -218,6 +219,7 @@ Nadpisania funkcji z v32 pozostają w init-*.js, w oryginalnej kolejności. Nie 
 | Pełny ekran v38 | `assets/js/ui/fullscreen-v38.js` | `#fsNote` na ekranie startowym (przełącznik „W oknie”, `Ustawienia.wOknie`), `updateTitleFullscreen` → odświeża notkę; pełny ekran w fazie capture kliknięcia Kontynuuj / Nowa gra |
 | Panel DEV v38 | `assets/js/core/dev-v38.js` | `panel('dev')` + wpis w `panel('menu')`, klawisz `; generowanie wrogów, leczenie, przerwanie walki, czyszczenie mapy |
 | Układ v38 | `assets/js/ui/layout-v38.js` | `camera` (bohater na środku obszaru nad kroniką; karta wroga go nie przesuwa; zoom gracza `ZOOMS` 12/18/26 pól, `Ustawienia.zoom`, przycisk `#zoom38`, klawisz Z), `hit` (przeliczenie dotyku na współrzędne okna `#view`), `positionLog` (wyłączone), ResizeObserver na `#view` |
+| Przejścia v85 | `assets/js/world/przejscia-v85.js` | wyjścia z krainy: blask od krawędzi, strzałki, szlaban dla zamkniętych (`Przejscia85.rysuj` w `draw()`), odległość od przejścia (`Przejscia85.blisko`, używa jej `ruch-v59.js`), kolory `--px-…` |
 | Dotyk v84 | `assets/js/ui/dotyk-v84.js` | szczypanie dwoma palcami na `#view` (faza przechwytywania, `Zoom38.ciagle` w czasie gestu, `Zoom38.set` po puszczeniu; w walce tylko przełącza), kółko myszy, `gesturestart` dla Safari; blokada powiększania strony i zaznaczania tekstu w `ui-v40.css` i `viewport.css` |
 
 ## API survival-v37.js (globalne)
@@ -275,7 +277,7 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 
 | Co | Plik |
 |---|---|
-| Pokarmy, upływ energii, limit, zadanie Wojtka (`POKARM`, `nakarm`, `dlaczegoNie`, `pokarmy`, `stan`, `zaCzas`, `S.karma69`, `S.flags.kon69`, `window.Chaber69`) | `assets/js/story/chaber-v69.js` |
+| Pokarmy (energia od razu, v88), zadanie Wojtka (`POKARM`, `nakarm`, `dlaczegoNie`, `pokarmy`, `S.flags.kon69`, `window.Chaber69`) | `assets/js/story/chaber-v69.js` |
 | Energia „w drodze” na karcie Chabra, karmienie z zakładki (`Okno74.chaber`) | `assets/js/inventory/okno-v74.js` |
 | Okno Obóz: zakładki, oś nocy, kuchnia, spiżarnia, pasza, podsumowanie (`Oboz70.panel`) | `assets/js/world/oboz-v70.js` |
 | Strawa z resztek, porcje, ostatnia potrawa, miska u Bogdana (`Meals44.sklad`, `naIle`, `leczy`, `MISKA`) | `assets/js/inventory/meals-v44.js` |
@@ -348,3 +350,14 @@ wersji w pamięci podręcznej. Przed każdym commitem z wdrożeniem uruchom `pyt
 | `giermek-brunon-v29` (`Ustawienia.KLUCZ_ZAPISU` → `KEY` w init-01.js) | zapis gry `{S, history, pending}` | `save`, `readSave` w core.js |
 
 Dawne klucze `giermekMotyw`, `giermekUklad`, `giermek-zoom`, `giermek-windowed` są przy każdym odczycie przenoszone do `giermekUstawienia` i usuwane (mapa `STARE` w module). Nowe ustawienie = pole w `DOMYSLNE` i `WAZNE`; nie dodawaj nowych osobnych kluczy. Test: `node tools/test-ustawienia.js`.
+
+## Kursor w walce (v87) — `assets/js/combat/kursor-v87.js`
+- `Kursor87.stan()`: wołane z `rozstaw()` przy każdym `render()`, zwraca opcję pola (`atak`, `szarza`, `idz`, `ja`, `brak` + `powod`) dla dużego przycisku.
+- `rusz(dx, dy)`: joystick i klawisze; `dotknij(x, y)`: stuknięcie w planszę (`init-02.js`), łuk `#luk87`; `zatwierdz()`: Enter / spacja.
+- Pola w zasięgu ruchu i sam marsz: `Ruch39` w `ui-v39.js`. Kolory `--wk-kur-*`, wygląd łuku w `sterowanie-v86.css`.
+
+## Sterowanie (v86) — `assets/js/ui/sterowanie-v86.js`, `assets/css/sterowanie-v86.css`
+- Przyciski i ich działanie: `specs()` w `ui-v39.js` (zbieranie: `forage-v43.js`). Po każdym `render()` nowy moduł tylko je rozstawia.
+- `#pas86` (belka podręczna): `.fl86` poty i rozwinięte flaszki (`Mikstury53.pij`, przebudowa tylko po zmianie stanu), `.pr86` obóz i ekwipunek albo koń w walce, cofanie.
+- `#act39 [data-m]`: `g` medalion (`.gl86`), 1–3 na łuku (kąty w `KATY`), 4 w wycięciu koła; wymiary w jednostkach `--u`; które miejsce dla której ikony, mówi tabela `MIEJSCE`. Komendy konia, których nie ma w `specs()`, dokłada `konie()`.
+- `#pad`: cztery osobne przyciski i pośrodku gałka joysticka (`.galka86`, stan w `joy`, martwa strefa `MARTWA` i kliny `KLIN` w `kierunek()`); bok przycisku to `--bok`.

@@ -423,6 +423,24 @@
     return w;
   }
 
+  // Napisy nie wchodzą na znaczniki ani na siebie: każdy szuka obok wolnego miejsca.
+  function rozsun() {
+    const box = korzen && korzen.querySelector('.mp64Mapa'); if (!box) return;
+    const rama = (box.querySelector('.mp64Pole') || box).getBoundingClientRect();
+    const rect = (e, z) => { const r = e.getBoundingClientRect(); return { l: r.left - z, r: r.right + z, t: r.top - z, b: r.bottom + z }; };
+    const zajete = [...box.querySelectorAll('.mp64Ty')].map(e => rect(e, 4)).concat([...box.querySelectorAll('.mp64Pin i')].map(e => rect(e, 1)));
+    const koliduje = r => zajete.some(z => r.l < z.r && r.r > z.l && r.t < z.b && r.b > z.t);
+    for (const e of ['.mp64DoCelu', '.mp64WNazwa', '.mp64Lbl'].flatMap(s => [...box.querySelectorAll(s)])) {
+      e.style.margin = '0';
+      const r = rect(e, 0), w = r.r - r.l, h = r.b - r.t;
+      const miejsca = [[0, 0], [0, -h - 8], [0, h + 8], [-w / 2 - 14, 0], [w / 2 + 14, 0], [0, -2 * h - 10], [0, 2 * h + 10], [-w / 2 - 14, -h - 8], [w / 2 + 14, -h - 8], [-w / 2 - 14, h + 8], [w / 2 + 14, h + 8]];
+      const przes = ([x, y]) => ({ l: r.l + x, r: r.r + x, t: r.t + y, b: r.b + y });
+      const m = miejsca.find(p => { const n = przes(p); return n.l >= rama.left && n.r <= rama.right && n.t >= rama.top && n.b <= rama.bottom && !koliduje(n); }) || [0, 0];
+      e.style.marginLeft = m[0] + 'px'; e.style.marginTop = m[1] + 'px';
+      zajete.push(przes(m));
+    }
+  }
+
   /* ── Rysowanie okna ─────────────────────────────────────────────────── */
   function rysuj() {
     if (!korzen || !korzen.isConnected) return;
@@ -431,7 +449,7 @@
     korzen.classList.toggle('swiat', mapTab === 'world');
     korzen.classList.toggle('zad', mapTab === 'zadania');
     const lewa = el('div', 'mp64L'), bok = el('div', 'mp64Bok');
-    zakladki(poziomo() && mapTab !== 'zadania' ? bok : lewa);
+    zakladki(poziomo() ? korzen : lewa); // w poziomie nad obiema kolumnami (w wąskiej by się nie zmieściły)
     if (mapTab === 'world') swiat(lewa, bok);
     else if (mapTab === 'zadania') { const akt = aktywne(); lewa.append(listaZadan(akt, 'W toku', 'zadania')); }
     else lokalna(lewa, bok);
@@ -442,6 +460,7 @@
       else t.scrollTop = sc;
     }
     if (mapTab === 'world' && ST.przewin) ST.przewin();
+    requestAnimationFrame(rozsun);
     if (typeof scheduleScroll === 'function') scheduleScroll();
   }
   mapPanel = function (d) {

@@ -1,7 +1,5 @@
 /* opcje-v47.js — panel „Opcje” od nowa i nowe miejsca przycisków (v46.8).
- * Nagłówek: w miejscu dawnego ≡ (menu Postać/Ekwipunek/Chaber/Opcje) jest sakwa, która otwiera Ekwipunek.
- *   Postać otwiera portret, Chaber to zakładka w Ekwipunku, więc osobne menu nie jest potrzebne.
- * Okno gry: ikona Opcji (≡) w prawym górnym rogu, w pionie i w poziomie.
+ * Nagłówek: w prawym górnym rogu ikona Opcji (≡), w pionie i w poziomie (v87). Ekwipunek otwiera belka sterowania, Postać portret.
  * Panel Opcje: same opcje gry w dwóch sekcjach, „Gra” (zapis, wczytanie, nowa gra, ekran startowy, pomoc, DEV)
  *   i „Ekran” (motyw, układ, pełny ekran). Przyciski i wiersze budują ui.js, dev-v38.js, motyw-v46.js i uklad-v46.js;
  *   tu są tylko przenoszone do sekcji. Sekcje mają data-kol, więc w poziomie poziom.js stawia je obok siebie. */
@@ -10,22 +8,11 @@
   const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const ico = k => `<svg class="icon" aria-hidden="true"><use href="#ic-${k}"></use></svg>`;
 
-  /* ── Nagłówek: sakwa zamiast menu ────────────────────────────────── */
-  const bag = document.getElementById('menu39');
-  if (bag) {
-    bag.innerHTML = ico('bag');
-    bag.setAttribute('aria-label', 'Ekwipunek');
-    bag.dataset.help = 'Ekwipunek\nStrój, oręż, sakwa i juki. Zakładki: Postać, Ekwipunek, Koń.';
-    bag.onclick = () => { if (canAct()) panel('gear'); };
-  }
-
-  /* ── Okno gry: Opcje w prawym górnym rogu ────────────────────────── */
-  const opt = mk('button', null, ico('menu'));
-  opt.id = 'opt47'; opt.type = 'button';
+  /* ── Nagłówek: Opcje w prawym górnym rogu (v87; Ekwipunek jest na belce) ── */
+  const opt = document.getElementById('menu39');
   opt.setAttribute('aria-label', 'Opcje');
   opt.dataset.help = 'Opcje\nZapis, wczytanie, motyw, układ, pełny ekran, pomoc.';
   opt.onclick = () => { if (!busy) panel('menu'); };
-  document.getElementById('view').append(opt);
 
   /* ── Panel Opcje ─────────────────────────────────────────────────── */
   // Pełny ekran włącza ramka (index.html), więc sprawdzamy też ją.

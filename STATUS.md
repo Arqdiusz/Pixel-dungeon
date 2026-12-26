@@ -4,8 +4,18 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v84.6)
-v84.6 (`prolog-v60.js`, `world-1.js`): kupiec przy wozie stoi przy drodze za mostkiem; z Kamiennego zakrętu można wrócić do wozu przed zasadzką Brunona
+## Status (v88.3)
+v88.3 (`prolog-v60.js`, `world-1.js`): kupiec przy wozie stoi przy drodze za mostkiem; z Kamiennego zakrętu można wrócić do wozu przed zasadzką Brunona
+v88.2 (`chod-konia-v89.js`, `travel-v36.js`, `render-1.js`): koń idzie płynnie po śladzie giermka, tuż za nim i w drugim planie; krok giermka bez przystanków przy trzymanym kierunku.
+v88.1 (`travel-v36.js`): przy staminie 1 giermek pieszo idzie o połowę wolniej (krok 2 minuty, wolniejszy ruch i animacja); w siodle i w walce bez zmian.
+v88.0 (`travel-v36.js`, `konie-v81.js`, `combat.js`, `chaber-v69.js`, `ui-v39.js`, `sterowanie-v86.js`): koń po zsiadaniu idzie za giermkiem, „Zostań” / „Zagwiżdż” (gwizd zawsze, koń dobiega z 3–4 pól), bez energii nie da się go dosiąść. Cios z siodła 8 STA + 10/16/12 energii, czyli 2 ciosy na wypoczętym koniu, więcej z poziomem konia (co 5 trafień). Karmienie od razu, bez limitu.
+v87.2 (`sterowanie-v86.js`): większa martwa strefa joysticka i martwe kliny na skosach.
+v87.1 (`sterowanie-v86.js`): gałka joysticka wychyla się aż na strzałki, duża martwa strefa.
+v87.0 (`kursor-v87.js`): w walce joystick i strzałki przesuwają kursor, duży przycisk robi to, na co pozwala pole (cios, idź, brak opcji), a dotknięcie pola rozwija opcje po łuku. Cały ekran gry ma margines od krawędzi, Opcje stoją w nagłówku zamiast Ekwipunku (ten jest na belce). Do zrobienia: próba na prawdziwym telefonie.
+v86.1 (`sterowanie-v86.js`): romb pośrodku krzyżaka działa jak joystick w czterech kierunkach (prośba testerów), skośne linie wyznaczają granice.
+v86.0 (`sterowanie-v86.js`, `sterowanie-v86.css`): nowy układ sterowania w stylu SVG: belka podręczna `#pas86` (w walce poty i koń, poza walką obóz i ekwipunek, zawsze cofanie), krzyżak z rombem i czterema osobnymi przyciskami, medalion głównej akcji, okrągłe przyciski na łuku i jeden w wycięciu dużego koła (w walce ciosy z nożem i obrona, poza walką komendy dla konia). Przyciski dalej buduje `ui-v39.js`, nowy moduł je rozstawia. Dymek potów (`#pot39`) jest już nieużywany.
+v85.0 (`przejscia-v85.js`, `ruch-v59.js`, `kraina-v58.js`): przejścia między krainami jako blask od krawędzi mapy z trzema bladymi strzałkami, bez drogowskazu (wybór Arka, projekt `design/przejscia/`). NPC i wrogowie trzymają się 5 pól od przejść. Koń przy wozie Wojciecha to zaprojektowany gniady.
+v84.6 (`mapa-v64.js`, `karta-v65.css`): okno Mapa o stałej wysokości we wszystkich zakładkach, napisy na mapie omijają znaczniki, krzyżyk szuflady przedmiotu łapie w całości.
 v84.5 (`prolog-v60.js`, `woz-v78.js`): wóz Wojciecha w prologu z dymem i znacznikiem, scenę zaczyna gracz; po pomocy wóz stoi, kupiec zostaje sprzątać (spójne z „Wóz Wojciecha”)
 v84.4 (`dotyk-v84.js`): szczypanie dwoma palcami w oknie gry przybliża planszę (płynnie, po puszczeniu do ×1 albo ×2), kółko myszy też; strona nie powiększa się od szczypania ani dwukliku; tekst nie zaznacza się przy przewijaniu.
 v84.3 (`wiatr-v84.js`): naprawione smugi za ptakami (płótno `#niebo84` czyszczone bez przesunięcia kamery).
@@ -59,7 +69,6 @@ Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, 
 ### Znane błędy i braki
 
 - Klawisz Z jednocześnie cofa (`init-02.js`) i zmienia przybliżenie (`layout-v38.js`).
-- Obrona w siodle: zapas 3 punktów energii, które Chaber może z niej odzyskać (`horseRegenUsed` w `survival-v37.js`), nigdy się nie odnawia.
 - Szarża jest wyłączona, ale zakładka Chaber nadal pokazuje jej obrażenia i licznik trafionych szarż.
 - Ekran wyboru broni w poziomie nie mieści czterech kolumn.
 - Szum strzechy wychodzi pojedynczymi pikselami poza dach.
@@ -72,6 +81,7 @@ Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, 
 Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/POMYSLY.md`.
 
 **Do oceny przez Arka (na telefonie)**
+- Sterowanie (v86.0): wielkość przycisków i wygoda kciuków, w pionie i w poziomie. Do ustalenia: co robi duży przycisk, gdy nic nie ma obok (teraz „czekaj”), docelowa grafika potów, co jeszcze na belkę.
 - Walka (v77.0): domyślne przybliżenie 8 pól, tempo Zwykłe, liczby Proste.
 - Zadania z v72–v78: trudność walk i nagrody.
 - Romans z Jagną (v52.0), przysługi (v54.0) i dalszy ciąg (v55.0): dwa ostatnie wdrożone bez akceptacji tekstów.

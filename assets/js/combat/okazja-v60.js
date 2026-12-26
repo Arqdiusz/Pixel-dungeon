@@ -73,6 +73,15 @@
     const id = S.combat && S.combat.okazja, e = id && map().enemies.find((x) => x.id === id), a = hero();
     return e && dal(e, a) <= ((bron(a) || {}).otwarcie || 1) ? e : null;
   }
+  // Zakres zwykłego ataku bez premii z kontry; `zakres()` = obrażenia broni podręcznej na przycisku.
+  function zwykly(a) {
+    const c = a.counter;
+    a.counter = false;
+    const z = damage(0);
+    a.counter = c;
+    return z;
+  }
+  const zakres = (a = hero()) => zwykly(a).map((v) => Math.max(1, Math.round(v * bron(a).mn)));
   function pchnij() {
     if (!canAct() || !fighting()) return;
     const a = hero(), b = bron(a), e = cel();
@@ -80,11 +89,10 @@
     if (!e) { log(S.combat.okazjaUzyta ? 'Okazję w tej walce już wykorzystałeś.' : b.otwarcie ? 'Procą rzucisz tylko w pierwszej turze walki.' : 'Broń podręczna czeka na okazję: udane parowanie odsłania wroga.'); render(); return; }
     if (a.sta < b.sta) { log('Za mało staminy na pchnięcie: ' + b.sta + ' STA.'); render(); return; }
     begin();
-    const before = snapshot(), c = a.counter;
-    a.counter = false; const zakres = damage(0); a.counter = c;
+    const before = snapshot();
     a.sta -= b.sta;
     a.dir = direction(e.x - a.x, e.y - a.y);
-    const raw = Math.max(1, Math.round(rng(...zakres) * b.mn)), d = Math.max(1, Math.ceil(raw * (1 - (e.armor || 0))));
+    const raw = Math.max(1, Math.round(rng(...zwykly(a)) * b.mn)), d = Math.max(1, Math.ceil(raw * (1 - (e.armor || 0))));
     e.hp -= d; e.state = 'alert';
     S.combat.okazja = null; S.combat.okazjaUzyta = true;
     log('Okazja: ' + b.nazwa + ' → ' + TYPES[e.type].name + ': ' + d + ' obrażeń; Koszt: ' + b.sta + ' STA. Tura trwa dalej.', 'hit');
@@ -108,5 +116,5 @@
       run: pchnij,
     }];
   };
-  window.Okazja60 = { pchnij, cel, bron };
+  window.Okazja60 = { pchnij, cel, bron, zakres };
 })();
