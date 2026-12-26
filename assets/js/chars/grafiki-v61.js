@@ -18,8 +18,8 @@
   // [szer., wys., skala, kadr twarzy [x, y, bok] albo null (jest portret)]. Banda jest narysowana mniejsza, stąd 1,4.
   const POSTAC = {
     chaber: [316, 265, 1, null],
-    dobromir: [165, 330, 1, null],
-    dobromir_ranny: [164, 331, 1, null],
+    dobromir: [164, 332, 1, null],
+    dobromir_ranny: [164, 332, 1, null],
     brunon: [138, 244, 1.4, null],
     dlugi: [104, 250, 1.4, [32, 20, 56]],
     kolek: [110, 224, 1.4, [19, 0, 56]],

@@ -94,6 +94,7 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 **Fabuła i zadania**
 - Drugie zadania tych samych osób (`design/MISJE-WSI.md`, sekcja 12.3).
 - Rodzina z łaźni: rozkopany grób i wizyty Bogny przy kopcu.
+- Dobromir ranny w nowym ujęciu (patrzy w prawo) z Gemini; potem podmienić w `tools/grafiki.py`.
 - Prolog: obrazy trzech plansz z Gemini (`design/PROLOG-SAMOUCZEK.md`, sekcja 3), potem dopisać numery do `GOTOWE` w `samouczek-v89.js`; śledzenie do trzech zadań kółkami; okazje „unik” i „dobicie”, szybka podróż od kamieni milowych (`design/PROLOG.md`, sekcja 7).
 - Ustalenia i kolejność fabuły: `design/ZARYS.md`.
 

@@ -4,7 +4,7 @@
 Uruchom po każdej zmianie warstw, ikon albo portretów w design/, potem bump-version.py:
     python3 tools/grafiki.py        (wymaga: pillow, numpy, scipy)
 
-- postacie/  całe postacie na karty (zwrócone w lewo), portrety/ miny do rozmów (144×168)
+- postacie/  całe postacie na karty (zwrócone w lewo; Dobromir od v89 w prawo), portrety/ miny do rozmów (144×168)
 - giermek/   warstwy giermka 295×394 (design/giermek/karta/WARSTWY.md); włosy pod nakryciem
              (wlosy-<nakrycie>.png) są przycinane tutaj do otworu nakrycia
 - eq/        ikony przedmiotów, tlo_drzewo.png: tło karty 270×480
@@ -152,8 +152,12 @@ def krzyzyk_dobromira():
 
 
 def main():
-    for n in ['dobromir', 'dobromir_ranny', 'chaber', 'kupiec_wojciech', 'wilk_basior', 'wilk_siwy', 'wilk_szary', 'wilk_wadera']:
+    for n in ['chaber', 'kupiec_wojciech', 'wilk_basior', 'wilk_siwy', 'wilk_szary', 'wilk_wadera']:
         zapisz(czytaj(PRO / f'natyw/{n}_lewo.png'), f'postacie/{n}.png')
+    # v89: nowy Dobromir Arka patrzy w prawo (miecz w prawej, tarcza w lewej). Rannego w tym ujęciu jeszcze nie ma,
+    # więc karta rannego bierze ten sam obraz; rękawice i nogawice w EQ dalej wycina DOBROMIR ze starego obrazu.
+    for n in ['dobromir', 'dobromir_ranny']:
+        zapisz(czytaj(PRO / 'natyw/dobromir_prawo.png'), f'postacie/{n}.png')
     for p in sorted((D / 'wrogowie/banda').glob('*.png')):
         if p.stem != 'podglad':
             zapisz(czytaj(p), f'postacie/{p.name}')

@@ -9,7 +9,8 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 **Data:** 2026-12-26 · projekt: `design/PROLOG-SAMOUCZEK.md`
 
-- **Plansze fabuły**: dwie na start (bohaterowie trzy tygodnie w drodze, cel: Brzezina), trzecia po przysiędze (kopiec, droga do Brzeziny), z „Pomiń”. Dopóki nie ma obrazów z Gemini (`kadr_prolog_N.png`), pergamin z ramką i tekstem.
+- **Nowy Dobromir** (obraz Arka): patrzy w prawo, miecz w prawej, tarcza w lewej; karta i Ekwipunek (`postacie/dobromir.png`, źródło `design/prolog-grafiki/zrodla/dobromir_prawo.png`). Ranny na razie ten sam obraz; ikony rękawic i nogawic dalej ze starej figury.
+- **Plansze fabuły**: karta na pergaminie Arka z ornamentem z węzłów po bokach obrazu (`assets/images/prolog/`). Dwie na start (bohaterowie trzy tygodnie w drodze, cel: Brzezina), trzecia po przysiędze (kopiec, droga do Brzeziny), z „Pomiń”. Dopóki nie ma obrazów z Gemini (`kadr_prolog_N.png`), pergamin z ramką i tekstem.
 - **Wieś nazywa się Brzezina** (dawniej Brzeziny), z odmianą: do Brzeziny, w Brzezinie. Stare zapisy dostają nową nazwę wsi i podpisy przejść.
 - **Kółko celu**: numer zadania i strzałka na krawędzi okna gry w stronę celu; gdy cel jest w oknie, kółko stoi nad nim. Prolog: polana, wóz kupca (przy drodze za mostkiem), zakręt Brunona; po prologu ksiądz Mateusz.
 - **Szlabany**: do rozmowy z księdzem w Brzezinie przejścia, które nie prowadzą do celu, zamyka biało-czerwony szlaban (nowy rysunek w `przejscia-v85.js`). Po krainie chodzi się swobodnie; ciekawe miejsca odkrywa się po drodze („Odkryto: Jama wilków”, znacznik na mapie). Kto przez 35 kroków nie zbliża się do celu, słyszy monit od tego, kim idzie: Dobromira w prologu, potem Zbyszka.
