@@ -242,7 +242,7 @@
     } else if (it.kind === 'mat') {
       h += `<p class="desc40">${esc(I.MAT[it.mat][1])}</p><p class="roll40">Masz razem ${I.countMat(it.mat)} · Stos do ${I.STACK} sztuk</p>`;
     } else if (it.kind === 'quest') {
-      h += `<p class="desc40">${mistrz ? esc(Dobromir62.KSIEGA) : it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinach. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || '')}</p><p class="roll40">Nie zajmuje miejsca w sakwie i nie da się jej wyrzucić.</p>`;
+      h += `<p class="desc40">${mistrz ? esc(Dobromir62.KSIEGA) : it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinie. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || '')}</p><p class="roll40">Nie zajmuje miejsca w sakwie i nie da się jej wyrzucić.</p>`;
     } else if (it.desc) {
       // v60.1: inne przedmioty (np. opatrunek z prolog-v60.js) mają własny opis
       h += `<p class="desc40">${esc(it.desc)}</p>`;

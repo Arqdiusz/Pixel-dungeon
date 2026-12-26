@@ -1,4 +1,5 @@
-v89.0 — Nowe ikony drobnych przedmiotów
+v89.1 — Nowe ikony drobnych przedmiotów
+v89.0 — Prolog jako samouczek: plansze, cel, szlabany, Moc, obóz i napad w nocy
 v88.3 — Do kupca przy wozie da się podejść i wrócić
 v88.2 — Koń płynnie idzie za giermkiem
 v88.1 — Zmęczony giermek idzie wolniej

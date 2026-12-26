@@ -17,7 +17,7 @@
   /* ── Rozmowy ───────────────────────────────────────────────────── */
   function pierwsza(n) {
     const d = open(n.name), m = (t) => say(d, n.name, n.type, t);
-    m('Stój. Kto idzie?… Giermek? Z Brzezin? A masz coś do jedzenia?');
+    m('Stój. Kto idzie?… Giermek? Z Brzeziny? A masz coś do jedzenia?');
     m('Trzeci dzień gryzę suchary z robakami. Kocioł mam, ognisko mam, ręce mam. Tylko do garnka nie ma czego włożyć, a z wieży mi zejść nie wolno.');
     m('Las masz za palisadą. Grzyby, szczaw, czosnek. Przynieś, to cię nauczę zupy, jaką gotowaliśmy pod Głogowem.');
     choices(d, [

@@ -171,6 +171,11 @@
     if (!ST.ukryte.nazwy) for (const o of m.obstacles || []) if (o.type === 'v41b' && NAZWY_B[o.key] && odkryte(id, o.x + (o.w >> 1), o.y)) {
       const l = el('span', 'mp64Lbl', NAZWY_B[o.key]); l.style.left = proc(o.x + o.w / 2 - 0.5, m.w); l.style.top = proc(o.y - 1, m.h); warstwa.append(l);
     }
+    // v89: odkryte miejsca (np. wilcza jama, samouczek-v89.js)
+    if (window.Samouczek89) for (const p of Samouczek89.poi(id)) {
+      pin(p.x, p.y, 'poi', '', p.n, { klucz: 'p:' + p.k, n: p.n, tag: 'Odkryte miejsce', kol: '--mp-poi', t: p.t });
+      const l = el('span', 'mp64Lbl', p.n); l.style.left = proc(p.x, m.w); l.style.top = proc(p.y - 1.2, m.h); warstwa.append(l);
+    }
     // wyjścia; te, które prowadzą do celu zadania w innej krainie, mają żółtą obwódkę
     const doCelu = {};
     for (const q of akt) {

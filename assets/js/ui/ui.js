@@ -281,7 +281,7 @@ function localPOIs() {
         y: o.y,
         w: o.w,
         h: o.h,
-        name: 'Kościół w Brzezinach',
+        name: 'Kościół w Brzezinie',
         text:
           'Przy wejściu stoi ksiądz Mateusz.' +
           (S.quest.discovered

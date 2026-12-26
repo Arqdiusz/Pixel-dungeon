@@ -123,7 +123,7 @@
     g(d, 'Nikt mnie nie przysyłał. Wiem, kim jesteś.');
     s(d, 'bogna', 'Tego imienia nie wymawia się w mojej łaźni.');
     g(d, 'Nie żyje. Przed śmiercią prosił mnie, żebym…');
-    s(d, 'bogna', 'Dość. Mój ojciec umarł dla mnie czterdzieści lat temu, w dniu, w którym odjechał z Brzezin.');
+    s(d, 'bogna', 'Dość. Mój ojciec umarł dla mnie czterdzieści lat temu, w dniu, w którym odjechał z Brzeziny.');
     s(d, 'bogna', 'Dorota, wyprowadź tego pana na ulicę.');
     s(d, 'dorota', 'Chodź, młody. Nie warto jej teraz drażnić.');
     para(d, 'Drzwi łaźni zamykają się za tobą z trzaskiem.');
@@ -298,7 +298,7 @@
     const d = open(N2.mateusz);
     s2(d, 'mateusz', 'Litery już znasz, ale pismo Dobromira to osobna nauka. Pisał jak kura łapą. Siadaj.');
     para(d, 'Mateusz kładzie księgę na pulpicie i prowadzi palcem po kartce.');
-    s2(d, 'mateusz', 'Tu są imiona, młody. Pierwsze: Bogna, z łaźni w Brzezinach.');
+    s2(d, 'mateusz', 'Tu są imiona, młody. Pierwsze: Bogna, z łaźni w Brzezinie.');
     if (znana) { g(d, 'Znam ją. Wyrzuciła mnie za drzwi.'); s2(d, 'mateusz', 'Bo wie, kim był jej ojciec. Dalej: Hubert, najemnik, gdzieś na południu. Brat Tomasz, w klasztorze za rzeką. I jakiś Lis, bez nazwiska. Tego nie rozumiem.'); }
     else s2(d, 'mateusz', 'Dalej: Hubert, najemnik, gdzieś na południu. Brat Tomasz, w klasztorze za rzeką. I jakiś Lis, bez nazwiska. Tego nie rozumiem.');
     g(d, 'Czworo dzieci?');
@@ -314,7 +314,7 @@
     const r = R(), pierwszy = !r.wpisBogna;
     if (pierwszy) { r.wpisBogna = 1; addTime(30); wpis('Księga: wpis o Bognie. Dobromir dowiedział się o córce po pięciu latach i nie odpisał. Chciał, żeby ktoś przekazał im jego przeprosiny.'); save(); }
     const d = open('Księga Dobromira');
-    para(d, '„Bogna. Córka Wiesławy z łaźni w Brzezinach. Urodziła się na wiosnę, kiedy już jechałem na wojnę.”');
+    para(d, '„Bogna. Córka Wiesławy z łaźni w Brzezinie. Urodziła się na wiosnę, kiedy już jechałem na wojnę.”');
     para(d, '„Gniewosz napisał mi o tym po pięciu latach. Nie odpisałem. Bałem się, że jak wrócę, nie będę wiedział, co powiedzieć.”');
     para(d, '„Wiesława pachniała rumiankiem i dymem. Śmiała się z moich opowieści o koniach, choć znała je na pamięć.”');
     para(d, '„Wiem, że to za mało. Jadę, żeby ich przeprosić. Jeśli nie zdążę, niech ktoś powie im to za mnie.”');
@@ -562,7 +562,7 @@
     if (r3.kr) { st.flags.droga51 = 1; return; }
     if (!v.exits.some(e => e.to === 'road3')) v.exits.push({ x: 1, y: 20, to: 'road3', tx: 61, ty: 12, label: 'Trakt' });
     for (const e of r3.exits) if (e.to === 'village') { e.tx = 2; e.ty = 20; }
-    r3.name = 'Trakt pod Brzezinami';
+    r3.name = 'Trakt pod Brzeziną';
     st.flags.droga51 = 1;
   }
 
@@ -628,7 +628,7 @@
     return o.join(' ') || 'Na razie nic więcej. Dalsze losy rodziny w kolejnych rozdziałach.';
   }
   Zadania.DEF.rodzina = {
-    tytul: 'Rodzina z łaźni', kto: 'Bogna, gospodyni łaźni', gdzie: 'Brzeziny, łaźnia', slawa: 0, etap,
+    tytul: 'Rodzina z łaźni', kto: 'Bogna, gospodyni łaźni', gdzie: 'Brzezina, łaźnia', slawa: 0, etap,
     etapy: {
       ksiega: { t: dalejTekst, znak: 'village' },
       miecz: { t: 'Idź do Bogny do łaźni. Nie mów, że od Gniewosza, i nie zaczynaj od miecza.', wpis: 'Znajomy miecz: Gniewosz odesłał Cię do Bogny, szefowej łaźni.', znak: 'village' },

@@ -17,7 +17,7 @@
     o.m('Tylko że wieży nie zostawię. Zaniesiesz? Strażnik przy bramie wie, komu to dać.');
     o.m('Musi tam być przed jutrzejszym wieczorem, bo jutro rano rusza stąd wóz kupca. Oni mi wszystko wygadają po drodze, a w zamku lubią, jak meldunek jest pierwszy.');
     o.wybor([
-      { text: 'Zaniosę.', meta: 'Trakt zamkowy prowadzi z Brzezin na północ. Na oddanie masz dobę.', fn: () => {
+      { text: 'Zaniosę.', meta: 'Trakt zamkowy prowadzi z Brzeziny na północ. Na oddanie masz dobę.', fn: () => {
         M.dane().listDo = S.minutes + DOBA;
         M.daj('list79', 'Meldunek Radosza', 'Zwinięty pergamin z woskiem strażnicy. Dla strażnika bramy na Trakcie zamkowym. Trzeba go oddać w ciągu doby.');
         M.etap('list79', 'niesie');
@@ -58,7 +58,7 @@
   M.dodaj('guard', {
     rozmowa: (n) => (stan() === 'wraca' ? (powrot(n), true) : false),
     opcje: (n) => (!stan() && S.flags.marud73 === 'koniec' ? [{ text: 'Potrzebujesz czegoś jeszcze?', fn: () => zlecenie(n) }] : []),
-    tekst: () => (stan() === 'niesie' ? 'Meldunek masz? To czemu tu stoisz? Zamek jest na północ od Brzezin.' : null),
+    tekst: () => (stan() === 'niesie' ? 'Meldunek masz? To czemu tu stoisz? Zamek jest na północ od Brzeziny.' : null),
   });
 
   /* ── Strażnik bramy ────────────────────────────────────────────── */
