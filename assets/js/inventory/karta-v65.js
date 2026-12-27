@@ -25,6 +25,7 @@
     hp: '<path d="M12 20C5 15 3 11 3 8.2a4.2 4.2 0 0 1 9-1.6 4.2 4.2 0 0 1 9 1.6C21 11 19 15 12 20z"/>',
     sta: '<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>',
     str: '<path d="M4 5h10v6H4z"/><path d="M9 11v10M14 8h5"/>',
+    dmg: '<path d="M19 3 9 13M5 15l4 4M7 17l-3 3M16 3h3v3"/>',
     pas: '<path d="M2 9h20v6H2zM9 7h6v10H9zM12 12h5"/>',
     kon: '<path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     parry: '<path d="M4 4l16 16M20 4 4 20"/><path d="M4 16l4 4M16 20l4-4"/>',
@@ -70,9 +71,13 @@
 
   /* ── kawałki kart ──────────────────────────────────────────────── */
   const ikona = (it, kadr) => `<div class="pk-ic" style="--rc:${RC(it.rarity)}">${C.itemSVG(it, kadr || (gear(it) && it.slot === 'weapon' ? 'slot' : 'tile'))}</div>`;
+  // v92: obrażenia broni [od, do] z karą cudzego i za Siłę; średnia do porównań
+  const obr = it => (gear(it) && it.slot === 'weapon' ? I.dmgBroni(it, asMaster() || I.lockedLvl(it) ? null : S.p) : null);
+  const obrTxt = it => { const d = obr(it); return d ? d.join('–') : ''; };
+  const obrSr = it => { const d = obr(it); return d ? (d[0] + d[1]) / 2 : 0; };
   const liczba = (it, k) => { const v = eff(it)[k] || 0; return v ? sgn(v) + UNIT(k) : '0'; };
   // Jedna linijka o rzeczy (okno juk): premie albo co to jest
-  const wSkrocie = it => (gear(it) ? I.STAT_ORDER.filter(k => it.stats && it.stats[k]).map(k => liczba(it, k) + ' ' + I.STAT[k].toLowerCase()).join(', ') : '') || rodzaj(it);
+  const wSkrocie = it => (gear(it) ? (obr(it) ? ['obrażenia ' + obrTxt(it)] : []).concat(I.STAT_ORDER.filter(k => it.stats && it.stats[k]).map(k => liczba(it, k) + ' ' + I.STAT[k].toLowerCase())).join(', ') : '') || rodzaj(it);
   const tagi = it => `<div class="pk-tagi"><span>${rodzaj(it)}</span>${gear(it) ? `<span style="--rc:${RC(it.rarity)}" class="rar">${I.RAR5[it.rarity || 0]}</span>` : ''}${it.cudzy ? '<span class="zly">cudzy −20%</span>' : it.ulep ? `<span>poziom ${it.ulep}</span>` : ''}</div>`;
   function wymagania(it) {
     if (!gear(it) || asMaster()) return '';
@@ -221,7 +226,8 @@
   // Jedna rzecz: obraz, nazwa, cechy ze strzałkami względem `inny`, wymagania
   function artykul(it, inny, gdzie, klucze, por) {
     const g = gear(it), m = g ? I.missStr(it) : 0;
-    const cechy = klucze.map(k => { const d = inny ? (eff(it)[k] || 0) - (eff(inny)[k] || 0) : 0; return `<span><small>${I.STAT[k]}</small><b class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${liczba(it, k)}${Okno74.strzalka(d)}</b></span>`; }).join('')
+    const od = obr(it) && inny && obr(inny) ? obrSr(it) - obrSr(inny) : 0;
+    const cechy = (obr(it) ? `<span><small>Obrażenia</small><b class="${od > 0 ? 'up' : od < 0 ? 'down' : ''}">${obrTxt(it)}${Okno74.strzalka(od)}</b></span>` : '') + klucze.map(k => { const d = inny ? (eff(it)[k] || 0) - (eff(inny)[k] || 0) : 0; return `<span><small>${I.STAT[k]}</small><b class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${liczba(it, k)}${Okno74.strzalka(d)}</b></span>`; }).join('')
       + (g ? przyPasie(it, inny).map(([l, n, d]) => `<span><small>${l}</small><b class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${n}${Okno74.strzalka(d)}</b></span>`).join('') : '');
     return `<article class="ok-k${por ? ' por' : ''}"><span class="ok-g">${gdzie}</span>${obraz(it)}<div class="ok-t"><h3 class="pk-name" style="color:${(it.rarity || 0) >= 1 ? RC(it.rarity) : 'var(--zk-tx)'}">${esc(it.name)}${it.qty > 1 ? ` <small>×${it.qty}</small>` : ''}</h3><small>${rodzaj(it)}${g ? ' · ' + I.RAR5[it.rarity || 0] + (it.cudzy ? ' · <b class="down">cudzy −20%</b>' : poziomTxt(it)) : ''}</small>${g ? `<div class="ok-c">${cechy || '<small>Bez premii do cech.</small>'}</div>` : opis(it)}</div>${g && !asMaster() ? `<div class="ok-wym"><small>Wymaga</small><span class="${I.lockedLvl(it) ? 'zle' : ''}">Poziom <b>${it.lvl || 1}</b>${I.lockedLvl(it) ? ` <em>(masz ${S.p.level || 1})</em>` : ''}</span>${it.str ? `<span class="${m ? 'zle' : ''}">Siła <b>${it.str}</b>${m ? ` <em>(masz ${I.baseStr()})</em>` : ''}</span>` : ''}<span class="ok-waga">Waga <b>${esc(info(it).weight || '—').toLowerCase()}</b></span></div>` : ''}</article>`;
   }
@@ -265,7 +271,7 @@ ${g && ctx.from === 'eq' ? zamien(it.slot) : ''}
     if (gear(it)) {
       const e = eff(it), d = delta(it), cur = nosi()[I.miejsce(it, nosi())], por = ctx.from !== 'eq' && cur && cur !== it && !asMaster();
       const keys = I.STAT_ORDER.filter(k => it.stats[k] || (por && d[k]));
-      return `<section><h4>Cechy${por ? ` <small>względem: ${esc(cur.name)}</small>` : ''}</h4><dl class="pkp-dl">${keys.map(k => `<dt>${zn(k)}${I.STAT[k]}</dt><dd><b>${it.stats[k] ? sgn(e[k] || 0) + UNIT(k) : '—'}</b>${por && d[k] ? `<em class="${d[k] > 0 ? 'up' : 'down'}">${sgn(d[k])}</em>` : ''}</dd>`).join('')}${przyPasie(it, por ? cur : null).map(([l, n, r]) => `<dt>${zn('pas')}${l}</dt><dd><b>${n}</b>${r ? `<em class="${r > 0 ? 'up' : 'down'}">${sgn(r)}</em>` : ''}</dd>`).join('')}</dl>${uwagaPasa(it, ctx)}${!keys.length ? '<p class="pk-drob">Bez premii do cech.</p>' : ''}</section>`;
+      return `<section><h4>Cechy${por ? ` <small>względem: ${esc(cur.name)}</small>` : ''}</h4><dl class="pkp-dl">${obr(it) ? `<dt>${zn('dmg')}Obrażenia</dt><dd><b>${obrTxt(it)}</b>${por && obr(cur) && obrSr(it) !== obrSr(cur) ? `<em class="${obrSr(it) > obrSr(cur) ? 'up' : 'down'}">${obrTxt(cur)}</em>` : ''}</dd>` : ''}${keys.map(k => `<dt>${zn(k)}${I.STAT[k]}</dt><dd><b>${it.stats[k] ? sgn(e[k] || 0) + UNIT(k) : '—'}</b>${por && d[k] ? `<em class="${d[k] > 0 ? 'up' : 'down'}">${sgn(d[k])}</em>` : ''}</dd>`).join('')}${przyPasie(it, por ? cur : null).map(([l, n, r]) => `<dt>${zn('pas')}${l}</dt><dd><b>${n}</b>${r ? `<em class="${r > 0 ? 'up' : 'down'}">${sgn(r)}</em>` : ''}</dd>`).join('')}</dl>${uwagaPasa(it, ctx)}${!keys.length && !obr(it) ? '<p class="pk-drob">Bez premii do cech.</p>' : ''}</section>`;
     }
     if (it.kind === 'potion') return `<section><h4>Działanie</h4><dl class="pkp-dl"><dt>${zn(it.potion === 'sta' ? 'sta' : 'hp')}${it.potion === 'sta' ? 'Stamina' : it.potion === 'hp' ? 'Życie' : 'Moc'}</dt><dd><b>+${I.POTGAIN[it.potion]}</b></dd></dl></section>`;
     if (it.kind === 'food') return `<section><h4>Działanie</h4><p class="pk-drob">${esc(window.Meals44 ? Meals44.foodInfo(it.food) : I.FOOD[it.food][1])}</p></section>`;

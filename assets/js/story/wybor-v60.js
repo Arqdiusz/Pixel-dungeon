@@ -9,10 +9,10 @@
   'use strict';
   const I = window.Items40;
   const BRONIE = [
-    { k: 'palka', slot: 'weapon', base: 'club', name: 'Pałka', bier: 'pałkę', stats: { str: 3 }, str: 0, opis: 'Okuty kawał drewna. Prosta, miażdży, nie wymaga wprawy.' },
-    { k: 'kord', slot: 'weapon', base: 'short', name: 'Kord', bier: 'kord', stats: { str: 2, parry: 2 }, str: 0, opis: 'Jednosieczny, broń sług rycerskich. Lekki i dobrze paruje.' },
-    { k: 'siekiera', slot: 'weapon', base: 'hatchet', name: 'Siekiera', bier: 'siekierę', stats: { str: 4, regen: -1 }, str: 4, opis: 'Drwalska. Ciężko bije, ale szybko męczy.' },
-    { k: 'wlocznia', slot: 'weapon', base: 'spear', name: 'Włócznia', bier: 'włócznię', stats: { str: 2, parry: 2, regen: -1 }, str: 4, opis: 'Długie drzewce: pieszo sięgasz wroga dwa pola dalej.' },
+    { k: 'palka', slot: 'weapon', base: 'club', name: 'Pałka', bier: 'pałkę', stats: {}, str: 0, opis: 'Okuty kawał drewna. Prosta, miażdży, nie wymaga wprawy.' },
+    { k: 'kord', slot: 'weapon', base: 'short', name: 'Kord', bier: 'kord', stats: { parry: 2 }, str: 0, opis: 'Jednosieczny, broń sług rycerskich. Lekki i dobrze paruje.' },
+    { k: 'siekiera', slot: 'weapon', base: 'hatchet', name: 'Siekiera', bier: 'siekierę', stats: { regen: -1 }, str: 4, opis: 'Drwalska. Ciężko bije, ale szybko męczy.' },
+    { k: 'wlocznia', slot: 'weapon', base: 'spear', name: 'Włócznia', bier: 'włócznię', stats: { parry: 2, regen: -1 }, str: 4, opis: 'Długie drzewce: pieszo sięgasz wroga dwa pola dalej.' },
   ];
   const ZBROJE = [
     { k: 'przeszywanica', slot: 'armor', base: 'gambeson', name: 'Przeszywanica z dziurami', bier: 'przeszywanicę z dziurami', stats: { hp: 4 }, str: 0, opis: 'Pikowana, pocięta w kilku miejscach. Więcej życia.' },

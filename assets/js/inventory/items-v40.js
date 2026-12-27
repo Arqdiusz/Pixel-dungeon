@@ -40,19 +40,20 @@
   const STAT_ORDER = ['str', 'kon', 'hp', 'sta', 'regen', 'parry'];
 
   // [nazwa, rodzaj gram. (m/f/n/p), stopień 0–3, waga, ręce, statystyki, opis, poziom, Siła, dodatki]
+  // v92: broń ma własne obrażenia (dodatki.dmg), a Siła dokłada połowę swojej wartości (Items40.ciosBroni). Broń nie dodaje Siły.
   const CAT = {
     weapon: {
-      staff: ['Kij podróżny', 'm', 0, 'Lekka', 'jedna ręka', { str: 1, parry: 3, regen: 1 }, 'Pielgrzymi i wędrowcy. Lepszy do odpierania ciosów niż do bicia.', 1, 0],
-      dagger: ['Puginał', 'm', 0, 'Lekka', 'jedna ręka', { str: 1, parry: 2, sta: 2 }, 'Krótki i poręczny, mało męczy.', 1, 3],
-      club: ['Pałka', 'f', 0, 'Średnia', 'jedna ręka', { str: 2 }, 'Okuty kawał drewna, ulubiona broń zbójców.', 1, 4],
-      hatchet: ['Siekiera', 'f', 1, 'Średnia', 'jedna ręka', { str: 3, regen: -1 }, 'Drwalska, mocno bije, szybko męczy.', 2, 4],
-      short: ['Krótki miecz', 'm', 1, 'Lekka', 'jedna ręka', { str: 2, parry: 2 }, 'Wygodna broń dla początkującego rycerza.', 2, 4],
-      sword: ['Miecz rycerski', 'm', 2, 'Średnia', 'jedna ręka', { str: 4, parry: 3 }, 'Wyważony, dobry do wszystkiego.', 3, 5],
-      spear: ['Włócznia', 'f', 2, 'Średnia', 'jedna ręka, zasięg 2 pola', { str: 4, parry: 2, regen: -1 }, 'Pieszo sięgasz wroga dwa pola dalej, zwykłym i mocnym ciosem.', 3, 5],
-      mace: ['Buzdygan', 'm', 2, 'Ciężka', 'jedna ręka', { str: 5, parry: 1, regen: -1 }, 'Żelazna głowa z piórami, łamie zbroje.', 4, 6],
-      axe: ['Topór bojowy', 'm', 3, 'Ciężka', 'jedna ręka', { str: 6, regen: -1, hp: 2 }, 'Szeroki łuk ostrza, kolec z drugiej strony.', 5, 7],
-      hammer: ['Młot bojowy', 'm', 3, 'Ciężka', 'jedna ręka', { str: 7, sta: -2 }, 'Rozbija hełmy, męczy ramię.', 6, 8],
-      great: ['Miecz dwuręczny', 'm', 3, 'Ciężka', 'dwie ręce', { str: 8, parry: 2, sta: -3 }, 'Zajmuje obie ręce, tarczy nie założysz.', 6, 8, { hands: 2 }]
+      staff: ['Kij podróżny', 'm', 0, 'Lekka', 'jedna ręka', { parry: 3, regen: 1 }, 'Pielgrzymi i wędrowcy. Lepszy do odpierania ciosów niż do bicia.', 1, 0, { dmg: [2, 4] }],
+      dagger: ['Puginał', 'm', 0, 'Lekka', 'jedna ręka', { parry: 2, sta: 2 }, 'Krótki i poręczny, mało męczy.', 1, 3, { dmg: [3, 4] }],
+      club: ['Pałka', 'f', 0, 'Średnia', 'jedna ręka', {}, 'Okuty kawał drewna, ulubiona broń zbójców.', 1, 4, { dmg: [3, 6] }],
+      hatchet: ['Siekiera', 'f', 1, 'Średnia', 'jedna ręka', { regen: -1 }, 'Drwalska, mocno bije, szybko męczy.', 2, 4, { dmg: [3, 7] }],
+      short: ['Krótki miecz', 'm', 1, 'Lekka', 'jedna ręka', { parry: 2 }, 'Wygodna broń dla początkującego rycerza.', 2, 4, { dmg: [3, 5] }],
+      sword: ['Miecz rycerski', 'm', 2, 'Średnia', 'jedna ręka', { parry: 3 }, 'Wyważony, dobry do wszystkiego.', 3, 5, { dmg: [4, 7] }],
+      spear: ['Włócznia', 'f', 2, 'Średnia', 'jedna ręka, zasięg 2 pola', { parry: 2, regen: -1 }, 'Pieszo sięgasz wroga dwa pola dalej, zwykłym i mocnym ciosem.', 3, 5, { dmg: [3, 5] }],
+      mace: ['Buzdygan', 'm', 2, 'Ciężka', 'jedna ręka', { parry: 1, regen: -1 }, 'Żelazna głowa z piórami, łamie zbroje.', 4, 6, { dmg: [5, 8] }],
+      axe: ['Topór bojowy', 'm', 3, 'Ciężka', 'jedna ręka', { regen: -1, hp: 2 }, 'Szeroki łuk ostrza, kolec z drugiej strony.', 5, 7, { dmg: [5, 9] }],
+      hammer: ['Młot bojowy', 'm', 3, 'Ciężka', 'jedna ręka', { sta: -2 }, 'Rozbija hełmy, męczy ramię.', 6, 8, { dmg: [6, 10] }],
+      great: ['Miecz dwuręczny', 'm', 3, 'Ciężka', 'dwie ręce', { parry: 2, sta: -3 }, 'Zajmuje obie ręce, tarczy nie założysz.', 6, 8, { hands: 2, dmg: [7, 12] }]
     },
     left: {
       buckler: ['Puklerz', 'm', 0, 'Lekka', '', { parry: 3, regen: 1 }, 'Mała okrągła tarczka, nie spowalnia.', 1, 0],
@@ -100,11 +101,11 @@
   };
   // Unikaty: zawsze Legendarne, bez losowania.
   const UNIQ = {
-    maul: { slot: 'weapon', draw: 'maul', name: 'Maul Brunona', weight: 'Ciężka', hands: 2, stats: { str: 10, hp: 5, sta: -4 }, lvl: 7, str: 9, src: 'Brunon Żelazny',
+    maul: { slot: 'weapon', draw: 'maul', name: 'Maul Brunona', weight: 'Ciężka', hands: 2, stats: { hp: 5, sta: -4 }, dmg: [9, 15], lvl: 7, str: 9, src: 'Brunon Żelazny',
       desc: 'Ogromny maul z czarnego żelaza. Wygląda, jakby dźwigał go ktoś, kto nigdy nie nauczył się zwalniać.' },
-    sword_d: { slot: 'weapon', draw: 'sword_d', name: 'Miecz Pana Dobromira', weight: 'Średnia', stats: { str: 6, parry: 5, sta: 3 }, lvl: 5, str: 7, src: 'Pan Dobromir, zadanie',
+    sword_d: { slot: 'weapon', draw: 'sword_d', name: 'Miecz Pana Dobromira', weight: 'Średnia', stats: { parry: 5, sta: 3 }, dmg: [6, 10], lvl: 5, str: 7, src: 'Pan Dobromir, zadanie',
       desc: 'Długi miecz starego rycerza: prosty jelec, okrągła głowica, rękojeść owinięta skórą.' },
-    mace_g: { slot: 'weapon', draw: 'mace_g', name: 'Buzdygan Proboszcza', weight: 'Ciężka', stats: { str: 5, hp: 8, regen: 2 }, lvl: 4, str: 6, src: 'Ksiądz Mateusz, zadanie',
+    mace_g: { slot: 'weapon', draw: 'mace_g', name: 'Buzdygan Proboszcza', weight: 'Ciężka', stats: { hp: 8, regen: 2 }, dmg: [5, 9], lvl: 4, str: 6, src: 'Ksiądz Mateusz, zadanie',
       desc: 'Poświęcony złoty buzdygan z krzyżem. Ksiądz Mateusz nie bije nim ludzi, chyba że bardzo trzeba.' },
     shield_d: { slot: 'left', draw: 'heater', name: 'Tarcza Rodu Dobromira', weight: 'Ciężka', stats: { parry: 10, hp: 8 }, lvl: 5, str: 6, src: 'Pan Dobromir, zadanie', look: 'dobromir',
       desc: 'Błękitna tarcza ze złotym polem. Herb rodu, który kiedyś strzegł tej krainy.' },
@@ -139,9 +140,11 @@
     const [n, g, t, w, hands, s, desc, lvl, str, extra = {}] = d;
     const q = o.q || 0, aff = o.aff || [];
     const stats = { ...s };
+    const bron = slot === 'weapon';
     const prim = Object.keys(s)[0];
-    if (prim && q) stats[prim] = Math.max(1, stats[prim] + q * (prim === 'hp' ? 2 : 1));
-    for (const a of aff) { const k = AFF.find(x => x[0] === a)[1]; stats[k] = (stats[k] || 0) + (t >= 2 ? 2 : 1); }
+    // v92: u broni jakość i przydomek „Dzika” zmieniają obrażenia, nie cechy (dmgZRzutu).
+    if (prim && q && !bron) stats[prim] = Math.max(1, stats[prim] + q * (prim === 'hp' ? 2 : 1));
+    for (const a of aff) { const k = AFF.find(x => x[0] === a)[1]; if (bron && k === 'str') continue; stats[k] = (stats[k] || 0) + (t >= 2 ? 2 : 1); }
     const adj = q === -1 ? ADJ.worn : q === 1 ? ADJ.good : q === 2 ? ADJ.master : null;
     let name = o.name || (adj ? adj[GI[g]] + ' ' + lower1(n) : n);
     if (!o.name && aff.length) name += ' ' + aff.join(' i ');
@@ -150,6 +153,7 @@
     const it = { kind: 'gear', slot, base, name, rarity, tier: t, stats, lvl: o.lvl ?? lvl, str: o.str ?? str, q, aff, weight: w, v40: 1 };
     if (extra.hands || /dwie ręce/.test(hands)) it.hands = 2;
     if (extra.pots) it.pots = extra.pots;
+    if (bron) it.dmg = o.dmg || dmgZRzutu(it);
     if (o.desc) it.desc = o.desc;
     return it;
   }
@@ -157,9 +161,41 @@
     const u = UNIQ[id]; if (!u) return null;
     const it = { kind: 'gear', slot: u.slot, base: u.draw, uniq: id, name: u.name, rarity: 4, tier: 4, stats: { ...u.stats }, lvl: u.lvl, str: u.str, q: 0, aff: [], weight: u.weight, v40: 1 };
     if (u.hands) it.hands = 2;
+    if (u.dmg) it.dmg = [...u.dmg];
     if (u.look) it.look = u.look;
     if (u.col) it.col = u.col;
     return it;
+  }
+  /* ── Obrażenia broni (v92) ─────────────────────────────────────
+   * it.dmg = [od, do] zapisane przy przedmiocie: podstawa z CAT/UNIQ, jakość (−1/+1/+2), „Dzika” (+1, od stopnia 2: +2)
+   * i poziom 2 od Gniewosza (+1). Cudzy sprzęt i brak Siły zmniejszają je w chwili ciosu (factor), jak inne premie.
+   * Cios = obrażenia broni + połowa Siły (w dół). Bez broni pięść 1–2. */
+  const PIESC = [1, 2], TRENINGOWY = [2, 4];
+  function dmgZRzutu(it) {
+    const u = it.uniq && UNIQ[it.uniq], d = (u && u.dmg) || (it.name === 'Miecz treningowy' ? TRENINGOWY : (((CAT.weapon[it.base] || [])[9]) || {}).dmg) || PIESC;
+    const t = it.tier || 0, plus = (it.q || 0) + (it.aff || []).filter(a => a === 'Dzika').length * (t >= 2 ? 2 : 1) + (it.ulep >= 2 ? 1 : 0);
+    return [Math.max(1, d[0] + plus), Math.max(1, d[1] + plus)];
+  }
+  function dmgBroni(it, a = S.p) {
+    if (!it || it.slot !== 'weapon') return null;
+    const d = it.dmg || dmgZRzutu(it), f = a === S.p ? factor(it, a) : 1;
+    return f === 1 ? [...d] : d.map(v => Math.max(1, Math.round(v * f)));
+  }
+  // Zwykły cios postaci [od, do]: broń + ½ Siły.
+  function ciosBroni(a = hero()) {
+    const w = a.eq && a.eq.weapon, d = dmgBroni(w, a) || PIESC, s = Math.floor(total('str', a) / 2);
+    return [d[0] + s, d[1] + s];
+  }
+  // Zapis sprzed v92: broń dodawała Siłę. Zdejmujemy ją i dopisujemy obrażenia (wszędzie, gdzie leży broń).
+  function bezSilyBroni(o, ile = 0) {
+    if (!o || typeof o !== 'object' || ile > 8) return;
+    if (Array.isArray(o)) { for (const x of o) bezSilyBroni(x, ile + 1); return; }
+    if (o.kind === 'gear' && o.slot === 'weapon') {
+      if (o.stats && 'str' in o.stats) delete o.stats.str;
+      if (!o.dmg) o.dmg = dmgZRzutu(o);
+      return;
+    }
+    for (const v of Object.values(o)) if (v && typeof v === 'object') bezSilyBroni(v, ile + 1);
   }
   // Losowanie: pula 'slot:podstawa', limit stopnia zależny od poziomu wroga.
   function roll(pool, tierMax = 3) {
@@ -182,8 +218,9 @@
     const d = CAT[it.slot] && CAT[it.slot][it.base];
     if (!d) return { desc: '', weight: '', hands: '' };
     const parts = [];
-    if (it.q) parts.push(QUAL[String(it.q)]);
-    if (it.aff && it.aff.length) parts.push('Przydomki: ' + it.aff.map(a => a + ' (' + STAT[AFF.find(x => x[0] === a)[1]] + ')').join(', '));
+    const bron = it.slot === 'weapon';
+    if (it.q) parts.push(bron ? QUAL[String(it.q)].replace('głównej cechy', 'obrażeń') : QUAL[String(it.q)]);
+    if (it.aff && it.aff.length) parts.push('Przydomki: ' + it.aff.map(a => { const k = AFF.find(x => x[0] === a)[1]; return a + ' (' + (bron && k === 'str' ? 'obrażenia' : STAT[k]) + ')'; }).join(', '));
     return { desc: it.desc || d[6], weight: d[3], hands: d[4], base: d[0], tier: d[2], roll: parts.join('. ') };
   }
   const setOf = it => it && it.kind === 'gear' && !it.uniq ? SETS.filter(s => s.parts[it.slot] === it.base) : [];
@@ -722,6 +759,7 @@
       d.item = zeSpodni(d.item);
       if (d.item && d.item.kind === 'gear' && !d.item.v40) d.item = convert(d.item) || d.item;
     }
+    bezSilyBroni(st);
     return st;
   }
   Hooks.wrap('upgradeState33', function (_up, st) { const r = _up(st); fixState(st); return r; });
@@ -736,7 +774,7 @@
 
   window.Items40 = {
     CAT, UNIQ, SETS, AFF, RAR5, RCOL, SLOTS40, SLOTNAME, KINDNAME, TALIZMANY, miejsce, rodzajMiejsca, poziomRzeczy, miejscaPasa, czynne, STAT, STAT_ORDER, FOOD, POTNAME, POTGAIN, get JUKI_SLOTS() { return jukiMiejsc(); }, BAG_SLOTS, STACK, JUKI_STACK: STACK,
-    make, makeUnique, roll, info, setOf, activeSets, eff, factor, missStr, lockedLvl, baseStr, totalsWith,
+    make, makeUnique, roll, info, dmgBroni, ciosBroni, setOf, activeSets, eff, factor, missStr, lockedLvl, baseStr, totalsWith,
     beltCap, bagCount, bagFree, addPotion, toBelt, fromBelt, drink,
     horseNear, jukiAccess, jukiList, jukiQty, jukiUsed, jukiFree, room, put, listOf, whereIs, inTurn, moveItem,
     addFood, takeFood, countFood, foodIn, eat, foodItem,
