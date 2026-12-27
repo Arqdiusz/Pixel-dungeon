@@ -49,6 +49,8 @@
   const godz = (m) => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   const dzienZ = (m) => 1 + Math.floor(m / 1440);
   const samouczek = (e) => /^Samouczek:\s*/.test(e.text || '');
+  // W polu nad belką pomijamy regenerację staminy (zostaje w oknie kroniki), żeby wynik własnego ciosu nie znikał od razu.
+  const pomin = (e) => samouczek(e) || /^Regeneracja staminy:/.test(e.text || '');
 
   /* ── Pole kroniki nad belką i podpowiedź (v94.0; dawniej dymki na planszy, które gasły) ── */
   // Pole stoi w #controls (w pionie między oknem gry a belką #pas86, w poziomie w prawej kolumnie), układ: naglowek-v94.css.
@@ -89,7 +91,7 @@
     if (k === klucz) return;
     klucz = k;
     const wpisy = [];
-    for (let i = lista.length - 1; i >= 0 && wpisy.length < 3; i--) if (!samouczek(lista[i])) wpisy.unshift(lista[i]);
+    for (let i = lista.length - 1; i >= 0 && wpisy.length < 3; i--) if (!pomin(lista[i])) wpisy.unshift(lista[i]);
     if (!wpisy.length) { kron.innerHTML = '<div class="wp94 stary"><span class="tx72">Kronika jest jeszcze pusta.</span></div>'; return; }
     kron.replaceChildren();
     wpisy.forEach((e, i) => {
@@ -119,7 +121,7 @@
     ostatni = lista[lista.length - 1];
     for (const e of nowe.slice(-4)) {
       if (!samouczek(e)) continue;
-      rada.querySelector('p').innerHTML = '<b>Podpowiedź.</b> ' + esc(e.text.replace(/^Samouczek:\s*/, ''));
+      rada.querySelector('p').innerHTML = '<b>Podpowiedź.</b> ' + esc(e.text.replace(/^Samouczek:\s*/, '').replace(/^\p{Ll}/u, (c) => c.toUpperCase()));
       rada.hidden = false;
       radaGdzie = radaStan();
     }
