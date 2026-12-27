@@ -42,9 +42,9 @@
       'Trujaki to 12% grzybów.',
       'Trujaki to 9% grzybów. Prawie co trzeciego poznasz i zostawisz.',
       'Trujaki to 6% grzybów, ponad połowę z nich poznasz. Czasem zbierzesz o sztukę więcej.',
-      'Trujaki to 3% grzybów i poznasz prawie każdego.'
+      'Trujaki to 3% grzybów i poznasz prawie każdego. Czasem zbierzesz o sztukę więcej.'
     ],
-    rosnie: [['Każde zbieranie', '+3'], ['Rozpoznany trujak', '+2'], ['Lekcja u zielarki Marty', '+15'], ['Lekcja tropienia u łowczego Bartosza', '+10']],
+    rosnie: [['Zbieranie w lesie', '+3'], ['Zioła', '+2'], ['Rozpoznany trujak', '+2'], ['Zakupy w sadach i ogródkach', '+1'], ['Lekcja u zielarki Marty', '+15'], ['Lekcja tropienia u łowczego Bartosza', '+10']],
     stopka: 'Lekcja kosztuje 5 monet, raz dziennie. U Marty: ' + lekcja('herb').toLowerCase()
   });
   const poluj = () => ({
@@ -54,8 +54,8 @@
       'Masz 3 strzały na jedne łowy.',
       'Zwierzyna dłużej stoi w miejscu. Co czwarta sztuka daje więcej mięsa.',
       'Masz 4 strzały. Co druga sztuka daje więcej mięsa.',
-      'Trafiają się lisy. Trzy sztuki na cztery dają więcej mięsa.',
-      'Każda sztuka daje więcej mięsa, a jeleń prawie zawsze skórę.'
+      'Masz 4 strzały i trafiają się lisy. Trzy sztuki na cztery dają więcej mięsa.',
+      'Masz 4 strzały. Zając, jeleń i dzik zawsze dają więcej mięsa, a jeleń prawie zawsze skórę.'
     ],
     rosnie: [['Zając', '+10'], ['Jeleń', '+15'], ['Lis', '+20'], ['Dzik', '+25'], ['Lekcja tropienia u łowczego Bartosza', '+15']],
     stopka: 'Lekcja kosztuje 5 monet, raz dziennie. U Bartosza: ' + lekcja('hunt').toLowerCase()
@@ -119,7 +119,7 @@
   function szczegoly(id) {
     let html;
     if (id === 'gotuj') {
-      html = `<h3 class="c39Title">Gotowanie</h3><p class="um-op">Działa tylko ostatni posiłek: z obozu 24 godziny, zjedzony w drodze 12 godzin.</p><ul class="um-lv">${[...M.ORDER].sort((a, b) => M.zna(b) - M.zna(a)).map((k) => { const r = M.R[k], z = M.zna(k); return `<li class="${z ? 'jest' : ''}">${svg(z ? 'ok' : 'klodka')}<span><b>${esc(r.name)}</b>: ${esc(r.txt)}${z ? '' : `<small>Uczy ${M.WHO[r.from]}, ${monet(r.price)}</small>`}</span></li>`; }).join('')}</ul>`;
+      html = `<h3 class="c39Title">Gotowanie</h3><p class="um-op">Działa tylko ostatni posiłek. Zupy, gulasz i kompot trzymają 24 godziny, pieczone mięso i suszone grzyby 12.</p><ul class="um-lv">${[...M.ORDER].sort((a, b) => M.zna(b) - M.zna(a)).map((k) => { const r = M.R[k], z = M.zna(k); return `<li class="${z ? 'jest' : ''}">${svg(z ? 'ok' : 'klodka')}<span><b>${esc(r.name)}</b>: ${esc(r.txt)}${z ? '' : `<small>Uczy ${M.WHO[r.from]}, ${monet(r.price)}</small>`}</span></li>`; }).join('')}</ul>`;
     } else {
       const s = znajdz(id), n = postep(s);
       html = `<h3 class="c39Title">${s.nazwa}</h3>${s.bronie ? `<p class="um-op">Należą tu: ${s.bronie}.</p>` : ''}${s.zablok ? `<p class="um-op">${s.zablok}</p>` : `<p class="um-st">${romby(s.poz)}<b>Poziom ${s.poz}</b><small>${n ? `do następnego ${n.max - n.v}` : 'najwyższy'}</small></p>`}

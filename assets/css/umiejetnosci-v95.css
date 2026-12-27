@@ -64,3 +64,9 @@ body.v40 #dialog :is(.um-k,.um-w):focus-visible{outline:2px solid var(--zk-ln)!i
 .um-sk{margin:0 0 10px;display:grid;gap:4px}
 .um-sk div{display:flex;justify-content:space-between;gap:12px;font:500 14.5px/1.3 'Alegreya Sans',sans-serif}
 .um-sk dt{color:var(--zk-mut)}.um-sk dd{margin:0;font-weight:700;color:var(--zk-tx)}
+/* Wąski telefon */
+@media (max-width:389px){
+.um-nowe span{display:none}
+body.v40 dialog#dialog.ok74 .tabs40.cztery95 button{padding:6px 1px!important;font-size:12.5px!important}
+body.v40 dialog#dialog.ok74 .tabs40.cztery95 button.on{font-size:14.5px!important}
+}

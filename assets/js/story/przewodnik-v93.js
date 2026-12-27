@@ -401,9 +401,9 @@
     return r;
   });
   Hooks.wrap('attack', function (next, i) {
-    const moze = S && fighting() && canAct() && !tutorialLock() && i === 0, sta = moze && hero().sta;
+    const moze = S && fighting() && canAct() && !tutorialLock() && i === 0, sta = moze && hero().sta, darmo = moze && Bieglosc95.riposta();
     const r = next(i);
-    if (moze && hero().sta < sta) licz(asMaster() ? 'cios' : 'sam');
+    if (moze && (darmo || hero().sta < sta)) licz(asMaster() ? 'cios' : 'sam');
     return r;
   });
   Hooks.wrap('panel', function (next, type, ...a) {
