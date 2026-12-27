@@ -206,7 +206,7 @@ function resumeScene() {
         say(d, 'Pan Dobromir', 10, 'Nie moja krew tu ważna.');
       }
       say(d, 'Pan Dobromir', 10, 'Zapamiętaj ten młot, Zbyszko.', 'gniew');
-      say(d, 'Kupiec Wojciech', 9, 'Pomożecie postawić wóz?');
+      say(d, 'Kupiec Wojciech', 9, 'Pomożecie postawić wóz?', 'bol');
       choices(d, [
         {
           text: 'Postawmy wóz.',

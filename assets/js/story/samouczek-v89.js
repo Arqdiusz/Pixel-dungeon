@@ -79,7 +79,7 @@
     3: ['Pod starym dębem Zbyszko usypuje kopiec.', 'Na Chabrze, z księgą przy piersi, rusza do Brzeziny.'],
   };
   // Numery plansz, które mają już obraz w assets/images/prolog/ (bez listy przeglądarka zgłaszałaby błąd 404).
-  const GOTOWE = [];
+  const GOTOWE = [1, 2, 3];
   const obrazy = {};
   function obraz(n, gotowe) {
     if (!GOTOWE.includes(n)) return gotowe(null);
@@ -87,7 +87,7 @@
     const img = new Image();
     img.onload = () => { obrazy[n] = img.src; gotowe(img.src); };
     img.onerror = () => { obrazy[n] = null; gotowe(null); };
-    img.src = 'assets/images/prolog/kadr_prolog_' + n + '.png';
+    img.src = 'assets/images/prolog/kadr_prolog_' + n + '.jpg';
   }
   let plansza = null;
   function pokazPlansze() {
@@ -638,6 +638,8 @@
   function zamkniete(e, mapId = S.map) {
     const c = cel(), cm = c && c.map;
     if (!cm || !e || e.locked || mapId === '_camp' || !S.maps[e.to]) return false;
+    // Kto minął kupca, może wrócić do wozu, dopóki nie zacznie się zasadzka (v88.3).
+    if (!pr().done && !pr().traveller && mapId === 'road3' && e.to === 'road1') return false;
     const d = odleglosci(cm);
     return !(d[e.to] != null && d[mapId] != null && d[e.to] < d[mapId]);
   }
@@ -667,10 +669,7 @@
       if (!p.v89 || fighting()) return null;
       if (!p.wolves) return { map: 'road1', x: 22, y: 14 };
       if (p.oboz89 && p.oboz89 !== 'po') return null;
-      if (!p.traveller) {
-        const n = (S.maps.road1.npcs || []).find((x) => x.id === 'wojciech60');
-        return n ? { map: 'road1', x: n.x, y: n.y } : { map: 'road1', x: 52, y: 17 };
-      }
+      // Wóz kupca to sprawa poboczna: kupiec ma własny znacznik nad głową, kółko prowadzi dalej (Arek 27.12).
       if (!S.story.banditsStarted) return { map: 'road3', x: 15, y: 10 };
       return null;
     }
