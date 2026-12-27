@@ -9,6 +9,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 **Data:** 2026-12-26 · projekt: `design/PROLOG-SAMOUCZEK.md`
 
+- **Koń w prologu**: Chaber znów idzie za bohaterami, gdy Dobromir prowadzi pieszo (za giermkiem, płynnym chodem z v88.2) i przechodzi z nimi do następnej krainy; wcześniej stał tam, gdzie Dobromir zsiadł.
 - **Nowy Dobromir** (obraz Arka): patrzy w prawo, miecz w prawej, tarcza w lewej; karta i Ekwipunek (`postacie/dobromir.png`, źródło `design/prolog-grafiki/zrodla/dobromir_prawo.png`). Ranny na razie ten sam obraz; ikony rękawic i nogawic dalej ze starej figury.
 - **Plansze fabuły**: karta na pergaminie Arka z ornamentem z węzłów po bokach obrazu (`assets/images/prolog/`). Dwie na start (bohaterowie trzy tygodnie w drodze, cel: Brzezina), trzecia po przysiędze (kopiec, droga do Brzeziny), z „Pomiń”. Dopóki nie ma obrazów z Gemini (`kadr_prolog_N.png`), pergamin z ramką i tekstem.
 - **Wieś nazywa się Brzezina** (dawniej Brzeziny), z odmianą: do Brzeziny, w Brzezinie. Stare zapisy dostają nową nazwę wsi i podpisy przejść.

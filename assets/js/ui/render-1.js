@@ -340,9 +340,9 @@ function draw() {
   // v89: koń bez jeźdźca. Gdy idzie za giermkiem, stoi w drugim planie tuż za nim (chod-konia-v89.js).
   let hv = null, zaMna = false;
   if (!actor.mounted && h.map === S.map) {
-    zaMna = !replay && !fighting() && !h.zostan && !asMaster();
+    zaMna = !replay && !fighting() && !h.zostan;
     const stary = replay && !(ChodKonia.stan && ChodKonia.stan.lx === h.x && ChodKonia.stan.ly === h.y);
-    hv = stary ? { x: h.x, y: h.y, dir: h.dir || 'right', klatka: null } : ChodKonia.poz(replay ? S.p.horse : h, entityVisual(actor, 'actor'), zaMna);
+    hv = stary ? { x: h.x, y: h.y, dir: h.dir || 'right', klatka: null } : ChodKonia.poz(replay ? S.p.horse : h, !replay && asMaster() ? entityVisual(S.p, 'squire') : entityVisual(actor, 'actor'), zaMna);
   } else motions.delete('horse');
   const rysujKonia = () => {
     Ludziki.cien(c, hv.x * T + 16, hv.y * T + 27, 16);

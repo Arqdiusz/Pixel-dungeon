@@ -542,6 +542,7 @@ function move(dx, dy) {
     });
     S.p.x = old.x;
     S.p.y = old.y;
+    if (!a.mounted) syncHorse(); // v89: Chaber idzie za giermkiem (chod-konia-v89.js), więc dopiero po jego kroku
   }
   S.steps++;
   addTime(1);
