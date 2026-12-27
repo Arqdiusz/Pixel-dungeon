@@ -156,9 +156,14 @@
 <div><b>${Card38.help(r.tip, r.name)}</b><div class="c39Tags"><span><i>Zasięg</i> ${r.range}</span><span class="${r.short ? 'short' : ''}"><i>Koszt</i> ${r.cost}</span><span><i>Obrażenia</i> ${r.dmg}</span></div>${r.sub ? `<small class="${r.subOff ? 'off' : ''}">${r.sub}</small>` : ''}</div></div>`,
       )
       .join('');
+    // v91: Krwawienie i Brak równowagi (statusy-v91.js) pod stanem postaci.
+    const stany = (window.Statusy91 ? Statusy91.lista(ent) : [])
+      .filter((x) => x.nazwa + '.' !== o.state[1])
+      .map((x) => `<p class="c39State st91 ${x.k}"><i></i><span><b>${esc(x.nazwa)}.</b> ${esc(x.opis)}</span></p>`)
+      .join('');
     return `<div class="c39Head">${shieldSVG(lvl, cls, 40)}<div><h3 class="c39Title">${o.title}</h3><p class="c39Sub">${sub}</p></div></div>
 <div class="c39Bars">${bars}</div>
-<div class="c39Body"><div class="c39Fig">${fig}</div><div class="c39Side"><p class="c39State ${o.state[0]}"><i></i><span><b>${o.state[1]}</b> ${o.state[2]}</span></p>${tiles}</div></div>
+<div class="c39Body"><div class="c39Fig">${fig}</div><div class="c39Side"><p class="c39State ${o.state[0]}"><i></i><span><b>${o.state[1]}</b> ${o.state[2]}</span></p>${stany}${tiles}</div></div>
 <div class="c39List"><span class="c39Kicker">Ataki</span>${rows}</div>`;
   }
   window.Card39 = {

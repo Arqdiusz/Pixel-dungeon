@@ -217,3 +217,15 @@ body.v39 #view #recent:not(:has(.line)){display:none!important}
 html body.v39 #act39 .a39.okazja60{animation:puls60b 1s ease-in-out infinite}
 @keyframes puls60b{50%{filter:brightness(1.25)}}
 @media (prefers-reduced-motion:reduce){html body.v39 #act39 .a39.okazja60{animation:none}}
+
+/* v91: Krwawienie i Brak równowagi (statusy-v91.js): plakietki pod paskami i wiersze na karcie postaci. */
+#stany91{display:flex;flex-wrap:wrap;gap:5px;font-size:12px;margin-top:3px}
+#stany91[hidden]{display:none}
+body.v39 .pl72.st91{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+body.v39 .pl72.st91.krew{color:var(--st91-ui-krew)}
+body.v39 .pl72.st91.rownowaga{color:var(--st91-ui-rownowaga)}
+.st91 i{width:8px;height:8px;flex:none;display:inline-block;box-shadow:0 0 0 1.5px var(--k-1a120c-sh)}
+.st91.krew i{background:var(--st91-krew);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.st91.rownowaga i{background:var(--st91-rownowaga);transform:skewY(-20deg)}
+.c39State.st91 b{color:var(--st91-ui-krew)}
+.c39State.st91.rownowaga b{color:var(--st91-ui-rownowaga)}

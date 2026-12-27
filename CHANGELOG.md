@@ -5,6 +5,20 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v91.0 — Krwawienie i brak równowagi w walce ✅
+
+**Data:** 2026-12-27
+
+- **Krwawienie:** −2 życia na początku każdej z 3 kolejnych rund. Nowa rana odnawia licznik, rany się nie sumują. Bohatera krwawienie nie zabija (zostaje 1 życia), wróg może się wykrwawić. Mija po walce albo po opatrunku.
+  - Rani wróg ciosem specjalnym tnącym, kłutym albo kłami (Szarpnięcie, Doskok, Ciężkie cięcie, Dźgnięcie, Cięcie z doskoku, Pchnięcie rohatyną, Żołnierskie cięcie, Topór z góry), a giermek Mocnym ciosem (pieszo).
+- **Brak równowagi** (zamiast „Oszołomiony”): bohater w następnej rundzie ma o 1 pole ruchu mniej i nie paruje ani nie robi uniku (obrona dalej zmniejsza obrażenia o połowę). Wróg bez równowagi, np. po szarży, pomija najbliższą odpowiedź (jak dotąd).
+  - Zbija z nóg cios specjalny obuchowy albo napór: Mocny cios, Mocne pchnięcie, Miażdżący cios, Cios łapą, Zamach kijem, Kamień w skroń, Rąbnięcie, Młócka, Taranowanie, Zamach pobijakiem, Szarża dzika.
+- Stan wchodzi, gdy cios specjalny trafi i zada obrażenia; parowanie i unik go zatrzymują. W prologu nowe stany nie spadają na bohatera (krwawienie Dobromira po Basiorze działa po staremu, ale widać je tak samo).
+- **Gdzie widać:** plakietki pod paskami (z opisem po dotknięciu), ikonki nad postaciami na planszy (kropla krwi, przekrzywiona waga), kolor kropki w rzędzie wrogów, wiersze na karcie bohatera i wroga, sekcja Efekty w oknie Postać. Opis ciosu specjalnego wroga mówi, co nakłada.
+- Pliki: `statusy-v91.js` (nowy), `ui-v39.js`, `cards-v38.js`, `enemycard-v38.js`, `prolog-v60.js` (opatrunek zatrzymuje też nowe krwawienie), `theme.css` (`--st91-*`), `ui-v39.css`.
+
+---
+
 ## v90.1 — Plansze prologu z obrazami, konie w szeregu za giermkiem ✅
 
 **Data:** 2026-12-27

@@ -310,13 +310,14 @@
   const podpowiedz = (t) => log(t, 'scene');
   function opatrz(it) {
     const a = hero();
-    if (!krwawi(a)) return 'Nikt tu nie krwawi. Zachowaj płótno na później.';
+    const krew91 = !!(window.Statusy91 && Statusy91.aktywny(a, 'krew')); // v91: krwawienie z walki
+    if (!krwawi(a) && !krew91) return 'Nikt tu nie krwawi. Zachowaj płótno na później.';
     const w = I.whereIs ? I.whereIs(it) : (S.p.juki || []).includes(it) ? 'juki' : 'bag';
     if (w === 'juki') { const why = I.jukiAccess(); if (why) return why; }
     return I.inTurn(() => {
       const list = w === 'juki' ? S.p.juki : S.p.bag;
       list.splice(list.indexOf(it), 1);
-      a.effects = (a.effects || []).filter((e) => !e.krwawi60);
+      a.effects = (a.effects || []).filter((e) => !e.krwawi60 && e.st91 !== 'krew');
       a.hp = Math.min(total('hp', a), a.hp + OPATRUNEK_HP);
       a.sta = Math.min(total('sta', a), a.sta + OPATRUNEK_STA); // v89: chwila oddechu
       if (a === S.master) {

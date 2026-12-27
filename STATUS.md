@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v90.1)
+## Status (v91.0)
+v91.0 (`statusy-v91.js`): stany w walce Krwawienie (−2 HP przez 3 rundy, od cięć i kłów wroga oraz Mocnego ciosu giermka) i Brak równowagi (zamiast „Oszołomiony”: −1 pole ruchu, bez parowania i uniku na rundę; wróg pomija odpowiedź). Widać je na plakietkach, planszy, kartach i w Efektach. Do zrobienia: próba balansu w grze, opatrunki do kupienia po prologu.
 v90.1 (`samouczek-v89.js`, `chod-konia-v89.js`, `render-1.js`, `story.js`): trzy plansze z obrazami, w prologu konie w szeregu za giermkiem, kółko celu omija wóz kupca, zbolała mina kupca.
 v90.0 (`mikstury-v53.js`): życie i staminę leczą tylko flaszki przy pasie (3/4/5 łyków), trudniejsza wygrana walka dolewa po łyku. Do zrobienia: próba balansu w grze, wywary z bonusami (do ustalenia), mistrzowskie flaszki w grodzie.
 v89.1 (`drobne-v90.js`, `tools/grafiki.py`, `design/ikony-drobne/`): drobne przedmioty (materiały, jadło, mikstury, rzeczy z zadań) mają ikony z arkusza Gemini. Do zrobienia: surowa skóra zamiast zwiniętej; mosiądz i stal nie wchodzą w żadne ulepszenie, derka nie ma działania.
@@ -86,6 +87,7 @@ Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, 
 Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/POMYSLY.md`.
 
 **Do oceny przez Arka (na telefonie)**
+- Stany w walce (v91.0): czy liczby krwawienia i braku równowagi pasują, czy ikonki nad postaciami są czytelne.
 - Sterowanie (v86.0): wielkość przycisków i wygoda kciuków, w pionie i w poziomie. Do ustalenia: co robi duży przycisk, gdy nic nie ma obok (teraz „czekaj”), docelowa grafika potów, co jeszcze na belkę.
 - Walka (v77.0): domyślne przybliżenie 8 pól, tempo Zwykłe, liczby Proste.
 - Zadania z v72–v78: trudność walk i nagrody.
