@@ -573,7 +573,7 @@
       busy = false;
       if (b.dataset.a === 'pchnij') {
         z.sta -= koszt;
-        const hit = cel.slaby89 ? { hit: true } : rollHit(z, cel), s = total('str', z), d = hit.hit ? rng(s, s + 2) : 0;
+        const hit = cel.slaby89 ? { hit: true } : rollHit(z, cel), d = hit.hit ? rng(...window.Items40.ciosBroni(z)) : 0;
         cel.hp -= d;
         cel.state = 'alert';
         log('Zbyszko pchnięcie → ' + TYPES[cel.type].name + ': ' + (hit.hit ? d + ' obrażeń' : 'PUDŁO') + '; Koszt: ' + koszt + ' STA', hit.hit ? 'hit' : 'miss');

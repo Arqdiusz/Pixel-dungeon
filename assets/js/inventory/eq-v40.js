@@ -112,8 +112,10 @@
   }
   function statChips(it) {
     const f = I.factor(it),
-      e = I.lockedLvl(it) || asMaster() ? it.stats : I.eff(it);
+      e = I.lockedLvl(it) || asMaster() ? it.stats : I.eff(it),
+      d = I.dmgBroni(it, I.lockedLvl(it) || asMaster() ? null : S.p);
     return (
+      (d ? `<span class="ch40">${d.join('–')} obrażeń</span>` : '') +
       I.STAT_ORDER.filter((k) => it.stats && it.stats[k])
         .map((k) => {
           const v = it.stats[k],
@@ -128,10 +130,10 @@
   function summary(it) {
     if (!it) return '';
     if (it.kind === 'gear') {
-      const e = asMaster() ? it.stats : I.eff(it);
-      const s = I.STAT_ORDER.filter((k) => e[k]).map(
+      const e = asMaster() ? it.stats : I.eff(it), d = I.dmgBroni(it, asMaster() ? null : S.p);
+      const s = (d ? ['obrażenia ' + d.join('–')] : []).concat(I.STAT_ORDER.filter((k) => e[k]).map(
         (k) => sgn(e[k]) + (k === 'parry' ? '%' : '') + ' ' + I.STAT[k],
-      );
+      ));
       return I.KINDNAME[it.slot] + (s.length ? ' · ' + s.join(', ') : '');
     }
     if (it.kind === 'potion')

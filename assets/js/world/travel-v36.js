@@ -557,7 +557,7 @@
     if (href === '#ic-shield') {
       b.onclick = () => defend();
       b.dataset.help =
-        'Obrona [E]\nKończy turę. Po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), po udanym parowaniu 2× (co najmniej 5). Ciosy wroga −50%, szansa na parowanie.';
+        'Obrona [E]\nKończy turę. Po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), po udanym parowaniu 2× (co najmniej 5). Ciosy wroga tracą 40% i 2% za punkt Siły (najwyżej 70%), szansa na parowanie.';
     }
   }
   const info = document.createElement('div');

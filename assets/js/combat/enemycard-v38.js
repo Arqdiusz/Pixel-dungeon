@@ -86,7 +86,7 @@
       state: stateLine(e, t, a, observe),
       tiles: [
         { v: chance(a, e) + '%', label: 'TY → ON', tip: 'Twoja szansa trafienia\nZależy od różnicy poziomów: 90% przy równych, ±4 pkt za każdy poziom różnicy (od 65% do 98%).' },
-        { v: chance(e, a) + '%', label: 'ON → TY', tip: 'Jego szansa trafienia\nTa sama zasada co u Ciebie.\nObrona zmniejsza jego obrażenia o połowę i daje szansę na parowanie.' },
+        { v: chance(e, a) + '%', label: 'ON → TY', tip: 'Jego szansa trafienia\nTa sama zasada co u Ciebie.\nObrona zmniejsza jego obrażenia o ' + zastaw(a) + '% i daje szansę na parowanie.' },
         { v: fields(t.range), label: 'ZASIĘG', tip: 'Zasięg\nNa ile pól po prostej sięga jego atak.\nOdejście z zasięgu prowokuje reakcję.' },
         { v: Math.round((e.armor || 0) * 100) + '%', label: 'PANCERZ', tip: 'Pancerz\nO tyle procent zmniejsza obrażenia od Twoich ciosów.' }
       ],

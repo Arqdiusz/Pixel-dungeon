@@ -55,7 +55,7 @@ ${tags ? `<div class="gcTags">${tags}</div>` : ''}
     const n = Math.floor(a.sta / c0);
 
     let state;
-    if (a.guard) state = ['guard', 'Obrona.', 'Ciosy wroga zadają 50% obrażeń, parowanie ' + parryChance(a) + '%.'];
+    if (a.guard) state = ['guard', 'Obrona.', 'Ciosy wroga tracą ' + zastaw(a) + '% obrażeń, parowanie ' + parryChance(a) + '%.'];
     else if (a.counter) state = ['good', 'Kontra gotowa.', 'Po udanym parowaniu następny zwykły atak +' + kontraProc(a) + '%.'];
     else if (a.sta < c0) state = ['tired', 'Zmęczony.', 'Za mało staminy na atak — użyj obrony (+' + (window.defenseSta40 ? defenseSta40(false) : 4) + ' STA po turze).'];
     else state = ['calm', combat ? 'Twoja tura.' : 'Gotowy.', (combat ? 'Ruch ' + S.combat.movesUsed + '/' + (S.combat.moveAllowance36 ?? (a.mounted ? 2 : 1)) + '. ' : '') + 'Stamina starcza na ' + n + ' ' + plural(n, 'zwykły atak', 'zwykłe ataki', 'zwykłych ataków') + '.'];
@@ -68,7 +68,7 @@ ${tags ? `<div class="gcTags">${tags}</div>` : ''}
     if (h) bars.push({ label: 'Chaber', v: h.power, max: h.maxPower, col: '#5f9aa0', tip: 'Energia Chabra\nZużywana w siodle: cios z siodła 4 energii, każda tura w siodle 1 energii, podróż 1 energii co kilka pól.' });
 
     const tiles = [
-      { v: total('str'), label: 'SIŁA', tip: 'Siła\nPodstawa obrażeń: zwykły atak to Siła do Siła+' + (master ? 6 : 2) + '.' },
+      { v: total('str'), label: 'SIŁA', tip: master ? 'Siła\nPodstawa obrażeń: zwykły atak to Siła i broń, do +6.' : 'Siła\nCo 2 punkty dają +1 do każdego ciosu. Ciężka broń, zbroja i tarcze wymagają Siły.\nZastaw: w obronie bez parowania ciosy wroga tracą 40% i 2% za punkt Siły (najwyżej 70%), teraz ' + zastaw(a) + '%.' },
       { v: parryChance(a) + '%', label: 'PAROWANIE', tip: 'Parowanie\nSzansa na całkowite odbicie ciosu, gdy się bronisz.\nPo sukcesie zwykły atak +' + kontraProc(a) + '%. Limit 60%.' },
       { v: '+' + total('regen'), label: 'REGEN. STA', tip: 'Regeneracja staminy\nTyle STA odzyskujesz po każdej turze walki.' },
       foe ? { v: chance(a, foe) + '%', label: 'TY → CEL', tip: 'Twoja szansa trafienia w zaznaczony cel (' + TYPES[foe.type].name + ').\n90% przy równych poziomach, ±4 pkt za każdy poziom różnicy (65–98%).' }
@@ -95,7 +95,7 @@ ${tags ? `<div class="gcTags">${tags}</div>` : ''}
         sub: !special ? '🔒 pokaż księgę księdzu' : a.mounted ? 'tylko pieszo' : '', subOff: true,
         tip: 'Zamach\n' + (master ? 'Szeroki cios we wszystkich wrogów wokół Ciebie (8 pól).' : 'Cięcie w 2 pola w linii przed Tobą — trafia każdego, kto tam stoi.') + '\nWykonasz go tylko pieszo.' + (special ? '' : '\nOdblokujesz go, pokazując księgę księdzu.')
       },
-      { dot: 'react', name: 'Obrona', range: '—', cost: '+' + (window.defenseSta40 ? defenseSta40(false) : 4) + ' STA', dmg: '−50%', tip: 'Obrona\nKończy turę. Po turze: +' + (window.defenseSta40 ? defenseSta40(false) : 4) + ' STA (po parowaniu +' + (window.defenseSta40 ? defenseSta40(true) : 5) + '), ciosy wroga zadają 50% obrażeń, szansa na parowanie ' + parryChance(a) + '%.' + (a.mounted ? '\nW siodle Chaber odzyskuje 3 energii.' : '') }
+      { dot: 'react', name: 'Obrona', range: '—', cost: '+' + (window.defenseSta40 ? defenseSta40(false) : 4) + ' STA', dmg: '−' + zastaw(a) + '%', tip: 'Obrona\nKończy turę. Po turze: +' + (window.defenseSta40 ? defenseSta40(false) : 4) + ' STA (po parowaniu +' + (window.defenseSta40 ? defenseSta40(true) : 5) + '), ciosy wroga tracą ' + zastaw(a) + '% obrażeń, szansa na parowanie ' + parryChance(a) + '%.' + (a.mounted ? '\nW siodle Chaber odzyskuje 3 energii.' : '') }
     ];
 
     return {
