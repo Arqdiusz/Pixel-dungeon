@@ -148,6 +148,7 @@ Pliki wrzuć do `design/prolog-plansze/` (PNG albo JPG, najlepiej ok. 960×1280 
 Zmiany Arka z 26.12 (po pierwszej wersji): plansze bez Brunona, „Wypoczęty” 12 godzin, nowe pytania Dobromira, swoboda ruchu z odkrywaniem miejsc i monitem zamiast zamkniętych przejść.
 
 
+- `assets/js/story/przewodnik-v93.js` i `assets/css/przewodnik-v93.css`: podpowiedzi krok po kroku (tablica `LEKCJE`): ramka z poleceniem i mrugające miejsce, w prologu i po nim. Nowa mechanika = nowa lekcja w tej tablicy.
 - `assets/js/story/samouczek-v89.js` i `assets/css/samouczek-v89.css`: plansze, kółko celu, odkryte miejsca i monit, Moc, nowa wataha, obóz, napad o świcie, krótsze sceny.
 - Moc: pole `moc` u Dobromira i giermka, maksimum `Samouczek89.mocMax(a)` (dziś 1). Specjał (atak 3) kosztuje 1 Moc zamiast dawnych 8 punktów „mocy”. Dawny pasek mocy z przedmiotów znika z nagłówka.
 - Pełny odpoczynek: `restAtCamp` (nocleg albo do pełna od 6 h) odnawia Moc obu postaci i nakłada „Wypoczęty” na 12 godzin (`do89`); premia z posiłku przesuwa się o czas snu.

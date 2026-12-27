@@ -5,6 +5,18 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v93.0 — Samouczki krok po kroku z mrugającymi ikonami ✅
+
+**Data:** 2026-12-27
+
+- **Jeden przewodnik w całej grze:** ramka mówi jednym zdaniem, co zrobić, a miejsce, którego trzeba dotknąć, mruga i ma nad sobą strzałkę. Po wykonaniu kroku pojawia się następny. „Dlaczego?” rozwija wyjaśnienie zasady, „Pomiń lekcję” zamyka temat.
+- **21 lekcji:** pierwsze kroki, zamach, ruch Zbyszka, krwawienie i opatrunek, zwykły cios, obóz (gotowanie i sen), obrona, parowanie i okazja, wybór broni i zbroi, ekwipunek, pierwsze zadanie i mapa, jazda konna, zmęczony koń, rozmowa, zbieranie, łup, samodzielna walka, flaszki, brak równowagi, awans, odpoczynek. Każda pojawia się wtedy, gdy jest potrzebna.
+- **Opcje → Samouczki:** Włączone / Wyłączone oraz „Pokaż od nowa”.
+- Dawne paski z radami w prologu i w obozie usunięte; pomoc w menu napisana od nowa. Wybór broni i zbroi w poziomie ma dwie kolumny (karty nachodziły na siebie).
+- Pliki: `przewodnik-v93.js`, `przewodnik-v93.css`, `samouczek-v89.js/.css`, `wybor-v60.js`, `ustawienia.js`, `init-01.js`, `theme.css` (`--prz93-*`), `ui-v40.css`.
+
+---
+
 ## v92.0 — Broń ma własne obrażenia, Siła dokłada połowę ✅
 
 **Data:** 2026-12-27

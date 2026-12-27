@@ -103,7 +103,6 @@
     S.flags.start60 = { bron: w.k, zbroja: z.k };
     $('progressButton').disabled = false;
     log('Bierzesz po zbirach: ' + w.bier + ' i ' + z.bier + '. Oba są cudze, więc działają słabiej, dopóki rzemieślnik ich nie dopasuje.', 'heal');
-    log('Samouczek: w Ekwipunku widzisz, co masz na sobie, co w sakwie, a co w jukach Chabra. Stary miecz i tunika są wśród przedmiotów fabularnych.', 'scene');
     wyb = { weapon: null, armor: null };
     closeDialog();
     save();

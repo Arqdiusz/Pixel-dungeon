@@ -161,7 +161,7 @@
     swit89(d) {
       para(d, 'Środek nocy. Trzask gałęzi. Dwóch ludzi z nożami skrada się do juków.');
       say(d, 'Pan Dobromir', 10, 'Zbóje. Zbyszko, miecz w dłoń!', 'gniew');
-      para(d, 'Sen przerwany: stamina nie zdążyła wrócić, Mocy brak. Pierwsza runda to Obrona [E]: mniej obrażeń, szansa na parowanie, a stamina wraca. Walczycie obaj: najpierw ruch Dobromira, potem Zbyszka.', 'fine');
+      para(d, 'Sen przerwany: Moc nie wróciła, a staminy jest mało. Walczycie obaj, najpierw Dobromir, potem Zbyszko.', 'fine');
       progress('Do broni', zacznijNapad);
     },
     poswicie89(d) {
@@ -332,7 +332,6 @@
     save();
     render();
     if (window.Oboz70) Oboz70.panel('rosol');
-    pasObozu();
   }
   const doSwitu = () => {
     const m = S.minutes % 1440;
@@ -352,7 +351,6 @@
         if (!r && obozWolny() && etapObozu() === 'gotuj') {
           S.prologue.oboz89 = 'spij';
           log('Pan Dobromir: „Starczy. Teraz spać, do świtu.”', 'scene');
-          pasObozu();
         }
         return r;
       };
@@ -405,34 +403,6 @@
     }
     return next(...args);
   });
-  // Podpowiedź w oknie Obóz (nad zakładkami, poza treścią, którą okno przerysowuje).
-  function pasObozu() {
-    const dlg = $('dialog');
-    let p = document.getElementById('pas89oboz');
-    if (!obozWolny() || !dlg.open) { if (p) p.remove(); return; }
-    if (!p) {
-      p = document.createElement('p');
-      p.id = 'pas89oboz';
-      $('dialogTitle').after(p);
-    }
-    p.textContent = etapObozu() === 'gotuj'
-      ? 'Zbyszko gotuje. W jukach starczy na jedną potrawę: wybierz ją w zakładce Gotowanie i ugotuj.'
-      : 'Teraz sen: zakładka Odpoczynek, Nocleg do świtu. Pełny odpoczynek odnawia Moc i daje premię Wypoczęty.';
-  }
-  if (window.Oboz70) {
-    const _p = Oboz70.panel;
-    Oboz70.panel = function (...a) { const r = _p.apply(this, a); pasObozu(); return r; };
-  }
-  Hooks.wrap('panel', function (next, type, ...rest) {
-    const r = next(type, ...rest);
-    if (type === 'camp') pasObozu();
-    else { const p = document.getElementById('pas89oboz'); if (p) p.remove(); }
-    return r;
-  });
-  document.addEventListener('DOMContentLoaded', () => {
-    $('dialog').addEventListener('close', () => { const p = document.getElementById('pas89oboz'); if (p) p.remove(); });
-  });
-
   /* ── 6. Napad w nocy ─────────────────────────────────────────── */
   function wolnePola(c, zakaz) {
     const out = [];
@@ -734,22 +704,7 @@
     return r;
   });
 
-  /* ── Pas podpowiedzi nad planszą i Moc w nagłówku ──────────────── */
-  let pas = null;
-  function tekstPasa() {
-    const p = pr();
-    if (!S || p.done || $('dialog').open || titleActive) return '';
-    if (fighting() && S.map === 'road1' && p.wolves && !p.wolvesWon && !tutorialLock()) {
-      const b = map().enemies.find((e) => e.basior);
-      if (window.Prolog60 && Prolog60.krwawi(S.master)) return 'Krwawienie: −2 HP na rundę. Opatrz ranę: Ekwipunek, Opatrunek w sakwie (kosztuje turę, +8 STA).';
-      if (b) return 'Moc zużyta, zamachu nie powtórzysz. Wróci po pełnym odpoczynku. Basior idzie na ciebie: atakuj [1].';
-    }
-    if (obozWolny()) return etapObozu() === 'gotuj' ? 'Obóz: otwórz Obóz (ognisko) i ugotuj potrawę z juków.' : 'Obóz: Odpoczynek, Nocleg do świtu.';
-    if (napad() && fighting()) return p.swit89 === 'obrona'
-      ? 'Zwiadowca bierze zamach. Użyj Obrony [E]: połowa obrażeń, szansa na parowanie, wraca stamina.'
-      : 'Najpierw ruch Dobromira, potem Zbyszka. Szeroki zamach [3] kosztuje 1 Moc.';
-    return '';
-  }
+  /* ── Moc w nagłówku ──────────────── */
   Hooks.wrap('render', function (next, ...args) {
     const r = next(...args);
     if (!S || titleActive) return r;
@@ -776,11 +731,6 @@
         el.querySelector('span').textContent = 'Moc ' + v + ' / ' + mx;
         el.title = 'Moc\nUmiejętność specjalna kosztuje 1 Moc. Moc wraca tylko po pełnym odpoczynku (Nocleg albo „Do pełna” od 6 godzin).';
       }
-      // Pas podpowiedzi.
-      const t = tekstPasa(), v = $('view');
-      if (!pas && v) { pas = document.createElement('div'); pas.id = 'pas89'; v.append(pas); }
-      if (pas) { pas.hidden = !t || !$('tutorialBanner').hidden; pas.textContent = t; }
-      pasObozu();
       // Pierwsze zadanie giermka.
       if (pr().done && S.quest && !S.quest.discovered && S.flags.wybor60 === 1 && !S.flags.misja89 && !$('dialog').open) {
         S.flags.misja89 = 1;

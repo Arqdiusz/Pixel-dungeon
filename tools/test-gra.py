@@ -233,7 +233,7 @@ def run():
               w.zamach = S.master.moc + ' ' + map().enemies.filter((e) => e.basior && e.ugryzl).length + ' ' + Prolog60.krwawi(S.master);
               S.combat.active = false; map().enemies = []; S.prologue.wolvesWon = true; S.prologue.basior = 'jama'; closeDialog();
               S.scene = { kind: 'wolfVictory', step: 0 }; finishScene();
-              w.oboz = S.prologue.oboz89 + ' ' + $('dialog').open + ' ' + !!document.getElementById('pas89oboz');
+              w.oboz = S.prologue.oboz89 + ' ' + $('dialog').open + ' ' + (Przewodnik93.teraz()?.l.id === 'oboz');
               restAtCamp('nocleg'); w.bezJedzenia = S.prologue.oboz89;
               w.gotuj = Meals44.cook('rosol', 1) + S.prologue.oboz89;
               closeDialog(); restAtCamp('nocleg');
@@ -261,6 +261,33 @@ def run():
                         "gotuj": "spij", "sen": "swit swit89 0 false true", "napad": "2 1 obrona NAPAD!",
                         "wybor": "false true", "pelna": "po 1 true true true", "cel": '{"map":"road3","x":15,"y":10}', "powrot": "false false true", "monit": "road3 Pan DobromirCzas wrócić na trakt i iść do Brzeziny.", "jama": "Jama wilków"},
                 f"Prolog jako samouczek: plansze, Moc, obóz, napad w nocy, odpoczynek do pełna, monit przy bocznym przejściu, Jama wilków ({sam})",
+            )
+
+            # 5a4. Samouczki krok po kroku (przewodnik-v93.js): dla każdego stanu właściwy krok i widoczne miejsce, które mruga
+            prz = frame2.evaluate("""(async () => {
+              const kopia = JSON.stringify(S), w = {}, spij = (ms) => new Promise((r) => setTimeout(r, ms));
+              const krok = async () => { await spij(30); Przewodnik93.odswiez(); const t = Przewodnik93.teraz(); return (t ? t.l.id + ':' + t.kr.k : 'brak') + ' ' + (document.querySelectorAll('#mig93 i').length > 0); };
+              closeDialog(); S.scene = null; busy = false;
+              S.prologue.done = true; S.master.alive = false; S.flags.wybor60 = 1; S.flags.prz93 = { lekcje: {} }; S.quest.discovered = true;
+              S.map = 'road3'; map().enemies = []; map().drops = []; S.combat.active = false; S.p.mounted = false; S.p.x = 8; S.p.y = 14; S.p.hp = total('hp'); S.p.sta = total('sta'); render();
+              w.spokoj = await krok();
+              S.p.points = 1; render(); w.awans = await krok(); panel('character'); w.cecha = await krok();
+              document.querySelector('[data-cecha]').click(); w.potw = await krok(); document.querySelector('[data-potwierdz]').click(); closeDialog(); w.poAwansie = await krok();
+              S.p.sta = 1; render(); w.sen = await krok(); document.querySelector('#prz93 .ok93').click(); w.poSnie = await krok();
+              S.p.sta = total('sta');
+              map().enemies = [enemy('prz1', 0, 11, 14, true)]; startCombat(['prz1'], 'Test'); if (Zasadzka83.koniec) Zasadzka83.koniec(true); busy = false; render();
+              w.tura = await krok(); document.querySelector('#prz93 .ok93').click(); w.dystans = await krok();
+              map().enemies[0].x = 9; render(); w.cios = await krok();
+              S.p.sta = 0; render(); w.oddech = await krok(); S.p.sta = total('sta');
+              S.flags.prz93.lekcje.walka = 1; S.p.hp = 5; render(); w.flaszka = await krok(); document.querySelector('#pas86 .poty86').click(); w.lyk = await krok();
+              Ustawienia.set('samouczki', false); w.wylaczone = await krok(); Ustawienia.set('samouczki', true);
+              S = JSON.parse(kopia); busy = false; render(); return w;
+            })()""")
+            check(
+                prz == {"spokoj": "brak false", "awans": "awans:otworz true", "cecha": "awans:cecha true", "potw": "awans:potw true", "poAwansie": "brak false",
+                        "sen": "moc:sen true", "poSnie": "brak false", "tura": "walka:tura true", "dystans": "walka:podejdz true", "cios": "walka:cios true",
+                        "oddech": "walka:oddech true", "flaszka": "flaszka:pas true", "lyk": "flaszka:lyk true", "wylaczone": "brak false"},
+                f"Samouczki: właściwy krok i mrugające miejsce w każdym stanie, wyłącznik działa ({prz})",
             )
 
             # 5b. Karta Dobromira w prologu i powrót do giermka po jego śmierci (dobromir-v62.js)

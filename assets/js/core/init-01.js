@@ -232,7 +232,7 @@ $('dialog').addEventListener('close', () => {
 const HELP = {
   controls: [
     'Sterowanie',
-    'Przytrzymaj D-pad albo WASD/strzałki, aby podróżować. Przeciągnij planszę, aby się rozejrzeć.\n1 — zwykły atak. 2 — ciężki pieszo lub szarża w siodle. 3 — piesza umiejętność specjalna. E — obrona/obóz. R — wsiądź/zsiądź. F — rozmowa. M — mapa. Z — cofanie w walce. Tab — wybór celu.\nPrzytrzymanie ikony pokazuje opis. Dialogi: 1/2/3 wybierają odpowiedź, Enter przechodzi dalej.',
+    'Ruch: przytrzymaj strzałkę albo przeciągnij romb pośrodku krzyżaka. Na klawiaturze strzałki albo WASD.\nDuży przycisk robi to, co teraz ma sens: rozmowa, zbieranie, cios albo krok. Gdy nic nie ma obok, czekasz.\nPrzytrzymaj dowolną ikonę, a zobaczysz jej opis. Przycisk Cofnij wraca o jeden ruch, najwyżej pięć razy.\nKlawisze: 1 zwykły cios, 2 mocny cios albo szarża, 3 zamach, E obrona lub obóz, R wsiądź i zsiądź, F rozmowa, I ekwipunek, M mapa, Tab następny wróg. W rozmowie 1, 2, 3 wybiera odpowiedź, Enter przechodzi dalej.\nLekcje krok po kroku włączysz od nowa w Opcjach, w sekcji Samouczki.',
   ],
   mounted: [
     'Walka konna',
