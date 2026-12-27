@@ -301,6 +301,14 @@ Rysowanie mapy (`draw`, `fog32`) bierze rozmiar z `VW()`/`VH()` (core.js) = rozm
 | Koncentracja, unik, odpowiedź po parowaniu (`koncentracja`, `unikChance`, `kontraProc`, `parryChance`) | `assets/js/combat/combat.js` |
 | Baza cechy bez rzeczy, regeneracja z Koncentracji (`bazaCechy`) | `assets/js/core/core.js` |
 
+## Umiejętności i biegłość broni (v95)
+
+| Co | Gdzie |
+|---|---|
+| Zakładka, karty, szuflada, romb nowego poziomu (`Umiej95.pokaz`, `szczegoly`, `awans`) | `assets/js/inventory/umiejetnosci-v95.js` |
+| Rodziny broni, progi, limit na walkę, premie (`Bieglosc95`) | `assets/js/combat/bieglosc-v95.js` |
+| Miejsca, które ją wołają (`attack`, `applyEnemyStrike`, `parryChance`, `attackCost`) | `assets/js/combat/combat.js` |
+
 ## Materiały i wędrowne bandy (v66)
 
 | Co | Gdzie |

@@ -60,13 +60,18 @@
   function gainForage(n) {
     const b = flvl();
     fs().xp += n;
-    if (flvl() > b)
+    if (flvl() > b) {
       log('Zbieractwo: poziom ' + flvl() + '. Trujaki rzadziej trafiają do koszyka.', 'heal');
+      Umiej95.awans('zbier');
+    }
   }
   function gainHunt(n) {
     const b = hlvl();
     hs().xp += n;
-    if (hlvl() > b) log('Polowanie: poziom ' + hlvl() + '.', 'heal');
+    if (hlvl() > b) {
+      log('Polowanie: poziom ' + hlvl() + '.', 'heal');
+      Umiej95.awans('poluj');
+    }
   }
 
   /* ── Rozmieszczenie punktów ────────────────────────────────────── */
@@ -1712,6 +1717,7 @@
   })();
 
   window.Forage43 = {
+    XPL,
     fs,
     hs,
     flvl,

@@ -43,14 +43,15 @@
   /* ── Zakładki postaci ─────────────────────────────────────────── */
   const TABS = [
     ['character', 'Postać', 'person'],
+    ['skills', 'Umiejętności', 'strong'],
     ['gear', 'Ekwipunek', 'bag'],
     ['horse', 'Koń', 'horse'],
   ];
   function tabs(d, cur) {
-    const nav = el('nav', 'tabs40');
+    const nav = el('nav', 'tabs40 cztery95');
     nav.setAttribute('aria-label', 'Zakładki postaci');
     for (const [k, l, ic] of TABS) {
-      const b = el('button', k === cur ? 'on' : '', icon(ic) + '<span>' + l + '</span>');
+      const b = el('button', k === cur ? 'on' : '', icon(ic) + '<span>' + l + '</span>' + (k === 'skills' && k !== cur && Umiej95.saNowe() ? '<em role="img" aria-label="nowy poziom"></em>' : ''));
       if (k === cur) b.setAttribute('aria-current', 'page');
       b.onclick = () => panel(k);
       nav.append(b);
@@ -630,7 +631,7 @@
     }
     const pi = parryItems(a),
       pe = sum(pi);
-    t += `<tr><th>Parowanie</th><td>${a.parryBase + 3 * koncentracja(a)}%</td><td class="${pe ? 'up' : ''}">${pe ? sgn(pe) + '%' : '—'}</td><td>—</td><td><b>${parryChance(a)}%</b></td></tr>`;
+    t += `<tr><th>Parowanie</th><td>${a.parryBase + 3 * koncentracja(a) + Bieglosc95.parowanie(a)}%</td><td class="${pe ? 'up' : ''}">${pe ? sgn(pe) + '%' : '—'}</td><td>—</td><td><b>${parryChance(a)}%</b></td></tr>`;
     if (koncentracja(a)) {
       const u = unikChance(a),
         k = koncentracja(a);
@@ -662,14 +663,19 @@
         },
       ]);
     }
-    const ls = (S.prologue && S.prologue.choices) || [];
-    if (ls.length && !asMaster())
-      d.insertAdjacentHTML(
-        'beforeend',
-        `<section class="sec40">${Okno74.naglowek('star', 'Lekcje mistrza')}<ul class="list40">${ls.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`,
-      );
     d.insertAdjacentHTML('beforeend', t);
     for (const k of d.children) if (!k.matches('.ok-bo,.ok-poz,.tabs40')) k.dataset.kol = 'p';
+    restoreScroll();
+    scheduleScroll();
+  }
+
+  /* ── Umiejętności ─────────────────────────────────────────────── */
+  // Treść: umiejetnosci-v95.js. Widok 'character', bo wygląd okna jest ten sam co w Postaci.
+  function skillsPanel40() {
+    const d = open('Umiejętności', 'character');
+    if (!d) return;
+    tabs(d, 'skills');
+    Umiej95.pokaz(d);
     restoreScroll();
     scheduleScroll();
   }
@@ -699,6 +705,7 @@
     }
     if (type === 'gear') return gearPanel();
     if (type === 'character') return characterPanel40();
+    if (type === 'skills') return skillsPanel40();
     if (type === 'horse') return horsePanel40();
     if (type === 'camp') return Oboz70.panel();
     return _panel(type, opt);

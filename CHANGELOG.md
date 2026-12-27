@@ -5,6 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v95.0 — Umiejętności i biegłość broni ✅
+
+**Data:** 2026-12-27
+
+- **Nowa zakładka „Umiejętności”** w oknie postaci (Postać, Umiejętności, Ekwipunek, Koń). Zbieractwo i Polowanie pokazują poziom, wprawę, co dają teraz i co da następny poziom; Gotowanie pokazuje przepisy i działający posiłek. Dotknięcie karty otwiera szufladę ze wszystkimi poziomami i tym, skąd bierze się wprawa.
+- **Biegłość broni:** pięć rodzin (krótka, miecze, topory, obuchowa, drzewcowa). Celny cios daje 1 punkt, parowanie 2, najwyżej 12 z jednej walki. Poziomy przy 20, 60, 120, 200 i 300 punktach. Każdy daje +2% parowania tą bronią, od 2. poziomu Mocny cios jest tańszy o 1 STA, od 4. o 2. Poziom 5 to riposta: zwykły cios pieszo zaraz po parowaniu nic nie kosztuje.
+- Ataki i dawne „Lekcje mistrza” (teraz „Nauki Dobromira”) przeszły z Postaci do Umiejętności. W prologu zakładka pokazuje tylko ataki Dobromira.
+- Złoty romb przy zakładce i plakietka na karcie, gdy umiejętność wzrośnie; przy pierwszym razie krótka lekcja.
+- Stare zapisy działają bez zmian, biegłość zaczyna się od zera.
+- Pliki: `bieglosc-v95.js`, `umiejetnosci-v95.js`, `umiejetnosci-v95.css`, `combat.js`, `eq-v40.js`, `okno-v74.js`, `forage-v43.js`, `przewodnik-v93.js`. Projekt: `design/UMIEJETNOSCI.md`.
+
+---
+
 ## v93.0 — Samouczki krok po kroku z mrugającymi ikonami ✅
 
 **Data:** 2026-12-27

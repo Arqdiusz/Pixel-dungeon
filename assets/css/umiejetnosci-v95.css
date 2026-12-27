@@ -1,0 +1,66 @@
+/* umiejetnosci-v95.css — zakładka Umiejętności (umiejetnosci-v95.js) i cztery zakładki okna postaci.
+ * Kolory tylko ze zmiennych theme.css. Ładowany po okno-v74.css. */
+/* Cztery zakładki w oknie postaci. Klasa .cztery95, żeby nie ruszać zakładek obozu i mapy. */
+body.v40 #dialog.ok74 .tabs40.cztery95{grid-template-columns:auto auto auto auto;justify-content:space-between;gap:0}
+body.v40 dialog#dialog.ok74 .tabs40.cztery95 button{position:relative;padding:6px 3px!important;font-size:13.5px!important;letter-spacing:0!important}
+body.v40 dialog#dialog.ok74 .tabs40.cztery95 button.on{font-size:16px!important}
+html.poziom body.v40 #dialog.ok74 .tabs40.cztery95{justify-content:space-around}
+html.poziom body.v40 dialog#dialog.ok74 .tabs40.cztery95 button{font-size:15px!important}
+html.poziom body.v40 dialog#dialog.ok74 .tabs40.cztery95 button.on{font-size:19px!important}
+.cztery95 em{position:absolute;top:3px;right:-3px;width:7px;height:7px;transform:rotate(45deg);background:var(--zk-ln);box-shadow:0 0 6px var(--zk-ln)}
+.um-sek,.um-na{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:16px}
+.um-sek .ok-h,.um-na .ok-h{margin-bottom:0!important}
+.um-op{margin:0!important;font:500 14.5px/1.35 'Alegreya Sans',sans-serif!important;color:var(--zk-mut)!important}
+/* Romby poziomu i plakietka */
+.um-ro{display:inline-flex;gap:5px;align-items:center;flex:none;margin-left:auto;padding:0 2px}
+.um-ro i{width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--zk-ln)}
+.um-ro i.on{background:var(--zk-ln)}
+.um-nowe{font:700 12px/1.5 'Alegreya Sans',sans-serif;padding:0 6px;background:var(--zk-ln);color:var(--zk-pan);white-space:nowrap}
+html.poziom .um-nowe span{display:none}
+/* Karta umiejętności */
+body.v40 #dialog .um-k{display:flex!important;gap:10px;align-items:flex-start;width:100%;min-height:58px;margin:0;padding:9px 10px!important;text-align:left;white-space:normal;color:var(--zk-tx)!important;background:color-mix(in srgb,var(--zk-pan3) 50%,transparent)!important;border:1px solid var(--zk-ln2)!important;border-radius:0!important;box-shadow:none!important;clip-path:none}
+.um-ic{flex:none;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--zk-ln2);color:var(--zk-ic)}
+.um-ic .ok-i{width:24px;height:24px}
+.um-t{flex:1;min-width:0;display:grid;gap:4px}
+.um-g{display:flex;align-items:center;gap:8px;min-height:22px}
+.um-g b{font:600 16px/1.2 'Cinzel',serif;color:var(--zk-tx)}
+.um-g small{margin-left:auto;font:600 14px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.um-p{font:500 14.5px/1.3 'Alegreya Sans',sans-serif;color:var(--zk-tx)}
+.um-p i{font-style:normal;font-weight:700;color:var(--zk-mut)}
+.um-dal,.um-k.zab .um-p{color:var(--zk-mut)}
+.um-k.zab .um-ic,.um-k.zab .um-g b{opacity:.6}
+.um-kl{width:17px;height:17px;margin-left:auto;color:var(--zk-mut)}
+.um-xp{display:flex;align-items:center;gap:9px}
+.um-xp .ok-pa{flex:1}
+.um-xp b{font:600 14px 'Cinzel',serif;color:var(--zk-tx)}.um-xp small{font-size:12.5px;color:var(--zk-mut)}
+.um-pr{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
+.um-pr>span{display:flex;align-items:center;gap:5px;font:500 14px 'Alegreya Sans',sans-serif;color:var(--zk-tx)}
+.um-pr .ok-i{width:13px;height:13px;color:var(--zk-ln)}
+.um-pr .nie{color:var(--zk-mut)}
+/* Pozostałe rodziny broni */
+.um-li{display:grid}
+body.v40 #dialog .um-w{display:flex!important;align-items:center;gap:11px;width:100%;min-height:48px;margin:0;padding:4px 10px!important;text-align:left;color:var(--zk-ic)!important;background:none!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--zk-ln2) 45%,transparent)!important;border-radius:0!important;box-shadow:none!important}
+.um-w .ok-i{width:22px;height:22px}
+.um-w>span:not(.um-ro){min-width:0}
+.um-w b{display:block;font:600 15px/1.2 'Cinzel',serif;color:var(--zk-tx)}
+.um-w small{display:block;font:500 13px/1.2 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+body.v40 #dialog :is(.um-k,.um-w):focus-visible{outline:2px solid var(--zk-ln)!important;outline-offset:1px}
+.um-na ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.um-na li{display:flex;justify-content:space-between;gap:12px;font:500 15px/1.3 'Alegreya Sans',sans-serif;color:var(--zk-tx)}
+.um-na li span{color:var(--zk-mut);text-align:right}
+/* Szuflada */
+.um-sz .c39Title{font-size:21px!important;margin:0 52px 6px 0!important}
+.um-st{display:flex;align-items:center;gap:10px;margin:0 0 8px!important}
+.um-st .um-ro{margin:0}
+.um-st b{font:600 16px 'Cinzel',serif;color:var(--zk-tx)}
+.um-st small{margin-left:auto;font:500 14px 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.um-lv{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:2px}
+.um-lv li{display:flex;gap:10px;align-items:baseline;padding:5px 8px;font:500 14.5px/1.3 'Alegreya Sans',sans-serif;color:var(--zk-mut)}
+.um-lv li>b{flex:none;width:12px;font:600 14px 'Cinzel',serif}
+.um-lv .ok-i{align-self:center;width:14px;height:14px;color:var(--zk-ln)}
+.um-lv small{display:block;font-size:13.5px;color:var(--zk-mut)}
+.um-lv :is(.jest,.teraz){color:var(--zk-tx)}
+.um-lv .teraz{background:color-mix(in srgb,var(--zk-ln) 18%,transparent)}
+.um-sk{margin:0 0 10px;display:grid;gap:4px}
+.um-sk div{display:flex;justify-content:space-between;gap:12px;font:500 14.5px/1.3 'Alegreya Sans',sans-serif}
+.um-sk dt{color:var(--zk-mut)}.um-sk dd{margin:0;font-weight:700;color:var(--zk-tx)}
