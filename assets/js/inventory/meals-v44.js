@@ -166,7 +166,7 @@
   function cookWhy(id) {
     const r = R[id];
     if (fighting()) return 'Nie w trakcie walki.';
-    if (asMaster()) return 'Gotuje giermek.';
+    if (asMaster() && !(window.Samouczek89 && Samouczek89.obozWolny())) return 'Gotuje giermek.'; // v89: obóz w prologu, gotuje Zbyszko
     if (!zna(id)) return 'Nie znasz przepisu. Nauczy Cię ' + WHO[r.from] + '.';
     if (id === 'strawa') { if (Object.values(sklad(id)).reduce((a, b) => a + b, 0) < 3) return 'Potrzebujesz trzech dowolnych składników.'; }
     else if (!have(r.needs)) return 'Brakuje składników' + (I.horseNear() ? '.' : ' (juki są przy Chabrze).');

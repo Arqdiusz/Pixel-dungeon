@@ -1,5 +1,5 @@
 'use strict';
-/* v41: wieś Brzeziny — budynki z generatora, stopa i okap, życie w tle. Źródło: projekt „Brzeziny — projekt wsi”.
+/* v41: wieś Brzezina — budynki z generatora, stopa i okap, życie w tle. Źródło: projekt „Brzezina — projekt wsi”.
  * v58: nowy układ ze szkicu E0 (wyspa w pustce, mapa tekstowa) i styl B: teren pikselem 4 px, domy w rzucie ¾ z kreską, ciepły filtr.
  *      Kolory jak dotąd w tym pliku (grafika świata nie zmienia się z motywem). Stare zapisy: postacie i rzeczy przenosi V.przenies. */
 (function(){

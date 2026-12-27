@@ -265,7 +265,7 @@ function maluj(M, plan) {
 const PLAN = {
   road1: { tekst: MAPY.plansza1, name: 'Wilczy trakt', exits: [{ x: 54, y: 14, to: 'road3', tx: 2, ty: 14, label: 'Kamienny zakręt' }],
     start: { x: 3, y: 18 }, wolne: (x, y) => x <= 4 && y >= 16 && y <= 20 },
-  road3: { tekst: MAPY.plansza2, name: 'Kamienny zakręt', exits: [{ x: 1, y: 14, to: 'road1', tx: 53, ty: 14, label: 'Wilczy trakt' }, { x: 46, y: 18, to: 'village', tx: 2, ty: 23, label: 'Brzeziny' }, { x: 20, y: 1, to: 'forest', tx: 16, ty: 45, label: 'Las zbójców' }],
+  road3: { tekst: MAPY.plansza2, name: 'Kamienny zakręt', exits: [{ x: 1, y: 14, to: 'road1', tx: 53, ty: 14, label: 'Wilczy trakt' }, { x: 46, y: 18, to: 'village', tx: 2, ty: 23, label: 'Brzezina' }, { x: 20, y: 1, to: 'forest', tx: 16, ty: 45, label: 'Las zbójców' }],
     start: { x: 3, y: 14 }, wolne: () => false }
 };
 const CACHE = {};

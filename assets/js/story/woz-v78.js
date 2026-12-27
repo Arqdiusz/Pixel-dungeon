@@ -2,7 +2,7 @@
 /* woz-v78.js — „Wóz Wojciecha” (M6, design/MISJE-WSI.md, sekcja 6): naprawa wozu z prologu na Wilczym trakcie.
  * Oś kuje Gniewosz (2 żelaza), koło robi Jakub (za darmo, gdy ma od gracza robotę, inaczej 10 monet), a po bójce z nim Gniewosz
  * (2 żelaza, 10 monet, dwa dni). Przy wozie czekają dwa wilki Basiora. Po naprawie wóz znika z traktu (mapa road1 maluje się
- * od nowa bez wraku) i stoi w Brzezinach przy kramie, a Wojciech ma większy zapas materiałów.
+ * od nowa bez wraku) i stoi w Brzezinie przy kramie, a Wojciech ma większy zapas materiałów.
  * Zapłata: pełna → ceny u Wojciecha wyższe o 10%, same trzewiki → niższe o 10% (Prolog60.cena pyta Woz78.ceny()).
  * Stan: S.flags.woz78 = null → 'czesci' → 'woz' → 'naprawa' → 'koniec'; S.flags.zaplata78 = 'pelna' | 'trzewiki'; S.misje78.koloOd. */
 (() => {
@@ -87,7 +87,7 @@
     const o = M.okno(n);
     if (S.flags.kupiec60 === 1) {
       o.m('Pamiętasz mój wóz? Postawiliście go na koła. Pozbierałem skrzynie, załatałem płótno, ruszyłem i po dziesięciu krokach pękła oś. Wóz znowu na boku.');
-      o.m('Leży tam do dziś, za mostkiem. Do Brzezin doszedłem pieszo i handluję tym, co uniosłem na plecach.');
+      o.m('Leży tam do dziś, za mostkiem. Do Brzeziny doszedłem pieszo i handluję tym, co uniosłem na plecach.');
     } else if (S.flags.kupiec60 === undefined) {
       o.m('Mój wóz leży na Wilczym trakcie, za mostkiem. Zbóje przewrócili go i obrali do czysta. Oś pęknięta, jedno koło w drzazgach.');
       o.m('Handluję tu tym, co uniosłem na plecach. Reszta moknie w rowie.');
@@ -130,7 +130,7 @@
     const o = M.okno(n);
     o.m(jaka === 'pelna' ? 'Umowa to umowa. Ale po tylu stratach u mnie teraz wszystko o grosz droższe, także dla ciebie.' : 'Naprawdę? Giermku, jesteś lepszym człowiekiem, niż myślałem. U mnie zawsze kupisz taniej.');
     o.m('Buty bierz. Nosił je goniec, który nigdy się nie spóźnił. No, raz. Dlatego są na sprzedaż.');
-    o.koniec('Wracaj do Brzezin');
+    o.koniec('Wracaj do Brzeziny');
     M.usunNpc('road1', 'wojciech60');
   }
   function naprawa(n) {
@@ -242,7 +242,7 @@
       czesci: { t: czesci, wpis: 'Wóz z Wilczego traktu wciąż leży za mostkiem. Kupiec Wojciech prosi o pomoc w naprawie.', znak: 'village' },
       woz: { t: 'Jedź na Wilczy trakt, za mostek. Przy wozie kręcą się wilki.', wpis: 'Masz oś i koło.', znak: 'road1', cel: CEL },
       naprawa: { t: 'Pomóż Wojciechowi naprawić wóz na Wilczym trakcie.', wpis: 'Wilki przy wozie pokonane.', znak: 'road1', cel: CEL },
-      koniec: { t: (st) => 'Wóz stoi w Brzezinach. ' + (st.flags.zaplata78 === 'pelna' ? 'Wojciech zapłacił w całości, ale sprzedaje drożej.' : 'Wojciech sprzedaje Ci taniej.'), wpis: 'Wóz Wojciecha znowu jeździ.', koniec: true },
+      koniec: { t: (st) => 'Wóz stoi w Brzezinie. ' + (st.flags.zaplata78 === 'pelna' ? 'Wojciech zapłacił w całości, ale sprzedaje drożej.' : 'Wojciech sprzedaje Ci taniej.'), wpis: 'Wóz Wojciecha znowu jeździ.', koniec: true },
     },
   };
   Exp67.KAMIENIE.push(['woz78', 60, 'wóz Wojciecha', (st) => st.flags.woz78 === 'koniec']);

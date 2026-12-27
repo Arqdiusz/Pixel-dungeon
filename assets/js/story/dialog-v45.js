@@ -104,6 +104,8 @@
       const back = el('button', 'cv45back', '‹ Wstecz'); back.disabled = cv.i === 0; back.onclick = () => step(-1);
       const cnt = el('span', 'cv45cnt', n > 1 ? (cv.i + 1) + ' / ' + n : '');
       nav.append(back, cnt);
+      // v89: „Pomiń” przeskakuje do ostatniej kwestii (wyboru albo przycisku dalej).
+      if (!last && n - cv.i > 2) { const sk = el('button', 'cv45skip', 'Pomiń »'); sk.onclick = () => { cv.i = n - 1; show(); }; nav.append(sk); }
       if (!(last && f && f.kind === 'choices')) {
         const nx = el('button', 'cv45next p', last ? (f && f.kind === 'progress' ? f.t + ' →' : 'Zamknij') : 'Dalej ›');
         nx.onclick = () => step(1); nav.append(nx);

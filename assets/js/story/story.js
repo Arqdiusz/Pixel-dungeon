@@ -135,7 +135,7 @@ function resumeScene() {
       d = open(
         {
           intro: 'Mistrz i uczeń',
-          skip: 'Start w Brzezinach',
+          skip: 'Start w Brzezinie',
           traveller: 'Wóz na poboczu',
           wolfAmbush: 'Lekcja walki pieszej',
           wolfVictory: 'Po walce',
@@ -151,20 +151,14 @@ function resumeScene() {
     if (sc.kind === 'intro' || sc.kind === 'skip') {
       if (sc.step === 0) {
         if (sc.kind === 'intro') {
-          say(d, 'Giermek', -1, 'Panie, trzeci tydzień w drodze. Dokąd my właściwie jedziemy?');
-          say(d, 'Pan Dobromir', 10, 'Przed siebie. Na razie ci wystarczy.');
-          say(
-            d,
-            'Pan Dobromir',
-            10,
-            'Znowu zostajesz w tyle. Co cię bardziej męczy: droga czy tobół?', 'kpina',
-          );
-          say(d, 'Giermek', -1, 'To ten juczny, panie. Pod tobołami ledwo nogami przebiera. Nie to co rumak.');
-          say(d, 'Pan Dobromir', 10, 'Na rumaka mnie nie stać. Chaber swoje lata ma, ale to stary, poczciwy koń bojowy. W boju jeszcze mnie nie zawiódł.');
+          // v89: krótko (design/PROLOG-SAMOUCZEK.md, scena 1)
+          say(d, 'Zbyszko', -1, 'Panie, po co nam właściwie ta Brzezina?');
+          say(d, 'Pan Dobromir', 10, 'Zobaczysz, jak dojedziemy. Na razie ci wystarczy.');
+          say(d, 'Pan Dobromir', 10, 'Trzy tygodnie pytasz o to samo. Powiedz lepiej, co zapamiętałeś z moich nauk. Co ważniejsze w marszu?', 'kpina');
         } else
           para(
             d,
-            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, sztylet, hełm i zbroja jadą w jukach. Tarczę zabrał Brunon, kiedy uciekał ranny. Juczny koń spłoszył się w walce i uciekł ze wszystkimi zapasami. Docierasz do Brzezin. Przydziel dwie lekcje.',
+            'Mistrz zginął z ręki Brunona Żelaznego. Przed śmiercią wyznał, że jechał odnaleźć swoje dzieci. Ich imiona są w księdze, której nie umiesz przeczytać. Pochowałeś go pod starym dębem. Jego miecz, sztylet, hełm i zbroja jadą w jukach. Tarczę zabrał Brunon, kiedy uciekał ranny. Juczny koń spłoszył się w walce i uciekł ze wszystkimi zapasami. Docierasz do Brzeziny. Przydziel dwie lekcje.',
           );
         choices(d, [
           {
@@ -180,7 +174,7 @@ function resumeScene() {
         ]);
       } else if (sc.step === 1) {
         if (sc.kind === 'intro')
-          say(d, 'Pan Dobromir', 10, 'A kiedy droga zrobi się niebezpieczna? Na czym wolisz polegać: na oddechu czy na twardej skórze?');
+          say(d, 'Pan Dobromir', 10, 'No proszę, coś jednak zostało. A w walce? Oddech czy twarda skóra?', 'kpina');
         else para(d, 'Wybierz drugą lekcję.');
         choices(d, [
           {
@@ -196,46 +190,27 @@ function resumeScene() {
         ]);
       } else {
         if (sc.kind === 'intro')
-          say(
-            d,
-            'Pan Dobromir',
-            10,
-            'Rycerza nie robi tytuł. Robi go to, co zrobi, kiedy nikt mu nie każe. Prowadź.',
-          );
+          say(d, 'Pan Dobromir', 10, 'Pilnuj jucznego. Wszystkie zapasy na nim. Prowadź.');
         else para(d, 'Masz konia, nóż i nieodczytaną księgę. Zaraz wybierzesz broń i zbroję po zbirach. Misje poznasz w rozmowach.');
         progress(sc.kind === 'skip' ? 'Zacznij w wiosce' : 'Jedź dalej', () => finishScene(true));
       }
     }
     if (sc.kind === 'traveller') {
       // v60: Kupiec Wojciech i wóz rozbity przez bandę Brunona (design/PROLOG.md, 2.5). Nagroda za pomoc jest ukryta.
-      // v84: scenę otwiera rozmowa z kupcem (znacznik nad głową), nie sam krok za mostkiem.
+      // v84: scenę otwiera rozmowa z kupcem (znacznik nad głową). v89: krócej (design/PROLOG-SAMOUCZEK.md, scena 5).
       const krew = Prolog60.krwawi(S.master);
-      para(
-        d,
-        'Wóz leży na boku. Koło wyrwane z osi, płótno pocięte i jeszcze się tli, skrzynie rozbite. Gruby kupiec w czerwonym podnosi się z kolan.',
-      );
-      say(
-        d,
-        'Kupiec Wojciech',
-        9,
-        'Zbóje, panie rycerzu! Pół godziny temu. Herszt z młotem i zezem, a z nim czterech. Brali tylko to, co się świeci, resztę porozbijali.', 'bol',
-      );
+      para(d, 'Wóz leży na boku. Koło wyrwane, skrzynie rozbite.');
+      say(d, 'Kupiec Wojciech', 9, 'Zbóje, panie! Herszt z młotem i zezem.', 'bol');
       if (krew) {
         say(d, 'Kupiec Wojciech', 9, 'Krwawicie, panie.', 'zaskoczenie');
-        say(d, 'Pan Dobromir', 10, 'Nie moja krew tu ważna. Dokąd pojechali?');
-        say(d, 'Kupiec Wojciech', 9, 'Traktem, na Brzeziny.');
+        say(d, 'Pan Dobromir', 10, 'Nie moja krew tu ważna.');
       }
-      say(
-        d,
-        'Pan Dobromir',
-        10,
-        'Nie dobili cię, kupcze, więc im się spieszyło. Zapamiętaj ten młot, młody.', 'gniew',
-      );
-      say(d, 'Kupiec Wojciech', 9, 'Pomożecie postawić wóz? Sam go nie podniosę. Z resztą jakoś sobie poradzę.');
+      say(d, 'Pan Dobromir', 10, 'Zapamiętaj ten młot, Zbyszko.', 'gniew');
+      say(d, 'Kupiec Wojciech', 9, 'Pomożecie postawić wóz?');
       choices(d, [
         {
           text: 'Postawmy wóz.',
-          meta: 'Koszt: 10 STA giermka i 20 minut.' + (krew ? ' Dobromir krwawi, więc dźwigasz ty.' : ''),
+          meta: 'Koszt: 10 STA giermka i 20 minut.',
           disabled: S.p.sta < 10,
           fn: () => resolveTraveller(true),
         },
@@ -247,40 +222,19 @@ function resumeScene() {
       ]);
     }
     if (sc.kind === 'wolfAmbush') {
+      // v89: krótko; Moc i krwawienie tłumaczy pas nad planszą (samouczek-v89.js)
       if (sc.step === 0) {
-        para(
-          d,
-          Prolog60.basior()
-            ? 'Z lasu dobiega warczenie. Chaber staje dęba. Trzy wilki wychodzą na trakt i odcinają drogę. Za nimi, w cieniu, czwarty, większy od pozostałych.'
-            : 'Z lasu dobiega warczenie. Chaber staje dęba. Trzy wygłodniałe wilki wychodzą na trakt i odcinają drogę.',
-        );
-        say(
-          d,
-          'Pan Dobromir',
-          10,
-          Prolog60.basior()
-            ? 'Za mną, młody. Ten duży to herszt. Najpierw jego psy.'
-            : 'Spokojnie, młody. Za mną. Najpierw oceń zagrożenie, potem sięgaj po broń.',
-        );
-        para(
-          d,
-          'To zasadzka. Czas nie biegnie, dopóki czytasz ten ekran. Nadal jesteś w siodle.',
-          'fine',
-        );
-        progress('Zobacz lekcję Dobromira', () => nextScene(1));
+        para(d, 'Z lasu wychodzą trzy wilki. Za nimi czwarty, większy.');
+        say(d, 'Pan Dobromir', 10, 'Herszt. Najpierw jego psy.', 'gniew');
+        para(d, 'Szeroki zamach [3] bije wszystkich wokół. Kosztuje 1 Moc. Moc wraca tylko po pełnym odpoczynku.', 'fine');
+        progress('Zsiądź i walcz', () => {
+          dismountFree();
+          S.tutorial.forceSpecial = true;
+          finishScene();
+          render();
+        });
       } else {
-        say(
-          d,
-          'Pan Dobromir',
-          10,
-          'Na kilku przeciwników nie macha się trzy razy. Pokażę ci szeroki zamach — do tego muszę zsiąść.', 'kpina',
-        );
-        para(
-          d,
-          'Po zatwierdzeniu Dobromir zsiądzie. Użyj trzeciego ataku albo klawisza 3. Lekcja gwarantuje trafienie. Komunikat zniknie, aby nie zasłaniać wilków. Inna próba akcji przypomni instrukcję.',
-          'fine',
-        );
-        progress('Zsiądź i pokaż pole walki', () => {
+        progress('Zsiądź i walcz', () => {
           dismountFree();
           S.tutorial.forceSpecial = true;
           finishScene();
@@ -289,120 +243,49 @@ function resumeScene() {
       }
     }
     if (sc.kind === 'wolfVictory') {
-      // v60: Basior uciekł do jamy, Dobromir krwawi i odmawia flaszki (pas z flaszkami, design/PROLOG.md, 2.3–2.4).
+      // v89: krótko; potem obóz (samouczek-v89.js)
       if (S.prologue.basior === 'jama') {
-        para(d, 'Basior skowyczy i znika w jamie pod korzeniami.');
-        say(d, 'Pan Dobromir', 10, 'Niech leci. Herszt bez psów to już tylko pies.', 'kpina');
-        say(d, 'Giermek', -1, 'Wróci, panie?');
-        say(d, 'Pan Dobromir', 10, 'Wróci. Takie zawsze wracają.');
+        para(d, 'Basior znika w jamie pod korzeniami.');
+        say(d, 'Zbyszko', -1, 'Wróci, panie?', 'zaskoczenie');
+        say(d, 'Pan Dobromir', 10, 'Takie zawsze wracają.', 'kpina');
       }
-      say(d, 'Giermek', -1, 'Jednym zamachem… Jak pan to zrobił?', 'zaskoczenie');
-      say(
-        d,
-        'Pan Dobromir',
-        10,
-        'Stopa, biodro, ostrze. Mam to w księdze. Chaber będzie szedł za nami, za chwilę znów go dosiądę.',
-      );
       if (Prolog60.krwawi(S.master)) {
-        say(d, 'Giermek', -1, 'Panie, krwawi pan. Nogawka cała mokra.', 'zaskoczenie');
-        say(d, 'Pan Dobromir', 10, 'Pies mnie liznął. Gorzej mnie w życiu gryzło.', 'kpina');
-        say(d, 'Giermek', -1, 'Niech pan łyknie choć z flaszki.', 'smutek');
-        say(
-          d,
-          'Pan Dobromir',
-          10,
-          'Schowaj. Tobie się bardziej przyda. I zapamiętaj: z pasa pije się w biegu, nawet w walce. Z sakwy nie zdążysz.', 'bol',
-        );
-        para(
-          d,
-          'Flaszki z pasa pijesz w walce bez utraty tury. Przy pasie masz dwie flaszki, reszta czeka w sakwie.',
-          'fine',
-        );
-        // v60.1: samouczek 2.4a (opatrunek z juk Chabra), logika w prolog-v60.js
-        say(d, 'Giermek', -1, 'Panie, chociaż płótnem to owiń. W jukach są opatrunki.');
-        say(d, 'Pan Dobromir', 10, 'Uparty jesteś. Dobrze, niech będzie ten opatrunek.', 'kpina');
-        para(
-          d,
-          'Otwórz kartę Dobromira: zobaczysz w niej krwawienie. Opatrunki leżą w jukach jucznego konia, który idzie z giermkiem. Znajdziesz je w Ekwipunku.',
-          'fine',
-        );
-        para(d, 'Dobromir siada na kamieniu i otwiera księgę. Wodzi palcem po jednej stronie i szybko ją zamyka.');
-      } else
-        para(d, 'Dobromir otwiera księgę, wodzi palcem po jednej stronie i szybko ją zamyka.');
-      say(d, 'Giermek', -1, 'Co tam jest, panie?');
-      say(d, 'Pan Dobromir', 10, 'Stare długi.');
-      progress('Idź dalej', finishScene);
+        say(d, 'Zbyszko', -1, 'Krwawi pan. Opatrunek jest w jukach.', 'smutek');
+        say(d, 'Pan Dobromir', 10, 'Uparty jesteś. Dawaj.', 'kpina');
+      }
+      say(d, 'Pan Dobromir', 10, 'Zmierzcha. Zostajemy tu na noc. Rozpal ogień, Zbyszko.');
+      progress('Rozbij obóz', finishScene);
     }
     if (sc.kind === 'banditIntro') {
-      const krew = Prolog60.krwawi(S.master);
-      say(
-        d,
-        'Brunon Żelazny',
-        5,
-        krew ? 'Stary wilk i jego szczenię. I to krwawiący. Zostaw sakwy, rycerzu.' : 'Stary wilk i jego szczenię. Zostaw sakwy, rycerzu.', 'kpina',
-      );
-      say(d, 'Pan Dobromir', 10, 'Za mnie, młody. Zapamiętaj jego twarz.', 'gniew');
-      para(
-        d,
-        (krew
-          ? 'Rana od Basiora znów się otwiera: Dobromir ma najwyżej 35 HP i dalej krwawi.'
-          : 'Dobromir został ranny bełtem: ma najwyżej 35 HP.') +
-          ' Brunon jest silniejszy, ale każda zadana mu rana zostanie z nim na później.',
-        'fine',
-      );
-      // v60.8: lekcja parowania i okazji (okazja-v60.js)
-      para(
-        d,
-        'Obrona [E] zmniejsza obrażenia o połowę i daje szansę na parowanie. Zbir, którego cios sparujesz, odsłania bok: wtedy zaświeci przycisk sztyletu. Pchnięcie nie kosztuje tury, tylko 4 STA, i działa raz na walkę.',
-        'fine',
-      );
-      progress('Osłaniaj giermka', () => finishScene());
+      // v89: krótko (design/PROLOG-SAMOUCZEK.md, scena 6); obrony uczy napad o świcie
+      say(d, 'Brunon Żelazny', 5, 'Stary wilk i jego szczenię. Zostaw sakwy, rycerzu.', 'kpina');
+      say(d, 'Pan Dobromir', 10, 'Za mną, Zbyszko. Zapamiętaj jego twarz.', 'gniew');
+      para(d, 'Broń się jak o świcie. Po udanym parowaniu zaświeci sztylet: pchnięcie bez tury, raz na walkę.', 'fine');
+      progress('Do walki', () => finishScene());
     }
     if (sc.kind === 'farewell') {
       if (sc.step === 0) {
         para(
           d,
-          'Brunon korzysta z chwili zamieszania. Cios trafia pod uszkodzoną zbroję Dobromira. Rycerz upada, ale zdąży jeszcze ciąć Brunona przez bok. Zbójca, ciężko ranny, wyrywa mu z ręki tarczę i ucieka z resztą bandy w las. Spłoszony szczękiem broni i zapachem krwi, juczny koń wyrywa wodze i gna między drzewa ze wszystkimi zapasami. Giermkowi zostają Chaber i księga.',
+          'Brunon tnie pod zbroję. Dobromir pada, ale zdąży ciąć go przez bok. Brunon ucieka z tarczą mistrza. Juczny koń zrywa wodze i gna w las.',
         );
         say(d, 'Brunon Żelazny', 5, 'Jeszcze się spotkamy, szczeniaku.', 'bol');
         progress('Podejdź do mistrza', () => nextScene(1));
       } else if (sc.step === 1) {
         say(d, 'Pan Dobromir', 10, 'Klęknij jako giermek. Powstań jako rycerz.', 'bol');
-        para(d, 'Dobromir dotyka klingą twojego ramienia.');
-        say(
-          d,
-          'Pan Dobromir',
-          10,
-          'Strzeż słabszych. Weź księgę. Miecz, sztylet, hełm i zbroję też. Za wcześnie ci na nie, ale dorośniesz. Tarczę ten pies zabrał… Odbierz mu ją kiedyś.', 'bol',
-        );
-        say(
-          d,
-          'Pan Dobromir',
-          10,
-          'Pytałeś, dokąd jedziemy. Nie na służbę, młody. Jechałem przeprosić.', 'bol',
-        );
-        say(
-          d,
-          'Pan Dobromir',
-          10,
-          'Mam w tych stronach dzieci. Nie wszystkie nawet widziałem. Zapisałem je w księdze.', 'bol',
-        );
-        say(
-          d,
-          'Pan Dobromir',
-          10,
-          'Nic im nie musisz. Ale gdybyś kiedy chciał… powiedz któremuś, gdzie leżę.', 'bol',
-        );
+        say(d, 'Pan Dobromir', 10, 'Weź księgę i moje rzeczy. Tarczę odbierz mu kiedyś.', 'bol');
+        say(d, 'Pan Dobromir', 10, 'Jechałem przeprosić. Mam w tych stronach dzieci. Ich imiona są w księdze.', 'bol');
+        say(d, 'Pan Dobromir', 10, 'Naucz się liter. W Brzezinie jest ksiądz.', 'bol');
         choices(d, [
           {
-            text: 'Tak, oczywiście.',
+            text: 'Przyrzekam.',
             fn: () => {
               S.scene.answer = 'yes';
               nextScene(3);
             },
           },
           {
-            text: 'Ale nie umiem czytać.',
+            text: 'Nie umiem czytać.',
             fn: () => {
               S.scene.answer = 'read';
               nextScene(3);
@@ -410,33 +293,12 @@ function resumeScene() {
           },
         ]);
       } else if (sc.step === 3) {
-        if (sc.answer === 'read') {
-          say(d, 'Giermek', -1, 'Przyrzekam strzec słabszych. Ale ja nie umiem czytać.', 'smutek');
-          say(d, 'Pan Dobromir', 10, 'Wiem, młody. To się naucz.', 'bol');
-          say(d, 'Pan Dobromir', 10, 'W Brzezinach jest kościół. Znajdź kogoś, kto zna litery.', 'bol');
-        } else {
-          say(d, 'Giermek', -1, 'Tak, oczywiście, panie. Przyrzekam.', 'smutek');
-          say(
-            d,
-            'Pan Dobromir',
-            10,
-            'Wiedziałem, że mogę na ciebie liczyć. Tylko najpierw naucz się liter, bo imion nie przeczytasz.', 'bol',
-          );
-          say(d, 'Pan Dobromir', 10, 'W Brzezinach jest kościół. Ksiądz cię nauczy.', 'bol');
-        }
+        if (sc.answer === 'read') say(d, 'Pan Dobromir', 10, 'To się naucz.', 'bol');
+        else say(d, 'Pan Dobromir', 10, 'Wiedziałem.', 'bol');
         progress('Zostań z nim', applyFarewell);
       } else {
-        para(
-          d,
-          'Mistrz umiera. Zdejmujesz mu z szyi drewniany krzyżyk i zawieszasz na swojej. Resztę jego rzeczy zawijasz w płaszcz i troczysz do siodła Chabra. Na trakcie zostało, co zbójom wypadło z rąk.',
-        );
-        para(d, 'Pod starym dębem przy trakcie usypujesz kopiec. Tylko ty wiesz, gdzie leży.');
-        para(
-          d,
-          'Zapamiętany wróg: Brunon Żelazny. Jeszcze się spotkacie.',
-          'fine',
-        );
-        progress('Przejmij giermka', () => finishScene(true));
+        para(d, 'Mistrz umiera. Jego rzeczy troczysz do siodła Chabra. Na trakcie zostało, co zbójom wypadło z rąk.');
+        progress('Dalej', () => finishScene(true));
       }
     }
     if (sc.kind === 'thief') {
@@ -515,7 +377,7 @@ function addBag(i) {
 
 function resolveTraveller(help) {
   if (help && S.p.sta < 10) return;
-  // v60: pomoc kosztuje giermka; nagroda za nią (zniżka u kupca w Brzezinach) jest ukryta do pierwszej rozmowy we wsi.
+  // v60: pomoc kosztuje giermka; nagroda za nią (zniżka u kupca w Brzezinie) jest ukryta do pierwszej rozmowy we wsi.
   S.flags.kupiec60 = help ? 1 : 0;
   if (help) {
     S.p.sta -= 10;
@@ -527,8 +389,8 @@ function resolveTraveller(help) {
   S.outcome = {
     title: 'Wóz kupca',
     story: help
-      ? 'Podważasz wóz drągiem, kupiec ciągnie za lejce. Wóz staje na kołach, ale skrzynie dalej leżą w błocie, a płótno wisi w strzępach. Kupiec dziękuje: „Niech wam Bóg wynagrodzi. Pozbieram ten bałagan, załatam, co się da, i dopiero ruszę do Brzezin. Tam mnie znajdziecie.” Na koniec wciska ci do ręki flaszkę.'
-      : 'Dobromir mówi, że do Brzezin niedaleko i że ktoś po kupca wróci. Kupiec spluwa w błoto i zaczyna sam zbierać skrzynie.',
+      ? 'Podważasz wóz drągiem, kupiec ciągnie za lejce. Wóz staje na kołach, ale skrzynie dalej leżą w błocie, a płótno wisi w strzępach. Kupiec dziękuje: „Niech wam Bóg wynagrodzi. Pozbieram ten bałagan, załatam, co się da, i dopiero ruszę do Brzeziny. Tam mnie znajdziecie.” Na koniec wciska ci do ręki flaszkę.'
+      : 'Dobromir mówi, że do Brzeziny niedaleko i że ktoś po kupca wróci. Kupiec spluwa w błoto i zaczyna sam zbierać skrzynie.',
     changes: [help ? 'Koszt: 10 STA i 20 minut. Dostajesz miksturę staminy.' : 'Koszt: brak.'],
   };
   log(help ? 'Pomagasz postawić wóz Kupca Wojciecha.' : 'Jedziecie dalej bez kupca.');
@@ -624,7 +486,7 @@ function completeQuest() {
   S.p.power = total('power', S.p);
   let b = S.p.bag.find((i) => i.questId === 'book');
   if (b) b.read = true;
-  addBag(potion('power', 2));
+  addBag(potion('power', 1)); // v89: jedna mikstura mocy (+1 Moc), do sakwy
   log('ZADANIE ukończone: kielich zwrócony do kościoła. Krótki zamach odblokowany.', 'heal');
   history = [];
   pending = null;
@@ -638,7 +500,7 @@ function completeQuest() {
   );
   para(
     d,
-    'Zamach pieszy: 2 pola, siła do siła+3 obrażeń, Koszt: 12 STA i 8 mocy. Nagroda: 80 EXP i dwie mikstury mocy.' +
+    'Zamach pieszy: 2 pola, siła do siła+3 obrażeń, Koszt: 12 STA i 1 Moc. Nagroda: 80 EXP i mikstura mocy (+1 Moc).' +
       (S.p.level > poziom ? ' Awans na poziom ' + S.p.level + ' i punkt rozwoju.' : '') +
       ' W siodle ten atak jest niedostępny.',
     'numeric',
@@ -671,7 +533,7 @@ function priestDialog() {
     choices(d, [
       {
         text: 'Oddaj kielich i poproś o naukę.',
-        meta: 'Koszt: kielich. Nagroda: piesza umiejętność, awans, mikstury mocy.',
+        meta: 'Koszt: kielich. Nagroda: piesza umiejętność, awans, mikstura mocy.',
         fn: completeQuest,
       },
       { text: 'Wrócę później.', meta: 'Koszt: brak.', fn: closeDialog },

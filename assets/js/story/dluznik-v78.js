@@ -122,7 +122,7 @@
 
   /* ── Dziennik i EXP ────────────────────────────────────────────── */
   Zadania.DEF.dluznik78 = {
-    tytul: 'Dłużnik Bogdana', kto: 'Bogdan, karczmarz', gdzie: 'Brzeziny', slawa: 2, etap: (st) => (st.flags && st.flags.dluznik78) || null,
+    tytul: 'Dłużnik Bogdana', kto: 'Bogdan, karczmarz', gdzie: 'Brzezina', slawa: 2, etap: (st) => (st.flags && st.flags.dluznik78) || null,
     etapy: {
       jakub: { t: 'Pogadaj z Jakubem Bednarzem o długu. Możesz odebrać go siłą albo znaleźć mu robotę: w młynie lub przy wozie kupca.', wpis: 'Jakub Bednarz winien jest karczmarzowi trzydzieści monet.', znak: 'village' },
       oddaj: { t: 'Zanieś Bogdanowi sakiewkę z pieniędzmi.', wpis: 'Odebrałeś dług siłą.', znak: 'village' },

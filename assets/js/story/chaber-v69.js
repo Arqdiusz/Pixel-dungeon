@@ -93,7 +93,7 @@
     return kto && kto.id === WOJTEK && obok(kto) ? rozmowa(kto) : next(n);
   });
   Zadania.DEF.kon69 = {
-    tytul: 'Koń to nie wóz', kto: 'Wojtek, stajenny', gdzie: 'Brzeziny', slawa: 0,
+    tytul: 'Koń to nie wóz', kto: 'Wojtek, stajenny', gdzie: 'Brzezina', slawa: 0,
     etap: (st) => (st.flags && st.flags.kon69) || null,
     etapy: {
       karm: { t: 'Nakarm Chabra. Stań obok niego i wybierz owoce w Ekwipunku albo wróć do Wojtka.', wpis: 'Wojtek mówi, że Chaber jest za chudy. Dał Ci trzy jabłka.', znak: 'village' },

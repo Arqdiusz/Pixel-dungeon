@@ -13,6 +13,8 @@
   let st = null;
   const odl = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const pola = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+  // Za kim idzie koń: zwykle za bohaterem; w prologu (gracz prowadzi Dobromira) Chaber idzie za giermkiem.
+  const pan = () => (asMaster() ? S.p : hero());
 
   function nowy(h, punkty) {
     st = { h, map: h.map, lx: h.x, ly: h.y, pkt: [], s: 0, droga: 0, t: 0, dir: h.dir || 'right', idzie: false };
@@ -81,16 +83,16 @@
   // Obraz konia w tej klatce; g = rysowana pozycja giermka, za = koń idzie za nim (inaczej stoi).
   function poz(h, g, za) {
     const t = performance.now();
-    if (!aktualny(h)) nowy(h, za && pola(h, hero()) <= 1 ? [h, g] : [h]);
+    if (!aktualny(h)) nowy(h, za && pola(h, pan()) <= 1 ? [h, g] : [h]);
     if (za) {
       const o = st.pkt.at(-1);
-      const blisko = pola(h, hero()) <= 1;
+      const blisko = pola(h, pan()) <= 1;
       if (odl(o, g) > 2.5 && blisko) nowy(h, [h, g]); // cofnięcie ruchu, wczytanie, przeniesienie
       else if (blisko || odl(o, g) < 1.6) dodaj(g); // z daleka czeka na trasę z następnego kroku
     }
     const dt = st.t ? Math.min(0.1, (t - st.t) / 1000) : 0,
       cel = Math.max(st.s, st.pkt.at(-1).l - ODSTEP),
-      cofa = za && st.pkt.at(-1).l - st.s < ODSTEP - 0.01 && st.s > 0 && !motions.has('actor');
+      cofa = za && st.pkt.at(-1).l - st.s < ODSTEP - 0.01 && st.s > 0 && !motions.has(asMaster() ? 'squire' : 'actor');
     st.t = t;
     const brak = cofa ? Math.max(0, st.pkt.at(-1).l - ODSTEP) - st.s : cel - st.s,
       krok = Math.sign(brak) * Math.min(Math.abs(brak) * (1 - Math.exp(-dt / GONI)), MAKS * dt);
@@ -107,5 +109,5 @@
     return { x: m.x, y: m.y, dir: st.dir, klatka: st.idzie ? Math.floor(st.droga * KLATEK) % 4 : null };
   }
 
-  window.ChodKonia = { sladem, cofnij, poz, get stan() { return st; } };
+  window.ChodKonia = { sladem, cofnij, poz, pan, get stan() { return st; } };
 })();

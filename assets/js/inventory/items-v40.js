@@ -395,7 +395,7 @@
     skora: ['Skóra', 'Na rękojeści, obicia i buty. Z wilków, niedźwiedzia i polowań, sprzedaje ją Bartosz.'],
     zelazo: ['Żelazo', 'Na ostrza, groty i okucia. Gniewosz odzyska je z broni i hełmów po zbójach.'],
     mosiadz: ['Mosiądz', 'Na klamry i ozdobne okucia. Rzadki: czasem mają go zbóje, wozi go też Kupiec Wojciech.'],
-    stal: ['Stal', 'Na najlepsze ostrza. W Brzezinach prawie jej nie ma.']
+    stal: ['Stal', 'Na najlepsze ostrza. W Brzezinie prawie jej nie ma.']
   };
   const matItem = (k, qty = 1) => ({ kind: 'mat', mat: k, name: MAT[k][0], qty, rarity: 0, desc: MAT[k][1] });
   // Ile sztuk masz w sakwie i jukach razem. Rzemieślnik bierze z obu, także gdy Chaber stoi dalej.

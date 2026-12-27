@@ -1,5 +1,5 @@
 'use strict';
-/* stach-v72.js — „Dzik w kapuście” (M3, v72.0, design/MISJE-WSI.md, sekcja 5): Stach, pole kapusty w Brzezinach.
+/* stach-v72.js — „Dzik w kapuście” (M3, v72.0, design/MISJE-WSI.md, sekcja 5): Stach, pole kapusty w Brzezinie.
  * Ślady prowadzą od płotu do legowiska nad rzeką (wpis w m.hunt43 z polem dzik72). Dzika można ustrzelić w mini-grze
  * polowania (forage-v43.js) albo pokonać w walce. Potem gracz decyduje o mięsie: dla siebie, dla wsi albo dla Radosza (radosz-v72.js).
  * Stach sprzedaje odtąd warzywa, a po podziale mięsa ze wsią za pół ceny.
@@ -201,7 +201,7 @@
     radosz: 'Wziąłeś mięso z dzika na gulasz dla Radosza.',
   };
   Zadania.DEF.dzik72 = {
-    tytul: 'Dzik w kapuście', kto: 'Stach, rolnik', gdzie: 'Brzeziny', slawa: 3,
+    tytul: 'Dzik w kapuście', kto: 'Stach, rolnik', gdzie: 'Brzezina', slawa: 3,
     etap: (st) => (st.flags && st.flags.dzik72) || null,
     etapy: {
       trop: { t: 'Idź po śladach racic od pola Stacha do rzeki i ubij dzika. Łukiem albo bronią, którą masz.', wpis: 'Stach prosi, byś ubił dzika, który niszczy jego zagon. Ślady prowadzą do rzeki.', znak: 'village' },

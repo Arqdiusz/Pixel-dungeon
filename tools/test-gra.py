@@ -116,7 +116,7 @@ def run():
             if frame is None:
                 return 1
 
-            # 1. Start gry z pominięciem tutoriala (wieś Brzeziny)
+            # 1. Start gry z pominięciem tutoriala (wieś Brzezina)
             frame.evaluate("start(true)")
             page.wait_for_timeout(400)
             for _ in range(10):
@@ -216,6 +216,48 @@ def run():
             check(
                 zs == {"trwa": True, "potem": True, "podswietlony": True, "zamach": True},
                 f"Prolog: zasadzka wilków z animacją, „Zamach” w lekcji działa ({zs})",
+            )
+
+            # 5a3. Prolog jako samouczek (samouczek-v89.js): plansze, Moc za zamach, obóz z przerwanym noclegiem, napad w nocy, wymuszony odpoczynek do pełna, odkryta Jama wilków
+            sam = frame2.evaluate("""(async () => {
+              const kopia = JSON.stringify(S), w = {}, spij = (ms) => new Promise((r) => setTimeout(r, ms));
+              closeDialog(); start(false); await spij(50);
+              w.plansza = S.scene && S.scene.kind === 'plansza89' && !document.getElementById('plansza89').hidden && S.minutes === 18 * 60;
+              document.querySelector('#plansza89 [data-pomin]').click();
+              w.moc = [S.master.moc, Samouczek89.mocMax(S.master), !!document.querySelector('#bars .moc89')].join(' ');
+              S.scene = null; hero().x = 20; hero().y = 14; spawnWolves(); S.scene = null; closeDialog(); dismountFree(); S.tutorial.forceSpecial = true; render();
+              for (let i = 0; i < 40 && Zasadzka83.trwa(); i++) await spij(100);
+              const wilczek = map().enemies.find((e) => e.id === 'wilczek89');
+              attack(2); for (let i = 0; i < 50 && busy; i++) { const b = document.querySelector('#ruch89:not([hidden]) [data-a=pchnij]'); if (b) b.click(); await spij(100); }
+              w.wilczek = !!wilczek && wilczek.naZbyszka + ' ' + (wilczek.hp < wilczek.max);
+              w.zamach = S.master.moc + ' ' + map().enemies.filter((e) => e.basior && e.ugryzl).length + ' ' + Prolog60.krwawi(S.master);
+              S.combat.active = false; map().enemies = []; S.prologue.wolvesWon = true; S.prologue.basior = 'jama'; closeDialog();
+              S.scene = { kind: 'wolfVictory', step: 0 }; finishScene();
+              w.oboz = S.prologue.oboz89 + ' ' + $('dialog').open + ' ' + !!document.getElementById('pas89oboz');
+              restAtCamp('nocleg'); w.bezJedzenia = S.prologue.oboz89;
+              w.gotuj = Meals44.cook('rosol', 1) + S.prologue.oboz89;
+              closeDialog(); restAtCamp('nocleg');
+              w.sen = [S.prologue.oboz89, S.scene && S.scene.kind, S.master.moc, S.p.effects.some((e) => e.wyp89), S.master.sta < total('sta', S.master)].join(' ');
+              closeDialog(); const z83 = Zasadzka83.start; let napis = ''; Zasadzka83.start = (o) => { napis = o.napis; return z83(o); };
+              Samouczek89.zacznijNapad(); Zasadzka83.start = z83;
+              w.napad = map().enemies.length + ' ' + map().enemies.filter((e) => e.naZbyszka).length + ' ' + S.prologue.swit89 + ' ' + napis;
+              Zasadzka83.koniec && Zasadzka83.koniec(true);
+              S.combat.active = false; map().enemies = []; S.prologue.oboz89 = 'po-walce'; S.scene = { kind: 'poswicie89' }; busy = false; resumeScene(); await spij(100);
+              document.querySelector('#dialog button.cv45skip')?.click();
+              await spij(100); const wyb = [...document.querySelectorAll('#dialog .choices button')];
+              w.wybor = wyb.map((b) => b.disabled).join(' '); wyb[0] && wyb[0].click();
+              w.pelna = [S.prologue.oboz89, S.master.moc, S.master.effects.some((e) => e.wyp89), S.master.sta === total('sta', S.master), Math.floor((S.minutes % 1440) / 60) >= 6].join(' ');
+              closeDialog(); S.scene = null;
+              w.cel = JSON.stringify(Samouczek89.cel());
+              hero().x = 25; hero().y = 8; move(0, -1); w.jama = Samouczek89.poi('road1').map((p) => p.n).join();
+              closeDialog(); S = JSON.parse(kopia); busy = false; render();
+              return w;
+            })()""")
+            check(
+                sam == {"plansza": True, "moc": "1 1 true", "zamach": "0 1 true", "wilczek": "true true", "oboz": "gotuj true true", "bezJedzenia": "gotuj",
+                        "gotuj": "spij", "sen": "swit swit89 0 false true", "napad": "2 1 obrona NAPAD!",
+                        "wybor": "false true", "pelna": "po 1 true true true", "cel": '{"map":"road1","x":48,"y":16}', "jama": "Jama wilków"},
+                f"Prolog jako samouczek: plansze, Moc, obóz, napad w nocy, odpoczynek do pełna, Jama wilków ({sam})",
             )
 
             # 5b. Karta Dobromira w prologu i powrót do giermka po jego śmierci (dobromir-v62.js)
@@ -765,6 +807,7 @@ def run():
             trakt = f.evaluate(
                 """(async () => {
                   const kopia = JSON.stringify(S), w = {}, T8 = Trakt68, z = () => T8.Z();
+                  S.quest.discovered = true; // szlabany samouczka (v89) zamykają przejścia do rozmowy z księdzem
                   const idz = (map, x, y) => { S.map = map; hero().x = x; hero().y = y; hero().mounted = false; };
                   const gada = () => talk(map().npcs.find((n) => T8.KUPCY[n.id]));
                   const klik = async (t) => { for (let i = 0; i < 6; i++) { await new Promise((r) => setTimeout(r, 40)); const b = [...document.querySelectorAll('#dialogBody .choices button, #dialogBody .cv45choices button')].find((x) => x.textContent.includes(t)); if (b) { b.click(); return true; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };

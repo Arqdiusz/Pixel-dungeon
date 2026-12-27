@@ -110,7 +110,7 @@
   /* ── Dziennik i EXP ────────────────────────────────────────────── */
   const WPIS = { wydana: 'Mila oddana pod sąd księdza.', nakarmiona: 'Mila najadła się i poszła szukać pracy w zamku.', praca: 'Mila przędzie u Anny, a Anna ma więcej płótna.' };
   Zadania.DEF.sznur79 = {
-    tytul: 'Ktoś kradnie ze sznura', kto: 'Anna, tkaczka', gdzie: 'Brzeziny', slawa: 2, etap: (st) => (st.flags && st.flags.sznur79) || null,
+    tytul: 'Ktoś kradnie ze sznura', kto: 'Anna, tkaczka', gdzie: 'Brzezina', slawa: 2, etap: (st) => (st.flags && st.flags.sznur79) || null,
     etapy: {
       noc: { t: 'Popilnuj nocą sznura z bielizną za domem Anny. Złodziej przychodzi między 21:00 a 5:00.', wpis: 'Ktoś nocą kradnie bieliznę ze sznura Anny.', znak: 'village' },
       raport: { t: 'Wróć do Anny i powiedz jej, kto kradł.', wpis: 'Kradła Mila, głodna przybłęda z Kruczego Jaru.', znak: 'village' },

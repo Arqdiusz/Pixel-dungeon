@@ -137,7 +137,7 @@
   /* ── Dziennik i EXP ────────────────────────────────────────────── */
   const WPIS = { kara: 'Olek odpracowuje szkody przy ulach Marty.', praca: 'Zapłaciłeś za szkody, a Olek dostał pracę u Marty.', mlyn: 'Olek nosi worki w młynie u Rocha.' };
   Zadania.DEF.ule78 = {
-    tytul: 'Ule Marty', kto: 'Marta, zielarka', gdzie: 'Brzeziny', slawa: 3, etap: (st) => (st.flags && st.flags.ule78) || null,
+    tytul: 'Ule Marty', kto: 'Marta, zielarka', gdzie: 'Brzezina', slawa: 3, etap: (st) => (st.flags && st.flags.ule78) || null,
     etapy: {
       szukaj: { t: 'Popytaj, kto rozbija ule: najpierw Marysię, potem ludzi z młyna.', wpis: 'Ktoś rozbija ule za chatą zielarki.', znak: 'village' },
       szopa: { t: 'Zajrzyj po zmroku do szopy przy młynie. Ktoś tam nocuje między 20:00 a 6:00.', wpis: 'W szopie przy młynie nocuje ktoś obcy.', znak: 'mill', cel: { map: 'mill', x: PRZY_SZOPIE[0], y: PRZY_SZOPIE[1] } },

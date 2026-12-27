@@ -107,7 +107,7 @@
 
   /* ── Dziennik i EXP ────────────────────────────────────────────── */
   Zadania.DEF.barwnik78 = {
-    tytul: 'Barwnik Anny', kto: 'Anna, tkaczka', gdzie: 'Brzeziny', slawa: 1, etap: (st) => (st.flags && st.flags.barwnik78) || null,
+    tytul: 'Barwnik Anny', kto: 'Anna, tkaczka', gdzie: 'Brzezina', slawa: 1, etap: (st) => (st.flags && st.flags.barwnik78) || null,
     etapy: {
       szukaj: { t: 'Zapytaj we wsi o barwnik. Marysia dużo widzi.', wpis: 'Ktoś zabrał dzban jagodowego barwnika sprzed domu tkaczki.', znak: 'village' },
       zosia: { t: 'Porozmawiaj z Zosią. Podobno ma niebieskie palce.', wpis: 'Marysia widziała Zosię z niebieskimi palcami.', znak: 'village' },

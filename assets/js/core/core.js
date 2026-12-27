@@ -270,7 +270,7 @@ function requestNewGame() {
       },
     },
     {
-      text: 'Pomiń samouczek — start w Brzezinach',
+      text: 'Pomiń samouczek — start w Brzezinie',
       meta: 'Koszt: brak. Wybierzesz dwie lekcje. Mistrz zginął z ręki Brunona; misję odkryjesz w rozmowie.',
       fn: () => {
         locked = false;
