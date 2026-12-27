@@ -5,7 +5,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v90.0 — Flaszki zamiast mikstur życia i staminy 🔧
+## v90.0 — Flaszki zamiast mikstur życia i staminy ✅
 
 **Data:** 2026-12-26
 
@@ -27,11 +27,13 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v89.0 — Prolog jako samouczek: plansze, cel, szlabany, Moc, obóz i napad w nocy 🔧
+## v89.0 — Prolog jako samouczek: plansze, cel, szlabany, Moc, obóz i napad w nocy ✅
 
 **Data:** 2026-12-26 · projekt: `design/PROLOG-SAMOUCZEK.md`
 
-- **Plansze fabuły**: dwie na start (bohaterowie trzy tygodnie w drodze, cel: Brzezina), trzecia po przysiędze (kopiec, droga do Brzeziny), z „Pomiń”. Dopóki nie ma obrazów z Gemini (`kadr_prolog_N.png`), pergamin z ramką i tekstem.
+- **Koń w prologu**: Chaber znów idzie za bohaterami, gdy Dobromir prowadzi pieszo (za giermkiem, płynnym chodem z v88.2) i przechodzi z nimi do następnej krainy; wcześniej stał tam, gdzie Dobromir zsiadł.
+- **Nowy Dobromir** (obraz Arka): patrzy w prawo, miecz w prawej, tarcza w lewej; karta i Ekwipunek (`postacie/dobromir.png`, źródło `design/prolog-grafiki/zrodla/dobromir_prawo.png`). Ranny na razie ten sam obraz; ikony rękawic i nogawic dalej ze starej figury.
+- **Plansze fabuły**: karta na pergaminie Arka z ornamentem z węzłów po bokach obrazu (`assets/images/prolog/`). Dwie na start (bohaterowie trzy tygodnie w drodze, cel: Brzezina), trzecia po przysiędze (kopiec, droga do Brzeziny), z „Pomiń”. Dopóki nie ma obrazów z Gemini (`kadr_prolog_N.png`), pergamin z ramką i tekstem.
 - **Wieś nazywa się Brzezina** (dawniej Brzeziny), z odmianą: do Brzeziny, w Brzezinie. Stare zapisy dostają nową nazwę wsi i podpisy przejść.
 - **Kółko celu**: numer zadania i strzałka na krawędzi okna gry w stronę celu; gdy cel jest w oknie, kółko stoi nad nim. Prolog: polana, wóz kupca (przy drodze za mostkiem), zakręt Brunona; po prologu ksiądz Mateusz.
 - **Szlabany**: do rozmowy z księdzem w Brzezinie przejścia, które nie prowadzą do celu, zamyka biało-czerwony szlaban (nowy rysunek w `przejscia-v85.js`). Po krainie chodzi się swobodnie; ciekawe miejsca odkrywa się po drodze („Odkryto: Jama wilków”, znacznik na mapie). Kto przez 35 kroków nie zbliża się do celu, słyszy monit od tego, kim idzie: Dobromira w prologu, potem Zbyszka.
@@ -44,6 +46,15 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Brunon**: Zbyszko dostaje własnego przeciwnika, Pyszałka, na dwa pchnięcia.
 - **Krótsze rozmowy**: Zbyszko pyta o cel, Dobromir zbywa go i kpiąco sprawdza, co zapamiętał z nauk; wilki, wóz, Brunon i przysięga skrócone; prolog zaczyna się o 18:00. W każdej dłuższej rozmowie przycisk „Pomiń”.
 - Kod: `story/samouczek-v89.js`, `css/samouczek-v89.css`, zmiany w `story.js`, `prolog-v60.js`, `dialog-v45.js`, `meals-v44.js`, `mikstury-v53.js`, `oboz-v70.js`, `world-1.js`, `przejscia-v85.js`, `mapa-v64.js`, nazwa wsi w wielu plikach; zmienne `--moc89`, `--cel89-…`, `--pl89-…`, `--pas89-…`, `--px-szl-…` w `theme.css`. Test: sprawdzenie samouczka w `tools/test-gra.py` (68/68).
+## v88.4 — Widać, czego nie założysz i dlaczego ✅
+
+**Data:** 2026-12-26
+
+- **Kafelek rzeczy, której jeszcze nie założysz, jest przygaszony i przekreślony ukośnymi paskami**, a w rogu ma czerwoną kłódkę z potrzebnym poziomem (np. 🔒7). Tak samo w sakwie, jukach i worku z łupem. W walce zbroja i strój dostają samą kłódkę, bo zmienisz tylko broń.
+- **Pod sakwą krótka legenda**: „kłódka z liczbą: założysz od tego poziomu” (tylko gdy jest taka rzecz).
+- **Na karcie przedmiotu powód widać od razu** w czerwonej ramce z kłódką: za niski poziom (z tym, ile masz), walka, brak Chabra przy jukach, pełna sakwa. W prologu, przy rzeczach Dobromira, karta mówi, że ekwipunek giermka zmienisz, gdy go poprowadzisz.
+- **Przycisk „Od poziomu 7” albo „Załóż” z kłódką da się dotknąć**: zamiast nic nie robić, miga ramką z powodem. Na liście „Zamień na…” poziom ma kłódkę.
+
 ## v88.3 — Do kupca przy wozie da się podejść i wrócić ✅
 
 **Data:** 2026-12-25

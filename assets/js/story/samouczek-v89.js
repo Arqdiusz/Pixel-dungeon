@@ -102,7 +102,7 @@
     busy = true;
     const [a, b] = PLANSZE[n];
     plansza.hidden = false;
-    plansza.innerHTML = `<div class="pl89karta"><div class="pl89rama"><div class="pl89obraz" data-n="${n}"><span class="pl89inicjal">${esc(a[0])}</span></div></div>
+    plansza.innerHTML = `<div class="pl89karta"><div class="pl89rama"><i class="pl89orn"></i><div class="pl89obraz" data-n="${n}"><span class="pl89inicjal">${esc(a[0])}</span></div><i class="pl89orn"></i></div>
 <p class="pl89tekst">${esc(a)}<br>${esc(b)}</p>
 <div class="pl89nav"><button class="b40" data-pomin="1">Pomiń</button><span>${sc.i + 1} / ${sc.lista.length}</span><button class="b40 p" data-dalej="1">${ost ? 'Zaczynamy' : 'Dalej'}</button></div></div>`;
     if (n === 3) plansza.querySelector('[data-pomin]').hidden = true;

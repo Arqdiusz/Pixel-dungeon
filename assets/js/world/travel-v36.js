@@ -166,13 +166,13 @@
   // v88: koń idzie za bohaterem, chyba że kazano mu zostać. v89: płynny obraz chodu w chod-konia-v89.js.
   followHorse32 = function () {
     const h = S.p.horse;
-    if (!h || h.zostan || fighting() || mounted() || asMaster() || h.map !== S.map || S.map === '_camp') return;
+    if (!h || h.zostan || fighting() || mounted() || h.map !== S.map || S.map === '_camp') return;
     h.fled = false;
-    ChodKonia.sladem(h, hero());
+    ChodKonia.sladem(h, ChodKonia.pan()); // v89: w prologu Chaber idzie za giermkiem, który idzie za Dobromirem
   };
   useExit = function (e) {
     const h0 = S.p.horse,
-      idzie = !mounted() && !h0.zostan && h0.map === S.map && !asMaster(),
+      idzie = !mounted() && !h0.zostan && h0.map === S.map,
       keep = !mounted() && S.map !== '_camp' && !idzie,
       h = keep ? clone(S.p.horse) : null,
       origin = S.map;

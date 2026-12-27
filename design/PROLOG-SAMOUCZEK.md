@@ -117,7 +117,7 @@ Otwiera się zwykłe okno Obóz z dwoma krokami samouczka.
 Wspólny opis (doklej na początku każdego promptu):
 
 ```
-Medieval illuminated manuscript miniature, early 15th century book of hours style. Gouache on parchment with gold leaf accents, flat perspective, simple stylised landscape, thin black outlines, rich red, ultramarine and green, a red painted frame with small gold dots around the picture, plain aged parchment margin outside the frame. No text, no letters, no captions, no watermark. Portrait format 4:5.
+Medieval illuminated manuscript miniature, early 15th century book of hours style. Gouache on parchment with gold leaf accents, flat perspective, simple stylised landscape, thin black outlines, rich red, ultramarine and green. Full-bleed picture: the painting fills the whole canvas edge to edge, no frame, no border, no margin, no parchment around it (the game adds its own parchment and ornaments). No text, no letters, no captions, no watermark. Portrait format 3:4.
 Characters (keep consistent between pictures):
 - Sir Dobromir: old knight in his sixties, long grey beard, patched mail hauberk under a faded dark blue surcoat with a small gold emblem, conical helmet with a nasal guard and mail coif, round dark blue and gold shield with an iron boss, sword at his hip. Rides Chaber, an old dapple-grey warhorse with saddlebags and a rolled blanket.
 - Zbyszko: squire about sixteen, short brown hair, no helmet, plain undyed wool tunic, belt with a small knife, a blunt training sword. Rides a sturdy brown packhorse loaded with bundles, sacks and a cooking pot.
@@ -133,12 +133,15 @@ Scene: a portrait of the two travellers on a dirt road through green hills. Sir 
 Scene: the two travellers stop on a hilltop at sunset after weeks on the road, dusty and tired; the packhorse lowers its head. Sir Dobromir points ahead with his gloved hand. Far below, beyond forests and a river, lies a small village of wooden houses with a wooden church tower and birch trees around it. Zbyszko looks at his master, puzzled. Warm orange and pink sky.
 ```
 
-**Plansza 3, kopiec.** `kadr_prolog_3.png`
+**Plansza 3, kopiec.** `kadr_prolog_3.png` (poprawki 27.12: grób jak w grze, wzór `design/prolog-plansze/grob-w-grze.png`; grób w głębi pod dębem, nie przy drodze; wieś daleko w tle)
 ```
-Scene: an old oak tree by a road bend at dusk. Under the oak a fresh earth burial mound with a simple wooden cross and a knight's sword laid on it. Zbyszko, alone, sits on the dapple-grey warhorse Chaber, holding a closed leather-bound book against his chest, turning his head back toward the grave. Far away on the right, a small village with a wooden church tower. Calm, sad, evening sky in soft pink and blue.
+Scene: an old lone oak tree in a green meadow at dusk, set back from the road in the middle distance. The road runs across the foreground. Back in the meadow, under the oak and close to its trunk, a fresh grave: a low, long, flat mound of bare brown earth, about the length of a man, with a row of small grey fieldstones laid along its front edge, and a simple wooden cross of two plain planks standing upright in the middle of the mound. Nothing lies on the grave: no sword, no helmet, no shield, no flowers. Zbyszko, alone, sits on the dapple-grey warhorse Chaber on the road in the foreground, holding a closed leather-bound book against his chest, turning his head back toward the grave under the oak. The village is very far away in the background on the right, small and hazy on the horizon: a few wooden houses and a wooden church tower among birch trees. Calm, sad evening sky in soft pink and blue.
+Use the attached reference picture only for the shape of the grave (low earth mound, stones along the front, wooden cross in the middle); paint it in the manuscript style above, not in pixel art.
 ```
 
-Pliki wrzuć do `design/prolog-plansze/` (PNG albo JPG, najlepiej ok. 1024×1280). Gra bierze je z `assets/images/prolog/kadr_prolog_N.png`, gdy numer planszy jest na liście `GOTOWE` w `samouczek-v89.js` (bez listy przeglądarka zgłaszałaby błąd przy brakującym pliku). Dopóki ich nie ma, rysuje zastępczy pergamin z ramką i tekstem planszy.
+Ramka jest w grze, nie na obrazie: pergamin Arka (`tlo_pergamin.jpg`) jako tło karty i jego ornament z węzłów (`ornament_wezly.gif`, 30×120 px, w skali natywnej, powtarzany w pionie) po obu stronach obrazu. Oryginały leżą w `design/prolog-plansze/`, kopie dla gry w `assets/images/prolog/`.
+
+Pliki wrzuć do `design/prolog-plansze/` (PNG albo JPG, najlepiej ok. 960×1280 (3:4)). Gra bierze je z `assets/images/prolog/kadr_prolog_N.png`, gdy numer planszy jest na liście `GOTOWE` w `samouczek-v89.js` (bez listy przeglądarka zgłaszałaby błąd przy brakującym pliku). Dopóki ich nie ma, rysuje zastępczy pergamin z ramką i tekstem planszy.
 
 ## 4. Kod (v89)
 

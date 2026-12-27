@@ -8,6 +8,7 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 v90.0 (`mikstury-v53.js`): życie i staminę leczą tylko flaszki przy pasie (3/4/5 łyków), trudniejsza wygrana walka dolewa po łyku. Do zrobienia: próba balansu w grze, wywary z bonusami (do ustalenia), mistrzowskie flaszki w grodzie.
 v89.1 (`drobne-v90.js`, `tools/grafiki.py`, `design/ikony-drobne/`): drobne przedmioty (materiały, jadło, mikstury, rzeczy z zadań) mają ikony z arkusza Gemini. Do zrobienia: surowa skóra zamiast zwiniętej; mosiądz i stal nie wchodzą w żadne ulepszenie, derka nie ma działania.
 v89.0 (`samouczek-v89.js`, projekt `design/PROLOG-SAMOUCZEK.md`): prolog jako samouczek. Plansze fabuły (czekają na obrazy z Gemini), kółko celu, szlabany na przejściach do rozmowy z księdzem, odkrywanie miejsc i monit, pasek Mocy (mikstura mocy z sakwy, przy pasie dopiero na trzecim miejscu), obóz po wilkach, napad w nocy w środku snu z banerem „NAPAD!” i wymuszonym odpoczynkiem do pełna, Zbyszko z własnym przeciwnikiem (młody wilk, Pyszałek), wieś Brzezina zamiast Brzeziny.
+v88.4 (`eq-v40.js`, `karta-v65.js`, `worek-v66.js`, `karta-v65.css`): rzecz, której nie założysz, ma przygaszony kafelek z kłódką i poziomem; karta od razu pokazuje powód (poziom, walka, juki, pełna sakwa, rzeczy Dobromira), a wyszarzony przycisk po dotknięciu miga tym powodem.
 v88.3 (`prolog-v60.js`, `world-1.js`): kupiec przy wozie stoi przy drodze za mostkiem; z Kamiennego zakrętu można wrócić do wozu przed zasadzką Brunona
 v88.2 (`chod-konia-v89.js`, `travel-v36.js`, `render-1.js`): koń idzie płynnie po śladzie giermka, tuż za nim i w drugim planie; krok giermka bez przystanków przy trzymanym kierunku.
 v88.1 (`travel-v36.js`): przy staminie 1 giermek pieszo idzie o połowę wolniej (krok 2 minuty, wolniejszy ruch i animacja); w siodle i w walce bez zmian.
@@ -96,6 +97,7 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 **Fabuła i zadania**
 - Drugie zadania tych samych osób (`design/MISJE-WSI.md`, sekcja 12.3).
 - Rodzina z łaźni: rozkopany grób i wizyty Bogny przy kopcu.
+- Dobromir ranny w nowym ujęciu (patrzy w prawo) z Gemini; potem podmienić w `tools/grafiki.py`.
 - Prolog: obrazy trzech plansz z Gemini (`design/PROLOG-SAMOUCZEK.md`, sekcja 3), potem dopisać numery do `GOTOWE` w `samouczek-v89.js`; śledzenie do trzech zadań kółkami; okazje „unik” i „dobicie”, szybka podróż od kamieni milowych (`design/PROLOG.md`, sekcja 7).
 - Ustalenia i kolejność fabuły: `design/ZARYS.md`.
 

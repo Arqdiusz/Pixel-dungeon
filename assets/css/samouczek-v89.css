@@ -29,10 +29,14 @@
 /* Plansze fabuły: pergamin z czerwoną ramą, jak miniatura z rękopisu */
 #plansza89{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;background:var(--pl89-cien)}
 #plansza89[hidden]{display:none}
-.pl89karta{width:min(400px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:4px;background:linear-gradient(var(--pl89-perg),var(--pl89-perg2));color:var(--pl89-tx);box-shadow:0 6px 24px rgba(0,0,0,.5)}
-.pl89rama{padding:6px;background:var(--pl89-rama);border-radius:2px}
-.pl89obraz{position:relative;aspect-ratio:4/5;max-height:56vh;margin:auto;display:flex;align-items:center;justify-content:center;overflow:hidden;background:repeating-linear-gradient(135deg,var(--pl89-perg) 0 10px,var(--pl89-perg2) 10px 20px);outline:2px dotted var(--pl89-zloto);outline-offset:-4px}
-.pl89obraz.jest{background:none;outline:0}
+/* Karta na pergaminie Arka (tlo_pergamin.jpg: ciemne brzegi z lewej i prawej zostają, środek się rozciąga),
+   po bokach obrazu ornament z węzłów (ornament_wezly.png, 30×120 px, skala natywna, powtarzany w pionie). */
+.pl89karta{position:relative;isolation:isolate;width:min(400px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;padding:16px 22px 14px;color:var(--pl89-tx-perg);box-shadow:0 6px 24px var(--pl89-cien)}
+.pl89karta::before{content:'';position:absolute;inset:0;z-index:-1;border:solid transparent;border-width:0 14px;border-image:url(../images/prolog/tlo_pergamin.jpg) 0 26 fill / 0 14px stretch;filter:var(--pl89-perg-filtr)}
+.pl89rama{display:flex;align-items:stretch;justify-content:center;gap:6px}
+.pl89orn{flex:0 0 30px;background:url(../images/prolog/ornament_wezly.png) center/30px 120px repeat-y;image-rendering:pixelated;filter:var(--pl89-perg-filtr)}
+.pl89obraz{position:relative;flex:0 1 auto;aspect-ratio:3/4;height:min(56vh,400px);min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 0 1px var(--pl89-obrys)}
+.pl89obraz.jest{box-shadow:0 0 0 1px var(--pl89-obrys),0 2px 6px var(--pl89-cien)}
 .pl89obraz img{width:100%;height:100%;object-fit:cover;display:block}
 .pl89inicjal{font:700 96px/1 Georgia,'Times New Roman',serif;color:var(--pl89-rama);text-shadow:2px 2px 0 var(--pl89-zloto)}
 .pl89tekst{margin:0;font:17px/1.4 Georgia,'Times New Roman',serif;text-align:center}
@@ -42,7 +46,7 @@
 @media (orientation:landscape) and (max-height:520px){
   .pl89karta{width:min(720px,100%);display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;align-items:center}
   .pl89rama{grid-row:1/3}
-  .pl89obraz{height:calc(100vh - 70px);max-height:none}
+  .pl89obraz{height:calc(100vh - 76px);max-height:none}
 }
 dialog#dialog.cv45 button.cv45skip{font-size:13px;opacity:.85}
 .mp64Pin.poi i{background:var(--mp-poi);width:13px;height:13px;transform:rotate(45deg)}
