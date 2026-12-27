@@ -88,7 +88,7 @@ ${tags ? `<div class="gcTags">${tags}</div>` : ''}
       },
       a.mounted
         ? { dot: 'special', name: 'Szarża', range: '2–3 pola', cost: '15 KOŃ +6 STA', dmg: '—', locked: true, sub: '🔒 nauka u stajennego w zamku', subOff: true, tip: 'Szarża\nRozpędzony atak z siodła na wroga 2–3 pola dalej.\nTej techniki nauczy Cię stajenny w zamku.' }
-        : { dot: 'special', name: 'Mocny cios', range: '1 pole', cost: c1 + ' STA', short: a.sta < c1, dmg: d1.join('–'), tip: 'Mocny cios\nCios z całej siły w sąsiednie pole — podwójne obrażenia za znacznie więcej staminy.' },
+        : { dot: 'special', name: 'Mocny cios', range: '1 pole', cost: c1 + ' STA', short: a.sta < c1, dmg: d1.join('–'), tip: 'Mocny cios\nCios z całej siły w sąsiednie pole — podwójne obrażenia za znacznie więcej staminy.\nTrafiony wróg krwawi: −2 HP na początku każdej z 3 rund.' },
       {
         dot: 'power', name: 'Zamach', range: master ? 'wokół' : '2 pola', cost: c2 + ' STA' + (p2 ? ' +' + p2 + ' MOC' : ''),
         short: special && (a.sta < c2 || a.power < p2), dmg: d2.join('–'), locked: !special || a.mounted,

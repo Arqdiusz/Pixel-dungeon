@@ -16,7 +16,7 @@
   // Stan wroga do kropki na mapie / ikonce: [klasa, kolor, opis].
   window.enemyStatus38 = function (e) {
     const t = TYPES[e.type];
-    if (e.stagger > 0) return ['stun', '#c79cff', 'Oszołomiony'];
+    if (e.stagger > 0) return ['stun', '#c79cff', 'Brak równowagi'];
     if (e.guard) return ['guard', '#6fb4ff', 'Broni się'];
     if (e.sta < t.cost) return ['tired', '#f0a24f', 'Zmęczony'];
     return ['ready', '#7fe06a', 'Gotowy do ataku'];
@@ -61,7 +61,7 @@
       if (behind(e, a)) return ['good', 'Stoisz za jego plecami.', 'Atak z zaskoczenia — szarża konna może go wyeliminować' + (e.boss ? ' (bossa tylko zrani).' : '.')];
       return ['calm', 'Nie zauważył Cię.', 'Widzi na ' + fields(viewRange()) + ' przed sobą. Dzieli was ' + fields(dist) + '.'];
     }
-    if (e.stagger > 0) return ['good', 'Oszołomiony.', 'Po szarży pominie najbliższą odpowiedź.'];
+    if (e.stagger > 0) return ['good', 'Brak równowagi.', 'Zachwiał się i pominie najbliższą odpowiedź.'];
     if (e.guard) return ['guard', 'Broni się.', 'Odpoczywał w poprzedniej turze — Twoje ciosy zadają 50% obrażeń.'];
     if (e.sta < t.cost) return ['tired', 'Zmęczony.', 'W swojej turze odpocznie (+7 STA) i będzie się bronić — wtedy Twoje ciosy zadadzą 50%.'];
     const n = Math.floor(e.sta / t.cost);
@@ -94,7 +94,7 @@
         { dot: 'normal', name: 'Zwykły atak', range: fields(t.range), cost: t.cost + ' STA', short: e.sta < t.cost, dmg: d.join('–'),
           tip: 'Zwykły atak\nPodstawowy cios w zasięgu ' + fields(t.range) + '.\nObrażenia ' + d.join('–') + ', koszt ' + t.cost + ' STA.' },
         { dot: 'special', name: t.special, range: fields(t.range), cost: spCost + ' STA', short: e.sta < spCost, dmg: sp.join('–'), sub: spNote, subOff: e.sta < spCost && !observe,
-          tip: t.special + '\n' + (t.opis || FLAVOR[t.special] || '') + '\nUżywa go co 3. turę, jeśli ma co najmniej ' + spCost + ' STA.\n1,5× obrażeń: ' + sp.join('–') + ', koszt ' + spCost + ' STA.' },
+          tip: t.special + '\n' + (t.opis || FLAVOR[t.special] || '') + '\nUżywa go co 3. turę, jeśli ma co najmniej ' + spCost + ' STA.\n1,5× obrażeń: ' + sp.join('–') + ', koszt ' + spCost + ' STA.' + (window.Statusy91 ? Statusy91.skutek(t.special) : '') },
         { dot: 'react', name: 'Reakcja', range: fields(t.range), cost: reCost + ' STA', short: e.sta < reCost, dmg: re.join('–'),
           tip: 'Reakcja\nGdy odchodzisz z jego zasięgu, uderza w odsłonięte plecy.\nPołowa obrażeń (' + re.join('–') + ') za połowę kosztu (' + reCost + ' STA), raz na turę.' }
       ]
