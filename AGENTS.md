@@ -16,6 +16,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 
 ## Mapa dokumentów (czytaj na żądanie)
 - `STATUS.md`: aktualny stan gry (`Status`) oraz lista otwartych tematów (`Do zrobienia`).
+- `docs/STUDIO.md`: zespół agentów studia (`.claude/agents/`), rozmiary zadań S/M/L, bramki, definicja ukończenia.
 - `CODE-MAP.md`: gdzie znajduje się dana funkcja w kodzie.
 - `docs/POSTACIE.md`: wszystkie postacie (bohater, NPC, wrogowie, losowi zbóje, wzorce edytora): rola, statystyki, wygląd, dialogi, pliki. Czytaj przed zmianą lub dodaniem postaci.
 - `design/KOLEJKA.md`: bieżąca kolejność prac (pierwszy nieodhaczony punkt = co brać teraz).
@@ -25,6 +26,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - `CHANGELOG.md`, `VERSION.txt`: historia wersji i numer bieżącej wersji.
 
 ## Zasady
+- Pracuj według `docs/STUDIO.md`: oceń rozmiar zadania (S/M/L). Przy M zleć przegląd agentom `recenzent` i `tester`, przy L przejdź pełną ścieżkę z bramkami B1–B5. Przy S rób sam.
 - Każdy nowy lub zmieniony tekst po polsku (dialogi, narracja) przed zapisem przeczytaj drugi raz jako korektor: składnia, odmiana, interpunkcja, do czego odnoszą się zaimki, styl postaci. Popraw sam; użytkownika pytaj tylko przy wątpliwościach co do sensu.
 - Gdy użytkownik pisze „zrób następne z kolejki” albo „zrób krok N”, otwórz `design/KOLEJKA.md`, weź pierwszy nieodhaczony (albo wskazany) punkt i trzymaj się jego opisu. Na start powiedz, który to punkt i jaki model zaleca.
 - Przed rysowaniem przeczytaj `design/STYL.md`. Na koniec każdej sesji zaktualizuj *Status* i *Do zrobienia* w `STATUS.md`.

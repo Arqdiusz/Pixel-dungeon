@@ -132,6 +132,6 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 **Sprzątanie** (po audycie 24.12): lista w `design/KOLEJKA.md`.
 
 **Narzędzia poza grą**
-- Zespół agentów studia (`.claude/agents/`, proces `docs/STUDIO.md`): czeka na zgodę Arka i na decyzję, czy dopisać go do `AGENTS.md`.
+- Zespół agentów studia (`.claude/agents/`, proces `docs/STUDIO.md`) działa od 27.12, zasada w `AGENTS.md`.
 - Edytor Postaci v2 (`design/edytor-v2/`, start: `HANDOFF.md`, [podgląd](https://arqdiusz.github.io/Pixel-dungeon/design/edytor-v2/)): etap B zaakceptowany; jest kukła 3D i model ciała 2D (`MODEL-CIALA.md`, etapy M1–M4a i P1–P3 zrobione). Dalej M4b, P4 (poprawki i ocena Arka), piersi w pozach (P.15–P.20).
 - Edytor postaci v1 (`design/edytor-postaci/`, [artefakt](https://claude.ai/artifact/3poPEQxhBwhRRWfP2tHeuC)): wspólny model ciała, ruchoma kukła, profil. Przy wdrażaniu łatek do `chars-v39.js` kolory z JSON zamienić na zmienne `--pg-…`.
