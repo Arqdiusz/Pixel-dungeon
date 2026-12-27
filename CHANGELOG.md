@@ -20,6 +20,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v91.1 — Monit zamiast szlabanów, opatrunki u Marty ✅
+
+**Data:** 2026-12-27
+
+- **Szlabany usunięte** (Arek: źle wyglądały). Wszystkie przejścia mają zwykłą poświatę i strzałki.
+- **Duży monit na środku okna gry:** „Czas wrócić na trakt i iść do Brzeziny.” Pojawia się po 35 krokach bez zbliżenia się do celu i przy bocznym przejściu. Przed rozmową z księdzem boczne przejście dalej nie wypuszcza z krainy. We wsi Zbyszko przypomina sobie o księdzu Mateuszu. Monit znika po 5 sekundach i nie blokuje sterowania.
+- **Opatrunki w handlu:** Marta, zielarka, sprzedaje je po 4 monety, bez limitu. Trafiają do sakwy, a gdy jest pełna, do juków (jeśli koń stoi obok).
+- Pliki: `samouczek-v89.js`, `samouczek-v89.css`, `przejscia-v85.js`, `mikstury-v53.js`, `prolog-v60.js` (`Prolog60.opatrunek`), `theme.css` (bez `--px-szl-*` i `--px-szlaban*`).
+
+---
+
 ## v91.0 — Krwawienie i brak równowagi w walce ✅
 
 **Data:** 2026-12-27

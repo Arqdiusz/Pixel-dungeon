@@ -250,6 +250,8 @@ def run():
               closeDialog(); S.scene = null;
               w.cel = JSON.stringify(Samouczek89.cel());
               w.powrot = [Samouczek89.zamkniete(S.maps.road1.exits.find((e) => e.to === 'road3'), 'road1'), Samouczek89.zamkniete(S.maps.road3.exits.find((e) => e.to === 'road1'), 'road3'), Samouczek89.zamkniete(S.maps.road3.exits.find((e) => e.to === 'village'), 'road3')].join(' ');
+              { const x = hero().x, y = hero().y; S.map = 'road3'; hero().x = 20; hero().y = 2; useExit(S.maps.road3.exits.find((e) => e.to === 'forest'));
+                const m = document.getElementById('monit89'); w.monit = S.map + ' ' + (!!m && !m.hidden && m.textContent); S.map = 'road1'; hero().x = x; hero().y = y; }
               hero().x = 25; hero().y = 8; move(0, -1); w.jama = Samouczek89.poi('road1').map((p) => p.n).join();
               closeDialog(); S = JSON.parse(kopia); busy = false; render();
               return w;
@@ -257,8 +259,8 @@ def run():
             check(
                 sam == {"plansza": True, "moc": "1 1 true", "zamach": "0 1 true", "wilczek": "true true", "oboz": "gotuj true true", "bezJedzenia": "gotuj",
                         "gotuj": "spij", "sen": "swit swit89 0 false true", "napad": "2 1 obrona NAPAD!",
-                        "wybor": "false true", "pelna": "po 1 true true true", "cel": '{"map":"road3","x":15,"y":10}', "powrot": "false false true", "jama": "Jama wilków"},
-                f"Prolog jako samouczek: plansze, Moc, obóz, napad w nocy, odpoczynek do pełna, Jama wilków ({sam})",
+                        "wybor": "false true", "pelna": "po 1 true true true", "cel": '{"map":"road3","x":15,"y":10}', "powrot": "false false true", "monit": "road3 Pan DobromirCzas wrócić na trakt i iść do Brzeziny.", "jama": "Jama wilków"},
+                f"Prolog jako samouczek: plansze, Moc, obóz, napad w nocy, odpoczynek do pełna, monit przy bocznym przejściu, Jama wilków ({sam})",
             )
 
             # 5b. Karta Dobromira w prologu i powrót do giermka po jego śmierci (dobromir-v62.js)
@@ -347,10 +349,13 @@ def run():
                 S.combat = { active: true, ids: trudna ? ['a', 'b', 'c'] : ['a'], movesUsed: 0, reactions: {}, lost: 0, round: 1 }; render();
                 S.combat.active = false; render(); return z(); };
               w.latwa = walka(false); w.trudna = walka(true); render(); w.raz = z();
+              // v91.1: opatrunek u Marty kosztuje 4 monety i trafia do sakwy; na drugi nie starcza
+              const op = () => S.p.bag.filter((x) => x.kind === 'opatrunek').length;
+              S.p.gold = 5; S.p.bag = []; M.kupOpatrunek(); M.kupOpatrunek(); w.opatrunek = [S.p.gold, op()].join(); closeDialog();
               S = JSON.parse(kopia); render(); return w;
             })()""")
-            check(v90 == {"stare": "12,1,0", "latwa": "0,0", "trudna": "1,1", "raz": "1,1"},
-                  f"Flaszki: stare mikstury na monety, ciężka walka dolewa po łyku ({v90})")
+            check(v90 == {"stare": "12,1,0", "latwa": "0,0", "trudna": "1,1", "raz": "1,1", "opatrunek": "1,1"},
+                  f"Flaszki: stare mikstury na monety, ciężka walka dolewa po łyku, opatrunek u Marty za 4 monety ({v90})")
 
             # X na karcie „Więcej” wraca do Ekwipunku; zbroja pokazuje miejsca przy pasie; Postać ma belkę cech i pasek „Koń”.
             frame2.evaluate("S.p.eq.armor = Items40.make('armor', 'gambeson'); panel('gear')")
@@ -822,7 +827,7 @@ def run():
             trakt = f.evaluate(
                 """(async () => {
                   const kopia = JSON.stringify(S), w = {}, T8 = Trakt68, z = () => T8.Z();
-                  S.quest.discovered = true; // szlabany samouczka (v89) zamykają przejścia do rozmowy z księdzem
+                  S.quest.discovered = true; // samouczek (v89) zawraca z bocznych przejść do rozmowy z księdzem
                   const idz = (map, x, y) => { S.map = map; hero().x = x; hero().y = y; hero().mounted = false; };
                   const gada = () => talk(map().npcs.find((n) => T8.KUPCY[n.id]));
                   const klik = async (t) => { for (let i = 0; i < 6; i++) { await new Promise((r) => setTimeout(r, 40)); const b = [...document.querySelectorAll('#dialogBody .choices button, #dialogBody .cv45choices button')].find((x) => x.textContent.includes(t)); if (b) { b.click(); return true; } const d = document.querySelector('.cv45next'); if (!d) return false; d.click(); } return false; };
