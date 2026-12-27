@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v88.3)
+## Status (v88.4)
+v88.4 (`eq-v40.js`, `karta-v65.js`, `worek-v66.js`, `karta-v65.css`): rzecz, której nie założysz, ma przygaszony kafelek z kłódką i poziomem; karta od razu pokazuje powód (poziom, walka, juki, pełna sakwa, rzeczy Dobromira), a wyszarzony przycisk po dotknięciu miga tym powodem.
 v88.3 (`prolog-v60.js`, `world-1.js`): kupiec przy wozie stoi przy drodze za mostkiem; z Kamiennego zakrętu można wrócić do wozu przed zasadzką Brunona
 v88.2 (`chod-konia-v89.js`, `travel-v36.js`, `render-1.js`): koń idzie płynnie po śladzie giermka, tuż za nim i w drugim planie; krok giermka bez przystanków przy trzymanym kierunku.
 v88.1 (`travel-v36.js`): przy staminie 1 giermek pieszo idzie o połowę wolniej (krok 2 minuty, wolniejszy ruch i animacja); w siodle i w walce bez zmian.

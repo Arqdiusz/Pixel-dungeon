@@ -85,13 +85,19 @@
     for (const k in SCORE) s += SCORE[k] * ((t.after[k] || 0) - (t.before[k] || 0));
     return s > 0.05 ? 'up' : s < -0.05 ? 'down' : 'same';
   }
+  // Powód, dla którego strój teraz nie wejdzie (poza poziomem): w walce zmienisz tylko broń
+  const zakaz = (it) => (it && it.kind === 'gear' && !asMaster() && fighting() && it.slot !== 'weapon' ? 'W walce zmienisz tylko broń' : '');
   function tile(it, key, opts = {}) {
     if (!it) return `<span class="t40 free" aria-hidden="true">${opts.free || ''}</span>`;
     const cmp = opts.noCmp ? '' : better(it);
     const qty = it.qty > 1 ? `<b class="q40">×${it.qty}</b>` : '';
+    // v88.4: rzecz, której teraz nie założysz, jest przygaszona i ma kłódkę z wymaganym poziomem
+    const nie = zakaz(it);
     const mark =
       cmp === 'lock'
-        ? `<span class="lk40" title="Za niski poziom">${icon('lock')}</span>`
+        ? `<span class="lk40 nie40" title="Od poziomu ${it.lvl}">${icon('lock')}<b>${it.lvl}</b></span>`
+        : nie
+          ? `<span class="lk40 nie40" title="${esc(nie)}">${icon('lock')}</span>`
         : cmp === 'up'
           ? '<i class="ar40 up" title="Lepszy">▲</i>'
           : cmp === 'down'
@@ -101,7 +107,8 @@
       it.kind === 'gear' && !asMaster() && !I.lockedLvl(it) && I.missStr(it)
         ? '<i class="sw40" title="Za mało Siły">!</i>'
         : '';
-    return `<button class="t40 r${it.rarity || 0}" data-k="${key}" aria-label="${esc(it.name)}${it.qty > 1 ? ', ' + it.qty + ' sztuk' : ''}">${C.itemSVG(it)}${qty}${mark}${warn}</button>`;
+    const zak = cmp === 'lock' ? 'od poziomu ' + it.lvl : nie;
+    return `<button class="t40 r${it.rarity || 0}${zak ? ' zak40' : ''}" data-k="${key}" aria-label="${esc(it.name)}${it.qty > 1 ? ', ' + it.qty + ' sztuk' : ''}${zak ? ', ' + esc(zak.toLowerCase()) : ''}">${C.itemSVG(it)}${qty}${mark}${warn}</button>`;
   }
   function statChips(it) {
     const f = I.factor(it),
