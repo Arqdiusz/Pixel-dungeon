@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v90.0)
+## Status (v90.1)
+v90.1 (`samouczek-v89.js`, `chod-konia-v89.js`, `render-1.js`, `story.js`): trzy plansze z obrazami, w prologu konie w szeregu za giermkiem, kółko celu omija wóz kupca, zbolała mina kupca.
 v90.0 (`mikstury-v53.js`): życie i staminę leczą tylko flaszki przy pasie (3/4/5 łyków), trudniejsza wygrana walka dolewa po łyku. Do zrobienia: próba balansu w grze, wywary z bonusami (do ustalenia), mistrzowskie flaszki w grodzie.
 v89.1 (`drobne-v90.js`, `tools/grafiki.py`, `design/ikony-drobne/`): drobne przedmioty (materiały, jadło, mikstury, rzeczy z zadań) mają ikony z arkusza Gemini. Do zrobienia: surowa skóra zamiast zwiniętej; mosiądz i stal nie wchodzą w żadne ulepszenie, derka nie ma działania.
 v89.0 (`samouczek-v89.js`, projekt `design/PROLOG-SAMOUCZEK.md`): prolog jako samouczek. Plansze fabuły (czekają na obrazy z Gemini), kółko celu, szlabany na przejściach do rozmowy z księdzem, odkrywanie miejsc i monit, pasek Mocy (mikstura mocy z sakwy, przy pasie dopiero na trzecim miejscu), obóz po wilkach, napad w nocy w środku snu z banerem „NAPAD!” i wymuszonym odpoczynkiem do pełna, Zbyszko z własnym przeciwnikiem (młody wilk, Pyszałek), wieś Brzezina zamiast Brzeziny.
@@ -98,7 +99,8 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 - Drugie zadania tych samych osób (`design/MISJE-WSI.md`, sekcja 12.3).
 - Rodzina z łaźni: rozkopany grób i wizyty Bogny przy kopcu.
 - Dobromir ranny w nowym ujęciu (patrzy w prawo) z Gemini; potem podmienić w `tools/grafiki.py`.
-- Prolog: obrazy trzech plansz z Gemini (`design/PROLOG-SAMOUCZEK.md`, sekcja 3), potem dopisać numery do `GOTOWE` w `samouczek-v89.js`; śledzenie do trzech zadań kółkami; okazje „unik” i „dobicie”, szybka podróż od kamieni milowych (`design/PROLOG.md`, sekcja 7).
+- Kupiec Wojciech: portret ze smutną miną (do rozmowy przy wozie).
+- Prolog: obraz planszy 3 (grób) jest tymczasowy, Arek może go wymienić; prompty w `design/PROLOG-SAMOUCZEK.md`, sekcja 3; śledzenie do trzech zadań kółkami; okazje „unik” i „dobicie”, szybka podróż od kamieni milowych (`design/PROLOG.md`, sekcja 7).
 - Ustalenia i kolejność fabuły: `design/ZARYS.md`.
 
 **Grafiki**
