@@ -1,3 +1,4 @@
+v94.0 — Zwarty nagłówek i kronika nad belką
 v93.0 — Samouczki krok po kroku z mrugającymi ikonami
 v92.0 — Broń ma własne obrażenia, Siła dokłada połowę
 v91.1 — Monit zamiast szlabanów, opatrunki u Marty

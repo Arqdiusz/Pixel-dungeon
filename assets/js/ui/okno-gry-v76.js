@@ -2,10 +2,10 @@
  * „Okno gry, ekran startowy, menu i kronika: propozycje”, zgoda Arka 24.12 bez nowych ikon).
  *
  * - Kamera zatrzymuje się na skraju mapy (bez czarnej pustki za krawędzią).
- * - Kronika znika z planszy: nowe wpisy pokazują się jako dymki u góry okna gry i same gasną.
- *   Wpisy „Samouczek: …” to podpowiedź na dole okna z przyciskiem „Rozumiem”.
- * - Przyciski na planszy: Opcje w prawym górnym rogu, Kronika, pola widzenia, przybliżenie i Mapa w pionowym pasku po prawej.
- * - Nagłówek: Zbyszko (w prologu Dobromir), tytuł ze sławy, „Poz. N”, cienki pasek EXP; stany jako plakietki.
+ * - Kronika znika z planszy. Od v94.0 ostatnie wpisy stoją w stałym polu nad belką (#kron94, dotknięcie otwiera kronikę),
+ *   a wpisy „Samouczek: …” to podpowiedź w tym samym polu z przyciskiem „Rozumiem”.
+ * - Przyciski na planszy: pola widzenia, przybliżenie i Mapa w pionowym pasku po prawej.
+ * - Nagłówek: Zbyszko (w prologu Dobromir), „Poz. N”, cienki pasek EXP (układ: naglowek-v94.js).
  * - Ekran startowy: tytuł nad krajobrazem, „Kontynuuj” mówi, co się wczyta; bez technicznych napisów.
  * - Kronika: wpisy po dniach, z godziną i ikoną rodzaju, filtry, walka zwinięta do jednej linii.
  * Wpisy kroniki mają od v76 pola m (minuta świata) i w (wpis z walki), patrz log() w core.js.
@@ -50,19 +50,27 @@
   const dzienZ = (m) => 1 + Math.floor(m / 1440);
   const samouczek = (e) => /^Samouczek:\s*/.test(e.text || '');
 
-  /* ── Dymki zdarzeń i podpowiedź w oknie gry ────────────────────── */
-  const dymki = mk('div', 'dymki72');
-  dymki.id = 'dymki72';
-  dymki.setAttribute('aria-live', 'polite');
+  /* ── Pole kroniki nad belką i podpowiedź (v94.0; dawniej dymki na planszy, które gasły) ── */
+  // Pole stoi w #controls (w pionie między oknem gry a belką #pas86, w poziomie w prawej kolumnie), układ: naglowek-v94.css.
+  const dol = mk('div', 'dol94');
+  dol.id = 'dol94';
+  const kron = mk('div', 'kron94');
+  kron.id = 'kron94';
+  kron.tabIndex = 0;
+  kron.setAttribute('role', 'button');
+  kron.setAttribute('aria-label', 'Kronika: ostatnie wpisy. Dotknij, aby otworzyć całą.');
+  const otworz = () => { if (canAct()) panel('logs'); };
+  kron.onclick = otworz;
+  kron.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); otworz(); } };
   const rada = mk('div', 'rada72');
   rada.id = 'rada72';
   rada.hidden = true;
   rada.innerHTML = '<p></p><button type="button">Rozumiem</button>';
   rada.querySelector('button').onclick = () => { rada.hidden = true; };
-  $('view').append(dymki, rada);
+  dol.append(kron, rada);
+  $('controls').prepend(dol);
 
-  let stanS = null, ostatni = null, radaGdzie = null;
-  const przytnij = () => { const max = fighting() ? 1 : 3; while (dymki.children.length > max) dymki.firstElementChild.remove(); };
+  let stanS = null, ostatni = null, radaGdzie = null, klucz = '';
   // Podpowiedź znika sama, gdy przestaje pasować (v80.1): początek walki, zmiana krainy, zrobiony opatrunek z prologu.
   const radaStan = () => ({ map: S.map, walka: fighting(), opatrunek: S.prologue && S.prologue.opatrunek });
   function radaPilnuj() {
@@ -70,76 +78,53 @@
     const t = radaStan();
     if (t.map !== radaGdzie.map || (t.walka && !radaGdzie.walka) || (t.opatrunek === 'zrobione' && radaGdzie.opatrunek !== 'zrobione')) rada.hidden = true;
   }
-  const ruch = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function dymek(e) {
-    const d = mk('div', 'dymek72 ' + kat(e) + (wazny(e) ? ' wazny' : ''));
-    d.innerHTML = '<span class="ic72">' + icon(KAT[kat(e)][1]) + '</span>';
-    const t = mk('span', 'tx72');
-    richLog(t, e);
-    d.append(t);
-    dymki.append(d);
-    przytnij();
-    // W walce (v80.1) dymek jest jeden, w jednej linii i gaśnie szybciej, żeby nie zasłaniał wrogów u góry planszy.
-    const czas = fighting() ? 2200 + Math.min(1200, (e.text || '').length * 15) : (wazny(e) ? 7000 : 4500) + Math.min(3000, (e.text || '').length * 25);
-    setTimeout(() => {
-      if (!d.isConnected) return;
-      if (!ruch()) return d.remove();
-      d.classList.add('znika');
-      setTimeout(() => d.remove(), 400);
-    }, czas);
+  // Trzy ostatnie wpisy (bez podpowiedzi samouczka); w pionie CSS pokazuje dwa. Nowy na dole, starsze przygaszone.
+  function poleKroniki() {
+    const lista = S.messages || [], ost = lista[lista.length - 1];
+    const k = lista.length + ':' + (ost ? (ost.count || 1) + ost.text : '');
+    if (k === klucz) return;
+    klucz = k;
+    const wpisy = [];
+    for (let i = lista.length - 1; i >= 0 && wpisy.length < 3; i--) if (!samouczek(lista[i])) wpisy.unshift(lista[i]);
+    if (!wpisy.length) { kron.innerHTML = '<div class="wp94 stary"><span class="tx72">Kronika jest jeszcze pusta.</span></div>'; return; }
+    kron.replaceChildren();
+    wpisy.forEach((e, i) => {
+      const d = mk('div', 'wp94 ' + kat(e) + (i < wpisy.length - 1 ? ' stary' : ' nowy') + (wazny(e) ? ' wazny' : ''));
+      d.innerHTML = '<span class="ic72">' + icon(KAT[kat(e)][1]) + '</span>';
+      const t = mk('span', 'tx72');
+      richLog(t, e);
+      if (e.count > 1) t.append(' ×' + e.count);
+      d.append(t);
+      kron.append(d);
+    });
   }
   function noweWpisy() {
     const lista = S.messages || [];
-    if (S !== stanS) { // nowa gra albo wczytany zapis: bez dymków ze starych wpisów
-      stanS = S; ostatni = lista[lista.length - 1] || null;
-      dymki.replaceChildren(); rada.hidden = true;
+    if (S !== stanS) { // nowa gra albo wczytany zapis: pole pokazuje ostatnie wpisy, bez podpowiedzi ze starych
+      stanS = S; ostatni = lista[lista.length - 1] || null; klucz = '';
+      rada.hidden = true;
+      poleKroniki();
       return;
     }
-    if (!lista.length || lista[lista.length - 1] === ostatni) return;
-    // W czasie animacji walki (replay) wpisy czekają: dymek z wynikiem ciosu pokazuje się dopiero, gdy cios doleci.
+    // W czasie animacji walki (replay) wpisy czekają: wynik ciosu pokazuje się dopiero, gdy cios doleci.
     if (typeof replay !== 'undefined' && replay) return;
+    poleKroniki();
+    if (!lista.length || lista[lista.length - 1] === ostatni) return;
     const i = ostatni ? lista.lastIndexOf(ostatni) : -1;
     const nowe = lista.slice(i >= 0 ? i + 1 : -1);
     ostatni = lista[lista.length - 1];
     for (const e of nowe.slice(-4)) {
-      if (samouczek(e)) {
-        rada.querySelector('p').innerHTML = '<b>Podpowiedź.</b> ' + esc(e.text.replace(/^Samouczek:\s*/, ''));
-        rada.hidden = false;
-        radaGdzie = radaStan();
-      } else dymek(e);
+      if (!samouczek(e)) continue;
+      rada.querySelector('p').innerHTML = '<b>Podpowiedź.</b> ' + esc(e.text.replace(/^Samouczek:\s*/, ''));
+      rada.hidden = false;
+      radaGdzie = radaStan();
     }
   }
 
-  /* ── Pasek przycisków na planszy ───────────────────────────────── */
-  const pasek = $('mapbtn39');
-  if (pasek && $('log39')) pasek.prepend($('log39'));
-
-  /* ── Nagłówek ──────────────────────────────────────────────────── */
-  const tytul = mk('button', 'tyt72 zkLink');
-  tytul.id = 'tyt72';
-  tytul.type = 'button';
-  tytul.onclick = () => { if (canAct() && !fighting()) panel('character'); };
-  $('name39')?.after(tytul);
+  /* ── Nagłówek: pasek EXP (układ i reszta nagłówka: naglowek-v94.js) ── */
   const exp = mk('div', 'exp72', '<i></i>');
   exp.id = 'exp72';
   document.querySelector('#head39 .who39')?.append(exp);
-
-  // Stany pod paskami jako plakietki (dawniej jeden długi wiersz z kropkami).
-  function plakietki() {
-    const st = $('survivalStatus');
-    if (!st || st.dataset.v76 === st.textContent) return;
-    const czesci = st.textContent.replace(/^\s*🍖\s*/u, '').split(' · ').map((t) => t.trim()).filter(Boolean);
-    const out = [];
-    for (let t of czesci) {
-      if (/^Polowanie\s*—/.test(t)) continue;
-      t = t.replace(/^(Zbieractwo|Polowanie) P(\d)/, '$1 $2');
-      const cls = /^bez bonusu/.test(t) ? ' slaba' : /ZATRUTY|głodny|Głodny|przejedzony/i.test(t) ? ' zla' : '';
-      t = t === 'ZATRUTY' ? 'Zatruty' : t[0].toUpperCase() + t.slice(1);
-      out.push('<span class="pl72' + cls + '">' + esc(t) + '</span>');
-    }
-    st.innerHTML = out.join('');
-    st.dataset.v76 = st.textContent;
-  }
 
   Hooks.wrap('render', function (next, ...args) {
     const r = next(...args);
@@ -147,8 +132,6 @@
     const m = master();
     const imie = $('name39');
     if (imie) imie.textContent = m ? 'Dobromir' : 'Zbyszko';
-    tytul.textContent = m ? 'Rycerz' : window.Zadania ? Zadania.tytul(S.slawa ? S.slawa.pkt : 0) : 'Giermek';
-    tytul.disabled = m;
     const lv = $('lvl39');
     if (lv) lv.textContent = lv.textContent.replace(/^LVL\s*/, 'Poz. ');
     if (window.Exp67 && !m) {
@@ -157,9 +140,7 @@
       exp.firstElementChild.style.width = Math.round((e.v / e.max) * 100) + '%';
       exp.title = e.tip.replace(/\n/g, ' ');
     } else exp.hidden = true;
-    plakietki();
-    dymki.classList.toggle('wWalce', fighting());
-    przytnij();
+    kron.classList.toggle('wWalce', fighting());
     noweWpisy();
     radaPilnuj();
     return r;

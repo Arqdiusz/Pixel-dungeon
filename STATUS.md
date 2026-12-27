@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v93.0)
+## Status (v94.0)
+v94.0 (`naglowek-v94.js`, `okno-gry-v76.js`): zwarty nagłówek (portret, imię, poziom, miejsce i czas, złe stany jako ikonki, cztery paski w jednym rzędzie) i stałe pole kroniki nad belką zamiast dymków na planszy; podpowiedź samouczka w tym samym polu. Okno gry w pionie 492 px zamiast 469.
 v93.0 (`przewodnik-v93.js`): wszystkie samouczki prowadzą krok po kroku: ramka z jednym poleceniem, mrugający przycisk ze strzałką, „Dlaczego?” z wyjaśnieniem; 21 lekcji w prologu i po nim, wyłącznik w Opcjach.
 v92.0 (`items-v40.js`, `combat.js`, `kowal-v70.js`): broń ma własne obrażenia (`it.dmg`), zwykły cios = broń + ½ Siły, broń nie dodaje Siły; zastaw w obronie 40% + 2% za punkt Siły (najwyżej 70%). Dobromir i wrogowie bez zmian.
 v91.1 (`samouczek-v89.js`, `przejscia-v85.js`, `mikstury-v53.js`): zamiast szlabanów duży monit na środku okna gry (błądzenie albo boczne przejście przed rozmową z księdzem), opatrunki u Marty po 4 monety.
@@ -89,7 +90,10 @@ Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, 
 
 Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/POMYSLY.md`.
 
+**Zakładka Umiejętności (inny wątek):** od v94.0 zbieractwo, polowanie i bonus z posiłku nie są widoczne w nagłówku; ma je pokazać nowa zakładka Umiejętności (`Meals44.hud()`, `Forage43.flvl/hlvl`). Do tego czasu bonus z posiłku widać w oknie Obóz, a poziomy zbieractwa i polowania tylko we wpisach kroniki przy awansie.
+
 **Do oceny przez Arka (na telefonie)**
+- Nagłówek i kronika nad belką (v94.0): czytelność pasków z samą liczbą, czy dwa wpisy kroniki wystarczą, ikonki stanów.
 - Samouczki (v93.0): czy polecenia są jasne, czy mruganie wystarczy i czy ramka nie przeszkadza.
 - Obrażenia broni (v92.0): czy walki na starcie nie są za długie (pałka i kord po prologu są cudze, −20%), czy ciężka broń wyraźnie bije mocniej. Do przeliczenia potem: wrogowie pod nowe liczby, Dobromir na tym samym wzorze.
 - Stany w walce (v91.0): czy liczby krwawienia i braku równowagi pasują, czy ikonki nad postaciami są czytelne.
