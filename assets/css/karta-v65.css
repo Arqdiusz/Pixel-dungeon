@@ -218,3 +218,15 @@ html.poziom .kol61{gap:7px}
 html:not(.poziom) .kol61{gap:16px}
 html:not(.poziom) .kol61:first-child{gap:32px}
 body.v40 dialog#dialog.pk-eq .kol61 .fr40[data-slot="gloves"]>svg{left:-2%!important;width:104%!important}
+/* v88.4: czego teraz nie założysz. Kafelek przygaszony, kłódka z poziomem; przycisk mówi, czemu */
+body.v40 .t40.zak40>svg{filter:grayscale(.9);opacity:.45}
+body.v40 .t40.zak40{background-image:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in srgb,var(--bad) 9%,transparent) 7px 9px)!important}
+body.v40 .lk40.nie40{width:auto;height:18px;min-width:18px;right:2px;top:2px;display:inline-flex;align-items:center;justify-content:center;gap:1px;padding:0 3px;box-sizing:border-box;opacity:1;color:var(--bad);background:var(--onbg-bg);border:1px solid var(--bad);border-radius:3px;font:800 12px/1 var(--body)}
+body.v40 .lk40.nie40 .icon{width:12px;height:12px}
+body.v40 .lk40.nie40 b{font:inherit}
+.pk-uw .pk-zn{width:14px;height:14px;vertical-align:-2px;margin-right:5px;color:var(--bad)}
+.pk-zrLk{display:inline-flex;align-items:center;gap:3px}.pk-zrLk .pk-zn{width:13px;height:13px}
+body.v40 .b40.pk-nie{opacity:.65;cursor:not-allowed;filter:grayscale(.6)}
+body.v40 .b40.pk-nie .pk-zn{width:15px;height:15px}
+@keyframes pk-mig{0%,100%{background:color-mix(in srgb,var(--bad) 8%,transparent)}30%,70%{background:color-mix(in srgb,var(--bad) 30%,transparent)}}
+.pk-uw.pk-mig{animation:pk-mig .7s ease 2}

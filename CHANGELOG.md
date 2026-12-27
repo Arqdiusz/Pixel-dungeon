@@ -5,7 +5,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v89.0 — Prolog jako samouczek: plansze, cel, szlabany, Moc, obóz i napad w nocy 🔧
+## v89.0 — Prolog jako samouczek: plansze, cel, szlabany, Moc, obóz i napad w nocy ✅
 
 **Data:** 2026-12-26 · projekt: `design/PROLOG-SAMOUCZEK.md`
 
@@ -24,6 +24,15 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Brunon**: Zbyszko dostaje własnego przeciwnika, Pyszałka, na dwa pchnięcia.
 - **Krótsze rozmowy**: Zbyszko pyta o cel, Dobromir zbywa go i kpiąco sprawdza, co zapamiętał z nauk; wilki, wóz, Brunon i przysięga skrócone; prolog zaczyna się o 18:00. W każdej dłuższej rozmowie przycisk „Pomiń”.
 - Kod: `story/samouczek-v89.js`, `css/samouczek-v89.css`, zmiany w `story.js`, `prolog-v60.js`, `dialog-v45.js`, `meals-v44.js`, `mikstury-v53.js`, `oboz-v70.js`, `world-1.js`, `przejscia-v85.js`, `mapa-v64.js`, nazwa wsi w wielu plikach; zmienne `--moc89`, `--cel89-…`, `--pl89-…`, `--pas89-…`, `--px-szl-…` w `theme.css`. Test: sprawdzenie samouczka w `tools/test-gra.py` (68/68).
+## v88.4 — Widać, czego nie założysz i dlaczego ✅
+
+**Data:** 2026-12-26
+
+- **Kafelek rzeczy, której jeszcze nie założysz, jest przygaszony i przekreślony ukośnymi paskami**, a w rogu ma czerwoną kłódkę z potrzebnym poziomem (np. 🔒7). Tak samo w sakwie, jukach i worku z łupem. W walce zbroja i strój dostają samą kłódkę, bo zmienisz tylko broń.
+- **Pod sakwą krótka legenda**: „kłódka z liczbą: założysz od tego poziomu” (tylko gdy jest taka rzecz).
+- **Na karcie przedmiotu powód widać od razu** w czerwonej ramce z kłódką: za niski poziom (z tym, ile masz), walka, brak Chabra przy jukach, pełna sakwa. W prologu, przy rzeczach Dobromira, karta mówi, że ekwipunek giermka zmienisz, gdy go poprowadzisz.
+- **Przycisk „Od poziomu 7” albo „Załóż” z kłódką da się dotknąć**: zamiast nic nie robić, miga ramką z powodem. Na liście „Zamień na…” poziom ma kłódkę.
+
 ## v88.3 — Do kupca przy wozie da się podejść i wrócić ✅
 
 **Data:** 2026-12-25

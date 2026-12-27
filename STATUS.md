@@ -6,6 +6,7 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 ## Status (v89.0)
 v89.0 (`samouczek-v89.js`, projekt `design/PROLOG-SAMOUCZEK.md`): prolog jako samouczek. Plansze fabuły (czekają na obrazy z Gemini), kółko celu, szlabany na przejściach do rozmowy z księdzem, odkrywanie miejsc i monit, pasek Mocy (mikstura mocy z sakwy, przy pasie dopiero na trzecim miejscu), obóz po wilkach, napad w nocy w środku snu z banerem „NAPAD!” i wymuszonym odpoczynkiem do pełna, Zbyszko z własnym przeciwnikiem (młody wilk, Pyszałek), wieś Brzezina zamiast Brzeziny.
+v88.4 (`eq-v40.js`, `karta-v65.js`, `worek-v66.js`, `karta-v65.css`): rzecz, której nie założysz, ma przygaszony kafelek z kłódką i poziomem; karta od razu pokazuje powód (poziom, walka, juki, pełna sakwa, rzeczy Dobromira), a wyszarzony przycisk po dotknięciu miga tym powodem.
 v88.3 (`prolog-v60.js`, `world-1.js`): kupiec przy wozie stoi przy drodze za mostkiem; z Kamiennego zakrętu można wrócić do wozu przed zasadzką Brunona
 v88.2 (`chod-konia-v89.js`, `travel-v36.js`, `render-1.js`): koń idzie płynnie po śladzie giermka, tuż za nim i w drugim planie; krok giermka bez przystanków przy trzymanym kierunku.
 v88.1 (`travel-v36.js`): przy staminie 1 giermek pieszo idzie o połowę wolniej (krok 2 minuty, wolniejszy ruch i animacja); w siodle i w walce bez zmian.
