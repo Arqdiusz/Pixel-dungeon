@@ -287,7 +287,6 @@ html.poziom .wyb60grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 
 /* v61: grafiki pikselowe (grafiki-v61.js). Ostre piksele tylko przy powiększaniu, na zwykłym ekranie wygładzone zmniejszenie. */
 @media (min-resolution:1.6dppx){.g61 image{image-rendering:pixelated}}
-.g61.mat66 image{image-rendering:pixelated}
 .c39Fig:has(>.karta61){height:302px}
 .karta61 .tlo61{opacity:.6;filter:saturate(.55)}
 html.poziom .c39Fig:has(>.karta61){height:220px}

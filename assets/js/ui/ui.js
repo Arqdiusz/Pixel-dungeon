@@ -93,7 +93,7 @@ function freshState() {
         armor: { kind: 'gear', slot: 'armor', name: 'Łatany kaftan', rarity: 0, stats: {} },
         pants: { kind: 'gear', slot: 'pants', name: 'Znoszone spodnie', rarity: 0, stats: {} },
       },
-      bag: [potion('hp', 2), potion('sta', 2)],
+      bag: [],
     },
     messages: [],
   };

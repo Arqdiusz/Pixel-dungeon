@@ -16,9 +16,6 @@
   const mat = (k, n) => [I.MAT[k][0].toLowerCase() + ' ×' + n, () => I.addMat(k, n)];
   const monety = (n) => [n + ' monet', () => { S.p.gold += n; }];
   const razem = (a, b) => [a[0] + ' i ' + b[0], () => { a[1](); b[1](); }];
-  const mikstury = (n) => [n === 3 ? '3 mikstury' : n + ' mikstury', () => {
-    for (let i = 0; i < n; i++) { const k = i % 2 ? 'sta' : 'hp'; if (!I.addPotion(k, 1)) map().drops.push({ x: hero().x, y: hero().y, item: potion(k, 1) }); }
-  }];
   const KUPCY = {
     gerard68: {
       imie: 'Gerard, sukiennik', type: 9, dopelniacz: 'Gerarda',
@@ -40,8 +37,8 @@
       imie: 'Mira, handlarka', type: 4, dopelniacz: 'Miry',
       prosba: ['Jedziesz może w stronę zamku? Mam wosk, miód i garnki.', 'Ostatnim razem straciłam na tym trakcie pół towaru. Drugi raz sama nie pojadę.'],
       brama: 'Ani jeden garnek nie pękł. A już się żegnałam z miodem.', obrany: 'Znowu to samo miejsce i znowu pół wozu. Miód też wzięli.',
-      pelna: () => [mat('mosiadz', 2), mikstury(3), monety(18)],
-      polowa: () => [mat('mosiadz', 1), mikstury(2), monety(9)],
+      pelna: () => [mat('mosiadz', 2), mat('skora', 3), monety(18)],
+      polowa: () => [mat('mosiadz', 1), mat('skora', 2), monety(9)],
       towar: { mosiadz: [12, 2], plotno: [5, 2] },
     },
   };

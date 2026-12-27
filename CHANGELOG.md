@@ -5,6 +5,28 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v90.0 — Flaszki zamiast mikstur życia i staminy ✅
+
+**Data:** 2026-12-26
+
+- **Mikstury życia i staminy znikają z sakwy, juków i łupów.** Zostają stałe flaszki przy pasie. Stare mikstury ze starych zapisów zamieniają się w 4 monety za sztukę.
+- **Zwykła flaszka ma 3 łyki** (+12 życia / +14 staminy), dobra 4 (+16 / +18), mistrzowska 5 (+22 / +25). Łyk działa od razu.
+- **Po trudniejszej wygranej walce** (3+ wrogów albo wróg z 28+ życia) wraca po 1 łyku do obu flaszek. Sen i krótki obóz działają jak dotąd.
+- Marta sprzedaje dobre flaszki od 3. poziomu postaci; mistrzowskich już nie sprzedaje.
+- Kupiec Wojciech za postawienie wozu daje 5 monet, Mira zamiast mikstur daje skórę.
+- Pliki: `mikstury-v53.js`, `items-v40.js`, `combat.js`, `story.js`, `trakt-v68.js`, `ui.js`, `design/OBOZ.md`, `test-gra.py`.
+
+---
+
+## v89.1 — Nowe ikony drobnych przedmiotów ✅
+
+**Data:** 2026-12-26
+
+- Materiały, jadło, mikstury, opatrunek, derka i rzeczy z zadań mają nowe ikony z jednego arkusza (`design/ikony-drobne/`). Zastępują rysunki 16×16 i proste SVG.
+- Pliki: `drobne-v90.js` (nowy), `tools/grafiki.py`, `assets/images/drobne/`, `grafiki-v61.js`, `misje-v78.js`.
+
+---
+
 ## v89.0 — Prolog jako samouczek: plansze, cel, szlabany, Moc, obóz i napad w nocy ✅
 
 **Data:** 2026-12-26 · projekt: `design/PROLOG-SAMOUCZEK.md`
