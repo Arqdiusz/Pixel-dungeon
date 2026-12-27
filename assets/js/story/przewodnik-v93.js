@@ -54,7 +54,7 @@
 
   const KROK = {
     oddech: { k: 'oddech', t: 'Złap oddech: Obrona', x: 'Brakuje staminy na cios. Dotknij mrugającej tarczy' + klaw('E') + '.', d: 'Każdy cios kosztuje staminę (żółty pasek). Obrona oddaje jej część i osłania przed ciosami. Możesz też łyknąć z flaszki staminy przy pasie.', cel: () => M(4) },
-    cios: { k: 'cios', t: 'Uderz', x: 'Wróg jest w zasięgu. Dotknij dużego przycisku Cios' + klaw('1') + '.', d: 'Liczby na przycisku to obrażenia, a po kresce koszt staminy. Po ciosie Twoja tura się kończy i ruszają się wrogowie.', cel: () => M('g') },
+    cios: { k: 'cios', t: 'Uderz', x: 'Wróg jest w zasięgu. Dotknij dużego przycisku Cios' + klaw('1') + '.', d: 'Liczby na przycisku to obrażenia, a po kresce koszt staminy. O sile ciosu decydują broń i Siła. Po ciosie Twoja tura się kończy i ruszają się wrogowie.', cel: () => M('g') },
     wskaz: { k: 'wskaz', t: 'Wskaż wroga', x: 'Dotknij wroga, który mruga na planszy.', d: 'Kwadrat na planszy to kursor. Duży przycisk robi to, na co pozwala pole pod kursorem: na wrogu jest Cios, na wolnym polu Idź.', cel: () => wZasiegu()[0] },
     podejdz: { k: 'podejdz', t: 'Podejdź do wroga', x: 'Wróg stoi za daleko. Dotknij mrugającego pola, a potem przycisku Idź.', d: 'Jasne pola to te, na które możesz wejść w tej turze. Po ruchu wciąż możesz uderzyć. Odejście od wroga, który stoi obok, daje mu darmowy cios.', cel: () => poleDoWroga() },
     idz: { k: 'idz', t: 'Idź', x: 'Pole wybrane. Dotknij dużego przycisku Idź.', d: 'Pomyłka? Przycisk Cofnij wraca o jeden ruch.', cel: () => M('g') },
@@ -221,7 +221,7 @@
       kiedy: () => poPrologu() && S.p.points > 0 && !fighting() && (!okno() || widok('character')),
       kroki: [
         { k: 'otworz', t: 'Nowy poziom!', x: 'Masz punkt do rozdania. Dotknij portretu Zbyszka.', d: 'Poziom rośnie od doświadczenia (EXP), które dają zadania i wygrane walki.', cel: () => '#face39', jest: () => widok('character') },
-        { k: 'cecha', t: 'Wybierz, co rośnie', x: 'Dotknij Siły albo Koncentracji.', d: 'Siła pomaga mocniej bić i nosić ciężki sprzęt. Koncentracja ułatwia odbijanie ciosów i szybciej oddaje staminę.', cel: () => [...document.querySelectorAll('[data-cecha]')], jest: () => !!el('[data-cecha][aria-pressed=true]') },
+        { k: 'cecha', t: 'Wybierz, co rośnie', x: 'Dotknij Siły albo Koncentracji.', d: 'Co dwa punkty Siły bijesz o 1 mocniej. Siła lepiej też osłania w obronie i pozwala nosić ciężki sprzęt. Koncentracja ułatwia odbijanie ciosów i szybciej oddaje staminę.', cel: () => [...document.querySelectorAll('[data-cecha]')], jest: () => !!el('[data-cecha][aria-pressed=true]') },
         { k: 'potw', t: 'Potwierdź', x: 'Dotknij „Potwierdź”. Tego wyboru nie cofniesz.', cel: () => '[data-potwierdz]' },
       ],
     },
