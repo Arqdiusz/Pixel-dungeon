@@ -5,6 +5,19 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v93.1 — Prolog napisany od nowa: naturalne dialogi i logiczny ciąg zdarzeń ✅
+
+**Data:** 2026-12-27
+
+- **Ciąg przyczyn i skutków:** Dobromir mówi o „starym długu” w Brzezinie; nocni napastnicy to zwiadowcy bandy („Sprawdzali, co wieziemy”); kupiec mówi, że dwóch zbójów nie wróciło na noc; w zasadzce zbój woła herszta po imieniu, więc Zbyszko zna imię Brunona, a ksiądz dodaje przydomek; rana od Basiora otwiera się w walce i przez nią Dobromir ginie; Brunon bije młotem, a nie „tnie”.
+- **Ostatnia wola:** Dobromir prosi o obietnicę, zanim gracz ją składa („Obiecuję, panie.” / „Panie, ja nawet liter nie znam…”), pasuje Zbyszka bez świadków („Zapracuj, żeby uwierzyli”) i każe odebrać tarczę rodu.
+- **Ksiądz Mateusz:** zagląda do księgi i odkłada rozmowę o imionach do powrotu z kielichem; po scenie z tarczą „Ufam ci, chłopcze”.
+- **Język:** pełne zdania zamiast skrótów, „panie” + forma „wy” do rycerza i starszych, odpowiedzi gracza w głosie postaci (w prologu lekcje jako odpowiedzi Zbyszka, koszt w dopisku). Kupiec Wojciech w Brzezinie sam się domyśla śmierci Dobromira.
+- Zasady pisania i łańcuch zdarzeń: `design/TEKSTY.md`. Mimika Brunona działa też dla „Herszt z młotem” (`grafiki-v61.js`).
+- Pliki: `story.js`, `samouczek-v89.js`, `prolog-v60.js`, `mateusz-v48.js`, `grafiki-v61.js`. Mechanika i zapisy bez zmian. Testy 71/71.
+
+---
+
 ## v93.0 — Samouczki krok po kroku z mrugającymi ikonami ✅
 
 **Data:** 2026-12-27

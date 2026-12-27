@@ -125,7 +125,7 @@
   function tekstKupca(st) {
     const k = st.flags && st.flags.kupiec60;
     if (!st.prologue.traveller) return 'Koło, oś, skrzynie… Wszystko do niczego.';
-    return k === 1 ? 'Najpierw pozbieram, co się da. Potem do Brzeziny, tam mnie znajdziecie.' : 'Jedźcie, jedźcie. Jakoś sobie poradzę.';
+    return k === 1 ? 'Najpierw pozbieram, co się da, a potem ruszę do Brzeziny. Tam mnie znajdziecie.' : 'Jedźcie, jedźcie. Jakoś sobie poradzę.';
   }
   if (window.Ruch59) Ruch59.AKTYWNI.wojciech60 = [/Wojciech/, false]; // znacznik: zielony, dopóki nie zagadasz
   // Rozmowa z kupcem na trakcie otwiera scenę wozu (zamiast kroku za mostkiem).
@@ -209,14 +209,14 @@
     save();
     const d = open(who.name);
     if (S.flags.kupiec60 === 1) {
-      say(d, 'Kupiec Wojciech', 9, 'To ty! Postawiłeś mi wóz na trakcie.', 'smiech');
-      say(d, 'Kupiec Wojciech', 9, 'Sam, na koniu swojego pana… Niech mu ziemia lekką będzie.');
-      say(d, 'Kupiec Wojciech', 9, 'Dla ciebie u mnie zawsze taniej. Wojciech nie zapomina.');
+      say(d, 'Kupiec Wojciech', 9, 'Chłopak od wozu! Bez ciebie do dziś siedziałbym w rowie.', 'smiech');
+      say(d, 'Kupiec Wojciech', 9, 'Sam jesteś? I na koniu swojego pana? Czyli ten z młotem was dopadł… Szkoda pana rycerza, porządny był człowiek.');
+      say(d, 'Kupiec Wojciech', 9, 'U mnie zawsze kupisz taniej. Wojciech nie zapomina.');
       para(d, 'Kupiec Wojciech sprzedaje ci taniej.', 'fine');
       log('Kupiec Wojciech pamięta pomoc przy wozie: u niego taniej.', 'heal');
     } else {
-      say(d, 'Kupiec Wojciech', 9, 'A, to ty. Pamiętam.', 'kpina');
-      say(d, 'Kupiec Wojciech', 9, 'Towar z miasta, uczciwa cena. Dla wszystkich taka sama.');
+      say(d, 'Kupiec Wojciech', 9, 'A, to ty. Pamiętam cię z traktu.', 'kpina');
+      say(d, 'Kupiec Wojciech', 9, 'Towar z miasta, cena uczciwa. Dla wszystkich taka sama.');
     }
     progress('Dalej', () => { closeDialog(); next(who); });
   });
