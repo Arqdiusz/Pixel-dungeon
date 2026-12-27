@@ -3,6 +3,7 @@
 | Funkcja | Plik |
 |---|---|
 | `Grafiki61` (karty postaci, portrety z minami, ikony i warstwy giermka z obrazów) | `assets/js/chars/grafiki-v61.js` |
+| `Przewodnik93` (samouczki krok po kroku: tablica `LEKCJE`, ramka z poleceniem, mruganie) | `assets/js/story/przewodnik-v93.js`, `assets/css/przewodnik-v93.css` |
 | `acceptQuest` | `assets/js/story/story.js` |
 | `action` | `assets/js/ui/ui.js` |
 | `active` | `assets/js/core/core.js` |

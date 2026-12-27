@@ -1,0 +1,55 @@
+/* przewodnik-v93.css — karta kroku i mrugająca ramka samouczków (przewodnik-v93.js). Kolory z theme.css. */
+#prz93{box-sizing:border-box;padding:9px 12px 10px;border:2px solid var(--prz93-ramka);border-radius:6px;background:var(--prz93-tlo);color:var(--pas89-tx);box-shadow:0 3px 14px rgba(0,0,0,.35);font-family:var(--body,system-ui);animation:prz93wejdz .25s ease-out}
+#prz93[hidden]{display:none}
+#view>#prz93{position:absolute;left:8px;right:58px;bottom:8px;z-index:9;max-height:calc(100% - 16px);overflow-y:auto}
+#view>#prz93.gora{bottom:auto}
+#dialog>#prz93{flex:none;margin:4px 62px 8px 14px;padding:6px 10px 5px}
+#dialog>#prz93>b{margin-top:0}
+#dialog>#prz93 .dol93{margin-top:2px}
+/* W poziomie okna są niskie: polecenie w jednej linii, wyjaśnienie rozwija się na wierzchu. */
+html.poziom #dialog>#prz93{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;margin:2px 58px 4px 10px;padding:3px 10px}
+html.poziom #dialog>#prz93[hidden]{display:none}
+html.poziom #dialog>#prz93 header{display:none}
+html.poziom #dialog>#prz93>b{margin:0;white-space:nowrap}
+html.poziom #dialog>#prz93>p{flex:1 1 200px}
+html.poziom #dialog>#prz93 .dol93{margin:0;align-items:center}
+html.poziom #dialog>#prz93 details p{position:absolute;left:10px;right:58px;z-index:5;padding:8px 10px;border:2px solid var(--prz93-ramka);background:var(--prz93-tlo)}
+html.poziom #dialog>#prz93 .ok93{min-height:30px!important}
+#prz93.czeka{opacity:.75}
+#prz93 header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:0;border:0;background:none}
+#prz93 header small{font:600 12px/1.2 var(--body,system-ui);color:var(--pas89-tx);opacity:.85}
+#prz93>b{display:block;margin:2px 0 3px;font:700 18px/1.2 var(--body,system-ui);color:var(--pas89-tx)}
+#prz93 p{margin:0;font:500 15px/1.35 var(--body,system-ui);color:var(--pas89-tx)}
+#prz93 .dol93{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:5px}
+#prz93 details{flex:1;min-width:0}
+#prz93 summary{display:inline-block;padding:6px 0;font:600 13px/1.2 var(--body,system-ui);color:var(--pas89-tx);text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
+#prz93 summary::-webkit-details-marker{display:none}
+#prz93 details p{font-size:14px}
+html body #prz93 button{flex:none;width:auto;min-width:0;min-height:0!important;margin:0;padding:6px 2px!important;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;color:var(--pas89-tx)!important;font:600 13px/1.2 var(--body,system-ui)!important;text-transform:none;letter-spacing:0;cursor:pointer}
+#prz93 .dol93 details:not([open]){flex:1}
+#prz93 .dol93:has(details[open]){flex-wrap:wrap;justify-content:flex-end}
+#prz93 details[open]{flex:1 0 100%}
+html body #prz93 button[data-prz=pomin]{opacity:.8}
+html body #prz93 button.ok93{min-height:38px!important;padding:6px 16px!important;border:1px solid var(--pas89-ln)!important;background:var(--zk-mat)!important;color:var(--zk-tx)!important;font-size:15px!important}
+#mig93>#prz93{position:absolute;left:50%;top:14px;width:min(360px,calc(100% - 28px));margin-left:max(-180px,calc(-50% + 14px))}
+#mig93>#prz93 .dol93{display:none}
+#prz93.uwaga{animation:prz93drgnij .4s}
+html.poziom #prz93>b{font-size:16px}
+html.poziom #prz93 p{font-size:14px}
+/* Stare napisy samouczka zastępuje karta. */
+body.prz93 #tutorialBanner{display:none!important}
+
+/* Ramka: jasny obrys na ciemnym, żeby było ją widać na trawie, pergaminie i przyciskach. */
+#mig93{position:fixed;inset:0;width:auto;height:auto;margin:0;padding:0;border:0;overflow:hidden;background:none;pointer-events:none;z-index:99}
+#mig93[popover]:not(:popover-open),#mig93[hidden]{display:none}
+#mig93 i{position:absolute;box-sizing:border-box;border:3px solid var(--prz93-blysk);border-radius:8px;box-shadow:0 0 0 2px var(--prz93-obrys),0 0 14px 4px var(--prz93-blysk);animation:mig93 1s ease-in-out infinite}
+#mig93 i.kolo{border-radius:50%}
+#mig93 i::after{content:'';position:absolute;left:50%;top:-30px;width:24px;height:20px;margin-left:-12px;background:var(--prz93-blysk);clip-path:polygon(25% 0,75% 0,75% 45%,100% 45%,50% 100%,0 45%,25% 45%);filter:drop-shadow(0 0 1px var(--prz93-obrys)) drop-shadow(0 0 1px var(--prz93-obrys));animation:mig93strzalka .7s ease-in-out infinite alternate}
+#mig93 i.pod::after{top:auto;bottom:-30px;rotate:180deg}
+#mig93 i.bez::after{display:none}
+#mig93.uwaga i{animation-duration:.25s}
+@keyframes mig93{50%{opacity:.5}}
+@keyframes mig93strzalka{to{transform:translateY(-7px)}}
+@keyframes prz93wejdz{from{opacity:0;transform:translateY(8px)}}
+@keyframes prz93drgnij{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){#prz93,#prz93.uwaga,#mig93 i,#mig93 i::after{animation:none}}

@@ -1,4 +1,4 @@
-/* samouczek-v89.css — plansze fabuły, kółko celu, pas podpowiedzi, ruch Zbyszka, podpowiedź w oknie Obóz.
+/* samouczek-v89.css — plansze fabuły, kółko celu, monit, ruch Zbyszka.
    Kolory tylko ze zmiennych theme.css (--moc89, --cel89-…, --pl89-…, --pas89-…). */
 
 /* Kółko celu z numerem zadania i strzałką */
@@ -11,9 +11,6 @@
 #cel89.nad svg{animation:cel89skok 1.2s ease-in-out infinite}
 @keyframes cel89skok{50%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){#cel89.nad svg{animation:none}}
-
-/* Pas podpowiedzi samouczka nad planszą */
-#pas89{position:absolute;left:8px;right:58px;bottom:8px;z-index:7;padding:6px 10px;border:1px solid var(--pas89-ln);border-radius:4px;background:var(--pas89-tlo);color:var(--pas89-tx);font:600 12.5px/1.35 var(--body,system-ui);pointer-events:none}
 
 /* Monit na środku okna gry: gracz błądzi albo wychodzi nie tędy. Nie łapie dotyku. */
 #monit89{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;box-sizing:border-box;width:min(340px,calc(100% - 32px));padding:14px 18px 16px;border:2px solid var(--cel89-obrys);outline:1px solid var(--pas89-ln);outline-offset:-6px;border-radius:6px;background:var(--pas89-tlo);color:var(--pas89-tx);text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.4);pointer-events:none;animation:monit89 .25s ease-out}
@@ -32,9 +29,6 @@ html.poziom #monit89 b{font-size:20px}
 #ruch89>div{display:flex;gap:8px;justify-content:center}
 #ruch89 button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 8px}
 #ruch89 button small{font-size:11.5px;font-weight:600;color:var(--pas89-tx)!important;opacity:1!important}
-
-/* Podpowiedź w oknie Obóz */
-#pas89oboz{margin:0 60px 6px 12px;padding:6px 10px;border:1px solid var(--pas89-ln);border-radius:4px;background:var(--pas89-tlo);color:var(--pas89-tx);font:600 12.5px/1.35 var(--body,system-ui)}
 
 /* Plansze fabuły: pergamin z czerwoną ramą, jak miniatura z rękopisu */
 #plansza89{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;background:var(--pl89-cien)}
