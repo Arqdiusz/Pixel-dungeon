@@ -15,6 +15,11 @@ html body.v39 #head39 .who39{display:flex;flex-direction:column;justify-content:
 html body.v39 .lin94 .name39{flex:none;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;font-size:20px;line-height:1}
 html body.v39 #head39 .lvlTag39{padding:1px 4px;font:700 12px/1.2 var(--body);color:var(--onbg);border:1px solid var(--zk-b2);border-radius:0;vertical-align:0}
 html body.v39 .lin94 #sub39{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.2}
+html:not(.poziom) body.v39 .lin94 #sub39{display:flex;white-space:nowrap}
+/* skraca się tylko nazwa miejsca, godzina zostaje cała */
+html:not(.poziom) body.v39 .lin94 #sub39 .loc39{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html:not(.poziom) body.v39 .lin94 #sub39 :is(.when39,.dot39){flex:none}
+html:not(.poziom) body.v39 .lin94 #sub39 .dot39{white-space:pre}
 /* W pionie w walce zamiast miejsca i godziny tylko „walka piesza, runda N”. */
 html:not(.poziom) body.v39 #sub39:has(.fight39) :is(.loc39,.when39,.dot39){display:none}
 
@@ -69,6 +74,7 @@ html.poziom body.v39 #dol94{grid-column:3;grid-row:1/-1;align-self:end;margin-bo
 html.poziom #kron94{justify-content:flex-end;gap:6px;padding:6px 8px;min-height:0;overflow:hidden}
 html.poziom .wp94{align-items:flex-start}
 html.poziom .wp94 .tx72{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (max-height:400px){html.poziom #kron94 .wp94:nth-last-child(n+3){display:none}}
 html.poziom body.v39 #dol94 #rada72{flex-direction:column;align-items:stretch;min-height:0;overflow-y:auto}
 html.poziom body.v39 #hud #dol94 #rada72 button{width:auto}
 

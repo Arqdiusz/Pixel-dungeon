@@ -90,7 +90,7 @@
       id: 'krew', nazwa: 'Krwawienie',
       kiedy: () => krwawi() && (maOpatrunek() || !!przyciskOpatrz()) && !tutorialLock() && (!okno() || widok('gear')),
       kroki: [
-        { k: 'otworz', t: 'Zatrzymaj krwawienie', x: 'Rana krwawi i co rundę zabiera życie. Dotknij mrugającej ikony i otwórz ekwipunek' + klaw('I') + '.', d: 'Krwawienie poznasz po czerwonej kropli w nagłówku, obok imienia. Zatrzymuje je tylko opatrunek. Kupisz go potem u Marty, zielarki w Brzezinie.', cel: () => PAS('Ekwipunek'), jest: () => widok('gear') },
+        { k: 'otworz', t: 'Zatrzymaj krwawienie', x: 'Rana krwawi i co rundę zabiera życie. Dotknij mrugającej ikony i otwórz ekwipunek' + klaw('I') + '.', d: 'Krwawienie poznasz po czerwonej kropli w nagłówku. Zatrzymuje je tylko opatrunek. Kupisz go potem u Marty, zielarki w Brzezinie.', cel: () => PAS('Ekwipunek'), jest: () => widok('gear') },
         { k: 'wez', t: 'Weź opatrunek', x: 'Dotknij opatrunku, który mruga.', d: 'Sakwę masz przy sobie. Juki wiszą przy koniu i w walce sięgniesz do nich tylko z siodła.', cel: () => el('dialog .t40[data-k^="bag:"][aria-label="Opatrunek"]') || el('dialog .t40[aria-label="Opatrunek"]'), jest: () => !!przyciskOpatrz() },
         { k: 'opatrz', t: 'Opatrz ranę', x: 'Dotknij „Opatrz ranę”.', d: 'W walce opatrywanie zajmuje turę, ale oddaje też trochę życia i staminy. Poza walką nic nie kosztuje.', cel: przyciskOpatrz },
       ],

@@ -58,10 +58,14 @@
   kron.id = 'kron94';
   kron.tabIndex = 0;
   kron.setAttribute('role', 'button');
-  kron.setAttribute('aria-label', 'Kronika: ostatnie wpisy. Dotknij, aby otworzyć całą.');
-  const otworz = () => { if (canAct()) panel('logs'); };
+  kron.setAttribute('aria-live', 'polite');
+  kron.title = 'Kronika: dotknij, aby otworzyć całą';
+  // blur: po zamknięciu kroniki spacja i Enter mają znowu robić główną akcję, nie otwierać kroniki
+  const otworz = () => { kron.blur(); if (canAct() && !tutorialLock()) panel('logs'); };
   kron.onclick = otworz;
-  kron.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); otworz(); } };
+  kron.onkeydown = (ev) => {
+    if ((ev.key === 'Enter' || ev.key === ' ') && kron.matches(':focus-visible')) { ev.preventDefault(); ev.stopPropagation(); otworz(); }
+  };
   const rada = mk('div', 'rada72');
   rada.id = 'rada72';
   rada.hidden = true;
