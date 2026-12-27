@@ -4,7 +4,8 @@
  * 1. Plansze fabuły: dwie na start, trzecia po przysiędze (S.scene.kind 'plansza89'). Obrazy z assets/images/prolog/
  *    (kadr_prolog_N.png); dopóki ich nie ma, pergamin z tekstem.
  * 2. Kółko celu: numer zadania i strzałka na krawędzi okna gry (#cel89). Cel liczy cel(); na innej krainie wskazuje wyjście.
- * 3. Swoboda ruchu: odkryte miejsca (Jama wilków) trafiają na mapę; kto długo nie zbliża się do celu, słyszy monit Zbyszka.
+ * 3. Swoboda ruchu: odkryte miejsca (Jama wilków) trafiają na mapę. Kto długo nie zbliża się do celu albo chce wyjść
+ *    z krainy bocznym przejściem przed rozmową z księdzem, dostaje duży monit na środku okna gry (#monit89).
  * 4. Moc: umiejętność specjalna (atak 3) kosztuje 1 Moc (a.moc, maks. mocMax(a) = 1). Moc wraca tylko po pełnym odpoczynku
  *    (Nocleg albo „Do pełna” od 6 godzin), który daje też premię „Wypoczęty” (+25% maks. staminy przez 12 godzin).
  *    Premia z posiłku stoi w czasie snu. Dawna „moc” z liczbami (bazaCechy 'power') znika.
@@ -615,9 +616,24 @@
     if (++b.kroki < BLADZI) return;
     b.kroki = 0;
     b.best = d;
-    // W prologu idzie Dobromir, potem Zbyszko: monit mówi ten, kim gracz chodzi.
-    log(asMaster() ? 'Pan Dobromir: „Dość kluczenia. Wracamy na trakt, do Brzeziny.”' : 'Zbyszko: „Powinienem wrócić na trakt i iść do Brzeziny.”', 'scene');
+    pokazMonit();
   }
+  // Monit na środku okna gry. Mówi ten, kim gracz chodzi: w prologu Dobromir, potem Zbyszko. Nie zatrzymuje gry.
+  let monit = null, monitCzas = 0;
+  function pokazMonit() {
+    if (!monit) {
+      monit = document.createElement('div');
+      monit.id = 'monit89';
+      monit.setAttribute('role', 'status');
+      $('view').append(monit);
+    }
+    const tekst = S.map === 'village' ? 'Najpierw muszę porozmawiać z księdzem Mateuszem.' : asMaster() ? 'Czas wrócić na trakt i iść do Brzeziny.' : 'Czas wrócić na trakt i iść do Brzeziny, do księdza.';
+    monit.innerHTML = `<small>${asMaster() ? 'Pan Dobromir' : 'Zbyszko'}</small><b>${tekst}</b>`;
+    monit.hidden = false;
+    clearTimeout(monitCzas);
+    monitCzas = setTimeout(ukryjMonit, 5000);
+  }
+  function ukryjMonit() { if (monit) monit.hidden = true; }
   Hooks.wrap('move', function (next, ...args) {
     const r = next(...args);
     try { if (S && !titleActive && !fighting() && S.map !== '_camp') { odkrywaj(); pilnujDrogi(); } } catch (e) { console.warn('[samouczek89] droga', e); }
@@ -634,7 +650,9 @@
       }
     }
     return d;
-  }  // Szlabany: do końca pierwszego zadania (ksiądz w Brzezinie) otwarte są tylko przejścia w stronę celu.
+  }
+
+  // Do końca pierwszego zadania (ksiądz w Brzezinie) otwarte są tylko przejścia w stronę celu.
   function zamkniete(e, mapId = S.map) {
     const c = cel(), cm = c && c.map;
     if (!cm || !e || e.locked || mapId === '_camp' || !S.maps[e.to]) return false;
@@ -648,7 +666,7 @@
       const a = hero(), m = map();
       a.x = Math.max(2, Math.min(m.w - 3, a.x));
       a.y = Math.max(2, Math.min(m.h - 3, a.y));
-      log(asMaster() ? 'Pan Dobromir: „Szlaban. Nie tędy, Zbyszko.”' : 'Zbyszko: „Szlaban. Najpierw ksiądz w Brzezinie, obiecałem.”', 'scene');
+      pokazMonit();
       if (typeof stopHold === 'function') stopHold();
       render();
       save();
@@ -656,10 +674,6 @@
     }
     return next(e, ...rest);
   });
-  if (window.Przejscia85) {
-    const _rys = Przejscia85.rysuj;
-    Przejscia85.rysuj = (c, m, e) => _rys(c, m, S && m === map() && zamkniete(e) ? { ...e, locked: true } : e);
-  }
 
   /* ── 2. Kółko celu na krawędzi okna gry ────────────────────────── */
   function cel() {
@@ -740,6 +754,7 @@
     const r = next(...args);
     if (!S || titleActive) return r;
     ukryjPlansze();
+    if (fighting() || $('dialog').open || !cel()) ukryjMonit();
     wygasWypoczety();
     if (ruch && !ruch.hidden && !napad()) { ruch.hidden = true; busy = false; }
     try {

@@ -383,5 +383,5 @@
     return r;
   });
 
-  window.Prolog60 = { krwawi, basior: () => !!(S && S.prologue && S.prologue.basior), cena, BASIOR, WYGLAD, zran };
+  window.Prolog60 = { krwawi, basior: () => !!(S && S.prologue && S.prologue.basior), cena, opatrunek, BASIOR, WYGLAD, zran };
 })();

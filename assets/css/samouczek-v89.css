@@ -15,6 +15,16 @@
 /* Pas podpowiedzi samouczka nad planszą */
 #pas89{position:absolute;left:8px;right:58px;bottom:8px;z-index:7;padding:6px 10px;border:1px solid var(--pas89-ln);border-radius:4px;background:var(--pas89-tlo);color:var(--pas89-tx);font:600 12.5px/1.35 var(--body,system-ui);pointer-events:none}
 
+/* Monit na środku okna gry: gracz błądzi albo wychodzi nie tędy. Nie łapie dotyku. */
+#monit89{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;box-sizing:border-box;width:min(340px,calc(100% - 32px));padding:14px 18px 16px;border:2px solid var(--cel89-obrys);outline:1px solid var(--pas89-ln);outline-offset:-6px;border-radius:6px;background:var(--pas89-tlo);color:var(--pas89-tx);text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.4);pointer-events:none;animation:monit89 .25s ease-out}
+html.poziom #monit89{padding:10px 14px 12px}
+html.poziom #monit89 b{font-size:20px}
+#monit89[hidden]{display:none}
+#monit89 small{display:block;margin-bottom:4px;font:600 13px/1.2 var(--body,system-ui);color:var(--pas89-tx);opacity:.8}
+#monit89 b{display:block;font:700 23px/1.25 Georgia,'Times New Roman',serif;text-wrap:balance}
+@keyframes monit89{from{opacity:0;transform:translate(-50%,-50%) scale(.92)}}
+@media (prefers-reduced-motion:reduce){#monit89{animation:none}}
+
 /* Ruch Zbyszka w napadzie o świcie */
 #ruch89{position:absolute;left:50%;top:50%;transform:translate(-50%,10px);z-index:8;min-width:230px;max-width:calc(100% - 16px);padding:8px 10px 10px;border:1px solid var(--pas89-ln);border-radius:6px;background:var(--pas89-tlo);color:var(--pas89-tx);text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 #ruch89>b{display:block;font:700 14px/1.2 var(--body,system-ui)}
