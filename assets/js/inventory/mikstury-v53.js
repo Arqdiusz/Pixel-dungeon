@@ -6,7 +6,7 @@
  * Łyki: sen (odpoczynek od 6 h) napełnia do pełna, krótki obóz (2 h) dodaje 1, wygrana trudniejsza walka (3+ wrogów albo
  * ktoś bardzo silny) dodaje 1 do życia i do staminy. Łyk z pasa bez tury, najwyżej jeden na turę.
  * Wzmocnienie (Siła / Wytrwałość = maks. stamina / Skupienie = Parowanie): tylko w walce, jedno naraz, 3/4/5 tur.
- * Flaszki i wzmocnienia sprzedaje Marta (zielarka). Stan: S.p.pas53 (w prologu S.master.pas53, Dobromir ma własne flaszki) = { hp:{q,l}, sta:{q,l}, boost:{k,q,l}|null }.
+ * Flaszki, wzmocnienia i opatrunki sprzedaje Marta (zielarka). Stan: S.p.pas53 (w prologu S.master.pas53, Dobromir ma własne flaszki) = { hp:{q,l}, sta:{q,l}, boost:{k,q,l}|null }.
  * Stare zapisy: mikstury życia i staminy z sakwy, juków i ziemi zamieniają się w monety. */
 (() => {
   'use strict';
@@ -15,7 +15,7 @@
   const POZIOM_DOBREJ = 3; // v90: jak przy broni, drugi poziom od 3. poziomu postaci; mistrzowskie dopiero w grodzie
   const MONETY_ZA_MIKSTURE = 4;
   const TURY = [3, 4, 5], BOOST = { str: [2, 3, 4], stam: [6, 9, 12], parry: [8, 12, 16] };
-  const CENA = { flaszka: [0, 15, 35], boost: [20, 40, 70] };
+  const CENA = { flaszka: [0, 15, 35], boost: [20, 40, 70], opatrunek: 4 };
   const NAZWA = { moc: 'Mikstura mocy', hp: 'Flaszka życia', sta: 'Flaszka staminy', str: 'Wywar siły', stam: 'Wywar wytrwałości', parry: 'Wywar skupienia' };
   const JAK = { f: ['zwykła', 'dobra', 'mistrzowska'], m: ['zwykły', 'dobry', 'mistrzowski'] };
   const jak = (k, q) => (k === 'moc' ? 'jedna' : JAK[k === 'hp' || k === 'sta' ? 'f' : 'm'][q]);
@@ -268,9 +268,23 @@
     say(d, MARTA, typM, 'Flaszki z dobrego szkła, a w środku moje wywary. Starą flaszkę zostawisz u mnie, umyję ją dla kogoś innego.');
     const o = [];
     for (const k of ['hp', 'sta']) for (const q of [1]) if (z[k].q < q) o.push({ text: NAZWA[k] + ' (' + jak(k, q) + ').', meta: (S.p.level < POZIOM_DOBREJ ? 'Od ' + POZIOM_DOBREJ + '. poziomu postaci. ' : '') + 'Koszt: ' + CENA.flaszka[q] + ' monet. ' + lyk(maxL(k, q)) + ' po ' + dzialanie(k, q) + '.', disabled: S.p.level < POZIOM_DOBREJ || S.p.gold < CENA.flaszka[q], fn: () => kup(k, q) });
+    const miejsce = gdzieOpatrunek(), mam = [...S.p.bag, ...(S.p.juki || [])].filter((x) => x.kind === 'opatrunek').length;
+    o.push({ text: 'Opatrunek.', meta: miejsce ? 'Koszt: ' + CENA.opatrunek + ' monety. Zatrzymuje krwawienie. Masz: ' + mam + '.' : 'Nie masz na niego miejsca w sakwie.', disabled: !miejsce || S.p.gold < CENA.opatrunek, fn: kupOpatrunek });
     o.push({ text: 'Wywary wzmacniające.', meta: jestTrzecia() ? 'Siła, wytrwałość albo skupienie, tylko w walce.' : brak(0), disabled: !jestTrzecia(), fn: wywary });
     o.push({ text: 'Wrócę później.', fn: closeDialog });
     choices(d, o);
+  }
+  // Najpierw sakwa (sięgniesz do niej w walce pieszo), potem juki, gdy koń stoi obok.
+  function gdzieOpatrunek() {
+    const I = window.Items40, it = Prolog60.opatrunek();
+    return I.room('bag', it) ? 'bag' : I.horseNear() && I.room('juki', it) ? 'juki' : null;
+  }
+  function kupOpatrunek() {
+    const w = gdzieOpatrunek();
+    if (!w || !zaplac(CENA.opatrunek)) return;
+    Items40.put(w, Prolog60.opatrunek());
+    log('Kupujesz u Marty opatrunek' + (w === 'juki' ? ' (do juków)' : '') + '. −' + CENA.opatrunek + ' monety.', 'heal');
+    save(); render(); sklep();
   }
   function wywary() {
     const d = open(MARTA);
@@ -294,10 +308,10 @@
     const a = hero(), who = n && n.id ? n : map().npcs.find(x => Math.abs(x.x - a.x) + Math.abs(x.y - a.y) <= 1);
     if (!who || who.id !== 'c0' || Math.abs(who.x - a.x) + Math.abs(who.y - a.y) > 1) return _talk(n);
     typM = who.type;
-    const extra = [{ text: 'Flaszki i wywary.', meta: 'Lepsze flaszki do pasa i wywary wzmacniające.', fn: sklep }];
+    const extra = [{ text: 'Flaszki, wywary i opatrunki.', meta: 'Lepsze flaszki do pasa, wywary wzmacniające i płótno na rany.', fn: sklep }];
     const off = Hooks.wrap('choices', function (next, d, opts) { off(); return next(d, [...extra, ...opts]); });
     try { return _talk(n || who); } finally { off(); }
   };
 
-  window.Mikstury53 = { ikona, P, jestTrzecia, pij, lykow, maxL, napelnij, sklep, kup, wzm, LYKI, GAIN, BOOST, TURY, CENA, NAZWA };
+  window.Mikstury53 = { ikona, P, jestTrzecia, pij, lykow, maxL, napelnij, sklep, kup, kupOpatrunek, wzm, LYKI, GAIN, BOOST, TURY, CENA, NAZWA };
 })();
