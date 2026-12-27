@@ -16,6 +16,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 
 ## Mapa dokumentów (czytaj na żądanie)
 - `STATUS.md`: aktualny stan gry (`Status`) oraz lista otwartych tematów (`Do zrobienia`).
+- `docs/STUDIO.md`: zespół agentów studia (`.claude/agents/`), rozmiary zadań S/M/L, bramki, definicja ukończenia.
 - `CODE-MAP.md`: gdzie znajduje się dana funkcja w kodzie.
 - `docs/POSTACIE.md`: wszystkie postacie (bohater, NPC, wrogowie, losowi zbóje, wzorce edytora): rola, statystyki, wygląd, dialogi, pliki. Czytaj przed zmianą lub dodaniem postaci.
 - `design/KOLEJKA.md`: bieżąca kolejność prac (pierwszy nieodhaczony punkt = co brać teraz).
@@ -25,6 +26,7 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - `CHANGELOG.md`, `VERSION.txt`: historia wersji i numer bieżącej wersji.
 
 ## Zasady
+- Pracuj według `docs/STUDIO.md`: oceń rozmiar zadania (S/M/L). Przy M zleć przegląd agentom `recenzent` i `tester`, przy L przejdź pełną ścieżkę z bramkami B1–B5. Przy S rób sam.
 - Każdy nowy lub zmieniony tekst po polsku (dialogi, narracja) przed zapisem przeczytaj drugi raz jako korektor: składnia, odmiana, interpunkcja, do czego odnoszą się zaimki, styl postaci. Popraw sam; użytkownika pytaj tylko przy wątpliwościach co do sensu.
 - Gdy użytkownik pisze „zrób następne z kolejki” albo „zrób krok N”, otwórz `design/KOLEJKA.md`, weź pierwszy nieodhaczony (albo wskazany) punkt i trzymaj się jego opisu. Na start powiedz, który to punkt i jaki model zaleca.
 - Przed rysowaniem przeczytaj `design/STYL.md`. Na koniec każdej sesji zaktualizuj *Status* i *Do zrobienia* w `STATUS.md`.
@@ -37,4 +39,4 @@ Przeglądarkowe RPG turowe w prostym pikselowym stylu, po polsku. Gracz to gierm
 - NPC nie wchodzą za budynki i nie spacerują bliżej niż 5 pól od przejść między krainami. Zwierzęta w tle nie zajmują pól.
 - Każdy nowy lub zmieniany ekran ma działać w pionie i w poziomie oraz w jasnym i ciemnym motywie. Kolory tylko ze zmiennych z `theme.css`, nie nowe `#rrggbb` (nowy kolor = nowa zmienna w `theme.css` z wartością jasną i ciemną; w JS `Kolor('--nazwa')`). Szczegóły i plan: `design/UKLAD.md`.
 - Nazwy: **okno gry** = kwadrat z planszą, po której chodzi bohater (`#view`). **Mapa** = okno otwierane ikoną kompasu, zakładki „Mapa lokalna" i „Świat i zadania" (mapa świata).
-- Testy: `python3 tools/test-gra.py` (67 sprawdzeń: start, ruch, panele, sterowanie, zapis, prolog z kartą Dobromira, walka turowa, rozmowa z NPC, obóz, ekwipunek, motyw z zapisem, układ; wymaga `pip install playwright`), zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.
+- Testy: `python3 tools/test-gra.py` (70 sprawdzeń: start, ruch, panele, sterowanie, zapis, prolog z kartą Dobromira, walka turowa, rozmowa z NPC, obóz, ekwipunek, obrażenia broni, motyw z zapisem, układ; wymaga `pip install playwright`), zrzuty ekranu Playwright (`.scratch/real/shot2.js`, `chk.js`), zero błędów w konsoli.

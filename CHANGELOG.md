@@ -17,6 +17,21 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v92.0 — Broń ma własne obrażenia, Siła dokłada połowę ✅
+
+**Data:** 2026-12-27
+
+- **Obrażenia broni:** każda broń ma własny zakres, a zwykły cios to obrażenia broni plus połowa Siły (w dół). Broń nie dodaje już Siły. Mocny cios to podwójny zwykły, a Zamach zwykły z górną granicą wyższą o 1.
+  - Bez broni 1–2, miecz treningowy i kij podróżny 2–4, puginał 3–4, kord, krótki miecz i włócznia 3–5, pałka 3–6, siekiera 3–7, miecz rycerski 4–7, buzdygan 5–8, topór bojowy 5–9, młot bojowy 6–10, miecz dwuręczny 7–12. Unikaty: Buzdygan Proboszcza 5–9, Miecz Pana Dobromira 6–10, Maul Brunona 9–15.
+  - Jakość zmienia obie liczby (Zużyty −1, Dobry +1, Mistrzowski +2), przydomek „Dzika” daje +1 (od stopnia 2: +2), poziom 2 u Gniewosza +1 do obrażeń i +1% parowania. Cudzy −20%, brak Siły −25% za punkt.
+- **Siła:** co 2 punkty +1 do ciosu, wymóg ciężkiego sprzętu (jak dotąd) i nowy **zastaw**: w obronie bez parowania ciosy wroga tracą 40% i 2% za punkt Siły, najwyżej 70% (na starcie 48%, dawniej stałe 50%).
+- Karta przedmiotu, lista w Ekwipunku i skrót w jukach pokazują obrażenia broni; ataki na karcie postaci liczą się z broni. Opisy Siły i Obrony mówią o zastawie.
+- Dobromir w prologu bije tak jak dotąd (jego Siła plus dolna granica obrażeń broni) i ma dawne 50% w obronie. Wrogowie bez zmian.
+- Stare zapisy: z każdej broni (ekwipunek, sakwa, juki, łupy na mapach) znika premia do Siły, a broń dostaje obrażenia z podstawy, jakości, przydomków i poziomu 2.
+- Pliki: `items-v40.js` (dane `dmg`, `dmgBroni`, `ciosBroni`, migracja), `combat.js` (`damage`, `zastaw`), `kowal-v70.js`, `wybor-v60.js`, `samouczek-v89.js` (cios Zbyszka), `karta-v65.js`, `eq-v40.js`, `cards-v38.js`, `enemycard-v38.js`, `survival-v37.js`, `travel-v36.js`, `init-01.js`, `tools/test-gra.py` (nowe sprawdzenie).
+
+---
+
 ## v91.1 — Monit zamiast szlabanów, opatrunki u Marty ✅
 
 **Data:** 2026-12-27

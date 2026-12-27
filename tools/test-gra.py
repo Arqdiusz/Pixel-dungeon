@@ -967,8 +967,8 @@ def run():
                   w.dop = await klik('Dopasuj do mnie'); await klik('Dziękuję'); w.wroc = !!document.querySelector('#dialogBody .choices'); closeDialog(); render(); w.po = [!br.cudzy, br.rarity, I.countMat('zelazo'), S.p.gold, S.flags.graty70, S.p.xp - xp].join();
                   w.wczesnie = K.opcje(n).map((o) => o.disabled).join() + K.ulepsz(br);
                   S.p.level = 3; S.p.gold = 40; I.addMat('zelazo', 5); w.anna = K.opcje({ id: 'c3' }).length;
-                  talk(n); w.robota = await klik('Da się z mojej broni'); await klik('Zobaczmy'); w.etap = (S.zadania.robota70 || {}).etap; const s0 = br.stats.str, p0 = br.stats.parry || 0; await klik('Pałka'); closeDialog(); render();
-                  w.p2 = [br.stats.str - s0, br.stats.parry - p0, br.ulep, br.rarity, I.countMat('zelazo'), S.p.gold, S.flags.robota70, K.koszt(br)].join();
+                  talk(n); w.robota = await klik('Da się z mojej broni'); await klik('Zobaczmy'); w.etap = (S.zadania.robota70 || {}).etap; const s0 = br.dmg[1], p0 = br.stats.parry || 0; await klik('Pałka'); closeDialog(); render();
+                  w.p2 = [br.dmg[1] - s0, br.stats.parry - p0, br.ulep, br.rarity, I.countMat('zelazo'), S.p.gold, S.flags.robota70, K.koszt(br)].join();
                   const ar = S.p.eq.armor = I.make('armor', 'gambeson'); w.anna2 = K.opcje({ id: 'c3' }).length; I.addMat('plotno', 3); I.addMat('skora', 1); const h0 = ar.stats.hp; w.zbroja = K.ulepsz(ar) && ar.stats.hp - h0;
                   S = JSON.parse(kopia); render();
                   return w;
@@ -978,6 +978,28 @@ def run():
                 kowal == {"graty": True, "mat": "2 1 false zlom", "dop": True, "wroc": True, "po": "true,1,1,0,koniec,30", "wczesnie": "truefalse", "anna": 0, "robota": True, "etap": "materialy",
                           "p2": "1,1,2,2,3,25,koniec,", "anna2": 1, "zbroja": 2},
                 f"Gniewosz: stare graty, dopasowanie za żelazo, poziom 2 od 3. poziomu ({kowal})",
+            )
+
+            # 9i2. Obrażenia broni (v92): broń + połowa Siły, cudzy −20%, brak Siły −25% za punkt, stary zapis bez Siły z broni, zastaw
+            bron = f.evaluate(
+                """(() => {
+                  const kopia = JSON.stringify(S), I = Items40, w = {};
+                  S.p.base.str = 4; S.p.effects = []; S.p.mounted = false; S.p.counter = false; S.p.eq = { armor: S.p.eq.armor };
+                  w.piesc = damage(0).join('-');
+                  S.p.eq.weapon = I.make('weapon', 'short', { name: 'Miecz treningowy', lvl: 1, str: 0, rarity: 0 }); w.tren = damage(0).join('-') + ' ' + damage(1).join('-') + ' ' + damage(2).join('-');
+                  S.p.eq.weapon = I.make('weapon', 'club', { rarity: 0 }); w.palka = damage(0).join('-') + ' ' + total('str');
+                  S.p.eq.weapon.cudzy = 1; w.cudzy = damage(0).join('-');
+                  S.p.eq.weapon = I.make('weapon', 'sword', { q: 1 }); w.dobry = damage(0).join('-');
+                  const stary = { kind: 'gear', slot: 'weapon', base: 'axe', name: 'Topór', tier: 3, q: 0, aff: ['Dzika'], stats: { str: 8, hp: 2 }, v40: 1, lvl: 1, str: 0 };
+                  S.p.bag.push(stary); upgradeState33(S); w.stary = [stary.stats.str === undefined, stary.dmg.join('-')].join(' ');
+                  w.zastaw = zastaw(S.p);
+                  S = JSON.parse(kopia); render();
+                  return w;
+                })()"""
+            )
+            check(
+                bron == {"piesc": "3-4", "tren": "4-6 8-12 4-7", "palka": "5-8 4", "cudzy": "4-7", "dobry": "6-8", "stary": "true 7-11", "zastaw": 48},
+                f"Obrażenia broni: broń + połowa Siły, cudzy, stary zapis, zastaw ({bron})",
             )
 
             # 9j. Radosz: zupa, gulasz i miska (radosz-v72.js); Stach: dzik w kapuście (stach-v72.js)

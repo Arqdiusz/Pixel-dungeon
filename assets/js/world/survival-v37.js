@@ -66,7 +66,7 @@
     a.guard = true;
     sv().combatRound.defended = true;
     // v88: obrona w siodle nie rusza energii konia.
-    log('Obrona: redukcja 50%, parowanie ' + parryChance(a) + '%'
+    log('Obrona: redukcja ' + zastaw(a) + '%, parowanie ' + parryChance(a) + '%'
       + '. Po turze: +' + window.defenseSta40(false) + ' STA (po parowaniu +' + window.defenseSta40(true) + ').', 'heal');
     record({ kind: 'rest', from: { x: a.x, y: a.y }, targets: [{ x: a.x, y: a.y }], value: 0 }, before);
     // v40: przez globalne enemyPhase — inaczej regeneracja po turze (×1,5 / ×2) nigdy się nie naliczała.

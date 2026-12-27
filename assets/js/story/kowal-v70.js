@@ -23,13 +23,13 @@
     boots: { shoes: SKORA, boots: SKORA, riding: SKORA, fur: SKORA, steel: OKUTE },
   };
   const koszt = (it) => (it && it.kind === 'gear' && !it.uniq && !it.ulep && !it.cudzy && (KOSZT[it.slot] || {})[it.base]) || null;
-  // Broń: +1 siły i +1% parowania. Reszta: najwyższa premia rośnie o 2 (siła i regeneracja o 1).
+  // Broń: +1 do obrażeń (it.dmg, v92) i +1% parowania. Reszta: najwyższa premia rośnie o 2 (siła i regeneracja o 1).
   function premia(it) {
-    if (it.slot === 'weapon') return { str: 1, parry: 1 };
+    if (it.slot === 'weapon') return { dmg: 1, parry: 1 };
     const k = Object.keys(it.stats || {}).filter((x) => it.stats[x] > 0).sort((a, b) => it.stats[b] - it.stats[a])[0] || 'hp';
     return { [k]: k === 'str' || k === 'regen' ? 1 : 2 };
   }
-  const DOP = { str: ' siły', hp: ' życia', sta: ' staminy', regen: ' regeneracji', parry: '% parowania' };
+  const DOP = { dmg: ' do obrażeń', str: ' siły', hp: ' życia', sta: ' staminy', regen: ' regeneracji', parry: '% parowania' };
   const zysk = (it) => Object.entries(premia(it)).map(([k, v]) => '+' + v + DOP[k]).join(' i ');
   const nazwa = (k) => I.MAT[k][0].toLowerCase();
   const spis = (m) => Object.entries(m).map(([k, n]) => nazwa(k) + ' ' + Math.min(n, I.countMat(k)) + '/' + n).join(', ');
@@ -43,7 +43,10 @@
     S.p.gold -= MONETY;
     for (const [m, n] of Object.entries(k.m)) I.takeMat(m, n);
     const zmiana = zysk(it);
-    for (const [c, v] of Object.entries(premia(it))) it.stats[c] = (it.stats[c] || 0) + v;
+    for (const [c, v] of Object.entries(premia(it))) {
+      if (c === 'dmg') it.dmg = (it.dmg || I.dmgBroni(it, null)).map((x) => x + v);
+      else it.stats[c] = (it.stats[c] || 0) + v;
+    }
     it.ulep = 2;
     it.rarity = Math.max(2, it.rarity || 0);
     clamp(S.p);

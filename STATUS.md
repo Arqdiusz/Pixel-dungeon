@@ -6,8 +6,9 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 ## Status (v93.0)
 v93.0 (`przewodnik-v93.js`): wszystkie samouczki prowadzą krok po kroku: ramka z jednym poleceniem, mrugający przycisk ze strzałką, „Dlaczego?” z wyjaśnieniem; 21 lekcji w prologu i po nim, wyłącznik w Opcjach.
+v92.0 (`items-v40.js`, `combat.js`, `kowal-v70.js`): broń ma własne obrażenia (`it.dmg`), zwykły cios = broń + ½ Siły, broń nie dodaje Siły; zastaw w obronie 40% + 2% za punkt Siły (najwyżej 70%). Dobromir i wrogowie bez zmian.
 v91.1 (`samouczek-v89.js`, `przejscia-v85.js`, `mikstury-v53.js`): zamiast szlabanów duży monit na środku okna gry (błądzenie albo boczne przejście przed rozmową z księdzem), opatrunki u Marty po 4 monety.
-v91.0 (`statusy-v91.js`): stany w walce Krwawienie (−2 HP przez 3 rundy, od cięć i kłów wroga oraz Mocnego ciosu giermka) i Brak równowagi (zamiast „Oszołomiony”: −1 pole ruchu, bez parowania i uniku na rundę; wróg pomija odpowiedź). Widać je na plakietkach, planszy, kartach i w Efektach. Do zrobienia: próba balansu w grze.
+v91.0 (`statusy-v91.js`): stany w walce Krwawienie (−2 HP przez 3 rundy, od cięć i kłów wroga oraz Mocnego ciosu giermka) i Brak równowagi (zamiast „Oszołomiony”: −1 pole ruchu, bez parowania i uniku na rundę; wróg pomija odpowiedź). Widać je na plakietkach, planszy, kartach i w Efektach. Do zrobienia: próba balansu w grze, opatrunki do kupienia po prologu.
 v90.1 (`samouczek-v89.js`, `chod-konia-v89.js`, `render-1.js`, `story.js`): trzy plansze z obrazami, w prologu konie w szeregu za giermkiem, kółko celu omija wóz kupca, zbolała mina kupca.
 v90.0 (`mikstury-v53.js`): życie i staminę leczą tylko flaszki przy pasie (3/4/5 łyków), trudniejsza wygrana walka dolewa po łyku. Do zrobienia: próba balansu w grze, wywary z bonusami (do ustalenia), mistrzowskie flaszki w grodzie.
 v89.1 (`drobne-v90.js`, `tools/grafiki.py`, `design/ikony-drobne/`): drobne przedmioty (materiały, jadło, mikstury, rzeczy z zadań) mają ikony z arkusza Gemini. Do zrobienia: surowa skóra zamiast zwiniętej; mosiądz i stal nie wchodzą w żadne ulepszenie, derka nie ma działania.
@@ -90,6 +91,7 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 
 **Do oceny przez Arka (na telefonie)**
 - Samouczki (v93.0): czy polecenia są jasne, czy mruganie wystarczy i czy ramka nie przeszkadza.
+- Obrażenia broni (v92.0): czy walki na starcie nie są za długie (pałka i kord po prologu są cudze, −20%), czy ciężka broń wyraźnie bije mocniej. Do przeliczenia potem: wrogowie pod nowe liczby, Dobromir na tym samym wzorze.
 - Stany w walce (v91.0): czy liczby krwawienia i braku równowagi pasują, czy ikonki nad postaciami są czytelne.
 - Sterowanie (v86.0): wielkość przycisków i wygoda kciuków, w pionie i w poziomie. Do ustalenia: co robi duży przycisk, gdy nic nie ma obok (teraz „czekaj”), docelowa grafika potów, co jeszcze na belkę.
 - Walka (v77.0): domyślne przybliżenie 8 pól, tempo Zwykłe, liczby Proste.
@@ -134,5 +136,6 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 **Sprzątanie** (po audycie 24.12): lista w `design/KOLEJKA.md`.
 
 **Narzędzia poza grą**
+- Zespół agentów studia (`.claude/agents/`, proces `docs/STUDIO.md`) działa od 27.12, zasada w `AGENTS.md`.
 - Edytor Postaci v2 (`design/edytor-v2/`, start: `HANDOFF.md`, [podgląd](https://arqdiusz.github.io/Pixel-dungeon/design/edytor-v2/)): etap B zaakceptowany; jest kukła 3D i model ciała 2D (`MODEL-CIALA.md`, etapy M1–M4a i P1–P3 zrobione). Dalej M4b, P4 (poprawki i ocena Arka), piersi w pozach (P.15–P.20).
 - Edytor postaci v1 (`design/edytor-postaci/`, [artefakt](https://claude.ai/artifact/3poPEQxhBwhRRWfP2tHeuC)): wspólny model ciała, ruchoma kukła, profil. Przy wdrażaniu łatek do `chars-v39.js` kolory z JSON zamienić na zmienne `--pg-…`.

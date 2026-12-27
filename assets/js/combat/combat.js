@@ -141,7 +141,7 @@ function applyEnemyStrike(e, reaction = false) {
   let parried = hit.hit && a.guard && !reaction && rng(1, 100) <= parryChance(a);
   if (parried) a.counter = true;
   if (a.mounted && !mountedCounter32(e)) raw = Math.ceil((raw * (100 - Konie.cechy().oslona)) / 100);
-  let d = parried ? 0 : a.guard ? Math.ceil(raw * 0.5) : raw;
+  let d = parried ? 0 : a.guard ? Math.ceil((raw * (100 - zastaw(a))) / 100) : raw;
   a.hp = Math.max(0, a.hp - d);
   log(
     t.name +
@@ -381,19 +381,33 @@ function powerCost(i) {
   return i === 2 && !asMaster() ? 8 : 0;
 }
 
+// v92: zastaw w obronie, gdy nie sparujesz: 40% + 2% za punkt Siły, najwyżej 70% (design/EQ-GIERMEK.md, sekcja 3).
+// Dobromir w prologu zostaje przy dawnych 50%.
+function zastaw(a = hero()) {
+  if (a !== S.p) return 50;
+  return Math.min(70, 40 + 2 * total('str', a));
+}
+
+// v92: cios giermka = obrażenia broni + połowa Siły (Items40.ciosBroni). Mocny cios podwójny, Zamach z górną granicą +1.
+// Dobromir liczy po staremu: Siła plus dolna granica obrażeń broni (dawniej broń dodawała tyle Siły).
 function damage(i) {
-  let s = total('str'),
-    r = asMaster()
-      ? [
-          [s, s + 6],
-          [s * 2, s * 2 + 12],
-          [28, 40],
-        ][i]
-      : [
-          [s, s + 2],
-          [s * 2, s * 2 + 3],
-          [s, s + 3],
-        ][i];
+  let r;
+  if (asMaster()) {
+    const w = hero().eq && hero().eq.weapon,
+      s = total('str') + (w && w.dmg ? w.dmg[0] : 0);
+    r = [
+      [s, s + 6],
+      [s * 2, s * 2 + 12],
+      [28, 40],
+    ][i];
+  } else {
+    const [a, b] = window.Items40 ? Items40.ciosBroni(hero()) : [total('str'), total('str') + 2];
+    r = [
+      [a, b],
+      [a * 2, b * 2],
+      [a, b + 1],
+    ][i];
+  }
   return i === 0 && hero().counter ? r.map((v) => Math.round(v * (1 + kontraProc() / 100))) : r;
 }
 
