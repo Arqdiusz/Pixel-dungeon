@@ -133,9 +133,10 @@ Scene: a portrait of the two travellers on a dirt road through green hills. Sir 
 Scene: the two travellers stop on a hilltop at sunset after weeks on the road, dusty and tired; the packhorse lowers its head. Sir Dobromir points ahead with his gloved hand. Far below, beyond forests and a river, lies a small village of wooden houses with a wooden church tower and birch trees around it. Zbyszko looks at his master, puzzled. Warm orange and pink sky.
 ```
 
-**Plansza 3, kopiec.** `kadr_prolog_3.png`
+**Plansza 3, kopiec.** `kadr_prolog_3.png` (poprawka 27.12: grób jak w grze, wzór `design/prolog-plansze/grob-w-grze.png`)
 ```
-Scene: an old oak tree by a road bend at dusk. Under the oak a fresh earth burial mound with a simple wooden cross and a knight's sword laid on it. Zbyszko, alone, sits on the dapple-grey warhorse Chaber, holding a closed leather-bound book against his chest, turning his head back toward the grave. Far away on the right, a small village with a wooden church tower. Calm, sad, evening sky in soft pink and blue.
+Scene: an old lone oak tree in an open green meadow at dusk, a dirt road passing nearby. A few steps to the right of the oak, in the open grass (not under the branches, not among the roots), a fresh grave: a low, long, flat mound of bare brown earth, about the length of a man, with a row of small grey fieldstones laid along its front edge, and a simple wooden cross of two plain planks standing upright in the middle of the mound. Nothing lies on the grave: no sword, no helmet, no shield, no flowers. Zbyszko, alone, sits on the dapple-grey warhorse Chaber on the road beside the grave, holding a closed leather-bound book against his chest, turning his head back toward the grave. Far away on the right, a small village with a wooden church tower among birch trees. Calm, sad evening sky in soft pink and blue.
+Use the attached reference picture only for the shape of the grave (low earth mound, stones along the front, wooden cross in the middle); paint it in the manuscript style above, not in pixel art.
 ```
 
 Ramka jest w grze, nie na obrazie: pergamin Arka (`tlo_pergamin.jpg`) jako tło karty i jego ornament z węzłów (`ornament_wezly.gif`, 30×120 px, w skali natywnej, powtarzany w pionie) po obu stronach obrazu. Oryginały leżą w `design/prolog-plansze/`, kopie dla gry w `assets/images/prolog/`.
