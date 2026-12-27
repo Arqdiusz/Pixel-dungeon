@@ -10,7 +10,7 @@ Opiera się na grze w v88.3: materiały `Items40.MAT` (`items-v40.js`), rozbiór
 
 ## 1. W skrócie
 
-1. Jeden zasób na rzemiosło: **skrawki metalu** (kowal), **skrawki skóry** (Bartosz), **skrawki płótna** (Anna). Skóra z polowań to te same skrawki skóry.
+1. Jeden zasób na rzemiosło: **skrawki metalu** (kowal), **skrawki skóry** (Bartosz), **skrawki płótna** (Anna). Do tego **skóra zwierzęca** z polowań: osobna rzecz na sprzedaż albo do przerobienia na dużo skrawków skóry.
 2. Żadnych sztab, bel ani wyprawionych skór w sakwie. Mosiądz i stal na razie znikają (może wrócą później, np. jako sztabki do czegoś specjalnego).
 3. Rozbiórka jest **bez opłaty**. W polu daje część skrawków. Po nauce u rzemieślnika rozbierasz w jego warsztacie za 100%, u każdego rzemieślnika.
 4. Rzemieślnik **kuje w tle**: oddajesz skrawki, wybierasz jakość, wracasz po gotową rzecz.
@@ -24,12 +24,17 @@ Opiera się na grze w v88.3: materiały `Items40.MAT` (`items-v40.js`), rozbiór
 | Skrawek | Co to jest | Kto z nich robi | Skąd |
 |---|---|---|---|
 | **Skrawki metalu** | nity, ogniwa, blaszki, połamane głownie | Gniewosz, potem kowal grodowy | broń, hełmy, kolczugi, okucia tarcz |
-| **Skrawki skóry** | paski, cholewy, obicia, skóry zdjęte ze zwierząt | Bartosz | skórznie, buty, rękawice, polowania |
+| **Skrawki skóry** | paski, cholewy, obicia, ścinki | Bartosz | skórznie, buty, rękawice, przerobiona skóra zwierzęca |
 | **Skrawki płótna** | pocięte koszule, kaptury, podszewki | Anna | ubiór zbójów, owijki |
+
+**Skóra zwierzęca** (cała, zdjęta ze zwierzęcia, stos po 5). Wilk i sarna dają 1, dzik i jeleń 2. Można ją:
+- **sprzedać** za 4 monety u Bartosza (jak dziś) albo za 3 u przejezdnych kupców, więc polowanie jest sposobem na złoto,
+- **przerobić u Bartosza na 10 skrawków skóry** (bez opłaty, w warsztacie, po nauce rozbierania). To dużo: jedna skóra starcza na buty albo rękawice i czapkę, a buty po zbóju dają tylko 3.
+- W polu jej się nie tnie: trzeba ją wyprawić w warsztacie.
 
 Trofea (Futro i Kieł Basiora, maul Brunona) zostają osobno, raz na grę.
 
-Zapis gracza: dawne żelazo, mosiądz i stal przechodzą w skrawki metalu (1 sztuka = 5 skrawków), skóra w skrawki skóry, płótno w skrawki płótna.
+Zapis gracza: dawne żelazo, mosiądz i stal przechodzą w skrawki metalu (1 sztuka = 5 skrawków), skóra w skórę zwierzęcą (1 do 1), płótno w skrawki płótna.
 
 ---
 
@@ -55,10 +60,10 @@ Wybór gracza: całą rzecz nosisz do warsztatu (zajmuje jedno miejsce, ale daje
 | miecz, włócznia, hełm z nosalem, czepiec kolczy | 6 (3) | koszula, tunika | 5 (4) |
 | buława, topór, młot, tarcza | 8 (4) | buty jeździeckie, futrzane | 5 (4) |
 | miecz dwuręczny, kapalin | 10 (5) | skórznia, przeszywanica | 8 (6) |
-| kolczuga | 12 (6) | skóra zdjęta z wilka, sarny | 3 (3) |
-| płyta | 15 (7) | skóra zdjęta z dzika, jelenia | 6 (6) |
+| kolczuga | 12 (6) | skóra zwierzęca (tylko w warsztacie) | 10 (nie) |
+| płyta | 15 (7) | | |
 
-Ze zwierząt skrawki skóry spadają od razu, bez rozbiórki. Ze zbójów, obok całych rzeczy, spada czasem garść: 1–3 skrawki.
+Ze zbójów, obok całych rzeczy, spada czasem garść: 1–3 skrawki.
 
 ---
 
@@ -134,14 +139,15 @@ Wieś (wszystkie zadania i walki) daje ok. 120–150 skrawków metalu w warsztac
 2. `materialy-v66.js`: rozbiórka bez opłaty, w polu (karta rzeczy, okno łupu) i w każdym warsztacie po nauce. Koniec handlu sztukami.
 3. `kowal-v70.js`: kucie z jakością w tle (zamówienie, czas gry, odbiór) u Gniewosza, Anny i Bartosza.
 4. Zadania (`mlyn`, `woz`, `rodzina`, `przyslugi`, `barwnik`, `jama`, `stach`, `list`, `maruderzy`, `sznur`, `trakt`, `prolog`): nowe liczby i nazwy w tekstach.
-5. Ikony: trzy stosy skrawków (prompt Gemini w `design/SKRAWKI-PROMPT.md`). Przycisk „Rozbierz” i stan „w kuciu” rysujemy w SVG, jak resztę interfejsu. Jakość pokazuje poświata, więc nie potrzebuje grafik.
+5. Ikony: trzy stosy skrawków i skóra zwierzęca (prompt Gemini w `design/SKRAWKI-PROMPT.md`). Przycisk „Rozbierz” i stan „w kuciu” rysujemy w SVG, jak resztę interfejsu. Jakość pokazuje poświata, więc nie potrzebuje grafik.
 
 ---
 
 ## 8. Uwagi Arka
 
-1. (26.12) Skrawki skóry i skóra surowa to jedno, duży skrót. Wprowadzone.
+1. (26.12) Skrawki skóry i skóra surowa to jedno, duży skrót. Zastąpione uwagą 3.
 2. (26.12) Rozbiórka bez opłaty, nauka rozbierania u rzemieślnika, 100% w warsztacie u każdego rzemieślnika. Bez sztab: rzemieślnicy przerabiają skrawki na gotowe rzeczy. Jeden zasób (skrawki metalu), kucie w tle, progi 5/10/20/40, czas rośnie szybciej niż ilość, mnożnik rodzaju broni, poziom rzemieślnika. To samo dla skóry. Na później gniazdo w jelcu i losowość. Wprowadzone.
+3. (27.12) Skóra po zwierzętach jednak osobnym zasobem: przerabiana na wyjątkowo dużo skrawków skóry albo sprzedawana dla złota. Wprowadzone.
 
 ## 9. Otwarte (Arek odpowie później)
 
