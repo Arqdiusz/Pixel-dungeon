@@ -134,7 +134,7 @@ Wieś (wszystkie zadania i walki) daje ok. 120–150 skrawków metalu w warsztac
 2. `materialy-v66.js`: rozbiórka bez opłaty, w polu (karta rzeczy, okno łupu) i w każdym warsztacie po nauce. Koniec handlu sztukami.
 3. `kowal-v70.js`: kucie z jakością w tle (zamówienie, czas gry, odbiór) u Gniewosza, Anny i Bartosza.
 4. Zadania (`mlyn`, `woz`, `rodzina`, `przyslugi`, `barwnik`, `jama`, `stach`, `list`, `maruderzy`, `sznur`, `trakt`, `prolog`): nowe liczby i nazwy w tekstach.
-5. Ikony: trzy stosy skrawków.
+5. Ikony: trzy stosy skrawków (prompt Gemini w `design/SKRAWKI-PROMPT.md`). Przycisk „Rozbierz” i stan „w kuciu” rysujemy w SVG, jak resztę interfejsu. Jakość pokazuje poświata, więc nie potrzebuje grafik.
 
 ---
 
