@@ -5,6 +5,16 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v90.1 — Plansze prologu z obrazami, konie w szeregu za giermkiem ✅
+
+**Data:** 2026-12-27
+
+- **Wszystkie trzy plansze** mają obrazy Arka z Gemini (`assets/images/prolog/kadr_prolog_1.jpg`–`kadr_prolog_3.jpg`, 900×1200; oryginały w `design/prolog-plansze/`). Obraz z grobem (3) jest na razie: Arek może go jeszcze wymienić.
+- **Konie w prologu**: gdy Dobromir idzie pieszo, idą w szeregu: Dobromir, Zbyszko, Chaber, a za nim juczny po tym samym śladzie (`ChodKonia.drugi()`). Wcześniej juczny przeskakiwał z boku na bok przy giermku.
+- **Kółko celu** w prologu nie prowadzi już do wozu kupca, tylko dalej, do zakrętu Brunona. Kupiec ma własny znacznik nad głową i gracz sam decyduje, czy podejdzie. Z Kamiennego zakrętu dalej można do niego wrócić (bez szlabanu), dopóki nie zacznie się zasadzka.
+- **Kupiec Wojciech** w rozmowie przy wozie ma zbolałą minę także przy prośbie o pomoc (smutnej miny w jego portretach nie ma).
+- Pliki: `samouczek-v89.js`, `chod-konia-v89.js`, `render-1.js`, `story.js`.
+
 ## v90.0 — Flaszki zamiast mikstur życia i staminy ✅
 
 **Data:** 2026-12-26

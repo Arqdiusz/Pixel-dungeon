@@ -344,7 +344,13 @@ function draw() {
     const stary = replay && !(ChodKonia.stan && ChodKonia.stan.lx === h.x && ChodKonia.stan.ly === h.y);
     hv = stary ? { x: h.x, y: h.y, dir: h.dir || 'right', klatka: null } : ChodKonia.poz(replay ? S.p.horse : h, !replay && asMaster() ? entityVisual(S.p, 'squire') : entityVisual(actor, 'actor'), zaMna);
   } else motions.delete('horse');
+  // v89: w prologu, gdy Dobromir idzie pieszo, giermek prowadzi Chabra, a juczny idzie po tym samym śladzie pole dalej.
+  const sznur = !replay && asMaster() && !actor.mounted && zaMna && hv;
   const rysujKonia = () => {
+    if (sznur) {
+      const j = ChodKonia.drugi();
+      if (j) { Ludziki.cien(c, j.x * T + 16, j.y * T + 27, 16); Ludziki.kon(c, j.x * T + 16, j.y * T + 27, 'juczny', j.dir, j.klatka); }
+    }
     Ludziki.cien(c, hv.x * T + 16, hv.y * T + 27, 16);
     Ludziki.kon(c, hv.x * T + 16, hv.y * T + 27, Konie.wyglad(h), hv.dir, hv.klatka);
   };
@@ -356,7 +362,7 @@ function draw() {
       // v81: giermek jedzie na jucznym koniu; gdy mistrz zsiada, giermek staje obok swojego konia.
       const konno = !!actor.mounted;
       actors.push({ ...p, type: -1, id: 'squire', mounted: konno, kon: 'juczny' });
-      if (!konno) {
+      if (!konno && !sznur) {
         const obok = [[-1, 0], [1, 0], [0, 1], [0, -1]].map(([dx, dy]) => ({ x: p.x + dx, y: p.y + dy }))
           .find((q) => !blocked(q.x, q.y) && !occupied(q.x, q.y) && !(q.x === actor.x && q.y === actor.y) && !(q.x === h.x && q.y === h.y));
         if (obok) { Ludziki.cien(c, obok.x * T + 16, obok.y * T + 27, 16); Ludziki.kon(c, obok.x * T + 16, obok.y * T + 27, 'juczny'); }
@@ -366,7 +372,7 @@ function draw() {
   if (hv && !zaMna) actors.unshift({ luzak: true, y: hv.y });
   for (let a of actors.sort((u, v) => u.y - v.y)) {
     if (m.v41) V41.flush(c, a.y);
-    if (a.luzak || (a.controlled && zaMna && hv)) rysujKonia();
+    if (a.luzak || (zaMna && hv && (sznur ? a.id === 'squire' : a.controlled))) rysujKonia();
     if (a.luzak) continue;
     if (a.hp !== undefined && a.hp <= 0) continue;
     let id = a.controlled ? 'actor' : a.id,

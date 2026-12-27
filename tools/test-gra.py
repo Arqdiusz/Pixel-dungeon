@@ -249,6 +249,7 @@ def run():
               w.pelna = [S.prologue.oboz89, S.master.moc, S.master.effects.some((e) => e.wyp89), S.master.sta === total('sta', S.master), Math.floor((S.minutes % 1440) / 60) >= 6].join(' ');
               closeDialog(); S.scene = null;
               w.cel = JSON.stringify(Samouczek89.cel());
+              w.powrot = [Samouczek89.zamkniete(S.maps.road1.exits.find((e) => e.to === 'road3'), 'road1'), Samouczek89.zamkniete(S.maps.road3.exits.find((e) => e.to === 'road1'), 'road3'), Samouczek89.zamkniete(S.maps.road3.exits.find((e) => e.to === 'village'), 'road3')].join(' ');
               hero().x = 25; hero().y = 8; move(0, -1); w.jama = Samouczek89.poi('road1').map((p) => p.n).join();
               closeDialog(); S = JSON.parse(kopia); busy = false; render();
               return w;
@@ -256,7 +257,7 @@ def run():
             check(
                 sam == {"plansza": True, "moc": "1 1 true", "zamach": "0 1 true", "wilczek": "true true", "oboz": "gotuj true true", "bezJedzenia": "gotuj",
                         "gotuj": "spij", "sen": "swit swit89 0 false true", "napad": "2 1 obrona NAPAD!",
-                        "wybor": "false true", "pelna": "po 1 true true true", "cel": '{"map":"road1","x":48,"y":16}', "jama": "Jama wilków"},
+                        "wybor": "false true", "pelna": "po 1 true true true", "cel": '{"map":"road3","x":15,"y":10}', "powrot": "false false true", "jama": "Jama wilków"},
                 f"Prolog jako samouczek: plansze, Moc, obóz, napad w nocy, odpoczynek do pełna, Jama wilków ({sam})",
             )
 

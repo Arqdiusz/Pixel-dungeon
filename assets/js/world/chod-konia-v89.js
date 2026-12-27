@@ -102,12 +102,21 @@
     const m = miejsce(st.s);
     if (krok > 0.001 && (m.dx || m.dy)) st.dir = h.dir = direction(m.dx, m.dy);
     // Zużyty ślad za koniem znika.
-    while (st.pkt.length > 2 && st.pkt[1].l < st.s - 1) st.pkt.shift();
+    while (st.pkt.length > 2 && st.pkt[1].l < st.s - 2) st.pkt.shift(); // pole zapasu na drugiego konia (drugi)
     // Wpis w motions trzyma odrysowywanie planszy, dopóki koń nie stanie.
     if (st.idzie) motions.set('horse', { from: m, to: m, start: t, duration: 1000 });
     else motions.delete('horse');
     return { x: m.x, y: m.y, dir: st.dir, klatka: st.idzie ? Math.floor(st.droga * KLATEK) % 4 : null };
   }
 
-  window.ChodKonia = { sladem, cofnij, poz, pan, get stan() { return st; } };
+  // Drugi koń na tym samym śladzie, pole za pierwszym (w prologu juczny za Chabrem). Przed początkiem śladu stoi.
+  function drugi() {
+    if (!st || st.pkt.length < 2) return st ? { x: st.pkt[0].x - 1, y: st.pkt[0].y, dir: st.dir, klatka: null } : null;
+    const s = st.s - 1, m = miejsce(Math.max(st.pkt[0].l, s));
+    let { x, y } = m;
+    if (s < st.pkt[0].l) { const p0 = st.pkt[0], p1 = st.pkt[1], d = odl(p0, p1) || 1, r = st.pkt[0].l - s; x = p0.x - ((p1.x - p0.x) / d) * r; y = p0.y - ((p1.y - p0.y) / d) * r; }
+    return { x, y, dir: (m.dx || m.dy) ? direction(m.dx, m.dy) : st.dir, klatka: st.idzie ? Math.floor(st.droga * KLATEK + 2) % 4 : null };
+  }
+
+  window.ChodKonia = { sladem, cofnij, poz, pan, drugi, get stan() { return st; } };
 })();
