@@ -266,7 +266,11 @@ def run():
             # 5a4. Samouczki krok po kroku (przewodnik-v93.js): dla każdego stanu właściwy krok i widoczne miejsce, które mruga
             prz = frame2.evaluate("""(async () => {
               const kopia = JSON.stringify(S), w = {}, spij = (ms) => new Promise((r) => setTimeout(r, ms));
-              const krok = async () => { await spij(30); Przewodnik93.odswiez(); const t = Przewodnik93.teraz(); return (t ? t.l.id + ':' + t.kr.k : 'brak') + ' ' + (document.querySelectorAll('#mig93 i').length > 0); };
+              const krok = async () => {
+                await spij(30); Przewodnik93.odswiez();
+                // Okno potrafi jeszcze przewijać się do celu: ramka ma sekundę, żeby się pokazać.
+                for (let i = 0; i < 20 && Przewodnik93.teraz() && !document.querySelector('#mig93 i'); i++) { await spij(50); Przewodnik93.odswiez(); }
+                const t = Przewodnik93.teraz(); return (t ? t.l.id + ':' + t.kr.k : 'brak') + ' ' + (document.querySelectorAll('#mig93 i').length > 0); };
               closeDialog(); S.scene = null; busy = false;
               S.prologue.done = true; S.master.alive = false; S.flags.wybor60 = 1; S.flags.prz93 = { lekcje: {} }; S.quest.discovered = true;
               S.map = 'road3'; map().enemies = []; map().drops = []; S.combat.active = false; S.p.mounted = false; S.p.x = 8; S.p.y = 14; S.p.hp = total('hp'); S.p.sta = total('sta'); render();
