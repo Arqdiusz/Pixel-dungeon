@@ -266,7 +266,11 @@ def run():
             # 5a4. Samouczki krok po kroku (przewodnik-v93.js): dla każdego stanu właściwy krok i widoczne miejsce, które mruga
             prz = frame2.evaluate("""(async () => {
               const kopia = JSON.stringify(S), w = {}, spij = (ms) => new Promise((r) => setTimeout(r, ms));
-              const krok = async () => { await spij(30); Przewodnik93.odswiez(); const t = Przewodnik93.teraz(); return (t ? t.l.id + ':' + t.kr.k : 'brak') + ' ' + (document.querySelectorAll('#mig93 i').length > 0); };
+              const krok = async () => {
+                await spij(30); Przewodnik93.odswiez();
+                // Okno potrafi jeszcze przewijać się do celu: ramka ma sekundę, żeby się pokazać.
+                for (let i = 0; i < 20 && Przewodnik93.teraz() && !document.querySelector('#mig93 i'); i++) { await spij(50); Przewodnik93.odswiez(); }
+                const t = Przewodnik93.teraz(); return (t ? t.l.id + ':' + t.kr.k : 'brak') + ' ' + (document.querySelectorAll('#mig93 i').length > 0); };
               closeDialog(); S.scene = null; busy = false;
               S.prologue.done = true; S.master.alive = false; S.flags.wybor60 = 1; S.flags.prz93 = { lekcje: {} }; S.quest.discovered = true;
               S.map = 'road3'; map().enemies = []; map().drops = []; S.combat.active = false; S.p.mounted = false; S.p.x = 8; S.p.y = 14; S.p.hp = total('hp'); S.p.sta = total('sta'); render();
@@ -281,12 +285,14 @@ def run():
               S.p.sta = 0; render(); w.oddech = await krok(); S.p.sta = total('sta');
               S.flags.prz93.lekcje.walka = 1; S.p.hp = 5; render(); w.flaszka = await krok(); document.querySelector('#pas86 .poty86').click(); w.lyk = await krok();
               Ustawienia.set('samouczki', false); w.wylaczone = await krok(); Ustawienia.set('samouczki', true);
+              map().enemies = []; S.combat.active = false; S.quest.discovered = false; S.flags.prz93.lekcje.misja = 1; S.p.hp = total('hp');
+              S.map = 'village'; const kx = Samouczek89.cel(); S.p.x = kx.x; S.p.y = kx.y + 1; render(); w.ksiadz = await krok();
               S = JSON.parse(kopia); busy = false; render(); return w;
             })()""")
             check(
                 prz == {"spokoj": "brak false", "awans": "awans:otworz true", "cecha": "awans:cecha true", "potw": "awans:potw true", "poAwansie": "brak false",
                         "sen": "moc:sen true", "poSnie": "brak false", "tura": "walka:tura true", "dystans": "walka:podejdz true", "cios": "walka:cios true",
-                        "oddech": "walka:oddech true", "flaszka": "flaszka:pas true", "lyk": "flaszka:lyk true", "wylaczone": "brak false"},
+                        "oddech": "walka:oddech true", "flaszka": "flaszka:pas true", "lyk": "flaszka:lyk true", "wylaczone": "brak false", "ksiadz": "ksiadz:gadaj true"},
                 f"Samouczki: właściwy krok i mrugające miejsce w każdym stanie, wyłącznik działa ({prz})",
             )
 

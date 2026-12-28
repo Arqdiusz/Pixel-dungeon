@@ -15,6 +15,7 @@ body.v40 #scrollCue{display:none!important}
 body.v40 #dialogBody{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 18px!important;scrollbar-gutter:auto;scrollbar-color:var(--edge-ln) transparent;display:flex;flex-direction:column;gap:12px}
 body.v40 #dialogBody>*{margin-top:0;margin-bottom:0}
 body.v40 #dialogFoot{flex:none;padding:10px 16px 12px!important;border-top:1px solid var(--line)!important;display:flex;justify-content:flex-end;gap:8px}
+body.v40 #progressButton{font-family:var(--body)!important;font-weight:700}
 body.v40 #dialogFoot:not(:has(#progressButton:not([hidden]))){display:none}
 body.v40 dialog#dialog .x40{position:absolute;top:9px;right:9px;z-index:2;width:44px;height:44px;min-height:44px;margin:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;
   color:var(--ink)!important;background:var(--parch2)!important;border:2px solid var(--frame)!important;border-radius:3px!important;box-shadow:none!important}

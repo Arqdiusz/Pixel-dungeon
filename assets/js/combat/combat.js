@@ -63,7 +63,7 @@ function startCombat(ids, reason = 'Przeciwnik cię zauważył.', keepMounted = 
   for (let e of map().enemies) if (ids.includes(e.id)) e.state = 'alert';
   pending = null;
   target = ids[0] || null;
-  log('WALKA: ' + reason + (mounted() ? ' Pozostajesz w siodle.' : ' Walczysz pieszo.'));
+  log('WALKA: ' + reason + (!mounted() ? ' Walczysz pieszo.' : S.prologue.done ? ' Pozostajesz w siodle.' : ''));
   render();
   save();
 }

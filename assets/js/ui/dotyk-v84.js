@@ -82,6 +82,16 @@
     puszczenie(e);
   }, true);
 
+  // Dotknięcie, które otworzyło okno, kończy się jeszcze „click” już nad tym oknem: zamykałby je (łup na planszy)
+  // albo wciskał przypadkowy przycisk. Liczy się tylko click zaczęty w tym samym oknie.
+  let start = null;
+  window.addEventListener('pointerdown', e => { start = { okno: e.target.closest?.('dialog') || null }; }, true);
+  window.addEventListener('click', e => {
+    if (!e.isTrusted || !e.detail || !start) return; // klawiatura i kliknięcia z kodu
+    const okno = e.target.closest?.('dialog') || null;
+    if (okno && okno !== start.okno) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+
   // Kółko myszy i szczypanie na gładziku (ctrl + kółko): w górę bliżej, w dół dalej.
   let ostatnie = 0;
   world.addEventListener('wheel', e => {

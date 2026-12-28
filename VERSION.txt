@@ -1,3 +1,4 @@
+v95.3 — Dopieszczony prolog
 v95.2 — Korekta dialogów wsi i dziennika
 v95.1 — Prolog napisany od nowa: naturalne dialogi i logiczny ciąg zdarzeń
 v95.0 — Umiejętności i biegłość broni

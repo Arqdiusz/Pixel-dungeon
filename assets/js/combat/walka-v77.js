@@ -428,6 +428,15 @@
     });
   }
 
+  // Napis nad polem spoza osi czasu (np. rana Dobromira przed walką z Brunonem).
+  window.Walka77 = {
+    napis(x, y, text, tag = null, kolor = '--wk-otrzymane') {
+      // Pół pola niżej niż przy ciosach: napis stoi na postaci, a nie na sąsiedzie nad nią.
+      pops.push({ tx: x, ty: y + 0.8, tag, born: performance.now(), life: 2400 * Math.max(0.75, tempo()), stos: 0, side: 0, bokiem: 0, text, size: 24, color: K(kolor) });
+      kick();
+    },
+  };
+
   /* ── Oś czasu walki ───────────────────────────────────────────── */
   playTimeline = function (done) {
     if (!timeline.length) { done(); return; }

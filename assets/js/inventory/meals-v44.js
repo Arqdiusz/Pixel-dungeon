@@ -105,7 +105,7 @@
     return a.hp - old;
   }
   // Ile życia doda posiłek (do podglądu w obozie).
-  const leczy = id => { const a = S.p, max = total('hp', a); return Math.min(max - a.hp, Math.max(1, Math.round(max * R[id].heal))); };
+  const leczy = id => { const a = hero(), max = total('hp', a); return Math.min(max - a.hp, Math.max(1, Math.round(max * R[id].heal))); };
   // Zjedzenie posiłku: życie, bonus (zastępuje poprzedni), sytość. Strawa bonusu nie rusza.
   const SATTXT = ['', '', '', 'w walce odnawiasz 2 STA mniej na turę', 'w walce odnawiasz 3 STA mniej na turę, maks. STA −25%', 'w walce STA się nie odnawia, maks. STA −50%'];
   const satTxt = n => SATTXT[Math.min(5, n)];

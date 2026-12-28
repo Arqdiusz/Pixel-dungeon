@@ -71,13 +71,13 @@
   /* ── Wspólne klocki ────────────────────────────────────────────── */
   // Pasek zasobów; `po` = wartości po odpoczynku albo posiłku.
   function pasek(po = {}) {
-    const a = S.p, h = a.horse;
+    const a = hero(), h = S.p.horse; // w prologu odpoczywa i je Dobromir
     const c = (nazwa, v, max, do_, kol) => {
       const b = do_ == null ? v : do_, w = (x) => (max > 0 ? Math.max(0, Math.min(100, (x / max) * 100)) : 0);
       return `<span style="--c:var(${kol});--a:${w(Math.min(v, b))}%;--b:${w(b)}%"><small>${nazwa}</small><b>${b !== v ? `${Math.round(v)} → <em class="${b > v ? 'dobrze' : 'zle'}">${Math.round(b)}</em>` : `${Math.round(v)}/${max}`}</b><i></i></span>`;
     };
     return c('Życie', a.hp, total('hp', a), po.hp, '--hp') + c('Stamina', a.sta, total('sta', a), po.sta, '--sta') +
-      (total('power', a) > 0 ? c('Moc', a.power, total('power', a), po.power, '--blue') : '') + c('Chaber', h.power, h.maxPower, po.chaber, '--horse');
+      c('Moc', a.moc || 0, Samouczek89.mocMax(a), po.moc, '--moc89') + c('Chaber', h.power, h.maxPower, po.chaber, '--horse');
   }
   // Przejedzenie pokazujemy dopiero, gdy już jest albo gdy grozi po posiłku.
   function sytosc(po) {
@@ -237,8 +237,12 @@
     cz('tabs40').innerHTML = [['o', 'Odpoczynek', 0], ['g', 'Gotowanie', ileDan], ['c', 'Chaber', ilePasz]]
       .map(([id, n, b]) => `<button class="${id === zakladka ? 'on' : ''}" data-zak="${id}"${id === zakladka ? ' aria-current="page"' : ''}><span>${n}</span>${b ? `<em>${b}</em>` : ''}</button>`).join('');
     let po = {};
-    if (k) po = { hp: S.p.hp + p[k].zyski.hp, sta: S.p.sta + p[k].zyski.sta, power: S.p.power + p[k].zyski.power, chaber: h.power + p[k].zyski.chaber };
-    if (zakladka === 'g') { const id = wybrane(); if ((M.R[id].camp && moznaGotowac(id)) || porcje(id)) po = { hp: S.p.hp + M.leczy(id) }; }
+    if (k) {
+      const a = hero(), moc = k === 'nocleg' || (k === 'pelna' && p[k].godziny >= 6) ? Samouczek89.mocMax(a) : a.moc || 0;
+      // Podgląd liczy sen giermka; Dobromir w prologu śpi do pełna.
+      po = asMaster() ? { hp: total('hp', a), sta: total('sta', a), moc } : { hp: a.hp + p[k].zyski.hp, sta: a.sta + p[k].zyski.sta, moc, chaber: h.power + p[k].zyski.chaber };
+    }
+    if (zakladka === 'g') { const id = wybrane(); if ((M.R[id].camp && moznaGotowac(id)) || porcje(id)) po = { hp: hero().hp + M.leczy(id) }; }
     cz('pas').innerHTML = pasek(po);
     scr.innerHTML = zakladka === 'o' ? odpoczynek(p, k) : zakladka === 'g' ? gotowanie() : chaber();
     cz('stopka').innerHTML = zakladka === 'o' ? stopkaSnu(p, k) : zakladka === 'g' ? stopkaKuchni() : '';
@@ -287,7 +291,7 @@
     if (e.target.classList.contains('szuf')) return szuflada('');
     const b = e.target.closest('button');
     if (!b || b.disabled) return;
-    const d = b.dataset, hp = S.p.hp, zycie = () => `+${S.p.hp - hp} życia`;
+    const d = b.dataset, hp = hero().hp, zycie = () => `+${hero().hp - hp} życia`;
     if (d.zak) { zakladka = d.zak; return rysuj(true); }
     if (d.tryb) { tryb = d.tryb; return rysuj(); }
     if (d.dan) { danie = d.dan; ile = 1; return rysuj(); }
@@ -309,7 +313,7 @@
     if (d.pasza) { szuflada(''); return zrob(() => Chaber69.nakarm(d.pasza), () => 'Chaber je ze smakiem.'); }
   }
   function spij(k) {
-    const a = S.p, stan = () => ({ hp: a.hp, sta: a.sta, power: a.power, chaber: a.horse.power, min: S.minutes, lyki: window.Mikstury53 ? Mikstury53.lykow() : null });
+    const a = S.p, stan = () => ({ hp: a.hp, sta: a.sta, moc: a.moc || 0, chaber: a.horse.power, min: S.minutes, lyki: window.Mikstury53 ? Mikstury53.lykow() : null });
     const przed = stan();
     a.camp.tryb = k;
     closeDialog();
@@ -326,7 +330,7 @@
     const w = (x, y) => `<li><span>${x}</span><span>${y}</span></li>`;
     d.innerHTML = `<div class="ob70 koniec70"><div class="scena">${scena(b.min)}</div>
       <p>${TRYBY[k]}, ${h} godz. Wstajesz o ${zegar(b.min)} (${phaseAt(b.min).toLowerCase()}). Nikt cię nie niepokoił.</p>
-      <div class="zyski">${zysk('życie', b.hp - a.hp)}${zysk('STA', b.sta - a.sta)}${total('power', S.p) > 0 ? zysk('moc', b.power - a.power) : ''}${zysk('Chaber', b.chaber - a.chaber)}</div>
+      <div class="zyski">${zysk('życie', b.hp - a.hp)}${zysk('STA', b.sta - a.sta)}${b.moc > a.moc ? zysk('Moc', b.moc - a.moc) : ''}${zysk('Chaber', b.chaber - a.chaber)}</div>
       <ul class="lista">${b.lyki == null ? '' : w('Flaszki', l > 0 ? `+${l} ${odm(l, ['łyk', 'łyki', 'łyków'])}, razem ${b.lyki}` : `bez zmian, razem ${b.lyki}`)}${w('Bonus z posiłku', r ? `${r.name}, jeszcze ${M.hoursLeft()} godz.` : 'brak')}${m.sat ? w('Sytość', `${m.sat} z 5${m.sat >= 3 ? ', <b class="zle">przejedzenie</b>' : ''}`) : ''}</ul>
       <button class="gl p">Ruszaj w drogę</button></div>`;
     d.querySelector('.gl').onclick = closeDialog;
