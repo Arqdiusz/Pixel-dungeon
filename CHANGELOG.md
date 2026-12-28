@@ -5,6 +5,20 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v94.0 — Zwarty nagłówek i kronika nad belką 🔧
+
+**Data:** 2026-12-27
+
+- **Nagłówek w jednym bloku (projekt `design/hud-kronika`, wariant A):** portret z cienkim paskiem EXP, obok imię, „Poz. N” i skrót miejsca z czasem („Wioska Brzezina · d.1 · 08:00”, w walce „Runda N”), pod spodem cztery paski w jednym rzędzie z ikoną i liczbą (Życie, Stamina, koń, Moc). Pełna nazwa paska pokazuje się po przytrzymaniu. Tytuł „Giermek” został tylko na karcie postaci.
+- **Stany jako ikonki:** w nagłówku są tylko stany złe i chwilowe: Krwawienie (z liczbą rund), Brak równowagi, Zatruty, Przejedzony. Dotknięcie pokazuje pełny opis. Zbieractwo, polowanie i bonus z posiłku zniknęły z nagłówka (trafią do przyszłej zakładki Umiejętności).
+- **Kronika nad belką:** wpisy nie leżą już na planszy. Stałe pole między oknem gry a belką pokazuje dwa ostatnie wpisy (starszy przygaszony), w walce ma czerwony brzeg; dotknięcie otwiera kronikę. Przycisk kroniki z planszy usunięty. Podpowiedź samouczka z „Rozumiem” stoi w tym samym polu.
+- **Poziom:** kronika (do trzech wpisów) i podpowiedź w prawej kolumnie nad belką, paski 2×2 w lewej kolumnie.
+- Okno gry w pionie urosło z 469 do 492 px (420×860).
+- Pliki: `naglowek-v94.js`, `naglowek-v94.css` (nowe), `okno-gry-v76.js/.css`, `ui-v39.js/.css`, `layout-v38.js` (`fitView` liczy odstępy tylko między widocznymi częściami), `statusy-v91.js` (`zostalo` w API), `przewodnik-v93.js` (lekcja „Brak równowagi” mruga na ikonach stanów), `tools/test-gra.py` (+1 sprawdzenie, 72).
+- Zapis bez zmian (zmiana tylko wyglądu).
+
+---
+
 ## v93.0 — Samouczki krok po kroku z mrugającymi ikonami ✅
 
 **Data:** 2026-12-27

@@ -554,6 +554,16 @@ def run():
             pusto = f.evaluate("$('act39').querySelector('[data-m=g]').getAttribute('aria-label')")
             f.evaluate("map().npcs = window.npc86; S.forage = window.fg86; render();")
             check(pusto == "Czekaj", f"Sterowanie: gdy nikogo obok, główna akcja to czekanie ({pusto})")
+            # 7c. Nagłówek i kronika (v94): paski w nagłówku, kronika nad belką, nic nie leży na oknie gry
+            kr = f.evaluate(
+                """(() => { log('Test kroniki v94.'); render(); const v = $('view').getBoundingClientRect(), k = $('kron94').getBoundingClientRect(),
+                    p = $('pas86').getBoundingClientRect();
+                  return { pod: k.top >= v.bottom - 1 && k.bottom <= p.top + 1, tekst: $('kron94').textContent.includes('Test kroniki v94.'),
+                    paski: $('head39').contains($('bars')), stare: !!($('log39') || $('dymki72') || $('tyt72')),
+                    otwiera: ($('kron94').click(), $('dialog').open && $('dialogBody').classList.contains('kron72')) }; })()"""
+            )
+            f.evaluate("closeDialog()")
+            check(kr["pod"] and kr["tekst"] and kr["paski"] and not kr["stare"] and kr["otwiera"], f"Nagłówek i kronika: paski w nagłówku, kronika nad belką otwiera okno Kroniki ({kr})")
             # Joystick (v86.1): gałka rusza bohatera, przesunięcie palca zmienia kierunek, środek zatrzymuje
             f.evaluate("window.kroki86 = []; window.move86 = move; move = (x, y) => { kroki86.push(x + ',' + y); }; 0")
             pad = f.query_selector("#pad").bounding_box()

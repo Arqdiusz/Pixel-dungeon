@@ -175,16 +175,12 @@ body.v39 #pot39{position:fixed;right:auto;box-sizing:border-box}
 .c39Bar{min-width:140px}
 body.v39 #face39 svg{width:44px;height:44px}
 body.v39 #controls #recent{display:flex!important;gap:8px;align-items:center}
-body.v39 #log39{flex:none;width:36px;height:36px;min-height:36px;padding:0!important;display:flex;align-items:center;justify-content:center;color:var(--onbg)!important;background:var(--leather2)!important;border:1px solid var(--edge2)!important;border-radius:2px!important;box-shadow:none!important}
-body.v39 #log39 .icon{width:20px;height:20px}
 body.v39 #recentLines{flex:1;min-width:0}
 
 /* v39.2: kronika na mapie (przezroczyste tło), strzałki jak kursory, margines u góry, licznik zoomu */
 body.v39 #hudHead{padding-top:10px}
 body.v39 #view #recent{position:absolute!important;left:6px!important;right:6px!important;bottom:6px!important;top:auto!important;width:auto!important;max-width:none!important;transform:none!important;display:flex!important;gap:8px;align-items:flex-end;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none;z-index:3}
 body.v39 #view #recentLines{font:600 13px/1.35 var(--body)!important;color:var(--onwax);text-shadow:0 0 3px var(--k-000-sh),0 1px 2px var(--k-000-sh),0 0 8px var(--k-000c-sh)}
-body.v39 #view #log39{pointer-events:auto;width:40px;height:40px;min-height:40px;color:var(--ink)!important;background:var(--parch2)!important;border:1px solid var(--line)!important;box-shadow:0 1px 3px var(--k-0006-sh)!important}
-body.v39 #view #log39 .icon{width:22px;height:22px}
 body.v39 #controls{grid-template-rows:auto!important}
 body.v39 #hud #pad,body.v39 #act39{grid-row:1!important}
 body.v39 #hud #pad{grid-template-rows:repeat(2,58px)!important}
@@ -204,8 +200,6 @@ body.v39 #mapbtn39 .icon{width:22px;height:22px}
 body.v39 #mapbtn39 .badge39{right:-4px;bottom:auto;top:-8px;font-size:11px}
 body.v39 #view #recent{bottom:54px!important;align-items:center!important;gap:6px!important;padding:5px 5px 5px 9px!important;background:var(--k-rgba-14-10-6-p42-bg)!important;border-radius:2px!important}
 body.v39 #view #recentLines{text-shadow:0 0 3px var(--k-000-sh),0 1px 2px var(--k-000-sh)!important}
-body.v39 #view #log39{width:26px!important;height:26px!important;min-height:26px!important;align-self:flex-end}
-body.v39 #view #log39 .icon{width:15px;height:15px}
 body.v39 #view #recent:not(:has(.line)){display:none!important}
 .menu39{grid-template-columns:repeat(2,minmax(0,1fr))}
 

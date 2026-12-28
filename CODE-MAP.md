@@ -357,6 +357,12 @@ Dawne klucze `giermekMotyw`, `giermekUklad`, `giermek-zoom`, `giermek-windowed` 
 - `rusz(dx, dy)`: joystick i klawisze; `dotknij(x, y)`: stuknięcie w planszę (`init-02.js`), łuk `#luk87`; `zatwierdz()`: Enter / spacja.
 - Pola w zasięgu ruchu i sam marsz: `Ruch39` w `ui-v39.js`. Kolory `--wk-kur-*`, wygląd łuku w `sterowanie-v86.css`.
 
+## Nagłówek i kronika nad belką (v94) — `assets/js/ui/naglowek-v94.js`, `assets/css/naglowek-v94.css`
+- Nagłówek `#head39`: portret z paskiem EXP (`.twarz94`, `#exp72` z `okno-gry-v76.js`), linia `.lin94` (imię, `#lvl39`, `#sub39`, złe stany `#stany94`), pod nią `#bars` przeniesione z `#top` (ten jest ukryty). `paski()` zamienia napis paska na ikonę i liczbę (klasy `b94-hp/sta/kon/moc`), `lista()` zbiera stany: `Statusy91.lista('hero')` + `zostalo`, zatrucie z `S.forage.poison`, przejedzenie z `S.meals.sat`.
+- `#survivalStatus` (survival-v37, forage-v43) i `#stany91` (statusy-v91) zostają w `#bars`, ale są ukryte. Umiejętności i bonus z posiłku nie stoją w nagłówku.
+- Pole kroniki `#dol94` > `#kron94` i podpowiedź `#rada72`: `poleKroniki()` i `noweWpisy()` w `okno-gry-v76.js` (3 ostatnie wpisy bez „Samouczek: …”, w pionie widać 2; w czasie `replay` czeka). Dotknięcie otwiera `panel('logs')`. Układ: w pionie wiersz 1 `#controls` nad `#pas86`, w poziomie prawa kolumna nad belką.
+- `fitView` w `layout-v38.js` liczy odstępy tylko między widocznymi częściami `#hud`.
+
 ## Sterowanie (v86) — `assets/js/ui/sterowanie-v86.js`, `assets/css/sterowanie-v86.css`
 - Przyciski i ich działanie: `specs()` w `ui-v39.js` (zbieranie: `forage-v43.js`). Po każdym `render()` nowy moduł tylko je rozstawia.
 - `#pas86` (belka podręczna): `.fl86` poty i rozwinięte flaszki (`Mikstury53.pij`, przebudowa tylko po zmianie stanu), `.pr86` obóz i ekwipunek albo koń w walce, cofanie.
