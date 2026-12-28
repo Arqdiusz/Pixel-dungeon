@@ -18,7 +18,7 @@
                 width: 420px;
                 height: 840px;
                 display: block;
-                background: #15251d;
+                background: #17100d; /* v95.3: tło ekranu startowego, bez zielonego błysku przed wczytaniem */
             }
             #hint {
                 position: fixed;

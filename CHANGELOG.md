@@ -5,6 +5,14 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v95.3 — Ekran startowy wczytuje się bez gołego szkieletu ✅
+
+**Data:** 2026-12-28
+
+- Na telefonie ekran startowy najpierw pokazywał stary, niewystylowany układ (zielona ramka, „Etap 2 · Wersja 38”, „Pełny ekran”), a dopiero po wczytaniu wszystkich skryptów przebierał się w obecny wygląd i zmieniał czcionkę. Teraz do końca wczytywania widać tylko ciemne tło, a treść wchodzi płynnie (0,35 s) od razu w gotowym wyglądzie, po skryptach i czcionkach (najdłużej 1,5 s czekania na czcionki, awaryjnie po 6 s).
+- Ramka gry (`index.html`) ma tło w kolorze ekranu startowego zamiast zielonego błysku.
+- Pliki: `game.html` (krótki skrypt w nagłówku, klasa `html.start-gotowy`), `assets/css/okno-gry-v76.css`, `assets/css/viewport.css`. Testy 73/73.
+
 ## v95.2 — Korekta dialogów wsi i dziennika ✅
 
 **Data:** 2026-12-28
