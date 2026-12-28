@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nagłówek i kronika – warianty</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<style>
+:root{--disp:'Cormorant Garamond',Georgia,serif;--body:'Alegreya Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 60px;background:var(--parch);color:var(--ink);font:15px/1.45 var(--body)}
+h1{font:700 30px var(--disp);margin:0 0 4px}h2{font:700 22px var(--disp);margin:28px 0 10px}h3{font:700 19px var(--disp);margin:0 0 8px}
+.narz{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.narz button{min-height:44px;padding:0 16px;font:700 14px var(--body);background:var(--parch2);color:var(--ink);border:2px solid var(--frame);cursor:pointer}
+.rzad{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.war{width:420px;max-width:100%}
+.war p{margin:10px 0 0}
+.teraz img{display:block;width:420px;max-width:100%}
+.teraz .poz{width:900px}
+.ciemny .teraz .j,html:not(.ciemny) .teraz .c{display:none}
+.opak{width:420px;height:860px;position:relative}
+.opak.po{width:420px;height:196px;margin-top:12px}
+
+/* ── ekran ── */
+.ph,.land{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 0,var(--leather2),var(--leather));color:var(--onbg);text-align:left;font-family:var(--body);line-height:1.25}
+.ph{width:420px;height:860px}
+.land{width:900px;height:420px;transform:scale(.46667);transform-origin:0 0}
+.abs{position:absolute}
+.view{position:absolute;overflow:hidden;border:2px solid var(--frame)}
+.view img{width:100%;height:100%;object-fit:cover;object-position:100% 40%;display:block}
+.view img.c,.ciemny .view img.j{display:none}.ciemny .view img.c{display:block}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* portret wycięty ze zrzutu gry */
+.twarz{width:40px;height:40px;flex:none;border:2px solid var(--zk-ln2);background:url(zrzuty/teraz-pion.png) no-repeat;background-size:360px auto;background-position:-19px -27px}
+.ciemny .twarz{background-image:url(zrzuty/teraz-pion-ciemny.png)}
+.menu{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid var(--zk-ln);background:var(--zk-pan);color:var(--zk-tx)}
+.menu .ic{width:24px;height:24px}
+.poz{font-size:12px;font-weight:700;border:1px solid var(--zk-b2);padding:0 4px;white-space:nowrap}
+.im{font:700 20px/1 var(--disp);white-space:nowrap}
+.gdzie{font-size:13px;color:var(--onbgmut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.exp{height:3px;background:var(--line);margin-top:2px}.exp i{display:block;width:35%;height:3px;background:var(--zk-b2)}
+
+/* pasek z liczbą */
+.bar{position:relative;height:18px;border:1px solid var(--zk-ln);background:var(--leather);min-width:0}
+.bar>i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--c) 55%,var(--leather))}
+.bar>span{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;height:16px;font:700 12px/1 var(--body);color:var(--onwax);white-space:nowrap}
+.bar .ic{width:11px;height:11px;stroke-width:2.4}
+.st{display:inline-flex;align-items:center;gap:2px;font:700 12px/1 var(--body);border:1px solid var(--line);padding:1px 3px;color:var(--onbgmut);white-space:nowrap}
+.st .ic{width:12px;height:12px}
+.st.krew{border-color:var(--st91-krew);color:var(--onwax);background:color-mix(in srgb,var(--st91-krew) 55%,var(--leather))}
+
+/* ── kronika ── */
+.kr{position:absolute;overflow:hidden;cursor:pointer}
+.wp{display:flex;align-items:center;gap:7px;font-size:13px;line-height:17px;min-width:0}
+.wp span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.wp b{font-weight:700}
+.dalej{margin-left:auto;flex:none;width:14px;height:14px}
+/* A: dwie linie na skórze */
+.kA{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 8px;border:1px solid var(--line);border-left:3px solid var(--zk-b2);background:var(--leather)}
+.kA .stary{color:var(--onbgmut)}.kA .nowy{color:var(--onbg)}
+.kA.walka{border-left-color:var(--st91-krew)}
+.kA .wp:last-child span{white-space:normal}
+/* B: zwój */
+.kB{background:var(--zk-pan);color:var(--zk-tx);display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 20px}
+.kB::before,.kB::after{content:"";position:absolute;top:0;bottom:0;width:11px;border:1.5px solid var(--zk-ln);border-radius:6px;background:linear-gradient(90deg,var(--zk-pan3),var(--zk-pan),var(--zk-pan3))}
+.kB::before{left:0}.kB::after{right:0}
+.kB .ic{color:var(--zk-ic)}
+.kB .wp:last-child{animation:wjazd 4s ease-out infinite}
+@keyframes wjazd{0%{transform:translateY(20px);opacity:0}8%,100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.kB .wp:last-child{animation:none}}
+/* C: wieko belki */
+.kC{display:flex;align-items:center;padding:0 10px;background:var(--zk-pan2);color:var(--zk-tx);border:1.5px solid var(--zk-ln);border-bottom:1px dashed var(--zk-ln2)}
+.kC .wp{width:100%}
+.kC.wazne{border:2px solid var(--zk-b2);box-shadow:inset 0 0 0 1px var(--zk-ln);background:var(--zk-pan)}
+.kC .ic{color:var(--zk-ic)}
+
+/* podpowiedź w miejscu kroniki */
+.rada{position:absolute;display:flex;gap:8px;align-items:center;padding:6px 8px;background:var(--zk-pan);color:var(--zk-tx);border:2px solid var(--zk-ln)}
+.rada p{margin:0;flex:1;font-size:13px;line-height:17px}
+.rada button{flex:none;width:80px;height:44px;font:700 13px var(--body);background:var(--zk-mat);color:var(--zk-tx);border:1px solid var(--zk-ln)}
+
+/* ── sterowanie (tak jak w grze) ── */
+.pas{position:absolute;display:flex;background:var(--zk-pan2);color:var(--zk-tx);border:solid var(--zk-ln);border-width:1.5px 0}
+.pas div{display:flex;align-items:center;justify-content:center;gap:5px;font:700 13px var(--body);flex:1}
+.pas div.e{flex:2;background:var(--zk-mat);font-size:15px}
+.pas .ic{width:22px;height:22px;color:var(--zk-ic)}
+.pas.pion div{flex-direction:column;gap:1px;font-size:12px}
+.kp{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--zk-pan2);color:var(--zk-tx);border:1.5px solid var(--zk-ln);font:700 11px/1 var(--body)}
+.kp.o{border-radius:50%}
+.kp.gl{background:var(--zk-mat);border-width:4px;font-size:14px}
+.kp .ic{width:22px;height:22px;color:var(--zk-ic)}
+.kp.gl .ic{width:38px;height:38px}
+.hint .zwykla{display:none}.pods{display:none}
+.hint .pods{display:block}
+</style>
+</head>
+<body>
+<h1>Nagłówek i kronika – trzy propozycje</h1>
+<p>Cel: nic nie przysłania planszy, a góra ekranu zajmuje mniej miejsca. Makiety pionowe w skali 1:1 (420×860), poziome (900×420) pomniejszone. Treści i liczby są przykładowe.</p>
+<p>W poziomie kronika stoi w prawej kolumnie, nad belką: dziś jest tam puste miejsce (ok. 155 px), więc mieszczą się trzy pełne wpisy i cała podpowiedź. W lewej kolumnie pod paskami byłoby ciaśniej nad krzyżakiem. Okno gry w poziomie zostaje 392×392 (ogranicza je wysokość), ale nic go już nie przysłania.</p>
+<div class="narz">
+  <button type="button" onclick="document.documentElement.classList.toggle('ciemny')">Jasny / ciemny motyw</button>
+  <button type="button" onclick="document.querySelectorAll('.ma-rade').forEach(e=>e.classList.toggle('hint'))">Pokaż / ukryj podpowiedź samouczka</button>
+</div>
+
+<h2>Teraz</h2>
+<div class="rzad teraz">
+  <div><img class="j" src="zrzuty/teraz-pion.png" alt="Dzisiejszy układ w pionie"><img class="c" src="zrzuty/teraz-pion-ciemny.png" alt="Dzisiejszy układ w pionie, ciemny motyw"></div>
+  <div class="war" style="width:560px"><img src="zrzuty/teraz-poziom.png" alt="Dzisiejszy układ w poziomie" style="width:100%"><p>Góra ekranu to ok. 105 px, okno gry ma 378×469 px. Trzy dymki i podpowiedź potrafią zakryć ok. 180 px planszy.</p></div>
+</div>
+
+<h2>Warianty</h2>
+<div class="rzad" id="warianty"></div>
+<h2>Polecany A: walka i podpowiedź samouczka</h2>
+<div class="rzad" id="dodatki"></div>
+
+<script>
+const P={
+ heart:'<path d="M12 20S4 14.500 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5.500-8 11-8 11z"/>',
+ bolt:'<path d="M13 2 5 14h6l-1 8 9-13h-6z"/>',
+ shoe:'<path d="M7 20C3 14 4 4 12 4s9 10 5 16"/><path d="M5 20h4M15 20h4"/>',
+ star:'<path d="m12 3 2.500 6.500L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z"/>',
+ bag:'<path d="M4 10h16v10H4zM4 10c0-8 16-8 16 0M10 10v4h4v-4"/>',
+ log:'<path d="M6 4h12v14a2 2 0 0 1-2 2H6zM9 8h6M9 12h6M9 16h4"/>',
+ cup:'<path d="M6 4h12c0 6-2 9-6 9S6 10 6 4zM12 13v7M8 20h8"/>',
+ sword:'<path d="M20 4v4L10 18l-4-4L16 4zM5 13l6 6M7 17l-4 4"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ go:'<path d="m9 5 7 7-7 7"/>',
+ fire:'<path d="M12 3c4 4 5 6 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8zM5 21l14-3M19 21 5 18"/>',
+ undo:'<path d="M5 5v5h5M5.500 10a7 7 0 1 1 0 5"/>',
+ leaf:'<path d="M12 21V11M12 13C6 13 4 9 4 6c5 0 8 2 8 7zM12 11c0-5 3-7 8-7 0 4-2 7-8 7"/>',
+ drop:'<path d="M12 3s6 8 6 12a6 6 0 0 1-12 0c0-4 6-12 6-12z"/>',
+ horse:'<path d="M6 21c0-7 3-8 5-10l-5 2-2-3 7-6V2l3 3c5 2 6 8 5 16z"/>',
+ apple:'<path d="M12 8c6-4 10 2 7 9s-5 3-7 3-4 4-7-3 1-13 7-9zM12 8V3"/>',
+ shield:'<path d="M12 3 20 6v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>'
+};
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const box=(x,y,w,h)=>`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+const bar=(icon,txt,proc,kolor,st='')=>`<div class="bar" style="--c:var(${kolor});${st}"><i style="width:${proc}%"></i><span>${ic(icon)}${txt}</span></div>`;
+const st=(walka)=>(walka?`<span class="st krew" title="Krwawienie, 2 tury">${ic('drop')}2</span>`:'')+`<span class="st" title="Bez bonusu z posiłku">${ic('apple')}–</span><span class="st" title="Zbieractwo 1">${ic('leaf')}1</span>`;
+
+/* nagłówek A/C */
+const headA=(walka)=>`<div class="abs" style="${box(21,10,378,52)};display:flex;gap:6px">
+ <div style="width:40px;padding-top:2px"><div class="twarz"></div><div class="exp"><i></i></div></div>
+ <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:3px 0">
+  <div style="display:flex;align-items:center;gap:6px;height:22px"><span class="im">Zbyszko</span><span class="poz">Poz. 1</span><span class="gdzie" style="flex:1">${walka?'Tura 2':'Brzezina · d.1 · 08:00'}</span><span style="display:flex;gap:3px">${st(walka)}</span></div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px">
+   ${bar('heart',walka?'28/38':'32/38',walka?74:84,'--hp')}${bar('bolt',walka?'24/34':'31/34',walka?70:91,'--sta')}${bar('shoe','30/30',100,'--horse')}${bar('star','1/1',100,'--blue')}
+  </div>
+ </div>
+ <div class="menu" style="margin-top:4px">${ic('menu')}</div></div>`;
+
+/* pierścień: lewy łuk Życie, prawy Stamina */
+const ring=()=>`<div style="position:relative;width:52px;height:48px;flex:none">
+ <svg width="52" height="48" viewBox="0 0 52 48" fill="none" stroke-width="4" style="position:absolute;inset:0">
+  <path d="M22 45.600A22 22 0 0 1 22 2.400" stroke="var(--line)"/><path d="M30 2.400A22 22 0 0 1 30 45.600" stroke="var(--line)"/>
+  <path d="M22 45.600A22 22 0 0 1 22 2.400" stroke="var(--hp)" pathLength="100" stroke-dasharray="84 100"/>
+  <path d="M30 45.600A22 22 0 0 0 30 2.400" stroke="var(--sta)" pathLength="100" stroke-dasharray="91 100"/>
+ </svg><div class="twarz" style="position:absolute;left:8px;top:6px;width:36px;height:36px;border:0;border-radius:50%;background-size:360px auto;background-position:-19px -28px"></div></div>`;
+const liczby=()=>`<span style="display:flex;gap:6px;font:700 12px/1 var(--body);white-space:nowrap"><span style="display:flex;gap:2px">${ic('heart')}<span style="align-self:center">32/38</span></span><span style="display:flex;gap:2px">${ic('bolt')}<span style="align-self:center">31/34</span></span></span>`;
+const headB=()=>`<div class="abs" style="${box(21,10,378,48)};display:flex;gap:6px;align-items:center">
+ ${ring()}
+ <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+  <div style="display:flex;align-items:center;gap:5px"><span class="im">Zbyszko</span><span class="poz">Poz. 1</span></div>
+  ${liczby()}
+ </div>
+ <div style="width:104px;display:flex;flex-direction:column;gap:4px">${bar('shoe','Chaber 30/30',100,'--horse')}${bar('star','Moc 1/1',100,'--blue')}</div>
+ <div class="menu">${ic('menu')}</div></div>`;
+
+/* wpisy */
+const wp=(icon,html,cls='',dalej=false)=>`<div class="wp ${cls}">${ic(icon)}<span>${html}</span>${dalej?ic('go','dalej'):''}</div>`;
+const W1=['bag','Znaleziono <b>3 monety</b> przy drodze.'],W2=['log','Zbyszko czuje głód. Pora coś zjeść.'],W3=['cup','Nowe zadanie: <b>Dzik w kapuście</b>'],W4=['sword','Zbój tnie: <b>−4 Życia. Krwawienie.</b>'];
+const KR={
+ A:(x,y,w,h,walka)=>`<div class="kr kA ${walka?'walka':''}" style="${box(x,y,w,h)}">${walka?wp('sword','Zbyszko trafia zbója: −6 Życia.','stary'):wp(...W2,'stary')}${walka?wp(...W4,'nowy',true):wp(...W3,'nowy',true)}</div>`,
+ B:(x,y,w,h)=>`<div class="kr kB" style="${box(x,y,w,h)}">${wp(...W2)}${wp(...W3,'',true)}</div>`,
+ C:(x,y,w,h)=>`<div class="kr kC wazne" style="${box(x,y,w,h)}">${wp(...W3,'',true)}</div>`
+};
+const RADA='<b>Podpowiedź.</b> W Ekwipunku widzisz, co masz na sobie, co w sakwie, a co w jukach Chabra. Stary miecz i tunika są wśród przedmiotów fabularnych.';
+const rada=(x,y,w,h,kol)=>`<div class="rada" style="${box(x,y,w,h)};${kol?'flex-direction:column;align-items:stretch;justify-content:center':''}"><p>${RADA}</p><button type="button">Rozumiem</button></div>`;
+
+const view=(x,y,w,h)=>`<div class="view" style="${box(x,y,w,h)}"><img class="j" src="plansza.png" alt=""><img class="c" src="plansza-ciemna.png" alt=""></div>`;
+const pas=(x,y,w,h,pion)=>`<div class="pas ${pion?'pion':''}" style="${box(x,y,w,h)}"><div>${ic('fire')}obóz</div><div class="e">${ic('bag')}ekwipunek</div><div style="color:var(--zk-mut)">${ic('undo')}${pion?'0/5':'cofnij 0/5'}</div></div>`;
+const kp=(x,y,s,icon,txt,cls='o')=>`<div class="kp ${cls}" style="${box(x,y,s,s)}">${icon?ic(icon):''}${txt}</div>`;
+const krzyzak=(x,y,b)=>{const a=(dx,dy,r)=>`<div class="kp" style="${box(x+dx*b+2,y+dy*b+2,b-4,b-4)};border-radius:8px"><svg class="ic" viewBox="0 0 24 24" style="transform:rotate(${r}deg)">${P.go}</svg></div>`;return a(1,0,-90)+a(0,1,180)+a(2,1,0)+a(1,2,90)+kp(x+b+10,y+b+10,b-20,'','◆')};
+const akcje=(cx,y,walka)=>kp(cx-106,y+18,56,walka?'shield':'horse',walka?'obrona':'stęp')+kp(cx-106,y+78,56,walka?'star':'apple',walka?'moc':'nakarm')+kp(cx-52,y+22,104,walka?'sword':'leaf',walka?'Atak':'Kup','o gl')+kp(cx+26,y+102,50,walka?'undo':'horse',walka?'czekaj':'zsiądź');
+
+/* pion: współrzędne wg 420×860 */
+const G={
+ A:{vy:68,vh:496,ky:566,kh:44,py:614,ph:46},
+ B:{vy:64,vh:498,ky:564,kh:46,py:614,ph:46},
+ C:{vy:68,vh:498,ky:572,kh:44,py:616,ph:44}
+};
+function pion(v,walka){
+ const g=G[v];
+ const head=v==='B'?headB():headA(walka);
+ const dol=pas(21,g.py,378,g.ph)+krzyzak(21,670,56)+akcje(314,668,walka);
+ const zw=`<div class="zwykla">${view(21,g.vy,378,g.vh)}${KR[v](21,g.ky,378,g.kh,walka)}</div>`;
+ /* podpowiedź: miejsce kroniki rośnie do 80 px, okno gry kurczy się o tyle samo */
+ const d=80-g.kh;
+ const po=`<div class="pods">${view(21,g.vy,378,g.vh-d)}${rada(21,g.ky-d,378,80)}</div>`;
+ return `<div class="ph">${head}${zw}${po}${dol}</div>`;
+}
+/* poziom: lewa 32–246, plansza 254–646, prawa 656–870 */
+function poziom(v){
+ const L=32,W=214,R=656;
+ let h;
+ if(v==='B') h=`<div class="abs" style="${box(L,14,W,48)};display:flex;gap:6px;align-items:center">${ring()}<div style="flex:1;display:flex;flex-direction:column;gap:5px"><span><span class="im">Zbyszko</span> <span class="poz">Poz. 1</span></span>${liczby()}</div><div class="menu">${ic('menu')}</div></div>
+  <div class="abs" style="${box(L,70,W,44)};display:flex;flex-direction:column;gap:4px">${bar('shoe','Chaber 30/30',100,'--horse')}${bar('star','Moc 1/1',100,'--blue')}</div>`;
+ else h=`<div class="abs" style="${box(L,14,W,44)};display:flex;gap:6px;align-items:center"><div style="width:40px"><div class="twarz"></div></div><div style="flex:1"><span class="im">Zbyszko</span> <span class="poz">Poz. 1</span><div class="exp" style="margin-top:6px"><i></i></div></div><div class="menu">${ic('menu')}</div></div>
+  <div class="abs" style="${box(L,64,W,40)};display:grid;grid-template-columns:1fr 1fr;gap:4px">${bar('heart','32/38',84,'--hp')}${bar('bolt','31/34',91,'--sta')}${bar('shoe','30/30',100,'--horse')}${bar('star','1/1',100,'--blue')}</div>`;
+ h+=`<div class="abs" style="${box(L,110,W,18)};display:flex;gap:6px">${st()}</div><div class="abs gdzie" style="${box(L,134,W,20)}">Wioska Brzezina · Dzień 1 · 08:00</div>`;
+ h+=view(254,14,392,392);
+ /* kronika w prawej kolumnie, nad belką: tam jest dziś pusto */
+ const lista=(cls,style,wpisy)=>`<div class="zwykla"><div class="kr ${cls}" style="${style};justify-content:flex-end;gap:8px">${wpisy}</div></div>`;
+ const full=(a,c='')=>`<div class="wp ${c}" style="align-items:flex-start;line-height:17px">${ic(a[0])}<span style="white-space:normal">${a[1]}</span></div>`;
+ if(v==='A') h+=lista('kA',box(R,14,W,154),full(W1,'stary')+full(W2,'stary')+full(W3,'nowy'));
+ if(v==='B') h+=lista('kB',box(R,14,W,154),full(W1)+full(W2)+full(W3));
+ if(v==='C') h+=`<div class="zwykla"><div class="kr kC wazne" style="${box(R,120,W,52)}">${full(W3)}</div></div>`;
+ h+=`<div class="pods">${rada(R,v==='C'?34:14,W,v==='C'?138:154,true)}</div>`;
+ h+=pas(R,172,W,52,true)+krzyzak(L+44,280,42)+akcje(785,246);
+ return `<div class="land">${h}</div>`;
+}
+const OPIS={
+ A:['A · Zwarta belka + kronika nad ekwipunkiem','<b>Zmiany:</b> góra to jeden blok 52 px, paski w jednym rzędzie z liczbami, stany jako ikonki (opis po dotknięciu). Kronika ma dwie linie nad belką: starszy wpis przygaszony, nowy jasny. <b>Zysk:</b> okno gry 378×496, czyli +27 px, i nic go nie przysłania. <b>Wady:</b> znika tytuł „Giermek” i pełne nazwy pasków, a długi wpis jest skracany.'],
+ B:['B · Portret z pierścieniami','<b>Zmiany:</b> Życie i Stamina to łuki wokół portretu (liczby pod imieniem), Chaber i Moc to małe paski obok. Kronika to zwój, nowy wpis wjeżdża od dołu. <b>Zysk:</b> okno gry 378×498, czyli +29 px. <b>Wady:</b> łuki czyta się gorzej niż paski, zabrakło miejsca na stany i miejsce z godziną (musiałyby trafić do karty postaci), a ruch zwoju może rozpraszać.'],
+ C:['C · Kronika w belce','<b>Zmiany:</b> góra jak w A, kronika jest „wiekiem” belki ekwipunku w tej samej ramce; zadanie, łup i poziom dostają złoty brzeg. <b>Zysk:</b> okno gry 378×498, czyli +29 px (belka niższa o 2 px). <b>Wady:</b> widać tylko jeden wpis, więc przy kilku zdarzeniach naraz część umyka; jasny pasek zlewa się z przyciskami i łatwo go pominąć.']
+};
+const tel=(v,walka)=>`<div class="opak" id="${walka?'walka':v}-pion">${pion(v,walka)}</div>`;
+document.getElementById('warianty').innerHTML=['A','B','C'].map(v=>`<div class="war ma-rade"><h3>${OPIS[v][0]}</h3>${tel(v)}<div class="opak po">${poziom(v)}</div><p>${OPIS[v][1]}</p></div>`).join('');
+document.getElementById('dodatki').innerHTML=`<div class="war"><h3>A w walce</h3>${tel('A',true)}<p>Plakietka <b>Krwawienie</b> (kropla i liczba tur) staje przy paskach, a brzeg kroniki robi się czerwony. Wpis walki nie zasłania wrogów.</p></div>
+<div class="war ma-rade hint" id="rada"><h3>A z podpowiedzią samouczka</h3><div class="opak" id="podpowiedz-pion">${pion('A')}</div><div class="opak po">${poziom('A')}</div><p>Pole kroniki rośnie z 44 do 80 px, a okno gry na ten czas kurczy się o 36 px. Po „Rozumiem” wraca. W poziomie podpowiedź mieści się w prawej kolumnie i plansza się nie zmienia.</p></div>`;
+/* na wąskim telefonie zmniejsz makiety do szerokości ekranu */
+function skala(){const k=Math.min(1,(document.documentElement.clientWidth-32)/420);document.querySelectorAll('.war').forEach(e=>{if(!e.closest('.teraz'))e.style.zoom=k<1?k:''});}
+addEventListener('resize',skala);skala();
+</script>
+</body>
+</html>

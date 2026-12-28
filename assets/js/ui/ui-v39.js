@@ -211,19 +211,7 @@
 
   /* ── Kronika pod mapą, przyciski na rogu mapy, oś tury ───────────── */
   $('view').append($('recent')); // kronika z powrotem na mapie, na przezroczystym tle
-  const logBtn = el(
-    'button',
-    {
-      id: 'log39',
-      'aria-label': 'Kronika — cała historia',
-      'data-help': 'Kronika\nCała historia zdarzeń z tej wyprawy.',
-    },
-    icon('log'),
-  );
-  logBtn.onclick = () => {
-    if (canAct()) panel('logs');
-  };
-  $('recent').append(logBtn); // v42: mała ikona kroniki z prawej strony modułu
+  // v94: przycisk kroniki #log39 zniknął, kronikę otwiera pole nad belką (#kron94, okno-gry-v76.js).
   const mapBtns = el('div', { id: 'mapbtn39' });
   $('view').append(mapBtns);
   const eyeOld = () =>
