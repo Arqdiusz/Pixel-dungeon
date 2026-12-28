@@ -54,7 +54,7 @@
 
   const KROK = {
     oddech: { k: 'oddech', t: 'Złap oddech: Obrona', x: 'Brakuje staminy na cios. Dotknij mrugającej tarczy' + klaw('E') + '.', d: 'Każdy cios kosztuje staminę (żółty pasek). Obrona oddaje jej część i osłania przed ciosami. Możesz też łyknąć z flaszki staminy przy pasie.', cel: () => M(4) },
-    cios: { k: 'cios', t: 'Uderz', x: 'Wróg jest w zasięgu. Dotknij dużego przycisku Cios' + klaw('1') + '.', d: 'Liczby na przycisku to obrażenia, a po kresce koszt staminy. O sile ciosu decydują broń i Siła. Po ciosie Twoja tura się kończy i ruszają się wrogowie.', cel: () => M('g') },
+    cios: { k: 'cios', t: 'Uderz', x: 'Wróg jest w zasięgu. Dotknij dużego przycisku Cios' + klaw('1') + '.', d: 'Liczby na przycisku to obrażenia, a po kresce koszt staminy. O sile ciosu decydują broń i Siła. Po ciosie twoja tura się kończy i ruszają się wrogowie.', cel: () => M('g') },
     wskaz: { k: 'wskaz', t: 'Wskaż wroga', x: 'Dotknij wroga, który mruga na planszy.', d: 'Kwadrat na planszy to kursor. Duży przycisk robi to, na co pozwala pole pod kursorem: na wrogu jest Cios, na wolnym polu Idź.', cel: () => wZasiegu()[0] },
     podejdz: { k: 'podejdz', t: 'Podejdź do wroga', x: 'Wróg stoi za daleko. Dotknij mrugającego pola, a potem przycisku Idź.', d: 'Jasne pola to te, na które możesz wejść w tej turze. Po ruchu wciąż możesz uderzyć. Odejście od wroga, który stoi obok, daje mu darmowy cios.', cel: () => poleDoWroga() },
     idz: { k: 'idz', t: 'Idź', x: 'Pole wybrane. Dotknij dużego przycisku Idź.', d: 'Pomyłka? Przycisk Cofnij wraca o jeden ruch.', cel: () => M('g') },
@@ -75,7 +75,7 @@
       id: 'zamach', nazwa: 'Walka z wilkami',
       kiedy: () => tutorialLock(),
       kroki: [
-        { k: 'tury', t: 'Teraz Twój ruch', x: 'Walka idzie na zmianę: najpierw Ty, potem wrogowie. Wilki czekają, więc spokojnie się rozejrzyj.', d: 'U góry widzisz kolejność: Ty, a po Tobie każdy z wrogów. Czerwony pasek nad wilkiem to jego życie, żółty to stamina.', cel: () => '#axis39', ok: 1 },
+        { k: 'tury', t: 'Teraz twój ruch', x: 'Walka idzie na zmianę: najpierw Ty, potem wrogowie. Wilki czekają, więc spokojnie się rozejrzyj.', d: 'U góry widzisz kolejność: Ty, a po tobie każdy z wrogów. Czerwony pasek nad wilkiem to jego życie, żółty to stamina.', cel: () => '#axis39', ok: 1 },
         { k: 'zamach', t: 'Użyj szerokiego zamachu', x: 'Dotknij mrugającego przycisku Zamach' + klaw('3') + '. Trafi wszystkich wokół Dobromira.', d: 'Zwykły cios trafia jednego wroga. Zamach zużywa Moc, czyli niebieski pasek u góry. Moc wraca dopiero po pełnym odpoczynku, więc trzymaj ją na trudną chwilę.', cel: () => M(2) },
       ],
     },
@@ -133,7 +133,7 @@
           { k: 'gotuj', t: 'Ugotuj', x: 'Dotknij przycisku na dole okna.', d: 'Czas posiłku nie płynie, gdy śpisz, więc bonusu wystarczy na jutro.', cel: () => '#dialog [data-gotuj]', jest: spij },
           { k: 'sen', t: 'Teraz sen', x: 'Dotknij zakładki Odpoczynek.', d: 'Zwykła stamina wraca też w marszu, ale Moc odnawia tylko pełny odpoczynek.', cel: () => '#dialog [data-zak=o]', jest: () => zak('o') },
           { k: 'nocleg', t: 'Wybierz Nocleg', x: 'Dotknij Noclegu, który mruga.', d: 'Drzemka i Postój są krótkie: oddają trochę sił. Nocleg to pełny odpoczynek: wraca Moc, flaszki się napełniają, a rano jesteś Wypoczęty i masz więcej staminy.', cel: () => '#dialog [data-tryb=nocleg]', jest: () => !!el('#dialog [data-tryb=nocleg][aria-pressed=true]') },
-          { k: 'spij', t: 'Kładź się', x: 'Dotknij „Odpocznij” na dole.', d: 'Słupki pokazują ryzyko napadu o każdej godzinie. W dziczy nocą jest największe, we wsi nic Ci nie grozi.', cel: () => '#dialog [data-spij]' },
+          { k: 'spij', t: 'Kładź się', x: 'Dotknij „Odpocznij” na dole.', d: 'Słupki pokazują ryzyko napadu o każdej godzinie. W dziczy nocą jest największe, we wsi nic ci nie grozi.', cel: () => '#dialog [data-spij]' },
         ];
       })(),
     },
@@ -143,7 +143,7 @@
       kroki: [
         { k: 'bron', t: 'Wybierz broń', x: 'Dotknij jednej z czterech broni. Każda jest dobra na początek.', d: 'Pałka bije mocno i nie wymaga wprawy. Kord jest lekki i lepiej paruje. Siekiera uderza najmocniej, ale męczy. Włócznia sięga wroga z dwóch pól.', cel: () => [...document.querySelectorAll('.wyb60[data-slot=weapon]')], jest: () => !!el('.wyb60[data-slot=weapon][aria-pressed=true]') },
         { k: 'zbroja', t: 'Wybierz zbroję', x: 'Teraz dotknij jednej z trzech zbroi.', d: 'Przeszywanica daje najwięcej życia, kubrak staminę, a w kożuszku szybciej odzyskujesz siły.', cel: () => [...document.querySelectorAll('.wyb60[data-slot=armor]')], jest: () => !!el('.wyb60[data-slot=armor][aria-pressed=true]') },
-        { k: 'biore', t: 'Weź rzeczy', x: 'Dotknij „Biorę”. Do tej chwili możesz jeszcze zmienić wybór.', d: 'To cudze rzeczy, więc działają trochę słabiej. W Brzezinie rzemieślnicy dopasują je do Ciebie.', cel: () => '#progressButton' },
+        { k: 'biore', t: 'Weź rzeczy', x: 'Dotknij „Biorę”. Do tej chwili możesz jeszcze zmienić wybór.', d: 'To cudze rzeczy, więc działają trochę słabiej. W Brzezinie rzemieślnicy dopasują je do ciebie.', cel: () => '#progressButton' },
       ],
     },
 
@@ -175,7 +175,7 @@
     {
       id: 'rownowaga', nazwa: 'Brak równowagi',
       kiedy: () => fighting() && !okno() && Statusy91.aktywny(hero(), 'rownowaga'),
-      kroki: [{ k: 'info', t: 'Brak równowagi', x: 'Mocny cios zbił Cię z nóg. Przez tę rundę ruszasz się wolniej i nie odbijesz ciosu.', d: 'Obrona nadal zmniejsza obrażenia. Za rundę wszystko wróci do normy.', cel: () => '#stany94', ok: 1 }],
+      kroki: [{ k: 'info', t: 'Brak równowagi', x: 'Mocny cios zbił cię z nóg. Przez tę rundę ruszasz się wolniej i nie odbijesz ciosu.', d: 'Obrona nadal zmniejsza obrażenia. Za rundę wszystko wróci do normy.', cel: () => '#stany94', ok: 1 }],
     },
     {
       id: 'misja', nazwa: 'Pierwsze zadanie',
@@ -183,7 +183,7 @@
       kroki: [
         { k: 'cel', t: 'Twoje pierwsze zadanie', x: 'Jedź do Brzeziny, do księdza Mateusza. Kółko z jedynką pokazuje drogę.', d: 'Zanim z nim porozmawiasz, inne wyjścia z krainy są zamknięte. Potem pojedziesz, dokąd chcesz.', cel: () => '#cel89', ok: 1 },
         { k: 'mapa', t: 'Otwórz mapę', x: 'Dotknij mrugającego kompasu' + klaw('M') + '.', d: 'Mapa odkrywa się w miarę jazdy.', cel: () => '#map39', jest: () => ile('mapa') > 0 },
-        { k: 'wmapie', t: 'Mapa i zadania', x: 'Tu widzisz okolicę. W zakładce Zadania sprawdzisz, co masz do zrobienia. Obejrzyj i zamknij krzyżykiem.', d: 'Zielony znacznik to ktoś, kto ma dla Ciebie coś nowego, żółty to zadanie w toku, a szary to usługi, na przykład kowal.', cel: () => '#closeDialog', jest: () => !okno() },
+        { k: 'wmapie', t: 'Mapa i zadania', x: 'Tu widzisz okolicę. W zakładce Zadania sprawdzisz, co masz do zrobienia. Obejrzyj i zamknij krzyżykiem.', d: 'Zielony znacznik to ktoś, kto ma dla ciebie coś nowego, żółty to zadanie w toku, a szary to usługi, na przykład kowal.', cel: () => '#closeDialog', jest: () => !okno() },
       ],
     },
     {
@@ -191,13 +191,13 @@
       kiedy: () => poPrologu() && mounted() && !fighting() && !okno() && ile('sam-krok') >= 6,
       kroki: [
         { k: 'tryb', t: 'Stęp i galop', x: 'Mrugający przycisk zmienia tempo jazdy.', d: 'Stępem jedziesz wolniej, ale odpoczywasz w siodle. Galopem jedziesz dwa razy szybciej, lecz stamina wtedy nie wraca.', cel: () => M(1), ok: 1 },
-        { k: 'zsiadz', t: 'Zsiadanie', x: 'Tym przyciskiem zsiadasz i wsiadasz' + klaw('R') + '.', d: 'Koń ma własną energię i męczy się w drodze. Gdy zsiądziesz, idzie za Tobą. Zawołasz go gwizdem, a sił dodasz mu paszą.', cel: () => M(4), ok: 1 },
+        { k: 'zsiadz', t: 'Zsiadanie', x: 'Tym przyciskiem zsiadasz i wsiadasz' + klaw('R') + '.', d: 'Koń ma własną energię i męczy się w drodze. Gdy zsiądziesz, idzie za tobą. Zawołasz go gwizdem, a sił dodasz mu paszą.', cel: () => M(4), ok: 1 },
       ],
     },
     {
       id: 'glodnykon', nazwa: 'Zmęczony koń',
       kiedy: () => poPrologu() && !fighting() && !okno() && S.p.horse.power <= S.p.horse.maxPower * 0.25 && !!el(M(3) + ':not([disabled])'),
-      kroki: [{ k: 'karm', t: 'Koń opada z sił', x: 'Nakarm go mrugającym przyciskiem albo rozbij obóz.', d: 'Bez energii koń Cię nie poniesie. Owoce, warzywa i owies dodają mu sił od razu, a sen odnawia je po kilku godzinach.', cel: () => M(3), ok: 1 }],
+      kroki: [{ k: 'karm', t: 'Koń opada z sił', x: 'Nakarm go mrugającym przyciskiem albo rozbij obóz.', d: 'Bez energii koń cię nie poniesie. Owoce, warzywa i owies dodają mu sił od razu, a sen odnawia je po kilku godzinach.', cel: () => M(3), ok: 1 }],
     },
     {
       id: 'rozmowa', nazwa: 'Rozmowa',
@@ -207,14 +207,14 @@
     {
       id: 'zbior', nazwa: 'Zbieranie',
       kiedy: () => poPrologu() && !fighting() && !okno() && !!el('#act39 [data-m="g"].act43'),
-      kroki: [{ k: 'zbierz', t: 'Coś tu jest', x: 'Obok jest coś dla Ciebie. Dotknij dużego przycisku i sprawdź.', d: 'Zioła, grzyby, owoce i mięso przydadzą się do gotowania i dla konia. Za rzeczy z cudzego ogrodu trzeba zapłacić.', cel: () => M('g') }],
+      kroki: [{ k: 'zbierz', t: 'Coś tu jest', x: 'Obok jest coś dla ciebie. Dotknij dużego przycisku i sprawdź.', d: 'Zioła, grzyby, owoce i mięso przydadzą się do gotowania i dla konia. Za rzeczy z cudzego ogrodu trzeba zapłacić.', cel: () => M('g') }],
     },
     {
       id: 'lup', nazwa: 'Łup',
       kiedy: () => poPrologu() && !fighting() && !okno() && (!!lup() || !!el('.worek66')),
       kroki: [{ k: 'worek', t: 'Zabierz łup', x: 'Pokonany wróg coś zostawił. Dotknij mrugającego miejsca na planszy.', d: 'Zobaczysz, co jest w środku. Broni i zbroi po wrogach nie musisz nosić: rzemieślnicy rozbiorą je na materiały.', cel: () => lup(), jest: () => !!el('.worek66') || ile('lup') > 0 },
         { k: 'idz', t: 'Podejdź po łup', x: 'Leży za daleko. Dotknij „Podejdź”, a Zbyszko sam tam dojdzie.', cel: () => '.worek66 [data-a=idz]', jest: () => !el('.worek66 [data-a=idz]') || ile('lup') > 0 },
-        { k: 'wez', t: 'Weź, co Ci się przyda', x: 'Dotknij „Zabierz wszystko” albo wybierz pojedynczą rzecz.', cel: () => '.worek66 [data-a=all]', jest: () => ile('lup') > 0 }],
+        { k: 'wez', t: 'Weź, co ci się przyda', x: 'Dotknij „Zabierz wszystko” albo wybierz pojedynczą rzecz.', cel: () => '.worek66 [data-a=all]', jest: () => ile('lup') > 0 }],
     },
     {
       id: 'awans', nazwa: 'Awans',
@@ -229,7 +229,7 @@
       id: 'umiej', nazwa: 'Umiejętności',
       kiedy: () => poPrologu() && !fighting() && (widok('skills') || (Umiej95.saNowe() && (!okno() || widok('character')))),
       kroki: [
-        { k: 'otworz', t: 'Uczysz się!', x: 'Jedna z Twoich umiejętności wzrosła. Dotknij portretu Zbyszka.', d: 'Umiejętności rosną same od tego, co robisz: od zbierania, polowania i walki.', cel: () => '#face39', jest: () => widok('character') || widok('skills') },
+        { k: 'otworz', t: 'Uczysz się!', x: 'Jedna z twoich umiejętności wzrosła. Dotknij portretu Zbyszka.', d: 'Umiejętności rosną same od tego, co robisz: od zbierania, polowania i walki.', cel: () => '#face39', jest: () => widok('character') || widok('skills') },
         { k: 'zakladka', t: 'Zajrzyj do umiejętności', x: 'Dotknij zakładki „Umiejętności”.', cel: () => '.cztery95 button:nth-child(2)', jest: () => widok('skills') },
         { k: 'czytaj', t: 'Co już umiesz', x: 'Romby to poziom. Dotknij karty, a zobaczysz wszystkie poziomy i to, skąd bierze się wprawa.', d: 'W walce uczysz się tej broni, którą trzymasz. Warto znaleźć swoją ulubioną.', cel: () => '.um-k', ok: 1 },
       ],

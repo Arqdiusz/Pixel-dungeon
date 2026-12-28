@@ -49,7 +49,7 @@
   });
   const poluj = () => ({
     id: 'poluj', nazwa: 'Polowanie', poz: F.hlvl(), pkt: (S.hunt && S.hunt.xp) || 0, progi: F.XPL, od: 1,
-    zablok: !(S.hunt && S.hunt.learned) && 'Uczy łowczy Bartosz, który mieszka w lesie. Da Ci też\u00a0łuk.',
+    zablok: !(S.hunt && S.hunt.learned) && 'Uczy łowczy Bartosz, który mieszka w lesie. Da ci też\u00a0łuk.',
     poziomy: [
       'Masz 3 strzały na jedne łowy.',
       'Zwierzyna dłużej stoi w miejscu. Co czwarta sztuka daje więcej mięsa.',
@@ -95,7 +95,7 @@
   // Broń w ręku jako karta, pozostałe rodziny jako krótkie wiersze.
   function bieglosc() {
     const r = B.wReku(S.p), reszta = B.RODZINY.filter((x) => x !== r);
-    return `<section class="ok-sek um-sek" data-kol="p">${naglowek('miecze', 'Biegłość broni')}${r ? karta(bron(r)) : '<p class="um-op">Weź broń do ręki, a każda walka czegoś Cię nauczy.</p>'}
+    return `<section class="ok-sek um-sek" data-kol="p">${naglowek('miecze', 'Biegłość broni')}${r ? karta(bron(r)) : '<p class="um-op">Weź broń do ręki, a każda walka czegoś cię nauczy.</p>'}
 <div class="um-li">${reszta.map((x) => { const s = bron(x); return `<button class="um-w" data-um="${x.id}">${svg(x.id)}<span><b>${x.nazwa}</b><small>${x.bronie}</small></span>${nowe()[x.id] ? '<em class="um-nowe">Nowy</em>' : ''}${romby(s.poz)}</button>`; }).join('')}</div></section>`;
   }
   function nauki() {

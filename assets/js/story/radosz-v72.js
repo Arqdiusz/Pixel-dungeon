@@ -53,7 +53,7 @@
   function smak(id, struty) {
     const n = radosz(), d = open(n.name), m = (t) => say(d, n.name, n.type, t), r = M.R[id];
     if (id === 'grzybowa') {
-      m(struty ? 'Gęsta. Tylko coś mnie po niej w brzuchu kręci. Następnym razem pokaż te grzyby zielarce.' : 'Ha! Gęsta. Grzyby nie trujące? No, nie umarłem, to nie.');
+      m(struty ? 'Gęsta. Tylko coś mnie po niej w brzuchu kręci. Następnym razem pokaż te grzyby zielarce.' : 'Ha! Gęsta. A grzyby nie były trujące? No, skoro żyję, to nie były.');
       m('Zupa zupą, ale żołnierz musi zjeść mięso. Upolujesz coś, to zrobimy gulasz. Ten przepis znam lepiej niż Bartosz, mnie uczył kucharz kasztelana.');
       ustaw('gulasz');
     } else {
@@ -72,7 +72,7 @@
     const w = I.room('bag', it) ? 'bag' : I.horseNear() && I.room('juki', it) ? 'juki' : null;
     if (w) I.put(w, it, 1);
     else map().drops.push({ x: hero().x, y: hero().y, item: it });
-    log('Radosz daje Ci pęknięty kapalin.' + (w ? '' : ' Nie mieści się i leży u Twoich stóp.'), 'heal');
+    log('Radosz daje ci pęknięty kapalin.' + (w ? '' : ' Nie mieści się i leży u twoich stóp.'), 'heal');
   }
   // Dalszy ciąg u Radosza: maruderzy-v73.js.
   function przyjaciel(n) {
@@ -122,7 +122,7 @@
     etapy: {
       zupa: { t: 'Zbierz w lesie 4 grzyby i 2 warzywa i ugotuj z Radoszem zupę przy jego ognisku.', wpis: 'Radosz od trzech dni je suchary. Obiecałeś przynieść coś do garnka.', znak: 'tower' },
       gulasz: { t: 'Zdobądź 3 porcje mięsa i 2 warzywa i ugotuj z Radoszem gulasz przy jego ognisku.', wpis: 'Zupa się udała. Radosz chce jeszcze gulaszu, takiego jak u kasztelana.', znak: 'tower' },
-      koniec: { t: 'Radosz najedzony. Pod wieżą możesz bezpiecznie nocować i raz dziennie dostaniesz miskę strawy.', wpis: 'Ugotowałeś gulasz. Radosz dał Ci pęknięty kapalin i miejsce przy ogniu.', koniec: true },
+      koniec: { t: 'Radosz najedzony. Pod wieżą możesz bezpiecznie nocować i raz dziennie dostaniesz miskę strawy.', wpis: 'Ugotowałeś gulasz. Radosz dał ci pęknięty kapalin i miejsce przy ogniu.', koniec: true },
     },
   };
   Exp67.KAMIENIE.push(

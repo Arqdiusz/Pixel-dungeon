@@ -38,7 +38,7 @@
       prolog: true, impuls: true, tytul: 'Rana po Basiorze', kto: 'Pan Dobromir', gdzie: 'Wilczy trakt', slawa: 0,
       etap: st => wProlog(st) && st.prologue.opatrunek ? (st.prologue.opatrunek === 'zrobione' ? 'koniec' : 'juki') : null,
       etapy: {
-        juki: { t: 'Weź opatrunek z juków Chabra i opatrz ranę.', wpis: 'Basior rozszarpał Ci udo.', znak: 'road1' },
+        juki: { t: 'Weź opatrunek z juków Chabra i opatrz ranę.', wpis: 'Basior rozszarpał Dobromirowi udo.', znak: 'road1' },
         koniec: { t: 'Rana opatrzona.', wpis: 'Opatrzyłeś ranę płótnem z juków.', koniec: true }
       }
     },
@@ -63,8 +63,8 @@
         return 'idz';
       },
       etapy: {
-        idz: { t: 'Idź do księdza Mateusza w Brzezinie.', wpis: 'Umierający Dobromir kazał Ci nauczyć się liter, żebyś przeczytał imiona z jego księgi. W Brzezinie jest kościół, a ksiądz zna litery.', znak: 'village' },
-        koniec: { t: 'Dotarłeś do księdza Mateusza.', wpis: 'Dotarłeś do kościoła w Brzezinie. Z pomocą księdza Mateusza przeczytasz księgę mistrza.', koniec: true }
+        idz: { t: 'Idź do księdza Mateusza w Brzezinie.', wpis: 'Umierający Dobromir prosił, żebyś zawiózł jego księgę księdzu Mateuszowi do Brzeziny. Dobromir spisał w niej imiona swoich dzieci, a ty nie umiesz czytać.', znak: 'village' },
+        koniec: { t: 'Dotarłeś do księdza Mateusza.', wpis: 'Dotarłeś do księdza Mateusza. Obiecał, że usiądzie z tobą nad księgą, gdy odzyskasz kielich.', koniec: true }
       }
     },
     kielich: {
@@ -76,7 +76,7 @@
         accepted: { t: 'Pokonaj Brunona Żelaznego w obozie, podnieś kielich z kościoła i wróć.', wpis: 'Obiecałeś księdzu, że odzyskasz kielich od Brunona Żelaznego.', znak: 'forest' },
         foundBeforeQuest: { t: 'Masz kielich z kościoła. Zanieś go księdzu.', wpis: 'Przy Brunonie znalazłeś srebrny kielich.', znak: 'village' },
         return: { t: 'Kielich w sakwie. Zwróć go księdzu.', wpis: 'Kielich odzyskany. Trzeba go zanieść do kościoła.', znak: 'village' },
-        completed: { t: 'Kielich zwrócony. Nauka mistrza objaśniona.', wpis: 'Oddałeś kielich. Mateusz objaśnił Ci księgę mistrza.', koniec: true }
+        completed: { t: 'Kielich zwrócony. Nauka mistrza objaśniona.', wpis: 'Oddałeś kielich. Mateusz objaśnił ci nauki z księgi Dobromira.', koniec: true }
       }
     }
   };
@@ -103,7 +103,7 @@
     if (st === S) {
       log('SŁAWA ' + (n > 0 ? '+' : '') + n + ': ' + powod + '.', n > 0 ? 'heal' : 'miss');
       const po = tytul(s.pkt);
-      if (po !== przed) log('Ludzie mówią o Tobie: ' + po + '.', n > 0 ? 'heal' : 'miss');
+      if (po !== przed) log('Ludzie mówią o tobie: ' + po + '.', n > 0 ? 'heal' : 'miss');
     }
   }
   // Przydomek (Litościwy, Chciwy, Srogi…): na razie tylko licznik, nic go nie zmienia i nigdzie się nie pokazuje.
@@ -153,7 +153,7 @@
   const _fresh = freshState;
   freshState = function () { const r = _fresh(); init(S); S.flags.zadania49 = 1; return r; };
   // v53.2: wpisy kielicha w zwrocie do gracza („Cię”), jak w reszcie dziennika. Stare zapisy: podmiana tekstów w historii.
-  const STARE = { 'Obiecałem księdzu, że odzyskam kielich od Brunona Żelaznego.': 'Obiecałeś księdzu, że odzyskasz kielich od Brunona Żelaznego.', 'Przy Brunonie znalazłem srebrny kielich.': 'Przy Brunonie znalazłeś srebrny kielich.', 'Oddałem kielich. Mateusz objaśnił mi księgę mistrza.': 'Oddałeś kielich. Mateusz objaśnił Ci księgę mistrza.' };
+  const STARE = { 'Obiecałem księdzu, że odzyskam kielich od Brunona Żelaznego.': 'Obiecałeś księdzu, że odzyskasz kielich od Brunona Żelaznego.', 'Przy Brunonie znalazłem srebrny kielich.': 'Przy Brunonie znalazłeś srebrny kielich.', 'Oddałem kielich. Mateusz objaśnił mi księgę mistrza.': 'Oddałeś kielich. Mateusz objaśnił ci księgę mistrza.' };
   function wpisyDoGracza(st) { const z = st && st.zadania && st.zadania.kielich; if (z && z.hist) for (const h of z.hist) if (STARE[h.t]) h.t = STARE[h.t]; }
   Hooks.wrap('upgradeState33', function (_up, st) { const r = _up(st); try { sync(st); wpisyDoGracza(st); } catch (e) { console.warn('[zadania49]', e); } return r; });
 
@@ -169,7 +169,7 @@
     if (was !== 'completed' && S.quest.stage === 'completed') {
       sync(S);
       const n = S.slawa.pkt - przed;
-      if (n && $('dialog').open) para($('dialogBody'), 'Sława +' + n + '. Ludzie mówią o Tobie: ' + tytul(S.slawa.pkt) + '.', 'numeric');
+      if (n && $('dialog').open) para($('dialogBody'), 'Sława +' + n + '. Ludzie mówią o tobie: ' + tytul(S.slawa.pkt) + '.', 'numeric');
       save();
     }
   };

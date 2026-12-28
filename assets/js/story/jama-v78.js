@@ -33,7 +33,7 @@
     if (e && e.type === BASIOR && !e.ugryzl && a.hp > 0 && a.hp < hp) {
       e.ugryzl = 1;
       Prolog60.zran(a, KRWAWI);
-      log('Basior szarpie Cię za ramię. Krwawisz przez ' + KRWAWI + ' tury.', 'enemy');
+      log('Basior szarpie cię za ramię. Krwawisz przez ' + KRWAWI + ' tury.', 'enemy');
     }
     return r;
   });
@@ -102,7 +102,7 @@
       return false;
     },
     tekst: () => ({ jama: 'Znowu wył w nocy. Jama jest na Wilczym trakcie, pod korzeniami.', futro: 'Ubiłeś go? Naprawdę? Pokaż to futro!', koniec: 'Owce chude, ale żywe. Lepiej tak niż na odwrót.' }[stan()]),
-    opcje: (n) => (stan() === 'futro' && M.ma('futro78') ? [{ text: 'Weź futro na zimę, dla twoich.', meta: 'Oddasz Futro Basiora. Siemek da Ci lepszą procę.', fn: () => futroSiemek(n) }] : []),
+    opcje: (n) => (stan() === 'futro' && M.ma('futro78') ? [{ text: 'Weź futro na zimę, dla twoich.', meta: 'Oddasz Futro Basiora. Siemek da ci lepszą procę.', fn: () => futroSiemek(n) }] : []),
   });
 
   /* ── Bartosz i Wojciech ────────────────────────────────────────── */

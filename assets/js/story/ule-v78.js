@@ -118,7 +118,7 @@
     opcje: (n) => (S.flags.olek78 !== 'mlyn' || stan() !== 'koniec' || M.dzien() < M.dane().worekDzien + CO_ILE ? [] : [{ text: 'Jak się sprawuje Olek?', fn: () => {
       M.dane().worekDzien = M.dzien();
       M.jedzenie('owies', WOREK);
-      log('Roch daje Ci worek owsa za Olka: ×' + WOREK + '.', 'heal');
+      log('Roch daje ci worek owsa za Olka: ×' + WOREK + '.', 'heal');
       save();
       const o = M.okno(n);
       o.m('Je za dwóch, ale nosi za trzech. Weź worek owsa, należy ci się za tego chłopaka.');

@@ -84,16 +84,16 @@ ${tags ? `<div class="gcTags">${tags}</div>` : ''}
         dot: 'normal', name: a.mounted ? 'Cios z siodła' : 'Zwykły atak', range: '1 pole',
         cost: c0 + ' STA' + (a.mounted ? ' +4 KOŃ' : ''), short: a.sta < c0, dmg: d0.join('–'),
         sub: a.counter ? '⚡ kontra +' + kontraProc(a) + '% wliczona' : '',
-        tip: (a.mounted ? 'Cios z siodła' : 'Zwykły atak') + '\nCios w sąsiednie pole przed Tobą.' + (a.mounted ? '\nW siodle kosztuje też 4 energii Chabra.' : '') + '\nPo udanym parowaniu następny taki atak ma +' + kontraProc(a) + '%.'
+        tip: (a.mounted ? 'Cios z siodła' : 'Zwykły atak') + '\nCios w sąsiednie pole przed tobą.' + (a.mounted ? '\nW siodle kosztuje też 4 energii Chabra.' : '') + '\nPo udanym parowaniu następny taki atak ma +' + kontraProc(a) + '%.'
       },
       a.mounted
-        ? { dot: 'special', name: 'Szarża', range: '2–3 pola', cost: '15 KOŃ +6 STA', dmg: '—', locked: true, sub: '🔒 nauka u stajennego w zamku', subOff: true, tip: 'Szarża\nRozpędzony atak z siodła na wroga 2–3 pola dalej.\nTej techniki nauczy Cię stajenny w zamku.' }
+        ? { dot: 'special', name: 'Szarża', range: '2–3 pola', cost: '15 KOŃ +6 STA', dmg: '—', locked: true, sub: '🔒 nauka u stajennego w zamku', subOff: true, tip: 'Szarża\nRozpędzony atak z siodła na wroga 2–3 pola dalej.\nTej techniki nauczy cię stajenny w zamku.' }
         : { dot: 'special', name: 'Mocny cios', range: '1 pole', cost: c1 + ' STA', short: a.sta < c1, dmg: d1.join('–'), tip: 'Mocny cios\nCios z całej siły w sąsiednie pole — podwójne obrażenia za znacznie więcej staminy.\nTrafiony wróg krwawi: −2 HP na początku każdej z 3 rund.' },
       {
         dot: 'power', name: 'Zamach', range: master ? 'wokół' : '2 pola', cost: c2 + ' STA' + (p2 ? ' +' + p2 + ' MOC' : ''),
         short: special && (a.sta < c2 || a.power < p2), dmg: d2.join('–'), locked: !special || a.mounted,
         sub: !special ? '🔒 pokaż księgę księdzu' : a.mounted ? 'tylko pieszo' : '', subOff: true,
-        tip: 'Zamach\n' + (master ? 'Szeroki cios we wszystkich wrogów wokół Ciebie (8 pól).' : 'Cięcie w 2 pola w linii przed Tobą — trafia każdego, kto tam stoi.') + '\nWykonasz go tylko pieszo.' + (special ? '' : '\nOdblokujesz go, pokazując księgę księdzu.')
+        tip: 'Zamach\n' + (master ? 'Szeroki cios we wszystkich wrogów wokół ciebie (8 pól).' : 'Cięcie w 2 pola w linii przed tobą — trafia każdego, kto tam stoi.') + '\nWykonasz go tylko pieszo.' + (special ? '' : '\nOdblokujesz go, pokazując księgę księdzu.')
       },
       { dot: 'react', name: 'Obrona', range: '—', cost: '+' + (window.defenseSta40 ? defenseSta40(false) : 4) + ' STA', dmg: '−' + zastaw(a) + '%', tip: 'Obrona\nKończy turę. Po turze: +' + (window.defenseSta40 ? defenseSta40(false) : 4) + ' STA (po parowaniu +' + (window.defenseSta40 ? defenseSta40(true) : 5) + '), ciosy wroga tracą ' + zastaw(a) + '% obrażeń, szansa na parowanie ' + parryChance(a) + '%.' + (a.mounted ? '\nW siodle Chaber odzyskuje 3 energii.' : '') }
     ];

@@ -81,7 +81,7 @@
       s(d, 'jagna', 'Wiesz, ile wiader wody trzeba, żeby napełnić jedną balię? Dwadzieścia. Liczyłam.');
       g(d, 'Codziennie?');
       s(d, 'jagna', 'Codziennie, odkąd umiem unieść wiadro.');
-      para(d, 'Jagna pokazuje Ci dłonie zaczerwienione od gorącej wody.');
+      para(d, 'Jagna pokazuje ci dłonie zaczerwienione od gorącej wody.');
       s(d, 'jagna', 'Tylko nie mów mamie, że się skarżyłam.');
     },
     d => {
@@ -182,7 +182,7 @@
     doWieczora(); save(); render();
     const d = open(N.jagna);
     s(d, 'jagna', 'Wiem, gdzie nikt nas nie zobaczy.');
-    para(d, 'Prowadzi Cię na skraj wsi, gdzie trakt znika w ciemności.');
+    para(d, 'Prowadzi cię na skraj wsi, gdzie trakt znika w ciemności.');
     para(d, 'Wiatr niesie zapach rumianku i dymu. Reszta tej nocy należy do was.');
     progress('Dalej', () => zaciemnij(() => {
       const r2 = Z(); if (r2.rEtap !== 2) return;
@@ -204,7 +204,7 @@
     if (r.zaufanieBogny >= 5) s(d, 'bogna', 'Ale nie jesteś taki jak on. Ojciec odjechał, ty jeszcze tu stoisz.');
     else { s(d, 'bogna', 'Masz tydzień, żeby mnie przekonać, że nie jesteś kolejnym, który odjedzie.'); r.r4Niskie = 1; r.r4DzienB = dzien(); }
     r.rEtap = 4; r.rDzien = dzien();
-    wpis('Romans z Jagną: Bogna wie. Zależy od Ciebie, czy ją przekonasz.'); save();
+    wpis('Romans z Jagną: Bogna wie. Zależy od ciebie, czy ją przekonasz.'); save();
     fin();
   }
   function r4Wybor(d) {
@@ -214,7 +214,7 @@
       r.r4Wybor = k;
       if (k === 'bogna') { ufa(r, -2); r.tajWygasla = 1; r.tajemnica = 0; r.rEtap = 4; r.rDzien = dd; wpis('Romans z Jagną: Bogna wie o wszystkim. Wybrałeś Jagnę.'); }
       else if (k === 'jagna') { zaz(r, -4); r.romans = -1; r.rEtap = 4; r.rDzien = dd; wpis('Romans z Jagną: Bogna wie o wszystkim. Zostawiłeś Jagnę.'); }
-      else { r.r4Wybor = null; r.ciszaBogny = dd + 7; r.ciszaJagny = dd + 7; wpis('Romans z Jagną: nie umiałeś wybrać. Bogna i Jagna nie chcą Cię widzieć przez tydzień.'); }
+      else { r.r4Wybor = null; r.ciszaBogny = dd + 7; r.ciszaJagny = dd + 7; wpis('Romans z Jagną: nie umiałeś wybrać. Bogna i Jagna nie chcą cię widzieć przez tydzień.'); }
       save(); closeDialog(); done();
     };
     choices(d, [
@@ -238,11 +238,11 @@
     const odp = (zz, t) => () => {
       const r2 = Z(); if (r2.rEtap !== 4) return;
       r2.rEtap = 5; r2.rDzien = dzien(); r2.obietnica = 0; zaz(r2, zz);
-      wpis('Romans z Jagną: Jagna zostaje w Brzezinie. Zwolniła Cię z obietnicy, ale czeka, aż wrócisz.'); save();
+      wpis('Romans z Jagną: Jagna zostaje w Brzezinie. Zwolniła cię z obietnicy, ale czeka, aż wrócisz.'); save();
       const d2 = open(N.jagna);
       s(d2, 'jagna', t);
-      if (r2.wstazka === 2) para(d2, 'Jagna rozplata czerwoną wstążkę i zawiązuje ją na rękojeści Twojego miecza.');
-      else para(d2, 'Jagna wciska Ci w dłoń lnianą chusteczkę z wyhaftowanym rumiankiem.');
+      if (r2.wstazka === 2) para(d2, 'Jagna rozplata czerwoną wstążkę i zawiązuje ją na rękojeści twojego miecza.');
+      else para(d2, 'Jagna wciska ci w dłoń lnianą chusteczkę z wyhaftowanym rumiankiem.');
       s(d2, 'jagna', 'Żebyś wiedział, dokąd wracać.');
       fin();
     };
@@ -254,7 +254,7 @@
   }
   const WIECZORY = [
     'Siedzicie na pomoście przy łaźni. Jagna opowiada, kto we wsi z kim się kłóci, a Ty słuchasz bardziej jej głosu niż słów.',
-    'Jagna uczy Cię splatać wianki z rumianku. Twój rozpada się w rękach, a ona śmieje się do łez.',
+    'Jagna uczy cię splatać wianki z rumianku. Twój rozpada się w rękach, a ona śmieje się do łez.',
     'Nosisz z Jagną wodę do balii, a potem siedzicie przy piecu, aż nad stodołą pojawi się pierwsza gwiazda.'
   ];
   function wieczor() {
@@ -306,7 +306,7 @@
         const r2 = Z(); if (r2.obiad) return;
         r2.obiad = 1; ufa(r2, 1); wpis('Obiad u Bogny: zjadłeś obiad z Bogną i Jagną.'); save();
         const d2 = open(N.bogna);
-        para(d2, 'Bogna odprowadza Cię do drzwi.');
+        para(d2, 'Bogna odprowadza cię do drzwi.');
         s(d2, 'bogna', 'Dziękuję, że przyszedłeś. Drzwi znasz.');
         fin();
       });
@@ -330,11 +330,11 @@
     s(d, 'bogna', 'Przepraszam. Nie płaczę przy obcych.');
     g(d, 'Nie jestem obcy.');
     s(d, 'bogna', 'Nie. Nie jesteś.');
-    para(d, 'Bogna kładzie dłoń na Twojej. Jest ciepła i szorstka od wody.');
+    para(d, 'Bogna kładzie dłoń na twojej. Jest ciepła i szorstka od wody.');
     choices(d, [
       { text: 'Zostanę.', fn: noc },
       { text: 'Wolałbym pójść. Jutro oboje będziemy tego żałować.', fn: odmowa },
-      { text: 'Wyjdź bez słowa.', fn: () => { const r = Z(); if (r.obiad) return; ufa(r, -1); r.obiadOdl = dzien() + 2; save(); const d2 = open(N.bogna); para(d2, 'Wstajesz i wychodzisz. Bogna nie odprowadza Cię do drzwi.'); fin(); } }
+      { text: 'Wyjdź bez słowa.', fn: () => { const r = Z(); if (r.obiad) return; ufa(r, -1); r.obiadOdl = dzien() + 2; save(); const d2 = open(N.bogna); para(d2, 'Wstajesz i wychodzisz. Bogna nie odprowadza cię do drzwi.'); fin(); } }
     ]);
   }
   function noc() {
@@ -359,7 +359,7 @@
     const r = Z(); if (r.obiad) return;
     r.obiad = 1; r.bognaNoc = 2; ufa(r, 3); addTime(60);
     Zadania.slawa(1, 'odmówiłeś Bognie'); Zadania.przydomek('litosciwy', 1);
-    wpis('Obiad u Bogny: odmówiłeś. Bogna zaufała Ci jeszcze bardziej.'); save();
+    wpis('Obiad u Bogny: odmówiłeś. Bogna zaufała ci jeszcze bardziej.'); save();
     const d = open(N.bogna);
     s(d, 'bogna', 'Masz rację. Dziękuję, że jesteś rozsądniejszy ode mnie.');
     para(d, 'Bogna cofa rękę i wstaje, żeby zapalić drugą świecę.');
@@ -373,7 +373,7 @@
     r.dorotaScena = 1; r.dorotaDzien = dd; r.dorota = 1; r.tajemnica = Math.max(1, r.tajemnica); save();
     const d = open(N.dorota);
     s(d, 'dorota', 'Widziałam, kto wychodził tylnymi drzwiami o świcie.');
-    para(d, 'Dorota nie patrzy Ci w oczy, tylko poprawia ręcznik na stosie.');
+    para(d, 'Dorota nie patrzy ci w oczy, tylko poprawia ręcznik na stosie.');
     const koniec = (fn, t) => () => { const r2 = Z(); fn(r2); save(); const d2 = open(N.dorota); s(d2, 'dorota', t); fin(); };
     choices(d, [
       { text: 'Ile?', meta: 'Zapłać ' + ZAPLATA + ' monet.', disabled: S.p.gold < ZAPLATA, fn: koniec(r2 => { S.p.gold -= ZAPLATA; r2.dorota = 2; }, 'Dziesięć monet za milczenie. Bogna to dobra kobieta, ale za darmo tajemnic nie trzymam.') },

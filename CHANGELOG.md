@@ -5,6 +5,17 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v95.2 — Korekta dialogów wsi i dziennika ✅
+
+**Data:** 2026-12-28
+
+- Przeczytane wszystkie rozmowy wsi i okolic (kowal, Stach, Radosz, maruderzy, młyn, ule, barwnik, dłużnik, wóz, jama, sznur, list, niedźwiedź, trakt, Chaber). Są naturalne i trzymają się zasad z `design/TEKSTY.md`, więc poprawione tylko miejsca, które zgrzytały: Radosz o grzybach, Stach po zatrzymaniu mięsa, „oni” w liście Radosza (chodzi o kupców), „Dzień dobry” kupca na „Szczęść Boże”, Bogdan mówi do jednej osoby, Bartosz bez „napalili się”.
+- Dziennik zgodny z nowym prologiem: „Ostatnia wola” mówi o zawiezieniu księgi do księdza Mateusza, rana po Basiorze dotyczy Dobromira, a po kielichu Mateusz objaśnia nauki z księgi.
+- W całej grze „ci”, „cię”, „ciebie”, „tobie”, „twój” małą literą w środku zdania (kronika, dziennik, karty, podpowiedzi, rozmowy rodziny i romansu).
+- Mechanika i zapisy bez zmian. Testy 73/73.
+
+---
+
 ## v95.1 — Prolog napisany od nowa: naturalne dialogi i logiczny ciąg zdarzeń ✅
 
 **Data:** 2026-12-27

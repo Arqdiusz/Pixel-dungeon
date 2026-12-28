@@ -636,7 +636,7 @@
     _complete();
     if (was !== 'completed' && S.quest.stage === 'completed' && !S.flags.uniq_mace_g) {
       S.flags.uniq_mace_g = true; addBag(makeUnique('mace_g'));
-      log('Ksiądz Mateusz wręcza Ci Buzdygan Proboszcza. Leży w sakwie.', 'heal');
+      log('Ksiądz Mateusz wręcza ci Buzdygan Proboszcza. Leży w sakwie.', 'heal');
       if ($('dialog').open) para($('dialogBody'), 'Ksiądz dokłada poświęcony Buzdygan Proboszcza. Na razie za ciężki, ale kiedyś się przyda.', 'numeric');
       save();
     }

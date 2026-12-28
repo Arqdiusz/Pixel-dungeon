@@ -47,7 +47,7 @@ function dismountFree() {
   h.y = a.y;
 }
 
-function startCombat(ids, reason = 'Przeciwnik Cię zauważył.', keepMounted = false) {
+function startCombat(ids, reason = 'Przeciwnik cię zauważył.', keepMounted = false) {
   stopHold();
   motions.clear();
   /* v32: wykrycie przeciwnika nie zrzuca z siodła */ S.combat = {

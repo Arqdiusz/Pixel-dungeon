@@ -117,7 +117,7 @@
     } else o.m('I co z tym owsem? Chaber już mi zagląda do żłobu.');
     const mam = I.countFood('owies');
     o.wybor([
-      { text: 'Proszę, cały worek.', meta: 'Oddasz: owies ' + Math.min(mam, OWIES) + '/' + OWIES + '. Dwie porcje wrócą do Ciebie.', disabled: mam < OWIES, fn: () => {
+      { text: 'Proszę, cały worek.', meta: 'Oddasz: owies ' + Math.min(mam, OWIES) + '/' + OWIES + '. Dwie porcje wrócą do ciebie.', disabled: mam < OWIES, fn: () => {
         I.takeFood('owies', 1); // Wojtek zużywa jedną porcję, dwie odsypuje z powrotem
         h.maxPower += ENERGIA;
         h.power = Math.min(h.maxPower, h.power + ENERGIA);

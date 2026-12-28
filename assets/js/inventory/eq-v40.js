@@ -252,7 +252,7 @@
     } else if (it.kind === 'mat') {
       h += `<p class="desc40">${esc(I.MAT[it.mat][1])}</p><p class="roll40">Masz razem ${I.countMat(it.mat)} · Stos do ${I.STACK} sztuk</p>`;
     } else if (it.kind === 'quest') {
-      h += `<p class="desc40">${mistrz ? esc(Dobromir62.KSIEGA) : it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinie. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił Ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || '')}</p><p class="roll40">Nie zajmuje miejsca w sakwie i nie da się jej wyrzucić.</p>`;
+      h += `<p class="desc40">${mistrz ? esc(Dobromir62.KSIEGA) : it.questId === 'chalice' ? 'Srebrny kielich z kościoła w Brzezinie. Zanieś go księdzu Mateuszowi.' : it.questId === 'book' ? 'Księga Dobromira. ' + (it.read ? 'Ksiądz objaśnił ci zamach.' : 'Pokaż ją księdzu Mateuszowi.') : esc(it.desc || '')}</p><p class="roll40">Nie zajmuje miejsca w sakwie i nie da się jej wyrzucić.</p>`;
     } else if (it.desc) {
       // v60.1: inne przedmioty (np. opatrunek z prolog-v60.js) mają własny opis
       h += `<p class="desc40">${esc(it.desc)}</p>`;
@@ -1049,7 +1049,7 @@
         'Zestawy: 2 i 4 części tego samego zestawu dają premię. Karta przedmiotu pokazuje, czego brakuje.\n' +
         'Miejsca przy pasie zależą od poziomu zbroi na tors: na 1. dwie flaszki i talizman, na 2. trzy flaszki i dwa talizmany, na 3. trzy flaszki i trzy talizmany.\n' +
         'Flaszki przy pasie: życie, stamina i wzmocnienie. Łyk w walce nie zajmuje tury (najwyżej jeden na turę). Sen (od 6 godzin) napełnia flaszki.\n' +
-        'Sakwa ma 8 miejsc, a juki przy siodle Chabra 16. Jedzenie, mikstury i materiały leżą w stosach po 5. Do juk sięgasz, gdy Chaber stoi najwyżej 3 pola od Ciebie albo gdy siedzisz w siodle.\n' +
+        'Sakwa ma 8 miejsc, a juki przy siodle Chabra 16. Jedzenie, mikstury i materiały leżą w stosach po 5. Do juk sięgasz, gdy Chaber stoi najwyżej 3 pola od ciebie albo gdy siedzisz w siodle.\n' +
         'W walce sięgnięcie do sakwy zajmuje turę, a do juk sięgniesz tylko z siodła, również za turę. Z ekwipunku zmienisz wtedy tylko broń.\n' +
         'Łup: po ludziach zostaje plecak, po zwierzętach mały worek, a cenne i fabularne rzeczy leżą w skrzyni. Dotknij ich z daleka, żeby zajrzeć do środka. Monety zbierasz od razu. Przy każdej rzeczy widzisz porównanie z założoną, możesz ją założyć albo wziąć. Możesz też wziąć wszystko naraz. Gdy brakuje miejsca, wybierz „Zrób miejsce”.',
     ];

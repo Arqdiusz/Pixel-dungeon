@@ -28,4 +28,5 @@ Tło: Dobromir przezimował kiedyś w Brzezinie z Wiesławą z łaźni. Kowal Gn
 
 ## Stan prac
 - v95.1: prolog przepisany (`story.js`, `samouczek-v89.js`, `prolog-v60.js`, `mateusz-v48.js`).
-- Dalej: wieś i zadania NPC; potem opisy przedmiotów i dziennik. Teksty zaakceptowane 9.12 (rodzina, romans, przysługi; `UWAGI-TEKST.md`) tylko korekta językowa.
+- v95.2: wieś, zadania NPC i dziennik po korekcie; „ci/cię/twój” małą literą w całej grze.
+- Dalej: opisy przedmiotów, kronika i podpowiedzi. Teksty zaakceptowane 9.12 (rodzina, romans, przysługi; `UWAGI-TEKST.md`) tylko korekta językowa.

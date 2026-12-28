@@ -175,7 +175,7 @@
     tytul: 'Tarcza Pana Dobromira', kto: 'Wróbel, młody zbój', gdzie: 'Las', slawa: 0,
     etap: (st) => (st.flags && st.flags.tarcza73 ? (st.story && st.story.bossDefeated ? 'koniec' : 'szukaj') : null),
     etapy: {
-      szukaj: { t: 'Brunon ma w obozie w lesie tarczę Twojego pana. Odbierz mu ją.', wpis: 'Wróbel zdradził, gdzie Brunon trzyma tarczę Pana Dobromira.', znak: 'forest', cel: { map: 'forest', x: 25, y: 11 } },
+      szukaj: { t: 'Brunon ma w obozie w lesie tarczę twojego pana. Odbierz mu ją.', wpis: 'Wróbel zdradził, gdzie Brunon trzyma tarczę Pana Dobromira.', znak: 'forest', cel: { map: 'forest', x: 25, y: 11 } },
       koniec: { t: 'Brunon pokonany. Tarcza Rodu leżała przy nim w obozie.', wpis: 'Brunon już nikomu niczego nie zabierze.', koniec: true },
     },
   };

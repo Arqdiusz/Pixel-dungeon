@@ -43,7 +43,7 @@
   // Jedzenie, które się nie mieści, ląduje pod nogami.
   function jedzenie(k, ile) {
     const n = ile - I.addFood(k, ile);
-    if (n > 0) { map().drops.push({ x: hero().x, y: hero().y, item: I.foodItem(k, n) }); log('Część się nie mieści i leży u Twoich stóp.', 'miss'); }
+    if (n > 0) { map().drops.push({ x: hero().x, y: hero().y, item: I.foodItem(k, n) }); log('Część się nie mieści i leży u twoich stóp.', 'miss'); }
   }
 
   /* ── NPC i wrogowie na mapach ──────────────────────────────────── */

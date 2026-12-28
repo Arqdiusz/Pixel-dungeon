@@ -242,7 +242,7 @@
       czesci: { t: czesci, wpis: 'Wóz z Wilczego traktu wciąż leży za mostkiem. Kupiec Wojciech prosi o pomoc w naprawie.', znak: 'village' },
       woz: { t: 'Jedź na Wilczy trakt, za mostek. Przy wozie kręcą się wilki.', wpis: 'Masz oś i koło.', znak: 'road1', cel: CEL },
       naprawa: { t: 'Pomóż Wojciechowi naprawić wóz na Wilczym trakcie.', wpis: 'Wilki przy wozie pokonane.', znak: 'road1', cel: CEL },
-      koniec: { t: (st) => 'Wóz stoi w Brzezinie. ' + (st.flags.zaplata78 === 'pelna' ? 'Wojciech zapłacił w całości, ale sprzedaje drożej.' : 'Wojciech sprzedaje Ci taniej.'), wpis: 'Wóz Wojciecha znowu jeździ.', koniec: true },
+      koniec: { t: (st) => 'Wóz stoi w Brzezinie. ' + (st.flags.zaplata78 === 'pelna' ? 'Wojciech zapłacił w całości, ale sprzedaje drożej.' : 'Wojciech sprzedaje ci taniej.'), wpis: 'Wóz Wojciecha znowu jeździ.', koniec: true },
     },
   };
   Exp67.KAMIENIE.push(['woz78', 60, 'wóz Wojciecha', (st) => st.flags.woz78 === 'koniec']);

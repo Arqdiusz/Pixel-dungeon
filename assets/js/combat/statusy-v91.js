@@ -102,7 +102,7 @@ const Statusy91 = (() => {
     }
     if (ZRODLA.rownowaga.includes(t.special)) {
       naloz(a, 'rownowaga', runda());
-      log(t.special + ' zbija Cię z nóg. Brak równowagi: w następnej rundzie −1 pole ruchu, bez parowania i uniku.', 'enemy');
+      log(t.special + ' zbija cię z nóg. Brak równowagi: w następnej rundzie −1 pole ruchu, bez parowania i uniku.', 'enemy');
     }
     return r;
   });

@@ -299,7 +299,7 @@
     b.onclick = spec.run;
     return b;
   }
-  // Koń (v88): jedna ikona, dwie czynności — zsiądź / wsiądź. Wsiąść można, gdy koń stoi do 3 pól od Ciebie i ma energię.
+  // Koń (v88): jedna ikona, dwie czynności — zsiądź / wsiądź. Wsiąść można, gdy koń stoi do 3 pól od ciebie i ma energię.
   // Gwizd i „Zostań” są osobnym przyciskiem w sterowanie-v86.js (Kon88 z travel-v36.js).
   const horseNear = () => {
     const h = S.p.horse,
@@ -311,7 +311,7 @@
       return {
         icon: 'dismount',
         label: 'Zsiądź z konia',
-        help: 'Zsiądź [R]\nChaber idzie za Tobą.',
+        help: 'Zsiądź [R]\nChaber idzie za tobą.',
         sub: 'zsiądź',
         run: () => toggleMount(),
       };
@@ -321,7 +321,7 @@
     return {
       icon: 'mount',
       label: 'Wsiądź na Chabra',
-      help: 'Wsiądź [R]\n' + (!near ? 'Chaber jest daleko. Najpierw na niego zagwiżdż.' : !sil ? 'Chaber nie ma sił, żeby Cię nieść. Nakarm go albo rozbij obóz.' : 'Chaber jest blisko, dosiadasz go od razu.'),
+      help: 'Wsiądź [R]\n' + (!near ? 'Chaber jest daleko. Najpierw na niego zagwiżdż.' : !sil ? 'Chaber nie ma sił, żeby cię nieść. Nakarm go albo rozbij obóz.' : 'Chaber jest blisko, dosiadasz go od razu.'),
       sub: 'wsiądź',
       disabled: !near || !sil,
       run: () => toggleMount(),
@@ -350,7 +350,7 @@
       potSpec = {
         icon: 'pot',
         label: 'Poty: ' + pots.reduce((s, [it]) => s + (it.qty || 1), 0),
-        help: 'Poty\nMikstury z pasa. Stuknij, aby wybrać i wypić.\nW walce wypicie kończy Twoją turę. Pas uzupełnisz z sakwy poza walką.',
+        help: 'Poty\nMikstury z pasa. Stuknij, aby wybrać i wypić.\nW walce wypicie kończy twoją turę. Pas uzupełnisz z sakwy poza walką.',
         badge: pots.reduce((s, [it]) => s + (it.qty || 1), 0),
         sub: 'poty',
         disabled: !pots.length,

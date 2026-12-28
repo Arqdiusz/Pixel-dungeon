@@ -144,15 +144,15 @@
   Zadania.DEF.graty70 = {
     tytul: 'Stare graty', kto: 'Gniewosz, kowal', gdzie: 'Brzezina', slawa: 0, etap: flaga('graty70'),
     etapy: {
-      zlom: { t: 'Poproś Gniewosza, żeby dopasował broń do Twojej ręki. Bierze za to jedno żelazo.', wpis: 'Gniewosz rozebrał miecz treningowy i starą tunikę. Masz z nich żelazo i płótno.', znak: 'village' },
-      koniec: { t: 'Stare graty poszły na dobry użytek.', wpis: 'Gniewosz rozbiera broń po zbójach na żelazo i dopasowuje ją do Twojej ręki.', koniec: true },
+      zlom: { t: 'Poproś Gniewosza, żeby dopasował broń do twojej ręki. Bierze za to jedno żelazo.', wpis: 'Gniewosz rozebrał miecz treningowy i starą tunikę. Masz z nich żelazo i płótno.', znak: 'village' },
+      koniec: { t: 'Stare graty poszły na dobry użytek.', wpis: 'Gniewosz rozbiera broń po zbójach na żelazo i dopasowuje ją do twojej ręki.', koniec: true },
     },
   };
   Zadania.DEF.robota70 = {
     tytul: 'Prawdziwa robota', kto: 'Gniewosz, kowal', gdzie: 'Brzezina', slawa: 0, etap: flaga('robota70'),
     etapy: {
-      materialy: { t: 'Zanieś Gniewoszowi materiał i 15 monet, a zrobi jedną Twoją rzecz na poziom 2.', wpis: 'Gniewosz uznał, że umiesz już nosić broń. Może ją przekuć na poziom 2.', znak: 'village' },
-      koniec: { t: 'Masz pierwszą rzecz na poziomie 2. Anna i Bartosz też ulepszą Twój ubiór.', wpis: 'Gniewosz przekuł pierwszą rzecz na poziom 2. Dalej potrzebny jest grodowy kowal.', koniec: true },
+      materialy: { t: 'Zanieś Gniewoszowi materiał i 15 monet, a zrobi jedną twoją rzecz na poziom 2.', wpis: 'Gniewosz uznał, że umiesz już nosić broń. Może ją przekuć na poziom 2.', znak: 'village' },
+      koniec: { t: 'Masz pierwszą rzecz na poziomie 2. Anna i Bartosz też ulepszą twój ubiór.', wpis: 'Gniewosz przekuł pierwszą rzecz na poziom 2. Dalej potrzebny jest grodowy kowal.', koniec: true },
     },
   };
   Exp67.KAMIENIE.push(
