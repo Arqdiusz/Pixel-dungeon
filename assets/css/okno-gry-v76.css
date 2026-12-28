@@ -1,47 +1,22 @@
 /* okno-gry-v76.css — okno gry, nagłówek, ekran startowy i kronika „Dziennik dni” (okno-gry-v76.js). Ładowany po zlota-v57.css. */
 
-/* — kronika z planszy znika (wpisy idą do dymków i do okna Kronika) — */
+/* — kronika z planszy znika (od v94 wpisy idą do pola nad belką i do okna Kronika) — */
 html body.v39 #view #recent{display:none!important}
 
-/* — dymki zdarzeń u góry okna gry — */
-body.v39 #dymki72{position:absolute;left:6px;right:56px;top:6px;z-index:4;display:flex;flex-direction:column;gap:4px;pointer-events:none}
-body.v39 #view:has(#axis39:not([hidden])) #dymki72{top:86px}
-body.v39 .dymek72{display:flex;gap:7px;align-items:flex-start;padding:5px 9px;background:var(--t76-dymek);color:var(--t76-dymek-tx);border-left:2px solid transparent;font:500 13px/1.35 var(--body);transition:opacity .4s}
-body.v39 .dymek72.wazny{border-left-color:var(--t76-dymek-ln)}
-body.v39 .dymek72.znika{opacity:0}
-body.v39 .dymek72 .ic72{flex:none;color:var(--t76-dymek-ln);display:flex}
-body.v39 .dymek72 .ic72 .icon{width:16px;height:16px;margin:0}
-body.v39 .dymek72 .tx72{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-/* w walce (v78.1): jeden dymek w jednej linii, żeby nie zasłaniał wrogów */
-body.v39 #dymki72.wWalce .dymek72{padding:3px 8px;font-size:12px}
-body.v39 #dymki72.wWalce .tx72{-webkit-line-clamp:1}
-@media (prefers-reduced-motion:reduce){body.v39 .dymek72{transition:none}}
-
-/* — podpowiedź samouczka na dole okna gry — */
-body.v39 #rada72{position:absolute;left:6px;right:56px;bottom:6px;z-index:5;display:flex;gap:10px;align-items:flex-start;padding:9px 11px;background:var(--zk-pan);color:var(--zk-tx);border:1px solid var(--zk-ln);box-shadow:0 2px 8px var(--k-0006-sh)}
+/* — podpowiedź samouczka (od v94 w polu kroniki nad belką, naglowek-v94.css) — */
+body.v39 #rada72{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;background:var(--zk-pan);color:var(--zk-tx);border:1px solid var(--zk-ln);box-shadow:0 2px 8px var(--k-0006-sh)}
 body.v39 #rada72[hidden]{display:none}
 body.v39 #rada72 p{margin:0;flex:1;font:14px/1.35 var(--body)}
 html body.v39 #hud #rada72 button{flex:none;min-height:36px;padding:4px 10px;margin:0;font:600 13px var(--body);color:var(--zk-tx)!important;background:var(--zk-mat)!important;border:1px solid var(--zk-ln)!important;border-radius:0!important;box-shadow:none!important}
 
 /* — pionowy pasek przycisków po prawej stronie planszy — */
 html body.v39 #view #mapbtn39{flex-direction:column!important;top:auto!important;bottom:6px!important;right:6px!important}
-html body.v39 #view #mapbtn39 #log39{width:40px!important;height:40px!important;min-height:40px!important;align-self:auto;color:var(--ink)!important;background:var(--parch2)!important}
-html body.v39 #view #mapbtn39 #log39 .icon{width:22px;height:22px}
 html body.v39 #mapbtn39 .badge39{right:auto;left:-8px;top:-6px}
 
-/* — nagłówek: tytuł ze sławy, poziom, pasek EXP — */
-body.v39 #head39 .name39{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-html body.v39 #tyt72{display:inline;min-height:0;margin:0;padding:0!important;font:500 14px var(--body)!important;color:var(--onbgmut)!important;background:none!important;border:0!important;box-shadow:none!important;text-decoration-color:var(--onbgmut)}
-html body.v39 #tyt72:disabled{text-decoration:none;opacity:1}
+/* — nagłówek: pasek EXP — */
 body.v39 #exp72{height:3px;margin-top:4px;background:var(--k-cbb88f-bg);opacity:.9}
 body.v39 #exp72[hidden]{display:none}
 body.v39 #exp72 i{display:block;height:3px;background:var(--zk-b2)}
-
-/* — stany jako plakietki — */
-html body.v39 #bars #survivalStatus{display:flex!important;flex-wrap:wrap;gap:5px;font-size:12px!important;opacity:1!important}
-body.v39 .pl72{padding:0 7px;border:1px solid var(--line);color:var(--onbgmut);line-height:18px}
-body.v39 .pl72.slaba{opacity:.7}
-body.v39 .pl72.zla{color:var(--negative,var(--onbg));border-color:currentColor}
 
 /* — pas sterowania: w walce 4 lub 5 kolumn zamiast trzeciego rzędu — */
 html body.v39 #act39.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}

@@ -83,7 +83,9 @@
     const cs = getComputedStyle(hud), gap = parseFloat(cs.rowGap) || 0;
     const w = hud.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const h = hud.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    const used = $('hudHead').offsetHeight + $('top').offsetHeight + $('controls').offsetHeight + gap * 4;
+    // v94: odstępy liczone tylko między widocznymi częściami (od v94 #top jest ukryty, paski stoją w nagłówku).
+    const czesci = [$('hudHead'), $('top'), $('viewBox'), $('controls')].filter((e) => getComputedStyle(e).display !== 'none');
+    const used = $('hudHead').offsetHeight + $('top').offsetHeight + $('controls').offsetHeight + gap * (czesci.length - 1);
     // v76: okno gry zajmuje całą wolną wysokość (do 1,4 szerokości), więc na wysokich telefonach nie ma pustego pasa.
     const side = Math.max(160, Math.floor(Math.min(w, h - used)));
     const wys = Math.max(side, Math.floor(Math.min(w * 1.4, h - used)));

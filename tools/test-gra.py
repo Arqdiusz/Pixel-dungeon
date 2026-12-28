@@ -554,6 +554,16 @@ def run():
             pusto = f.evaluate("$('act39').querySelector('[data-m=g]').getAttribute('aria-label')")
             f.evaluate("map().npcs = window.npc86; S.forage = window.fg86; render();")
             check(pusto == "Czekaj", f"Sterowanie: gdy nikogo obok, główna akcja to czekanie ({pusto})")
+            # 7c. Nagłówek i kronika (v94): paski w nagłówku, kronika nad belką, nic nie leży na oknie gry
+            kr = f.evaluate(
+                """(() => { log('Test kroniki v94.'); render(); const v = $('view').getBoundingClientRect(), k = $('kron94').getBoundingClientRect(),
+                    p = $('pas86').getBoundingClientRect();
+                  return { pod: k.top >= v.bottom - 1 && k.bottom <= p.top + 1, tekst: $('kron94').textContent.includes('Test kroniki v94.'),
+                    paski: $('head39').contains($('bars')), stare: !!($('log39') || $('dymki72') || $('tyt72')),
+                    otwiera: ($('kron94').click(), $('dialog').open && $('dialogBody').classList.contains('kron72')) }; })()"""
+            )
+            f.evaluate("closeDialog()")
+            check(kr["pod"] and kr["tekst"] and kr["paski"] and not kr["stare"] and kr["otwiera"], f"Nagłówek i kronika: paski w nagłówku, kronika nad belką otwiera okno Kroniki ({kr})")
             # Joystick (v86.1): gałka rusza bohatera, przesunięcie palca zmienia kierunek, środek zatrzymuje
             f.evaluate("window.kroki86 = []; window.move86 = move; move = (x, y) => { kroki86.push(x + ',' + y); }; 0")
             pad = f.query_selector("#pad").bounding_box()
@@ -770,7 +780,7 @@ def run():
             f.click("[data-cecha='kon']")
             f.click("[data-potwierdz]")
             awans = f.evaluate("S.p.base.kon + '/' + S.p.points") == f"{kon0 + 1}/0"
-            f.click(".tabs40 button:nth-child(3)")
+            f.click(".tabs40 button:nth-child(4)")
             f.click("[data-karm='fruit']")
             karm = f.evaluate("S.p.horse.power === 9 && Items40.countFood('fruit') === 1")
             f.click(".ok-juki")
@@ -780,6 +790,30 @@ def run():
             juki = f.evaluate("S.p.juki.map(i => i.kind).join() + '|' + S.p.bag.length")
             f.evaluate("Card39.close(); closeDialog(); S = JSON.parse(__kopia74); render()")
             check(awans and karm and juki == "gear,food|0", f"Zakładki: awans, karmienie i okno juk ({awans}, {karm}, {juki})")
+
+            # 9c3. Umiejętności i biegłość broni (umiejetnosci-v95.js, bieglosc-v95.js)
+            um = f.evaluate(
+                """(() => { const kopia = JSON.stringify(S), w = {}; S.scene = null; closeDialog(); S.p.mounted = false; S.combat.active = false;
+                  S.p.eq.weapon = Items40.make('weapon', 'club', { q: 0 }); delete S.p.bieg95; delete S.um95;
+                  const p0 = parryChance(S.p), c0 = attackCost(1);
+                  S.p.bieg95 = { obuchy: 60 }; w.poz2 = [parryChance(S.p) - p0, c0 - attackCost(1)].join();
+                  S.p.eq.weapon = Items40.make('weapon', 'sword', { q: 0 }); w.inna = attackCost(1) === c0;
+                  S.p.eq.weapon = Items40.make('weapon', 'club', { q: 0 }); S.p.bieg95 = { obuchy: 300 };
+                  S.p.counter = true; w.riposta = attackCost(0); S.p.counter = false; w.bez = attackCost(0);
+                  S.p.bieg95 = { obuchy: 19 }; S.combat = { active: true, ids: [], reactions: {}, round: 1, movesUsed: 0 };
+                  for (let i = 0; i < 20; i++) Bieglosc95.punkty(2);
+                  w.limit = S.p.bieg95.obuchy; w.nowe = Umiej95.saNowe(); S.combat.active = false;
+                  Forage43.fs().xp = 44; panel('character'); w.kropka = !!document.querySelector('.cztery95 em'); w.postac = !document.querySelector('.ok-ataki');
+                  document.querySelector('.cztery95 button:nth-child(2)').click();
+                  w.karty = document.querySelectorAll('.um-k').length + '/' + document.querySelectorAll('.um-w').length + '/' + document.querySelectorAll('.ok-ataki .c39Atk').length;
+                  w.zbier = document.querySelector('[data-um=zbier] .um-xp').textContent; w.po = Umiej95.saNowe();
+                  document.querySelector('[data-um=obuchy]').click(); w.szuflada = Card39.el.querySelectorAll('.um-lv li').length;
+                  Card39.close(); closeDialog(); S = JSON.parse(kopia); render(); return w; })()"""
+            )
+            check(
+                um == {"poz2": "4,1", "inna": True, "riposta": 0, "bez": 5, "limit": 31, "nowe": True, "kropka": True, "postac": True, "karty": "4/4/4", "zbier": "14/50", "po": False, "szuflada": 5},
+                f"Umiejętności: zakładka, szuflada, biegłość broni i riposta ({um})",
+            )
 
             # 9d. Materiały: stosy, migracja skór, rozbiórka, handel i dopasowanie u rzemieślników (materialy-v66.js)
             mat = f.evaluate(

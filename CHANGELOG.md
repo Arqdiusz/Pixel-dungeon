@@ -5,7 +5,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
-## v93.1 — Prolog napisany od nowa: naturalne dialogi i logiczny ciąg zdarzeń ✅
+## v95.1 — Prolog napisany od nowa: naturalne dialogi i logiczny ciąg zdarzeń ✅
 
 **Data:** 2026-12-27
 
@@ -14,7 +14,31 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 - **Ksiądz Mateusz:** zagląda do księgi i odkłada rozmowę o imionach do powrotu z kielichem; po scenie z tarczą „Ufam ci, chłopcze”.
 - **Język:** pełne zdania zamiast skrótów, „panie” + forma „wy” do rycerza i starszych, odpowiedzi gracza w głosie postaci (w prologu lekcje jako odpowiedzi Zbyszka, koszt w dopisku). Kupiec Wojciech w Brzezinie sam się domyśla śmierci Dobromira.
 - Zasady pisania i łańcuch zdarzeń: `design/TEKSTY.md`. Mimika Brunona działa też dla „Herszt z młotem” (`grafiki-v61.js`).
-- Pliki: `story.js`, `samouczek-v89.js`, `prolog-v60.js`, `mateusz-v48.js`, `grafiki-v61.js`. Mechanika i zapisy bez zmian. Testy 71/71.
+- Pliki: `story.js`, `samouczek-v89.js`, `prolog-v60.js`, `mateusz-v48.js`, `grafiki-v61.js`. Mechanika i zapisy bez zmian. Testy 73/73.
+## v95.0 — Umiejętności i biegłość broni ✅
+
+**Data:** 2026-12-27
+
+- **Nowa zakładka „Umiejętności”** w oknie postaci (Postać, Umiejętności, Ekwipunek, Koń). Zbieractwo i Polowanie pokazują poziom, wprawę, co dają teraz i co da następny poziom; Gotowanie pokazuje przepisy i działający posiłek. Dotknięcie karty otwiera szufladę ze wszystkimi poziomami i tym, skąd bierze się wprawa.
+- **Biegłość broni:** pięć rodzin (krótka, miecze, topory, obuchowa, drzewcowa). Celny cios daje 1 punkt, parowanie 2, najwyżej 12 z jednej walki. Poziomy przy 20, 60, 120, 200 i 300 punktach. Każdy daje +2% parowania tą bronią, od 2. poziomu Mocny cios jest tańszy o 1 STA, od 4. o 2. Poziom 5 to riposta: zwykły cios pieszo zaraz po parowaniu nic nie kosztuje.
+- Ataki i dawne „Lekcje mistrza” (teraz „Nauki Dobromira”) przeszły z Postaci do Umiejętności. W prologu zakładka pokazuje tylko ataki Dobromira.
+- Złoty romb przy zakładce i plakietka na karcie, gdy umiejętność wzrośnie; przy pierwszym razie krótka lekcja.
+- Stare zapisy działają bez zmian, biegłość zaczyna się od zera.
+- Pliki: `bieglosc-v95.js`, `umiejetnosci-v95.js`, `umiejetnosci-v95.css`, `combat.js`, `eq-v40.js`, `okno-v74.js`, `forage-v43.js`, `przewodnik-v93.js`. Projekt: `design/UMIEJETNOSCI.md`.
+
+---
+
+## v94.0 — Zwarty nagłówek i kronika nad belką ✅
+
+**Data:** 2026-12-27
+
+- **Nagłówek w jednym bloku (projekt `design/hud-kronika`, wariant A):** portret z cienkim paskiem EXP, obok imię, „Poz. N” i skrót miejsca z czasem („Wioska Brzezina · d.1 · 08:00”, w walce „Runda N”), pod spodem cztery paski w jednym rzędzie z ikoną i liczbą (Życie, Stamina, koń, Moc). Pełna nazwa paska pokazuje się po przytrzymaniu. Tytuł „Giermek” został tylko na karcie postaci.
+- **Stany jako ikonki:** w nagłówku są tylko stany złe i chwilowe: Krwawienie (z liczbą rund), Brak równowagi, Zatruty, Przejedzony. Dotknięcie pokazuje pełny opis. Zbieractwo, polowanie i bonus z posiłku zniknęły z nagłówka (są w zakładce Umiejętności, v95.0).
+- **Kronika nad belką:** wpisy nie leżą już na planszy. Stałe pole między oknem gry a belką pokazuje dwa ostatnie wpisy (starszy przygaszony), w walce ma czerwony brzeg; dotknięcie otwiera kronikę. Przycisk kroniki z planszy usunięty. Podpowiedź samouczka z „Rozumiem” stoi w tym samym polu.
+- **Poziom:** kronika (do trzech wpisów) i podpowiedź w prawej kolumnie nad belką, paski 2×2 w lewej kolumnie.
+- Okno gry w pionie urosło z 469 do 492 px (420×860).
+- Pliki: `naglowek-v94.js`, `naglowek-v94.css` (nowe), `okno-gry-v76.js/.css`, `ui-v39.js/.css`, `layout-v38.js` (`fitView` liczy odstępy tylko między widocznymi częściami), `statusy-v91.js` (`zostalo` w API), `przewodnik-v93.js` (lekcja „Brak równowagi” mruga na ikonach stanów), `tools/test-gra.py` (+1 sprawdzenie, 72).
+- Zapis bez zmian (zmiana tylko wyglądu).
 
 ---
 

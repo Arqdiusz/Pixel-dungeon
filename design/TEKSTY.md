@@ -10,7 +10,7 @@ Jedno źródło zasad pisania tekstów w grze i łańcucha zdarzeń fabuły. Pro
 5. Odpowiedzi gracza brzmią jak postać, która mówi (w prologu Dobromir albo Zbyszko). Koszt i nagroda tylko w dopisku pod przyciskiem.
 6. Imiona, miejsca i przebieg walk się nie zmieniają. Zmienia się to, co ludzie mówią, i drobne fakty, które łatają dziury.
 
-## Prolog: co z czego wynika (v93.1)
+## Prolog: co z czego wynika (v95.1)
 Tło: Dobromir przezimował kiedyś w Brzezinie z Wiesławą z łaźni. Kowal Gniewosz napisał mu, że ma tam córkę; Dobromir nie odpisał. Stary, spisał w księdze imiona dzieci i jedzie je przeprosić. Wstydzi się, więc Zbyszkowi mówi tylko o „starym długu”. Banda Brunona ograbiła kościół w Brzezinie z kielicha, siedzi w lesie na wschód od wsi i łupi trakt na zachodzie.
 
 1. Droga: Zbyszko pyta o cel, Dobromir zbywa („stary dług”) i sprawdza nauki (dwie lekcje). Każe pilnować jucznego, bo wiezie wszystkie zapasy (zapowiedź kroku 7).
@@ -27,5 +27,5 @@ Tło: Dobromir przezimował kiedyś w Brzezinie z Wiesławą z łaźni. Kowal Gn
 12. Wojciech w Brzezinie widzi Zbyszka samego na koniu pana i sam się domyśla.
 
 ## Stan prac
-- v93.1: prolog przepisany (`story.js`, `samouczek-v89.js`, `prolog-v60.js`, `mateusz-v48.js`).
+- v95.1: prolog przepisany (`story.js`, `samouczek-v89.js`, `prolog-v60.js`, `mateusz-v48.js`).
 - Dalej: wieś i zadania NPC; potem opisy przedmiotów i dziennik. Teksty zaakceptowane 9.12 (rodzina, romans, przysługi; `UWAGI-TEKST.md`) tylko korekta językowa.

@@ -275,6 +275,6 @@ const Statusy91 = (() => {
   }
 
   console.log('[statusy-v91] załadowany — Krwawienie i Brak równowagi.');
-  return { lista, aktywny, naloz, skutek, ZRODLA, KREW_HP, KREW_RUNDY };
+  return { lista, aktywny, zostalo, naloz, skutek, ZRODLA, KREW_HP, KREW_RUNDY };
 })();
 window.Statusy91 = Statusy91;
