@@ -58,7 +58,7 @@
       const mam = I.countFood('fruit');
       return [
         { text: 'Sprawcy nie wydam, ale mam dla ciebie jagody.', meta: 'Oddasz: owoce ' + Math.min(mam, JAGODY) + '/' + JAGODY + '. Rosną na krzakach w lesie i na łąkach.', disabled: mam < JAGODY, fn: () => jagody(n) },
-        ...(stan() === 'wybor' ? [{ text: 'To Zosia wzięła barwnik.', meta: 'Zosia Ci tego nie zapomni.', fn: () => donos(n) }] : []),
+        ...(stan() === 'wybor' ? [{ text: 'To Zosia wzięła barwnik.', meta: 'Zosia ci tego nie zapomni.', fn: () => donos(n) }] : []),
       ];
     },
   });

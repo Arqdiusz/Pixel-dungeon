@@ -79,7 +79,7 @@
     M.etap('sznur79', 'raport');
     const o = M.okno(n);
     for (const [kto, t] of kwestie) o[kto](t);
-    if (los !== 'praca') o.p(los === 'wydana' ? 'Mila idzie przed Tobą z tobołkiem bielizny w rękach.' : 'Mila zostawia tobołek przy sznurze i znika w ciemności.');
+    if (los !== 'praca') o.p(los === 'wydana' ? 'Mila idzie przed tobą z tobołkiem bielizny w rękach.' : 'Mila zostawia tobołek przy sznurze i znika w ciemności.');
     o.koniec();
   }
   function przySznurze(n) {

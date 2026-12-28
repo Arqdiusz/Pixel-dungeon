@@ -90,16 +90,16 @@ ${pkt ? `<p class="ok-zy">${fighting() ? 'Punkt rozdasz po walce.' : wybor ? zys
 <li><b>Ruch w walce:</b> 2 pola na turę w siodle.</li>
 <li><b>Szarża:</b> na razie niedostępna, nauczy jej stajenny w zamku.</li>
 <li><b>Obrona w siodle:</b> energii konia nie rusza. Twoja stamina po turze rośnie jak przy obronie pieszo.</li>
-<li><b>Bez energii:</b> koń nie poniesie Cię dalej. Zsiądź i idź pieszo, nakarm go albo rozbij obóz.</li>
+<li><b>Bez energii:</b> koń nie poniesie cię dalej. Zsiądź i idź pieszo, nakarm go albo rozbij obóz.</li>
 <li><b>Karmienie:</b> owoce +${Chaber69.POKARM.fruit.razem}, warzywa +${Chaber69.POKARM.veggie.razem}, owies +${Chaber69.POKARM.owies.razem} energii od razu, poza walką.</li>
-<li><b>Za Tobą:</b> po zsiadaniu koń idzie za Tobą. „Zostań” każe mu czekać, a gwizd przywołuje go zawsze, także zmęczonego.</li>
-<li><b>Juki:</b> ${I.JUKI_SLOTS} miejsc przy siodle, także na broń. Sięgasz do nich, gdy Chaber stoi najwyżej 3 pola od Ciebie albo z siodła. W walce tylko z siodła, za turę.</li></ul>`;
+<li><b>Za tobą:</b> po zsiadaniu koń idzie za tobą. „Zostań” każe mu czekać, a gwizd przywołuje go zawsze, także zmęczonego.</li>
+<li><b>Juki:</b> ${I.JUKI_SLOTS} miejsc przy siodle, także na broń. Sięgasz do nich, gdy Chaber stoi najwyżej 3 pola od ciebie albo z siodła. W walce tylko z siodła, za turę.</li></ul>`;
   const zajete = () => `${I.jukiUsed()} / ${I.JUKI_SLOTS}`;
 
   function chaber(d) {
     const h = S.p.horse, kc = Konie.cechy(h), near = I.horseNear(), k = Chaber69.stan(), jadlo = Chaber69.pokarmy();
     const wDrodze = 0, powod = (jadlo.find(p => p.masz && p.nie) || {}).nie;
-    d.insertAdjacentHTML('beforeend', `<div class="ok-ko">${C.svgFor('chaber', 'full')}<div class="ok-im"><h3>${esc(h.name || 'Chaber')}</h3>${Konie.tag(h)}<small>${mounted() ? 'W siodle' : !near ? 'Daleko' : h.zostan ? 'Stoi obok' : 'Idzie za Tobą'}</small></div></div>
+    d.insertAdjacentHTML('beforeend', `<div class="ok-ko">${C.svgFor('chaber', 'full')}<div class="ok-im"><h3>${esc(h.name || 'Chaber')}</h3>${Konie.tag(h)}<small>${mounted() ? 'W siodle' : !near ? 'Daleko' : h.zostan ? 'Stoi obok' : 'Idzie za tobą'}</small></div></div>
 <section class="ok-poz">${tabliczka(h.level)}
 ${h.level >= kc.poziomMax ? '<p class="ok-ro">Najwyższy poziom</p>' : `<p class="ok-ro" aria-label="Trafione ciosy z siodła do następnego poziomu: ${h.wprawa88 || 0} z ${Konie.TRAFIEN}">Do następnego: trafione ciosy z siodła ${Array.from({ length: Konie.TRAFIEN }, (_, i) => `<i class="${i < (h.wprawa88 || 0) ? 'on' : ''}"></i>`).join('')}</p>`}
 <div class="ok-pas">${pasek('Energia', h.power, h.maxPower, '--horse', wDrodze)}</div>

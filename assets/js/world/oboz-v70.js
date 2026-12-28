@@ -183,7 +183,7 @@
       <section><header><h3>Weźmiesz na drogę</h3></header><div class="dania">${KARTA.filter((k) => !M.R[k].camp).map(kafel).join('')}</div></section>
       <section><header><h3>${r.name}</h3><span>${id === 'strawa' ? '3 dowolne składniki' : 'masz / potrzeba'}</span></header>${uwagi.map((x) => `<p class="opis">${esc(x)}</p>`).join('')}<div class="skls">${skl}</div>
       ${max > 1 ? `<div class="ilosc"><span>Ile porcji?</span><button class="zw" data-ile="-1" aria-label="mniej" ${n <= 1 ? 'disabled' : ''}>−</button><b>${n}</b><button class="zw" data-ile="1" aria-label="więcej" ${n >= max ? 'disabled' : ''}>+</button></div>` : ''}</section>
-      ${S.map === 'village' ? `<p class="mala">Nie chce Ci się gotować? W karczmie Bogdan poda miskę strawy za ${monet(M.MISKA).replace('moneta', 'monetę')}.</p>` : ''}`;
+      ${S.map === 'village' ? `<p class="mala">Nie chce ci się gotować? W karczmie Bogdan poda miskę strawy za ${monet(M.MISKA).replace('moneta', 'monetę')}.</p>` : ''}`;
   }
   function stopkaKuchni() {
     const id = wybrane(), r = M.R[id], nie = przeszkoda() || M.cookWhy(id), n = ilePorcji(id), p = porcje(id), hp = M.leczy(id);
@@ -325,7 +325,7 @@
     const zysk = (n, v) => `<div><b class="${v > 0 ? 'dobrze' : v < 0 ? 'zle' : ''}">${v > 0 ? '+' : ''}${Math.round(v)}</b><small>${n}</small></div>`;
     const w = (x, y) => `<li><span>${x}</span><span>${y}</span></li>`;
     d.innerHTML = `<div class="ob70 koniec70"><div class="scena">${scena(b.min)}</div>
-      <p>${TRYBY[k]}, ${h} godz. Wstajesz o ${zegar(b.min)} (${phaseAt(b.min).toLowerCase()}). Nikt Cię nie niepokoił.</p>
+      <p>${TRYBY[k]}, ${h} godz. Wstajesz o ${zegar(b.min)} (${phaseAt(b.min).toLowerCase()}). Nikt cię nie niepokoił.</p>
       <div class="zyski">${zysk('życie', b.hp - a.hp)}${zysk('STA', b.sta - a.sta)}${total('power', S.p) > 0 ? zysk('moc', b.power - a.power) : ''}${zysk('Chaber', b.chaber - a.chaber)}</div>
       <ul class="lista">${b.lyki == null ? '' : w('Flaszki', l > 0 ? `+${l} ${odm(l, ['łyk', 'łyki', 'łyków'])}, razem ${b.lyki}` : `bez zmian, razem ${b.lyki}`)}${w('Bonus z posiłku', r ? `${r.name}, jeszcze ${M.hoursLeft()} godz.` : 'brak')}${m.sat ? w('Sytość', `${m.sat} z 5${m.sat >= 3 ? ', <b class="zle">przejedzenie</b>' : ''}`) : ''}</ul>
       <button class="gl p">Ruszaj w drogę</button></div>`;

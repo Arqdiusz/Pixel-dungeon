@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v95.1)
+## Status (v95.2)
+v95.2: korekta dialogów wsi i dziennika (zgodność z nowym prologiem, „ci/cię/twój” małą literą w całej grze).
 v95.1 (`story.js`, `samouczek-v89.js`, `prolog-v60.js`, `mateusz-v48.js`): prolog napisany od nowa według `design/TEKSTY.md` (ciąg przyczyn i skutków, pełne zdania, „panie” + „wy”). Do zrobienia: teksty wsi i zadań NPC, potem opisy przedmiotów i dziennik.
 v95.0 (`umiejetnosci-v95.js`, `bieglosc-v95.js`, projekt `design/UMIEJETNOSCI.md`): zakładka Umiejętności (Zbieractwo, Polowanie, Gotowanie, ataki, Nauki Dobromira) i biegłość pięciu rodzin broni z ripostą na 5. poziomie.
 v94.0 (`naglowek-v94.js`, `okno-gry-v76.js`): zwarty nagłówek (portret, imię, poziom, miejsce i czas, złe stany jako ikonki, cztery paski w jednym rzędzie) i stałe pole kroniki nad belką zamiast dymków na planszy; podpowiedź samouczka w tym samym polu. Okno gry w pionie 492 px zamiast 469.
@@ -92,7 +93,7 @@ Działa: prolog z samouczkiem, walka turowa, ekwipunek z jukami i materiałami, 
 
 Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/POMYSLY.md`.
 
-**Teksty (`design/TEKSTY.md`):** prolog gotowy (v95.1). Następnie dialogi wsi i zadań NPC, potem opisy przedmiotów i dziennik; teksty rodziny, romansu i przysług tylko korekta.
+**Teksty (`design/TEKSTY.md`):** prolog gotowy (v95.1), wieś i dziennik po korekcie (v95.2). Następnie opisy przedmiotów, kronika i podpowiedzi; teksty rodziny, romansu i przysług tylko korekta.
 
 **Do oceny przez Arka (na telefonie)**
 - Umiejętności i biegłość broni (v95.0): czy zakładka jest czytelna i czy poziomy broni rosną w dobrym tempie (progi i limit na walkę w `bieglosc-v95.js`).

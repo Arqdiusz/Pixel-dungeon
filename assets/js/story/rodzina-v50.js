@@ -278,7 +278,7 @@
 
   // Zbroja dopasowana: jak oryginał, bez kary za rozmiar (regeneracja −1 znika, Siła 6 zamiast 7). Liczby tymczasowe.
   Object.assign(Items40.UNIQ, { napiersnik: { slot: 'armor', draw: 'plate', name: 'Zbroja dopasowana', weight: 'Ciężka', stats: { hp: 12, parry: 2 }, lvl: 5, str: 6, src: 'Zbroja Pana Dobromira, przekuta przez Gniewosza',
-    desc: 'Kolczuga i tunika mistrza, przerobione na Twoje ramiona. Z tyłu został ślad po młocie Brunona.' } });
+    desc: 'Kolczuga i tunika mistrza, przerobione na twoje ramiona. Z tyłu został ślad po młocie Brunona.' } });
 
   /* ── 4a. Mateusz odczytuje imiona ──────────────────────────────── */
   const _priest = priestDialog;
@@ -349,7 +349,7 @@
     const koniec = (zz, t, przepis) => () => {
       const r = R(); if (r.jagnaWpis) return;
       r.jagnaWpis = 1; zaz(r, zz);
-      if (przepis) { r.przepis = 1; addTime(60); S.p.bag.push({ kind: 'quest', questId: 'wpis48', name: 'Przepisany wpis', rarity: 1, quest: true, desc: 'Wpis Dobromira o Bognie i Wiesławie, przepisany Twoją ręką dla Jagny.' }); log('Przepisujesz wpis z księgi. Zajmuje Ci to godzinę.', 'heal'); }
+      if (przepis) { r.przepis = 1; addTime(60); S.p.bag.push({ kind: 'quest', questId: 'wpis48', name: 'Przepisany wpis', rarity: 1, quest: true, desc: 'Wpis Dobromira o Bognie i Wiesławie, przepisany twoją ręką dla Jagny.' }); log('Przepisujesz wpis z księgi. Zajmuje ci to godzinę.', 'heal'); }
       wpis('Księga i listy: Jagna usłyszała wpis o swojej babce. Ostatnie słowa Dobromira dotyczyły przeprosin.');
       save();
       const d2 = open(N.jagna); s(d2, 'jagna', t); fin();
@@ -448,7 +448,7 @@
       r.bognaDolozyla = 1; r.zaufanieBogny += 1; S.p.gold += DOLOZY; save();
       log('Bogna dokłada się do przekucia zbroi: +' + DOLOZY + ' monet.', 'heal');
       s(d, 'bogna', 'Mój ojciec nie zostawił mi nic poza imieniem i tym, co mam w sercu. Ale zbroję mu przekują.');
-      para(d, 'Bogna wyjmuje z fartucha mieszek i, odliczając monety, nie patrzy Ci w oczy.');
+      para(d, 'Bogna wyjmuje z fartucha mieszek i, odliczając monety, nie patrzy ci w oczy.');
       s(d, 'bogna', 'Masz piętnaście monet. Nie mów nikomu, że to ode mnie.');
     } else {
       if (!r.bognaOdmowila) { r.bognaOdmowila = 1; wpis('Zbroja po dziadku: Bogna nie chce się dokładać. Być może zmieni zdanie, gdy ją lepiej poznasz.'); save(); }
@@ -465,7 +465,7 @@
     const it = Items40.makeUnique('napiersnik');
     if (at[0] === 'eq') S.p.eq.armor = it; else S.p[at[0]][at[1]] = it;
     addTime(360); Zadania.slawa(3, 'Gniewosz przekuł zbroję Dobromira');
-    wpis('Zbroja po dziadku: zbroja Dobromira została przekuta na Ciebie.'); save();
+    wpis('Zbroja po dziadku: zbroja Dobromira została przekuta na ciebie.'); save();
     const d = open(N.gniewosz);
     s(d, 'gniewosz', 'Dobrze. Siadaj, popatrz. To zajmie pół dnia.');
     para(d, 'Gniewosz rozgrzewa żar, a Ty patrzysz, jak stara zbroja zmienia kształt pod młotem.');
@@ -516,7 +516,7 @@
     const wyb = k => () => {
       const r = R(); if (r.grob) return;
       r.grob = k; r.grobDzien = dzien();
-      if (k === 'nikt') wpis('Grób: zdecydowałeś, że miejsce pochówku Dobromira zostanie Twoim sekretem.');
+      if (k === 'nikt') wpis('Grób: zdecydowałeś, że miejsce pochówku Dobromira zostanie twoim sekretem.');
       else wpis(k === 'bogna' ? 'Grób: postanowiłeś powiedzieć Bognie, gdzie leży jej ojciec.' : 'Grób: postanowiłeś powiedzieć o kopcu tylko Jagnie.');
       closeDialog(); done();
     };
@@ -612,7 +612,7 @@
   // Bieżące kroki po kroku 3 (wątki 4, 5 i 6 idą równolegle): lista tego, co jest do zrobienia.
   function dalejTekst(st) {
     const r = st.flags.rodz, o = [], q = st.quest || {};
-    if (!r.imiona) o.push(q.stage === 'completed' ? 'Poproś Mateusza, żeby pomógł Ci przeczytać księgę Dobromira.' : 'Dalszy ciąg po kielichu i nauce liter u Mateusza.');
+    if (!r.imiona) o.push(q.stage === 'completed' ? 'Poproś Mateusza, żeby pomógł ci przeczytać księgę Dobromira.' : 'Dalszy ciąg po kielichu i nauce liter u Mateusza.');
     else if (!r.wpisBogna) o.push('Przeczytaj w księdze wpis o Bognie (Ekwipunek, Księga).');
     else {
       if (!r.jagnaWpis) o.push('Jagna chce wiedzieć, czy w księdze jest coś o jej matce.');
@@ -620,7 +620,7 @@
     }
     if (r.krok >= 3) {
       if (r.zbroja === 1) o.push('Gniewosz przekuje zbroję: żelazo ' + Math.min(3, r.zelazo + Items40.countMat('zelazo', st.p)) + '/3 (kupiec Wojciech albo rozbiórka), skóry ' + Math.min(2, r.skory + Items40.countMat('skora', st.p)) + '/2 (Bartosz albo własne z polowań), 20 monet.');
-      else if (!r.zbroja) o.push('Gniewosz może przekuć na Ciebie zbroję Dobromira.');
+      else if (!r.zbroja) o.push('Gniewosz może przekuć na ciebie zbroję Dobromira.');
       if (!r.grob) o.push('Odwiedź kopiec Dobromira pod dębem przy trakcie (zachodni skraj wsi, wyjście „Trakt”).');
       else if (r.grob === 'bogna' && r.grobEtap < 2) o.push(r.grobEtap ? 'Porozmawiaj z Bogną przy łaźni.' : 'Powiedz Bognie, gdzie leży jej ojciec.');
       else if (r.grob === 'jagna' && !r.grobEtap) o.push('Powiedz Jagnie, gdzie leży jej dziadek.');
@@ -631,7 +631,7 @@
     tytul: 'Rodzina z łaźni', kto: 'Bogna, gospodyni łaźni', gdzie: 'Brzezina, łaźnia', slawa: 0, etap,
     etapy: {
       ksiega: { t: dalejTekst, znak: 'village' },
-      miecz: { t: 'Idź do Bogny do łaźni. Nie mów, że od Gniewosza, i nie zaczynaj od miecza.', wpis: 'Znajomy miecz: Gniewosz odesłał Cię do Bogny, szefowej łaźni.', znak: 'village' },
+      miecz: { t: 'Idź do Bogny do łaźni. Nie mów, że od Gniewosza, i nie zaczynaj od miecza.', wpis: 'Znajomy miecz: Gniewosz odesłał cię do Bogny, szefowej łaźni.', znak: 'village' },
       zadrzwi: { t: 'Porozmawiaj z Bogną jeszcze raz. Jagna radzi zacząć od ziół.', wpis: 'Wyrzucony za drzwi: Bogna nie chce słuchać o ojcu. Jagna radzi zacząć od ziół.', znak: 'village' },
       ziola: { t: 'Zdobądź po dwa pęki rumianku i szarotki. Marta, zielarka, nie sprzeda ich Bognie.', wpis: 'Zioła dla łaźni: przynieś Bognie po dwa pęki rumianku i szarotki. Marta jej nie sprzeda.', znak: 'village' },
       zbieranie: { t: 'Nazbieraj po dwa pęki rumianku i szarotki na łąkach na południe od wsi. Szarotka rośnie przy skałach.', wpis: 'Zioła dla łaźni: Marta powiedziała, gdzie rosną rumianek i szarotka. Nazbierasz je sam na łąkach.', znak: 'meadow' },
@@ -640,7 +640,7 @@
       pogodzone: { t: 'Zanieś zioła Bognie.', wpis: 'Zioła dla łaźni: Marta i Bogna wreszcie się dogadały. Zanieś zioła Bognie.', znak: 'village' },
       kupione: { t: 'Zanieś zioła Bognie.', wpis: 'Zioła dla łaźni: kupiłeś zioła od Marty. Zanieś je Bognie.', znak: 'village' },
       zebrane: { t: 'Zanieś zioła Bognie.', wpis: 'Zioła dla łaźni: masz po dwa pęki rumianku i szarotki. Zanieś je Bognie.', znak: 'village' },
-      wysluchala: { t: dalejTekst, znak: 'village', wpis: 'Zioła dla łaźni: Bogna zgodziła się Cię wysłuchać. Wróć z czymś więcej niż słowami.' }
+      wysluchala: { t: dalejTekst, znak: 'village', wpis: 'Zioła dla łaźni: Bogna zgodziła się cię wysłuchać. Wróć z czymś więcej niż słowami.' }
     }
   };
 

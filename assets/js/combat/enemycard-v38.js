@@ -51,19 +51,19 @@
   }
   function lvlBadge(e) {
     const [cls, name] = threat(e);
-    return `<span class="gcLvl ${cls} hasHelp" data-help="${'Poziom ' + e.level + ' — ' + name + '\nPorównanie z Twoim poziomem (' + (hero().level || 1) + ').\nZielony: łatwy (2+ poziomy niżej)\nŻółty: wyrównany\nCzerwony: groźny (2+ poziomy wyżej). Boss liczy się o poziom wyżej.'}">LVL${e.level}</span>`;
+    return `<span class="gcLvl ${cls} hasHelp" data-help="${'Poziom ' + e.level + ' — ' + name + '\nPorównanie z twoim poziomem (' + (hero().level || 1) + ').\nZielony: łatwy (2+ poziomy niżej)\nŻółty: wyrównany\nCzerwony: groźny (2+ poziomy wyżej). Boss liczy się o poziom wyżej.'}">LVL${e.level}</span>`;
   }
 
   function stateLine(e, t, a, observe) {
     if (observe) {
       const dist = Math.abs(e.x - a.x) + Math.abs(e.y - a.y);
-      if (visible(e, a)) return ['alert', 'Widzi Cię!', 'Za chwilę zacznie się walka.'];
+      if (visible(e, a)) return ['alert', 'Widzi cię!', 'Za chwilę zacznie się walka.'];
       if (behind(e, a)) return ['good', 'Stoisz za jego plecami.', 'Atak z zaskoczenia — szarża konna może go wyeliminować' + (e.boss ? ' (bossa tylko zrani).' : '.')];
-      return ['calm', 'Nie zauważył Cię.', 'Widzi na ' + fields(viewRange()) + ' przed sobą. Dzieli was ' + fields(dist) + '.'];
+      return ['calm', 'Nie zauważył cię.', 'Widzi na ' + fields(viewRange()) + ' przed sobą. Dzieli was ' + fields(dist) + '.'];
     }
     if (e.stagger > 0) return ['good', 'Brak równowagi.', 'Zachwiał się i pominie najbliższą odpowiedź.'];
     if (e.guard) return ['guard', 'Broni się.', 'Odpoczywał w poprzedniej turze — Twoje ciosy zadają 50% obrażeń.'];
-    if (e.sta < t.cost) return ['tired', 'Zmęczony.', 'W swojej turze odpocznie (+7 STA) i będzie się bronić — wtedy Twoje ciosy zadadzą 50%.'];
+    if (e.sta < t.cost) return ['tired', 'Zmęczony.', 'W swojej turze odpocznie (+7 STA) i będzie się bronić — wtedy twoje ciosy zadadzą 50%.'];
     const n = Math.floor(e.sta / t.cost);
     return ['calm', 'Gotowy do walki.', 'Stamina starcza na ' + n + ' ' + plural(n, 'atak', 'ataki', 'ataków') + '.'];
   }
@@ -86,9 +86,9 @@
       state: stateLine(e, t, a, observe),
       tiles: [
         { v: chance(a, e) + '%', label: 'TY → ON', tip: 'Twoja szansa trafienia\nZależy od różnicy poziomów: 90% przy równych, ±4 pkt za każdy poziom różnicy (od 65% do 98%).' },
-        { v: chance(e, a) + '%', label: 'ON → TY', tip: 'Jego szansa trafienia\nTa sama zasada co u Ciebie.\nObrona zmniejsza jego obrażenia o ' + zastaw(a) + '% i daje szansę na parowanie.' },
+        { v: chance(e, a) + '%', label: 'ON → TY', tip: 'Jego szansa trafienia\nTa sama zasada co u ciebie.\nObrona zmniejsza jego obrażenia o ' + zastaw(a) + '% i daje szansę na parowanie.' },
         { v: fields(t.range), label: 'ZASIĘG', tip: 'Zasięg\nNa ile pól po prostej sięga jego atak.\nOdejście z zasięgu prowokuje reakcję.' },
-        { v: Math.round((e.armor || 0) * 100) + '%', label: 'PANCERZ', tip: 'Pancerz\nO tyle procent zmniejsza obrażenia od Twoich ciosów.' }
+        { v: Math.round((e.armor || 0) * 100) + '%', label: 'PANCERZ', tip: 'Pancerz\nO tyle procent zmniejsza obrażenia od twoich ciosów.' }
       ],
       attacks: [
         { dot: 'normal', name: 'Zwykły atak', range: fields(t.range), cost: t.cost + ' STA', short: e.sta < t.cost, dmg: d.join('–'),

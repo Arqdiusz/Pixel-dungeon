@@ -47,7 +47,7 @@
     const d = open('Legowisko dzika'), umie = F.hs().learned;
     para(d, 'Połamane trzciny, zryta ziemia i zapach, od którego Chaber kręci nosem. W środku coś chrapie.');
     choices(d, [
-      { text: 'Strzel z łuku.', meta: umie ? 'Polowanie, ok. 1 godziny. Spudłujesz, to uskakuj.' : 'Nie umiesz jeszcze polować. Nauczy Cię Bartosz w lesie.', disabled: !umie, fn: () => { closeDialog(); F.Hunt.start(g); } },
+      { text: 'Strzel z łuku.', meta: umie ? 'Polowanie, ok. 1 godziny. Spudłujesz, to uskakuj.' : 'Nie umiesz jeszcze polować. Nauczy cię Bartosz w lesie.', disabled: !umie, fn: () => { closeDialog(); F.Hunt.start(g); } },
       { text: 'Wejdź w trzciny z bronią.', meta: 'Walka z dzikiem.', fn: () => {
         closeDialog();
         const m = map(), e = enemy('dzik72', DZIK, g.x, g.y, true);
@@ -111,10 +111,10 @@
   }
   const wezMieso = () => {
     const n = MIESO - I.addFood('meat', MIESO);
-    if (n) { map().drops.push({ x: hero().x, y: hero().y, item: I.foodItem('meat', n) }); log('Część mięsa się nie mieści i leży u Twoich stóp.', 'miss'); }
+    if (n) { map().drops.push({ x: hero().x, y: hero().y, item: I.foodItem('meat', n) }); log('Część mięsa się nie mieści i leży u twoich stóp.', 'miss'); }
   };
   const PODZIAL = {
-    ja: { glos: 'Twoje prawo. Dziękuję, nic więcej.', robi: () => { wezMieso(); Zadania.przydomek('chciwy'); } },
+    ja: { glos: 'Twoje prawo. Dziękuję i tyle.', robi: () => { wezMieso(); Zadania.przydomek('chciwy'); } },
     wies: { glos: 'Ho! Ludzie będą o tobie gadali przez tydzień. A warzywa masz u mnie za pół ceny.', robi: () => Zadania.przydomek('litosciwy') },
     radosz: { glos: 'Żołnierzowi? Niech mu będzie. Tylko niech pilnuje traktu, a nie śpi.', robi: wezMieso },
   };
@@ -123,7 +123,7 @@
     S.flags.dzik72 = 'koniec';
     PODZIAL[k].robi();
     I.addMat('skora', SKORY);
-    log('Stach oddaje Ci skóry z dzika: ' + SKORY + '.', 'heal');
+    log('Stach oddaje ci skóry z dzika: ' + SKORY + '.', 'heal');
     Zadania.sync(S);
     save();
     const d = open(n.name);
@@ -197,7 +197,7 @@
   /* ── Dziennik, EXP, znacznik nad głową ─────────────────────────── */
   const WPIS = {
     ja: 'Zatrzymałeś mięso z dzika. Stach jest wdzięczny, choć chłodno.',
-    wies: 'Podzieliłeś mięso z dzika ze wsią. Ludzie mówią o Tobie dobrze.',
+    wies: 'Podzieliłeś mięso z dzika ze wsią. Ludzie mówią o tobie dobrze.',
     radosz: 'Wziąłeś mięso z dzika na gulasz dla Radosza.',
   };
   Zadania.DEF.dzik72 = {

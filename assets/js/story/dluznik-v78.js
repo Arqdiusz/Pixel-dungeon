@@ -23,7 +23,7 @@
       { text: 'Pójdę.', fn: () => {
         M.etap('dluznik78', 'jakub');
         const d = M.okno(n);
-        d.m('Tylko mi nie podpalcie wsi. Karczma jest z drewna.');
+        d.m('Tylko mi wsi nie podpal. Karczma jest z drewna.');
         d.koniec();
       } },
       { text: 'To nie moja sprawa.', fn: () => Materialy66.wroc(n) },
@@ -91,7 +91,7 @@
     if (e.id === WROG && stan() === 'jakub') {
       S.flags.jakub78 = 'sila';
       Zadania.przydomek('srogi');
-      log('Jakub siada na ziemi i rzuca Ci pod nogi sakiewkę: „Bierz. I nie pokazuj mi się więcej”.', 'scene');
+      log('Jakub siada na ziemi i rzuca ci pod nogi sakiewkę: „Bierz. I nie pokazuj mi się więcej”.', 'scene');
       M.daj('dlug78', 'Sakiewka Jakuba', 'Trzydzieści monet, które Jakub winien jest Bogdanowi. Policzone dwa razy.');
       M.etap('dluznik78', 'oddaj');
     }
@@ -127,7 +127,7 @@
       jakub: { t: 'Pogadaj z Jakubem Bednarzem o długu. Możesz odebrać go siłą albo znaleźć mu robotę: w młynie lub przy wozie kupca.', wpis: 'Jakub Bednarz winien jest karczmarzowi trzydzieści monet.', znak: 'village' },
       oddaj: { t: 'Zanieś Bogdanowi sakiewkę z pieniędzmi.', wpis: 'Odebrałeś dług siłą.', znak: 'village' },
       raty: { t: (st) => 'Jakub ma robotę. ' + (Math.floor(st.minutes / 1440) < st.misje78.ratyDzien + DNI ? 'Za trzy dni od umowy zapłaci pierwszą ratę.' : 'Zajrzyj do Bogdana i spytaj o ratę.'), wpis: 'Znalazłeś Jakubowi robotę. Odda dług w ratach.', znak: 'village' },
-      koniec: { t: (st) => (st.flags.jakub78 === 'sila' ? 'Dług odebrany siłą. Jakub już się do Ciebie nie odezwie.' : 'Jakub pracuje i spłaca dług.'), wpis: 'Bogdan jest zadowolony.', koniec: true },
+      koniec: { t: (st) => (st.flags.jakub78 === 'sila' ? 'Dług odebrany siłą. Jakub już się do ciebie nie odezwie.' : 'Jakub pracuje i spłaca dług.'), wpis: 'Bogdan jest zadowolony.', koniec: true },
     },
   };
   Exp67.KAMIENIE.push(['dluznik78', 30, 'dłużnik Bogdana', (st) => st.flags.dluznik78 === 'koniec']);

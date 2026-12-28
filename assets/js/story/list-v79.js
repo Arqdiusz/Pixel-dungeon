@@ -15,7 +15,7 @@
     const o = M.okno(n);
     o.m('Muszę posłać meldunek do zamku. O maruderach, o Basiorze, o tym, że Brunona już nie ma. Niech wiedzą, że trakt znowu żyje.');
     o.m('Tylko że wieży nie zostawię. Zaniesiesz? Strażnik przy bramie wie, komu to dać.');
-    o.m('Musi tam być przed jutrzejszym wieczorem, bo jutro rano rusza stąd wóz kupca. Oni mi wszystko wygadają po drodze, a w zamku lubią, jak meldunek jest pierwszy.');
+    o.m('Musi tam być przed jutrzejszym wieczorem, bo jutro rano rusza stąd wóz kupca. Kupcy wszystko wygadają po drodze, a w zamku lubią, jak mój meldunek przychodzi pierwszy.');
     o.wybor([
       { text: 'Zaniosę.', meta: 'Trakt zamkowy prowadzi z Brzeziny na północ. Na oddanie masz dobę.', fn: () => {
         M.dane().listDo = S.minutes + DOBA;

@@ -19,7 +19,7 @@
   const KUPCY = {
     gerard68: {
       imie: 'Gerard, sukiennik', type: 9, dopelniacz: 'Gerarda',
-      prosba: ['Dzień dobry. Wiozę sukno do zamku, cały wóz.', 'Straży nie mam ani jednej. Na trakcie za wsią widziano ludzi z nożami, a ja mam tylko łokieć do mierzenia.'],
+      prosba: ['Szczęść Boże. Wiozę sukno do zamku, cały wóz.', 'Straży nie mam ani jednej. Na trakcie za wsią widziano ludzi z nożami, a ja mam tylko łokieć do mierzenia.'],
       brama: 'Sukno całe i suche. Dawno tak spokojnie nie jechałem.', obrany: 'Wyszli zza drzew, kiedy byłeś już daleko. Pół wozu wzięli.',
       pelna: () => [mat('plotno', 4), razem(mat('skora', 2), mat('mosiadz', 1)), monety(18)],
       polowa: () => [mat('plotno', 2), razem(mat('skora', 1), mat('mosiadz', 1)), monety(9)],

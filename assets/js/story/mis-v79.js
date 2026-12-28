@@ -58,7 +58,7 @@
     M.zabierz('skora79');
     o.ja('Owce kradło dwóch kłusowników z Kruczego Jaru. Mieli obóz w lesie. To jest skóra z piętnem Siemka.');
     o.m('Wiedziałem. Pokażę ją we wsi, to przestaną gadać o niedźwiedziu.');
-    o.m('Tylko że ludzie się już napalili na jego skórę, a i mnie by się przydała. Gawrę ma na północnym wschodzie, za strumieniem.');
+    o.m('Tylko że ludzie już ostrzą sobie zęby na jego skórę, a i mnie by się przydała. Gawrę ma na północnym wschodzie, za strumieniem.');
     o.m('Możemy go ubić razem. Albo zostawić. On nikogo nie zaczepia, jak go nikt nie goni. Wtedy odprowadzę go dalej w puszczę i tu się więcej nie pokaże.');
     o.wybor([
       { text: 'Ubijmy go. Skóry się przydadzą.', meta: 'Walka z niedźwiedziem. Łup: skóra ×3.', fn: () => {
@@ -118,8 +118,8 @@
       owca: { t: 'Obejrzyj z Siemkiem miejsce, gdzie zginęła owca.', wpis: 'Siemkowi znowu zginęła owca. Wieś obwinia niedźwiedzia, a Bartosz w to nie wierzy.', znak: 'meadow' },
       oboz: { t: 'Idź po śladach do obozu złodziei w lesie.', wpis: 'Ślady przy owcy zostawili ludzie w podkutych butach.', znak: 'forest', cel: OBOZ },
       raport: { t: 'Pokaż Bartoszowi owczą skórę z piętnem.', wpis: 'Owce kradli dwaj kłusownicy z Kruczego Jaru.', znak: 'forest' },
-      gawra: { t: 'Ubij niedźwiedzia w gawrze na północnym wschodzie lasu.', wpis: 'Bartosz zgodził się zapolować z Tobą na niedźwiedzia.', znak: 'forest', cel: GAWRA },
-      koniec: { t: (st) => (st.flags.misLos79 === 'spokoj' ? 'Niedźwiedź odszedł z lasu żywy.' : 'Niedźwiedź nie żyje. Jego skóry są Twoje.'), wpis: 'Wieś wie już, kto kradł owce.', koniec: true },
+      gawra: { t: 'Ubij niedźwiedzia w gawrze na północnym wschodzie lasu.', wpis: 'Bartosz zgodził się zapolować z tobą na niedźwiedzia.', znak: 'forest', cel: GAWRA },
+      koniec: { t: (st) => (st.flags.misLos79 === 'spokoj' ? 'Niedźwiedź odszedł z lasu żywy.' : 'Niedźwiedź nie żyje. Jego skóry są twoje.'), wpis: 'Wieś wie już, kto kradł owce.', koniec: true },
     },
   };
   Exp67.KAMIENIE.push(['mis79', 60, 'niedźwiedź nie winien', (st) => st.flags.mis79 === 'koniec']);

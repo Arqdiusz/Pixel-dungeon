@@ -60,7 +60,7 @@
   const WOJTEK = 'c2';
   const jablka = () => {
     const n = 3 - I.addFood('fruit', 3);
-    if (n) { map().drops.push({ x: hero().x, y: hero().y, item: I.foodItem('fruit', n) }); log('Brak miejsca na owoce, część leży u Twoich stóp.', 'miss'); }
+    if (n) { map().drops.push({ x: hero().x, y: hero().y, item: I.foodItem('fruit', n) }); log('Brak miejsca na owoce, część leży u twoich stóp.', 'miss'); }
   };
   function rozmowa(n) {
     const m = (t) => say(d, n.name, n.type, t), ja = (t) => say(d, 'Giermek', -1, t);
@@ -96,7 +96,7 @@
     tytul: 'Koń to nie wóz', kto: 'Wojtek, stajenny', gdzie: 'Brzezina', slawa: 0,
     etap: (st) => (st.flags && st.flags.kon69) || null,
     etapy: {
-      karm: { t: 'Nakarm Chabra. Stań obok niego i wybierz owoce w Ekwipunku albo wróć do Wojtka.', wpis: 'Wojtek mówi, że Chaber jest za chudy. Dał Ci trzy jabłka.', znak: 'village' },
+      karm: { t: 'Nakarm Chabra. Stań obok niego i wybierz owoce w Ekwipunku albo wróć do Wojtka.', wpis: 'Wojtek mówi, że Chaber jest za chudy. Dał ci trzy jabłka.', znak: 'village' },
       koniec: { t: 'Chaber nakarmiony.', wpis: 'Nakarmiłeś Chabra. Owoce, warzywa i owies od razu dodają mu sił.', koniec: true },
     },
   };

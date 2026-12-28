@@ -99,7 +99,7 @@
     dismountFree();
     postawObok();
     S.p.horse.zostan = false;
-    log((S.p.horse.name || 'Koń') + ' nie ma już sił. Zsiadasz, a on zostaje przy Tobie.', 'enemy');
+    log((S.p.horse.name || 'Koń') + ' nie ma już sił. Zsiadasz, a on zostaje przy tobie.', 'enemy');
   }
   function flee(reason) {
     const a = hero(),
@@ -256,7 +256,7 @@
               ? cfg.knockWolf
               : cfg.knockNormal;
       if (reaction) chance = Math.floor(chance / 2);
-      if (rng(1, 100) <= chance) flee(TYPES[e.type].name + ' strąca Cię z siodła!');
+      if (rng(1, 100) <= chance) flee(TYPES[e.type].name + ' strąca cię z siodła!');
     }
     frame.after = snapshot();
   };
@@ -358,7 +358,7 @@
           y = a.y + dy;
         if (heroBlocked(x, y)) break;
         if (riding && h.power <= 0) {
-          log('Chaber nie ma sił, żeby nieść Cię dalej. Zsiądź i idź pieszo, nakarm go albo rozbij obóz.');
+          log('Chaber nie ma sił, żeby nieść cię dalej. Zsiądź i idź pieszo, nakarm go albo rozbij obóz.');
           calm();
           break;
         }
@@ -439,7 +439,7 @@
     }
     history.push(before);
     history = history.slice(-5);
-    log('Gwiżdżesz. ' + (h.name || 'Koń') + ' przybiega do Ciebie.');
+    log('Gwiżdżesz. ' + (h.name || 'Koń') + ' przybiega do ciebie.');
     render();
     save();
   }
@@ -447,7 +447,7 @@
   function zostan() {
     if (!canAct() || tutorialLock() || fighting() || mounted() || asMaster()) return;
     S.p.horse.zostan = true;
-    log((S.p.horse.name || 'Koń') + ' zostaje tutaj. Zagwiżdż, gdy będzie Ci potrzebny.');
+    log((S.p.horse.name || 'Koń') + ' zostaje tutaj. Zagwiżdż, gdy będzie ci potrzebny.');
     render();
     save();
   }
@@ -457,7 +457,7 @@
     if (!fighting() && !mounted()) {
       const h = S.p.horse;
       if (!Items40.horseNear()) log('Chaber jest daleko. Zagwiżdż na niego [H].');
-      else if (h.power <= 0) log('Chaber nie ma sił, żeby Cię nieść. Nakarm go albo rozbij obóz.');
+      else if (h.power <= 0) log('Chaber nie ma sił, żeby cię nieść. Nakarm go albo rozbij obóz.');
       else {
         const before = clone(S);
             h.fled = false;
@@ -519,7 +519,7 @@
     calm();
     history.push(before);
     history = history.slice(-5);
-    log('Zsiadasz. Chaber idzie za Tobą.');
+    log('Zsiadasz. Chaber idzie za tobą.');
     render();
     save();
   };
@@ -545,7 +545,7 @@
   wh.textContent = 'GWIZD';
   wh.onclick = whistle;
   wh.dataset.help =
-    'Zagwiżdż [H]\nChaber przybiega do Ciebie, także zmęczony. Poza walką.';
+    'Zagwiżdż [H]\nChaber przybiega do ciebie, także zmęczony. Poza walką.';
   wh.setAttribute('aria-label', 'Gwizdnij po konia [H]');
   $('toolRow').append(wh);
   for (const b of $('toolRow').querySelectorAll('button')) {
@@ -599,13 +599,13 @@
   HELP.controls[1] =
     'WASD/strzałki: 1 pole. G: galop do 2 pól za minutę. H: zagwiżdż na konia poza walką. R: wsiądź / zsiądź. 1: atak, 2: ciężki pieszo (szarża zablokowana), 3: specjalny pieszo. E: obrona/obóz. Z: cofnij. Konno: 2 ruchy + akcja, pieszo: 1 ruch + akcja. Nie musisz zużywać wszystkich ruchów.';
   HELP.mounted[1] =
-    'Spokojna jazda: 1 pole/1 minuta, +1 STA co 2 pola. Galop: 2 pola/1 minuta, bez STA. Chaber traci 1 energii co 20 przejechanych pól. Bez energii nie poniesie Cię dalej: zsiądź i idź pieszo, nakarm go (owoce, warzywa, owies od razu dodają energii) albo rozbij obóz. Po zsiadaniu koń idzie za Tobą; „Zostań” każe mu czekać, a gwizd [H] przywołuje go zawsze.\nWalka: 2 ruchy + akcja. Cios z siodła kosztuje 8 STA i porcję energii konia (bojowy 12, zwykły 10, wytrwały 16), więc wypoczęty koń starcza na 2 ciosy. Co 5 trafionych ciosów koń awansuje: +5 maks. energii. Tura i obrona w siodle nie zużywają energii. Włócznicy najłatwiej strącają; strącony koń ucieka do końca walki. Przy zerze energii zsiadasz sam. Wsiadanie nie resetuje budżetu ruchu.';
+    'Spokojna jazda: 1 pole/1 minuta, +1 STA co 2 pola. Galop: 2 pola/1 minuta, bez STA. Chaber traci 1 energii co 20 przejechanych pól. Bez energii nie poniesie cię dalej: zsiądź i idź pieszo, nakarm go (owoce, warzywa, owies od razu dodają energii) albo rozbij obóz. Po zsiadaniu koń idzie za tobą; „Zostań” każe mu czekać, a gwizd [H] przywołuje go zawsze.\nWalka: 2 ruchy + akcja. Cios z siodła kosztuje 8 STA i porcję energii konia (bojowy 12, zwykły 10, wytrwały 16), więc wypoczęty koń starcza na 2 ciosy. Co 5 trafionych ciosów koń awansuje: +5 maks. energii. Tura i obrona w siodle nie zużywają energii. Włócznicy najłatwiej strącają; strącony koń ucieka do końca walki. Przy zerze energii zsiadasz sam. Wsiadanie nie resetuje budżetu ruchu.';
   HELP.charge[1] =
     'Szarża wyłączona. Naukę u stajennego w zamku i zadanie z nią związane dodamy później. Galop ma na razie 2 pola; kolejne poziomy szkolenia dopiero później.';
   HELP.time[1] =
     'Pieszo: 1 pole = 1 minuta. Spokojnie konno: 1 pole = 1 minuta. Galop: do 2 pól = 1 minuta. Bez sekund i dziesiętnych części energii. Stanie i czytanie dialogów nie przesuwają zegara.';
   HELP.parry[1] =
-    'Obrona: wrogowie zadają Ci o 50% mniej obrażeń i możesz parować. Po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), a po udanym parowaniu 2× (co najmniej 5).\nSzansa na parowanie to 10% i 3% za punkt Koncentracji (na początku 22%) oraz premie z przedmiotów, razem najwyżej 60%. Udane parowanie zeruje cios i wzmacnia następny zwykły atak o 20% i 2% za punkt Koncentracji. Reakcji wroga nie sparujesz.\nUnik, 1% za punkt Koncentracji, działa też bez obrony (najwyżej 15%; kolczuga go zmniejsza, w płycie go nie ma).';
+    'Obrona: wrogowie zadają ci o 50% mniej obrażeń i możesz parować. Po turze odzyskujesz 1,5× regeneracji STA (co najmniej 4), a po udanym parowaniu 2× (co najmniej 5).\nSzansa na parowanie to 10% i 3% za punkt Koncentracji (na początku 22%) oraz premie z przedmiotów, razem najwyżej 60%. Udane parowanie zeruje cios i wzmacnia następny zwykły atak o 20% i 2% za punkt Koncentracji. Reakcji wroga nie sparujesz.\nUnik, 1% za punkt Koncentracji, działa też bez obrony (najwyżej 15%; kolczuga go zmniejsza, w płycie go nie ma).';
   document.addEventListener('keydown', (e) => {
     if (
       e.repeat ||

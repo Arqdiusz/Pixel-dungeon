@@ -96,7 +96,7 @@
     row(d, [[1, '1 wróg'], [3, '3 wrogów'], [5, '5 wrogów']], opt.count, v => opt.count = v);
     row(d, MODES, opt.mode, v => opt.mode = v);
     const L = Math.max(1, (a.level || 1) + opt.level);
-    para(d, 'Poziom wroga: LVL' + L + '. Statystyki skalowane o 20% na każdy poziom ponad poziom bazowy typu. „Uśpiony” stoi 5–6 pól dalej, plecami do Ciebie — do testów podglądu i zaskoczenia.', 'fine');
+    para(d, 'Poziom wroga: LVL' + L + '. Statystyki skalowane o 20% na każdy poziom ponad poziom bazowy typu. „Uśpiony” stoi 5–6 pól dalej, plecami do ciebie — do testów podglądu i zaskoczenia.', 'fine');
     btn(d, '▶ Generuj', spawn).classList.add('devGo');
     d.append(Object.assign(document.createElement('h3'), { textContent: 'Narzędzia' }));
     const r = document.createElement('div'); r.className = 'devRow';

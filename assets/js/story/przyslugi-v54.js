@@ -96,7 +96,7 @@
     };
     choices(d, [
       { text: 'Puść ją.', fn: koniec(r2 => zaz(r2, 1),
-        [null, 'Parobek mierzy Cię wzrokiem, zerka na miecz u Twojego boku i puszcza Jagnę.'],
+        [null, 'Parobek mierzy cię wzrokiem, zerka na miecz u twojego boku i puszcza Jagnę.'],
         ['maciek', 'Przecież żartowałem. Już nie można pożartować?'],
         ['jagna', 'Idź żartować do świń.'],
         ['jagna', 'Dziękuję. Maciek jest niegroźny, tylko ma ciężkie łapy.']) },

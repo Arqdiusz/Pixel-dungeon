@@ -213,14 +213,14 @@
     panel('camp');
     document.querySelector('#dialogBody [data-zak="c"]')?.click(); // zakładka „Chaber” w Obozie: wybór pokarmu
   }
-  // v88: przy koniu na łuku „Zostań” (koń idzie za Tobą) albo „Zagwiżdż” (koń czeka albo jest daleko), obok karmienie.
+  // v88: przy koniu na łuku „Zostań” (koń idzie za tobą) albo „Zagwiżdż” (koń czeka albo jest daleko), obok karmienie.
   function konie() {
     const blisko = Items40.horseNear(), obcy = asMaster();
     if (!mounted() && !obcy) {
       if (Kon88.idzie() && blisko)
         grid.append(komenda('stay', 'Każ Chabrowi zostać', 'zostań', 'Zostań\nChaber czeka w miejscu, a Ty idziesz bez niego. Przywołasz go gwizdem.', Kon88.zostan));
       else
-        grid.append(komenda('whistle', 'Zagwiżdż na Chabra', 'zagwiżdż', 'Zagwiżdż [H]\nChaber przybiega do Ciebie, także zmęczony, i znów idzie za Tobą.', Kon88.zagwizdz));
+        grid.append(komenda('whistle', 'Zagwiżdż na Chabra', 'zagwiżdż', 'Zagwiżdż [H]\nChaber przybiega do ciebie, także zmęczony, i znów idzie za tobą.', Kon88.zagwizdz));
     }
     grid.append(komenda('karm', 'Nakarm Chabra', 'nakarm',
       'Nakarm\n' + (obcy ? 'Teraz to koń pana Dobromira.' : blisko ? 'Owoce, warzywa i owies od razu dodają Chabrowi energii.' : 'Chaber jest za daleko. Zagwiżdż na niego.'),

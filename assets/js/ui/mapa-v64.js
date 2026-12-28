@@ -200,7 +200,7 @@
       const grupa = kl === 'lud' ? 'lud' : kl;
       if (ST.ukryte[grupa]) continue;
       const tag = { nowe: 'Coś nowego', toku: 'Zadanie w toku', usl: 'Usługi', lud: 'Mieszkaniec' }[kl];
-      const t = q ? q.def.tytul + ': ' + Zadania.tekst(q.e) : kl === 'nowe' ? 'Ma dla Ciebie coś nowego. Podejdź i porozmawiaj.' : kl === 'usl' ? 'Handel albo usługi. Podejdź i porozmawiaj.' : 'Podejdź obok, aby porozmawiać.';
+      const t = q ? q.def.tytul + ': ' + Zadania.tekst(q.e) : kl === 'nowe' ? 'Ma dla ciebie coś nowego. Podejdź i porozmawiaj.' : kl === 'usl' ? 'Handel albo usługi. Podejdź i porozmawiaj.' : 'Podejdź obok, aby porozmawiać.';
       pin(n.x, n.y, kl, kl === 'nowe' ? '!' : kl === 'toku' ? (q ? q.nr : '!') : '', n.name, { klucz: 'n:' + n.id, n: n.name, tag, kol: '--mp-' + (kl === 'lud' ? 'lud' : kl), t, zad: q && q.id });
     }
     // cele zadań na tej mapie bez NPC (np. Brunon) albo w mgle (przerywane kółko)
@@ -372,7 +372,7 @@
       const s = Zadania.slawaInfo();
       tresc.append(el('div', 'mp64Slawa', `<b>Sława</b> ${esc(s.tytul)} <em>${s.pkt}${s.nx ? ' / ' + s.nx[0] : ''}</em>`));
     }
-    if (!akt.length) tresc.append(el('p', 'mp64Hint', tryb === 'local' ? 'Żadne z Twoich zadań nie prowadzi do tej krainy.' : 'Nie masz zadań w toku. Rozmawiaj z ludźmi, zielony znacznik nad głową oznacza coś nowego.'));
+    if (!akt.length) tresc.append(el('p', 'mp64Hint', tryb === 'local' ? 'Żadne z twoich zadań nie prowadzi do tej krainy.' : 'Nie masz zadań w toku. Rozmawiaj z ludźmi, zielony znacznik nad głową oznacza coś nowego.'));
     for (const q of akt) tresc.append(wiersz(q, true, tryb));
     if (tryb === 'local') return L;
     const uk = window.Zadania ? Zadania.lista().filter(q => q.e && q.e.koniec) : [];

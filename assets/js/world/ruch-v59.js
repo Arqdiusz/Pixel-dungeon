@@ -239,7 +239,7 @@
     }
     return r;
   };
-  // Kogo zagadać, gdy kilku stoi obok: najpierw NPC na Twoim polu, potem ten, na którego patrzysz, potem najbliższy.
+  // Kogo zagadać, gdy kilku stoi obok: najpierw NPC na twoim polu, potem ten, na którego patrzysz, potem najbliższy.
   function wybierz(a) {
     const [fx, fy] = vector(a),
       obok = map().npcs.filter((x) => Math.abs(x.x - a.x) + Math.abs(x.y - a.y) <= 1),
