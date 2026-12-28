@@ -17,7 +17,7 @@ function parryItems(a = hero()) {
 }
 
 function parryChance(a = hero()) {
-  return Math.min(60, (a.parryBase ?? 10) + 3 * koncentracja(a) + sum(parryItems(a)));
+  return Math.min(60, (a.parryBase ?? 10) + 3 * koncentracja(a) + sum(parryItems(a)) + Bieglosc95.parowanie(a));
 }
 
 // Koncentracja (design/EQ-GIERMEK.md, sekcja 3). Wrogowie jej nie mają: 0.
@@ -139,7 +139,10 @@ function applyEnemyStrike(e, reaction = false) {
   if (special) raw = Math.ceil(raw * 1.5);
   if (reaction) raw = Math.ceil(raw * 0.5);
   let parried = hit.hit && a.guard && !reaction && rng(1, 100) <= parryChance(a);
-  if (parried) a.counter = true;
+  if (parried) {
+    a.counter = true;
+    Bieglosc95.punkty(2);
+  }
   if (a.mounted && !mountedCounter32(e)) raw = Math.ceil((raw * (100 - Konie.cechy().oslona)) / 100);
   let d = parried ? 0 : a.guard ? Math.ceil((raw * (100 - zastaw(a))) / 100) : raw;
   a.hp = Math.max(0, a.hp - d);
@@ -374,7 +377,10 @@ function defend() {}
 
 function attackCost(i) {
   if (i === 0 && hero().mounted) return Konie.STA_SIODLO; // v88: cios z siodła
-  return asMaster() ? [6, 30, 22][i] : [5, 20, 12][i];
+  if (asMaster()) return [6, 30, 22][i];
+  // v95: biegłość broni (Mocny cios taniej, riposta po parowaniu za darmo)
+  if (i === 0 && Bieglosc95.riposta()) return 0;
+  return [5, 20, 12][i] - (i === 1 ? Bieglosc95.taniej() : 0);
 }
 
 function powerCost(i) {
@@ -534,6 +540,7 @@ function attack(i) {
     if (e.hp <= 0) defeat(e);
   }
   a.counter = false;
+  if (results.some((r) => !r.miss)) Bieglosc95.punkty(1);
   if (a.mounted && i === 0 && results.some((r) => !r.miss)) Konie.trafienie();
   if (training) {
     S.tutorial.forceSpecial = false;

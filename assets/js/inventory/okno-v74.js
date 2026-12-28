@@ -1,5 +1,5 @@
 /* okno-v74.js — nowy wygląd zakładek Postać i Chaber oraz okno juk (projekt: design/eq-v2/).
- * Postać: duża postać, tabliczka poziomu z paskami, awans z „Potwierdź”, cechy jako lista.
+ * Postać: duża postać, tabliczka poziomu z paskami, awans z „Potwierdź”, cechy jako lista. Ataki są w zakładce Umiejętności (umiejetnosci-v95.js).
  * Chaber: koń na całą szerokość, karmienie jednym dotknięciem (Chaber69), przycisk „Juki”.
  * Juki: jedno okno z jukami i sakwą, otwierane z zakładki Koń albo dotknięciem konia na planszy.
  * Zakładki składa eq-v40.js (characterPanel40, horsePanel40), tu jest tylko ich treść. Ładowany po karta-v65.js.
@@ -45,12 +45,11 @@
 
   /* ── Postać ────────────────────────────────────────────────────── */
   const KOLOR = { 'Życie': '--hp', Stamina: '--sta', Moc: '--blue', Chaber: '--horse' };
-  const IKATAK = { normal: 'weapon', special: 'strong', power: 'special', react: 'shield' };
   let wybor = null; // cecha zaznaczona przy awansie
   const zysk = k => (k === 'str' ? 'Mocniejsze ciosy i cięższa broń.' : 'Parowanie +3%, unik +1%, mocniejsza odpowiedź po parowaniu' + (S.p.base.kon % 2 ? ' i +1 regeneracji staminy.' : '.'));
 
   function postac(d) {
-    const o = Card38.hero(), a = hero(), m = asMaster(), H = Card38.help, bron = a.eq && a.eq.weapon, kon = koncentracja(a);
+    const o = Card38.hero(), a = hero(), m = asMaster(), H = Card38.help, kon = koncentracja(a);
     const pkt = m ? 0 : S.p.points || 0, exp = Exp67.pasek();
     const tytul = m ? 'Rycerz' : esc(Zadania.tytul(S.slawa ? S.slawa.pkt : 0));
     const tip = l => (o.tiles.find(t => t.label === l) || {}).tip;
@@ -70,14 +69,12 @@
 <div class="ok-belka">${belka.map(([l, v, t]) => `<span><small>${H(t, l)}</small><b>${v}</b></span>`).join('')}</div>
 ${pkt ? `<p class="ok-aw">Awans! Wybierz, co rośnie:${pkt > 1 ? ` <small>(punkty: ${pkt})</small>` : ''}</p>` : ''}${pkt ? `<div class="ok-dwie">${wiersz('str', 'Siła')}${wiersz('kon', 'Koncentracja')}</div>` : ''}
 ${pkt ? `<p class="ok-zy">${fighting() ? 'Punkt rozdasz po walce.' : wybor ? zysk(wybor) : 'Dotknij cechy, a zobaczysz, co daje.'}</p><button class="b40 p" data-potwierdz${wybor && !fighting() ? '' : ' disabled'}>Potwierdź</button>` : ''}</section>
-<section class="ok-sek">${naglowek('gear', 'Walka')}<dl class="ok-dl">${cecha(cel.label === 'CELNOŚĆ' ? 'Celność' : 'Ty → cel', cel.v, cel.tip)}${cecha('Odpowiedź', '+' + kontraProc(a) + '%', 'Odpowiedź\nTyle mocniejszy jest zwykły atak zaraz po udanym parowaniu.')}</dl></section>
-<section class="ok-sek ok-ataki">${naglowek('gear', 'Ataki', bron ? `<button class="zkLink">${esc(bron.name)}</button>` : '')}${o.attacks.map(r => `<div class="c39Atk${r.locked ? ' locked' : ''}"><span class="c39AtkIc"><svg class="icon" aria-hidden="true"><use href="#ic-${r.name === 'Szarża' ? 'charge' : IKATAK[r.dot] || 'weapon'}"/></svg></span><div><b>${H(r.tip, r.name)}</b><small>${[r.range !== '—' && 'Zasięg ' + r.range, `<span class="${r.short ? 'bad40' : ''}">${r.cost}</span>`, r.dmg !== '—' && 'obrażenia ' + r.dmg].filter(Boolean).join(' · ')}</small>${r.sub ? `<small>${r.sub}</small>` : ''}</div></div>`).join('')}</section>`);
+<section class="ok-sek">${naglowek('gear', 'Walka')}<dl class="ok-dl">${cecha(cel.label === 'CELNOŚĆ' ? 'Celność' : 'Ty → cel', cel.v, cel.tip)}${cecha('Odpowiedź', '+' + kontraProc(a) + '%', 'Odpowiedź\nTyle mocniejszy jest zwykły atak zaraz po udanym parowaniu.')}</dl></section>`);
     const na = (sel, fn) => { const b = d.querySelector(sel); if (b) b.onclick = fn; };
     na('.ok-tytul', () => {
       const box = Card39.show('<h3 class="c39Title">Sława</h3><div class="sl61"></div><p class="hint40">Sławę dają ukończone zadania i dobre imię. Zła sława ją odbiera. Szczegóły są w dzienniku zadań na mapie świata.</p>', 'info');
       Zadania.slawaBox(box.querySelector('.sl61'));
     });
-    na('.ok-ataki .zkLink', () => K.pelna(bron, { from: 'eq', slot: 'weapon' }));
     d.querySelectorAll('[data-cecha]').forEach(b => b.onclick = () => { wybor = b.dataset.cecha; Eq40.odswiez('character'); });
     na('[data-potwierdz]', () => { const k = wybor; wybor = null; spendPoint(k); });
   }

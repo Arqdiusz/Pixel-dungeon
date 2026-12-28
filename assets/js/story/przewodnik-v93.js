@@ -17,7 +17,7 @@
   const el = (q) => [...document.querySelectorAll(q)].find((b) => b.getClientRects().length) || null;
   const okno = () => $('dialog').open;
   // Okno poznajemy po treści: nazwa widoku (dataset.view) zależy od tego, skąd je otwarto.
-  const WIDOK = { gear: '.board40', camp: '.ob70', character: '.ok-poz', map: '.mp64' };
+  const WIDOK = { gear: '.board40', camp: '.ob70', character: '.ok-poz', skills: '.um-sek', map: '.mp64' };
   const widok = (v) => okno() && !!$('dialog').querySelector(WIDOK[v]);
   const pam = () => {
     const f = S.flags.prz93 || (S.flags.prz93 = {});
@@ -226,6 +226,15 @@
       ],
     },
     {
+      id: 'umiej', nazwa: 'Umiejętności',
+      kiedy: () => poPrologu() && !fighting() && (widok('skills') || (Umiej95.saNowe() && (!okno() || widok('character')))),
+      kroki: [
+        { k: 'otworz', t: 'Uczysz się!', x: 'Jedna z Twoich umiejętności wzrosła. Dotknij portretu Zbyszka.', d: 'Umiejętności rosną same od tego, co robisz: od zbierania, polowania i walki.', cel: () => '#face39', jest: () => widok('character') || widok('skills') },
+        { k: 'zakladka', t: 'Zajrzyj do umiejętności', x: 'Dotknij zakładki „Umiejętności”.', cel: () => '.cztery95 button:nth-child(2)', jest: () => widok('skills') },
+        { k: 'czytaj', t: 'Co już umiesz', x: 'Romby to poziom. Dotknij karty, a zobaczysz wszystkie poziomy i to, skąd bierze się wprawa.', d: 'W walce uczysz się tej broni, którą trzymasz. Warto znaleźć swoją ulubioną.', cel: () => '.um-k', ok: 1 },
+      ],
+    },
+    {
       id: 'moc', nazwa: 'Odpoczynek',
       kiedy: () => poPrologu() && !fighting() && !okno() && hero().sta < total('sta') * 0.3,
       kroki: [{ k: 'sen', t: 'Czas odpocząć', x: 'Masz mało staminy. Dotknij ogniska i prześpij się, zanim ruszysz do walki.', d: 'Pełny odpoczynek oddaje życie, staminę i Moc, a flaszki znów są pełne. Najbezpieczniej śpi się we wsi.', cel: () => PAS('Obóz'), ok: 1 }],
@@ -392,9 +401,9 @@
     return r;
   });
   Hooks.wrap('attack', function (next, i) {
-    const moze = S && fighting() && canAct() && !tutorialLock() && i === 0, sta = moze && hero().sta;
+    const moze = S && fighting() && canAct() && !tutorialLock() && i === 0, sta = moze && hero().sta, darmo = moze && Bieglosc95.riposta();
     const r = next(i);
-    if (moze && hero().sta < sta) licz(asMaster() ? 'cios' : 'sam');
+    if (moze && (darmo || hero().sta < sta)) licz(asMaster() ? 'cios' : 'sam');
     return r;
   });
   Hooks.wrap('panel', function (next, type, ...a) {
