@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v95.3)
+## Status (v96.0)
+v96.0 (`final-v96.js`, `samouczek-v89.js`, `przewodnik-v93.js`): po wilkach zejście z traktu na polanę z namiotem i ogniskiem, dłuższa nauka gotowania i odpoczynku, lekcja „Plansza i mapa” o świcie, pasek kolejki w walce na całą szerokość, finał z Brunonem pokazany na planszy.
 v95.3: prolog przejrzany ekran po ekranie na telefonie (dotyk łupu, zmęczenie i rana Dobromira, obóz pokazuje Dobromira i Moc, twarze zwiadowców i Młodego wilka, samouczek do rozmowy z księdzem).
 v95.2: korekta dialogów wsi i dziennika (zgodność z nowym prologiem, „ci/cię/twój” małą literą w całej grze).
 v95.1 (`story.js`, `samouczek-v89.js`, `prolog-v60.js`, `mateusz-v48.js`): prolog napisany od nowa według `design/TEKSTY.md` (ciąg przyczyn i skutków, pełne zdania, „panie” + „wy”). Do zrobienia: teksty wsi i zadań NPC, potem opisy przedmiotów i dziennik.

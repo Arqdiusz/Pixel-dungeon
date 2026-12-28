@@ -56,7 +56,7 @@
     const oldScale = window.camScale38;
     window.camScale38 = function () {
       const zwykla = oldScale();
-      const walka = replay?.combat ?? fighting();
+      const walka = replay?.combat ?? (fighting() || S?.scene?.kind === 'farewell'); // v96: pożegnanie z Dobromirem z bliska
       const z = window.Zoom38 ? Zoom38.get() : 1;
       const docel = walka ? VW() / ((POLA_WALKI[z] || 8) * T) : zwykla;
       // Szczypanie (dotyk-v84): skala idzie za palcami bez opóźnienia, płynne dojście dopiero po puszczeniu.

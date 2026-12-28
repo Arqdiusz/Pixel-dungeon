@@ -9,8 +9,8 @@
  * 4. Moc: umiejętność specjalna (atak 3) kosztuje 1 Moc (a.moc, maks. mocMax(a) = 1). Moc wraca tylko po pełnym odpoczynku
  *    (Nocleg albo „Do pełna” od 6 godzin), który daje też premię „Wypoczęty” (+25% maks. staminy przez 12 godzin).
  *    Premia z posiłku stoi w czasie snu. Dawna „moc” z liczbami (bazaCechy 'power') znika.
- * 5. Obóz po wilkach (S.prologue.oboz89: 'gotuj' → 'spij' → 'swit' → 'walka' → 'po-walce' → 'po'): okno Obóz działa
- *    w prologu, Zbyszko gotuje z juków. Nocleg przerywa po 4 godzinach napad (stamina tylko do 40%, Mocy brak).
+ * 5. Obóz po wilkach (S.prologue.oboz89: 'zejdz' → 'gotuj' → 'spij' → 'swit' → 'walka' → 'po-walce' → 'po'): po wilkach gracz
+ *    schodzi z traktu na polanę (OBOZ), tam staje namiot z ogniskiem (stawObozowisko). Okno Obóz działa w prologu, Zbyszko gotuje z juków. Nocleg przerywa po 4 godzinach napad (stamina tylko do 40%, Mocy brak).
  * 6. Napad w nocy (baner „NAPAD!”): dwóch zwiadowców zbójów (bohaterowie jeszcze nie znają Brunona). Pierwsza runda:
  *    tylko obrona. Po ruchu Dobromira gracz wybiera ruch Zbyszka (#ruch89). Zwiadowca z e.naZbyszka bije Zbyszka
  *    (Zbyszko nie spada poniżej 1 HP), drugi Dobromira. Po walce wybór jak po obronie obozu: „Odpoczynek do pełna.”
@@ -202,9 +202,10 @@
     if (zostalo && S.meals) S.meals.until = S.minutes + zostalo; // premia z posiłku stała w czasie snu
     for (const a of [S.p, S.master]) if (a && a.alive !== false) { a.hp = total('hp', a); wypoczety(a); }
     S.prologue.oboz89 = 'po';
+    zwinObozowisko();
     zamknijScene();
     log('Odpoczynek do pełna: ' + h + ' godz. Moc odnowiona. Wypoczęty: +25% maks. staminy przez 12 godzin.', 'heal');
-    log('Świt. Cel: trakt na wschód, za mostkiem. Kółko z jedynką pokazuje drogę.', 'scene');
+    log('Świt, obóz zwinięty. Wróć na trakt i jedź na wschód, za mostek. Kółko z jedynką pokazuje drogę.', 'scene');
   }
   const TYTUL = { swit89: 'Napad w nocy', poswicie89: 'Po napadzie' };
   function zamknijScene() {
@@ -334,7 +335,7 @@
 
   /* ── 5. Obóz po wilkach ────────────────────────────────────────── */
   function rozbijObozPoWilkach() {
-    S.prologue.oboz89 = 'gotuj';
+    S.prologue.oboz89 = 'zejdz';
     const I = window.Items40;
     S.p.juki = S.p.juki || [];
     if (I && I.foodItem) S.p.juki.push(I.foodItem('meat', 2), I.foodItem('veggie', 3));
@@ -342,11 +343,56 @@
     if (m && m.known && !m.known.includes('rosol')) m.known.push('rosol'); // Dobromir zna rosół myśliwski
     const a = hero(), zmeczony = Math.round(total('sta', a) * STA_PO_WILKACH);
     if (a.sta > zmeczony) { a.sta = zmeczony; log('Po walce i całym dniu drogi Dobromir ledwie stoi na nogach.', 'scene'); }
-    log('Obóz: Zbyszko gotuje. W jukach starczy na jedną potrawę.', 'scene');
+    log('Zejdź z traktu na polanę po południowej stronie. Tam rozbijecie obóz.', 'scene');
     save();
     render();
-    if (window.Oboz70) Oboz70.panel('rosol');
   }
+  // Obozowisko: polana na południe od traktu. Gracz dochodzi do OBOZ, Zbyszko stawia namiot i rozpala ogień.
+  const OBOZ = { map: 'road1', x: 28, y: 18 }, OGIEN = { x: 29, y: 18 }, NAMIOT = { x: 31, y: 18 };
+  const stoiOboz = () => !!(S && S.prologue && S.prologue.obozowisko);
+  function naPolanie() {
+    if (etapObozu() !== 'zejdz' || pr().done || S.map !== OBOZ.map || fighting()) return;
+    const a = hero();
+    if (Math.abs(a.x - OBOZ.x) + Math.abs(a.y - OBOZ.y) > 1) return;
+    S.prologue.oboz89 = 'gotuj';
+    a.x = OBOZ.x;
+    a.y = OBOZ.y;
+    a.dir = 'right';
+    S.prologue.obozowisko = true;
+    stawObozowisko();
+    // Kto stał tam, gdzie teraz ogień albo namiot, przechodzi obok Dobromira.
+    const [z, k] = wolnePola(a, []);
+    if (z && (blocked(S.p.x, S.p.y) || (S.p.x === a.x && S.p.y === a.y))) { S.p.x = z.x; S.p.y = z.y; }
+    const h = S.p.horse;
+    if (k && h.map === S.map && blocked(h.x, h.y)) { h.x = k.x; h.y = k.y; }
+    log('Zbyszko stawia namiot i rozpala ogień. Z traktu was nie widać.', 'scene');
+    if (typeof stopHold === 'function') stopHold();
+    save();
+    render();
+  }
+  function stawObozowisko() {
+    const m = S.maps[OBOZ.map];
+    for (const o of [OGIEN, NAMIOT]) if (!m.obstacles.some((q) => q.oboz89 && q.x === o.x && q.y === o.y)) m.obstacles.push({ ...o, type: 'v41k', oboz89: true });
+  }
+  function zwinObozowisko() {
+    if (!stoiOboz()) return;
+    delete S.prologue.obozowisko;
+    const m = S.maps[OBOZ.map];
+    m.obstacles = m.obstacles.filter((o) => !o.oboz89);
+  }
+  // Namiot i ognisko rysują te same funkcje co na stałych mapach (kraina-v58.js).
+  const KR0 = KR.zycie;
+  KR.zycie = function (c, walka) {
+    if (stoiOboz() && S.map === OBOZ.map) {
+      const M = KR.kraina('road1');
+      M.rek.n(c, NAMIOT.x, NAMIOT.y);
+      M.rek.F(c, OGIEN.x, OGIEN.y);
+      M.ogien(c, OGIEN.x * T + 16, (OGIEN.y + 1) * T - 8, performance.now() / 1000);
+    }
+    return KR0(c, walka);
+  };
+  // Płomień rusza się także wtedy, gdy nikt nie idzie (na planszy, bez otwartego okna).
+  setInterval(() => { if (stoiOboz() && S.map === OBOZ.map && !titleActive && !busy && !document.hidden && !$('dialog').open && !motions.size) draw(); }, 140);
   const doSwitu = () => {
     const m = S.minutes % 1440;
     return Math.max(6, Math.min(12, Math.ceil(((SWIT - m + 1440) % 1440) / 60)));
@@ -355,7 +401,6 @@
     const _g = TRYBY_ODPOCZYNKU.nocleg.godziny;
     TRYBY_ODPOCZYNKU.nocleg.godziny = () => (obozWolny() ? doSwitu() : _g());
   }
-  Hooks.wrap('campRisk', function (next, ...args) { return obozWolny() ? 0 : next(...args); });
   if (window.Meals44) {
     for (const fn of ['cook', 'eatAny', 'eatFood']) {
       const o = Meals44[fn];
@@ -611,7 +656,7 @@
       monit.setAttribute('role', 'status');
       $('view').append(monit);
     }
-    const tekst = S.map === 'village' ? 'Najpierw muszę porozmawiać z księdzem Mateuszem.' : asMaster() ? 'Czas wrócić na trakt i iść do Brzeziny.' : 'Czas wrócić na trakt i iść do Brzeziny, do księdza.';
+    const tekst = etapObozu() === 'zejdz' && !pr().done ? 'Najpierw nocleg. Rozbijemy obóz na polanie, z dala od traktu.' : S.map === 'village' ? 'Najpierw muszę porozmawiać z księdzem Mateuszem.' : asMaster() ? 'Czas wrócić na trakt i iść do Brzeziny.' : 'Czas wrócić na trakt i iść do Brzeziny, do księdza.';
     monit.innerHTML = `<small>${asMaster() ? 'Pan Dobromir' : 'Zbyszko'}</small><b>${tekst}</b>`;
     monit.hidden = false;
     clearTimeout(monitCzas);
@@ -620,7 +665,7 @@
   function ukryjMonit() { if (monit) monit.hidden = true; }
   Hooks.wrap('move', function (next, ...args) {
     const r = next(...args);
-    try { if (S && !titleActive && !fighting() && S.map !== '_camp') { odkrywaj(); pilnujDrogi(); } } catch (e) { console.warn('[samouczek89] droga', e); }
+    try { if (S && !titleActive && !fighting() && S.map !== '_camp') { odkrywaj(); pilnujDrogi(); naPolanie(); } } catch (e) { console.warn('[samouczek89] droga', e); }
     return r;
   });
 
@@ -666,6 +711,7 @@
     if (!p.done) {
       if (!p.v89 || fighting()) return null;
       if (!p.wolves) return { map: 'road1', x: 22, y: 14 };
+      if (p.oboz89 === 'zejdz') return { ...OBOZ };
       if (p.oboz89 && p.oboz89 !== 'po') return null;
       // Wóz kupca to sprawa poboczna: kupiec ma własny znacznik nad głową, kółko prowadzi dalej (Arek 27.12).
       if (!S.story.banditsStarted) return { map: 'road3', x: 15, y: 10 };
