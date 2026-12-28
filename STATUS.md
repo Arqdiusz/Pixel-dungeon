@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v95.2)
+## Status (v95.3)
+v95.3 (`game.html`, `okno-gry-v76.css`): ekran startowy pokazuje się dopiero w gotowym wyglądzie, bez starego szkieletu w trakcie wczytywania.
 v95.2: korekta dialogów wsi i dziennika (zgodność z nowym prologiem, „ci/cię/twój” małą literą w całej grze).
 v95.1 (`story.js`, `samouczek-v89.js`, `prolog-v60.js`, `mateusz-v48.js`): prolog napisany od nowa według `design/TEKSTY.md` (ciąg przyczyn i skutków, pełne zdania, „panie” + „wy”). Do zrobienia: teksty wsi i zadań NPC, potem opisy przedmiotów i dziennik.
 v95.0 (`umiejetnosci-v95.js`, `bieglosc-v95.js`, projekt `design/UMIEJETNOSCI.md`): zakładka Umiejętności (Zbieractwo, Polowanie, Gotowanie, ataki, Nauki Dobromira) i biegłość pięciu rodzin broni z ripostą na 5. poziomie.

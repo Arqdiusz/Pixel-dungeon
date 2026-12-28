@@ -65,3 +65,7 @@ body.v40 .wp72 .szcz72 p{margin:0 0 3px!important;font:13px/1.35 var(--body)!imp
 /* — licznik cofnięć w rogu, żeby nie zasłaniał podpisu — */
 html body.v39 #act39 .undo39 .badge39{left:auto;top:4px;right:5px;transform:none;font-size:11px;padding:1px 4px}
 html body.v39 #act39 .undo39 .icon{transform:none}
+/* v95.3: zanim gra skończy się wczytywać, ekran startowy ma tylko tło; treść wchodzi płynnie, już z właściwym wyglądem. */
+html:not(.start-gotowy) #titleScreen{background:var(--k-24170f-bg)}
+html:not(.start-gotowy) #titleScreen>*{opacity:0;pointer-events:none}
+#titleScreen>*{transition:opacity .35s ease-out}
