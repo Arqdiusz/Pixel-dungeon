@@ -260,12 +260,12 @@ function resumeScene() {
       progress('Rozbij obóz', finishScene);
     }
     if (sc.kind === 'banditIntro') {
-      // v89: krótko (design/PROLOG-SAMOUCZEK.md, scena 6); obrony uczy napad o świcie
+      // v89: krótko (design/PROLOG-SAMOUCZEK.md, scena 6); obrony uczy napad w nocy
       say(d, 'Herszt z młotem', 5, S.prologue.oboz89 === 'po' ? 'Stary wilk i jego szczenię. To przez was moi chłopcy nie wrócili na noc?' : 'Stary wilk i jego szczenię. Daleko się wybieracie?', 'kpina');
       say(d, 'Zbój', 6, 'Brunon, patrz, jakiego konia ma ten stary!');
       say(d, 'Brunon', 5, 'Widzę. Zostaw konia i juki, rycerzu, to puszczę was w samych koszulach.', 'kpina');
       say(d, 'Pan Dobromir', 10, 'Zbyszko, za mną. I nie spuszczaj oka z tego z młotem.', 'gniew');
-      para(d, 'Broń się jak o świcie. Po udanym parowaniu zaświeci sztylet: pchnięcie bez tury, raz na walkę.', 'fine');
+      para(d, 'Broń się jak w nocy. Po udanym parowaniu zaświeci sztylet: pchnięcie bez tury, raz na walkę.', 'fine');
       progress('Do walki', () => finishScene());
     }
     if (sc.kind === 'farewell') {

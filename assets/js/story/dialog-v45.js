@@ -71,7 +71,8 @@
       if (!x && strona === 'l') x = { type: -1, name: 'Giermek' };
       if (!x) return;
       const aktywny = mowi && ((x.type === -1) === (mowi.type === -1));
-      const mina = aktywny ? mowi.mina : 'neutralna';
+      // Przy narracji mina jak w najbliższej kwestii tej postaci (napadnięty kupiec się nie uśmiecha).
+      const mina = aktywny ? mowi.mina : cur && cur.narr && x.mina ? x.mina : 'neutralna';
       let h = C && C.bust ? C.bust(x.type, x.name, mina) : null, stary = false;
       if (!h && C) { h = C.speaker(x.type, x.name, mina); stary = true; }
       if (!h) return;

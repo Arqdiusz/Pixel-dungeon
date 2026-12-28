@@ -4,7 +4,8 @@ Aktualny stan projektu i lista zadań. Zasady pracy i struktura repozytorium: `A
 
 **Układ:** gra jest w pionie, ale układ poziomy nadal projektujemy i utrzymujemy (decyzja Arka 24.12). Każdy nowy lub zmieniany ekran ma działać w obu układach.
 
-## Status (v95.2)
+## Status (v95.3)
+v95.3: prolog przejrzany ekran po ekranie na telefonie (dotyk łupu, zmęczenie i rana Dobromira, obóz pokazuje Dobromira i Moc, twarze zwiadowców i Młodego wilka, samouczek do rozmowy z księdzem).
 v95.2: korekta dialogów wsi i dziennika (zgodność z nowym prologiem, „ci/cię/twój” małą literą w całej grze).
 v95.1 (`story.js`, `samouczek-v89.js`, `prolog-v60.js`, `mateusz-v48.js`): prolog napisany od nowa według `design/TEKSTY.md` (ciąg przyczyn i skutków, pełne zdania, „panie” + „wy”). Do zrobienia: teksty wsi i zadań NPC, potem opisy przedmiotów i dziennik.
 v95.0 (`umiejetnosci-v95.js`, `bieglosc-v95.js`, projekt `design/UMIEJETNOSCI.md`): zakładka Umiejętności (Zbieractwo, Polowanie, Gotowanie, ataki, Nauki Dobromira) i biegłość pięciu rodzin broni z ripostą na 5. poziomie.
@@ -98,6 +99,7 @@ Bieżąca kolejność prac: `design/KOLEJKA.md`. Pomysły bez terminu: `design/P
 **Do oceny przez Arka (na telefonie)**
 - Umiejętności i biegłość broni (v95.0): czy zakładka jest czytelna i czy poziomy broni rosną w dobrym tempie (progi i limit na walkę w `bieglosc-v95.js`).
 - Nagłówek i kronika nad belką (v94.0): czytelność pasków z samą liczbą, czy dwa wpisy kroniki wystarczą, ikonki stanów.
+- Prolog (v95.3): czy zmęczenie po wilkach i czerwona liczba rany przed Brunonem są zrozumiałe. Znane drobiazgi: w poziomie pasek statystyk Ekwipunku nachodzi na treść przy przewijaniu, w ciemnym motywie włócznia w wyborze broni jest słabo widoczna, ksiądz Mateusz nie ma jeszcze portretu z Gemini.
 - Samouczki (v93.0): czy polecenia są jasne, czy mruganie wystarczy i czy ramka nie przeszkadza.
 - Obrażenia broni (v92.0): czy walki na starcie nie są za długie (pałka i kord po prologu są cudze, −20%), czy ciężka broń wyraźnie bije mocniej. Do przeliczenia potem: wrogowie pod nowe liczby, Dobromir na tym samym wzorze.
 - Stany w walce (v91.0): czy liczby krwawienia i braku równowagi pasują, czy ikonki nad postaciami są czytelne.

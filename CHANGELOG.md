@@ -5,6 +5,24 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 ---
 
+## v95.3 — Dopieszczony prolog ✅
+
+**Data:** 2026-12-28
+
+Przejście całego prologu dotykiem na ekranie telefonu, od pierwszej planszy do rozmowy z księdzem. Dialogi bez zmian.
+
+- **Łup na planszy otwiera się dotykiem.** Okno zamykało się w tej samej chwili, bo kończący dotknięcie „click” trafiał już w nie. Teraz liczy się tylko kliknięcie zaczęte w tym samym oknie.
+- **Zmęczenie ma sens:** po wilkach Dobromir ma 20% staminy, a po przerwanym śnie 40% (dotąd gra pisała „staminy jest mało” przy pełnym pasku).
+- **Rana przed Brunonem widoczna:** życie nie spada po cichu ze 110 do 35 w trakcie rozmowy. Na początku walki nad Dobromirem wyskakuje czerwona liczba, a kronika mówi, co się stało.
+- **Obóz pokazuje tego, kim grasz:** w prologu życie i staminę Dobromira, a dymek po posiłku prawdziwą liczbę („+7 życia” zamiast „+0”). Nowy pasek Moc pokazuje, że wraca po Noclegu.
+- **Twarze:** nocni zwiadowcy, Pyszałek i Młody wilk mają obrazy w stylu reszty (dotąd rysunki zastępcze, wilk wyglądał jak kot). Napadnięty kupiec nie uśmiecha się już na początku rozmowy.
+- **Samouczek do samego końca:** przy księdzu mruga duży przycisk z podpowiedzią. Kroki liczą się od pierwszego pokazanego (dotąd obóz zaczynał od „krok 4 z 7”).
+- **Nic nie odciąga od pierwszego zadania:** złodziej we wsi i lekcja zbierania czekają na rozmowę z księdzem.
+- Drobne: podpis plansz, monit i przycisk „Dalej” w krojach pisma gry, „Wataha wychodzi z lasu.” zamiast „Tutorial wilków.”, „Broń się jak w nocy”, „Basior” bez przecinka.
+- Pliki: `samouczek-v89.js/.css`, `przewodnik-v93.js`, `oboz-v70.js`, `meals-v44.js`, `dotyk-v84.js`, `walka-v77.js` (`Walka77.napis`), `dialog-v45.js`, `world-1.js`, `combat.js`, `ui-v39.js`, `ui-v40.css`, `story.js`. Zapisy bez zmian.
+
+---
+
 ## v95.2 — Korekta dialogów wsi i dziennika ✅
 
 **Data:** 2026-12-28

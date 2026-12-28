@@ -565,7 +565,7 @@
     for (const e of enemies)
       h +=
         `<span class="axArr">${icon('mv1')}</span>` +
-        chip(e, TYPES[e.type].name.split(' ')[0], enemyStatus38(e)[0], e.level, threat(e));
+        chip(e, TYPES[e.type].name.split(' ')[0].replace(',', ''), enemyStatus38(e)[0], e.level, threat(e));
     axis.innerHTML = h;
     // v40: stuknięcie zaznacza cel, przytrzymanie albo prawy przycisk otwiera kartę.
     axis.querySelectorAll('.ax39').forEach((b) =>

@@ -422,7 +422,7 @@ function spawnWolves() {
   S.master.sta = Math.max(22, S.master.sta);
   startCombat(
     map().enemies.map((e) => e.id),
-    'Tutorial wilków.',
+    'Wataha wychodzi z lasu.',
   );
   S.tutorial.forceSpecial = false;
   S.scene = { kind: 'wolfAmbush', step: 0 };
@@ -567,7 +567,7 @@ function move(dx, dy) {
     useExit(ex);
     return;
   }
-  if (S.map === 'village' && !S.flags.thief && rng(1, 100) <= 8) {
+  if (S.map === 'village' && !S.flags.thief && S.quest?.discovered /* v95.3: dopiero po rozmowie z księdzem */ && rng(1, 100) <= 8) {
     S.flags.thief = true;
     S.scene = { kind: 'thief', step: 0 };
     stopHold();

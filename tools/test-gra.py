@@ -281,12 +281,14 @@ def run():
               S.p.sta = 0; render(); w.oddech = await krok(); S.p.sta = total('sta');
               S.flags.prz93.lekcje.walka = 1; S.p.hp = 5; render(); w.flaszka = await krok(); document.querySelector('#pas86 .poty86').click(); w.lyk = await krok();
               Ustawienia.set('samouczki', false); w.wylaczone = await krok(); Ustawienia.set('samouczki', true);
+              map().enemies = []; S.combat.active = false; S.quest.discovered = false; S.flags.prz93.lekcje.misja = 1; S.p.hp = total('hp');
+              S.map = 'village'; const kx = Samouczek89.cel(); S.p.x = kx.x; S.p.y = kx.y + 1; render(); w.ksiadz = await krok();
               S = JSON.parse(kopia); busy = false; render(); return w;
             })()""")
             check(
                 prz == {"spokoj": "brak false", "awans": "awans:otworz true", "cecha": "awans:cecha true", "potw": "awans:potw true", "poAwansie": "brak false",
                         "sen": "moc:sen true", "poSnie": "brak false", "tura": "walka:tura true", "dystans": "walka:podejdz true", "cios": "walka:cios true",
-                        "oddech": "walka:oddech true", "flaszka": "flaszka:pas true", "lyk": "flaszka:lyk true", "wylaczone": "brak false"},
+                        "oddech": "walka:oddech true", "flaszka": "flaszka:pas true", "lyk": "flaszka:lyk true", "wylaczone": "brak false", "ksiadz": "ksiadz:gadaj true"},
                 f"Samouczki: właściwy krok i mrugające miejsce w każdym stanie, wyłącznik działa ({prz})",
             )
 

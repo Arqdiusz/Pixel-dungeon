@@ -26,11 +26,11 @@
   const blisko = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) <= 1;
 
   /* ── Typy wrogów: zwiadowcy Brunona ────────────────────────────── */
-  const ZWIAD = TYPES.push({ name: 'Zwiadowca zbójów', level: 1, hp: 26, sta: 24, cost: 6, d: [4, 7], range: 1, color: '#6b5a45', special: 'Pchnięcie', ludzik: 'szczurek' }) - 1;
-  const ZWIAD2 = TYPES.push({ name: 'Zwiadowca z pałką', level: 1, hp: 26, sta: 24, cost: 6, d: [4, 7], range: 1, color: '#6b5a45', special: 'Mocny cios', ludzik: 'kolek' }) - 1;
+  const ZWIAD = TYPES.push({ name: 'Zwiadowca zbójów', level: 1, hp: 26, sta: 24, cost: 6, d: [4, 7], range: 1, color: '#6b5a45', special: 'Pchnięcie', graf: 'zboj_klusownik', ludzik: 'szczurek' }) - 1;
+  const ZWIAD2 = TYPES.push({ name: 'Zwiadowca z pałką', level: 1, hp: 26, sta: 24, cost: 6, d: [4, 7], range: 1, color: '#6b5a45', special: 'Mocny cios', graf: 'zboj_dezerter', ludzik: 'kolek' }) - 1;
   // Słabi przeciwnicy Zbyszka: dwa pchnięcia wystarczą (życie = 2 × siła Zbyszka, pchnięcie zawsze trafia).
-  const WILCZEK = TYPES.push({ name: 'Młody wilk', level: 1, hp: 10, sta: 20, cost: 5, d: [2, 3], range: 1, color: '#8f8a80', special: 'Ugryzienie', beast: 'wolf', ludzik: 'wilk' }) - 1;
-  const PYSZALEK = TYPES.push({ name: 'Pyszałek', level: 1, hp: 10, sta: 20, cost: 5, d: [2, 3], range: 1, color: '#6b5a45', special: 'Przechwałki', ludzik: 'jar_wyrostek' }) - 1;
+  const WILCZEK = TYPES.push({ name: 'Młody wilk', level: 1, hp: 10, sta: 20, cost: 5, d: [2, 3], range: 1, color: '#8f8a80', special: 'Ugryzienie', beast: 'wolf', graf: 'wilk_siwy', ludzik: 'wilk' }) - 1;
+  const PYSZALEK = TYPES.push({ name: 'Pyszałek', level: 1, hp: 10, sta: 20, cost: 5, d: [2, 3], range: 1, color: '#6b5a45', special: 'Przechwałki', graf: 'zboj_wyrostek', ludzik: 'jar_wyrostek' }) - 1;
   const BIERNIK = { 'Młody wilk': 'młodego wilka', Pyszałek: 'pyszałka' };
 
   /* ── Stan: nowa gra, start, stare zapisy ───────────────────────── */
@@ -119,7 +119,6 @@
       save();
       pokazPlansze();
     };
-    plansza.querySelector('[data-dalej]').focus({ preventScroll: true });
   }
   function koniecPlansz() {
     if (plansza) plansza.hidden = true;
@@ -152,6 +151,17 @@
       return r;
     }
     const r = next(...args);
+    if (kind === 'banditIntro' && pr().rana89) {
+      const a = hero(), ile = a.hp - pr().rana89;
+      a.hp = pr().rana89;
+      delete S.prologue.rana89;
+      if (ile > 0) {
+        log('Rana na udzie puściła: Dobromir traci ' + ile + ' życia.', 'enemy');
+        window.Walka77?.napis(a.x, a.y, '−' + ile);
+      }
+      save();
+      render();
+    }
     if (kind === 'wolfVictory' && pr().v89 && !etapObozu()) rozbijObozPoWilkach();
     return r;
   });
@@ -258,7 +268,9 @@
     return r;
   });
   Hooks.wrap('spawnBandits', function (next, ...args) {
-    const r = next(...args);
+    const przed = hero().hp, r = next(...args);
+    // Rana otwiera się na oczach gracza, na początku walki, a nie w tle rozmowy (finishScene niżej).
+    if (pr().v89 && przed > hero().hp) { S.prologue.rana89 = hero().hp; hero().hp = przed; }
     if (pr().v89) przeciwnikZbyszka('pyszalek89', PYSZALEK, 'Pyszałek z bandy wybiera sobie Zbyszka: „Chodź no, chłopczyku!”');
     return r;
   });
@@ -328,6 +340,8 @@
     if (I && I.foodItem) S.p.juki.push(I.foodItem('meat', 2), I.foodItem('veggie', 3));
     const m = S.meals || (window.Meals44 && Meals44.ms());
     if (m && m.known && !m.known.includes('rosol')) m.known.push('rosol'); // Dobromir zna rosół myśliwski
+    const a = hero(), zmeczony = Math.round(total('sta', a) * STA_PO_WILKACH);
+    if (a.sta > zmeczony) { a.sta = zmeczony; log('Po walce i całym dniu drogi Dobromir ledwie stoi na nogach.', 'scene'); }
     log('Obóz: Zbyszko gotuje. W jukach starczy na jedną potrawę.', 'scene');
     save();
     render();
@@ -357,7 +371,7 @@
     }
   }
   // Samouczek: sen przerywa napad po kilku godzinach, zanim stamina wróci.
-  const SEN_DO_NAPADU = 4, STA_PO_PRZERWANYM = 0.4;
+  const SEN_DO_NAPADU = 4, STA_PO_PRZERWANYM = 0.4, STA_PO_WILKACH = 0.2;
   Hooks.wrap('restAtCamp', function (next, mode = 'postoj', ...rest) {
     const sam = obozWolny();
     if (sam && canAct() && !fighting()) {
@@ -366,7 +380,7 @@
       const zostalo = S.meals && S.meals.until > S.minutes ? S.meals.until - S.minutes : 0;
       addTime(SEN_DO_NAPADU * 60);
       if (zostalo && S.meals) S.meals.until = S.minutes + zostalo;
-      for (const a of [S.p, asMaster() ? S.master : null]) if (a) a.sta = Math.min(total('sta', a), Math.max(a.sta, Math.round(total('sta', a) * STA_PO_PRZERWANYM)));
+      for (const a of [S.p, asMaster() ? S.master : null]) if (a) a.sta = Math.round(total('sta', a) * STA_PO_PRZERWANYM);
       log('Nocleg przerwany po ' + SEN_DO_NAPADU + ' godz. Stamina nie zdążyła wrócić.', 'enemy');
       S.prologue.oboz89 = 'swit';
       S.scene = { kind: 'swit89' };

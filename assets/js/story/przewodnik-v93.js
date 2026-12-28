@@ -75,7 +75,7 @@
       id: 'zamach', nazwa: 'Walka z wilkami',
       kiedy: () => tutorialLock(),
       kroki: [
-        { k: 'tury', t: 'Teraz twój ruch', x: 'Walka idzie na zmianę: najpierw Ty, potem wrogowie. Wilki czekają, więc spokojnie się rozejrzyj.', d: 'U góry widzisz kolejność: Ty, a po tobie każdy z wrogów. Czerwony pasek nad wilkiem to jego życie, żółty to stamina.', cel: () => '#axis39', ok: 1 },
+        { k: 'tury', t: 'Teraz twój ruch', x: 'Walka idzie na zmianę: najpierw ty, potem wrogowie. Wilki czekają, więc spokojnie się rozejrzyj.', d: 'U góry widzisz kolejność: Ty, a po tobie każdy z wrogów. Czerwony pasek nad wilkiem to jego życie, żółty to stamina.', cel: () => '#axis39', ok: 1 },
         { k: 'zamach', t: 'Użyj szerokiego zamachu', x: 'Dotknij mrugającego przycisku Zamach' + klaw('3') + '. Trafi wszystkich wokół Dobromira.', d: 'Zwykły cios trafia jednego wroga. Zamach zużywa Moc, czyli niebieski pasek u góry. Moc wraca dopiero po pełnym odpoczynku, więc trzymaj ją na trudną chwilę.', cel: () => M(2) },
       ],
     },
@@ -187,6 +187,11 @@
       ],
     },
     {
+      id: 'ksiadz', nazwa: 'Pierwsze zadanie',
+      kiedy: () => poPrologu() && S.quest && !S.quest.discovered && S.map === 'village' && !fighting() && !okno() && blisko(Samouczek89.cel()) && !!el('#act39 [data-m="g"][aria-label="Rozmowa"]'),
+      kroki: [{ k: 'gadaj', t: 'To ksiądz Mateusz', x: 'Jesteś na miejscu. Dotknij dużego przycisku' + klaw('F') + ' i porozmawiaj.', d: 'Po tej rozmowie wszystkie drogi stoją otworem, a zadania znajdziesz w dzienniku.', cel: () => M('g') }],
+    },
+    {
       id: 'kon', nazwa: 'Jazda konna',
       kiedy: () => poPrologu() && mounted() && !fighting() && !okno() && ile('sam-krok') >= 6,
       kroki: [
@@ -206,7 +211,7 @@
     },
     {
       id: 'zbior', nazwa: 'Zbieranie',
-      kiedy: () => poPrologu() && !fighting() && !okno() && !!el('#act39 [data-m="g"].act43'),
+      kiedy: () => poPrologu() && S.quest?.discovered && !fighting() && !okno() && !!el('#act39 [data-m="g"].act43'),
       kroki: [{ k: 'zbierz', t: 'Coś tu jest', x: 'Obok jest coś dla ciebie. Dotknij dużego przycisku i sprawdź.', d: 'Zioła, grzyby, owoce i mięso przydadzą się do gotowania i dla konia. Za rzeczy z cudzego ogrodu trzeba zapłacić.', cel: () => M('g') }],
     },
     {
@@ -240,6 +245,7 @@
       kroki: [{ k: 'sen', t: 'Czas odpocząć', x: 'Masz mało staminy. Dotknij ogniska i prześpij się, zanim ruszysz do walki.', d: 'Pełny odpoczynek oddaje życie, staminę i Moc, a flaszki znów są pełne. Najbezpieczniej śpi się we wsi.', cel: () => PAS('Obóz'), ok: 1 }],
     },
   ];
+  const blisko = (c) => !!c && c.x != null && Math.max(Math.abs(c.x - hero().x), Math.abs(c.y - hero().y)) <= 1;
   function lup() {
     const a = hero(), d = (map().drops || []).filter((x) => !x.dropped && Math.max(Math.abs(x.x - a.x), Math.abs(x.y - a.y)) <= 5);
     return d.sort((u, v) => odl(u) - odl(v))[0] || null;
@@ -281,8 +287,10 @@
   const stanOkien = () => okno() + '|' + Card39.isOpen();
   const wObrebieOkna = () => okno() && $('dialogBody').offsetParent !== null;
 
+  // Numer kroku liczymy od pierwszego pokazanego: kroki załatwione wcześniej nie robią dziury („krok 4 z 7” na start).
+  const odKroku = {};
   function rysujKarte(t) {
-    const { l, kr, i, n } = t;
+    const { l, kr } = t, od = (odKroku[l.id] = Math.min(odKroku[l.id] ?? t.i, t.i)), i = t.i - od, n = t.n - od;
     karta.innerHTML = `<header><small>${l.nazwa}${n > 1 ? ` · krok ${i + 1} z ${n}` : ''}</small></header>
 <b>${kr.t}</b><p>${kr.x}</p><div class="dol93">${kr.d ? `<details><summary>Dlaczego?</summary><p>${kr.d}</p></details>` : ''}<button type="button" data-prz="pomin">Pomiń lekcję</button>${kr.ok ? '<button type="button" class="ok93" data-prz="ok">Rozumiem</button>' : ''}</div>`;
     karta.style.animation = 'none';
