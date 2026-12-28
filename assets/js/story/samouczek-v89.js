@@ -157,7 +157,7 @@
       delete S.prologue.rana89;
       if (ile > 0) {
         log('Rana na udzie puściła: Dobromir traci ' + ile + ' życia.', 'enemy');
-        window.Walka77?.napis(a.x, a.y, '−' + ile);
+        window.Walka77?.napis(a.x, a.y, '−' + ile, 'stara rana');
       }
       save();
       render();
