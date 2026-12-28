@@ -16,10 +16,10 @@
   // rozpoznaje ją przy oddaniu kielicha, nie przy pierwszej rozmowie (design/PROLOG.md, sekcja 9, „Do dopracowania”).
   function shieldScene() {
     const d = open(M), kielich = hasQuestItem('chalice');
-    say(d, M, T, kielich ? 'Stój. Kielich… i ta tarcza. Skąd ją masz?' : 'Stój. Skąd masz tę tarczę?');
-    say(d, M, T, 'Znam to złote pole. Kiedy byłem jeszcze zbrojnym, Dobromir wyniósł mnie na niej z bitwy.');
+    say(d, M, T, kielich ? 'Zaczekaj. Kielich… i ta tarcza. Skąd ją masz?' : 'Zaczekaj. Skąd masz tę tarczę?');
+    say(d, M, T, 'Znam to złote pole. Kiedy byłem jeszcze zbrojnym, Dobromir wyniósł mnie na tej tarczy z bitwy.');
     choices(d, [
-      { text: 'Leżała przy Brunonie. Zabrał ją mistrzowi na trakcie.', meta: 'Bez skutków.', fn: () => shieldRest('I sam ją odebrałeś. Dobromir nie wstydziłby się takiego giermka.') },
+      { text: 'Leżała przy Brunonie. Zabrał ją mojemu panu na trakcie.', meta: 'Bez skutków.', fn: () => shieldRest('I sam ją odebrałeś. Dobromir nie wstydziłby się takiego giermka.') },
       { text: 'Teraz jest moja.', meta: 'Bez skutków.', fn: () => shieldRest('Twoja. Tylko nie zastaw jej u kupca, drugi raz nikt ci jej nie odda.') }
     ]);
   }
@@ -27,7 +27,7 @@
     S.flags.tarcza48 = 1; save();
     const d = open(M);
     say(d, M, T, reply);
-    say(d, M, T, 'Teraz rozumiem, czemu Brunon dowlókł się do obozu ledwo żywy. To Dobromir go tak urządził.');
+    say(d, M, T, 'Teraz rozumiem, czemu Brunon dowlókł się do obozu ledwo żywy. To Dobromir go tak urządził. Ufam ci, chłopcze.');
     progress('Dalej', () => priestDialog());
   }
 

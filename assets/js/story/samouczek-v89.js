@@ -160,14 +160,14 @@
   const SCENY = {
     swit89(d) {
       para(d, 'Środek nocy. Trzask gałęzi. Dwóch ludzi z nożami skrada się do juków.');
-      say(d, 'Pan Dobromir', 10, 'Zbóje. Zbyszko, miecz w dłoń!', 'gniew');
+      say(d, 'Pan Dobromir', 10, 'Zbóje! Zbyszko, miecz w dłoń!', 'gniew');
       para(d, 'Sen przerwany: Moc nie wróciła, a staminy jest mało. Walczycie obaj, najpierw Dobromir, potem Zbyszko.', 'fine');
       progress('Do broni', zacznijNapad);
     },
     poswicie89(d) {
-      say(d, 'Pan Dobromir', 10, 'To nie byli zwykli złodzieje. Ktoś ich przysłał.');
-      say(d, 'Zbyszko', -1, 'Zawracamy, panie?', 'zaskoczenie');
-      say(d, 'Pan Dobromir', 10, 'Rycerz nie zawraca. Ale niewyspany też daleko nie zajedzie.', 'kpina');
+      say(d, 'Pan Dobromir', 10, 'To nie byli zwykli złodzieje. Sprawdzali, co wieziemy i ilu nas jest.');
+      say(d, 'Zbyszko', -1, 'To może zawrócimy, panie?', 'zaskoczenie');
+      say(d, 'Pan Dobromir', 10, 'Rycerz nie zawraca. Ale niewyspany daleko nie zajedzie. Kładź się, do świtu jeszcze kawał nocy.', 'kpina');
       para(d, 'Pełny odpoczynek odnawia Moc i daje premię Wypoczęty: +25% maks. staminy przez 12 godzin.', 'fine');
       choices(d, [
         {
@@ -350,7 +350,7 @@
         const r = o.apply(this, a);
         if (!r && obozWolny() && etapObozu() === 'gotuj') {
           S.prologue.oboz89 = 'spij';
-          log('Pan Dobromir: „Starczy. Teraz spać, do świtu.”', 'scene');
+          log('Pan Dobromir: „Starczy. Teraz spać, aż do świtu.”', 'scene');
         }
         return r;
       };

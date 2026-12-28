@@ -133,7 +133,7 @@
   };
 
   /* Duże popiersie do okna rozmowy C (144×168); null, gdy postać nie ma jeszcze portretów. */
-  const ktoMowi = (type, n) => type === -1 ? 'zbyszko' : type === 10 || /^Pan Dobromir/.test(n) ? 'dobromir' : /^Brunon/.test(n) ? 'brunon' : /^Kupiec Wojciech/.test(n) ? 'kupiec_wojciech' : null;
+  const ktoMowi = (type, n) => type === -1 ? 'zbyszko' : type === 10 || /^Pan Dobromir/.test(n) ? 'dobromir' : /^(Brunon|Herszt z młotem)/.test(n) ? 'brunon' : /^Kupiec Wojciech/.test(n) ? 'kupiec_wojciech' : null;
   C.bust = function (type, name, mina) {
     const kto = ktoMowi(type, String(name || ''));
     return kto ? portret(kto, mina, '0 0 144 168') : null;
@@ -142,7 +142,7 @@
   const _speaker = C.speaker;
   C.speaker = function (type, name, mina) {
     const n = String(name || '');
-    const kto = type === -1 ? 'zbyszko' : type === 10 || /^Pan Dobromir/.test(n) ? 'dobromir' : /^Brunon/.test(n) ? 'brunon' : /^Kupiec Wojciech/.test(n) ? 'kupiec_wojciech' : null;
+    const kto = type === -1 ? 'zbyszko' : type === 10 || /^Pan Dobromir/.test(n) ? 'dobromir' : /^(Brunon|Herszt z młotem)/.test(n) ? 'brunon' : /^Kupiec Wojciech/.test(n) ? 'kupiec_wojciech' : null;
     return kto ? portret(kto, mina, '0 4 144 144') : _speaker.call(this, type, name);
   };
 
