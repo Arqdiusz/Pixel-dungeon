@@ -340,14 +340,14 @@ function draw() {
   // v89: koń bez jeźdźca. Gdy idzie za giermkiem, stoi w drugim planie tuż za nim (chod-konia-v89.js).
   let hv = null, zaMna = false;
   if (!actor.mounted && h.map === S.map) {
-    zaMna = !replay && !fighting() && !h.zostan;
+    zaMna = !replay && !fighting() && !h.zostan && S.scene?.kind !== 'farewell'; // przy umierającym mistrzu Chaber stoi z boku
     const stary = replay && !(ChodKonia.stan && ChodKonia.stan.lx === h.x && ChodKonia.stan.ly === h.y);
     hv = stary ? { x: h.x, y: h.y, dir: h.dir || 'right', klatka: null } : ChodKonia.poz(replay ? S.p.horse : h, !replay && asMaster() ? entityVisual(S.p, 'squire') : entityVisual(actor, 'actor'), zaMna);
   } else motions.delete('horse');
   // v89: w prologu, gdy Dobromir idzie pieszo, giermek prowadzi Chabra, a juczny idzie po tym samym śladzie pole dalej.
   const sznur = !replay && asMaster() && !actor.mounted && zaMna && hv;
   const rysujKonia = () => {
-    if (sznur) {
+    if (sznur && S.scene?.kind !== 'farewell') {
       const j = ChodKonia.drugi();
       if (j) { Ludziki.cien(c, j.x * T + 16, j.y * T + 27, 16); Ludziki.kon(c, j.x * T + 16, j.y * T + 27, 'juczny', j.dir, j.klatka); }
     }
@@ -355,25 +355,27 @@ function draw() {
     Ludziki.kon(c, hv.x * T + 16, hv.y * T + 27, Konie.wyglad(h), hv.dir, hv.klatka);
   };
   let actors = [...enemies, ...npcs];
-  actors.push({ ...actor, type: (replay?.master ?? asMaster()) ? 10 : -1, controlled: true });
-  if (replay?.master ?? asMaster()) {
+  if (!replay?.scena96) actors.push({ ...actor, type: (replay?.master ?? asMaster()) ? 10 : -1, controlled: true });
+  actors.push(...(replay?.dodatki || window.Final96?.naPlanszy() || [])); // v96: postacie sceny z Brunonem rysują się same (final-v96.js)
+  if ((replay?.master ?? asMaster()) && !replay?.scena96) {
     let p = replay?.p || S.p;
     if (!enemies.some((e) => e.x === p.x && e.y === p.y)) {
       // v81: giermek jedzie na jucznym koniu; gdy mistrz zsiada, giermek staje obok swojego konia.
       const konno = !!actor.mounted;
       actors.push({ ...p, type: -1, id: 'squire', mounted: konno, kon: 'juczny' });
-      if (!konno && !sznur) {
+      if (!konno && !sznur && S.scene?.kind !== 'farewell') { // w scenie pożegnania juczny już uciekł
         const obok = [[-1, 0], [1, 0], [0, 1], [0, -1]].map(([dx, dy]) => ({ x: p.x + dx, y: p.y + dy }))
           .find((q) => !blocked(q.x, q.y) && !occupied(q.x, q.y) && !(q.x === actor.x && q.y === actor.y) && !(q.x === h.x && q.y === h.y));
         if (obok) { Ludziki.cien(c, obok.x * T + 16, obok.y * T + 27, 16); Ludziki.kon(c, obok.x * T + 16, obok.y * T + 27, 'juczny'); }
       }
     }
   }
-  if (hv && !zaMna) actors.unshift({ luzak: true, y: hv.y });
+  if (hv && !zaMna) actors.unshift({ luzak: true, y: hv.y - 0.5 }); // koń stoi za ludźmi z tego samego rzędu
   for (let a of actors.sort((u, v) => u.y - v.y)) {
     if (m.v41) V41.flush(c, a.y);
     if (a.luzak || (zaMna && hv && (sznur ? a.id === 'squire' : a.controlled))) rysujKonia();
     if (a.luzak) continue;
+    if (a.rys) { a.rys(c); continue; }
     if (a.hp !== undefined && a.hp <= 0) continue;
     let id = a.controlled ? 'actor' : a.id,
       v = entityVisual(a, id),

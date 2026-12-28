@@ -567,6 +567,8 @@
         `<span class="axArr">${icon('mv1')}</span>` +
         chip(e, TYPES[e.type].name.split(' ')[0].replace(',', ''), enemyStatus38(e)[0], e.level, threat(e));
     axis.innerHTML = h;
+    axis.classList.toggle('gesto', enemies.length > 3);
+    axis.classList.toggle('ciasno', enemies.length > 4); // v96: przy wielu wrogach karty zwężają się do szerokości okna
     // v40: stuknięcie zaznacza cel, przytrzymanie albo prawy przycisk otwiera kartę.
     axis.querySelectorAll('.ax39').forEach((b) =>
       pressable(

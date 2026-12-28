@@ -256,8 +256,8 @@ function resumeScene() {
         say(d, 'Zbyszko', -1, 'Krew wam leci po nodze, panie. W jukach jest płótno.', 'smutek');
         say(d, 'Pan Dobromir', 10, 'Zadrapanie. No dobrze, dawaj, bo i tak nie dasz mi spokoju.', 'kpina');
       }
-      say(d, 'Pan Dobromir', 10, 'Zmierzcha. Tu zanocujemy. Rozpal ogień, Zbyszko.');
-      progress('Rozbij obóz', finishScene);
+      say(d, 'Pan Dobromir', 10, 'Zmierzcha. Zejdźmy z traktu, na polanę między drzewami. Tam rozpalisz ogień, Zbyszko.');
+      progress('Zejdź z traktu', finishScene);
     }
     if (sc.kind === 'banditIntro') {
       // v89: krótko (design/PROLOG-SAMOUCZEK.md, scena 6); obrony uczy napad w nocy

@@ -209,7 +209,7 @@ function prologueFatal() {
       before,
     );
   }
-  log('Brunon uderza podstępnie. Walka dobiega końca, a giermek uchodzi z życiem.', 'enemy');
+  log('Brunon rusza na Dobromira z młotem.', 'enemy');
   S.combat.active = false;
   S.scene = { kind: 'farewell', step: 0 };
   S.maps.road3.enemies = [];

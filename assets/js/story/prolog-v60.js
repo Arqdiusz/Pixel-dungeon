@@ -134,6 +134,13 @@
     const a = hero(),
       who = n && n.id ? n : map().npcs.find((x) => Math.abs(x.x - a.x) + Math.abs(x.y - a.y) <= 1);
     if (!who || who.id !== 'wojciech60' || Math.abs(who.x - a.x) + Math.abs(who.y - a.y) > 1) return next(n);
+    // Po wilkach jest wieczór: najpierw obóz, wóz poczeka do rana (samouczek-v89.js).
+    if (S.prologue.oboz89 === 'zejdz') {
+      stopHold();
+      log('Pan Dobromir: „Najpierw nocleg. Do wozu zajrzymy rano.”', 'scene');
+      render();
+      return;
+    }
     S.prologue.traveller = true;
     S.scene = { kind: 'traveller', step: 0 };
     stopHold();

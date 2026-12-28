@@ -122,18 +122,44 @@
       ],
     },
     {
+      id: 'zejscie', nazwa: 'Miejsce na obóz',
+      kiedy: () => pr().oboz89 === 'zejdz' && !pr().done && !fighting() && !okno(),
+      kroki: [{ k: 'idz', t: 'Zejdź z traktu', x: 'Idź za kółkiem z jedynką na polanę po południowej stronie traktu.', d: 'Przy drodze ogień widać z daleka. Między drzewami trudniej was znaleźć, choć i tam w nocy bywa niebezpiecznie.', cel: () => '#cel89' }],
+    },
+    {
       id: 'oboz', nazwa: 'Obóz',
       kiedy: () => Samouczek89.obozWolny() && !fighting(),
       kroki: (() => {
         const spij = () => pr().oboz89 === 'spij', zak = (z) => !!el('#dialog .tabs40 .on[data-zak=' + z + ']');
         return [
-          { k: 'otworz', t: 'Otwórz obóz', x: 'Dotknij mrugającego ogniska' + klaw('E') + '.', d: 'W obozie odpoczywasz, gotujesz i karmisz konia. Dziś zostajecie tu na noc.', cel: () => PAS('Obóz'), jest: () => widok('camp') },
+          { k: 'otworz', t: 'Otwórz obóz', x: 'Dotknij mrugającego ogniska' + klaw('E') + '.', d: 'Po prologu rozbijesz obóz tak samo: tym przyciskiem, w każdym miejscu, poza walką.', cel: () => PAS('Obóz'), jest: () => widok('camp') },
+          { k: 'poco', t: 'Do czego służy obóz', x: 'Tu odpoczywasz, gotujesz i karmisz konia. Każda z tych rzeczy ma swoją zakładkę.', d: 'Dziś zostajecie tu na noc: najpierw kolacja, potem sen.', cel: () => '#dialog .tabs40', jest: spij, ok: 1 },
           { k: 'kuchnia', t: 'Najpierw kolacja', x: 'Dotknij zakładki Gotowanie.', d: 'Posiłek leczy i daje bonus na wiele godzin, na przykład więcej siły albo staminy. Działa jeden bonus naraz.', cel: () => '#dialog [data-zak=g]', jest: () => spij() || zak('g') },
           { k: 'danie', t: 'Wybierz potrawę', x: 'Dotknij rosołu, który mruga.', d: 'Wyszarzonych potraw nie ugotujesz: nie znasz przepisu albo brakuje składników. Pod spodem widzisz, co masz, a czego potrzeba.', cel: () => '#dialog [data-dan=rosol]', jest: () => spij() || !!el('#dialog [data-gotuj]') },
+          { k: 'skladniki', t: 'Sprawdź składniki', x: 'Pierwsza liczba mówi, ile masz, druga, ile zużyje potrawa. Na jeden rosół starczy.', d: 'Mięso daje polowanie, a warzywa, grzyby i owoce zbierzesz po drodze. Dotknij składnika, a zobaczysz, skąd go wziąć.', cel: () => '#dialog .skls', jest: spij, ok: 1 },
+          { k: 'bonus', t: 'Co ci da posiłek', x: 'Po prawej widzisz bonus i to, na ile godzin starczy. Każda potrawa daje inny.', d: 'Działa jeden bonus naraz, nowy zastępuje stary. Kto je raz za razem, przejada się i słabnie.', cel: () => '#dialog .polki', jest: spij, ok: 1 },
           { k: 'gotuj', t: 'Ugotuj', x: 'Dotknij przycisku na dole okna.', d: 'Czas posiłku nie płynie, gdy śpisz, więc bonusu wystarczy na jutro.', cel: () => '#dialog [data-gotuj]', jest: spij },
-          { k: 'sen', t: 'Teraz sen', x: 'Dotknij zakładki Odpoczynek.', d: 'Zwykła stamina wraca też w marszu, ale Moc odnawia tylko pełny odpoczynek.', cel: () => '#dialog [data-zak=o]', jest: () => zak('o') },
-          { k: 'nocleg', t: 'Wybierz Nocleg', x: 'Dotknij Noclegu, który mruga.', d: 'Drzemka i Postój są krótkie: oddają trochę sił. Nocleg to pełny odpoczynek: wraca Moc, flaszki się napełniają, a rano jesteś Wypoczęty i masz więcej staminy.', cel: () => '#dialog [data-tryb=nocleg]', jest: () => !!el('#dialog [data-tryb=nocleg][aria-pressed=true]') },
-          { k: 'spij', t: 'Kładź się', x: 'Dotknij „Odpocznij” na dole.', d: 'Słupki pokazują ryzyko napadu o każdej godzinie. W dziczy nocą jest największe, we wsi nic ci nie grozi.', cel: () => '#dialog [data-spij]' },
+          { k: 'sen', t: 'Teraz sen', x: 'Dotknij zakładki Odpoczynek.', d: 'Stamina wraca powoli także w marszu, ale Moc odnawia tylko pełny odpoczynek.', cel: () => '#dialog [data-zak=o]', jest: () => zak('o') },
+          { k: 'rodzaje', t: 'Cztery rodzaje odpoczynku', x: 'Drzemka i Postój są krótkie i oddają trochę sił. Nocleg trwa osiem godzin. „Do pełna” kończy się, gdy odzyskasz wszystkie siły.', d: 'Pod nazwą widzisz, ile godzin prześpisz i jakie jest ryzyko napadu.', cel: () => '#dialog .tryby', ok: 1 },
+          { k: 'ryzyko', t: 'Ryzyko napadu', x: 'Każdy słupek to jedna godzina. Im wyższy, tym łatwiej o napad.', d: 'Najgroźniej jest w nocy, w dziczy. We wsi nic ci nie grozi. Lepszy zestaw obozowy zmniejsza ryzyko.', cel: () => '#dialog .os', ok: 1 },
+          { k: 'nocleg', t: 'Wybierz Nocleg', x: 'Dotknij Noclegu, który mruga.', d: 'To pełny odpoczynek: wraca Moc, flaszki się napełniają, a rano jesteś Wypoczęty i masz więcej staminy.', cel: () => '#dialog [data-tryb=nocleg]', jest: () => !!el('#dialog [data-tryb=nocleg][aria-pressed=true]') },
+          { k: 'spij', t: 'Kładź się', x: 'Dotknij „Odpocznij” na dole.', d: 'Paski u góry pokazują, ile sił odzyskasz, jeśli nikt was nie obudzi.', cel: () => '#dialog [data-spij]' },
+        ];
+      })(),
+    },
+    {
+      id: 'mapa', nazwa: 'Plansza i mapa',
+      kiedy: () => !pr().done && pr().oboz89 === 'po' && S.map === 'road1' && !fighting() && (!okno() || widok('map')),
+      kroki: (() => {
+        const ok = (k) => !!pam().ok['mapa:' + k], swiat = () => !!el('#dialog .mp64.swiat');
+        return [
+          { k: 'lupa', t: 'Lupa', x: 'Przybliża i oddala planszę.', d: 'To samo zrobisz dwoma palcami na planszy.', cel: () => '#zoom38', jest: okno, ok: 1 },
+          { k: 'oko', t: 'Oko', x: 'Pokazuje, dokąd patrzą wrogowie. Gdy wejdziesz na żółte pole, zaczną walkę.', d: 'Niebieskie pola to twoje pole widzenia. Dotknij oka jeszcze raz, a wszystko zniknie.', cel: () => '#mapbtn39 [aria-label="Pola widzenia wrogów"]', jest: okno, ok: 1 },
+          { k: 'mapa', t: 'Otwórz mapę', x: 'Dotknij mrugającego kompasu' + klaw('M') + '.', cel: () => '#map39', jest: () => widok('map') || ok('swiatok') },
+          { k: 'lokalna', t: 'Mapa okolicy', x: 'To kraina, w której jesteś. Czerwone kółko to ty. Puste miejsca dopiero odkryjesz.', d: 'Mapa odkrywa się, gdy idziesz. Zaznacza też wyjścia i ludzi, którzy mają do ciebie sprawę.', cel: () => '#dialog .mp64Mapa', jest: swiat, ok: 1 },
+          { k: 'swiat', t: 'Teraz cały świat', x: 'Dotknij zakładki „Świat”.', cel: () => '#dialog .mp64Tabs button:nth-child(2)', jest: () => swiat() || ok('swiatok') },
+          { k: 'swiatok', t: 'Mapa świata', x: 'Kolorowe miejsca już znasz, szare dopiero odkryjesz. Romb z jedynką to Brzezina, cel podróży.', d: 'Mapę przesuniesz palcem. Z każdą nową krainą robi się na niej więcej kolorów, a przy rombach zobaczysz swoje zadania.', cel: () => '#dialog .mp64Mapa', ok: 1 },
+          { k: 'zamknij', t: 'Ruszaj w drogę', x: 'Zamknij mapę krzyżykiem i jedź za kółkiem.', d: 'W zakładce „Zadania” sprawdzisz później, co masz do zrobienia.', cel: () => '#closeDialog', jest: () => !okno() },
         ];
       })(),
     },

@@ -48,6 +48,14 @@ body.v39 .ax39.target{border-color:var(--wax-ln)!important;border-width:2px!impo
 body.v39 .axFace{width:44px;height:38px;overflow:hidden;display:flex;justify-content:center;align-items:flex-end;background:var(--parch)}
 body.v39 .axFace svg{width:42px;height:46px;margin-bottom:-8px;display:block}
 body.v39 .axName{font:700 10.5px/1 var(--body);max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* v96: pięciu i więcej w walce: karty dzielą się szerokością okna, zamiast wychodzić poza krawędź. */
+body.v39 #axis39.gesto{gap:3px;padding-right:9px}
+body.v39 #axis39.gesto .ax39{flex:1 1 0;min-width:40px;max-width:52px}
+body.v39 #axis39.gesto .axFace{width:100%}
+body.v39 #axis39.gesto .axName{max-width:100%;letter-spacing:-.02em;text-overflow:clip}
+body.v39 #axis39.gesto .axArr .icon{width:7px;height:12px}
+body.v39 #axis39.ciasno .axArr{display:none}
+body.v39 #axis39.ciasno .axName{font-size:9.5px;text-overflow:ellipsis}
 body.v39 .axLvl{position:absolute;left:-5px;top:-6px;display:flex}
 body.v39 .axSt{position:absolute;right:-3px;top:-3px;width:9px;height:9px;border:1.5px solid var(--k-1a120c-ln)}
 

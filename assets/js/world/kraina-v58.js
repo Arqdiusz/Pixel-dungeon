@@ -181,6 +181,7 @@ function maluj(M, plan) {
   };
   function ogien(g, X, Y, t) { const f = Math.floor(t * 7) % 3; R(g, X - 6, Y - 12 - f, 12, 10 + f, C.ogien[0]); R(g, X - 4 + f, Y - 18 - f * 2, 6, 14, C.ogien[1]); R(g, X - 2, Y - 11, 5, 8, C.ogien[2]) }
   M.ogien = ogien;
+  M.rek = REK; // v96: obóz w prologu stawia namiot i ognisko na gotowej mapie (samouczek-v89.js)
   // koło młyńskie stoi bokiem do nurtu: widać łopatki, t przesuwa je w dół
   function kolo(g, X, Y, t) { const o = Math.floor(t * 9) % 12; R(g, X - 2, Y, 22, 84, C.deska[0]); for (let j = -12; j < 84; j += 12) { const yy = Math.max(0, j + o), h = Math.min(6, 84 - yy, j + o + 6); if (h > 0) { R(g, X, Y + yy, 18, h, C.deska[3]); R(g, X, Y + yy, 18, Math.min(2, h), C.deska[4]) } } R(g, X + 6, Y + 2, 6, 80, C.deska[1]) }
   M.kolo = kolo;

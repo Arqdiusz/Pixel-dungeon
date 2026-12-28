@@ -233,6 +233,10 @@ def run():
               w.zamach = S.master.moc + ' ' + map().enemies.filter((e) => e.basior && e.ugryzl).length + ' ' + Prolog60.krwawi(S.master);
               S.combat.active = false; map().enemies = []; S.prologue.wolvesWon = true; S.prologue.basior = 'jama'; closeDialog();
               S.scene = { kind: 'wolfVictory', step: 0 }; finishScene();
+              // v96: najpierw zejście z traktu, obóz staje dopiero na polanie.
+              S.master.effects = []; restAtCamp('nocleg'); w.zejscie = [S.prologue.oboz89, Przewodnik93.teraz()?.l.id, blocked(29, 18)].join(' ');
+              { const c = Samouczek89.cel(); hero().x = c.x - 1; hero().y = c.y; move(1, 0); for (let i = 0; i < 20 && S.prologue.oboz89 === 'zejdz'; i++) await spij(50); }
+              w.polana = [blocked(29, 18), blocked(31, 18), campRisk(S.map, S.minutes, 8, 1) > 0].join(' ');
               w.oboz = S.prologue.oboz89 + ' ' + $('dialog').open + ' ' + (Przewodnik93.teraz()?.l.id === 'oboz');
               restAtCamp('nocleg'); w.bezJedzenia = S.prologue.oboz89;
               w.gotuj = Meals44.cook('rosol', 1) + S.prologue.oboz89;
@@ -247,7 +251,7 @@ def run():
               await spij(100); const wyb = [...document.querySelectorAll('#dialog .choices button')];
               w.wybor = wyb.map((b) => b.disabled).join(' '); wyb[0] && wyb[0].click();
               w.pelna = [S.prologue.oboz89, S.master.moc, S.master.effects.some((e) => e.wyp89), S.master.sta === total('sta', S.master), Math.floor((S.minutes % 1440) / 60) >= 6].join(' ');
-              closeDialog(); S.scene = null;
+              closeDialog(); S.scene = null; w.zwiniety = blocked(29, 18);
               w.cel = JSON.stringify(Samouczek89.cel());
               w.powrot = [Samouczek89.zamkniete(S.maps.road1.exits.find((e) => e.to === 'road3'), 'road1'), Samouczek89.zamkniete(S.maps.road3.exits.find((e) => e.to === 'road1'), 'road3'), Samouczek89.zamkniete(S.maps.road3.exits.find((e) => e.to === 'village'), 'road3')].join(' ');
               { const x = hero().x, y = hero().y; S.map = 'road3'; hero().x = 20; hero().y = 2; useExit(S.maps.road3.exits.find((e) => e.to === 'forest'));
@@ -257,9 +261,9 @@ def run():
               return w;
             })()""")
             check(
-                sam == {"plansza": True, "moc": "1 1 true", "zamach": "0 1 true", "wilczek": "true true", "oboz": "gotuj true true", "bezJedzenia": "gotuj",
+                sam == {"plansza": True, "moc": "1 1 true", "zamach": "0 1 true", "wilczek": "true true", "zejscie": "zejdz zejscie false", "polana": "true true true", "oboz": "gotuj false true", "bezJedzenia": "gotuj",
                         "gotuj": "spij", "sen": "swit swit89 0 false true", "napad": "2 1 obrona NAPAD!",
-                        "wybor": "false true", "pelna": "po 1 true true true", "cel": '{"map":"road3","x":15,"y":10}', "powrot": "false false true", "monit": "road3 Pan DobromirCzas wrócić na trakt i iść do Brzeziny.", "jama": "Jama wilków"},
+                        "wybor": "false true", "pelna": "po 1 true true true", "zwiniety": False, "cel": '{"map":"road3","x":15,"y":10}', "powrot": "false false true", "monit": "road3 Pan DobromirCzas wrócić na trakt i iść do Brzeziny.", "jama": "Jama wilków"},
                 f"Prolog jako samouczek: plansze, Moc, obóz, napad w nocy, odpoczynek do pełna, monit przy bocznym przejściu, Jama wilków ({sam})",
             )
 

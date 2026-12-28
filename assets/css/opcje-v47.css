@@ -9,5 +9,3 @@ body.v40 .opt47grid button{min-height:46px;margin:0}
 body.v40 .opt47sec .motyw46{margin-top:0;padding:6px 10px}
 body.v40 .full47 button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:110px}
 body.v40 .full47 .icon{width:18px;height:18px}
-/* Oś tury w walce kończy się przed ikoną Opcji w prawym górnym rogu. */
-body.v39 #view #axis39{right:52px}

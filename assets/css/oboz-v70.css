@@ -140,7 +140,9 @@ body.v40 #dialog .ob70 .zczego .da{background:var(--zk-pan2)!important;border:1p
 
 /* — poziom: niskie okno, więc wszystko przewija się razem — */
 html.poziom body.v40 #dialog[data-view="camp"] #dialogBody{overflow:auto}
-html.poziom body.v40 #dialog[data-view="camp"] .ob70{height:auto}
+html.poziom body.v40 #dialog[data-view="camp"] .ob70{height:auto;flex:none}
 html.poziom .ob70>.tresc{overflow:visible}
 html.poziom .ob70>.stopka{position:sticky;bottom:-8px;z-index:2;background:var(--zk-pan)}
 html.poziom .ob70>.szuf{position:fixed;inset:12px}
+/* Lekcja przewija okno do tych miejsc: zostaw zapas na przyklejone zakładki u góry i przycisk na dole. */
+html.poziom .ob70 :is(.skls,.polki,.os,.tryby){scroll-margin:70px 0 84px}
