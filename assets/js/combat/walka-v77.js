@@ -450,7 +450,7 @@
       replay = null;
       fx = null;
       speedup = 1;
-      if (hasCombat && (S.scene || S.outcome)) {
+      if (hasCombat && (S.scene || S.outcome) && !window.Final96?.czeka()) {
         render();
         $('busyLabel').textContent = 'Za chwilę rozmowa…';
         setTimeout(() => { busy = false; render(); done(); }, 1400);

@@ -11,7 +11,7 @@ Oznaczenia: ✅ = wgrane do repo / GitHub Pages; 📦 = przygotowana paczka, nie
 
 - **Pasek rundy w walce** sięga do krawędzi okna gry (zostawał odstęp po dawnym przycisku Opcji). Przy czterech i więcej wrogach karty się zwężają, więc cała kolejka z Brunonem mieści się bez ucinania.
 - **Zejście z traktu:** po wilkach nie otwiera się od razu okno Obóz. Kółko prowadzi na polanę na południe od drogi, tam Zbyszko stawia namiot i rozpala ogień. Napad w nocy dzieje się przy tym ognisku, rano obóz znika.
-- **Nauka obozu (13 krótkich kroków):** do czego służą zakładki, składniki „masz / potrzeba”, bonus z posiłku, cztery rodzaje odpoczynku, ryzyko napadu. Okno pokazuje w prologu prawdziwe ryzyko zamiast „bezpiecznie”.
+- **Nauka obozu (12 krótkich kroków):** do czego służą zakładki, składniki „masz / potrzeba”, bonus z posiłku, cztery rodzaje odpoczynku, ryzyko napadu. Okno pokazuje w prologu prawdziwe ryzyko zamiast „bezpiecznie”.
 - **Lekcja „Plansza i mapa”** o świcie: lupa, oko, kompas, mapa okolicy i mapa świata.
 - **Finał z Brunonem na planszy** (`final-v96.js`): Brunon podchodzi i uderza młotem, Dobromir tnie go przez bok i pada, Brunon zabiera Tarczę Rodu i ucieka do lasu, za nim zbóje i juczny koń. W czasie pożegnania mistrz leży na trakcie, a Zbyszko stoi przy nim. Dotknięcie planszy przyspiesza scenę.
 - Dwa zdania zmienione, żeby pasowały do nowej kolejności: Dobromir każe zejść na polanę, przycisk „Zejdź z traktu”.

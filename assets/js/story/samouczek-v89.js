@@ -10,7 +10,7 @@
  *    (Nocleg albo „Do pełna” od 6 godzin), który daje też premię „Wypoczęty” (+25% maks. staminy przez 12 godzin).
  *    Premia z posiłku stoi w czasie snu. Dawna „moc” z liczbami (bazaCechy 'power') znika.
  * 5. Obóz po wilkach (S.prologue.oboz89: 'zejdz' → 'gotuj' → 'spij' → 'swit' → 'walka' → 'po-walce' → 'po'): po wilkach gracz
- *    schodzi z traktu na polanę (OBOZ), tam staje namiot z ogniskiem (stawObozowisko). Okno Obóz działa w prologu, Zbyszko gotuje z juków. Nocleg przerywa po 4 godzinach napad (stamina tylko do 40%, Mocy brak).
+ *    schodzi z traktu na polanę (OBOZ), tam staje namiot z ogniskiem (S.prologue.obozowisko). Okno Obóz działa w prologu, Zbyszko gotuje z juków. Nocleg przerywa po 4 godzinach napad (stamina tylko do 40%, Mocy brak).
  * 6. Napad w nocy (baner „NAPAD!”): dwóch zwiadowców zbójów (bohaterowie jeszcze nie znają Brunona). Pierwsza runda:
  *    tylko obrona. Po ruchu Dobromira gracz wybiera ruch Zbyszka (#ruch89). Zwiadowca z e.naZbyszka bije Zbyszka
  *    (Zbyszko nie spada poniżej 1 HP), drugi Dobromira. Po walce wybór jak po obronie obozu: „Odpoczynek do pełna.”
@@ -202,7 +202,7 @@
     if (zostalo && S.meals) S.meals.until = S.minutes + zostalo; // premia z posiłku stała w czasie snu
     for (const a of [S.p, S.master]) if (a && a.alive !== false) { a.hp = total('hp', a); wypoczety(a); }
     S.prologue.oboz89 = 'po';
-    zwinObozowisko();
+    delete S.prologue.obozowisko;
     zamknijScene();
     log('Odpoczynek do pełna: ' + h + ' godz. Moc odnowiona. Wypoczęty: +25% maks. staminy przez 12 godzin.', 'heal');
     log('Świt, obóz zwinięty. Wróć na trakt i jedź na wschód, za mostek. Kółko z jedynką pokazuje drogę.', 'scene');
@@ -355,31 +355,27 @@
     const a = hero();
     if (Math.abs(a.x - OBOZ.x) + Math.abs(a.y - OBOZ.y) > 1) return;
     S.prologue.oboz89 = 'gotuj';
+    if (a.mounted) dismountFree();
     a.x = OBOZ.x;
     a.y = OBOZ.y;
     a.dir = 'right';
     S.prologue.obozowisko = true;
-    stawObozowisko();
     // Kto stał tam, gdzie teraz ogień albo namiot, przechodzi obok Dobromira.
     const [z, k] = wolnePola(a, []);
     if (z && (blocked(S.p.x, S.p.y) || (S.p.x === a.x && S.p.y === a.y))) { S.p.x = z.x; S.p.y = z.y; }
     const h = S.p.horse;
-    if (k && h.map === S.map && blocked(h.x, h.y)) { h.x = k.x; h.y = k.y; }
+    if (k && h.map === S.map && (blocked(h.x, h.y) || (h.x === a.x && h.y === a.y))) { h.x = k.x; h.y = k.y; }
+    history = []; // „Cofnij” nie wraca przed rozbicie obozu
+    pending = null;
     log('Zbyszko stawia namiot i rozpala ogień. Z traktu was nie widać.', 'scene');
     if (typeof stopHold === 'function') stopHold();
     save();
     render();
   }
-  function stawObozowisko() {
-    const m = S.maps[OBOZ.map];
-    for (const o of [OGIEN, NAMIOT]) if (!m.obstacles.some((q) => q.oboz89 && q.x === o.x && q.y === o.y)) m.obstacles.push({ ...o, type: 'v41k', oboz89: true });
-  }
-  function zwinObozowisko() {
-    if (!stoiOboz()) return;
-    delete S.prologue.obozowisko;
-    const m = S.maps[OBOZ.map];
-    m.obstacles = m.obstacles.filter((o) => !o.oboz89);
-  }
+  // Namiot i ogień stoją na drodze tylko wtedy, gdy obóz stoi (bez wpisów w mapie, więc nic nie zostaje w zapisie).
+  Hooks.wrap('blocked', function (next, x, y, m = map()) {
+    return next(x, y, m) || (stoiOboz() && m === S.maps[OBOZ.map] && [OGIEN, NAMIOT].some((o) => o.x === x && o.y === y));
+  });
   // Namiot i ognisko rysują te same funkcje co na stałych mapach (kraina-v58.js).
   const KR0 = KR.zycie;
   KR.zycie = function (c, walka) {
@@ -495,6 +491,8 @@
     S.prologue.oboz89 = 'walka';
     S.prologue.swit89 = 'obrona';
     S.p.guard89 = false;
+    history = [];
+    pending = null;
     startCombat([e1.id, e2.id], 'Napad w nocy. Walczycie obaj.');
     target = e1.id;
     save();
